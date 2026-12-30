@@ -16,7 +16,7 @@ namespace {
 // Struct_1411c0ef0_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c0ef0_req {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char startPosition[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c0ef0_req) == 0x18, "Struct_1411c0ef0_req layout");
 }
@@ -25,10 +25,10 @@ namespace {
 // Struct_1411c0ef0_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c0ef0_arr1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c0ef0_arr1) == 0x20, "Struct_1411c0ef0_arr1 layout");
 }
@@ -37,10 +37,10 @@ namespace {
 // Struct_1411c0ef0_arr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c0ef0_arr2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c0ef0_arr2) == 0x20, "Struct_1411c0ef0_arr2 layout");
 }
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_1411c0ef0_arr2) == 0x20, "Struct_1411c0ef0_arr2 layo
 namespace {
 // Struct_1411c0ef0_reqPos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c0ef0_reqPos {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c0ef0_reqPos) == 0xC, "Struct_1411c0ef0_reqPos layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1411c0ef0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c0ef0_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int triangleFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c0ef0_entry) == 0x10, "Struct_1411c0ef0_entry layout");
 }
@@ -215,11 +215,11 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
     Struct_1411c0ef0_entry* entry = (Struct_1411c0ef0_entry*)&((clib::BSNavmeshTriangle*)table->triangles.data)[(size_t)idx];  // src: GUESS (medium)
 
     void* objB = nullptr;  // src: GUESS (medium)
-    if (entry && ((entry->unk0C >> 9) & 1) != 0) {
-        Struct_1411c0ef0_reqPos* reqPos = (Struct_1411c0ef0_reqPos*)((Struct_1411c0ef0_req*)req)->unk10;  // src: GUESS (low)
-        float dx = req->unk38 - reqPos->unk00;  // src: GUESS (low)
-        float dy = req->unk3C - reqPos->unk04;  // src: GUESS (low)
-        float dz = req->unk40 - reqPos->unk08;  // src: GUESS (low)
+    if (entry && ((entry->triangleFlags >> 9) & 1) != 0) {
+        Struct_1411c0ef0_reqPos* reqPos = (Struct_1411c0ef0_reqPos*)((Struct_1411c0ef0_req*)req)->startPosition;  // src: GUESS (low)
+        float dx = req->unk38 - reqPos->x;  // src: GUESS (low)
+        float dy = req->unk3C - reqPos->y;  // src: GUESS (low)
+        float dz = req->unk40 - reqPos->z;  // src: GUESS (low)
 
         float cx = dy * g_BSCubeMapCamera_SetFace_float_6 - dx * g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (low)
         float cy = dx * g_BSCubeMapCamera_SetFace_float_8 - dz * g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (low)
@@ -241,17 +241,17 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
     Struct_1411c0ef0_arr1* arr1 = (Struct_1411c0ef0_arr1*)&this->scrapAllocatedValidators;  // src: GUESS (medium)
     {
         Functor validatorFunctor(((char*)arr1));  // src: GUESS (low)
-        unsigned validatorIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr1->unk18, (IAllocatorFunctor*)&validatorFunctor, arr1->unk10, 8);  // src: GUESS (low)
+        unsigned validatorIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr1->count, (IAllocatorFunctor*)&validatorFunctor, arr1->capacity, 8);  // src: GUESS (low)
         if (validatorIndex != 0xFFFFFFFFu)
-            ((void**)(arr1->unk08))[validatorIndex] = *outA;
+            ((void**)(arr1->entries))[validatorIndex] = *outA;
     }
 
     Struct_1411c0ef0_arr2* arr2 = (Struct_1411c0ef0_arr2*)&this->scrapAllocatedGenerators;  // src: GUESS (medium)
     {
         Functor generatorFunctor(((char*)arr2));  // src: GUESS (low)
-        unsigned generatorIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr2->unk18, (IAllocatorFunctor*)&generatorFunctor, arr2->unk10, 8);  // src: GUESS (low)
+        unsigned generatorIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr2->count, (IAllocatorFunctor*)&generatorFunctor, arr2->capacity, 8);  // src: GUESS (low)
         if (generatorIndex != 0xFFFFFFFFu)
-            ((void**)(arr2->unk08))[generatorIndex] = *outB;
+            ((void**)(arr2->entries))[generatorIndex] = *outB;
     }
 
     return true;

@@ -24,7 +24,7 @@ namespace {
 // Struct_1408cca50_srcNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cca50_srcNode {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int refCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cca50_srcNode) == 0x74, "Struct_1408cca50_srcNode layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1408cca50_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cca50_srcRef {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cca50_srcRef) == 0x84, "Struct_1408cca50_srcRef layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1408cca50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cca50_clone {
     void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk118;                // 118
     unsigned char _pad_11C[0x4];
     void* ref;                       // 120  src: GUESS (medium)
@@ -344,14 +344,14 @@ void* CombatPathT_Generic_SearchWander_Standard_None::CloneRequest_1408cca50() {
         clone->ref = src->ref;
         srcRef = src->ref;
         if (srcRef)
-            _InterlockedIncrement((volatile long*)&srcRef->unk80);
+            _InterlockedIncrement((volatile long*)&srcRef->refCount);
         clone->unk128 = src->unk128;
         clone->unk12C = src->unk12C;
         clone->unk130 = src->unk130;
         clone->unk138 = src->unk138;
         srcNode = src->unk138;
         if (srcNode)
-            _InterlockedIncrement((volatile long*)&srcNode->unk70);
+            _InterlockedIncrement((volatile long*)&srcNode->refCount);
         clone->unk140 = src->unk140;
         _mm_storeu_si128((__m128i*)&clone->unk148, _mm_loadu_si128((const __m128i*)&src->unk148));
     } else {
@@ -361,7 +361,7 @@ void* CombatPathT_Generic_SearchWander_Standard_None::CloneRequest_1408cca50() {
     if ((char*)clone == oldValue)
         return this->request;
     if (clone)
-        _InterlockedIncrement((volatile long*)&clone->unk08);
+        _InterlockedIncrement((volatile long*)&clone->refCount);
     this->request = clone;
     if (!oldValue)
         return clone;  // src: GUESS (low)

@@ -47,18 +47,18 @@ namespace {
 struct Struct_14122d980_a0 {
     unsigned char _pad_0[0x20];
     int unk20;                          // 20
-    float unk24;                        // 24
+    float normalizedAcceleration;                        // 24  src: GUESS (medium)
     unsigned char _pad_28[0x2B8];
-    int unk2E0;                         // 2E0
+    int obstacleCount;                         // 2E0  src: GUESS (medium)
     unsigned char _pad_2E4[0xC];
-    float unk2F0;                       // 2F0
+    float normalizedSpeed;                       // 2F0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14122d980_this: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14122d980_this {
-    void* unk00;                        // 00
+    void* movementState;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_14122d980_movementData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122d980_movementData {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x2B0];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char obstacles[0x2B0];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int subState;                         // 2B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122d980_movementData) == 0x2BC, "Struct_14122d980_movementData layout");
@@ -162,7 +162,7 @@ namespace {
 // Struct_14122d980_srcArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122d980_srcArray {
     unsigned char _pad_0[0x2A8];
-    int unk2A8;                         // 2A8
+    int obstacleCount;                         // 2A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122d980_srcArray) == 0x2AC, "Struct_14122d980_srcArray layout");
 }
@@ -502,11 +502,11 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
         return;
 
     PosObj pos;  // src: GUESS (medium) current actor position
-    IMovementState* ownerObj = (IMovementState*)((Struct_14122d980_this*)this)[-1].unk00;  // src: GUESS (low) owner object
+    IMovementState* ownerObj = (IMovementState*)((Struct_14122d980_this*)this)[-1].movementState;  // src: GUESS (low) owner object
     ((void (*)(void *, PosObj *))(*(const IMovementState_vtbl**)ownerObj)->DoGetPathingLocation)(ownerObj, &pos);
 
-    float speed = IMovementState_DenormalizeSpeed(*(void***)&((Struct_14122d980_this*)this)[-1].unk00, ((Struct_14122d980_a0*)this)->unk2F0);  // src: GUESS (low) speed scale
-    float queryDelta = IMovementState_DenormalizeAcceleration(*(char**)&((Struct_14122d980_this*)this)[-1].unk00, ((Struct_14122d980_a0*)this)->unk24);  // src: GUESS (low) query delta
+    float speed = IMovementState_DenormalizeSpeed(*(void***)&((Struct_14122d980_this*)this)[-1].movementState, ((Struct_14122d980_a0*)this)->normalizedSpeed);  // src: GUESS (low) speed scale
+    float queryDelta = IMovementState_DenormalizeAcceleration(*(char**)&((Struct_14122d980_this*)this)[-1].movementState, ((Struct_14122d980_a0*)this)->normalizedAcceleration);  // src: GUESS (low) query delta
 
     float outA = 0.0f;  // src: GUESS (low) out component
     float dispLen = 0.0f;  // src: GUESS (low) displacement length
@@ -523,7 +523,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
         Struct_14122d980_movementData* movementData = (Struct_14122d980_movementData*)*(char**)&this->registerInterface;  // src: GUESS (low) movement data block
         int subState = movementData->subState;  // src: GUESS (low) sub-state
         if (subState == 0) {
-            Struct_14122d980_srcArray* srcArray = (Struct_14122d980_srcArray*)&movementData->unk08;  // src: GUESS (low) source small array
+            Struct_14122d980_srcArray* srcArray = (Struct_14122d980_srcArray*)&movementData->obstacles;  // src: GUESS (low) source small array
             int bufFlag = *(int*)&this->lock[0];  // src: GUESS (low) heap-buffer flag
             char* elemPtr = (char*)&this->state;  // src: GUESS (low) inline element storage
             char* heapPtr = elemPtr;  // src: GUESS (low) heap element pointer
@@ -532,7 +532,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
             if (heapPtr) {
                 if (bufFlag >= 0)
                     elemPtr = *(char**)elemPtr;
-                uint32_t elemCount = ((Struct_14122d980_a0*)this)->unk2E0;  // src: GUESS (low) element count
+                uint32_t elemCount = ((Struct_14122d980_a0*)this)->obstacleCount;  // src: GUESS (low) element count
                 if (elemCount) {
                     size_t remaining = elemCount;  // src: GUESS (low) loop counter
                     do {
@@ -541,11 +541,11 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
                         --remaining;
                     } while (remaining);
                 }
-                ((Struct_14122d980_a0*)this)->unk2E0 = 0;
+                ((Struct_14122d980_a0*)this)->obstacleCount = 0;
             }
-            BSTSmallArrayHeapAllocatorCore_Adopt((char*)&this->lock[0], (char*)srcArray, srcArray->unk2A8, 0xa8, 0x2a0u);
-            ((Struct_14122d980_a0*)this)->unk2E0 = srcArray->unk2A8;
-            srcArray->unk2A8 = 0;
+            BSTSmallArrayHeapAllocatorCore_Adopt((char*)&this->lock[0], (char*)srcArray, srcArray->obstacleCount, 0xa8, 0x2a0u);
+            ((Struct_14122d980_a0*)this)->obstacleCount = srcArray->obstacleCount;
+            srcArray->obstacleCount = 0;
             ((Struct_14122d980_a0*)this)->unk20 = 1;
         } else if (subState == 1) {
             MovementPlannerAgentNavmeshBounds_RequestObstacleSet(((char*)this) - 0x20, &pos, dispLen);
@@ -567,7 +567,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
     Vec3 step;  // src: GUESS (low) per-frame displacement
     *(uint64_t*)&step.x = 0;
     step.z = 0.0f;
-    IMovementState_GetDirectionVector(((Struct_14122d980_this*)this)[-1].unk00, (long long)&step, 0);
+    IMovementState_GetDirectionVector(((Struct_14122d980_this*)this)[-1].movementState, (long long)&step, 0);
     step.x *= speed;
     step.y *= speed;
     step.z *= speed;

@@ -12,7 +12,7 @@ namespace {
 // Struct_141622a50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141622a50_self {
     unsigned char _pad_0[0x74];
-    float unk74;  // 74
+    float salePrice;  // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141622a50_self) == 0x78, "Struct_141622a50_self layout");
 }
@@ -166,7 +166,7 @@ after_lookup_20:
     elem58->vf8(&rect);
 
     char buffer[128];
-    int pct = (1.0f - (((Struct_141622a50_self*)self)->unk74 / *(float*)&self->unk70)) * 100.0f;
+    int pct = (1.0f - (((Struct_141622a50_self*)self)->salePrice / *(float*)&self->unk70)) * 100.0f;
     crt_sprintf_s_18990(buffer, 0x80, "%d", pct);
 
     Str saleStr(buffer);

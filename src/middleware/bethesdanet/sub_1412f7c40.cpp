@@ -13,8 +13,8 @@ struct Struct_1412f7c40_a {
     unsigned char unkE8[0x68];          // E8  src: SHAPE (embedded object: address only)
     void* unk150;                       // 150
     unsigned char unk158[0x68];         // 158  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x1898];       // 1C0  src: SHAPE (embedded object: address only)
-    void* unk1A58;                      // 1A58
+    unsigned char librarySettings[0x1898];       // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* head;                      // 1A58  src: GUESS (medium)
     unsigned char _pad_1A60[0x10];
     void* unk1A70;                      // 1A70
     unsigned char unk1A78[0x8];         // 1A78  src: SHAPE (embedded object: address only)
@@ -35,10 +35,10 @@ extern "C" void sub_1412f7c40(void* p) {
     if (f1) f1(a->unk1A70);
     a->unk1A70 = nullptr;
     char eraseOut;
-    std_Tree_erase_ffa30(&a->unk1A58, &eraseOut, *(void**)a->unk1A58, a->unk1A58);
+    std_Tree_erase_ffa30(&a->head, &eraseOut, *(void**)a->head, a->head);
     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-        g_bnet_ModDetails_dtor_ptr(a->unk1A58);
-    bnet_LibrarySettings_dtor(&a->unk1C0);
+        g_bnet_ModDetails_dtor_ptr(a->head);
+    bnet_LibrarySettings_dtor(&a->librarySettings);
     void (*f2)(void*) = *(void (**)(void*))(&a->unk158);
     if (f2) f2(a->unk150);
     a->unk150 = nullptr;

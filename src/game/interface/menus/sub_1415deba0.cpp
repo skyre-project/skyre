@@ -11,7 +11,7 @@ namespace {
 // Struct_1415deba0_menu_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415deba0_menu_data {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int selectedIndex;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415deba0_menu_data) == 0x5C, "Struct_1415deba0_menu_data layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_1415deba0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415deba0_owner {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
+    unsigned long long dialogsStart;           // 90  src: GUESS (medium)
+    unsigned long long dialogsEnd;           // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415deba0_owner) == 0xA0, "Struct_1415deba0_owner layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_1415deba0_d_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415deba0_d_ptr {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int selectedIndex;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x24];
-    unsigned long long unk80;  // 80
+    unsigned long long entries;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415deba0_d_ptr) == 0x88, "Struct_1415deba0_d_ptr layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1415deba0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415deba0_item {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long content;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415deba0_item) == 0x60, "Struct_1415deba0_item layout");
 }
@@ -58,7 +58,7 @@ namespace {
 struct Struct_1415deba0_name_str {
     Struct_1415deba0_name_str* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415deba0_name_str) == 0x20, "Struct_1415deba0_name_str layout");
 }
@@ -69,8 +69,8 @@ namespace {
 // Struct_1415deba0_queue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415deba0_queue {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* dialogsEnd;                        // 08  src: GUESS (medium)
+    void* dialogsCapacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415deba0_queue) == 0x18, "Struct_1415deba0_queue layout");
 }
@@ -150,12 +150,12 @@ struct StdStr {
 extern "C" void sub_1415deba0(u64* menu /* src: GUESS (medium) */) {
     // menu[0xD] holds the data block whose entry count gates the prompt
     u64 menu_data = menu[0xD];  // src: GUESS (low)
-    if (((Struct_1415deba0_menu_data*)menu_data)->unk58 == 0)
+    if (((Struct_1415deba0_menu_data*)menu_data)->selectedIndex == 0)
         return;
 
     u64 owner = menu[0xC];  // src: GUESS (low)
-    u64 end_ptr = ((Struct_1415deba0_owner*)owner)->unk98;
-    int64_t diff = (int64_t)(end_ptr - ((Struct_1415deba0_owner*)owner)->unk90) >> 3;
+    u64 end_ptr = ((Struct_1415deba0_owner*)owner)->dialogsEnd;
+    int64_t diff = (int64_t)(end_ptr - ((Struct_1415deba0_owner*)owner)->dialogsStart) >> 3;
     if (diff != 0 && *(u64*)(end_ptr - 8) != 0)
         return;
 
@@ -172,11 +172,11 @@ extern "C" void sub_1415deba0(u64* menu /* src: GUESS (medium) */) {
     std_string_assign_0d1b0((long long*)&str, prompt_title, len1);
 
     u64 d_ptr = menu[0xD];
-    u64 arr = ((Struct_1415deba0_d_ptr*)d_ptr)->unk80;
-    u64 idx = ((Struct_1415deba0_d_ptr*)d_ptr)->unk58;
+    u64 arr = ((Struct_1415deba0_d_ptr*)d_ptr)->entries;
+    u64 idx = ((Struct_1415deba0_d_ptr*)d_ptr)->selectedIndex;
     u64 item = *(u64*)(arr + idx * 8);
-    const Struct_1415deba0_name_str* name_str = (Struct_1415deba0_name_str*)(((Struct_1415deba0_item*)item)->unk58 + 0x58);
-    if ((u64)name_str->unk18 >= 0x10)
+    const Struct_1415deba0_name_str* name_str = (Struct_1415deba0_name_str*)(((Struct_1415deba0_item*)item)->content + 0x58);
+    if ((u64)name_str->capacity >= 0x10)
         name_str = name_str->next;
     u64 len2 = npos;
     do {
@@ -215,12 +215,12 @@ extern "C" void sub_1415deba0(u64* menu /* src: GUESS (medium) */) {
     // queue the modal so the dialog manager picks it up
     Opaque_1415deba0_modal_ptr* modal_ptr = (Opaque_1415deba0_modal_ptr*)menu[0xF];  // src: GUESS (medium)
     Struct_1415deba0_queue* queue = (Struct_1415deba0_queue*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (low)
-    char* queue_end = (char*)queue->unk08;  // src: GUESS (low)
-    if ((char*)queue->unk10 == queue_end) {
+    char* queue_end = (char*)queue->dialogsEnd;  // src: GUESS (low)
+    if ((char*)queue->dialogsCapacityEnd == queue_end) {
         std_vector_EmplaceReallocate_2f9c0((Vec3*)queue, queue_end, (void**)&modal_ptr);  // src: GUESS (low)
     } else {
         *(void**)queue_end = modal_ptr;
-        *(u64*)&queue->unk08 += 8;
+        *(u64*)&queue->dialogsEnd += 8;
     }
 
     SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);

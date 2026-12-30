@@ -61,7 +61,7 @@ namespace {
 // Struct_1406f31a0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406f31a0_g_BGSDefaultObjectManager_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20
+    unsigned char objects[0x8];           // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
 };
 }
 
@@ -481,10 +481,10 @@ namespace {
 // Struct_1406f31a0_idList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f31a0_idList {
     unsigned char _pad_0[0x400];
-    int unk400;                         // 400
+    int capacityFlags;                         // 400  src: GUESS (medium)
     unsigned char _pad_404[0x4];
-    void* unk408;                       // 408
-    unsigned int unk410;                // 410
+    void* actionIDs;                       // 408  src: GUESS (medium)
+    unsigned int count;                // 410  src: GUESS (medium)
     unsigned char _pad_414[0x4];
 };
 static_assert(sizeof(Struct_1406f31a0_idList) == 0x418, "Struct_1406f31a0_idList layout");
@@ -568,7 +568,7 @@ namespace {
 // Struct_1406fc830_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406fc830_v27 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char targetRefObject[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406fc830_v27) == 0x10, "Struct_1406fc830_v27 layout");
 }
@@ -608,9 +608,9 @@ static_assert(sizeof(Struct_1406fc830_high) == 0x450, "Struct_1406fc830_high lay
 namespace {
 // Struct_1406fc830_p8_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406fc830_p8_arr {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406fc830_p8_arr) == 0x18, "Struct_1406fc830_p8_arr layout");
@@ -723,9 +723,9 @@ namespace {
 // Struct_1406fee40_highData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406fee40_highData {
     unsigned char _pad_0[0x140];
-    unsigned int unk140;                // 140
-    unsigned int unk144;                // 144
-    unsigned int unk148;                // 148
+    unsigned int headTrackHandles;                // 140  src: GUESS (medium)
+    unsigned int secondTrackHandle;                // 144  src: GUESS (low)
+    unsigned int thirdTrackHandle;                // 148  src: GUESS (low)
     unsigned int unk14C;                // 14C
     unsigned int unk150;                // 150
     unsigned int unk154;                // 154
@@ -806,7 +806,7 @@ namespace {
 // Struct_1407029e0_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407029e0_actor_2 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
+    unsigned char actorState[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407029e0_actor_2) == 0xC8, "Struct_1407029e0_actor_2 layout");
 }
@@ -814,7 +814,7 @@ namespace {
 // Struct_1407029e0_bodyNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407029e0_bodyNode {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407029e0_bodyNode) == 0x28, "Struct_1407029e0_bodyNode layout");
 }
@@ -822,7 +822,7 @@ namespace {
 // Struct_1407029e0_collideNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407029e0_collideNode {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407029e0_collideNode) == 0x28, "Struct_1407029e0_collideNode layout");
 }
@@ -831,7 +831,7 @@ namespace {
 // Struct_1407029e0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407029e0_actor {
     unsigned char _pad_0[0xF8];
-    void* unkF8;                        // F8
+    void* currentProcess;                        // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407029e0_actor) == 0x100, "Struct_1407029e0_actor layout");
 }
@@ -839,7 +839,7 @@ namespace {
 // Struct_1407029e0_unk1E8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407029e0_unk1E8 {
     unsigned char _pad_0[0x10];
-    Struct_1407029e0_collideNode* unk10;                        // 10
+    Struct_1407029e0_collideNode* worldObject;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407029e0_unk1E8) == 0x18, "Struct_1407029e0_unk1E8 layout");
 }
@@ -847,10 +847,10 @@ namespace {
 // Struct_1407029e0_obj3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407029e0_obj3D {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    unsigned int unk9C;                 // 9C
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char world[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned char worldRotationRest[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int worldRotationLast;                 // 9C  src: GUESS (low)
+    unsigned char worldTranslation[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407029e0_obj3D) == 0xA8, "Struct_1407029e0_obj3D layout");
 }
@@ -869,7 +869,7 @@ namespace {
 // Struct_1407029e0_bodyShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407029e0_bodyShape {
     unsigned char _pad_0[0x10];
-    Struct_1407029e0_bodyShape_unk10* unk10; // 10
+    Struct_1407029e0_bodyShape_unk10* innerObject; // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407029e0_bodyShape) == 0x18, "Struct_1407029e0_bodyShape layout");
 }
@@ -2125,11 +2125,11 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor* actor /* src: GUES
     Struct_1406f31a0_idList* idList = (Struct_1406f31a0_idList*)owner->high; // id list lives at owner+0x10 (src: GUESS (low))
     if (!idList) return;
     unsigned idx = 0; // src: GUESS (medium)
-    if (idList->unk410) {
+    if (idList->count) {
         do {
-            char* ids = (char*)&idList->unk408; // src: GUESS (medium)
-            if (idList->unk400 >= 0)
-                ids = (char*)idList->unk408;
+            char* ids = (char*)&idList->actionIDs; // src: GUESS (medium)
+            if (idList->capacityFlags >= 0)
+                ids = (char*)idList->actionIDs;
             long long actionId = ((int*)ids)[idx]; // src: GUESS (medium)
             if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
@@ -2141,7 +2141,7 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor* actor /* src: GUES
             }
             BGSKeyword* action; // src: GUESS (medium)
             if (g_BGSDefaultObjectManager[actionId + 0xbc0])
-                action = (BGSKeyword*)((void**)((Struct_1406f31a0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->unk20)[actionId];
+                action = (BGSKeyword*)((void**)((Struct_1406f31a0_g_BGSDefaultObjectManager_h*)g_BGSDefaultObjectManager)->objects)[actionId];
             else
                 action = 0;
             if (action) {
@@ -2158,13 +2158,13 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor* actor /* src: GUES
             }
             ++idx;
             idList = (Struct_1406f31a0_idList*)owner->high;
-        } while (idx < idList->unk410);
+        } while (idx < idList->count);
     }
-    char* idData = (char*)&idList->unk408; // src: GUESS (medium)
-    if (idList->unk400 >= 0)
-        idData = (char*)idList->unk408;
+    char* idData = (char*)&idList->actionIDs; // src: GUESS (medium)
+    if (idList->capacityFlags >= 0)
+        idData = (char*)idList->actionIDs;
     if (idData)
-        idList->unk410 = 0;
+        idList->count = 0;
 }
 
 // sub_1406f5220  name: AIProcess::GetBreathTimer  // src: FO4_PDB (order: between 1406f4d10 and 1406f5e80; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 27, here 27)
@@ -2299,9 +2299,9 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
     this->middleHigh->currentFurnitureMarkerID = 0xffffffff;
 
     Struct_1406fc830_p8_arr* p8_arr = (Struct_1406fc830_p8_arr*)&this->middleHigh->deadDetectList.data;
-    if (p8_arr->unk00) {
+    if (p8_arr->entries) {
         BSTArrayHeapAllocator_Deallocate((void**)p8_arr);
-        p8_arr->unk10 = 0;
+        p8_arr->count = 0;
     }
 
     *(uint8_t*)&this->middleHigh->unk317 = 0;
@@ -2504,7 +2504,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         if (knowledge) {
             uint32_t size = knowledgeHigh->knowledgeArray.size;
             if (size) {
-                char** unk08 = (char**)&knowledge->unk08;
+                char** unk08 = (char**)&knowledge->targetRefObject;
                 size_t count = size;
                 do {
                     NiRefObject* refObject = (NiRefObject*)*unk08;
@@ -2665,24 +2665,24 @@ void AIProcess::RemoveHeadTrackTarget(TESObjectREFR* ref /* src: GUESS (medium) 
     }
     {
         Struct_1406fee40_highData* highData = (Struct_1406fee40_highData*)*(char**)&this->high; // src: GUESS (medium)
-        if (highData->unk140 == handle) {
-            highData->unk140 = stamp;
+        if (highData->headTrackHandles == handle) {
+            highData->headTrackHandles = stamp;
             ((HighProcessData*)this->high)->headTracked[0] = false;
         }
     }
     {
         unsigned stampNow = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull); // src: GUESS (medium)
         Struct_1406fee40_highData* highData = (Struct_1406fee40_highData*)*(char**)&this->high; // src: GUESS (medium)
-        if (highData->unk144 == handle) {
-            highData->unk144 = stampNow;
+        if (highData->secondTrackHandle == handle) {
+            highData->secondTrackHandle = stampNow;
             ((HighProcessData*)this->high)->headTracked[1] = false;
         }
     }
     {
         unsigned stampNow = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull); // src: GUESS (medium)
         Struct_1406fee40_highData* highData = (Struct_1406fee40_highData*)*(char**)&this->high; // src: GUESS (medium)
-        if (highData->unk148 == handle) {
-            highData->unk148 = stampNow;
+        if (highData->thirdTrackHandle == handle) {
+            highData->thirdTrackHandle = stampNow;
             ((HighProcessData*)this->high)->headTracked[2] = false;
         }
     }
@@ -2923,7 +2923,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
     SKD_FN(1407029e0);
     Struct_1407029e0_bodyShape* self /* src: GUESS (medium) */ = (Struct_1407029e0_bodyShape*)this;
     Struct_1407029e0_actor* actor /* src: GUESS (medium) */ = (Struct_1407029e0_actor*)actor__p;
-    Struct_1407029e0_phantom* phantom = (Struct_1407029e0_phantom*)self->unk10;  // src: GUESS (medium)
+    Struct_1407029e0_phantom* phantom = (Struct_1407029e0_phantom*)self->innerObject;  // src: GUESS (medium)
     if (!phantom) {
         return;
     }
@@ -2938,19 +2938,19 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
     unsigned* rng = (unsigned*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned rnd = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);  // src: GUESS (medium)
     float newTime = ((float)rnd * kFloat_9p313227em11 + kFloat_0p8_copy2) * timeScale;  // src: GUESS (high)
-    self->unk10->iniDetectDoorsForPathingTime = newTime;
+    self->innerObject->iniDetectDoorsForPathingTime = newTime;
 
     TESObjectREFR* foundRef = nullptr;  // src: GUESS (medium)
 
-    if (AIProcess_SetRefreshFlareFlags(actor->unkF8) && ((TESObjectREFR*)actor)->Get3D2()) {
-        Struct_1407029e0_bodyShape* phantomBody = (Struct_1407029e0_bodyShape*)self->unk10->phantom;  // src: GUESS (low)
-        Struct_1407029e0_bodyNode* bodyNode = (Struct_1407029e0_bodyNode*)phantomBody->unk10;  // src: GUESS (low)
-        char* bodyCollidable = bodyNode ? (char*)&bodyNode->unk20 : nullptr;  // src: GUESS (low)
+    if (AIProcess_SetRefreshFlareFlags(actor->currentProcess) && ((TESObjectREFR*)actor)->Get3D2()) {
+        Struct_1407029e0_bodyShape* phantomBody = (Struct_1407029e0_bodyShape*)self->innerObject->phantom;  // src: GUESS (low)
+        Struct_1407029e0_bodyNode* bodyNode = (Struct_1407029e0_bodyNode*)phantomBody->innerObject;  // src: GUESS (low)
+        char* bodyCollidable = bodyNode ? (char*)&bodyNode->collidable : nullptr;  // src: GUESS (low)
         Struct_1407029e0_bodyShape* bodyShape = nullptr;  // src: GUESS (low)
         if (bodyCollidable && *(char**)bodyCollidable) {
             bodyShape = (Struct_1407029e0_bodyShape*)*(char**)(*(char**)bodyCollidable + 0x10);
         }
-        HighProcessData* shapeBounds = (HighProcessData*)bodyShape->unk10;  // src: GUESS (low)
+        HighProcessData* shapeBounds = (HighProcessData*)bodyShape->innerObject;  // src: GUESS (low)
         const __m128* boundsVec = shapeBounds ? (const __m128*)&shapeBounds->lastSpokenToArray : &kVec4_Zero_copy2;  // src: GUESS (low)
 
         __m128 boundsRaw = _mm_loadu_ps((const float*)boundsVec);  // src: GUESS (low)
@@ -2960,7 +2960,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
         boundsRaw = _mm_shuffle_ps(boundsRaw, boundsRaw, 0xAA);
         float boundZ = _mm_cvtss_f32(boundsRaw) * kFloat_69p99125;  // src: GUESS (low)
 
-        unsigned short flags = ActorState_DoGetMoveMode((char*)((Struct_1407029e0_actor_2*)actor)->unkC0);  // src: GUESS (medium)
+        unsigned short flags = ActorState_DoGetMoveMode((char*)((Struct_1407029e0_actor_2*)actor)->actorState);  // src: GUESS (medium)
         TransformData targetXf;  // src: GUESS (low)
         __m128 targetRow1;  // src: GUESS (low)
 
@@ -2996,15 +2996,15 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
 
         Struct_1407029e0_obj3D* obj3D = (Struct_1407029e0_obj3D*)((TESObjectREFR*)actor)->Get3D2();  // src: GUESS (medium)
         TransformData actorXf;  // src: GUESS (low)
-        _mm_storeu_ps((float*)&actorXf.r0, _mm_loadu_ps((const float*)&obj3D->unk7C));
-        _mm_storeu_ps((float*)&actorXf.r1, _mm_loadu_ps((const float*)&obj3D->unk8C));
-        actorXf.r2 = obj3D->unk9C;
-        _mm_storeu_ps(&actorXf.px, _mm_loadu_ps((const float*)&obj3D->unkA0));
+        _mm_storeu_ps((float*)&actorXf.r0, _mm_loadu_ps((const float*)&obj3D->world));
+        _mm_storeu_ps((float*)&actorXf.r1, _mm_loadu_ps((const float*)&obj3D->worldRotationRest));
+        actorXf.r2 = obj3D->worldRotationLast;
+        _mm_storeu_ps(&actorXf.px, _mm_loadu_ps((const float*)&obj3D->worldTranslation));
 
         float outMat[16];  // src: GUESS (medium)
         NiTransform_times((float*)&actorXf, outMat, (float*)&targetXf);
 
-        HighProcessData* curPhantom = (HighProcessData*)self->unk10;  // src: GUESS (medium)
+        HighProcessData* curPhantom = (HighProcessData*)self->innerObject;  // src: GUESS (medium)
         HkTransform hkMat;  // src: GUESS (medium)
         hkMat.m[0] = outMat[0];
         hkMat.m[1] = outMat[3];
@@ -3047,8 +3047,8 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
                             ahkpWorld* lockObj = bhkWorldObj->GetWorld2();  // src: GUESS (medium)
                             WorldLockGuard lockGuard((char*)lockObj);  // src: GUESS (high)
 
-                            Struct_1407029e0_collideNode* collideNode = ((Struct_1407029e0_unk1E8*)self->unk10->phantom)->unk10;  // src: GUESS (low)
-                            void* collidable = collideNode ? (char*)&collideNode->unk20 : nullptr;  // src: GUESS (low)
+                            Struct_1407029e0_collideNode* collideNode = ((Struct_1407029e0_unk1E8*)self->innerObject->phantom)->worldObject;  // src: GUESS (low)
+                            void* collidable = collideNode ? (char*)&collideNode->collidable : nullptr;  // src: GUESS (low)
                             hkpWorld_getPenetrations(hkWorld, collidable, (hkpCollisionInput*)hkWorld->collisionInput, &collector);
                         }
 

@@ -10,7 +10,7 @@ namespace {
 // Struct_14160bdc0_back: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160bdc0_back {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160bdc0_back) == 0x60, "Struct_14160bdc0_back layout");
 }
@@ -19,14 +19,14 @@ namespace {
 // Struct_14160bdc0_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160bdc0_lastElem {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x20];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x20];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x48];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkE0;                // E0
+    unsigned char text[0x20];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char upperText[0x20];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char textStyle[0x48];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isUppercase;                // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x3];
 };
 static_assert(sizeof(Struct_14160bdc0_lastElem) == 0xE4, "Struct_14160bdc0_lastElem layout");
@@ -35,11 +35,11 @@ static_assert(sizeof(Struct_14160bdc0_lastElem) == 0xE4, "Struct_14160bdc0_lastE
 namespace {
 // Struct_14160bdc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160bdc0_self {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    int lineType;                          // 00  src: GUESS (medium)
+    float left;                        // 04  src: GUESS (medium)
+    float top;                        // 08  src: GUESS (medium)
+    float right;                        // 0C  src: GUESS (medium)
+    float bottom;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
     void* elemBegin;                        // 28  src: GUESS (low)
     void* elemEnd;                        // 30  src: GUESS (low)
@@ -100,11 +100,11 @@ __forceinline const char* c_str_at(char* base) {  // src: GUESS (medium)
 }
 
 extern "C" void sub_14160bdc0(Struct_14160bdc0_self* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
-    if (self->unk00 == 0) {
+    if (self->lineType == 0) {
         char** elemBegin = (char**)self->elemBegin;  // src: GUESS (medium)
         char** elemEnd = (char**)self->elemEnd;  // src: GUESS (medium)
         Struct_14160bdc0_back* back = (Struct_14160bdc0_back*)elemBegin[(elemEnd - elemBegin) - 1];  // src: GUESS (medium)
-        const char* lastStr = c_str_at((char*)&back->unk58);  // src: GUESS (medium)
+        const char* lastStr = c_str_at((char*)&back->text);  // src: GUESS (medium)
 
         u64 textLen = -1;  // src: GUESS (medium)
         u64 lastLen = -1;  // src: GUESS (medium)
@@ -125,25 +125,25 @@ extern "C" void sub_14160bdc0(Struct_14160bdc0_self* self /* src: GUESS (medium)
         elemEnd = (char**)self->elemEnd;
         UI_Text_SetText((UI_Text*)elemBegin[(elemEnd - elemBegin) - 1], &combined);
 
-        float right = self->unk0C;  // src: GUESS (medium)
-        float top = self->unk08;  // src: GUESS (medium)
-        float left = self->unk04;  // src: GUESS (medium)
+        float right = self->right;  // src: GUESS (medium)
+        float top = self->top;  // src: GUESS (medium)
+        float left = self->left;  // src: GUESS (medium)
 
         elemBegin = (char**)self->elemBegin;
         elemEnd = (char**)self->elemEnd;
         Struct_14160bdc0_lastElem* lastElem = (Struct_14160bdc0_lastElem*)elemBegin[(elemEnd - elemBegin) - 1];  // src: GUESS (medium)
 
-        float width = lastElem->unk14 - lastElem->unk0C;  // src: GUESS (medium)
+        float width = lastElem->right - lastElem->left;  // src: GUESS (medium)
         float height;  // src: GUESS (medium)
-        if (lastElem->unkE0 != 0) {
+        if (lastElem->isUppercase != 0) {
             float out1[2];
-            const char* s = c_str_at((char*)&lastElem->unk78);  // src: GUESS (low)
-            MeasureTextExtent(g_pGFxDrawTextManager, out1, s, width, &lastElem->unk98);
+            const char* s = c_str_at((char*)&lastElem->upperText);  // src: GUESS (low)
+            MeasureTextExtent(g_pGFxDrawTextManager, out1, s, width, &lastElem->textStyle);
             height = out1[1];
         } else {
             float out2[2];
-            const char* s = c_str_at((char*)&lastElem->unk58);  // src: GUESS (low)
-            MeasureTextExtent(g_pGFxDrawTextManager, out2, s, width, &lastElem->unk98);
+            const char* s = c_str_at((char*)&lastElem->text);  // src: GUESS (low)
+            MeasureTextExtent(g_pGFxDrawTextManager, out2, s, width, &lastElem->textStyle);
             height = out2[1];
         }
 
@@ -161,9 +161,9 @@ extern "C" void sub_14160bdc0(Struct_14160bdc0_self* self /* src: GUESS (medium)
         // Vtable slot 0x40 on the last element: updates its bounds rect.
         (*(void (**)(char*, float*))(*(char**)target + 0x40))(target, rect);
 
-        self->unk04 = left;
-        self->unk08 = top;
-        self->unk0C = right;
-        self->unk10 = bottom;
+        self->left = left;
+        self->top = top;
+        self->right = right;
+        self->bottom = bottom;
     }
 }

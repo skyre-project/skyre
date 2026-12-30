@@ -61,7 +61,7 @@ namespace {
 // Struct_1407e65b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e65b0_v11 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_v11) == 0x28, "Struct_1407e65b0_v11 layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_1407e65b0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e65b0_objectReference {
     unsigned char _pad_0[0xDC];
-    unsigned int unkDC;  // DC
+    unsigned int flags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_objectReference) == 0xE0, "Struct_1407e65b0_objectReference layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_1407e65b0_listRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e65b0_listRef {
     unsigned char _pad_0[0x1A0];
-    unsigned long long unk1A0;  // 1A0
+    unsigned long long collidables;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_listRef) == 0x1A8, "Struct_1407e65b0_listRef layout");
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_1407e65b0_matched: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e65b0_matched {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sceneNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e65b0_matched) == 0x18, "Struct_1407e65b0_matched layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1407e65b0_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e65b0_baseForm {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_baseForm) == 0x161, "Struct_1407e65b0_baseForm layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_1407e65b0_listObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e65b0_listObj {
     unsigned char _pad_0[0x1A8];
-    int unk1A8;  // 1A8
+    int collidableCount;  // 1A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_listObj) == 0x1AC, "Struct_1407e65b0_listObj layout");
 }
@@ -226,9 +226,9 @@ namespace {
 // Struct_1407e65b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e65b0_entry {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char collidableType;  // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1407e65b0_entry) == 0x30, "Struct_1407e65b0_entry layout");
@@ -633,26 +633,26 @@ void Explosion::ApplyForces() {
     SKD_FN(1407e65b0);
     bhkSerializable* container = this->phantom;  // src: GUESS (medium)
     if (container) {
-        bool filterMode = ((((Struct_1407e65b0_objectReference*)this->data.objectReference)->unkDC >> 5) & 1) != 0;  // src: GUESS (medium)
+        bool filterMode = ((((Struct_1407e65b0_objectReference*)this->data.objectReference)->flags >> 5) & 1) != 0;  // src: GUESS (medium)
         int index = 0;  // src: GUESS (high)
         Struct_1407e65b0_listObj* listObj = (Struct_1407e65b0_listObj*)container->referencedObject;  // src: GUESS (medium)
         ((hkpPhantom*)listObj)->ensureDeterministicOrder();
-        if (listObj->unk1A8 > 0) {
+        if (listObj->collidableCount > 0) {
             long long entryOffset = 0;  // src: GUESS (medium)
             do {
                 Struct_1407e65b0_listRef* listRef = (Struct_1407e65b0_listRef*)(*(char**)&this->phantom->referencedObject);  // src: GUESS (medium)
                 ((hkpPhantom*)listRef)->ensureDeterministicOrder();
-                Struct_1407e65b0_entry* entry = (Struct_1407e65b0_entry*)*(char**)(entryOffset + listRef->unk1A0);  // src: GUESS (medium)
+                Struct_1407e65b0_entry* entry = (Struct_1407e65b0_entry*)*(char**)(entryOffset + listRef->collidables);  // src: GUESS (medium)
                 Struct_1407e65b0_refNode* refNode;  // src: GUESS (low)
                 bhkRefObject* baseNode;  // src: GUESS (low)
                 unsigned formType;  // src: GUESS (low)
-                if (entry->unk28 == 1) {
-                    refNode = (Struct_1407e65b0_refNode*)((char*)entry + entry->unk20);
+                if (entry->collidableType == 1) {
+                    refNode = (Struct_1407e65b0_refNode*)((char*)entry + entry->ownerOffset);
                     if (refNode) {
                         baseNode = (bhkRefObject*)refNode->baseNode;
                         if (baseNode) {
                             Struct_1407e65b0_v11* baseObject = (Struct_1407e65b0_v11*)baseNode->referencedObject;
-                            Struct_1407e65b0_v12* subobject = (Struct_1407e65b0_v12*)(baseObject ? (char*)&baseObject->unk20 : nullptr);
+                            Struct_1407e65b0_v12* subobject = (Struct_1407e65b0_v12*)(baseObject ? (char*)&baseObject->collidable : nullptr);
                             unsigned rawFormType = 0;
                             if (baseObject && subobject) {
                                 rawFormType = subobject->formType;
@@ -689,7 +689,7 @@ void Explosion::ApplyForces() {
                     no_match:
                         Struct_1407e65b0_matched* matched = (Struct_1407e65b0_matched*)(match ? (char*)found : nullptr);  // src: GUESS (low)
                         if (matched) {
-                            target = matched->unk10;
+                            target = matched->sceneNode;
                         } else {
                             target = nullptr;
                         }
@@ -716,7 +716,7 @@ void Explosion::ApplyForces() {
 
                 if (baseNode) {
                     Struct_1407e65b0_baseForm* baseForm = (Struct_1407e65b0_baseForm*)baseNode->referencedObject;  // src: GUESS (low)
-                    unsigned flags = baseForm ? baseForm->unk160 : 5;  // src: GUESS (low)
+                    unsigned flags = baseForm ? baseForm->motionType : 5;  // src: GUESS (low)
                     if (IsDynamicMotionType(&flags) || formType == 0x14) {
                         this->PushRigidBody(baseNode);
                     }
@@ -727,7 +727,7 @@ void Explosion::ApplyForces() {
                 entryOffset += 8;
                 listObj = (Struct_1407e65b0_listObj*)(*(char**)&this->phantom->referencedObject);
                 ((hkpPhantom*)listObj)->ensureDeterministicOrder();
-            } while (index < listObj->unk1A8);
+            } while (index < listObj->collidableCount);
         }
         this->flags |= 8u;
     } else {

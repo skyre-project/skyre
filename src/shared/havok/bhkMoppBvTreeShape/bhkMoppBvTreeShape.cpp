@@ -70,9 +70,9 @@ namespace {
 // Struct_1410b2f90_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b2f90_s {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char readProc[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2f90_s) == 0x18, "Struct_1410b2f90_s layout");
 }
@@ -644,28 +644,28 @@ int bhkMoppBvTreeShape::LoadCInfo_1410b2f90(NiStream* stream /* src: GUESS (high
     sizeA = 4;
     {
         Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, void*, int, int*, int)>*)s->unk10)(s, dst, 4, &sizeA, 1);  // src: GUESS (medium) bytes read by the call
+        int n = (*(FunctionPointer<int(void*, void*, int, int*, int)>*)s->readProc)(s, dst, 4, &sizeA, 1);  // src: GUESS (medium) bytes read by the call
         sizeB = 4;
-        s->unk08 += n;
+        s->position += n;
     }
     {
         Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, unsigned int*, int, int*, int)>*)s->unk10)(s, &value1, 4, &sizeB, 1);  // src: GUESS (medium) bytes read by the call
+        int n = (*(FunctionPointer<int(void*, unsigned int*, int, int*, int)>*)s->readProc)(s, &value1, 4, &sizeB, 1);  // src: GUESS (medium) bytes read by the call
         sizeC = 4;
-        s->unk08 += n;
+        s->position += n;
         dst->unk08 = value1;
     }
     {
         Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, unsigned int*, int, int*, int)>*)s->unk10)(s, &value2, 4, &sizeC, 1);  // src: GUESS (medium) bytes read by the call
+        int n = (*(FunctionPointer<int(void*, unsigned int*, int, int*, int)>*)s->readProc)(s, &value2, 4, &sizeC, 1);  // src: GUESS (medium) bytes read by the call
         sizeD = 4;
-        s->unk08 += n;
+        s->position += n;
         dst->unk10 = value2;
     }
     {
         Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, char*, int, int*, int)>*)s->unk10)(s, (char*)&dst->unk18, 4, &sizeD, 1);  // src: GUESS (medium) bytes read by the call
-        s->unk08 += n;
+        int n = (*(FunctionPointer<int(void*, char*, int, int*, int)>*)s->readProc)(s, (char*)&dst->unk18, 4, &sizeD, 1);  // src: GUESS (medium) bytes read by the call
+        s->position += n;
     }
     bytesRead = (int)((NiBinaryStream*)(*(char**)&stream->iStr))->tell() - startPos;
     // Byte-swap the trailing field when the stream is flagged as big-endian.

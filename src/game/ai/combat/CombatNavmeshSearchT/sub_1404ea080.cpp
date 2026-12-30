@@ -10,7 +10,7 @@ namespace {
 // Struct_1404ea080_pp: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404ea080_pp {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long bucketNext;  // 58  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1404ea080_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ea080_unk58 {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* prevLink;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ea080_unk58) == 0x58, "Struct_1404ea080_unk58 layout");
 }
@@ -27,10 +27,10 @@ namespace {
 // Struct_1404ea080_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ea080_cur {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float heuristicCost;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x48];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
+    unsigned long long prevLink;           // 50  src: GUESS (medium)
+    unsigned long long bucketNext;           // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ea080_cur) == 0x60, "Struct_1404ea080_cur layout");
 }
@@ -47,10 +47,10 @@ static_assert(sizeof(Struct_1404ea080_found) == 0x58, "Struct_1404ea080_found la
 namespace {
 // Struct_1404ea080_arrHdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ea080_arrHdr {
-    long long unk00;                    // 00
+    long long capacity;                    // 00  src: GUESS (medium)
     long long arrData;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    int unk20;  // 20
+    int connectionCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404ea080_arrHdr) == 0x28, "Struct_1404ea080_arrHdr layout");
@@ -92,15 +92,15 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
     }
     Struct_1404ea080_arrHdr* arrHdr = (Struct_1404ea080_arrHdr*)((long long*)self + 0x26);  // src: GUESS (low) scratch array header
     long long* arr = &arrHdr->arrData;  // src: GUESS (low) scratch array base
-    if (-1 < (int)arrHdr->unk00) arr = (long long*)*arr;
+    if (-1 < (int)arrHdr->capacity) arr = (long long*)*arr;
     u64 z = 0;
-    if (arr != 0) arrHdr->unk20 = 0;
+    if (arr != 0) arrHdr->connectionCount = 0;
     ((void (*)(void*, long long, void*))(*(AStarSearch_vtbl**)self)->GetNodeConnections)(self, (long long)self->frontierNode, arrHdr);
     unsigned i = 0;  // src: GUESS (medium) scratch array index
     if (self->connectionCount != 0) {
         do {
             long long* arrData = &arrHdr->arrData;  // src: GUESS (medium) scratch array base
-            if (-1 < (int)arrHdr->unk00) arrData = (long long*)arrHdr->arrData;
+            if (-1 < (int)arrHdr->capacity) arrData = (long long*)arrHdr->arrData;
             NavMeshSearchNode* node = (NavMeshSearchNode*)arrData[i];  // src: GUESS (medium) node being re-linked
             float nodeLo = node->costFromStart;  // src: GUESS (low) first key of node
             float nodeHi = node->heuristicCost;  // src: GUESS (low) second key of node
@@ -133,9 +133,9 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
                 Struct_1404ea080_found* found;  // src: GUESS (low) insertion point candidate
                 do {
                     found = (Struct_1404ea080_found*)cur;
-                    if (cur->unk04 + *(float*)cur >= key) break;
-                    found = (Struct_1404ea080_found*)*(char**)&cur->unk58;
-                    slot = (long long*)&cur->unk58;
+                    if (cur->heuristicCost + *(float*)cur >= key) break;
+                    found = (Struct_1404ea080_found*)*(char**)&cur->bucketNext;
+                    slot = (long long*)&cur->bucketNext;
                     cur = (Struct_1404ea080_cur*)found;
                 } while (found != 0);
                 nv = 0;
@@ -158,15 +158,15 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
         Struct_1404ea080_cur* cur = (Struct_1404ea080_cur*)*pp;  // src: GUESS (medium) bucket head being checked
         if (cur != 0) {
             unsigned long long nh;  // src: GUESS (low) new bucket head after pop
-            if (cur->unk58 == 0) {
+            if (cur->bucketNext == 0) {
                 nh = 0;
             } else {
-                ((Struct_1404ea080_unk58*)cur->unk58)->unk50 = pp;
-                nh = ((Struct_1404ea080_pp*)(*pp))->unk58;
+                ((Struct_1404ea080_unk58*)cur->bucketNext)->prevLink = pp;
+                nh = ((Struct_1404ea080_pp*)(*pp))->bucketNext;
             }
             *pp = nh;
-            cur->unk50 = 0;
-            cur->unk58 = 0;
+            cur->prevLink = 0;
+            cur->bucketNext = 0;
             r = (unsigned long long)cur;
             break;
         }

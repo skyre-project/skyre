@@ -29,7 +29,7 @@ struct Struct_140b64db0_p {
     unsigned short unkD4;  // D4
     unsigned char _pad_D6[0x2];
     unsigned int unkD8;                 // D8
-    unsigned char unkDC[0x4];           // DC  src: SHAPE (embedded object: address only)
+    unsigned char tauFactor[0x4];           // DC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unkE0;           // E0
 };
 static_assert(sizeof(Struct_140b64db0_p) == 0xE8, "Struct_140b64db0_p layout");
@@ -54,7 +54,7 @@ extern "C" void* sub_140b64db0(Struct_140b64db0_p* self) {
     p->unkC6 = 1;
     p->unkD4 = 0xC;
     p->unkD8 = 0x10005;
-    QuantizeFloatToByte(&p->unkDC, &tauFactor);
+    QuantizeFloatToByte(&p->tauFactor, &tauFactor);
     p->unkE0 = 0x7F7FFFEE;
     return self;
 }

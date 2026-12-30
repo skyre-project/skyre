@@ -7,7 +7,7 @@ namespace {
 // Struct_140d36330_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d36330_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d36330_result) == 0x10, "Struct_140d36330_result layout");
 }
@@ -17,9 +17,9 @@ namespace {
 struct Struct_140d36330_self {
     long long unk00;  // 00
     unsigned char _pad_8[0x8E];
-    unsigned short unk96;  // 96
+    unsigned short characterFlags;  // 96  src: GUESS (medium)
     unsigned char _pad_98[0x38];
-    long long unkD0;  // D0
+    long long characterHandle;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d36330_self) == 0xD8, "Struct_140d36330_self layout");
 }
@@ -31,17 +31,17 @@ extern "C" void GFxMovieRoot_ResetFocusForChar(void*, void*);  // 140d50680
 extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (low) */) {
     Struct_140d36330_self* self = object;
     __int64 unk00 = object->unk00;
-    self->unk96 |= 0x100;
+    self->characterFlags |= 0x100;
     GFxMovieRoot* movieRoot = (GFxMovieRoot*)(*(void* (**)(void*))(unk00 + 0xa8))(object);
     GFxASCharacter_RemoveFromPlaylist(object, movieRoot);
     if ((char*)movieRoot->CurrentDragState == (char*)self)
         movieRoot->CurrentDragState = 0;
-    unsigned short unk96 = self->unk96 | 0x100;
-    self->unk96 = unk96;
+    unsigned short unk96 = self->characterFlags | 0x100;
+    self->characterFlags = unk96;
     if (unk96 & 2) {
         void* topRoot = (*(void* (**)(void*))(object->unk00 + 0xa8))(object);
         GFxMovieRoot_RemoveTopmostLevelCharacter(topRoot, object);
-        unk96 = self->unk96;
+        unk96 = self->characterFlags;
     }
     if (!(unk96 & 0x10)) {
         // splitlocal_fix: retail stack record rsp+0x20..0x2e {v8 +0x0, v9 +0x8, v10 +0xc} as ONE object (were separate locals)
@@ -60,11 +60,11 @@ extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (lo
         eventFlags = 0;
         __int64 characterVtable = object->unk00;
         (*(void (**)(void*, void*))(characterVtable + 0x100))(object, &eventType);
-        self->unk96 |= 0x10;
+        self->characterFlags |= 0x10;
     }
     GFxMovieRoot_ResetFocusForChar(movieRoot, object);
-    Struct_140d36330_result* result = (Struct_140d36330_result*)object->unkD0;
+    Struct_140d36330_result* result = (Struct_140d36330_result*)object->characterHandle;
     if (result)
-        result->unk08 = 0;
+        result->character = 0;
     return (__int64)result;
 }

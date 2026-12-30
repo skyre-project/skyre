@@ -119,9 +119,9 @@ struct Struct_1402cb300_owner {
     unsigned char _pad_0[0x128];
     void* ownerObj;  // 128  src: GUESS (low)
     unsigned char _pad_130[0x30];
-    void* unk160;  // 160
+    void* shapes;  // 160  src: GUESS (low)
     unsigned char _pad_168[0x8];
-    unsigned int unk170;  // 170
+    unsigned int shapeCount;  // 170  src: GUESS (low)
     unsigned char _pad_174[0x4];
 };
 static_assert(sizeof(Struct_1402cb300_owner) == 0x178, "Struct_1402cb300_owner layout");
@@ -130,14 +130,14 @@ namespace {
 // Struct_1402cb300_lst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cb300_lst {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* grassShape;                        // 10  src: GUESS (low)
+    void* shapeIndices;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int indexCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* fadeWeights;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int weightCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1402cb300_lst) == 0x48, "Struct_1402cb300_lst layout");
@@ -407,19 +407,19 @@ void TESObjectCELL::UpdateGrassFade() {
         Struct_1402cb300_lst* lst = (Struct_1402cb300_lst*)((char**)grassData->data)[(size_t)i];  // src: GUESS (low) (list entry)
         if (!lst)
             continue;
-        Struct_1402cb300_owner* owner = (Struct_1402cb300_owner*)lst->unk10;  // src: GUESS (low) (owner object)
+        Struct_1402cb300_owner* owner = (Struct_1402cb300_owner*)lst->grassShape;  // src: GUESS (low) (owner object)
         if (!owner)
             continue;
         BSGrassShaderProperty* ownerObj = (BSGrassShaderProperty*)owner->ownerObj;  // src: GUESS (medium) (grass property at owner+0x128)
-        if (!ownerObj || lst->unk28 == 0)
+        if (!ownerObj || lst->indexCount == 0)
             continue;
-        for (unsigned int j = 0; j < (unsigned int)lst->unk28; j++) {
-            unsigned int idx = ((unsigned int*)lst->unk18)[(size_t)j];  // src: GUESS (high) (owned index used as array slot)
-            if (idx < owner->unk170 && ((void**)owner->unk160)[(size_t)idx]) {
+        for (unsigned int j = 0; j < (unsigned int)lst->indexCount; j++) {
+            unsigned int idx = ((unsigned int*)lst->shapeIndices)[(size_t)j];  // src: GUESS (high) (owned index used as array slot)
+            if (idx < owner->shapeCount && ((void**)owner->shapes)[(size_t)idx]) {
                 // MINSS semantics: the second operand is kept on NaN; grow path stores 0.0 directly.
                 float w = 0.0f;  // src: GUESS (medium) (weight stored to the owner slot)
-                if (j < lst->unk40) {
-                    float* arr = (float*)lst->unk30;  // src: GUESS (medium) (float weight array)
+                if (j < lst->weightCount) {
+                    float* arr = (float*)lst->fadeWeights;  // src: GUESS (medium) (float weight array)
                     float t = *(float*)g_BSFadeNode_UpdateFadeAmount_float_2 / divisor;  // src: GUESS (low) (scaled numerator)
                     float c = *(float*)g_BSFadeNode_UpdateFadeAmount_float;  // src: GUESS (low) (clamp constant)
                     t = (t < c) ? t : c;
@@ -428,7 +428,7 @@ void TESObjectCELL::UpdateGrassFade() {
                     arr[j] = w;
                 } else {
                     float fill = 0.0f;  // src: GUESS (low) (growth fill value)
-                    BSTArray_float_AppendCopies(&lst->unk30, &fill, j - lst->unk40 + 1);
+                    BSTArray_float_AppendCopies(&lst->fadeWeights, &fill, j - lst->weightCount + 1);
                 }
                 ownerObj->GrowFadeAlphas(idx + 1);
                 ((float*)ownerObj->fadeAlphas.data)[(size_t)idx] = w;

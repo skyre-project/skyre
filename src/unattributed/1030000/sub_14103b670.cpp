@@ -8,24 +8,24 @@ namespace {
 // Struct_14103b670_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14103b670_descriptor {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
+    unsigned char hasExtraSet;                // 01  src: GUESS (medium)
     unsigned char altFlag;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x1];
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char redFirstBits;                // 04  src: GUESS (medium)
+    unsigned char greenFirstBits;                // 05  src: GUESS (medium)
+    unsigned char blueFirstBits;                // 06  src: GUESS (medium)
     unsigned char _pad_7[0x1];
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
-    unsigned char unk0A;                // 0A
+    unsigned char redSecondBits;                // 08  src: GUESS (medium)
+    unsigned char greenSecondBits;                // 09  src: GUESS (medium)
+    unsigned char blueSecondBits;                // 0A  src: GUESS (medium)
     unsigned char _pad_B[0x1];
-    unsigned char unk0C;                // 0C
-    unsigned char unk0D;                // 0D
-    unsigned char unk0E;                // 0E
+    unsigned char redThirdBits;                // 0C  src: GUESS (medium)
+    unsigned char greenThirdBits;                // 0D  src: GUESS (medium)
+    unsigned char blueThirdBits;                // 0E  src: GUESS (medium)
     unsigned char _pad_F[0x1];
-    unsigned char unk10;                // 10
-    unsigned char unk11;                // 11
-    unsigned char unk12;                // 12
+    unsigned char redFourthBits;                // 10  src: GUESS (medium)
+    unsigned char greenFourthBits;                // 11  src: GUESS (medium)
+    unsigned char blueFourthBits;                // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_14103b670_descriptor) == 0x18, "Struct_14103b670_descriptor layout");
@@ -69,10 +69,10 @@ extern "C" bool sub_14103b670(const BC7BlockEncodeParams* fmt /* src: GUESS (med
     int greenSecondBits = BitLength(comps[4], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
     int blueSecondBits = BitLength(comps[5], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
 
-    if (redFirstBits > (const uint8_t)descriptor->unk04 || redSecondBits > (const uint8_t)descriptor->unk08 || greenFirstBits > (const uint8_t)descriptor->unk05 || greenSecondBits > (const uint8_t)descriptor->unk09 || blueFirstBits > (const uint8_t)descriptor->unk06 || blueSecondBits > (const uint8_t)descriptor->unk0A)
+    if (redFirstBits > (const uint8_t)descriptor->redFirstBits || redSecondBits > (const uint8_t)descriptor->redSecondBits || greenFirstBits > (const uint8_t)descriptor->greenFirstBits || greenSecondBits > (const uint8_t)descriptor->greenSecondBits || blueFirstBits > (const uint8_t)descriptor->blueFirstBits || blueSecondBits > (const uint8_t)descriptor->blueSecondBits)
         return false;
 
-    if (!descriptor->unk01)
+    if (!descriptor->hasExtraSet)
         return true;
 
     int redThirdBits = GetSignedIntBitCount(comps[6], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
@@ -82,7 +82,7 @@ extern "C" bool sub_14103b670(const BC7BlockEncodeParams* fmt /* src: GUESS (med
     int greenFourthBits = GetSignedIntBitCount(comps[10], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
     int blueFourthBits = GetSignedIntBitCount(comps[11], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
 
-    if (redThirdBits > (const uint8_t)descriptor->unk0C || redFourthBits > (const uint8_t)descriptor->unk10 || greenThirdBits > (const uint8_t)descriptor->unk0D || greenFourthBits > (const uint8_t)descriptor->unk11 || blueThirdBits > (const uint8_t)descriptor->unk0E || blueFourthBits > (const uint8_t)descriptor->unk12)
+    if (redThirdBits > (const uint8_t)descriptor->redThirdBits || redFourthBits > (const uint8_t)descriptor->redFourthBits || greenThirdBits > (const uint8_t)descriptor->greenThirdBits || greenFourthBits > (const uint8_t)descriptor->greenFourthBits || blueThirdBits > (const uint8_t)descriptor->blueThirdBits || blueFourthBits > (const uint8_t)descriptor->blueFourthBits)
         return false;
 
     return true;

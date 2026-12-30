@@ -38,7 +38,7 @@ namespace {
 // Struct_140af2340_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af2340_index {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* transitions;  // 50  src: GUESS (medium)
 };
 }
 
@@ -54,15 +54,15 @@ static_assert(sizeof(Struct_140af2340_unk50) == 0x18, "Struct_140af2340_unk50 la
 namespace {
 // Struct_140af2340_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2340_ent {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int triggerEnterEventId;                          // 00  src: GUESS (medium)
+    int triggerExitEventId;                          // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int initiateEnterEventId;                          // 10  src: GUESS (medium)
+    int initiateExitEventId;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    int unk30;                          // 30
-    unsigned char unk34[0xE];           // 34  src: SHAPE (embedded object: address only)
-    unsigned short unk42;               // 42
+    int eventId;                          // 30  src: GUESS (medium)
+    unsigned char toStateId[0xE];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short transitionFlags;               // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af2340_ent) == 0x44, "Struct_140af2340_ent layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140af2340_st: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2340_st {
     unsigned char _pad_0[0x50];
-    Struct_140af2340_unk50* unk50;  // 50
+    Struct_140af2340_unk50* transitions;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af2340_st) == 0x58, "Struct_140af2340_st layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140af2340_tr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2340_tr {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int transitionCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af2340_tr) == 0x1C, "Struct_140af2340_tr layout");
 }
@@ -148,10 +148,10 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
     long long index = 0;
     if (reloadedSize > 0) {
         for (; index < reloadedSize; ++index) {
-            Struct_140af2340_tr* tr = (Struct_140af2340_tr*)((Struct_140af2340_index*)(((char**)self_->states.data)[index]))->unk50;
+            Struct_140af2340_tr* tr = (Struct_140af2340_tr*)((Struct_140af2340_index*)(((char**)self_->states.data)[index]))->transitions;
             int unk18 = 0;
             if (tr)
-                unk18 = tr->unk18;
+                unk18 = tr->transitionCount;
             long long remaining = unk18;
             if (!(maxTransitions > unk18))
                 maxTransitions = unk18;
@@ -159,14 +159,14 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
                 long long offset = 0;
                 do {
                     Struct_140af2340_st* st = (Struct_140af2340_st*)((char**)self_->states.data)[index];
-                    char* ents = st->unk50->unk10;
+                    char* ents = st->transitions->unk10;
                     Struct_140af2340_ent* ent = (Struct_140af2340_ent*)(ents + offset);
-                    if (ent->unk30 == -1) {
+                    if (ent->eventId == -1) {
                         report((char*)self, (char*)st, (char*)ent, "%s: Transition from state %s to state id %d has no event set.", 0x53D);
                     } else {
-                        unsigned short fl = ent->unk42;
-                        if (((fl & 1) && ent->unk00 == -1 && ent->unk04 == -1) ||
-                            ((fl & 2) && ent->unk10 == -1 && ent->unk14 == -1)) {
+                        unsigned short fl = ent->transitionFlags;
+                        if (((fl & 1) && ent->triggerEnterEventId == -1 && ent->triggerExitEventId == -1) ||
+                            ((fl & 2) && ent->initiateEnterEventId == -1 && ent->initiateExitEventId == -1)) {
                             report((char*)self, (char*)st, (char*)ent,
                                    "%s: Transition from state %s to state id %d has a fixed time transition, not supported by "
                                    "Bethesda Game Studios.",

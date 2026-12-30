@@ -8,7 +8,7 @@ namespace {
 // Struct_141465bf0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465bf0_result {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141465bf0_result) == 0x18, "Struct_141465bf0_result layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141465bf0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465bf0_v5 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141465bf0_v5) == 0x18, "Struct_141465bf0_v5 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_141465bf0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465bf0_v7 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141465bf0_v7) == 0x10, "Struct_141465bf0_v7 layout");
@@ -37,8 +37,8 @@ namespace {
 struct Struct_141465bf0_a1 {
     unsigned char _pad_0[0x10];
     char* subscribers;                        // 10  src: GUESS (low)
-    char* unk18;                        // 18
-    void* unk20;                        // 20
+    char* sharedState;                        // 18  src: GUESS (medium)
+    void* subscriberKey;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141465bf0_a1) == 0x28, "Struct_141465bf0_a1 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_141465bf0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465bf0_v4 {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* sharedState;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_141465bf0_v4) == 0x18, "Struct_141465bf0_v4 layout");
@@ -60,29 +60,29 @@ extern "C" void* DAT_143356370;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
-    Struct_141465bf0_result* result = (Struct_141465bf0_result*)subscription->unk18;
+    Struct_141465bf0_result* result = (Struct_141465bf0_result*)subscription->sharedState;
     unsigned int r = 0;
     if (result) {
-        char* unk10 = (char*)&result->unk10;
+        char* unk10 = (char*)&result->lock;
         ((void (*)(void*))bnet_CriticalSection_Lock)(unk10);
         Struct_141465bf0_v4* subscribers = (Struct_141465bf0_v4*)subscription->subscribers;
         if (subscribers) {
-            Struct_141465bf0_v5* unk08 = (Struct_141465bf0_v5*)subscribers->unk08;
+            Struct_141465bf0_v5* unk08 = (Struct_141465bf0_v5*)subscribers->sharedState;
             char* guardAddr;
             if (unk08) {
-                guardAddr = (char*)&unk08->unk10;
+                guardAddr = (char*)&unk08->lock;
                 ((void (*)(void*))bnet_CriticalSection_Lock)(guardAddr);
             } else {
                 guardAddr = (char*)0x10;
             }
-            subscribers->unk10 = subscription->unk20;
+            subscribers->unk10 = subscription->subscriberKey;
             subscribers->unk00 = 0;
             if (unk08)
                 ((void (*)(void*))bnet_CriticalSection_Unlock)(guardAddr);
         }
         ((void (*)(void*))bnet_CriticalSection_Unlock)(unk10);
-        Struct_141465bf0_v7* unk18 = (Struct_141465bf0_v7*)subscription->unk18;
-        long old = _InterlockedExchangeAdd((long*)&unk18->unk08, -1);
+        Struct_141465bf0_v7* unk18 = (Struct_141465bf0_v7*)subscription->sharedState;
+        long old = _InterlockedExchangeAdd((long*)&unk18->refCount, -1);
         r = old - 1;
         if (old <= 1) {
             if (unk18) {
@@ -95,7 +95,7 @@ extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
                 }
             }
         }
-        subscription->unk18 = 0;
+        subscription->sharedState = 0;
     }
     return r;
 }

@@ -11,8 +11,8 @@ namespace {
 // Struct_140ba2aa0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba2aa0_a1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char pointA[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pointB[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba2aa0_a1) == 0x58, "Struct_140ba2aa0_a1 layout");
 }
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140ba2aa0_a1) == 0x58, "Struct_140ba2aa0_a1 layout")
 namespace {
 // Struct_140ba2aa0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba2aa0_v13 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140ba2aa0_v13) == 0x18, "Struct_140ba2aa0_v13 layout
 namespace {
 // Struct_140ba2aa0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba2aa0_v5 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -46,9 +46,9 @@ namespace {
 // Struct_140ba2aa0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba2aa0_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba2aa0_Value) == 0x20, "Struct_140ba2aa0_Value layout");
 }
@@ -59,7 +59,7 @@ struct Struct_140ba2aa0_result {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba2aa0_result) == 0x20, "Struct_140ba2aa0_result layout");
 }
@@ -73,19 +73,19 @@ extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140ba2aa0(__m128* self, hkStepInfo* stepInfo) {
     Struct_140ba2aa0_Value* Value = (Struct_140ba2aa0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ba2aa0_v5* unk08 = (Struct_140ba2aa0_v5*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = "TtDashpot";
+    Struct_140ba2aa0_v5* unk08 = (Struct_140ba2aa0_v5*)Value->timerCursor;
+    if ((unsigned long long)unk08 < Value->timerEnd) {
+        unk08->label = "TtDashpot";
         unsigned long long t = __rdtsc();
-        unk08->unk08 = t;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        unk08->timeStamp = t;
+        Value->timerCursor = (unsigned long long)&unk08->unk10;
     }
     hkpEntity* entA = (hkpEntity*)self[3].m128_u64[0];
     hkpEntity* entB = (hkpEntity*)self[3].m128_u64[1];
     float impulseScale = stepInfo->deltaTime * 151.0f;
     __m128 ptA, ptB, negatedImpulse;
-    hkVector4_setTransformedPos_a71c0(&ptA, &entA->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk40);
-    hkVector4_setTransformedPos_a71c0(&ptB, &entB->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk50);
+    hkVector4_setTransformedPos_a71c0(&ptA, &entA->motion.motionState, ((Struct_140ba2aa0_a1*)self)->pointA);
+    hkVector4_setTransformedPos_a71c0(&ptB, &entB->motion.motionState, ((Struct_140ba2aa0_a1*)self)->pointB);
     float strengthScale = impulseScale * self[6].m128_f32[0];
     impulseScale = impulseScale * self[6].m128_f32[1];
     self[7] = _mm_add_ps(
@@ -107,10 +107,10 @@ extern "C" unsigned long long* sub_140ba2aa0(__m128* self, hkStepInfo* stepInfo)
     Struct_140ba2aa0_result* result = (Struct_140ba2aa0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ba2aa0_result* monitorStream = result;
     Struct_140ba2aa0_v13* timerCommand = (Struct_140ba2aa0_v13*)result->timerCommand;
-    if ((unsigned long long)timerCommand < result->unk18) {
-        timerCommand->unk00 = str_Et;
+    if ((unsigned long long)timerCommand < result->timerEnd) {
+        timerCommand->label = str_Et;
         result = (Struct_140ba2aa0_result*)__rdtsc();
-        timerCommand->unk08 = (unsigned int)(unsigned long long)result;
+        timerCommand->timeStamp = (unsigned int)(unsigned long long)result;
         monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return (unsigned long long*)result;

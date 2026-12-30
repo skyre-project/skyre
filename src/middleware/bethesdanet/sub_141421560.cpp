@@ -9,17 +9,17 @@ namespace {
 struct Struct_141421560_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
-    void* unkE8;  // E8
+    void* jobQueue;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
-    unsigned char unkF8[0x80];          // F8  src: SHAPE (embedded object: address only)
-    void* unk178;                       // 178
+    unsigned char jobShards[0x80];          // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* observable;                       // 178  src: GUESS (medium)
     unsigned char _pad_180[0x28];
-    void* unk1A8;  // 1A8
+    void* controlBlock;  // 1A8  src: GUESS (medium)
     unsigned char _pad_1B0[0x10];
-    void* unk1C0;                       // 1C0
-    unsigned char unk1C8[0x8];          // 1C8  src: SHAPE (embedded object: address only)
+    void* callback;                       // 1C0  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141421560_self) == 0x1D0, "Struct_141421560_self layout");
 }
@@ -38,20 +38,20 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
 extern "C" void* sub_141421560(Struct_141421560_self* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = bnet_RetryRequestTask_vftable;
-    self->unk18 = bnet_RetryRequestTask_vftable_for_IJobCollection;
-    self->unk178 = bnet_RetryRequestTask_vftable_for_Observable;
-    bnet_Subscription_Detach((char*)&self->unk178);
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk1C8);
+    self->jobCollectionVtable = bnet_RetryRequestTask_vftable_for_IJobCollection;
+    self->observable = bnet_RetryRequestTask_vftable_for_Observable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)
-        fn(self->unk1C0);
-    self->unk1C0 = nullptr;
-    volatile long* rc = *(volatile long**)&self->unk1A8;
+        fn(self->callback);
+    self->callback = nullptr;
+    volatile long* rc = *(volatile long**)&self->controlBlock;
     if (rc && _InterlockedExchangeAdd(rc + 3, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)rc + 8))(rc);
-    self->unk178 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk178);
-    CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    self->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x1d0);

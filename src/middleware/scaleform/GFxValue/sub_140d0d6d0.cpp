@@ -22,7 +22,7 @@ namespace {
 // Struct_140d0d6d0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0d6d0_v {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0d6d0_v) == 0x14, "Struct_140d0d6d0_v layout");
 }
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_140d0d6d0_v) == 0x14, "Struct_140d0d6d0_v layout");
 namespace {
 // Struct_140d0d6d0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0d6d0_inner {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    unsigned char unk10;                // 10
+    long long function;                    // 00  src: GUESS (medium)
+    long long localFrame;                    // 08  src: GUESS (medium)
+    unsigned char functionFlags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140d0d6d0_inner) == 0x18, "Struct_140d0d6d0_inner layout");
@@ -69,18 +69,18 @@ extern "C" void sub_140d0d6d0(GASValue* var, GASObject* obj) {
     Struct_140d0d6d0_inner* inner =
         (Struct_140d0d6d0_inner*)((VfFetch)((void**)obj->objectInterfaceVtable)[0x60 / 8])(&obj->objectInterfaceVtable, &out);
 
-    if ((char)var->T != 8 || (long long)var->unk08 != inner->unk00) {
+    if ((char)var->T != 8 || (long long)var->unk08 != inner->function) {
         GASValue_DropRefs(var);
         var->T = 8;
         var->unk18 = 0;
-        Struct_140d0d6d0_v* v = (Struct_140d0d6d0_v*)inner->unk00;
+        Struct_140d0d6d0_v* v = (Struct_140d0d6d0_v*)inner->function;
         var->unk08 = v;
         if (v != 0)
-            v->unk10 = ((int)v->unk10 + 1) & 0x8fffffff;
+            v->refCount = ((int)v->refCount + 1) & 0x8fffffff;
         var->unk10 = 0;
-        long long p = inner->unk08;
+        long long p = inner->localFrame;
         if (p != 0)
-            GASFunctionRefBase_SetLocalFrame(&var->unk08, (void*)p, inner->unk10 & 1);
+            GASFunctionRefBase_SetLocalFrame(&var->unk08, (void*)p, inner->functionFlags & 1);
     }
 
     if (!(out.f & 2) && out.a != 0 && (out.a->unk10 & 0x3ffffff) != 0) {

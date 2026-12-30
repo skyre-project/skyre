@@ -14,15 +14,15 @@ namespace {
 // Struct_1408655b0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408655b0_item {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float locationX;                        // 18  src: GUESS (medium)
+    float locationY;                        // 1C  src: GUESS (medium)
+    float locationZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x20];
-    unsigned int unk44;  // 44
+    unsigned int groupId;  // 44  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float directionX;                        // 58  src: GUESS (medium)
+    float directionY;                        // 5C  src: GUESS (medium)
+    float directionZ;                        // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1408655b0_item) == 0x68, "Struct_1408655b0_item layout");
@@ -32,9 +32,9 @@ namespace {
 // Struct_1408655b0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408655b0_ref {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408655b0_ref) == 0x60, "Struct_1408655b0_ref layout");
 }
@@ -106,17 +106,17 @@ extern "C" bool sub_1408655b0(ScatterTable* scatter /* src: GUESS (medium) */, F
     while (cur != end2) {
         Struct_1408655b0_item* item = (Struct_1408655b0_item*)cur->value;  // src: GUESS (medium) (entry payload object)
         // skip entries carrying the excluded id
-        if (item->unk44 != ctx->excludeId) {
+        if (item->groupId != ctx->excludeId) {
             Struct_1408655b0_ref* ref = (Struct_1408655b0_ref*)ctx->refObj;  // src: GUESS (high) (reference object the cone is measured from)
-            float ix = item->unk18;  // src: GUESS (medium) (entry position x)
-            float iy = item->unk1C;  // src: GUESS (medium) (entry position y)
-            float iz = item->unk20;  // src: GUESS (medium) (entry position z)
-            float rx = ref->unk54;  // src: GUESS (medium) (ref position x)
-            float ry = ref->unk58;  // src: GUESS (medium) (ref position y)
-            float rz = ref->unk5C;  // src: GUESS (medium) (ref position z)
+            float ix = item->locationX;  // src: GUESS (medium) (entry position x)
+            float iy = item->locationY;  // src: GUESS (medium) (entry position y)
+            float iz = item->locationZ;  // src: GUESS (medium) (entry position z)
+            float rx = ref->locationX;  // src: GUESS (medium) (ref position x)
+            float ry = ref->locationY;  // src: GUESS (medium) (ref position y)
+            float rz = ref->locationZ;  // src: GUESS (medium) (ref position z)
 
             // keep only entries in front of the ref along their direction vector
-            float dot = (ry - iy) * item->unk5C + (rx - ix) * item->unk58 + (rz - iz) * item->unk60;
+            float dot = (ry - iy) * item->directionY + (rx - ix) * item->directionX + (rz - iz) * item->directionZ;
             if (dot > 0.0f) {
                 float diff[4];  // src: GUESS (low) (ref-to-entry offset vector)
                 diff[0] = ix - rx;

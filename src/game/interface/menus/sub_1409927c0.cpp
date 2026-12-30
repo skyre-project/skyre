@@ -12,7 +12,7 @@ namespace {
 // Struct_1409927c0_head: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_1409927c0_head {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 }
 struct MemoryManager;
@@ -20,8 +20,8 @@ struct MemoryManager;
 namespace {
 // Struct_1409927c0_guardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409927c0_guardPtr {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409927c0_guardPtr) == 0x8, "Struct_1409927c0_guardPtr layout");
 }
@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_1409927c0_guardPtr) == 0x8, "Struct_1409927c0_guardP
 namespace {
 // Struct_1409927c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409927c0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
+    void* item;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409927c0_node) == 0x18, "Struct_1409927c0_node layout");
 }
@@ -52,19 +52,19 @@ extern "C" int sub_1409927c0(Struct_140992a70* list /* src: GUESS (medium) */, S
     node = (Struct_1409927c0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
     *head = node;
     if (!node) goto done;
-    node->unk00 = node;
-    ((Struct_1409927c0_head*)(*head))->unk08 = *head;
+    node->next = node;
+    ((Struct_1409927c0_head*)(*head))->prev = *head;
     node = (Struct_1409927c0_node*)*head;
     if (!node) goto done;
 L6:
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     node = (Struct_1409927c0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
     if (node) {
-        node->unk10 = value;
-        node->unk00 = *head;
-        node->unk08 = ((Struct_1409927c0_head*)(*head))->unk08;
+        node->item = value;
+        node->next = *head;
+        node->prev = ((Struct_1409927c0_head*)(*head))->prev;
         *(void**)(((void**)*head)[1]) = node;
-        ((Struct_1409927c0_head*)(*head))->unk08 = node;
+        ((Struct_1409927c0_head*)(*head))->prev = node;
     }
 done:
     status = (int)(intptr_t)node;
@@ -73,13 +73,13 @@ done:
     if (guardPtr) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if (*(volatile int*)&guardPtr->unk00 == status) {
-            if (*(volatile int*)&guardPtr->unk04 == 1) {
-                guardPtr->unk00 = 0;
+        if (*(volatile int*)&guardPtr->ownerThread == status) {
+            if (*(volatile int*)&guardPtr->lockCount == 1) {
+                guardPtr->ownerThread = 0;
                 _mm_mfence();
-                status = _InterlockedCompareExchange((volatile long*)&guardPtr->unk04, 0, 1);
+                status = _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardPtr->unk04);
+                _InterlockedDecrement((volatile long*)&guardPtr->lockCount);
             }
         }
     }

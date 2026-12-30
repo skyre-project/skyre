@@ -24,9 +24,9 @@ struct Struct_1413811a0_ctx {
     unsigned char _pad_0[0xD9D0];
     void* sessId;  // D9D0  src: GUESS (low)
     unsigned char _pad_D9D8[0x8];
-    void* unkD9E0;  // D9E0
+    void* sessionIdCapacityEnd;  // D9E0  src: GUESS (low)
     unsigned char _pad_D9E8[0x8];
-    unsigned char unkD9F0[0x8];  // D9F0  src: SHAPE (embedded object: address only)
+    unsigned char inlineSessionId[0x8];  // D9F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413811a0_ctx) == 0xD9F8, "Struct_1413811a0_ctx layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_1413811a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413811a0_p {
     unsigned char _pad_0[0x4B8];
-    unsigned char unk4B8[0x8];          // 4B8  src: SHAPE (embedded object: address only)
-    unsigned long long unk4C0;          // 4C0
-    unsigned char unk4C8;               // 4C8
+    unsigned char errorMessage[0x8];          // 4B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long errorMessageLength;          // 4C0  src: GUESS (medium)
+    unsigned char errorMessageChars;               // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413811a0_p) == 0x4D0, "Struct_1413811a0_p layout");
@@ -132,11 +132,11 @@ extern "C" void* sub_1413811a0(
 
     if (!eventType) {
         Struct_1413811a0_p* p = (Struct_1413811a0_p*)req->unk23028;
-        if (p->unk4C0 == 0) {
-            p->unk4C0 = 0;
-            p->unk4C8 = 0;
+        if (p->errorMessageLength == 0) {
+            p->errorMessageLength = 0;
+            p->errorMessageChars = 0;
             unsigned long long len = bnet_StringLength(str_TelemetryEventEventTypeInvalid);
-            FixedString_Append_8baf0((char*)&p->unk4B8, str_TelemetryEventEventTypeInvalid, len);
+            FixedString_Append_8baf0((char*)&p->errorMessage, str_TelemetryEventEventTypeInvalid, len);
         }
         req->unk23038 = 0x1000000000001ULL;
     } else {
@@ -162,8 +162,8 @@ extern "C" void* sub_1413811a0(
 
             Struct_1413811a0_ctx* ctx = (Struct_1413811a0_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
             void* sessId = ctx->sessId;
-            if (ctx->unkD9E0 == sessId) {
-                sessId = &ctx->unkD9F0;
+            if (ctx->sessionIdCapacityEnd == sessId) {
+                sessId = &ctx->inlineSessionId;
             }
             JsonWriter_WriteTextMember(writer, str_sessionId, sessId);
 

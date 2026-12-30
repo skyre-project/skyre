@@ -18,7 +18,7 @@ namespace {
 // Struct_14023c0b0_recOffset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14023c0b0_recOffset {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 }
 
@@ -26,9 +26,9 @@ namespace {
 // Struct_14023c0b0_recordList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14023c0b0_recordList {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14023c0b0_recordList) == 0x20, "Struct_14023c0b0_recordList layout");
@@ -73,27 +73,27 @@ struct TagScope {
 }
 
 extern "C" void sub_14023c0b0(InventoryChanges* self /* src: GUESS (high) */, Struct_14023c0b0_recordList* recordList /* src: GUESS (medium) */, unsigned flagValue /* src: GUESS (low) */, TESForm* srcForm /* src: GUESS (medium) */) {
-    if (recordList->unk18 == 0)
+    if (recordList->entryCount == 0)
         return;
 
     TagScope tag(0x62);
     unsigned idx = 0;  // src: GUESS (medium)
-    if (recordList->unk18 != 0) {
+    if (recordList->entryCount != 0) {
         do {
             if (srcForm) {
                 long long recOffset = 0x28ull * idx;  // src: GUESS (medium)
-                InventoryEntryData* existing = (InventoryEntryData*)self->GetInventoryItem((TESBoundObject*)*(long long*)(recOffset + recordList->unk08), 0);  // src: GUESS (medium)
+                InventoryEntryData* existing = (InventoryEntryData*)self->GetInventoryItem((TESBoundObject*)*(long long*)(recOffset + recordList->entries), 0);  // src: GUESS (medium)
                 if (!existing || !existing->extraLists || !InventoryEntryData_HasExtra(existing, 0x8e) ||
                     sub_140228760(existing) != (unsigned)*(int*)&srcForm->formID) {
-                    if (!ContainerItemExtra_IsDefault((const void*)(recOffset + recordList->unk08 + 0x10)))
-                        ContainerItemExtra_AddToExtraDataList((void*)(recOffset + recordList->unk08 + 0x10), 0,
-                                                              (TESBoundObject*)*(long long*)(recOffset + recordList->unk08));
+                    if (!ContainerItemExtra_IsDefault((const void*)(recOffset + recordList->entries + 0x10)))
+                        ContainerItemExtra_AddToExtraDataList((void*)(recOffset + recordList->entries + 0x10), 0,
+                                                              (TESBoundObject*)*(long long*)(recOffset + recordList->entries));
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     ExtraDataList* mem = (ExtraDataList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) [retyped mem -> ExtraDataList: GUESS (confidence: medium), read off the code]
                     void* helper = mem ? mem->Construct() : 0;  // src: GUESS (medium)
                     ExtraDataList_SetOutfitItemExtra(helper, (BGSOutfit*)srcForm);
-                    self->AddItem((TESForm*)*(long long*)(recOffset + recordList->unk08), (void**)helper, 1, 0);
+                    self->AddItem((TESForm*)*(long long*)(recOffset + recordList->entries), (void**)helper, 1, 0);
                 }
                 if (existing) {
                     InventoryEntryData_dtor(existing);
@@ -106,14 +106,14 @@ extern "C" void sub_14023c0b0(InventoryChanges* self /* src: GUESS (high) */, St
                 void* helper = mem ? mem->Construct() : 0;  // src: GUESS (medium)
                 ExtraDataList_SetLevelItemExtra(helper, flagValue);
                 long long recOffset = 0x28ull * idx;  // src: GUESS (medium)
-                ExtraDataList_SetCount(helper, *(unsigned short*)&((Struct_14023c0b0_recOffset*)((char*)recOffset + recordList->unk08))->unk08);
-                if (!ContainerItemExtra_IsDefault((const void*)(recOffset + recordList->unk08 + 0x10)))
-                    ContainerItemExtra_AddToExtraDataList((void*)(recOffset + recordList->unk08 + 0x10), (ExtraDataList*)helper,
-                                                          (TESBoundObject*)*(long long*)(recOffset + recordList->unk08));
-                self->AddItem((TESForm*)*(long long*)(recOffset + recordList->unk08), (void**)helper, ((Struct_14023c0b0_recOffset*)((char*)recOffset + recordList->unk08))->unk08, 0);
+                ExtraDataList_SetCount(helper, *(unsigned short*)&((Struct_14023c0b0_recOffset*)((char*)recOffset + recordList->entries))->count);
+                if (!ContainerItemExtra_IsDefault((const void*)(recOffset + recordList->entries + 0x10)))
+                    ContainerItemExtra_AddToExtraDataList((void*)(recOffset + recordList->entries + 0x10), (ExtraDataList*)helper,
+                                                          (TESBoundObject*)*(long long*)(recOffset + recordList->entries));
+                self->AddItem((TESForm*)*(long long*)(recOffset + recordList->entries), (void**)helper, ((Struct_14023c0b0_recOffset*)((char*)recOffset + recordList->entries))->count, 0);
             }
             idx++;
-        } while (idx < recordList->unk18);
+        } while (idx < recordList->entryCount);
     }
 
     TESForm* parent = (TESForm*)(*(long long*)&self->owner);

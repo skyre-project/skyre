@@ -19,7 +19,7 @@ namespace {
 // Struct_140e231d0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e231d0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x68];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char compoundShape[0x68];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk78;                // 78
 };
 static_assert(sizeof(Struct_140e231d0_v9) == 0x79, "Struct_140e231d0_v9 layout");
@@ -29,10 +29,10 @@ namespace {
 // Struct_140e231d0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e231d0_a3 {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    unsigned char unk24;                // 24
+    float curveError;                        // 20  src: GUESS (low)
+    unsigned char stateFlags;                // 24  src: GUESS (low)
     unsigned char _pad_25[0x7];
-    unsigned int unk2C;  // 2C
+    unsigned int configFlags;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e231d0_a3) == 0x30, "Struct_140e231d0_a3 layout");
 }
@@ -78,9 +78,9 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
         return;
 
     bool edgeAADisabled;
-    if ((config->unk24 & 0x10) != 0 &&
-        ((config->unk2C & 0x100) != 0) &&
-        (((config->unk2C >> 9) & 1) != 0 || (shapeBase->unk38 & 1) == 0)) {
+    if ((config->stateFlags & 0x10) != 0 &&
+        ((config->configFlags & 0x100) != 0) &&
+        (((config->configFlags >> 9) & 1) != 0 || (shapeBase->unk38 & 1) == 0)) {
         edgeAADisabled = false;
     } else {
         edgeAADisabled = true;
@@ -93,13 +93,13 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
     float scale = kFloat_20 / masterScale;
     int tag = 0x83;
     GMemoryHeap* heap2 = GMemory_pGlobalHeap;
-    float tol = scale * kFloat_0p75 * config->unk20;
+    float tol = scale * kFloat_0p75 * config->curveError;
     char* mem2 = (char*)heap2->vtbl->AllocAutoHeap_E(heap2, (char*)shapeBase, 0xC8, &tag);
     GFxMeshSet* meshSet = mem2 ? GFxMeshSet_ctor(mem2, scale, tol, edgeAADisabled, 0) : 0;
 
     shapeBase->unk30 = meshSet;
-    GCompoundShape_ctor((char*)&tessState->unk10);
-    GCompoundShape_SetCurveTolerance((char*)&tessState->unk10, tol);
+    GCompoundShape_ctor((char*)&tessState->compoundShape);
+    GCompoundShape_SetCurveTolerance((char*)&tessState->compoundShape, tol);
     tessState->unk78 = (shapeBase->unk38 >> 3) & 1;
     if ((shapeBase->unk38 & 0x10) != 0)
         ComputeQuantizationScale(shapeBase->unk30, &shapeBase->unk08, maxStrokeExtent);
@@ -116,9 +116,9 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
 
     while (cl != 1) {
         if (cl == 2) {
-            GCompoundShape_PerceiveCoherence((char*)&tessState->unk10, tol * factor);
-            GFxMeshSet_AddTessellatedShape((char*)shapeBase->unk30, (char*)&tessState->unk10, styles, numStyles, 0, (char*)config);
-            GCompoundShape_ctor((char*)&tessState->unk10);
+            GCompoundShape_PerceiveCoherence((char*)&tessState->compoundShape, tol * factor);
+            GFxMeshSet_AddTessellatedShape((char*)shapeBase->unk30, (char*)&tessState->compoundShape, styles, numStyles, 0, (char*)config);
+            GCompoundShape_ctor((char*)&tessState->compoundShape);
             cl = iter.state;
             if (cl == 1)
                 break;
@@ -150,13 +150,13 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
                 break;
             }
         } else {
-            GFxSwfPathData_PathsIterator_AddForTessellation((char*)&iter, (unsigned long long*)&tessState->unk10);
+            GFxSwfPathData_PathsIterator_AddForTessellation((char*)&iter, (unsigned long long*)&tessState->compoundShape);
             cl = iter.state;
         }
     next_iter:;
     }
 
-    GCompoundShape_PerceiveCoherence((char*)&tessState->unk10, tol * factor);
-    GFxMeshSet_AddTessellatedShape((char*)shapeBase->unk30, (char*)&tessState->unk10, styles, numStyles, 0, (char*)config);
+    GCompoundShape_PerceiveCoherence((char*)&tessState->compoundShape, tol * factor);
+    GFxMeshSet_AddTessellatedShape((char*)shapeBase->unk30, (char*)&tessState->compoundShape, styles, numStyles, 0, (char*)config);
     GRefCountNTSImpl_Release(tessState);
 }

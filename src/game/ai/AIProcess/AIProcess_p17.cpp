@@ -545,7 +545,7 @@ namespace {
 // Struct_1407135d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407135d0_slot {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int useState;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407135d0_slot) == 0x14, "Struct_1407135d0_slot layout");
 }
@@ -673,9 +673,9 @@ static_assert(sizeof(Struct_1407135d0_e_unk08) == 0xC, "Struct_1407135d0_e_unk08
 namespace {
 // Struct_1407135d0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407135d0_e {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1407135d0_e_unk08* unk08;  // 08
+    Struct_1407135d0_e_unk08* reference;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407135d0_e) == 0x10, "Struct_1407135d0_e layout");
 }
@@ -684,7 +684,7 @@ namespace {
 // Struct_1407135d0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407135d0_target {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407135d0_target) == 0x18, "Struct_1407135d0_target layout");
@@ -4246,7 +4246,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
 
     if (!found && !this->itemBeingUsed) {
-        if (target && !((target->unk10 >> 5) & 1) && !((target->unk10 >> 0xB) & 1)) {
+        if (target && !((target->formFlags >> 5) & 1) && !((target->formFlags >> 0xB) & 1)) {
             ::AIProcess_ProcessAcquire_High(this, actor);
         } else if (!this->objects.next && !this->objects.item) {
             if (pkg->GetPackageSearchLocation()) {
@@ -4296,7 +4296,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
         } else {
             Struct_1407135d0_slot* slot = (Struct_1407135d0_slot*)this->objects.item;
             *(char**)&this->acquireObject = (char*)slot;
-            slot->unk10 = 1;
+            slot->useState = 1;
             HighProcessData_RemoveNodeByKey(&this->objects, (s64*)&this->acquireObject, nullptr, nullptr);
             TESObjectREFR* ref = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, (Struct_14017be10*)&ref);
@@ -4312,9 +4312,9 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                         unsigned h = *ProcessLists_GetActorRefInHigh_7fb90(((char*)ProcessLists_pInstance), &tmp, (char*)base, 0);
                         unsigned idx = h & 0xFFFFF;
                         Struct_1407135d0_e* e = (Struct_1407135d0_e*)(BSPointerHandleManager_5_HandleEntries + (unsigned long long)idx * 0x10);
-                        unsigned ef = e->unk00;
+                        unsigned ef = e->handleBits;
                         if ((ef & 0x4000000) && (ef & 0x3F00000) == (h & 0x3F00000) &&
-                            (e->unk08->unk08 >> 0xB) == idx) {
+                            (e->reference->unk08 >> 0xB) == idx) {
                             unsigned hh = h;
                             this->SetTarget(actor, &hh);
                         }

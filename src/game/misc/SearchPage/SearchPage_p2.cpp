@@ -16,8 +16,8 @@ namespace {
 // Struct_141611f30_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141611f30_unk58 {
     unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
-    void* unk78;                        // 78
+    char* mainSizer;                        // 70  src: GUESS (low)
+    void* children;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141611f30_unk58) == 0x80, "Struct_141611f30_unk58 layout");
 }
@@ -140,7 +140,7 @@ __int64 SearchPage::SetupBottomBarButtons() {
     EhGuard eh;
     Sizing_mpSizer_DeleteAllChildren((char*)self_->unk58);
 
-    Struct_141611f30_sizers* sizers = (Struct_141611f30_sizers*)*(char***)&((Struct_141611f30_unk58*)self_->unk58)->unk78;
+    Struct_141611f30_sizers* sizers = (Struct_141611f30_sizers*)*(char***)&((Struct_141611f30_unk58*)self_->unk58)->children;
     {
         Struct_141611f30_s0* sizerTop = sizers->sizerTop;
         Struct_141611f30* sizerTopItem = (Struct_141611f30*)sizerTop->sizerTopItem;
@@ -152,7 +152,7 @@ __int64 SearchPage::SetupBottomBarButtons() {
         }
     }
     {
-        char* sizerMiddle = ((char**)((Struct_141611f30_unk58*)self_->unk58)->unk78)[1];
+        char* sizerMiddle = ((char**)((Struct_141611f30_unk58*)self_->unk58)->children)[1];
         Struct_141611f30_vt1* sizerMiddleItem = (Struct_141611f30_vt1*)*(void***)sizerMiddle;
         void (*f98)(void*, int) = (void (*)(void*, int))sizerMiddleItem->unk98;
         if ((char*)sizerMiddleItem == vtbl_141b5a398) {
@@ -162,7 +162,7 @@ __int64 SearchPage::SetupBottomBarButtons() {
         }
     }
     {
-        char* sizerBottom = ((char**)((Struct_141611f30_unk58*)self_->unk58)->unk78)[2];
+        char* sizerBottom = ((char**)((Struct_141611f30_unk58*)self_->unk58)->children)[2];
         Struct_141611f30_vt1* sizerBottomItem = (Struct_141611f30_vt1*)*(void***)sizerBottom;
         void (*f98)(void*, int) = (void (*)(void*, int))sizerBottomItem->unk98;
         if ((char*)sizerBottomItem == vtbl_141b5a398) {
@@ -225,6 +225,6 @@ __int64 SearchPage::SetupBottomBarButtons() {
         str->StdStr::~StdStr();
     }
 
-    char* target = ((Struct_141611f30_unk58*)self_->unk58)->unk70;
+    char* target = ((Struct_141611f30_unk58*)self_->unk58)->mainSizer;
     return (*(__int64 (**)(char*))(*(char**)target + 0xb0))(target);
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_141249050_nbase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141249050_nbase {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short vertexIndex;  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_141249050_byteOff: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141249050_byteOff {
     unsigned char _pad_0[0x10];
-    float* unk10;  // 10
+    float* vertices;  // 10  src: GUESS (medium)
 };
 }
 extern "C" long long BSNavmeshMath_RaySphereIntersection(float* a1, float* a2, float* a3, float a4, float* a5, float* a6);
@@ -53,7 +53,7 @@ namespace {
 // Struct_141249050_path: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141249050_path {
     unsigned char _pad_0[0x8];
-    Struct_141249050_nodes* unk08;  // 08
+    Struct_141249050_nodes* vertexHandles;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -71,11 +71,11 @@ static_assert(sizeof(Struct_141249050_nodes_unk10) == 0x18, "Struct_141249050_no
 namespace {
 // Struct_141249050_nodes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141249050_nodes {
-    Struct_141249050_unk00* unk00;      // 00
-    unsigned short unk08;               // 08
+    Struct_141249050_unk00* navMesh;      // 00  src: GUESS (medium)
+    unsigned short vertexIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    Struct_141249050_nodes_unk10* unk10;  // 10
-    unsigned short unk18;                 // 18
+    Struct_141249050_nodes_unk10* nextNavMesh;  // 10  src: GUESS (medium)
+    unsigned short nextVertexIndex;                 // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_141249050_nodes) == 0x20, "Struct_141249050_nodes layout");
@@ -184,17 +184,17 @@ float* VelocityObstacle__Utilities::OffsetEdgeList(void* path__p, float offset, 
             0xC);
     }
 
-    Struct_141249050_nodes* nodes = path->unk08;
+    Struct_141249050_nodes* nodes = path->vertexHandles;
 
-    uint16_t idx0 = nodes->unk08;
-    float* verts0 = (float*)nodes->unk00->unk10;
+    uint16_t idx0 = nodes->vertexIndex;
+    float* verts0 = (float*)nodes->navMesh->unk10;
     Point3 curPt;
     curPt.x = verts0[3 * idx0];
     curPt.y = verts0[3 * idx0 + 1];
     curPt.z = verts0[3 * idx0 + 2];
 
-    uint16_t idx1 = nodes->unk18;
-    float* verts1 = (float*)nodes->unk10->unk10;
+    uint16_t idx1 = nodes->nextVertexIndex;
+    float* verts1 = (float*)nodes->nextNavMesh->unk10;
     float nextX = verts1[3 * idx1];
     float nextY = verts1[3 * idx1 + 1];
     float nextZ = verts1[3 * idx1 + 2];
@@ -242,9 +242,9 @@ float* VelocityObstacle__Utilities::OffsetEdgeList(void* path__p, float offset, 
             curPt.y = nextY;
             curPt.z = nextZ;
 
-            char* nbase = (char*)path->unk08;
-            uint16_t idx = ((Struct_141249050_nbase*)((char*)nbase + byteOff))->unk08;
-            float* verts = ((Struct_141249050_byteOff*)(*(char**)(nbase + byteOff)))->unk10;
+            char* nbase = (char*)path->vertexHandles;
+            uint16_t idx = ((Struct_141249050_nbase*)((char*)nbase + byteOff))->vertexIndex;
+            float* verts = ((Struct_141249050_byteOff*)(*(char**)(nbase + byteOff)))->vertices;
             nextX = verts[3 * idx];
             nextY = verts[3 * idx + 1];
             nextZ = verts[3 * idx + 2];

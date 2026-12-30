@@ -13,10 +13,10 @@ namespace {
 // Struct_140931500_data: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140931500_data {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float displayDuration;                        // 10  src: GUESS (medium)
+    float delay;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    float unk1C;  // 1C
+    float elapsedTime;  // 1C  src: GUESS (medium)
 };
 }
 namespace {
@@ -29,15 +29,15 @@ namespace {
 // Struct_140931500_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140931500_base {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    unsigned int unk1C;                 // 1C
+    int remainingCount;                          // 18  src: GUESS (medium)
+    unsigned int elapsedTime;                 // 1C  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140931500_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140931500_d {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140931500_d) == 0x10, "Struct_140931500_d layout");
 }
@@ -45,15 +45,15 @@ namespace {
 // Struct_140931500_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140931500_rec {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int remainingCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140931500_rec) == 0x1C, "Struct_140931500_rec layout");
 }
 namespace {
 // Struct_140931500_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140931500_arr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -133,8 +133,8 @@ void HelpMessageManager::UpdateTimedEntries() {
     for (;;) {
         char* data = (char*)this->activeArray.data;  // src: GUESS (medium)
         uint64_t off = (uint64_t)i << 5;  // byte offset of entry i; src: GUESS (high)
-        float t = *(float*)appTimer_2 + ((Struct_140931500_data*)((char*)data + off))->unk1C;  // src: GUESS (medium)
-        ((Struct_140931500_data*)((char*)data + off))->unk1C = t;
+        float t = *(float*)appTimer_2 + ((Struct_140931500_data*)((char*)data + off))->elapsedTime;  // src: GUESS (medium)
+        ((Struct_140931500_data*)((char*)data + off))->elapsedTime = t;
 
         unsigned size2 = this->completedEvents.size;  // src: GUESS (medium)
         unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
@@ -146,7 +146,7 @@ void HelpMessageManager::UpdateTimedEntries() {
             Struct_140931500_d* d = (Struct_140931500_d*)*(char**)&this->activeArray.data;  // src: GUESS (medium)
             if (this->activeArray.size == 1) {
                 if (d) {
-                    BSFixedString_Release((char**)&d->unk08);
+                    BSFixedString_Release((char**)&d->text);
                     BSFixedString_Release((char**)d);
                     this->activeArray.size = 0;
                 }
@@ -175,10 +175,10 @@ void HelpMessageManager::UpdateTimedEntries() {
                     }
                     if (push) {
                         Functor f = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};
-                        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->unk08, 8);  // src: GUESS (medium)
+                        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium)
                         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (idx != 0xFFFFFFFFu)
-                            ((uint64_t*)arr->unk00)[idx] = (uint64_t)this;
+                            ((uint64_t*)arr->entries)[idx] = (uint64_t)this;
                     }
                 } else {
                     unsigned sz = g->sinks.size;  // src: GUESS (medium)
@@ -203,22 +203,22 @@ void HelpMessageManager::UpdateTimedEntries() {
         } else {
             unsigned cur = this->currentMessageIndex;  // src: GUESS (medium)
             if (i == cur) {
-                if (t >= ((Struct_140931500_data*)((char*)data + off))->unk10 && cur < this->activeArray.size) {
+                if (t >= ((Struct_140931500_data*)((char*)data + off))->displayDuration && cur < this->activeArray.size) {
                     UIMessageQueue_CreateAndAddHUDMessage((const char**)InputEvent_QUserEvent_7eed0());
                     Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->activeArray.data)[(uint64_t)this->currentMessageIndex];  // src: GUESS (medium)
-                    if (rec->unk18 == 0)
+                    if (rec->remainingCount == 0)
                         BSTArray_AppendPointer_2e490((char*)&this->completedEvents, rec);
                     this->currentMessageIndex = 0xFFFFFFFFu;
                 }
-            } else if (t >= ((Struct_140931500_data*)((char*)data + off))->unk14 && i < this->activeArray.size) {
+            } else if (t >= ((Struct_140931500_data*)((char*)data + off))->delay && i < this->activeArray.size) {
                 char* base = (char*)this->activeArray.data;  // src: GUESS (medium)
                 UIMessageQueue_CreateAndAddHUDMessage((const char**)(base + off + 8));
-                ((Struct_140931500_base*)((char*)base + off))->unk18 -= 1;
-                ((Struct_140931500_base*)((char*)base + off))->unk1C = 0;
+                ((Struct_140931500_base*)((char*)base + off))->remainingCount -= 1;
+                ((Struct_140931500_base*)((char*)base + off))->elapsedTime = 0;
                 unsigned currentSlot = this->currentMessageIndex;  // src: GUESS (medium)
                 if (currentSlot < this->activeArray.size) {
                     Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->activeArray.data)[(uint64_t)currentSlot];  // src: GUESS (medium)
-                    if (rec->unk18 == 0)
+                    if (rec->remainingCount == 0)
                         BSTArray_AppendPointer_2e490((char*)&this->completedEvents, rec);
                 }
                 this->currentMessageIndex = i;

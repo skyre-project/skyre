@@ -19,20 +19,20 @@ namespace {
 struct Struct_1414810d0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
-    void* unk120;                       // 120
-    void* unk128;                       // 128
+    void* observable;                       // 120  src: GUESS (medium)
+    void* operationId;                       // 128  src: GUESS (low)
     unsigned char _pad_130[0x18];
     void* socket;                       // 148  src: GUESS (low)
     void* host;                       // 150  src: GUESS (low)
     void* port;                       // 158  src: GUESS (low)
     void* service;                       // 160  src: GUESS (low)
-    void* unk168;                       // 168
-    unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
+    void* flags;                       // 168  src: GUESS (low)
+    unsigned char receiveBuffer[0x10];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk180;                       // 180
-    void* unk188;                       // 188
-    Struct_1414810d0_unk190* unk190;    // 190
+    void* timeout;                       // 188  src: GUESS (medium)
+    Struct_1414810d0_unk190* callback;    // 190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414810d0_self) == 0x198, "Struct_1414810d0_self layout");
 }
@@ -55,21 +55,21 @@ extern "C" void* sub_1414810d0(Struct_1414810d0_self* self, void* socket /* src:
                                __m128i* bufferPtr /* src: GUESS (medium) */, void** timeoutRef /* src: GUESS (low) */, void* onDone /* src: GUESS (medium) */, void** objRef /* src: GUESS (low) */) {
     EhGuard g(((char*)self));
     bnet_StepsOperation_ctor(self);
-    bnet_Subscription_ctor(&self->unk120);
+    bnet_Subscription_ctor(&self->observable);
     self->unk00 = bnet_SecureSocket_ReceiveOp_vftable;
-    self->unk18 = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
-    self->unk120 = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;
+    self->jobCollectionVtable = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
+    self->observable = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;
     self->socket = socket;
     self->host = host;
     self->port = port;
     self->service = service;
-    self->unk168 = flags;
-    _mm_storeu_si128((__m128i*)&self->unk170, _mm_loadu_si128(bufferPtr));
+    self->flags = flags;
+    _mm_storeu_si128((__m128i*)&self->receiveBuffer, _mm_loadu_si128(bufferPtr));
     self->unk180 = 0;
-    self->unk188 = *timeoutRef;
-    ((void (*)(void*, void*))(*(void***)onDone)[3])(onDone, &self->unk190);
+    self->timeout = *timeoutRef;
+    ((void (*)(void*, void*))(*(void***)onDone)[3])(onDone, &self->callback);
     void* obj = *objRef;
     ((void (*)(void*))(*(void***)obj)[2])(obj);
-    self->unk190->unk78 = self->unk128;
+    self->callback->unk78 = self->operationId;
     return self;
 }

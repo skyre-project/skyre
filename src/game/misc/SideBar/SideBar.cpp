@@ -303,11 +303,11 @@ namespace {
 // Struct_1415fc930_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fc930_n {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x80];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char textFormat[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fc930_n) == 0xA0, "Struct_1415fc930_n layout");
 }
@@ -315,8 +315,8 @@ namespace {
 // Struct_1415fc930_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fc930_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fc930_vec) == 0x18, "Struct_1415fc930_vec layout");
 }
@@ -951,17 +951,17 @@ create:
     Vec2 textSize, o2;  // src: GUESS (medium) (outputs for the two lookups)
     float x, y;  // src: GUESS (medium) (resolved float parameters)
     if (n->useSecond) {
-        MeasureTextExtent(g_pGFxDrawTextManager, &textSize, cstr(n->name2), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, &textSize, cstr(n->name2), ((Struct_1415fc930_n*)n)->right - ((Struct_1415fc930_n*)n)->left, ((Struct_1415fc930_n*)n)->textFormat);
         x = textSize.x;
     } else {
-        MeasureTextExtent(g_pGFxDrawTextManager, &o2, cstr(n->name), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, &o2, cstr(n->name), ((Struct_1415fc930_n*)n)->right - ((Struct_1415fc930_n*)n)->left, ((Struct_1415fc930_n*)n)->textFormat);
         x = o2.x;
     }
     if (n->useSecond) {
-        MeasureTextExtent(g_pGFxDrawTextManager, &textSize, cstr(n->name2), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, &textSize, cstr(n->name2), ((Struct_1415fc930_n*)n)->right - ((Struct_1415fc930_n*)n)->left, ((Struct_1415fc930_n*)n)->textFormat);
         y = textSize.y;
     } else {
-        MeasureTextExtent(g_pGFxDrawTextManager, &o2, cstr(n->name), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
+        MeasureTextExtent(g_pGFxDrawTextManager, &o2, cstr(n->name), ((Struct_1415fc930_n*)n)->right - ((Struct_1415fc930_n*)n)->left, ((Struct_1415fc930_n*)n)->textFormat);
         y = o2.y;
     }
     struct {
@@ -979,10 +979,10 @@ create:
         n->mode = 1;
     }
     Holder* h = new Holder(n);  // src: GUESS (high) (holder wrapping new node)
-    void** end = (void**)vec->unk08;  // src: GUESS (medium) (vector end)
-    if ((void**)vec->unk10 == end) return std_vector_int64_Emplace_reallocate(vec, end, &h);
+    void** end = (void**)vec->end;  // src: GUESS (medium) (vector end)
+    if ((void**)vec->capacityEnd == end) return std_vector_int64_Emplace_reallocate(vec, end, &h);
     *end = h;
-    *(char**)&vec->unk08 += 8;
+    *(char**)&vec->end += 8;
     return (long long)h;
 found: {
     Holder* fh = begin[idx];  // src: GUESS (medium) (matched holder)

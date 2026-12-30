@@ -10,8 +10,8 @@ namespace {
 // Struct_141305df0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305df0_a1 {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    unsigned char unk28;                // 28
+    long long sendTime;                    // 20  src: GUESS (low)
+    unsigned char isSent;                // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_141305df0_a1) == 0x30, "Struct_141305df0_a1 layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_141305df0_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305df0_g {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* service;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305df0_g) == 0x1A78, "Struct_141305df0_g layout");
 }
@@ -30,8 +30,8 @@ namespace {
 // Struct_141305df0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305df0_v7 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* requestId;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
     void* waiterOwner;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
@@ -42,7 +42,7 @@ namespace {
 // Struct_141305df0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305df0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305df0_v9) == 0x18, "Struct_141305df0_v9 layout");
 }
@@ -132,34 +132,34 @@ extern "C" void** sub_141305df0(Struct_141305df0_a1* self /* src: GUESS (medium)
     bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(object);
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
-    self->unk20 = 0x3B9ACA00LL * (counter % freq) / freq + 0x3B9ACA00LL * (counter / freq);
+    self->sendTime = 0x3B9ACA00LL * (counter % freq) / freq + 0x3B9ACA00LL * (counter / freq);
     Struct_141305df0_g* g = (Struct_141305df0_g*)bnet_GetGlobalContext();
-    char* obj = g->unk1A70;
+    char* obj = g->service;
     if (obj && obj[0xb958] && !obj[0xb959]) {
         Holder h;
         Struct_141305df0_v7* sendProxy = (Struct_141305df0_v7*)sub_1412f69f0((long long)&h, (long long)self, &cb);
-        object[1] = sendProxy->unk08;
-        *(unsigned long long*)&sendProxy->unk08 = -1;
+        object[1] = sendProxy->requestId;
+        *(unsigned long long*)&sendProxy->requestId = -1;
         void** waiterSlot = object + 2;
         std_shared_ptr_dtor_84e80(waiterSlot);
         Struct_141305df0_v9* unk18 = (Struct_141305df0_v9*)sendProxy->waiterOwner;
         void* waiterOwner = unk18;
         if (unk18) {
-            bnet_CriticalSection_Lock(&unk18->unk10);
+            bnet_CriticalSection_Lock(&unk18->lock);
             waiterOwner = sendProxy->waiterOwner;
         }
         object[3] = waiterOwner;
-        void** unk10 = (void**)sendProxy->unk10;
+        void** unk10 = (void**)sendProxy->next;
         *waiterSlot = unk10;
         object[4] = sendProxy->unk20;
         if (unk10)
             unk10[2] = waiterSlot;
         sendProxy->unk20 = nullptr;
-        sendProxy->unk10 = nullptr;
+        sendProxy->next = nullptr;
         sendProxy->waiterOwner = nullptr;
         if (unk18)
-            bnet_CriticalSection_Unlock(&unk18->unk10);
+            bnet_CriticalSection_Unlock(&unk18->lock);
     }
-    self->unk28 = 1;
+    self->isSent = 1;
     return object;
 }

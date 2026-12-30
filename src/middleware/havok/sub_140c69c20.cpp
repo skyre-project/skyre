@@ -18,7 +18,7 @@ namespace {
 // Struct_140c69c20_unk70_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c69c20_unk70_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* forwardReferences;  // 08  src: GUESS (medium)
 };
 }
 
@@ -165,7 +165,7 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
             long long savedIndex = index;
             if ((int)index <= self->unk7C) {
                 int innerIndex = 0;
-                Struct_140c68b00* object = (Struct_140c68b00*)ARRAY_ELEMENT(Struct_140c69c20_unk70_el, self->unk70, (int)index)->unk08;
+                Struct_140c68b00* object = (Struct_140c68b00*)ARRAY_ELEMENT(Struct_140c69c20_unk70_el, self->unk70, (int)index)->forwardReferences;
                 if (object->unk08 > 0) {
                     do {
                         hkDataArray_Value_assign((char*)&((Struct_140c69c20_a0_el*)object->unk00)[innerIndex++], argPair);

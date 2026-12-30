@@ -7,7 +7,7 @@ namespace {
 // Struct_1404050e0_refTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404050e0_refTarget {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404050e0_refTarget) == 0x28, "Struct_1404050e0_refTarget layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_1404050e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404050e0_self {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1404050e0_self) == 0x128, "Struct_1404050e0_self layout");
@@ -74,9 +74,9 @@ struct Struct_1404050e0_leafObj {
     unsigned char _pad_8[0x10];
     int leafType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    Struct_1404050e0_unk20* unk20;  // 20
+    Struct_1404050e0_unk20* childShape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x30];
-    void* unk58;  // 58
+    void* child;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404050e0_leafObj) == 0x60, "Struct_1404050e0_leafObj layout");
 }
@@ -93,7 +93,7 @@ extern "C" void sub_1404050e0(Struct_1404050e0_self* self /* src: GUESS (high) *
         bhkRefObject* refObj = (bhkRefObject*)bhkCollisionObject_func(collisionObj);  // src: GUESS (medium)
         if (refObj) {
             Struct_1404050e0_refTarget* refTarget = (Struct_1404050e0_refTarget*)refObj->referencedObject;  // src: GUESS (low)
-            char* refBody = refTarget ? (char*)&refTarget->unk20 : 0;  // src: GUESS (low)
+            char* refBody = refTarget ? (char*)&refTarget->entries : 0;  // src: GUESS (low)
             if (refBody) {
                 Struct_1404050e0_firstEntry* firstEntry = (Struct_1404050e0_firstEntry*)*(char**)refBody;  // src: GUESS (low)
                 if (firstEntry) {
@@ -108,10 +108,10 @@ extern "C" void sub_1404050e0(Struct_1404050e0_self* self /* src: GUESS (high) *
                             if (leafType == 6) {
                                 *outA += (*(int (**)(void*))(leafObj->unk00)->unk58)(leafObj);
                             } else if (leafType == 0xA) {
-                                leafObj = (Struct_1404050e0_leafObj*)leafObj->unk58;
+                                leafObj = (Struct_1404050e0_leafObj*)leafObj->child;
                                 if (leafObj) {
                                 L15:
-                                    *outB += (*(int (**)(void*))(leafObj->unk20)->unk08)(&leafObj->unk20);
+                                    *outB += (*(int (**)(void*))(leafObj->childShape)->unk08)(&leafObj->childShape);
                                 }
                             }
                         }
@@ -121,9 +121,9 @@ extern "C" void sub_1404050e0(Struct_1404050e0_self* self /* src: GUESS (high) *
         }
     }
     // recurse into children only when the virtual check passes and the child count is nonzero
-    if ((*(int (**)(void*))(*(char**)self + 0x18))(self) && self->unk122) {
+    if ((*(int (**)(void*))(*(char**)self + 0x18))(self) && self->childCount) {
         do
-            sub_1404050e0((Struct_1404050e0_self*)(((char**)(self->unk118))[childIndex++]), outA, outB);
-        while (childIndex < self->unk122);
+            sub_1404050e0((Struct_1404050e0_self*)(((char**)(self->children))[childIndex++]), outA, outB);
+        while (childIndex < self->childCount);
     }
 }

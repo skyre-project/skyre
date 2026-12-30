@@ -8,7 +8,7 @@ namespace {
 // Struct_141361130_v7: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141361130_v7 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capacityEnd;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8C8];
 };
 static_assert(sizeof(Struct_141361130_v7) == 0x8D8, "Struct_141361130_v7 layout");
@@ -17,16 +17,16 @@ static_assert(sizeof(Struct_141361130_v7) == 0x8D8, "Struct_141361130_v7 layout"
 namespace {
 // Struct_141361130_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361130_a1 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    char* begin;                        // 00  src: GUESS (medium)
+    char* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
+    void* itemsBegin;                        // 18  src: GUESS (low)
+    void* itemsEnd;                        // 20  src: GUESS (low)
+    void* itemsCapacityEnd;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x30];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* entriesBegin;                        // 60  src: GUESS (low)
+    void* entriesEnd;                        // 68  src: GUESS (low)
+    void* entriesCapacityEnd;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141361130_a1) == 0x78, "Struct_141361130_a1 layout");
 }
@@ -42,23 +42,23 @@ __forceinline void rel(void* p) {
 }
 extern "C" void sub_141361130(Struct_141361130_a1* self) {
     try {
-        void* p = self->unk60;
+        void* p = self->entriesBegin;
         if (p) {
             rel(p);
-            self->unk60 = 0;
-            self->unk68 = 0;
-            self->unk70 = 0;
+            self->entriesBegin = 0;
+            self->entriesEnd = 0;
+            self->entriesCapacityEnd = 0;
         }
-        p = self->unk18;
+        p = self->itemsBegin;
         if (p) {
             rel(p);
-            self->unk18 = 0;
-            self->unk20 = 0;
-            self->unk28 = 0;
+            self->itemsBegin = 0;
+            self->itemsEnd = 0;
+            self->itemsCapacityEnd = 0;
         }
-        char* unk00 = self->unk00;
+        char* unk00 = self->begin;
         if (unk00) {
-            char* unk08 = self->unk08;
+            char* unk08 = self->end;
             if (unk00 != unk08) {
                 char* dstCursor = unk00 + 0xb0;
                 do {
@@ -68,7 +68,7 @@ extern "C" void sub_141361130(Struct_141361130_a1* self) {
                             rel(p);
                             *(void**)(dstCursor - 0x8) = 0;
                             *(void**)dstCursor = 0;
-                            ((Struct_141361130_v7*)dstCursor)->unk08 = 0;
+                            ((Struct_141361130_v7*)dstCursor)->capacityEnd = 0;
                         }
                         p = *(void**)(dstCursor - 0x50);
                         if (p) {
@@ -88,12 +88,12 @@ extern "C" void sub_141361130(Struct_141361130_a1* self) {
                     unk00 += 0x8d8;
                     dstCursor += 0x8d8;
                 } while (unk00 != unk08);
-                unk00 = self->unk00;
+                unk00 = self->begin;
             }
             rel(unk00);
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->begin = 0;
+            self->end = 0;
+            self->capacityEnd = 0;
         }
     } catch (...) {
         throw;

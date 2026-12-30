@@ -13,7 +13,7 @@ namespace {
 // Struct_140a6bf00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6bf00_entry {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char contentID[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6bf00_entry) == 0xD8, "Struct_140a6bf00_entry layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140a6bf00_entry) == 0xD8, "Struct_140a6bf00_entry la
 namespace {
 // Struct_140a6bf00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a6bf00_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char contentRecord[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x2A0];
 };
 static_assert(sizeof(Struct_140a6bf00_data_el) == 0x2A8, "Struct_140a6bf00_data_el layout");
@@ -40,7 +40,7 @@ namespace {
 // Struct_140a6bf00_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6bf00_target {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* name;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -51,10 +51,10 @@ static_assert(sizeof(Struct_140a6bf00_target) == 0x48, "Struct_140a6bf00_target 
 namespace {
 // Struct_140a6bf00_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6bf00_ctx {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long owner;           // 00  src: GUESS (low)
+    unsigned long long records;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int recordCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140a6bf00_ctx) == 0x20, "Struct_140a6bf00_ctx layout");
@@ -153,8 +153,8 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
         ArrayBase& arrBase = arr.base;
 
         // first pass: copy every ctx record into the local heap array
-        for (unsigned i = 0; i < ctx->unk18; ++i) {
-            Rec* srcRec = (Rec*)(ctx->unk08 + 0x28ULL * i);  // src: GUESS (medium)
+        for (unsigned i = 0; i < ctx->recordCount; ++i) {
+            Rec* srcRec = (Rec*)(ctx->records + 0x28ULL * i);  // src: GUESS (medium)
             IAllocatorFunctor allocFunc;  // src: GUESS (medium)
             allocFunc.vtbl = vtbl_1417e16e8;
             allocFunc.alloc = &arrAlloc;
@@ -170,9 +170,9 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
         unsigned entryIdx = 0;  // src: GUESS (medium)
         if (srcList->size) {
             do {
-                Struct_140a6bf00_entry* entry = (Struct_140a6bf00_entry*)((Struct_140a6bf00_data_el*)srcList->data)[entryIdx].unk00;  // src: GUESS (medium)
+                Struct_140a6bf00_entry* entry = (Struct_140a6bf00_entry*)((Struct_140a6bf00_data_el*)srcList->data)[entryIdx].contentRecord;  // src: GUESS (medium)
                 Rec temp;
-                CopyRec(&temp, (const Rec*)&entry->unkD0);
+                CopyRec(&temp, (const Rec*)&entry->contentID);
 
                 unsigned elemIdx = 0;  // src: GUESS (medium)
                 if (arrBase.size) {
@@ -226,16 +226,16 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
             uint64_t off = 0x28ULL * outIdx;
             Rec temp;
             CopyRec(&temp, (const Rec*)(arrAlloc.data + off));
-            sub_140a6d020(((Struct_140a6bf00_unk00*)ctx->unk00)->unk08, &temp);
+            sub_140a6d020(((Struct_140a6bf00_unk00*)ctx->owner)->unk08, &temp);
 
             CopyRec(&temp, (const Rec*)(arrAlloc.data + off));
-            uint64_t owner = ctx->unk00;  // src: GUESS (medium)
+            uint64_t owner = ctx->owner;  // src: GUESS (medium)
             Rec tmp1;
             Rec* key1 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp1, &temp);  // src: GUESS (medium)
             Struct_140a6bf00_target* target = (Struct_140a6bf00_target*)FindEntryByNameAndId(key1, (void*)(owner + 0x10));  // src: GUESS (medium)
             if (target) {
                 if (target->unk40) {
-                    target = (Struct_140a6bf00_target*)FindEntryByName_76ee0(*(char**)target->unk30, (NameArr*)(owner + 0x10));
+                    target = (Struct_140a6bf00_target*)FindEntryByName_76ee0(*(char**)target->name, (NameArr*)(owner + 0x10));
                 }
                 if (!target) {
                     Rec tmp2;
@@ -245,7 +245,7 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
             }
             BSPlatform_ContentId_dtor(&temp);
             if (target) {
-                RemoveInstalledContentEntry(target, (BSPlatformNamedEntryArray*)(ctx->unk00 + 0x10), 1);
+                RemoveInstalledContentEntry(target, (BSPlatformNamedEntryArray*)(ctx->owner + 0x10), 1);
             }
             ++outIdx;
         }
@@ -261,6 +261,6 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
             arrBase.size = 0;
         }
     }
-    sub_140a6b590((void*)ctx->unk00);
-    return sub_140a6b9c0((void*)ctx->unk00);
+    sub_140a6b590((void*)ctx->owner);
+    return sub_140a6b9c0((void*)ctx->owner);
 }

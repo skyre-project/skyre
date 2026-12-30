@@ -10,7 +10,7 @@ namespace {
 // Struct_14057f5d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057f5d0_prev {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14057f5d0_prev) == 0x10, "Struct_14057f5d0_prev layout");
@@ -20,15 +20,15 @@ namespace {
 // Struct_14057f5d0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14057f5d0_v10 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* bodyText;                        // 10  src: GUESS (medium)
+    unsigned short bodyLength;               // 18  src: GUESS (medium)
     unsigned short capacity;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    unsigned char buttonTexts[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int type;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* callback;                        // 40  src: GUESS (medium)
+    int priority;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_14057f5d0_v10) == 0x50, "Struct_14057f5d0_v10 layout");
@@ -93,27 +93,27 @@ extern "C" void sub_14057f5d0(char* menuBase /* src: GUESS (low) */, unsigned co
     // BSString::Set(messageObj + 0x10, "$CreateAcct_BNET_CANNOT_CONNECT", 31)
     const char* lit = "$CreateAcct_BNET_CANNOT_CONNECT";
     unsigned copyLimit = 0x1f;
-    char* old = (char*)messageObj->unk10;
+    char* old = (char*)messageObj->bodyText;
     unsigned short cap = messageObj->capacity;
     char* data = old;
     char* cur = old;
     unsigned copyCapacity = 0x20;
     if (cap < 0x20) {
         void* p = mmAlloc(0x20);
-        messageObj->unk10 = p;
+        messageObj->bodyText = p;
         unsigned nc = p ? 0x20 : 0;
         messageObj->capacity = nc;
         cap = nc;
         if (nc < 0x20)
             copyCapacity = nc;
-        data = (char*)messageObj->unk10;
+        data = (char*)messageObj->bodyText;
         cur = data;
         if (copyCapacity <= 0x1f)
             copyLimit = copyCapacity - 1;
     }
     if (data) {
         if (!cap) {
-            messageObj->unk18 = 0;
+            messageObj->bodyLength = 0;
         } else {
             bool same = data == lit;
             if (data > lit && data <= lit + copyLimit) {
@@ -122,18 +122,18 @@ extern "C" void sub_14057f5d0(char* menuBase /* src: GUESS (low) */, unsigned co
                 if (!same)
                     crt_memcpy_s_0c240(data, cap, lit, copyLimit);
             }
-            *(char*)((char*)messageObj->unk10 + copyLimit) = 0;
+            *(char*)((char*)messageObj->bodyText + copyLimit) = 0;
             unsigned short l = 0xffff;
             if (copyLimit <= 0xffff)
                 l = copyLimit;
-            messageObj->unk18 = l;
-            cur = (char*)messageObj->unk10;
+            messageObj->bodyLength = l;
+            cur = (char*)messageObj->bodyText;
         }
         if (old != cur && old)
             mmFree(old);
     }
-    messageObj->unk38 = 0x19;
-    BSTArray_AppendStringSlot(&messageObj->unk20, "$CONTINUE");
+    messageObj->type = 0x19;
+    BSTArray_AppendStringSlot(&messageObj->buttonTexts, "$CONTINUE");
     MarketplaceMenu__errorCallback* cb = (MarketplaceMenu__errorCallback*)mmAlloc(0x10);
     if (cb) {
         cb->_refCount = 0;
@@ -141,15 +141,15 @@ extern "C" void sub_14057f5d0(char* menuBase /* src: GUESS (low) */, unsigned co
     } else {
         cb = 0;
     }
-    Struct_14057f5d0_prev* prev = (Struct_14057f5d0_prev*)messageObj->unk40;
+    Struct_14057f5d0_prev* prev = (Struct_14057f5d0_prev*)messageObj->callback;
     if ((long long*)cb != (long long*)prev) {
         if (cb)
             _InterlockedIncrement((volatile long*)&cb->_refCount);
-        messageObj->unk40 = cb;
-        if (prev && _InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+        messageObj->callback = cb;
+        if (prev && _InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
             (*(void (**)(void*, int))prev->unk00)(prev, 1);
     }
-    messageObj->unk48 = 0xa;
+    messageObj->priority = 0xa;
     MessageBoxMenu_QueueMessage(messageObj);
     menuBase[0x48] = 1;
 }

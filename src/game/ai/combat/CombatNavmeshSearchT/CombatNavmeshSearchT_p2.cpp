@@ -47,9 +47,9 @@ static_assert(sizeof(Struct_14088a3e0_curNode) == 0x10, "Struct_14088a3e0_curNod
 namespace {
 // Struct_1408e7dd0_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e7dd0_curNode {
-    float unk00;  // 00
+    float costFromStart;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e7dd0_curNode) == 0x10, "Struct_1408e7dd0_curNode layout");
 }
@@ -160,7 +160,7 @@ struct Struct_1408e7dd0_adjMesh {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    char* unk28;  // 28
+    char* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e7dd0_adjMesh) == 0x30, "Struct_1408e7dd0_adjMesh layout");
 }
@@ -1423,7 +1423,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
             Struct_1408e7dd0_adjMesh* adjMesh = (Struct_1408e7dd0_adjMesh*)adjInfo.mesh;
             uint16_t adjTri = adjInfo.tri;
             if (prevMesh != (char*)adjMesh || (uint16_t)prevTri != adjTri) {
-                uint16_t* triPtr = (uint16_t*)(adjMesh->unk28 + 0x10ULL * adjTri);
+                uint16_t* triPtr = (uint16_t*)(adjMesh->triangles + 0x10ULL * adjTri);
                 float* verts = (float*)adjMesh->verts;
                 size_t firstVertex = 3ULL * triPtr[0];
                 size_t secondVertex = 3ULL * triPtr[1];
@@ -1534,9 +1534,9 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
         Struct_1408e7dd0_curNode* curNode = (Struct_1408e7dd0_curNode*)srcNode;
         do {
             NeighborEntry_1408e7dd0* entry = (NeighborEntry_1408e7dd0*)(arr.data)[idx].unk00;
-            float cost = CombatPathingSearchPolicyStandard_CalculateCost(&((Struct_14088a3e0_this*)this)->searchPolicy, (char*)&curNode->unk08, (char*)entry);
+            float cost = CombatPathingSearchPolicyStandard_CalculateCost(&((Struct_14088a3e0_this*)this)->searchPolicy, (char*)&curNode->location, (char*)entry);
             if (cost < maxFloat) {
-                float totalCost = cost + curNode->unk00;
+                float totalCost = cost + curNode->costFromStart;
                 uint32_t meshId = (*(uint32_t(__fastcall**)(char*))(*(void***)entry->mesh + 1))(entry->mesh);
                 uint64_t key = (meshId << 16) | entry->tri;
                 long long keyLocal = key;

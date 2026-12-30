@@ -86,8 +86,8 @@ struct Opaque_140554650_items;
 namespace {
 // Struct_140554520_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140554520_lockGuard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140554520_lockGuard) == 0x8, "Struct_140554520_lockGuard layout");
 }
@@ -142,12 +142,12 @@ namespace {
 // Struct_140554520_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140554520_container {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0xC];
     unsigned int index;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
@@ -483,8 +483,8 @@ struct Opaque_140555030_entries;
 namespace {
 // Struct_140555030_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555030_spinLock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140555030_spinLock) == 0x8, "Struct_140555030_spinLock layout");
 }
@@ -492,12 +492,12 @@ namespace {
 // Struct_140555030_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140555030_obj {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0xC];
     unsigned int index;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
@@ -831,11 +831,11 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
         int* tlsState = (int*)&tlsArray[(g_tls_index)]->allocTag;  // src: GUESS (medium)
         int prevTlsState = *tlsState;  // src: GUESS (medium)
         *tlsState = 0x3A;
-        BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, &container->unkA0);
+        BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, &container->lock);
         unsigned index = container->index;  // src: GUESS (medium)
-        if (index < container->unk50) {
+        if (index < container->graphCount) {
             // A negative flag at +0x40 means the items are stored inline at +0x48.
-            Opaque_140554520_items* items = (Opaque_140554520_items*)(container->unk40 >= 0 ? (char*)container->unk48 : (char*)&container->unk48);  // src: GUESS (low)
+            Opaque_140554520_items* items = (Opaque_140554520_items*)(container->graphCapacity >= 0 ? (char*)container->graphs : (char*)&container->graphs);  // src: GUESS (low)
             BShkbAnimationGraph* item = (BShkbAnimationGraph*)(((void**)items)[index]);  // src: GUESS (medium)
             if (item)
                 found = item->GetGraphVariableInt(key, out);
@@ -843,13 +843,13 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
         Struct_140554520_lockGuard* guardNode = lockGuard;  // src: GUESS (medium)
         if (guardNode) {
             _mm_lfence();
-            if (guardNode->unk00 == GetCurrentThreadId()) {
-                if (guardNode->unk04 == 1) {
-                    guardNode->unk00 = 0;
+            if (guardNode->ownerThread == GetCurrentThreadId()) {
+                if (guardNode->lockCount == 1) {
+                    guardNode->ownerThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&guardNode->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&guardNode->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&guardNode->unk04);
+                    _InterlockedDecrement((volatile long*)&guardNode->lockCount);
                 }
             }
         }
@@ -874,10 +874,10 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key 
         int savedTag = *tlsSlot;  // src: GUESS (medium) restored before return
         // tag the TLS slot while the item is visited; restored before return
         *tlsSlot = 0x3A;
-        BSAutoLock_BSSpinLock_ctor((void**)&guard, &container->unkA0);
+        BSAutoLock_BSSpinLock_ctor((void**)&guard, &container->lock);
         unsigned index = container->index;  // src: GUESS (medium)
-        if (index < container->unk50) {
-            Opaque_140554650_items* items = (Opaque_140554650_items*)(container->unk40 >= 0 ? (char*)container->unk48 : (char*)&container->unk48);  // src: GUESS (low)
+        if (index < container->graphCount) {
+            Opaque_140554650_items* items = (Opaque_140554650_items*)(container->graphCapacity >= 0 ? (char*)container->graphs : (char*)&container->graphs);  // src: GUESS (low)
             BShkbAnimationGraph* item = (BShkbAnimationGraph*)(((void**)items)[index]);  // src: GUESS (medium)
             if (item)
                 found = BShkbAnimationGraph_GetGraphVariableFloat(item, key, out);
@@ -886,13 +886,13 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key 
         // release the lock record taken by sub_140199fa0 if this thread owns it
         if (guardPtr) {
             _mm_lfence();
-            if (guardPtr->unk00 == GetCurrentThreadId()) {
-                if (guardPtr->unk04 == 1) {
-                    guardPtr->unk00 = 0;
+            if (guardPtr->ownerThread == GetCurrentThreadId()) {
+                if (guardPtr->lockCount == 1) {
+                    guardPtr->ownerThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&guardPtr->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&guardPtr->unk04);
+                    _InterlockedDecrement((volatile long*)&guardPtr->lockCount);
                 }
             }
         }
@@ -935,13 +935,13 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
         Struct_140554520_lockGuard* lockOwner = (Struct_140554520_lockGuard*)autoLock[0];  // src: GUESS (medium)
         if (lockOwner) {
             _mm_lfence();
-            if (lockOwner->unk00 == GetCurrentThreadId()) {
-                if (lockOwner->unk04 == 1) {
-                    lockOwner->unk00 = 0;
+            if (lockOwner->ownerThread == GetCurrentThreadId()) {
+                if (lockOwner->lockCount == 1) {
+                    lockOwner->ownerThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                    _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
                 }
             }
         }
@@ -1173,10 +1173,10 @@ bool IAnimationGraphManagerHolder::GetGraphVariableInt(Struct_140bca010* key /* 
         unsigned savedTls = *tlsSlot;  // src: GUESS (medium)
         *tlsSlot = 0x3A;
         void* lockGuard[1];  // src: GUESS (medium)
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(lockGuard, &obj->unkA0);
+        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(lockGuard, &obj->lock);
         unsigned index = obj->index;  // src: GUESS (medium)
-        if (index < obj->unk50) {
-            Opaque_140555030_entries* entries = (Opaque_140555030_entries*)((obj->unk40 >= 0) ? (char*)obj->unk48 : (char*)&obj->unk48);  // src: GUESS (medium)
+        if (index < obj->graphCount) {
+            Opaque_140555030_entries* entries = (Opaque_140555030_entries*)((obj->graphCapacity >= 0) ? (char*)obj->graphs : (char*)&obj->graphs);  // src: GUESS (medium)
             BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)entries)[index]);  // src: GUESS (medium)
             if (entry)
                 result = entry->GetGraphVariableInt((long long*)key, out);
@@ -1185,13 +1185,13 @@ bool IAnimationGraphManagerHolder::GetGraphVariableInt(Struct_140bca010* key /* 
         Struct_140555030_spinLock* spinLock = (Struct_140555030_spinLock*)lockGuard[0];  // src: GUESS (medium)
         if (spinLock) {
             _mm_lfence();
-            if (spinLock->unk00 == GetCurrentThreadId()) {
-                if (spinLock->unk04 == 1) {
-                    spinLock->unk00 = 0;
+            if (spinLock->ownerThread == GetCurrentThreadId()) {
+                if (spinLock->lockCount == 1) {
+                    spinLock->ownerThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&spinLock->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&spinLock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&spinLock->unk04);
+                    _InterlockedDecrement((volatile long*)&spinLock->lockCount);
                 }
             }
         }

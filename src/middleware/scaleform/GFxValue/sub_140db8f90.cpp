@@ -11,8 +11,8 @@ namespace {
 // Struct_140db8f90_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db8f90_v11 {
     unsigned char _pad_0[0x70];
-    long long unk70;                    // 70
-    unsigned int unk78;                 // 78
+    long long elements;                    // 70  src: GUESS (medium)
+    unsigned int elementCount;                 // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140db8f90_v11) == 0x80, "Struct_140db8f90_v11 layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_140db8f90_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db8f90_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db8f90_v17) == 0x14, "Struct_140db8f90_v17 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140db8f90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db8f90_v18 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db8f90_v18) == 0xC, "Struct_140db8f90_v18 layout");
 }
@@ -40,11 +40,11 @@ namespace {
 // Struct_140db8f90_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db8f90_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    long long unk20;  // 20
+    long long objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x50];
-    int unk78;  // 78
+    int elementCount;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140db8f90_v9) == 0x80, "Struct_140db8f90_v9 layout");
@@ -90,18 +90,18 @@ extern "C" char sub_140db8f90(GASEnvironment* environment, GASEnvironment* pthis
         Struct_140db8f90_v9* foundListeners = (Struct_140db8f90_v9*)GASValue_ToObject(&var, environment);
         Struct_140db8f90_v9* listenerArray = foundListeners;
         if (foundListeners) {
-            if ((*(unsigned (**)(long long))(foundListeners->unk20 + 0x10))((long long)&foundListeners->unk20) == 7) {
-                listenerArray->unk10 = (listenerArray->unk10 + 1) & 0x8FFFFFFF;
-                if (listenerArray->unk78 > 0) {
+            if ((*(unsigned (**)(long long))(foundListeners->objectInterface + 0x10))((long long)&foundListeners->objectInterface) == 7) {
+                listenerArray->refCount = (listenerArray->refCount + 1) & 0x8FFFFFFF;
+                if (listenerArray->elementCount > 0) {
                     long long heap = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->pHeap;
                     long long mem = (*(long long (**)(long long, long long, long long))(*(long long*)heap + 0x50))(heap, 0x98, 0);
                     Struct_140db8f90_v11* object = (Struct_140db8f90_v11*)(mem ? GASArrayObject_ctor_6aaf0(mem, environment) : 0);
                     GASArrayObject_MakeDeepCopyFrom((long long)object, *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->pHeap, (long long)listenerArray);
                     unsigned index = 0;
-                    if (object->unk78) {
-                        unsigned unk78 = object->unk78;
+                    if (object->elementCount) {
+                        unsigned unk78 = object->elementCount;
                         do {
-                            long long arr = object->unk70;
+                            long long arr = object->elements;
                             char* listenerSlot = ((char**)arr)[(int)index];
                             if (listenerSlot) {
                                 long long* listenerInterface = (long long*)GASValue_ToObjectInterface((long long)listenerSlot, environment);
@@ -111,11 +111,11 @@ extern "C" char sub_140db8f90(GASEnvironment* environment, GASEnvironment* pthis
                                     if (*listenerSlot == 7) {
                                         listenerCharacter = (Struct_140db8f90_v18*)GASValue_ToASCharacter((long long)listenerSlot, environment);
                                         if (listenerCharacter)
-                                            ++listenerCharacter->unk08;
+                                            ++listenerCharacter->refCount;
                                     } else {
                                         listenerFunction = (Struct_140db8f90_v17*)GASValue_ToObject(listenerSlot, environment);
                                         if (listenerFunction)
-                                            listenerFunction->unk10 = (listenerFunction->unk10 + 1) & 0x8FFFFFFF;
+                                            listenerFunction->refCount = (listenerFunction->refCount + 1) & 0x8FFFFFFF;
                                     }
                                     Var callbackSlot;
                                     callbackSlot.b[0] = 0;

@@ -17,7 +17,7 @@ namespace {
 // Struct_141435330_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141435330_a3 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char hasLanguage[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141435330_a3) == 0x8, "Struct_141435330_a3 layout");
 }
@@ -26,13 +26,13 @@ namespace {
 // Struct_141435330_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141435330_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int platform;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* token;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* tokenOwner;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineToken[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141435330_a2) == 0x38, "Struct_141435330_a2 layout");
 }
@@ -55,18 +55,18 @@ extern "C" void* sub_141435330(Struct_141435330_a1* self, Struct_141435330_a2* o
     self->unk00 = DAT_141b161c8;
     bnet_Request_AddMaskedField_d4330((long long)self, str_token);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    void* platformName = GetPlatformName_18980(object->unk08);
+    void* platformName = GetPlatformName_18980(object->platform);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
-    void* unk10 = object->unk10;
-    if (object->unk20 == unk10)
-        unk10 = &object->unk30;
+    void* unk10 = object->token;
+    if (object->tokenOwner == unk10)
+        unk10 = &object->inlineToken;
     JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
-    if (*((char*)rec->unk04)) {
+    if (*((char*)rec->hasLanguage)) {
         void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(*(unsigned*)rec);
         JsonWriter_WriteTextMember(&self->unk21FB8, str_language, languageName);
     }
     JsonWriter_EndObject((Q*)&self->unk21FB8);
-    if (*((char*)rec->unk04))
-        *((char*)rec->unk04) = 0;
+    if (*((char*)rec->hasLanguage))
+        *((char*)rec->hasLanguage) = 0;
     return self;
 }

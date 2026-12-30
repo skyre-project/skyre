@@ -21,11 +21,11 @@ namespace {
 // Struct_140aed200_p1: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140aed200_p1 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldDataOffset;  // 14  src: GUESS (low)
     unsigned char _pad_16[0xE];
-    short unk24;  // 24
+    short motionDataOffset;  // 24  src: GUESS (low)
     unsigned char _pad_26[0x16];
-    unsigned char unk3C;  // 3C
+    unsigned char poseFlags;  // 3C  src: GUESS (low)
 };
 }
 
@@ -33,11 +33,11 @@ namespace {
 // Struct_140aed200_p2: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140aed200_p2 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldDataOffset;  // 14  src: GUESS (low)
     unsigned char _pad_16[0xE];
-    short unk24;  // 24
+    short motionDataOffset;  // 24  src: GUESS (low)
     unsigned char _pad_26[0x16];
-    unsigned char unk3C;  // 3C
+    unsigned char poseFlags;  // 3C  src: GUESS (low)
 };
 }
 
@@ -45,14 +45,14 @@ namespace {
 // Struct_140aed200_p4: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140aed200_p4 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int worldWeight;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
-    unsigned int unk28;  // 28
+    unsigned int motionWeight;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0xC];
-    unsigned int unk38;                 // 38
-    unsigned char unk3C;                // 3C
+    unsigned int poseWeight;                 // 38  src: GUESS (medium)
+    unsigned char poseFlags;                // 3C  src: GUESS (low)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_140aed200_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aed200_a {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseDataOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aed200_a) == 0x36, "Struct_140aed200_a layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140aed200_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aed200_b {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseDataOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aed200_b) == 0x36, "Struct_140aed200_b layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140aed200_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aed200_o {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseDataOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aed200_o) == 0x36, "Struct_140aed200_o layout");
 }
@@ -87,14 +87,14 @@ namespace {
 // Struct_140aed200_h4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aed200_h4 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short worldDataOffset;  // 14  src: GUESS (low)
     unsigned char _pad_16[0xE];
-    short unk24;  // 24
+    short motionDataOffset;  // 24  src: GUESS (low)
     unsigned char _pad_26[0xC];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short boneCount;                        // 32  src: GUESS (medium)
+    short poseDataOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140aed200_h4) == 0x38, "Struct_140aed200_h4 layout");
@@ -219,19 +219,19 @@ __forceinline void tlsFree(unsigned u, char* p) {
 
 extern "C" void sub_140aed200(long long* pose /* src: GUESS (medium) */, long long* bPose /* src: GUESS (medium) */, float t, long long* outPose /* src: GUESS (medium) */) {
     Struct_140aed200_h4* h4 = (Struct_140aed200_h4*)*outPose;
-    int n = (h4->unk04 < 3) ? 0 : (int)h4->unk32;
+    int n = (h4->trackCount < 3) ? 0 : (int)h4->boneCount;
     float w0 = 1.0f - t;
     __m128 w0v = bc0(_mm_set_ss(w0));
     __m128 w1v = bc0(_mm_set_ss(t));
 
-    blendQs((char*)h4 + h4->unk14, (char*)*pose + ((Struct_140aed200_p1*)(*pose))->unk14, (char*)*bPose + ((Struct_140aed200_p2*)(*bPose))->unk14,
+    blendQs((char*)h4 + h4->worldDataOffset, (char*)*pose + ((Struct_140aed200_p1*)(*pose))->worldDataOffset, (char*)*bPose + ((Struct_140aed200_p2*)(*bPose))->worldDataOffset,
             w0v, w1v);
 
     h4 = (Struct_140aed200_h4*)*outPose;
-    if (1 < h4->unk04) {
-        blendQs((char*)h4 + h4->unk24, (char*)*pose + ((Struct_140aed200_p1*)(*pose))->unk24, (char*)*bPose + ((Struct_140aed200_p2*)(*bPose))->unk24,
+    if (1 < h4->trackCount) {
+        blendQs((char*)h4 + h4->motionDataOffset, (char*)*pose + ((Struct_140aed200_p1*)(*pose))->motionDataOffset, (char*)*bPose + ((Struct_140aed200_p2*)(*bPose))->motionDataOffset,
                 w0v, w1v);
-        *(unsigned*)&((Struct_140aed200_p4*)(*outPose))->unk28 = 0x3f800000;
+        *(unsigned*)&((Struct_140aed200_p4*)(*outPose))->motionWeight = 0x3f800000;
     }
 
     if (0 < n) {
@@ -241,9 +241,9 @@ extern "C" void sub_140aed200(long long* pose /* src: GUESS (medium) */, long lo
         Struct_140aed200_a* a = (Struct_140aed200_a*)*pose;
         unsigned words = (unsigned)(n + 0x20) >> 5;
         long long off = (long long)n * 0x30;
-        char* outTr = (char*)o + o->unk34;
-        char* aTr = (char*)a + a->unk34;
-        char* bTr = (char*)b + b->unk34;
+        char* outTr = (char*)o + o->poseDataOffset;
+        char* aTr = (char*)a + a->poseDataOffset;
+        char* bTr = (char*)b + b->poseDataOffset;
         BitField outBits, bBits, aBits;
         outBits.data = outTr + off;
         outBits.size = words;
@@ -258,13 +258,13 @@ extern "C" void sub_140aed200(long long* pose /* src: GUESS (medium) */, long lo
         aBits.cap = words | 0x80000000;
         aBits.numBits = nb;
         hkbGeneratorOutput_BlendTransformTrack(aTr, &aBits, bTr, &bBits, n, t, outTr, &outBits);
-        *(unsigned*)&((Struct_140aed200_p4*)(*outPose))->unk38 = 0x3f800000;
-        if ((((Struct_140aed200_p1*)(*pose))->unk3C & 1) != 0 && (((Struct_140aed200_p2*)(*bPose))->unk3C & 1) != 0)
-            *(unsigned char*)((char*)*outPose + 0x3c) = ((Struct_140aed200_p4*)(*outPose))->unk3C | 1;
+        *(unsigned*)&((Struct_140aed200_p4*)(*outPose))->poseWeight = 0x3f800000;
+        if ((((Struct_140aed200_p1*)(*pose))->poseFlags & 1) != 0 && (((Struct_140aed200_p2*)(*bPose))->poseFlags & 1) != 0)
+            *(unsigned char*)((char*)*outPose + 0x3c) = ((Struct_140aed200_p4*)(*outPose))->poseFlags | 1;
         // the three bit-field buffers carry the static-storage flag (bit 31): nothing to release
     }
 
-    unsigned cnt = ((Struct_140aed200_p4*)(*outPose))->unk04;
+    unsigned cnt = ((Struct_140aed200_p4*)(*outPose))->trackCount;
     unsigned u = (cnt * 4 + 0x7f) & 0xffffff80;
     unsigned* arr = (unsigned*)tlsAlloc(u, 0);
     if ((int)(cnt - 1) >= 0) {
@@ -278,7 +278,7 @@ extern "C" void sub_140aed200(long long* pose /* src: GUESS (medium) */, long lo
     hkbGeneratorOutputUtils_blendInTracks(pose, w0, outPose, arr, buf);
     hkbGeneratorOutputUtils_blendInTracks(bPose, t, outPose, arr, buf);
     hkbGeneratorOutput_NormalizeByWeights((const float*)arr, (const float*)buf, (char**)outPose);
-    *(unsigned*)&((Struct_140aed200_p4*)(*outPose))->unk18 = 0x3f800000;
+    *(unsigned*)&((Struct_140aed200_p4*)(*outPose))->worldWeight = 0x3f800000;
     tlsFree(u2, buf);
     tlsFree(u, (char*)arr);
 }

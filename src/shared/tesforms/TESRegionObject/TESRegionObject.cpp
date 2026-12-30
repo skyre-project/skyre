@@ -21,15 +21,15 @@ namespace {
 // Struct_140257730_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140257730_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
-    unsigned char unk0A;                // 0A
-    unsigned char unk0B;                // 0B
-    unsigned short unk0C;               // 0C
-    unsigned short unk0E;               // 0E
-    unsigned short unk10;               // 10
+    unsigned char density;                // 08  src: GUESS (medium)
+    unsigned char cluster;                // 09  src: GUESS (medium)
+    unsigned char minSlopeDegrees;                // 0A  src: GUESS (medium)
+    unsigned char maxSlopeDegrees;                // 0B  src: GUESS (medium)
+    unsigned short parentRadius;               // 0C  src: GUESS (low)
+    unsigned short generateNearRadius;               // 0E  src: GUESS (low)
+    unsigned short heightLimit;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x2];
-    int unk14;  // 14
+    int heightMode;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140257730_record) == 0x18, "Struct_140257730_record layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_140257730_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140257730_parent {
     unsigned char _pad_0[0x15];
-    unsigned char unk15;                // 15
-    unsigned char unk16;                // 16
+    unsigned char minSlopeDegrees;                // 15  src: GUESS (medium)
+    unsigned char maxSlopeDegrees;                // 16  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140257730_parent) == 0x17, "Struct_140257730_parent layout");
 }
@@ -48,23 +48,23 @@ namespace {
 // Struct_140257960_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140257960_src {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
-    unsigned char unk0D;                // 0D
-    unsigned char unk0E;                // 0E
-    unsigned char unk0F;                // 0F
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
-    unsigned short unk2C;               // 2C
+    unsigned int density;                 // 08  src: GUESS (medium)
+    unsigned char cluster;                // 0C  src: GUESS (medium)
+    unsigned char minSlopeDegrees;                // 0D  src: GUESS (medium)
+    unsigned char maxSlopeDegrees;                // 0E  src: GUESS (medium)
+    unsigned char objectFlags;                // 0F  src: GUESS (medium)
+    unsigned short parentRadius;               // 10  src: GUESS (low)
+    unsigned short generateNearRadius;               // 12  src: GUESS (low)
+    unsigned int minimumZ;                 // 14  src: GUESS (medium)
+    unsigned int maximumZ;                 // 18  src: GUESS (medium)
+    unsigned int sinkBase;                 // 1C  src: GUESS (medium)
+    unsigned int sinkVariance;                 // 20  src: GUESS (medium)
+    unsigned int scaleVariance;                 // 24  src: GUESS (medium)
+    unsigned short angleVarianceX;               // 28  src: GUESS (low)
+    unsigned short angleVarianceY;               // 2A  src: GUESS (low)
+    unsigned short angleVarianceZ;               // 2C  src: GUESS (low)
     unsigned char _pad_2E[0x2];
-    unsigned int unk30;  // 30
+    unsigned int vertexColor;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140257960_src) == 0x34, "Struct_140257960_src layout");
 }
@@ -410,15 +410,15 @@ TESRegionObject* TESRegionObject::Construct_140257730(char* parent /* src: GUESS
         formID = *(unsigned*)record;
     }
     this->form = TESForm_GetFormByNumericID(formID);  // src: GUESS (low)
-    this->data.density = ((Struct_140257730_record*)record)->unk08;
-    this->data.cluster = ((Struct_140257730_record*)record)->unk09;
-    this->data.minSlopeDegrees = ((Struct_140257730_record*)record)->unk0A;
-    this->data.maxSlopeDegrees = ((Struct_140257730_record*)record)->unk0B;
-    this->data.parentRadius = ((Struct_140257730_record*)record)->unk0C;
-    this->data.generateNearRadius = ((Struct_140257730_record*)record)->unk0E;
-    float scale = fabsf(((Struct_140257730_record*)record)->unk10);  // src: GUESS (low)
+    this->data.density = ((Struct_140257730_record*)record)->density;
+    this->data.cluster = ((Struct_140257730_record*)record)->cluster;
+    this->data.minSlopeDegrees = ((Struct_140257730_record*)record)->minSlopeDegrees;
+    this->data.maxSlopeDegrees = ((Struct_140257730_record*)record)->maxSlopeDegrees;
+    this->data.parentRadius = ((Struct_140257730_record*)record)->parentRadius;
+    this->data.generateNearRadius = ((Struct_140257730_record*)record)->generateNearRadius;
+    float scale = fabsf(((Struct_140257730_record*)record)->heightLimit);  // src: GUESS (low)
     float negScale = -scale;  // src: GUESS (low)
-    switch (((Struct_140257730_record*)record)->unk14) {
+    switch (((Struct_140257730_record*)record)->heightMode) {
     case 0:
         this->data.minimumZ = scale;
         goto L15;
@@ -468,10 +468,10 @@ L16:
     this->parent = (TESRegionObject*)parent;
     Struct_140257590_link* cur = (Struct_140257590_link*)(list ? (char*)&list->unk08 : 0);  // src: GUESS (medium)
     if (parent) {
-        unsigned char parentMax = ((Struct_140257730_parent*)parent)->unk15;  // src: GUESS (low)
+        unsigned char parentMax = ((Struct_140257730_parent*)parent)->minSlopeDegrees;  // src: GUESS (low)
         if (this->data.minSlopeDegrees < parentMax)
             this->data.minSlopeDegrees = parentMax;
-        unsigned char parentMin = ((Struct_140257730_parent*)parent)->unk16;  // src: GUESS (low)
+        unsigned char parentMin = ((Struct_140257730_parent*)parent)->maxSlopeDegrees;  // src: GUESS (low)
         if (this->data.maxSlopeDegrees > parentMin)
             this->data.maxSlopeDegrees = parentMin;
     }
@@ -510,22 +510,22 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
     }
 
     this->form = TESForm_GetFormByNumericID(formID);  // src: GUESS (low)
-    *(unsigned*)&this->data.density = ((Struct_140257960_src*)src)->unk08;
-    this->data.cluster = ((Struct_140257960_src*)src)->unk0C;
-    this->data.minSlopeDegrees = ((Struct_140257960_src*)src)->unk0D;
-    this->data.maxSlopeDegrees = ((Struct_140257960_src*)src)->unk0E;
-    this->data.objectFlags = ((Struct_140257960_src*)src)->unk0F;
-    this->data.parentRadius = ((Struct_140257960_src*)src)->unk10;
-    this->data.generateNearRadius = ((Struct_140257960_src*)src)->unk12;
-    *(unsigned int*)&this->data.minimumZ = ((Struct_140257960_src*)src)->unk14;
-    *(unsigned int*)&this->data.maximumZ = ((Struct_140257960_src*)src)->unk18;
-    *(unsigned int*)&this->data.sinkBase = ((Struct_140257960_src*)src)->unk1C;
-    *(unsigned int*)&this->data.sinkVariance = ((Struct_140257960_src*)src)->unk20;
-    *(unsigned int*)&this->data.scaleVariance = ((Struct_140257960_src*)src)->unk24;
-    this->data.vertexColor = ((Struct_140257960_src*)src)->unk30;
-    this->data.xAngleVariance = ((Struct_140257960_src*)src)->unk28;
-    this->data.yAngleVariance = ((Struct_140257960_src*)src)->unk2A;
-    this->data.zAngleVariance = ((Struct_140257960_src*)src)->unk2C;
+    *(unsigned*)&this->data.density = ((Struct_140257960_src*)src)->density;
+    this->data.cluster = ((Struct_140257960_src*)src)->cluster;
+    this->data.minSlopeDegrees = ((Struct_140257960_src*)src)->minSlopeDegrees;
+    this->data.maxSlopeDegrees = ((Struct_140257960_src*)src)->maxSlopeDegrees;
+    this->data.objectFlags = ((Struct_140257960_src*)src)->objectFlags;
+    this->data.parentRadius = ((Struct_140257960_src*)src)->parentRadius;
+    this->data.generateNearRadius = ((Struct_140257960_src*)src)->generateNearRadius;
+    *(unsigned int*)&this->data.minimumZ = ((Struct_140257960_src*)src)->minimumZ;
+    *(unsigned int*)&this->data.maximumZ = ((Struct_140257960_src*)src)->maximumZ;
+    *(unsigned int*)&this->data.sinkBase = ((Struct_140257960_src*)src)->sinkBase;
+    *(unsigned int*)&this->data.sinkVariance = ((Struct_140257960_src*)src)->sinkVariance;
+    *(unsigned int*)&this->data.scaleVariance = ((Struct_140257960_src*)src)->scaleVariance;
+    this->data.vertexColor = ((Struct_140257960_src*)src)->vertexColor;
+    this->data.xAngleVariance = ((Struct_140257960_src*)src)->angleVarianceX;
+    this->data.yAngleVariance = ((Struct_140257960_src*)src)->angleVarianceY;
+    this->data.zAngleVariance = ((Struct_140257960_src*)src)->angleVarianceZ;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -541,10 +541,10 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
 
     // Inherit the parent's flag bounds when a parent region is given.
     if (parentRegion) {
-        unsigned char flagA = ((Struct_140257730_parent*)parentRegion)->unk15;  // src: GUESS (medium)
+        unsigned char flagA = ((Struct_140257730_parent*)parentRegion)->minSlopeDegrees;  // src: GUESS (medium)
         if (this->data.minSlopeDegrees < flagA)
             this->data.minSlopeDegrees = flagA;
-        unsigned char flagB = ((Struct_140257730_parent*)parentRegion)->unk16;  // src: GUESS (medium)
+        unsigned char flagB = ((Struct_140257730_parent*)parentRegion)->maxSlopeDegrees;  // src: GUESS (medium)
         if (this->data.maxSlopeDegrees > flagB)
             this->data.maxSlopeDegrees = flagB;
     }

@@ -451,15 +451,15 @@ inline void moon_shadow(char* objArg /* src: GUESS (high) */) {
 namespace {
 // Struct_1404178d0_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404178d0_alloc {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
+    unsigned int soundID;                 // 00  src: GUESS (medium)
+    unsigned char isAssumedValid;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    int unk08;  // 08
+    int state;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    void* weather;                        // 10  src: GUESS (medium)
+    int soundType;                          // 18  src: GUESS (medium)
+    int soundFormID;                          // 1C  src: GUESS (medium)
+    int playState;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404178d0_alloc) == 0x28, "Struct_1404178d0_alloc layout");
@@ -1456,7 +1456,7 @@ void Sky::ActivateWeatherSounds(TESWeather* ownerAddr /* src: GUESS (low) */) {
             while (node) {
                 Struct_1404178d0_alloc* nodeData = (Struct_1404178d0_alloc*)node->sound;  // src: GUESS (medium)
                 if (!nodeData) break;
-                bool match = nodeData->unk1C == *record && (char*)nodeData->unk10 == owner && nodeData->unk18 == *kindPtr;  // src: GUESS (medium)
+                bool match = nodeData->soundFormID == *record && (char*)nodeData->weather == owner && nodeData->soundType == *kindPtr;  // src: GUESS (medium)
                 node = node->next;
                 if (match) {
                     BSSoundHandle_NonForwardingRelease((int*)&key);
@@ -1469,13 +1469,13 @@ void Sky::ActivateWeatherSounds(TESWeather* ownerAddr /* src: GUESS (low) */) {
                 Struct_1404178d0_alloc* alloc = (Struct_1404178d0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
                 Struct_1404178d0_alloc* newRec = alloc;  // src: GUESS (medium)
                 if (alloc) {
-                    alloc->unk04 = key.flag;
-                    alloc->unk00 = key.id;
-                    alloc->unk08 = key.v;
-                    alloc->unk10 = owner;
-                    alloc->unk18 = *kindPtr;
-                    alloc->unk1C = *record;
-                    alloc->unk20 = 0;
+                    alloc->isAssumedValid = key.flag;
+                    alloc->soundID = key.id;
+                    alloc->state = key.v;
+                    alloc->weather = owner;
+                    alloc->soundType = *kindPtr;
+                    alloc->soundFormID = *record;
+                    alloc->playState = 0;
                 } else {
                     newRec = 0;
                 }

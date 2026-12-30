@@ -16,9 +16,9 @@ namespace {
 // Struct_14130e670_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e670_p {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* service;  // 1A70  src: GUESS (medium)
     unsigned char _pad_1A78[0x9AF9];
-    unsigned char unkB571;  // B571
+    unsigned char isStopping;  // B571  src: GUESS (low)
     unsigned char _pad_B572[0x6];
 };
 static_assert(sizeof(Struct_14130e670_p) == 0xB578, "Struct_14130e670_p layout");
@@ -28,8 +28,8 @@ namespace {
 // Struct_14130e670_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e670_r {
     unsigned char _pad_0[0x160];
-    float unk160;                       // 160
-    float unk164;                       // 164
+    float progress;                       // 160  src: GUESS (medium)
+    float progressStep;                       // 164  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130e670_r) == 0x168, "Struct_14130e670_r layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_14130e670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130e670_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    char* tracker;                        // 08  src: GUESS (low)
+    unsigned char userRef[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130e670_self) == 0x18, "Struct_14130e670_self layout");
 }
@@ -54,9 +54,9 @@ extern "C" unsigned long long sub_14130e670(Struct_14130e670_self* self /* src: 
         volatile long* v8;
     } loc;
     Struct_14130e670_p* p = (Struct_14130e670_p*)bnet_GetGlobalContext();
-    p = (Struct_14130e670_p*)p->unk1A70;
-    if (!p->unkB571 && !b->unk50) {
-        void** user = std_shared_ptr_shared_ptr_FromAt18(&self->unk10, &loc);
+    p = (Struct_14130e670_p*)p->service;
+    if (!p->isStopping && !b->unk50) {
+        void** user = std_shared_ptr_shared_ptr_FromAt18(&self->userRef, &loc);
         MoveStringUnderLock(*user, &b->unk08);
         volatile long* controlBlock = loc.v8;
         if (controlBlock) {
@@ -68,8 +68,8 @@ extern "C" unsigned long long sub_14130e670(Struct_14130e670_self* self /* src: 
             }
         }
     }
-    _InterlockedExchangeAdd((volatile long*)(self->unk08 + 0x168), -1);
-    Struct_14130e670_r* r = (Struct_14130e670_r*)self->unk08;
-    r->unk160 = r->unk164 + r->unk160;
-    return (unsigned long long)self->unk08;
+    _InterlockedExchangeAdd((volatile long*)(self->tracker + 0x168), -1);
+    Struct_14130e670_r* r = (Struct_14130e670_r*)self->tracker;
+    r->progress = r->progressStep + r->progress;
+    return (unsigned long long)self->tracker;
 }

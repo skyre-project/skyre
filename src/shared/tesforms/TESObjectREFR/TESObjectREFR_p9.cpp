@@ -87,8 +87,8 @@ namespace {
 // Struct_1402e1810_actorRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402e1810_actorRef {
     unsigned char _pad_0[0x24C];
-    float unk24C;                       // 24C
-    float unk250;                       // 250
+    float offsetX;                       // 24C  src: GUESS (medium)
+    float offsetY;                       // 250  src: GUESS (medium)
 };
 }
 
@@ -468,13 +468,13 @@ namespace {
 // Struct_1402e1810_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e1810_r {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int firstSize;                          // 04  src: GUESS (low)
+    int secondSize;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    void* unk28;                        // 28
+    long long reference;                    // 10  src: GUESS (medium)
+    long long rootNode;                    // 18  src: GUESS (medium)
+    long long collisionBody;                    // 20  src: GUESS (medium)
+    void* saveBuffer;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e1810_r) == 0x30, "Struct_1402e1810_r layout");
 }
@@ -689,7 +689,7 @@ namespace {
 // Struct_1402e9130_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e9130_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char waterUpdateNode[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e9130_obj) == 0x28, "Struct_1402e9130_obj layout");
 }
@@ -697,7 +697,7 @@ namespace {
 // Struct_1402e9130_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e9130_q {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char phantomHolder[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e9130_q) == 0x28, "Struct_1402e9130_q layout");
 }
@@ -708,9 +708,9 @@ namespace {
 // Struct_1402e9130_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e9130_child {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    Struct_1402e9130_o* unk40;  // 40
+    Struct_1402e9130_o* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e9130_child) == 0x48, "Struct_1402e9130_child layout");
 }
@@ -733,7 +733,7 @@ namespace {
 // Struct_1402e9130_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e9130_t {
     unsigned char _pad_0[0x20];
-    Struct_1402e9130_t_unk20* unk20;  // 20
+    Struct_1402e9130_t_unk20* worldObject;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e9130_t) == 0x28, "Struct_1402e9130_t layout");
 }
@@ -742,9 +742,9 @@ namespace {
 struct Struct_1402e9130_owner {
     void* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402e9130_owner) == 0x128, "Struct_1402e9130_owner layout");
@@ -1388,20 +1388,20 @@ void TESObjectREFR::SaveHavokData(BGSSaveGameBuffer* stream) {
         unsigned char rawbuf[0x30];
         Rec* r = (Rec*)rawbuf;  // src: GUESS (medium)
         r->flags = 0;
-        *(long long*)&((Struct_1402e1810_r*)r)->unk04 = 0;
+        *(long long*)&((Struct_1402e1810_r*)r)->firstSize = 0;
         ((Struct_1402e1810_r*)r)->unk0C = 0;
-        ((Struct_1402e1810_r*)r)->unk20 = 0;
-        ((Struct_1402e1810_r*)r)->unk10 = 0;
-        ((Struct_1402e1810_r*)r)->unk18 = 0;
-        ((Struct_1402e1810_r*)r)->unk28 = stream;
+        ((Struct_1402e1810_r*)r)->collisionBody = 0;
+        ((Struct_1402e1810_r*)r)->reference = 0;
+        ((Struct_1402e1810_r*)r)->rootNode = 0;
+        ((Struct_1402e1810_r*)r)->saveBuffer = stream;
         TESObjectREFR_GatherHavokSaveData(this, r);
         BGSSaveGameBuffer_SaveDataEndian(stream, r, 1, 1, 0);
-        BGSSaveGameBuffer_SaveVariableSizedValue(stream, ((Struct_1402e1810_r*)r)->unk08 + ((Struct_1402e1810_r*)r)->unk04);
+        BGSSaveGameBuffer_SaveVariableSizedValue(stream, ((Struct_1402e1810_r*)r)->secondSize + ((Struct_1402e1810_r*)r)->firstSize);
         TESObjectREFR* actorRef = 0;  // src: GUESS (low)
         if (this->formType == 0x3e) actorRef = this;
         if (r->flags & 0x10) {
-            float offsetX = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->unk24C;  // src: GUESS (low)
-            float offsetY = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->unk250;  // src: GUESS (low)
+            float offsetX = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->offsetX;  // src: GUESS (low)
+            float offsetY = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->offsetY;  // src: GUESS (low)
             BGSSaveGameBuffer_SaveDataEndian(stream, &offsetX, 4, 4, 0);
             BGSSaveGameBuffer_SaveDataEndian(stream, &offsetY, 4, 4, 0);
         }
@@ -1878,7 +1878,7 @@ long long TESObjectREFR::DetachWaterfallHavok() {
     Struct_1402e9130_obj* obj = nullptr;  // src: GUESS (medium)
     bool haveObj = false;  // src: GUESS (medium)
     if (owner) {
-        unsigned int n = owner->unk122;  // src: GUESS (medium)
+        unsigned int n = owner->childCount;  // src: GUESS (medium)
         unsigned int i = 0;  // src: GUESS (medium)
         Struct_1402e9130_child* foundChild = nullptr;  // src: GUESS (medium)
         do {
@@ -1887,21 +1887,21 @@ long long TESObjectREFR::DetachWaterfallHavok() {
                     haveObj = false;
                 break;
             }
-            Struct_1402e9130_child* child = (Struct_1402e9130_child*)((char**)owner->unk118)[(size_t)i];  // src: GUESS (medium)
-            if (child && child->unk10 == cWaterfallCollisionNodeName) {
+            Struct_1402e9130_child* child = (Struct_1402e9130_child*)((char**)owner->children)[(size_t)i];  // src: GUESS (medium)
+            if (child && child->name == cWaterfallCollisionNodeName) {
                 idxFound = i;
                 foundChild = child;
             }
             i++;
         } while (!foundChild);
         if (foundChild) {
-            Struct_1402e9130_o* sub = foundChild->unk40;  // src: GUESS (medium)
+            Struct_1402e9130_o* sub = foundChild->collisionObject;  // src: GUESS (medium)
             Struct_1402e9130_t* t = nullptr;  // src: GUESS (medium)
             if (sub)
                 t = (Struct_1402e9130_t*)((void* (*)(void*))((void**)sub->unk00)[18])(sub);
-            if (t && t->unk20) {
-                Struct_1402e9130_q* q = (Struct_1402e9130_q*)t->unk20->unk10;  // src: GUESS (medium)
-                char* e = q ? (char*)&q->unk20 : nullptr;  // src: GUESS (medium)
+            if (t && t->worldObject) {
+                Struct_1402e9130_q* q = (Struct_1402e9130_q*)t->worldObject->unk10;  // src: GUESS (medium)
+                char* e = q ? (char*)&q->phantomHolder : nullptr;  // src: GUESS (medium)
                 if (e && *(void**)e) {
                     obj = (Struct_1402e9130_obj*)*(char**)(*(char**)e + 0x30);
                     haveObj = obj != nullptr;
@@ -1915,8 +1915,8 @@ long long TESObjectREFR::DetachWaterfallHavok() {
             goto finish;
     }
 
-    BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(&obj->unk20, 1);
-    BGSWaterCollisionManager_RemoveNodeFromList(&obj->unk20);
+    BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(&obj->waterUpdateNode, 1);
+    BGSWaterCollisionManager_RemoveNodeFromList(&obj->waterUpdateNode);
 
     {
         // Object list lives on the parent cell (list +0x108, count in spinLock slot +0x118).

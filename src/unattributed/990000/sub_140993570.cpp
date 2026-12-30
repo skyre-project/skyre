@@ -16,7 +16,7 @@ namespace {
 // Struct_140993570_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140993570_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x303A0];       // 18  src: SHAPE (embedded object: address only)
+    unsigned char markerData[0x303A0];       // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk303B8[0x18];       // 303B8  src: SHAPE (embedded object: address only)
     unsigned char unk303D0[0x18];       // 303D0  src: SHAPE (embedded object: address only)
     unsigned char unk303E8[0x8];        // 303E8  src: SHAPE (embedded object: address only)
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140993570_a1) == 0x303F0, "Struct_140993570_a1 layou
 namespace {
 // Struct_140993570_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140993570_a2 {
-    void* unk00;  // 00
+    void* movieView;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993570_a2) == 0x8, "Struct_140993570_a2 layout");
 }
@@ -107,8 +107,8 @@ struct TitleArgsGuard {
 }  // namespace
 
 extern "C" void sub_140993570(Struct_140993570_a1* mapState /* src: GUESS (low) */, Struct_140993570_a2* viewHolder /* src: GUESS (low) */) {
-    if (viewHolder->unk00) {
-        RefCountImpl_AddRef((char*)viewHolder->unk00);
+    if (viewHolder->movieView) {
+        RefCountImpl_AddRef((char*)viewHolder->movieView);
     }
 
     char* oldView = *(char**)&mapState->unk303E8;
@@ -116,7 +116,7 @@ extern "C" void sub_140993570(Struct_140993570_a1* mapState /* src: GUESS (low) 
         (*reinterpret_cast<void (**)(char*)>(*reinterpret_cast<uintptr_t*>(oldView) + 0x228))(oldView);
     }
 
-    char* newView = (char*)viewHolder->unk00;
+    char* newView = (char*)viewHolder->movieView;
     *(char**)&mapState->unk303E8 = newView;
     if (!newView) {
         return;
@@ -153,13 +153,13 @@ extern "C" void sub_140993570(Struct_140993570_a1* mapState /* src: GUESS (low) 
     GFxValue_ObjectInterface_Invoke(menu->ctx, reinterpret_cast<char*>(menu->val), 0, "InitMap", nullptr, 0, (menu->type & 0x8f) == 8);
 
     char* view2 = *(char**)&mapState->unk303E8;
-    (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<uintptr_t*>(view2) + 0x70))(view2, (char*)&mapState->unk18);
+    (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<uintptr_t*>(view2) + 0x70))(view2, (char*)&mapState->markerData);
 
     GFxVal iconDisplay;
     if (GFxValue_ObjectInterface_GetMember(menu->ctx, menu->val, "IconDisplay", reinterpret_cast<char*>(&iconDisplay), (menu->type & 0x8f) == 8)) {
         unsigned int iconKind = iconDisplay.type & 0x8f;  // src: GUESS (low) (masked GFxValue type of IconDisplay)
         if (iconKind - 6 <= 2) {
-            GFxValue_ObjectInterface_SetMember(iconDisplay.ctx, reinterpret_cast<char*>(iconDisplay.val), "MarkerData", &mapState->unk18, iconKind == 8);
+            GFxValue_ObjectInterface_SetMember(iconDisplay.ctx, reinterpret_cast<char*>(iconDisplay.val), "MarkerData", &mapState->markerData, iconKind == 8);
         }
     }
 

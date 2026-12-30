@@ -37,7 +37,7 @@ namespace {
 // Struct_140cf45a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf45a0_v9 {
     unsigned char _pad_0[0xF0];
-    Struct_140cf45a0_v9_unkF0* unkF0;  // F0
+    Struct_140cf45a0_v9_unkF0* stringContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf45a0_v9) == 0xF8, "Struct_140cf45a0_v9 layout");
 }
@@ -81,25 +81,25 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
     GFxSprite* level0Movie = self->pLevel0Movie;
     Struct_140cf45a0_v9* environment = (Struct_140cf45a0_v9*)((char* (*)(char*))level0Movie->vtbl->vf1C)((char*)level0Movie);
     storage[0] = 0;
-    char* memoryHeap = environment->unkF0->unk520;
+    char* memoryHeap = environment->stringContext->unk520;
     Struct_140cf45a0_v11* functionMemory = (Struct_140cf45a0_v11*)(*(void* (**)(char*, int))(*(char**)memoryHeap + 0x50))(memoryHeap, 0x78);
     Struct_140cf45a0_v11* object = functionMemory;
     if (object) {
-        GASFunctionObject_ctor_16220((char*)object, (char*)&environment->unkF0);
+        GASFunctionObject_ctor_16220((char*)object, (char*)&environment->stringContext);
         object->unk00 = GASUserDefinedFunctionObject_vftable;
         object->unk20 = GASUserDefinedFunctionObject_vftable_GASObjectInterface;
         if (pfc)
             RefCountImpl_AddRef((char*)pfc);
         object->pfc = pfc;
         object->puserData = puserData;
-        char* prototype = (char*)GASGlobalContext_GetPrototype((char*)environment->unkF0, 7);
+        char* prototype = (char*)GASGlobalContext_GetPrototype((char*)environment->stringContext, 7);
         if (!object->prototype) {
             char* unk20 = (char*)object->unk20;
-            char* unk280 = (char*)&environment->unkF0->unk280;
+            char* unk280 = (char*)&environment->stringContext->unk280;
             propertyFlags = 3;
             *(char*)&frameValue = 0xa;
             (*(void (**)(char*, char*, char*, long long*, char*))(unk20 + 0x50))(
-                (char*)&object->unk20, (char*)&environment->unkF0, unk280, &frameValue, &propertyFlags);
+                (char*)&object->unk20, (char*)&environment->stringContext, unk280, &frameValue, &propertyFlags);
             GASValue_dtor((char*)&frameValue);
         }
         if (prototype)

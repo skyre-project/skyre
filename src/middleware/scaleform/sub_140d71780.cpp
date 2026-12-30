@@ -35,7 +35,7 @@ namespace {
 // Struct_140d71780_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d71780_ret {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* formatter;  // 08  src: GUESS (medium)
 };
 }
 
@@ -43,8 +43,8 @@ namespace {
 // Struct_140d71780_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d71780_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10;                // 10
+    char* text;                        // 08  src: GUESS (medium)
+    unsigned char length;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140d71780_e) == 0x18, "Struct_140d71780_e layout");
@@ -54,7 +54,7 @@ namespace {
 // Struct_140d71780_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d71780_o {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char isConverted;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d71780_o) == 0x11, "Struct_140d71780_o layout");
 }
@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_140d71780_o) == 0x11, "Struct_140d71780_o layout");
 namespace {
 // Struct_140d71780_e0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d71780_e0 {
-    int unk00;  // 00
+    int entryType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* formatter;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d71780_e0) == 0x10, "Struct_140d71780_e0 layout");
 }
@@ -90,9 +90,9 @@ __forceinline static char* ent(char* a1, unsigned long long i) {
 
 extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, unsigned long long entryIndex /* src: GUESS (medium) */) {
     Struct_140d71780_e0* e0 = (Struct_140d71780_e0*)ent((char*)msgFormat, entryIndex);
-    if (e0->unk00 != 2)
+    if (e0->entryType != 2)
         return;
-    Struct_140d71780_o* o = (Struct_140d71780_o*)e0->unk08;
+    Struct_140d71780_o* o = (Struct_140d71780_o*)e0->formatter;
     unsigned char flags = VSLOT(o, 0x30, FlagsFn)(o);
     if (flags) {
         if (flags & 2) {
@@ -106,14 +106,14 @@ extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, u
                     int t = *(int*)e;
                     if (t == 0) {
                         SV a, b;
-                        a.p = b.p = e->unk08;
-                        a.n = b.n = e->unk10;
+                        a.p = b.p = e->text;
+                        a.n = b.n = e->length;
                         if (!IsSpace_72b30(&a)) {
                             VSLOT(o, 0x38, PutFn)(o, &b);
                             found = 1;
                         }
                     } else if (t == 2) {
-                        char* k = e->unk08;
+                        char* k = e->text;
                         SV stub;
                         if (VSLOT(k, 0x30, FlagsFn)(k) & 4) {
                             stub.p = "stub";
@@ -161,14 +161,14 @@ extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, u
                     int t = *(int*)e;
                     if (t == 0) {
                         SV a, b;
-                        a.p = b.p = e->unk08;
-                        a.n = b.n = e->unk10;
+                        a.p = b.p = e->text;
+                        a.n = b.n = e->length;
                         if (!IsSpace_72b30(&a)) {
                             VSLOT(o, 0x38, PutFn)(o, &b);
                             found = 1;
                         }
                     } else if (t == 2) {
-                        char* k = e->unk08;
+                        char* k = e->text;
                         SV t1, t2;
                         VSLOT(k, 0x30, FlagsFn)(k);
                         sub_140d71780(msgFormat, j);
@@ -205,14 +205,14 @@ extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, u
                     int t = *(int*)e;
                     if (t == 0) {
                         SV a, b;
-                        a.p = b.p = e->unk08;
-                        a.n = b.n = e->unk10;
+                        a.p = b.p = e->text;
+                        a.n = b.n = e->length;
                         if (!IsSpace_72b30(&a)) {
                             VSLOT(o, 0x48, PutFn)(o, &b);
                             found = 1;
                         }
                     } else if (t == 2) {
-                        char* k = e->unk08;
+                        char* k = e->text;
                         SV t1, t2;
                         VSLOT(k, 0x30, FlagsFn)(k);
                         sub_140d71780(msgFormat, k2);
@@ -247,7 +247,7 @@ extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, u
                     goto fin;
                 do {
                     if (*(int*)ent((char*)msgFormat, j) == 2) {
-                        target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, j)))->unk08;
+                        target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, j)))->formatter;
                         VSLOT(target, 0x30, FlagsFn)(target);
                         idx = j;
                         goto apply;
@@ -262,7 +262,7 @@ extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, u
                     goto fin;
                 for (;;) {
                     if (*(int*)ent((char*)msgFormat, j) == 2) {
-                        target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, j)))->unk08;
+                        target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, j)))->formatter;
                         VSLOT(target, 0x30, FlagsFn)(target);
                         idx = j;
                         goto apply;
@@ -280,7 +280,7 @@ extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, u
                     for (;;) {
                         if (*(int*)ent((char*)msgFormat, i) == 2) {
                             if (cnt == want) {
-                                target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, i)))->unk08;
+                                target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, i)))->formatter;
                                 idx = i;
                                 goto apply;
                             }
@@ -301,6 +301,6 @@ extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, u
 fin:
     // retail +0xa5 `test al,al; jz +0x6b8`: a formatter with no neighbour flags (the plain number formatters) still
     // gets its vf18 (Convert) here -- without it every "{0}" number came out empty
-    if (!o->unk10)
+    if (!o->isConverted)
         VSLOT(o, 0x18, VoidFn)(o);
 }

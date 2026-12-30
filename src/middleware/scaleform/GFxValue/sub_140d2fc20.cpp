@@ -37,7 +37,7 @@ namespace {
 // Struct_140d2fc20_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2fc20_a3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char valueArray[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2fc20_a3) == 0x18, "Struct_140d2fc20_a3 layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140d2fc20_a3) == 0x18, "Struct_140d2fc20_a3 layout")
 namespace {
 // Struct_140d2fc20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2fc20_table {
-    unsigned long long unk00;           // 00
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
     unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2fc20_table) == 0x10, "Struct_140d2fc20_table layout");
@@ -72,19 +72,19 @@ extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* hea
         GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, 8);
     } else {
         unsigned long long mask = table->mask;
-        if (table->unk00 * 5 > mask * 4 + 4)
+        if (table->entryCount * 5 > mask * 4 + 4)
             GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, mask * 2 + 2);
     }
     table = (Struct_140d2fc20_table*)(*self);
     unsigned long long home = hash & table->mask;
-    ++table->unk00;
+    ++table->entryCount;
     Struct_140d2fc20_base* base = (Struct_140d2fc20_base*)*self;
     Entry* nat = (Entry*)((Struct_140d2fc20_base_el*)base)[home].unk00;
     long long next = nat->next;
     if (next == -2) {
         nat->next = -1;
         memcpy(nat->key, node, 0x10);
-        GArray_GASValue_ctor(nat->value, &node->unk10);
+        GArray_GASValue_ctor(nat->value, &node->valueArray);
         nat->home = home;
         return;
     }
@@ -101,7 +101,7 @@ extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* hea
         memcpy(fresh->key, nat->key, 0x10);
         GArray_GASValue_ctor(fresh->value, nat->value);
         memcpy(nat->key, node, 0x10);
-        GArrayBase_GArrayData_assign(nat->value, &node->unk10);
+        GArrayBase_GArrayData_assign(nat->value, &node->valueArray);
         nat->next = freeIdx;
     } else {
         long long* link = &((Entry*)((Struct_140d2fc20_base_el*)base)[owner].unk00)->next;
@@ -113,7 +113,7 @@ extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* hea
         GArray_GASValue_ctor(fresh->value, nat->value);
         *link = freeIdx;
         memcpy(nat->key, node, 0x10);
-        GArrayBase_GArrayData_assign(nat->value, &node->unk10);
+        GArrayBase_GArrayData_assign(nat->value, &node->valueArray);
         nat->next = -1;
     }
     nat->home = home;

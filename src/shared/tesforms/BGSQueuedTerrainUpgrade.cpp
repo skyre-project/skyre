@@ -11,7 +11,7 @@
 namespace {
 // Struct_14051a9b0_entryTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051a9b0_entryTable_el {
-    unsigned char unk00[0x50];  // 00
+    unsigned char quadData[0x50];  // 00  src: GUESS (low)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_14051a9b0_handleSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051a9b0_handleSlot {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* terrainChunk;  // 28  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_14051a9b0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051a9b0_unk08 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* quads;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051a9b0_unk08) == 0x38, "Struct_14051a9b0_unk08 layout");
 }
@@ -46,8 +46,8 @@ namespace {
 // Struct_14051a9b0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a9b0_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releaseCounter;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051a9b0_manager) == 0x22C, "Struct_14051a9b0_manager layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_14051a9b0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a9b0_result {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14051a9b0_result) == 0x48, "Struct_14051a9b0_result layout");
@@ -85,9 +85,9 @@ namespace {
 // Struct_14051a9b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051a9b0_entry {
     unsigned char _pad_0[0x8];
-    Struct_14051a9b0_newHandle* unk08;  // 08
+    Struct_14051a9b0_newHandle* chunkHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14051a9b0_entry) == 0x48, "Struct_14051a9b0_entry layout");
@@ -216,19 +216,19 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
     char** handleSlot = (char**)(&this->newChunks[0]);  // src: GUESS (medium) (walks the 4 handle slots at this+0x18)
     do {
         if (*handleSlot) {
-            char* entryTable = ((Struct_14051a9b0_unk08*)this->terrainNode)->unk30;  // src: GUESS (medium) (per-slot entry array)
+            char* entryTable = ((Struct_14051a9b0_unk08*)this->terrainNode)->quads;  // src: GUESS (medium) (per-slot entry array)
             Struct_14051a9b0_entry* entry;  // src: GUESS (medium) (entry for this slot, null if no table)
             if (entryTable)
                 entry = (Struct_14051a9b0_entry*)ARRAY_ELEMENT(Struct_14051a9b0_entryTable_el, entryTable, slot);
             else
                 entry = 0;
-            BGSTerrainChunk_Attach(*(void**)&((Struct_14051a9b0_handleSlot*)(*handleSlot))->unk28);
+            BGSTerrainChunk_Attach(*(void**)&((Struct_14051a9b0_handleSlot*)(*handleSlot))->terrainChunk);
             Struct_14051a9b0_newHandle* newHandle = (Struct_14051a9b0_newHandle*)*handleSlot;  // src: GUESS (medium) (handle being installed)
-            Struct_14051a9b0_newHandle* oldHandle = entry->unk08;  // src: GUESS (medium) (handle previously in the entry)
+            Struct_14051a9b0_newHandle* oldHandle = entry->chunkHandle;  // src: GUESS (medium) (handle previously in the entry)
             if (*handleSlot != (char*)oldHandle) {
                 // Clear the slot and swap the new handle into the entry; release the old one below.
                 *handleSlot = 0;
-                entry->unk08 = newHandle;
+                entry->chunkHandle = newHandle;
                 if (oldHandle) {
                     Struct_14051a9b0_manager* manager = (Struct_14051a9b0_manager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (low) (global whose +0x1f8 is passed to release)
                     long refCount = oldHandle->refCount;  // src: GUESS (medium) (ref count of the old handle, packed state)
@@ -244,13 +244,13 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
                         }
                         refCount = _InterlockedCompareExchange((volatile long*)&oldHandle->refCount, 0x40000000, 0x30000001);
                     } while (refCount != 0x30000001);
-                    BSResource_EntryQueue_Push_14ca0((char*)&manager->unk1F8, (char*)oldHandle, manager->unk228 + 1);
+                    BSResource_EntryQueue_Push_14ca0((char*)&manager->releaseQueue, (char*)oldHandle, manager->releaseCounter + 1);
                 }
             }
         LABEL_12:
             // Update state flags on the entry: clear bits 0x1A/0x4 pattern, then set bit 2.
-            entry->unk40 &= 0xFFFFFFE5;
-            entry->unk40 |= 4u;
+            entry->flags &= 0xFFFFFFE5;
+            entry->flags |= 4u;
         }
         ++slot;
         ++handleSlot;
@@ -258,8 +258,8 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
     BGSTerrainNode_UnloadData(this->terrainNode, 1);
     Struct_14051a9b0_result* result = (Struct_14051a9b0_result*)*(__int64*)&this->terrainNode;
     // Final state flags on the object: clear and set bit 3.
-    result->unk40 &= 0xFFFFFFE9;
-    result->unk40 |= 8u;
+    result->flags &= 0xFFFFFFE9;
+    result->flags |= 8u;
     return (__int64)result;
 }
 

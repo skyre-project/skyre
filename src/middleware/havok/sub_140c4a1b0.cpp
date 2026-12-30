@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_140c4a1b0_vftable) == 0x58, "Struct_140c4a1b0_vftabl
 namespace {
 // Struct_140c4a1b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c4a1b0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4a1b0_cur) == 0x18, "Struct_140c4a1b0_cur layout");
 }
@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_140c4a1b0_cur) == 0x18, "Struct_140c4a1b0_cur layout
 namespace {
 // Struct_140c4a1b0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c4a1b0_curEnd {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4a1b0_curEnd) == 0x18, "Struct_140c4a1b0_curEnd layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_140c4a1b0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4a1b0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4a1b0_tls) == 0x20, "Struct_140c4a1b0_tls layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_140c4a1b0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4a1b0_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4a1b0_tlsEnd) == 0x20, "Struct_140c4a1b0_tlsEnd layout");
 }
@@ -97,11 +97,11 @@ extern "C" void sub_140c4a1b0(
     unsigned int maxFloatTracks,
     float* floatTracksOut) {
     Struct_140c4a1b0_tls* tls = (Struct_140c4a1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4a1b0_cur* cur = (Struct_140c4a1b0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtsamplePose";
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_140c4a1b0_cur* cur = (Struct_140c4a1b0_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = "TtsamplePose";
+        cur->timeStamp = __rdtsc();
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 
     if (time >= self->duration) {
@@ -137,10 +137,10 @@ extern "C" void sub_140c4a1b0(
     }
 
     Struct_140c4a1b0_tlsEnd* tlsEnd = (Struct_140c4a1b0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4a1b0_curEnd* curEnd = (Struct_140c4a1b0_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140c4a1b0_curEnd* curEnd = (Struct_140c4a1b0_curEnd*)tlsEnd->streamCursor;
+    if ((uint64_t)curEnd < tlsEnd->streamEnd) {
+        curEnd->timerName = str_Et;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
     }
 }

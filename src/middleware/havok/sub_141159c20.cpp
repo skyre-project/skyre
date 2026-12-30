@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_141159c20_DAT_1420bce08) == 0x28, "Struct_141159c20_
 namespace {
 // Struct_141159c20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159c20_cur {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159c20_cur) == 0x18, "Struct_141159c20_cur layout");
 }
@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_141159c20_cur) == 0x18, "Struct_141159c20_cur layout
 namespace {
 // Struct_141159c20_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159c20_cur2 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     float totalBytes;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159c20_cur2) == 0x18, "Struct_141159c20_cur2 layout");
 }
@@ -40,10 +40,10 @@ static_assert(sizeof(Struct_141159c20_cur2) == 0x18, "Struct_141159c20_cur2 layo
 namespace {
 // Struct_141159c20_cur3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159c20_cur3 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159c20_cur3) == 0x18, "Struct_141159c20_cur3 layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_141159c20_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141159c20_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159c20_tls) == 0x20, "Struct_141159c20_tls layout");
 }
@@ -112,12 +112,12 @@ struct TagfileWriteOpts {
 
 extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sourceObj /* src: GUESS (medium) */, bool writeLength /* src: GUESS (medium) */, bool usePackfile /* src: GUESS (medium) */, int packOptions /* src: GUESS (medium) */) {
     Struct_141159c20_tls* tls = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159c20_cur* cur = (Struct_141159c20_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtwriteObj;
+    Struct_141159c20_cur* cur = (Struct_141159c20_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = str_TtwriteObj;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 
     HkArray buf;
@@ -163,11 +163,11 @@ extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sou
     }
 
     Struct_141159c20_tls* tls2 = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159c20_cur2* cur2 = (Struct_141159c20_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Mibytes;
+    Struct_141159c20_cur2* cur2 = (Struct_141159c20_cur2*)tls2->streamCursor;
+    if ((uint64_t)cur2 < tls2->streamEnd) {
+        cur2->timerName = str_Mibytes;
         cur2->totalBytes = totalBytes;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        tls2->streamCursor = (uint64_t)&cur2->nextCommand;
     }
 
     hkOArchive_write8u(archive, 0x40);
@@ -175,12 +175,12 @@ extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sou
     hkOArchive_writeRaw(archive, buf.data, buf.size);
 
     Struct_141159c20_tls* tls3 = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159c20_cur3* cur3 = (Struct_141159c20_cur3*)tls3->unk08;
-    if ((uint64_t)cur3 < tls3->unk18) {
-        cur3->unk00 = str_Et;
+    Struct_141159c20_cur3* cur3 = (Struct_141159c20_cur3*)tls3->streamCursor;
+    if ((uint64_t)cur3 < tls3->streamEnd) {
+        cur3->timerName = str_Et;
         uint64_t tsc3 = __rdtsc();
-        cur3->unk08 = tsc3;
-        tls3->unk08 = (uint64_t)&cur3->unk10;
+        cur3->timeStamp = tsc3;
+        tls3->streamCursor = (uint64_t)&cur3->nextCommand;
     }
 
     hkOstream_dtor_aeed0(&writer.vftable);

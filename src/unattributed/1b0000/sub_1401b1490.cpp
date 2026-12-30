@@ -5,17 +5,17 @@
 namespace {
 // Struct_1401b1490_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b1490_base {
-    void* unk00;  // 00
+    void* primaryEntries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int primaryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* secondaryEntries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int secondaryCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* tertiaryEntries;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int tertiaryCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401b1490_base) == 0x48, "Struct_1401b1490_base layout");
@@ -36,27 +36,27 @@ struct Rel {
 extern "C" void sub_1401b1490(Struct_1401b1490_base* self) {
     Struct_1401b1490_base* base = self;  // src: GUESS (low) (byte view of self for slot offsets)
     {
-        Rel guard0(((char*)&base->unk30));  // src: GUESS (medium) (scope guard for slot at +0x30)
-        if (base->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk30);
-            base->unk40 = 0;
+        Rel guard0(((char*)&base->tertiaryEntries));  // src: GUESS (medium) (scope guard for slot at +0x30)
+        if (base->tertiaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&base->tertiaryEntries);
+            base->tertiaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk40);
+        BSTArrayBase_dtor_e0ca0(&base->tertiaryCount);
     }
     {
-        Rel guard1(((char*)&base->unk18));  // src: GUESS (medium) (scope guard for slot at +0x18)
-        if (base->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk18);
-            base->unk28 = 0;
+        Rel guard1(((char*)&base->secondaryEntries));  // src: GUESS (medium) (scope guard for slot at +0x18)
+        if (base->secondaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&base->secondaryEntries);
+            base->secondaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk28);
+        BSTArrayBase_dtor_e0ca0(&base->secondaryCount);
     }
     {
         Rel guard2(((char*)base));  // src: GUESS (medium) (scope guard for slot at +0x0)
-        if (base->unk00) {
+        if (base->primaryEntries) {
             BSTArrayHeapAllocator_Deallocate(base);
-            base->unk10 = 0;
+            base->primaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk10);
+        BSTArrayBase_dtor_e0ca0(&base->primaryCount);
     }
 }

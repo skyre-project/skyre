@@ -27,8 +27,8 @@ namespace {
 // Struct_1405b01f0_box_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b01f0_box_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
+    unsigned char bodyText[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long buttonTexts;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b01f0_box_2) == 0x28, "Struct_1405b01f0_box_2 layout");
 }
@@ -536,8 +536,8 @@ void ModManagerMenu::Call(void* params__p) {
     case 9: {
         Struct_1405b01f0_box* box = (Struct_1405b01f0_box*)new MsgBoxSmall();
         const char* msg = sCantInstallModDependency;
-        BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->unk10, msg, 0);
-        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sOk);
+        BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->bodyText, msg, 0);
+        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->buttonTexts, (void*)sOk);
         box->unk38 = 0x19;
         box->unk48 = 0xA;
         MessageBoxMenu_QueueMessage((long long)box);
@@ -546,8 +546,8 @@ void ModManagerMenu::Call(void* params__p) {
     case 10: {
         Struct_1405b01f0_box* box = (Struct_1405b01f0_box*)new MsgBoxSmall();
         const char* msg = sCantInstallModInvalid;
-        BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->unk10, msg, 0);
-        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sOk);
+        BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->bodyText, msg, 0);
+        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->buttonTexts, (void*)sOk);
         box->unk38 = 0x19;
         box->unk48 = 0xA;
         MessageBoxMenu_QueueMessage((long long)box);
@@ -653,9 +653,9 @@ void ModManagerMenu::Call(void* params__p) {
     }
     case 26: {
         Struct_1405b01f0_box* box = (Struct_1405b01f0_box*)new MsgBoxMM();
-        BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->unk10, sDeleteAllModsConfirm, 0);
-        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sNo);
-        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sYes);
+        BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->bodyText, sDeleteAllModsConfirm, 0);
+        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->buttonTexts, (void*)sNo);
+        BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->buttonTexts, (void*)sYes);
         box->unk38 = 0x19;
         DeleteAllConfirmCB* cb = new DeleteAllConfirmCB();
         DeleteAllConfirmCB* old = (DeleteAllConfirmCB*)box->callback;
@@ -676,9 +676,9 @@ void ModManagerMenu::Call(void* params__p) {
     case 28:
         if (ContainsKeyLocked(g_pRequester, 7)) {
             Struct_1405b01f0_box* box = (Struct_1405b01f0_box*)new MsgBoxMM();
-            BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->unk10, sCloseModManager_Confirm, 0);
-            BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sNo);
-            BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sYes);
+            BSString_Set_0d710((BSStr*)((Struct_1405b01f0_box_2*)box)->bodyText, sCloseModManager_Confirm, 0);
+            BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->buttonTexts, (void*)sNo);
+            BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->buttonTexts, (void*)sYes);
             box->unk38 = 0x19;
             CloseConfirmCB* cb = new CloseConfirmCB();
             CloseConfirmCB* old = (CloseConfirmCB*)box->callback;

@@ -7,7 +7,7 @@ namespace {
 // Struct_140d874f0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d874f0_stringContext {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d874f0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d874f0_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d874f0_v14) == 0x14, "Struct_140d874f0_v14 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d874f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d874f0_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d874f0_v9) == 0x14, "Struct_140d874f0_v9 layout");
 }
@@ -113,11 +113,11 @@ extern "C" char* sub_140d874f0(Struct_140d874f0_a1* self, long long* stringConte
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->__vftable_GASPrototypeBase, (long long)self, stringContext, (long long*)DAT_141a2e860, (unsigned long long)&flags);
     flags = 1;
     methodValue = GASValue_ctor_0bc20(buffer, stringContext, (void*)LoadVars_Load);
-    constStringNode = (Struct_140d874f0_v14*)GASStringManager_CreateConstStringNode(((Struct_140d874f0_stringContext*)(*stringContext))->unk4F8, str_onData, 6, 0);
-    ++constStringNode->unk10;
+    constStringNode = (Struct_140d874f0_v14*)GASStringManager_CreateConstStringNode(((Struct_140d874f0_stringContext*)(*stringContext))->stringManager, str_onData, 6, 0);
+    ++constStringNode->refCount;
     (*(void (**)(void*, long long*, long long*, long long, char*))((Struct_140d874f0_unk20*)self->__vftable_GASObjectInterface)->unk50)(&self->__vftable_GASObjectInterface, stringContext, (long long*)&constStringNode, methodValue, &flags);
     nameNode = (Struct_140d874f0_v9*)constStringNode;
-    if (--nameNode->unk10 == 0)
+    if (--nameNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor(buffer);
     return (char*)self;

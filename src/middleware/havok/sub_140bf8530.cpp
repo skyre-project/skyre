@@ -11,7 +11,7 @@ namespace {
 // Struct_140bf8530_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf8530_v6 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char jobQueueEntries[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf8530_v6) == 0x48, "Struct_140bf8530_v6 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140bf8530_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf8530_unk28 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
+    unsigned int activeMask;                 // 2C  src: GUESS (low)
     unsigned int unk30;                 // 30
 };
 static_assert(sizeof(Struct_140bf8530_unk28) == 0x34, "Struct_140bf8530_unk28 layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140bf8530_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf8530_a1 {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char threadSlots[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf8530_a1) == 0x170, "Struct_140bf8530_a1 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140bf8530_cinfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf8530_cinfo {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int threadCount;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf8530_cinfo) == 0x24, "Struct_140bf8530_cinfo layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140bf8530_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf8530_q {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int activeMask;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x4];
     char unk34;  // 34
     unsigned char _pad_35[0x3];
@@ -83,7 +83,7 @@ extern "C" unsigned int DAT_14325a844;
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS (high) */, Struct_140bf8530_cinfo* cinfo /* name src: FO4_PDB */) {
     hkCriticalSection_ctor(self, 0);
-    self->unk40 = cinfo->unk20;
+    self->unk40 = cinfo->threadCount;
     hkJobQueueHwSetup_ctor(&self->unk78);
     self->unk41C = 0x80000000;
     self->unk410 = 0;
@@ -94,7 +94,7 @@ extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS 
     Struct_140bf8530_v6* queueData = (Struct_140bf8530_v6*)mm->blockAlloc(0x2B0);
     if (queueData) {
         crt_memset(queueData, 0, 0x2B0);
-        char* entry = (char*)&queueData->unk40;
+        char* entry = (char*)&queueData->jobQueueEntries;
         int n = 0x1A;
         do {
             sub_140bf9ff0(entry);
@@ -109,11 +109,11 @@ extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS 
     ((char*)queueData)[0x34] = 0;
     ((Struct_140bf8530_unk28*)self->unk28)->unk30 = 0;
     hkJobQueueHwSetup_assign(&self->unk78, cinfo);
-    ((Struct_140bf8530_unk28*)self->unk28)->unk2C = 0;
+    ((Struct_140bf8530_unk28*)self->unk28)->activeMask = 0;
     if (self->unk40 > 0) {
         int idx = 0;
         long long r9 = 0;
-        Struct_140bf8530_p* p = (Struct_140bf8530_p*)((Struct_140bf8530_a1*)self)->unk168;
+        Struct_140bf8530_p* p = (Struct_140bf8530_p*)((Struct_140bf8530_a1*)self)->threadSlots;
         do {
             p->unk08 = 0;
             r9 += 2;
@@ -123,9 +123,9 @@ extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS 
             ++p;
             *(unsigned short*)(r9 + (char*)self->unk28 - 2) = 0;
             Struct_140bf8530_q* q = (Struct_140bf8530_q*)self->unk28;
-            unsigned int v = q->unk2C | (1u << idx);
+            unsigned int v = q->activeMask | (1u << idx);
             idx = (int)(unsigned int)(idx + 1);
-            q->unk2C = v;
+            q->activeMask = v;
         } while (idx < self->unk40);
     }
     self->unkC8 = 0;

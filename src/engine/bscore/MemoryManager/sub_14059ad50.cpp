@@ -13,8 +13,8 @@ struct Struct_14059ad50_str {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    char* unk18;                        // 18
-    unsigned short unk20;               // 20
+    char* text;                        // 18  src: GUESS (low)
+    unsigned short textLength;               // 20  src: GUESS (medium)
     unsigned short capacity;               // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
@@ -46,11 +46,11 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
         str->unk00 = zero;
         str->unk08 = zero;
         BSString_Clear(str);  // src: GUESS (low)
-        *(unsigned long long*)&str->unk18 = zero;
-        *(unsigned*)&str->unk20 = zero;
+        *(unsigned long long*)&str->text = zero;
+        *(unsigned*)&str->textLength = zero;
         str->unk28 = zero;
         extra = 0;
-        oldData = str->unk18;
+        oldData = str->text;
         capacity = str->capacity;
         data = oldData;
         newData = oldData;
@@ -59,7 +59,7 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
-            str->unk18 = newData;
+            str->text = newData;
             capacity = newData != 0;
             str->capacity = capacity;
             if (capacity < nonZeroCap)
@@ -70,7 +70,7 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
         }
         if (data) {
             if (!capacity) {
-                str->unk20 = 0;
+                str->textLength = 0;
                 goto L20;
             }
             sameAsDefault = data == str_Empty_19;
@@ -87,12 +87,12 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
         }
         goto L25;
     L16:
-        (str->unk18)[extra] = 0;
+        (str->text)[extra] = 0;
         len16 = 0xFFFF;
         if (extra <= 0xFFFF)
             len16 = extra;
-        str->unk20 = len16;
-        data = str->unk18;
+        str->textLength = len16;
+        data = str->text;
     L20:
         if (oldData != data && oldData) {
             if (MemoryManager_Instance_uiinitFence != 2)

@@ -33,7 +33,7 @@ namespace {
 // Struct_141227280_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141227280_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141227280_newRef) == 0xC, "Struct_141227280_newRef layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_141227280_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141227280_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141227280_oldRef) == 0x10, "Struct_141227280_oldRef layout");
@@ -63,9 +63,9 @@ namespace {
 // Struct_141227280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141227280_this {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    char* cursor;                        // 08  src: GUESS (medium)
+    unsigned int index;                 // 10  src: GUESS (medium)
+    int entryOffset;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141227280_this) == 0x18, "Struct_141227280_this layout");
 }
@@ -194,21 +194,21 @@ unsigned int VisitReturnData::GetFirst_NiPoint3(unsigned* out /* src: GUESS (med
 // sub_141227280  name: VisitReturnData<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::GetNext  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of WeightedModifierVisitor<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the same class and base has the same number of slots (3) and this function there)
 unsigned int VisitReturnData::GetNext(Struct_141227280* out /* src: GUESS (low) */) {
     SKD_FN(141227280);
-    unsigned index = ((Struct_141227280_this*)this)->unk10 + 1;  // src: GUESS (medium) (advanced cursor, stored back below)
-    ContainerVisitCursor* owner = (ContainerVisitCursor*)((Struct_141227280_this*)this)->unk08;  // src: GUESS (medium) (container read from iter+0x8)
-    ((Struct_141227280_this*)this)->unk10 = index;
+    unsigned index = ((Struct_141227280_this*)this)->index + 1;  // src: GUESS (medium) (advanced cursor, stored back below)
+    ContainerVisitCursor* owner = (ContainerVisitCursor*)((Struct_141227280_this*)this)->cursor;  // src: GUESS (medium) (container read from iter+0x8)
+    ((Struct_141227280_this*)this)->index = index;
     unsigned count = owner->index;  // src: GUESS (medium) (element count of owner)
     bool hasEntry = count > index;  // src: GUESS (medium) (result returned as zero-extended bool)
     if (count > index) {
-        Struct_141227190_entry* entry = (Struct_141227190_entry*)&((unsigned char(*)[0x58])((char*)owner->container + ((Struct_141227280_this*)this)->unk14))[index];  // src: GUESS (medium) (0x58-byte record)
+        Struct_141227190_entry* entry = (Struct_141227190_entry*)&((unsigned char(*)[0x58])((char*)owner->container + ((Struct_141227280_this*)this)->entryOffset))[index];  // src: GUESS (medium) (0x58-byte record)
         out->unk00 = entry->unk00;
         Struct_141227280_newRef* newRef = (Struct_141227280_newRef*)entry->ref;  // src: GUESS (medium) (refcounted pointer from record)
         Struct_141227280_oldRef* oldRef = (Struct_141227280_oldRef*)out->unk08;  // src: GUESS (medium) (previous refcounted pointer held by out)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->unk08);  // addref new
+                _InterlockedIncrement((volatile long*)&newRef->refCount);  // addref new
             out->unk08 = newRef;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)  // release old
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)  // release old
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }
@@ -221,13 +221,13 @@ unsigned int VisitReturnData::GetNext(Struct_141227280* out /* src: GUESS (low) 
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int VisitReturnData::GetNext_MovementVector(unsigned* outElement /* src: GUESS (medium) */) {
     SKD_FN(141227300);
-    ContainerVisitCursor* container = (ContainerVisitCursor*)((Struct_141227280_this*)this)->unk08;  // src: GUESS (medium)
-    unsigned idx = ((Struct_141227280_this*)this)->unk10 + 1;  // src: GUESS (medium)
-    ((Struct_141227280_this*)this)->unk10 = idx;
+    ContainerVisitCursor* container = (ContainerVisitCursor*)((Struct_141227280_this*)this)->cursor;  // src: GUESS (medium)
+    unsigned idx = ((Struct_141227280_this*)this)->index + 1;  // src: GUESS (medium)
+    ((Struct_141227280_this*)this)->index = idx;
     unsigned n = container->index;  // src: GUESS (medium)
     bool ok = n > idx;  // src: GUESS (high)
     if (ok) {
-        unsigned* p = (unsigned*)&((unsigned char(*)[0x58])((char*)container->container + ((Struct_141227280_this*)this)->unk14))[idx];  // src: GUESS (medium)
+        unsigned* p = (unsigned*)&((unsigned char(*)[0x58])((char*)container->container + ((Struct_141227280_this*)this)->entryOffset))[idx];  // src: GUESS (medium)
         outElement[0] = p[0];
         outElement[1] = p[1];
         outElement[2] = p[2];
@@ -243,13 +243,13 @@ unsigned int VisitReturnData::GetNext_MovementVector(unsigned* outElement /* src
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int VisitReturnData::GetNext_NiPoint3(unsigned* outData /* src: GUESS (medium) */) {
     SKD_FN(141227360);
-    ContainerVisitCursor* container = (ContainerVisitCursor*)((Struct_141227280_this*)this)->unk08;  // src: GUESS (medium)
-    unsigned cursor = ((Struct_141227280_this*)this)->unk10 + 1;  // src: GUESS (medium)
-    ((Struct_141227280_this*)this)->unk10 = cursor;
+    ContainerVisitCursor* container = (ContainerVisitCursor*)((Struct_141227280_this*)this)->cursor;  // src: GUESS (medium)
+    unsigned cursor = ((Struct_141227280_this*)this)->index + 1;  // src: GUESS (medium)
+    ((Struct_141227280_this*)this)->index = cursor;
     unsigned count = container->index;  // src: GUESS (medium)
     bool inRange = count > cursor;  // src: GUESS (high)
     if (inRange) {
-        unsigned* elem = (unsigned*)&((unsigned char(*)[0x58])((char*)container->container + ((Struct_141227280_this*)this)->unk14))[cursor];  // src: GUESS (medium)
+        unsigned* elem = (unsigned*)&((unsigned char(*)[0x58])((char*)container->container + ((Struct_141227280_this*)this)->entryOffset))[cursor];  // src: GUESS (medium)
         outData[0] = elem[0];
         outData[1] = elem[1];
         outData[2] = elem[2];

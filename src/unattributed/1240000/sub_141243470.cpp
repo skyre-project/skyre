@@ -13,7 +13,7 @@ namespace {
 // Struct_141243470_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141243470_mesh {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char navMesh[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141243470_mesh) == 0x8, "Struct_141243470_mesh layout");
 }
@@ -38,9 +38,9 @@ struct Struct_141243470_start {
     unsigned char _pad_A[0x6];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float posX;                        // 18  src: GUESS (medium)
+    float posY;                        // 1C  src: GUESS (medium)
+    float posZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141243470_start) == 0x28, "Struct_141243470_start layout");
@@ -99,9 +99,9 @@ extern "C" bool sub_141243470(Struct_141243470_ctx* ctx /* src: GUESS (low) */, 
         float* p = d.p;  // src: GUESS (medium)
         float x = arc->unk00;  // src: GUESS (medium)
         float y = arc->unk04;  // src: GUESS (medium)
-        cur.f18 = start->unk18;
-        cur.f1c = start->unk1C;
-        cur.f20 = start->unk20;
+        cur.f18 = start->posX;
+        cur.f1c = start->posY;
+        cur.f20 = start->posZ;
         p[1] = y;
         cur.q0 = start->unk00;
         p[0] = x;
@@ -118,7 +118,7 @@ extern "C" bool sub_141243470(Struct_141243470_ctx* ctx /* src: GUESS (low) */, 
                     return resolved;  // src: GUESS (low)
                 *(long long*)&next.f18 = 0;
                 next.f20 = 0;
-                resolved = BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh((long long)&cur, (long long)((Struct_141243470_mesh*)mesh)->unk04, (long long)p, (long long)&next);  // src: GUESS (low)
+                resolved = BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh((long long)&cur, (long long)((Struct_141243470_mesh*)mesh)->navMesh, (long long)p, (long long)&next);  // src: GUESS (low)
                 if (resolved) {
                     NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, &d.x, arc->unk10, mesh, &next);
                     float px = p[0];  // src: GUESS (medium)

@@ -18,15 +18,15 @@ namespace {
 // Struct_14012ddc0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012ddc0_src {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned char top[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char right[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bottom[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     unsigned long long unk30;           // 30
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char children[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
 };
@@ -40,10 +40,10 @@ extern "C" void* sub_14012ddc0(UI_element* self, const Struct_14012ddc0_src* src
   ((char*)self)[8] = ((const char*)src)[8];
   ((char*)self)[9] = ((const char*)src)[9];
   ((char*)self)[10] = ((const char*)src)[10];
-  unsigned w = (const unsigned int)src->unk0C;
-  __m128 c = _mm_load_ss((const float*)&src->unk18);
-  __m128 b = _mm_load_ss((const float*)&src->unk14);
-  __m128 a = _mm_load_ss((const float*)&src->unk10);
+  unsigned w = (const unsigned int)src->left;
+  __m128 c = _mm_load_ss((const float*)&src->bottom);
+  __m128 b = _mm_load_ss((const float*)&src->right);
+  __m128 a = _mm_load_ss((const float*)&src->top);
   _mm_store_ss((float*)&self->top, a);
   _mm_store_ss((float*)&self->right, b);
   _mm_store_ss((float*)&self->bottom, c);
@@ -51,7 +51,7 @@ extern "C" void* sub_14012ddc0(UI_element* self, const Struct_14012ddc0_src* src
   *(unsigned long long*)&self->unk20 = (const unsigned long long)src->unk20;
   self->unk28 = (const unsigned int)src->unk28;
   *(unsigned long long*)&self->button3 = (const unsigned long long)src->unk30;
-  std_vector_T_ctor_2c5c0((char*)&self->childrenBegin, (const char*)&src->unk38);
+  std_vector_T_ctor_2c5c0((char*)&self->childrenBegin, (const char*)&src->children);
   *(unsigned*)&((Struct_14012ddc0_self*)self)->unk50 = (const unsigned int)src->unk50;
   return (char*)self;
 }

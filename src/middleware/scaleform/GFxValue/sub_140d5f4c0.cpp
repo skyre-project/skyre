@@ -8,12 +8,12 @@
 namespace {
 // Struct_140d5f4c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5f4c0_result {
-    unsigned char unk00;  // 00
+    unsigned char tagFlags;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x13];
     int searchDepth;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x48];
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
+    unsigned char elementType;                // 60  src: GUESS (medium)
+    unsigned char elementFlags;                // 61  src: GUESS (medium)
     unsigned char _pad_62[0x2];
 };
 static_assert(sizeof(Struct_140d5f4c0_result) == 0x64, "Struct_140d5f4c0_result layout");
@@ -23,11 +23,11 @@ namespace {
 // Struct_140d5f4c0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5f4c0_v12 {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    int depth;                          // 14  src: GUESS (medium)
+    void* placeTag;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x40];
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
+    unsigned char elementType;                // 60  src: GUESS (medium)
+    unsigned char elementFlags;                // 61  src: GUESS (medium)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140d5f4c0_v12) == 0x68, "Struct_140d5f4c0_v12 layout");
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_140d5f4c0_v12) == 0x68, "Struct_140d5f4c0_v12 layout
 namespace {
 // Struct_140d5f4c0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5f4c0_v15 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long tags;           // 00  src: GUESS (medium)
+    unsigned long long tagCount;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5f4c0_v15) == 0x10, "Struct_140d5f4c0_v15 layout");
 }
@@ -69,12 +69,12 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
         if (insertPosition) {
             Struct_140d5f4c0_v12* snapshotElement = (Struct_140d5f4c0_v12*)unk28[insertPosition - 1];
             long long innerIndex = insertPosition - 1;
-            if (snapshotElement->unk14 == searchDepth) {
+            if (snapshotElement->depth == searchDepth) {
                 if (snapshotElement) {
-                    if (snapshotElement->unk60) {
+                    if (snapshotElement->elementType) {
                         result = (Struct_140d5f4c0_result*)GFxTimelineSnapshot_RemoveAtIndex(object, insertPosition - 1);
                     } else {
-                        char* unk18 = (char*)snapshotElement->unk18;
+                        char* unk18 = (char*)snapshotElement->placeTag;
                         if (!unk18)
                             return GFxTimelineSnapshot_RemoveAtIndex(object, innerIndex);
                         if (object->unk60)
@@ -82,17 +82,17 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
                         Struct_140d5f4c0_v15* firstFrame = (Struct_140d5f4c0_v15*)(*(char* (**)(char*))(*(char**)unk18 + 0x48))(unk18);
                         if (!firstFrame)
                             return GFxTimelineSnapshot_RemoveAtIndex(object, innerIndex);
-                        unsigned long long unk08 = firstFrame->unk08;
+                        unsigned long long unk08 = firstFrame->tagCount;
                         if (!unk08)
                             return GFxTimelineSnapshot_RemoveAtIndex(object, innerIndex);
-                        for (char** i = (char**)firstFrame->unk00;; ++i) {
+                        for (char** i = (char**)firstFrame->tags;; ++i) {
                             result = (Struct_140d5f4c0_result*)*i;
-                            if ((result->unk00 & 4) != 0)
+                            if ((result->tagFlags & 4) != 0)
                                 break;
                             if (++tagIndex >= unk08)
                                 return GFxTimelineSnapshot_RemoveAtIndex(object, innerIndex);
                         }
-                        snapshotElement->unk61 |= 2;
+                        snapshotElement->elementFlags |= 2;
                     }
                 }
             }
@@ -100,9 +100,9 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
     }
     if (!object->unk60) {
         result = (Struct_140d5f4c0_result*)GFxTimelineSnapshot_Add(object, searchDepth);
-        result->unk61 |= 2;
+        result->elementFlags |= 2;
         result->searchDepth = searchDepth;
-        result->unk60 = 3;
+        result->elementType = 3;
     }
     return (char*)result;
 }

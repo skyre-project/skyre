@@ -9,8 +9,8 @@ namespace {
 // Struct_1412f11d0_shard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f11d0_shard {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char items[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f11d0_shard) == 0x40, "Struct_1412f11d0_shard layout");
 }
@@ -19,10 +19,10 @@ namespace {
 // Struct_1412f11d0_set: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f11d0_set {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int shardIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x40];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x40];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char indexLock[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f11d0_set) == 0x58, "Struct_1412f11d0_set layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_1412f11d0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f11d0_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f11d0_vec) == 0x18, "Struct_1412f11d0_vec layout");
 }
@@ -55,24 +55,24 @@ extern "C" void* sub_1412f11d0(void** self /* src: GUESS (medium) */, unsigned l
     long long setRef;
     Struct_1412f11d0_set* set = (Struct_1412f11d0_set*)*bnet_GetCallbackQueue(&setRef);
     if (set) {
-        bnet_CriticalSection_Lock(&set->unk10);
-        bnet_CriticalSection_Lock(&set->unk50);
-        Struct_1412f11d0_shard* shard = (Struct_1412f11d0_shard*)((char*)set + ((long long)set->unk08 << 6));
-        bnet_CriticalSection_Lock(&shard->unk10);
-        Struct_1412f11d0_vec* vec = (Struct_1412f11d0_vec*)&shard->unk38;
-        unsigned long long* end = (unsigned long long*)vec->unk08;
-        if ((unsigned long long*)vec->unk10 == end) {
+        bnet_CriticalSection_Lock(&set->lock);
+        bnet_CriticalSection_Lock(&set->indexLock);
+        Struct_1412f11d0_shard* shard = (Struct_1412f11d0_shard*)((char*)set + ((long long)set->shardIndex << 6));
+        bnet_CriticalSection_Lock(&shard->lock);
+        Struct_1412f11d0_vec* vec = (Struct_1412f11d0_vec*)&shard->items;
+        unsigned long long* end = (unsigned long long*)vec->end;
+        if ((unsigned long long*)vec->capacityEnd == end) {
             std_vector_Emplace_reallocate_dbc10((long long*)vec, (char*)end, rec);
         } else {
             end[0] = rec[0];
             end[1] = rec[1];
             rec[0] = 0;
             rec[1] = 0;
-            *(long long*)&vec->unk08 += 0x10;
+            *(long long*)&vec->end += 0x10;
         }
-        bnet_CriticalSection_Unlock(&shard->unk10);
-        bnet_CriticalSection_Unlock(&set->unk50);
-        bnet_CriticalSection_Unlock(&set->unk10);
+        bnet_CriticalSection_Unlock(&shard->lock);
+        bnet_CriticalSection_Unlock(&set->indexLock);
+        bnet_CriticalSection_Unlock(&set->lock);
     } else {
         void* obj = (void*)rec[0];
         (*(void (**)(void*))(*(char**)obj + 8))(obj);

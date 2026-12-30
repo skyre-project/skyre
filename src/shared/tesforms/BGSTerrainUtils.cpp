@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14051cd40_out_2) == 0x10, "Struct_14051cd40_out_2 la
 namespace {
 // Struct_14051cd40_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051cd40_out {
-    char unk00;  // 00
+    char isLoaded;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];
     unsigned char unk02[0x2];           // 02
     unsigned char unk04[0x4];           // 04
@@ -127,7 +127,7 @@ char* BGSTerrainUtils::ReadSettingsFile(void* out__p, const char* lodName /* src
     LodHolder holder;  // src: GUESS (medium)
     ((int (*)(char* dst /* src: GUESS (high) */, unsigned long long cap /* src: GUESS (high) */, const char* fmt /* src: GUESS (high) */, ...))crt_sprintf_s_18990)(path, 0x104, str_LODSettingsSLOD, lodName);
     // zero the out-struct before reading
-    out->unk00 = 0;
+    out->isLoaded = 0;
     *(int*)&out->unk02 = 0;
     out->unk08 = 0;
     out->unk10 = 0;
@@ -139,9 +139,9 @@ char* BGSTerrainUtils::ReadSettingsFile(void* out__p, const char* lodName /* src
         BSIOStreamTraits_Read(holder.lodData, &out->unk08, 4);  // src: GUESS (low)
         BSIOStreamTraits_Read(holder.lodData, ((Struct_14051cd40_out_2*)out)->unk0C, 4);  // src: GUESS (low)
         BSIOStreamTraits_Read(holder.lodData, &out->unk10, 4);  // src: GUESS (low)
-        out->unk00 = 1;
+        out->isLoaded = 1;
     } else {
-        out->unk00 = 0;
+        out->isLoaded = 0;
     }
     return (char*)out;  // src: GUESS (low)
 }

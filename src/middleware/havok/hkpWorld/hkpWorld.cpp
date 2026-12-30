@@ -22,11 +22,11 @@ namespace {
 // Struct_140b54b70_param_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b54b70_param_2 {
     unsigned char _pad_0[0x13C];
-    unsigned int unk13C;  // 13C
+    unsigned int uniqueId;  // 13C  src: GUESS (medium)
     unsigned char _pad_140[0x21];
-    unsigned char unk161;               // 161
-    unsigned short unk162;              // 162
-    unsigned short unk164;              // 164
+    unsigned char deactivationCounter;               // 161  src: GUESS (low)
+    unsigned short lowFrameFlags;              // 162  src: GUESS (low)
+    unsigned short highFrameFlags;              // 164  src: GUESS (low)
     unsigned char _pad_166[0x2];
 };
 static_assert(sizeof(Struct_140b54b70_param_2) == 0x168, "Struct_140b54b70_param_2 layout");
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_140b56040_arr) == 0x10, "Struct_140b56040_arr layout
 namespace {
 // Struct_140b598c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b598c0_v16 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -67,8 +67,8 @@ static_assert(sizeof(Struct_140b598c0_v16) == 0x18, "Struct_140b598c0_v16 layout
 namespace {
 // Struct_140b598c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b598c0_v9 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -79,9 +79,9 @@ namespace {
 // Struct_140b598c0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b598c0_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b598c0_Value) == 0x20, "Struct_140b598c0_Value layout");
 }
@@ -92,7 +92,7 @@ struct Struct_140b598c0_result {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b598c0_result) == 0x20, "Struct_140b598c0_result layout");
 }
@@ -196,23 +196,23 @@ long long* hkpWorld::addEntity(long long* entity /* src: GUESS (medium) */, unsi
     if (entity[6] == 0)
         entity[6] = (*(long long (**)(void*))(*(long long*)entity + 0x28))(entity);
     sub_140c02fc0(0.0f, 0.0f, entity + 0x2e);
-    *(unsigned int*)&((Struct_140b54b70_param_2*)entity)->unk162 = 0;
+    *(unsigned int*)&((Struct_140b54b70_param_2*)entity)->lowFrameFlags = 0;
     this->lastEntityUID = (int)this->lastEntityUID + 1;
     *(char*)&this->criticalOperationsAllowed = 0;
-    ((Struct_140b54b70_param_2*)entity)->unk13C = this->lastEntityUID;
+    ((Struct_140b54b70_param_2*)entity)->uniqueId = this->lastEntityUID;
     hkReferencedObject_AddReference(entity);
     hkpWorldOperationUtil_addEntitySI(this, entity, param_3);
 
     unsigned short hi3 = *(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
     unsigned short hi2 = *(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
-    if ((*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter & 3) < (((Struct_140b54b70_param_2*)entity)->unk161 & 3))
+    if ((*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter & 3) < (((Struct_140b54b70_param_2*)entity)->deactivationCounter & 3))
         hi2 = ~(unsigned short)*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
-    if (*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter < ((Struct_140b54b70_param_2*)entity)->unk161)
+    if (*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter < ((Struct_140b54b70_param_2*)entity)->deactivationCounter)
         hi3 = ~(unsigned short)*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
-    ((Struct_140b54b70_param_2*)entity)->unk164 = ((Struct_140b54b70_param_2*)entity)->unk164 & 0x3fff;
-    ((Struct_140b54b70_param_2*)entity)->unk164 |= (unsigned short)(hi3 << 0xe);
-    ((Struct_140b54b70_param_2*)entity)->unk162 = ((Struct_140b54b70_param_2*)entity)->unk162 & 0x3fff;
-    ((Struct_140b54b70_param_2*)entity)->unk162 |= (unsigned short)(hi2 << 0xe);
+    ((Struct_140b54b70_param_2*)entity)->highFrameFlags = ((Struct_140b54b70_param_2*)entity)->highFrameFlags & 0x3fff;
+    ((Struct_140b54b70_param_2*)entity)->highFrameFlags |= (unsigned short)(hi3 << 0xe);
+    ((Struct_140b54b70_param_2*)entity)->lowFrameFlags = ((Struct_140b54b70_param_2*)entity)->lowFrameFlags & 0x3fff;
+    ((Struct_140b54b70_param_2*)entity)->lowFrameFlags |= (unsigned short)(hi2 << 0xe);
 
     this->criticalOperationsLockCount = this->criticalOperationsLockCount + 1;
     *(char*)&this->criticalOperationsAllowed = 1;
@@ -427,13 +427,13 @@ unsigned long long* hkpWorld::CastRay(void* rayInput /* src: GUESS (high) */, vo
     SKD_FN(140b598c0);
     unsigned long long eventKey = 0;
     Struct_140b598c0_Value* Value = (Struct_140b598c0_Value*)TlsGetValue((hkMonitorStream_m_instance));
-    Struct_140b598c0_v9* unk08 = (Struct_140b598c0_v9*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtworldCastRay;
+    Struct_140b598c0_v9* unk08 = (Struct_140b598c0_v9*)Value->timerCursor;
+    if ((unsigned long long)unk08 < Value->timerEnd) {
+        unk08->label = str_TtworldCastRay;
         unsigned long long t = __rdtsc();
         eventKey = (t >> 32) << 32;
-        unk08->unk08 = t;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        unk08->timeStamp = t;
+        Value->timerCursor = (unsigned long long)&unk08->unk10;
     }
     void* kdTreeManager = (void*)*(unsigned long long*)&this->kdTreeManager;
     if (kdTreeManager &&
@@ -452,10 +452,10 @@ unsigned long long* hkpWorld::CastRay(void* rayInput /* src: GUESS (high) */, vo
     }
     Struct_140b598c0_result* result = (Struct_140b598c0_result*)TlsGetValue((hkMonitorStream_m_instance));
     Struct_140b598c0_v16* monitorEntry = (Struct_140b598c0_v16*)result->monitorEntry;
-    if ((unsigned long long)monitorEntry < result->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((unsigned long long)monitorEntry < result->timerEnd) {
+        monitorEntry->label = str_Et;
         result = (Struct_140b598c0_result*)__rdtsc();
-        monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
+        monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
         result->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return (unsigned long long*)result;

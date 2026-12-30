@@ -24,11 +24,11 @@ namespace {
 // Struct_1406ba8f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ba8f0_owner {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int freeCount;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x188];
-    void* unk198;  // 198
+    void* entries;  // 198  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ba8f0_owner) == 0x1A0, "Struct_1406ba8f0_owner layout");
 }
@@ -36,9 +36,9 @@ extern "C" void EmptyFunction_beb30(void*, void*);  // 1406beb30
 
 extern "C" void sub_1406ba8f0(Struct_1406ba8f0_owner* owner /* src: GUESS (low) */) {
     try {
-        Struct_1406ba8f0_entry* entry = (Struct_1406ba8f0_entry*)owner->unk198;  // src: GUESS (medium) first entry of the 0x18-byte array
+        Struct_1406ba8f0_entry* entry = (Struct_1406ba8f0_entry*)owner->entries;  // src: GUESS (medium) first entry of the 0x18-byte array
         if (entry) {
-            for (int remaining = owner->unk04; remaining;  // src: GUESS (medium) entries left to visit
+            for (int remaining = owner->capacity; remaining;  // src: GUESS (medium) entries left to visit
                  ++entry) {
                 --remaining;
                 if (entry->unk10) {
@@ -46,12 +46,12 @@ extern "C" void sub_1406ba8f0(Struct_1406ba8f0_owner* owner /* src: GUESS (low) 
                     entry->unk10 = 0;
                 }
             }
-            *(unsigned long long*)&owner->unk04 = 0;
-            owner->unk198 = 0;
-            owner->unk0C = 0;
+            *(unsigned long long*)&owner->capacity = 0;
+            owner->entries = 0;
+            owner->freeCount = 0;
         } else {
-            *(unsigned long long*)&owner->unk04 = 0;
-            owner->unk0C = 0;
+            *(unsigned long long*)&owner->capacity = 0;
+            owner->freeCount = 0;
         }
     } catch (...) {
         throw;

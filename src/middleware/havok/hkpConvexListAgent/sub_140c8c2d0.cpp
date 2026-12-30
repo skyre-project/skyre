@@ -11,10 +11,10 @@
 namespace {
 // Struct_140c8c2d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8c2d0_v10 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
+    char* splitName;                        // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c8c2d0_v10) == 0x20, "Struct_140c8c2d0_v10 layout");
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140c8c2d0_v10) == 0x20, "Struct_140c8c2d0_v10 layout
 namespace {
 // Struct_140c8c2d0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8c2d0_v13 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140c8c2d0_v13) == 0x18, "Struct_140c8c2d0_v13 layout
 namespace {
 // Struct_140c8c2d0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8c2d0_v17 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -48,7 +48,7 @@ struct Struct_140c8c2d0_v12 {
     unsigned char _pad_0[0x8];
     unsigned long long firstEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c2d0_v12) == 0x20, "Struct_140c8c2d0_v12 layout");
 }
@@ -59,7 +59,7 @@ struct Struct_140c8c2d0_v16 {
     unsigned char _pad_0[0x8];
     unsigned long long secondEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c2d0_v16) == 0x20, "Struct_140c8c2d0_v16 layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_140c8c2d0_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c2d0_value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c2d0_value) == 0x20, "Struct_140c8c2d0_value layout");
 }
@@ -100,13 +100,13 @@ struct alignas(16) Coll {
 
 extern "C" void* sub_140c8c2d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCastCollisionInput* input, hkpCdPointCollector* collector, hkpCdPointCollector* startCollector) {
     Struct_140c8c2d0_value* value = (Struct_140c8c2d0_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c2d0_v10* unk08 = (Struct_140c8c2d0_v10*)value->unk08;
-    if ((unsigned long long)unk08 < value->unk18) {
-        unk08->unk00 = str_LtCvsListAgent;
-        unk08->unk10 = str_StcheckHull;
+    Struct_140c8c2d0_v10* unk08 = (Struct_140c8c2d0_v10*)value->timerCursor;
+    if ((unsigned long long)unk08 < value->timerEnd) {
+        unk08->label = str_LtCvsListAgent;
+        unk08->splitName = str_StcheckHull;
         unsigned long long t = __rdtsc();
-        unk08->unk08 = t;
-        value->unk08 = (unsigned long long)&unk08->unk18;
+        unk08->timeStamp = t;
+        value->timerCursor = (unsigned long long)&unk08->unk18;
     }
     Coll c;
     c.flag = 0;
@@ -117,10 +117,10 @@ extern "C" void* sub_140c8c2d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
     if (c.flag) {
         Struct_140c8c2d0_v12* firstStream = (Struct_140c8c2d0_v12*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c8c2d0_v13* firstEntry = (Struct_140c8c2d0_v13*)firstStream->firstEntry;
-        if ((unsigned long long)firstEntry < firstStream->unk18) {
-            firstEntry->unk00 = str_Stchild;
+        if ((unsigned long long)firstEntry < firstStream->timerEnd) {
+            firstEntry->label = str_Stchild;
             unsigned long long t = __rdtsc();
-            firstEntry->unk08 = t;
+            firstEntry->timeStamp = t;
             firstStream->firstEntry = (unsigned long long)&firstEntry->unk10;
         }
         hkpSymmetricAgent_staticLinearCast_8bae0(bodyA, bodyB, input, collector, startCollector);
@@ -128,10 +128,10 @@ extern "C" void* sub_140c8c2d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
     void* result = TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c2d0_v16* secondStream = (Struct_140c8c2d0_v16*)result;
     Struct_140c8c2d0_v17* secondEntry = (Struct_140c8c2d0_v17*)secondStream->secondEntry;
-    if ((unsigned long long)secondEntry < secondStream->unk18) {
-        secondEntry->unk00 = str_lt;
+    if ((unsigned long long)secondEntry < secondStream->timerEnd) {
+        secondEntry->label = str_lt;
         result = (void*)__rdtsc();
-        secondEntry->unk08 = (unsigned)(unsigned long long)result;
+        secondEntry->timeStamp = (unsigned)(unsigned long long)result;
         secondStream->secondEntry = (unsigned long long)&secondEntry->unk10;
     }
     return result;

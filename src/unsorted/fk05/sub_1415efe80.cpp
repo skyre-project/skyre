@@ -9,10 +9,10 @@ namespace {
 // Struct_1415efe80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415efe80_item {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* childrenBegin;                        // 38  src: GUESS (medium)
+    void* childrenEnd;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
-    unsigned char unk58;  // 58
+    unsigned char isPendingDelete;  // 58  src: GUESS (medium)
     unsigned char _pad_59[0x7];
 };
 static_assert(sizeof(Struct_1415efe80_item) == 0x60, "Struct_1415efe80_item layout");
@@ -160,7 +160,7 @@ extern "C" void sub_1415efe80(void* a1, float deltaTime /* src: GUESS (low) */) 
         for (int32_t i = (int32_t)listCount - 1; i >= 0; --i) {
             char** listBase = (char**)(*(void**)&mgr->unk90);
             Struct_1415efe80_item* item = (Struct_1415efe80_item*)listBase[i];
-            if (item->unk58 != 0) {
+            if (item->isPendingDelete != 0) {
                 char** dst = listBase + i;
                 char** src = dst + 1;
                 crt_memmove(dst, src, (*(char**)&mgr->unk98) - (char*)src);
@@ -169,11 +169,11 @@ extern "C" void sub_1415efe80(void* a1, float deltaTime /* src: GUESS (low) */) 
             } else {
                 auto fn = *(long long(__fastcall**)(char*, float))(*(char**)item + 0x18);
                 if (fn == &UpdateChildren_0aa90) {
-                    uintptr_t subCount = ((void**)item->unk40 - (void**)item->unk38);
+                    uintptr_t subCount = ((void**)item->childrenEnd - (void**)item->childrenBegin);
                     for (uintptr_t j = 0; j < subCount; ++j) {
-                        Opaque_1415efe80_child* child = (Opaque_1415efe80_child*)((void**)item->unk38)[j];
+                        Opaque_1415efe80_child* child = (Opaque_1415efe80_child*)((void**)item->childrenBegin)[j];
                         CallUpdate(child, deltaTime);
-                        subCount = ((void**)item->unk40 - (void**)item->unk38);
+                        subCount = ((void**)item->childrenEnd - (void**)item->childrenBegin);
                     }
                 } else {
                     fn((char*)item, deltaTime);

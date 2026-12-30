@@ -271,8 +271,8 @@ struct Struct_setRef_nw {
 namespace {
 // Struct_14101b070_entries_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14101b070_entries_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int startIndex;                 // 00  src: GUESS (low)
+    unsigned int triangleCount;                 // 04  src: GUESS (low)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
     unsigned char unk10;                // 10
@@ -283,8 +283,8 @@ namespace {
 // Struct_14101b070_outGeom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101b070_outGeom {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk130[0x18];         // 130  src: SHAPE (embedded object: address only)
+    unsigned char effectState[0x8];          // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char skinInstance[0x18];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long bindResult;                   // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14101b070_outGeom) == 0x150, "Struct_14101b070_outGeom layout");
@@ -312,8 +312,8 @@ namespace {
 // Struct_14101b070_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14101b070_node {
     unsigned char _pad_0[0x118];
-    void* unk118;                          // 118
-    Struct_14101b070_node_unk120* unk120;  // 120
+    void* shaderProperty;                          // 118  src: GUESS (medium)
+    Struct_14101b070_node_unk120* geometryData;  // 120  src: GUESS (medium)
     void* modelData;                          // 128  src: GUESS (low)
     unsigned char _pad_130[0x8];
     void* entries;                       // 138  src: GUESS (low)
@@ -1102,7 +1102,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
     Struct_14101b070_node* node = (Struct_14101b070_node*)((VFn1)vslot((char*)self, SlotOf(BSLODTriShape, AsNiTriShape)))((char*)self);  // src: GUESS (medium) (vt[15] result)
     if (!node)
         return nullptr;
-    if (!node->unk118) {
+    if (!node->shaderProperty) {
         char* raw = (char*)allocObj(0xa0);
         BSShaderProperty* prop = (BSShaderProperty*)(raw ? (char*)BSEffectShaderProperty_ctor(raw) : 0);  // src: GUESS (medium) (new BSEffectShaderProperty)
         prop->SetFlags(0x1f, 1);
@@ -1111,10 +1111,10 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
         BSEffectShaderMaterial_ctor(mat);
         _mm_storeu_si128((__m128i*)&((BSEffectShaderMaterial*)mat)->baseColor.red, _mm_loadu_si128((const __m128i*)g_BSGeometry_BuildRenderGeometry_vector));
         prop->SetMaterial((BSShaderMaterial*)mat, false);
-        setRef((char**)&node->unk118, (char*)prop, true);
+        setRef((char**)&node->shaderProperty, (char*)prop, true);
         BSEffectShaderMaterial_dtor_56130((void**)mat);
     }
-    NiGeometryData* geomData = (NiGeometryData*)node->unk120;  // src: GUESS (low) (skin/geometry data at +0x120)
+    NiGeometryData* geomData = (NiGeometryData*)node->geometryData;  // src: GUESS (low) (skin/geometry data at +0x120)
     long long vertexData = (long long)geomData->vertex;  // src: GUESS (low)
     long long indexData = (long long)geomData->texture;  // src: GUESS (low)
     long long triData = (long long)geomData->normal;  // src: GUESS (low)
@@ -1133,7 +1133,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
         if (isSubIndex) {
             BSDynamicTriShape* raw = (BSDynamicTriShape*)allocObj(0x180);
             if (raw) {
-                unsigned cnt = node->unk120->unk10;
+                unsigned cnt = node->geometryData->unk10;
                 dataBuf = (BSDynamicTriShape*)BSDynamicTriShape_ctor_fd540(raw, 0, cnt, 0, cnt << 4);  // src: GUESS (low)
             } else {
                 dataBuf = 0;
@@ -1145,7 +1145,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
             outGeom = (Struct_14101b070_outGeom*)(raw ? (char*)BSTriShape_ctor_f2250(raw) : 0);  // src: GUESS (low)
         }
         long long bindResult = BuildSkinPartitionVertexBuffer(self, subIndexData);  // src: GUESS (low)
-        setRef((char**)&outGeom->unk130, (char*)modelData, false);
+        setRef((char**)&outGeom->skinInstance, (char*)modelData, false);
         outGeom->bindResult = bindResult;
         if (isSubIndex && dataBuf) {
             BSDynamicTriShape_UpdateDynamicPositions(dataBuf, vertexData, 1);  // src: GUESS (low)
@@ -1153,22 +1153,22 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
         }
     } else {
         Opaque_14101b070_skinCheck* skinCheck = (Opaque_14101b070_skinCheck*)((VFn1)vslot((char*)node, SlotOf(NiObject, AsSegmentedTriShape)))((char*)node);  // src: GUESS (low) (vt[10] test); class: GUESS (confidence: medium) (read, not recorded)
-        NiTriShapeData* srcData = (NiTriShapeData*)node->unk120;  // src: GUESS (low)
+        NiTriShapeData* srcData = (NiTriShapeData*)node->geometryData;  // src: GUESS (low)
         if (skinCheck) {
             unsigned vertexCount = srcData->vertices;  // src: GUESS (low)
             const Opaque_141018210_srcData* vertexBuf = (Opaque_141018210_srcData*)NiTriShapeData_GetTriList((char*)srcData);  // src: GUESS (low)
             unsigned flagArg = 1;  // src: GUESS (low)
             if (!node->unk149)
                 flagArg = node->unk140;
-            outGeom = (Struct_14101b070_outGeom*)sub_141018210(node->unk120->unk68, flagArg, vertexBuf, vertexCount,  // src: GUESS (low)
+            outGeom = (Struct_14101b070_outGeom*)sub_141018210(node->geometryData->unk68, flagArg, vertexBuf, vertexCount,  // src: GUESS (low)
                                                                vertexData, indexData, 0, triData, partEnd, partEnd2, extraData, 0, 0, 0, 0, 0);
             for (unsigned i = 0; i < sub_14101bd00((char*)node); ++i) {
                 char* entries = (char*)node->entries;  // src: GUESS (low)
-                unsigned entryCount = *(unsigned*)&((Struct_14101b070_entries_el*)entries)[i].unk04;  // src: GUESS (low)
+                unsigned entryCount = *(unsigned*)&((Struct_14101b070_entries_el*)entries)[i].triangleCount;  // src: GUESS (low)
                 if (entryCount) {
                     unsigned entryFlag = 0;  // src: GUESS (low)
                     if (!node->unk149)
-                        entryFlag = *(unsigned*)&((Struct_14101b070_entries_el*)entries)[i].unk00;
+                        entryFlag = *(unsigned*)&((Struct_14101b070_entries_el*)entries)[i].startIndex;
                     BSSubIndexTriShape_SetSegment((char*)outGeom, i, entryFlag, entryCount, ((Struct_14101b070_entries_el*)entries)[i].unk08,  // src: GUESS (low)
                                   ((Struct_14101b070_entries_el*)entries)[i].unk10);
                 } else {
@@ -1179,7 +1179,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
         } else {
             unsigned vertexCount2 = srcData->vertices;  // src: GUESS (low)
             const Opaque_14101b070_vertexBuf2* vertexBuf2 = (Opaque_14101b070_vertexBuf2*)NiTriShapeData_GetTriList((char*)srcData);  // src: GUESS (low)
-            NiTriShapeData* skinSrc = (NiTriShapeData*)node->unk120;  // src: GUESS (low)
+            NiTriShapeData* skinSrc = (NiTriShapeData*)node->geometryData;  // src: GUESS (low)
             if (isSubIndex) {
                 outGeom = (Struct_14101b070_outGeom*)BSTriShape_CreateFromVertexData(1, skinSrc->triangles, vertexBuf2, vertexCount2, vertexData,  // src: GUESS (low)
                                                                                      indexData, 0, triData, partEnd, partEnd2, extraData, 0, 0, 0, 0, 0);
@@ -1197,7 +1197,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
     NiObjectNET* effectNode = (NiObjectNET*)geom->spEffectState;  // src: GUESS (medium) (NiProperty at +0x118)
     if (effectNode)
         ((VFn2)(*(const BSGeometry_vtbl**)((char*)effectNode))->AttachProperty)((char*)effectNode, (long long)outGeom);  // class: GUESS (confidence: medium) (read, not recorded)
-    setRef((char**)&outGeom->unk128, (char*)effectNode, true);
+    setRef((char**)&outGeom->effectState, (char*)effectNode, true);
     NiObjectNET* effectNode2 = (NiObjectNET*)geom->spEffectState;  // src: GUESS (medium)
     if (effectNode2)
         ((VFn2)(*(const BSShaderProperty_vtbl**)((char*)effectNode2))->FinishSetupGeometry)((char*)effectNode2, (long long)outGeom);  // class: GUESS (confidence: low) (read, not recorded)

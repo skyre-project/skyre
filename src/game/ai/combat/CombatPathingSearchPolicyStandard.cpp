@@ -19,7 +19,7 @@ namespace {
 // Struct_1408e3ed0_flagTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408e3ed0_flagTable_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408e3ed0_flagTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408e3ed0_flagTable_el {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int triangleFlags;  // 0C  src: GUESS (medium)
 };
 }
 namespace {
@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1408e3ed0_unk40_el) == 0xC, "Struct_1408e3ed0_unk40_
 namespace {
 // Struct_1408e3ed0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3ed0_entry {
-    int unk00;  // 00
+    int edgeType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1408e3ed0_entry) == 0x8, "Struct_1408e3ed0_entry layout");
@@ -52,7 +52,7 @@ namespace {
 // Struct_1408e3ed0_ctxEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3ed0_ctxEntry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int triangleFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e3ed0_ctxEntry) == 0x10, "Struct_1408e3ed0_ctxEntry layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1408e3ed0_queryFlags_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of CombatPathingSearchPolicyStandard::unk00; class not known)
 struct Struct_1408e3ed0_queryFlags_unk00 {
     unsigned char _pad_0[0xC8];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
+    unsigned char doorParameters[0x8];  // C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e3ed0_queryFlags_unk00) == 0xD0, "Struct_1408e3ed0_queryFlags_unk00 layout");
 }
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_1408e3ed0_searchCtx) == 0x10, "Struct_1408e3ed0_sear
 namespace {
 // Struct_1408e3ed0_nodeRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e3ed0_nodeRef {
-    void* unk00;                        // 00
+    void* navmesh;                        // 00  src: GUESS (medium)
     unsigned short tableIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     int queryKind;  // 10  src: GUESS (low)
@@ -90,9 +90,9 @@ struct Struct_1408e3ed0_owner {
     unsigned char _pad_0[0x28];
     long long flagTable;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
-    Struct_1408e3ed0_unk40_el* unk40;  // 40
+    Struct_1408e3ed0_unk40_el* extraEdgeInfos;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1408e3ed0_owner) == 0x58, "Struct_1408e3ed0_owner layout");
@@ -102,7 +102,7 @@ namespace {
 // Struct_1408e3fc0_segStart: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3fc0_segStart {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float locationX;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e3fc0_segStart) == 0x14, "Struct_1408e3fc0_segStart layout");
 }
@@ -128,11 +128,11 @@ static_assert(sizeof(Struct_1408e3fc0_owner) == 0xA0, "Struct_1408e3fc0_owner la
 namespace {
 // Struct_1408e3fc0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3fc0_e {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float centerX;                        // 00  src: GUESS (medium)
+    float centerY;                        // 04  src: GUESS (medium)
+    float centerZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    float unk18;                        // 18
+    float radius;                        // 18  src: GUESS (medium)
     float strength;                        // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e3fc0_e) == 0x20, "Struct_1408e3fc0_e layout");
@@ -140,9 +140,9 @@ static_assert(sizeof(Struct_1408e3fc0_e) == 0x20, "Struct_1408e3fc0_e layout");
 namespace {
 // Struct_1408e3fc0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e3fc0_list {
-    Struct_1408e3fc0_unk00_el* unk00;  // 00
+    Struct_1408e3fc0_unk00_el* obstacles;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int obstacleCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408e3fc0_list) == 0x18, "Struct_1408e3fc0_list layout");
@@ -192,15 +192,15 @@ char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* sea
     int queryKind = nodeRef->queryKind;  // src: GUESS (low)
     if ((unsigned)queryKind <= 2) {
         __int64 tableIndex = nodeRef->tableIndex;  // src: GUESS (low)
-        Struct_1408e3ed0_owner* owner = (Struct_1408e3ed0_owner*)nodeRef->unk00;  // src: GUESS (low)
+        Struct_1408e3ed0_owner* owner = (Struct_1408e3ed0_owner*)nodeRef->navmesh;  // src: GUESS (low)
         __int64 flagTable = owner->flagTable;  // src: GUESS (low)
-        int flagBits = ((Struct_1408e3ed0_flagTable_el*)flagTable)[tableIndex].unk0C;  // src: GUESS (low)
+        int flagBits = ((Struct_1408e3ed0_flagTable_el*)flagTable)[tableIndex].triangleFlags;  // src: GUESS (low)
         if (_bittest((long*)&flagBits, queryKind)) {
-            unsigned int entryIndex = ((unsigned short*)((Struct_1408e3ed0_flagTable_h*)flagTable)->unk06)[(queryKind + 8 * tableIndex)];  // src: GUESS (low)
-            if (entryIndex < owner->unk50) {
-                Struct_1408e3ed0_entry* entry = (Struct_1408e3ed0_entry*)(owner->unk40)[(__int64)entryIndex].unk00;  // src: GUESS (low)
+            unsigned int entryIndex = ((unsigned short*)((Struct_1408e3ed0_flagTable_h*)flagTable)->edgeLinks)[(queryKind + 8 * tableIndex)];  // src: GUESS (low)
+            if (entryIndex < owner->extraEdgeCount) {
+                Struct_1408e3ed0_entry* entry = (Struct_1408e3ed0_entry*)(owner->extraEdgeInfos)[(__int64)entryIndex].unk00;  // src: GUESS (low)
                 if (entry) {
-                    if (entry->unk00 == ((queryFlags->unk08 != 0) + 1))
+                    if (entry->edgeType == ((queryFlags->unk08 != 0) + 1))
                         return 0;
                 }
             }
@@ -209,16 +209,16 @@ char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* sea
     unsigned int ctxIndex = searchCtx->triangle;  // src: GUESS (low)
     Struct_1408e3ed0_ctxEntry* ctxEntry = &((Struct_1408e3ed0_ctxEntry*)(*(char**)&((BSNavmesh*)searchCtx->navMesh)->triangles.data))[(__int64)ctxIndex];  // src: GUESS (low)
     if (queryFlags->unk09) {
-        if ((ctxEntry->unk0C & 0x10) != 0)
+        if ((ctxEntry->triangleFlags & 0x10) != 0)
             return 0;
     }
-    if ((!queryFlags->unk0B && (ctxEntry->unk0C & 0x200) != 0) ||
-        (!queryFlags->unk0A && (ctxEntry->unk0C & 0x200) == 0)) {
+    if ((!queryFlags->unk0B && (ctxEntry->triangleFlags & 0x200) != 0) ||
+        (!queryFlags->unk0A && (ctxEntry->triangleFlags & 0x200) == 0)) {
         return 0;
     }
-    if ((ctxEntry->unk0C & 0x1000) == 0)
+    if ((ctxEntry->triangleFlags & 0x1000) == 0)
         return 1;
-    Opaque_1408e3ed0_ctxFilter* ctxFilter = (Opaque_1408e3ed0_ctxFilter*)&(*(Struct_1408e3ed0_queryFlags_unk00**)&queryFlags->request)->unkC8;  // src: GUESS (low)
+    Opaque_1408e3ed0_ctxFilter* ctxFilter = (Opaque_1408e3ed0_ctxFilter*)&(*(Struct_1408e3ed0_queryFlags_unk00**)&queryFlags->request)->doorParameters;  // src: GUESS (low)
     BSNavmesh* ctxObj = (BSNavmesh*)(searchCtx->navMesh);  // src: GUESS (low)
     float outScore = 0.0f;  // src: GUESS (low)
     return BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(ctxObj, ctxIndex, ctxFilter, &outScore);
@@ -236,7 +236,7 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
     SKD_FN(1408e3fc0);
     CombatNavmeshSearchParams* self /* src: GUESS (medium) */ = (CombatNavmeshSearchParams*)this;
     Struct_1408e3fc0_segStart* segStart /* src: GUESS (medium) */ = (Struct_1408e3fc0_segStart*)segStart__p;
-    float* pa = &segStart->unk10;  // src: GUESS (medium)
+    float* pa = &segStart->locationX;  // src: GUESS (medium)
     float segDx = segEnd->unk10 - pa[0];  // src: GUESS (medium)
     float segDy = segEnd->unk14 - pa[1];  // src: GUESS (medium)
     float segDz = segEnd->unk18 - pa[2];  // src: GUESS (medium)
@@ -248,17 +248,17 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
     Seg seg;  // src: GUESS (medium)
     memset(&seg, 0, sizeof(seg));
     MakeSegment_PointAndDelta(&seg, pa, dv);
-    unsigned n = list->unk10;  // src: GUESS (medium)
+    unsigned n = list->obstacleCount;  // src: GUESS (medium)
     for (unsigned i = 0; i < n; ++i) {  // src: GUESS (medium)
-        Struct_1408e3fc0_e* e = (Struct_1408e3fc0_e*)(list->unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium)
+        Struct_1408e3fc0_e* e = (Struct_1408e3fc0_e*)(list->obstacles)[(unsigned long long)i].unk00;  // src: GUESS (medium)
         Sph s;  // src: GUESS (medium)
         s.tag = g_InitCollisionPairDispatchTable_index;
-        s.c[0] = e->unk00;
-        s.c[1] = e->unk04;
-        s.c[2] = e->unk08;
-        s.r = e->unk18;
+        s.c[0] = e->centerX;
+        s.c[1] = e->centerY;
+        s.c[2] = e->centerZ;
+        s.r = e->radius;
         float entryT, t1;  // src: GUESS (medium)
-        if (0.0f < e->unk18 && CombatMathUtilities_CalculateIntersection(&seg, &s, &entryT, &t1)) {
+        if (0.0f < e->radius && CombatMathUtilities_CalculateIntersection(&seg, &s, &entryT, &t1)) {
             float strength = e->strength;  // src: GUESS (medium)
             if (strength == flt_max()) {
                 float x = segEnd->unk10 - s.c[0];  // src: GUESS (low)

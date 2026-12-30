@@ -37,7 +37,7 @@ namespace {
 // Struct_140d52f60_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d52f60_v22 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d52f60_v22) == 0x14, "Struct_140d52f60_v22 layout");
 }
@@ -46,11 +46,11 @@ namespace {
 // Struct_140d52f60_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d52f60_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d52f60_unk20* unk20;  // 20
+    Struct_140d52f60_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x50];
-    unsigned int unk78;  // 78
+    unsigned int elementCount;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d52f60_v12) == 0x80, "Struct_140d52f60_v12 layout");
@@ -80,11 +80,11 @@ extern "C" char sub_140d52f60(GFxMovieRoot* self, void* ppathToVar, unsigned cou
         return 0;
     Struct_140d52f60_v10* environment = (Struct_140d52f60_v10*)((char* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
     varname = (Struct_140d52f60_v22*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->StringManager, ppathToVar);
-    ++varname->unk10;
+    ++varname->refCount;
     presult[0] = 0;
-    if (GASEnvironment_GetVariable((char*)environment, (char**)&varname, presult, 0, 0, 0, 0) && presult[0] == 6 && (arrayObject = (Struct_140d52f60_v12*)GASValue_ToObject(presult, (long long*)environment)) != 0 && (*(unsigned (**)(char*))(arrayObject->unk20)->unk10)((char*)&arrayObject->unk20) == 7) {
-        arrayObject->unk10 = (arrayObject->unk10 + 1) & 0x8FFFFFFF;
-        if (count != arrayObject->unk78)
+    if (GASEnvironment_GetVariable((char*)environment, (char**)&varname, presult, 0, 0, 0, 0) && presult[0] == 6 && (arrayObject = (Struct_140d52f60_v12*)GASValue_ToObject(presult, (long long*)environment)) != 0 && (*(unsigned (**)(char*))(arrayObject->objectInterface)->unk10)((char*)&arrayObject->objectInterface) == 7) {
+        arrayObject->refCount = (arrayObject->refCount + 1) & 0x8FFFFFFF;
+        if (count != arrayObject->elementCount)
             GASArrayObject_Resize((char*)arrayObject, count);
         result = 1;
     } else {
@@ -106,13 +106,13 @@ extern "C" char sub_140d52f60(GFxMovieRoot* self, void* ppathToVar, unsigned cou
     }
     GASValue_dtor(presult);
     if (arrayObject) {
-        int unk10 = arrayObject->unk10;
+        int unk10 = arrayObject->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            arrayObject->unk10 = unk10 - 1;
+            arrayObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
         }
     }
-    if (--varname->unk10 == 0)
+    if (--varname->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)varname);
     return result;
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_14062b200_freeSlot_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062b200_freeSlot_3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* mappedName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b200_freeSlot_3) == 0x10, "Struct_14062b200_freeSlot_3 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14062b200_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b200_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b200_candidate) == 0x18, "Struct_14062b200_candidate layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_14062b200_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b200_homeBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b200_homeBucket) == 0x18, "Struct_14062b200_homeBucket layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_14062b200_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b200_walker {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b200_walker) == 0x18, "Struct_14062b200_walker layout");
 }
@@ -62,9 +62,9 @@ struct Struct_14062b200_freeSlot;
 namespace {
 // Struct_14062b200_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b200_freeSlot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long mappedName;           // 08  src: GUESS (medium)
     Struct_14062b200_freeSlot* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b200_freeSlot) == 0x18, "Struct_14062b200_freeSlot layout");
@@ -77,10 +77,10 @@ struct Struct_14062b200_bucket;
 namespace {
 // Struct_14062b200_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b200_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    Struct_14062b200_bucket* unk10;     // 10
+    unsigned char mappedName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_14062b200_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b200_bucket) == 0x18, "Struct_14062b200_bucket layout");
 }
@@ -122,11 +122,11 @@ retry:
     bucketIndex = hash & (unsigned)mask;
     bucket = (Struct_14062b200_bucket*)&((Struct_Holder_cap_el*)buckets)[bucketIndex];
     key = *keyPtr;
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_14062b200_freeSlot*)bucket;
         do {
-            if (node->unk00 == key) {
-                BSFixedString_assign_b11e0((char**)&node->unk08, (char**)valueSrc);
+            if (node->key == key) {
+                BSFixedString_assign_b11e0((char**)&node->mappedName, (char**)valueSrc);
                 return 1;
             }
             node = node->next;
@@ -142,35 +142,35 @@ retry:
             freeIndex = (unsigned)mask & (freeIndex - 1);
             table->good = freeIndex;
             candidate = (Struct_14062b200_candidate*)&((Struct_Holder_cap_el*)buckets)[(unsigned long long)freeIndex];
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_14062b200_candidate*)freeSlot;
             freeSlot = (Struct_14062b200_freeSlot_2*)candidate;
         } while (!candidate);
         table->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&newHash, bucket->unk00);
+        BSCRC32_CRC_4Bytes(&newHash, bucket->key);
         homeBucket = (Struct_14062b200_homeBucket*)&((Struct_Holder_cap_el*)buckets)[(unsigned long long)(newHash & (unsigned)(table->capacity - 1))];
         if ((char*)bucket == (char*)homeBucket) {
-            nextNode = (char*)bucket->unk10;
+            nextNode = (char*)bucket->next;
             *(unsigned*)freeSlot = *keyPtr;
-            BSFixedString_ctor_b1040(&((Struct_14062b200_freeSlot_3*)freeSlot)->unk08, valueSrc);
+            BSFixedString_ctor_b1040(&((Struct_14062b200_freeSlot_3*)freeSlot)->mappedName, valueSrc);
             freeSlot->nextNode = nextNode;
-            *(char**)&bucket->unk10 = (char*)freeSlot;
+            *(char**)&bucket->next = (char*)freeSlot;
         } else {
-            for (walker = (Struct_14062b200_walker*)homeBucket->unk10; (char*)walker != (char*)bucket; walker = (Struct_14062b200_walker*)walker->unk10)
+            for (walker = (Struct_14062b200_walker*)homeBucket->next; (char*)walker != (char*)bucket; walker = (Struct_14062b200_walker*)walker->next)
                 homeBucket = (Struct_14062b200_homeBucket*)walker;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            *(double*)&freeSlot->nextNode = *(double*)&bucket->unk10;
-            homeBucket->unk10 = (char*)freeSlot;
+            *(double*)&freeSlot->nextNode = *(double*)&bucket->next;
+            homeBucket->next = (char*)freeSlot;
             savedHead = (char*)table->sentinel;
-            bucket->unk00 = *keyPtr;
-            BSFixedString_ctor_b1040((void**)&bucket->unk08, valueSrc);
-            *(char**)&bucket->unk10 = savedHead;
+            bucket->key = *keyPtr;
+            BSFixedString_ctor_b1040((void**)&bucket->mappedName, valueSrc);
+            *(char**)&bucket->next = savedHead;
         }
     } else {
         head = (char*)table->sentinel;
-        bucket->unk00 = key;
-        BSFixedString_ctor_b1040((void**)&bucket->unk08, valueSrc);
-        *(char**)&bucket->unk10 = head;
+        bucket->key = key;
+        BSFixedString_ctor_b1040((void**)&bucket->mappedName, valueSrc);
+        *(char**)&bucket->next = head;
         --*(int*)&table->free;
     }
     return 1;

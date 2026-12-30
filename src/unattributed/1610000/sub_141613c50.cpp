@@ -16,7 +16,7 @@ namespace {
 // Struct_141613c50_flagHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613c50_flagHolder {
     Struct_141613c50_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char isActive;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141613c50_flagHolder) == 0x10, "Struct_141613c50_flagHolder layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_141613c50_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613c50_owner {
     unsigned char _pad_0[0x68];
-    Struct_141613c50_inner* unk68;  // 68
+    Struct_141613c50_inner* resultsPage;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x10];
     unsigned char unk80[0x50];           // 80
     Struct_141613c50_flagHolder* uiObj;  // D0  src: GUESS (low)
@@ -43,8 +43,8 @@ namespace {
 // Struct_141613c50_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613c50_inner {
     unsigned char _pad_0[0x58];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long resultsBegin;                    // 58  src: GUESS (medium)
+    long long resultsEnd;                    // 60  src: GUESS (medium)
     unsigned char _pad_68[0xC];
     int subIndex;                          // 74  src: GUESS (low)
     int index;                          // 78  src: GUESS (medium)
@@ -57,11 +57,11 @@ extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* self, void* 
 extern "C" char DAT_141b59cc8[];
 
 extern "C" void** sub_141613c50(Struct_141613c50_owner* owner /* src: GUESS (medium) */) {
-    Struct_141613c50_inner* inner = owner->unk68;  // src: GUESS (medium) (owner slot 0xD holds the inner object)
+    Struct_141613c50_inner* inner = owner->resultsPage;  // src: GUESS (medium) (owner slot 0xD holds the inner object)
     int oldSub = inner->subIndex;  // src: GUESS (medium) (saved sub-index)
     int subIdx = oldSub;  // src: GUESS (medium) (working copy of sub-index)
     int oldIdx = inner->index;  // src: GUESS (medium) (saved outer index)
-    long long count = (inner->unk60 - inner->unk58) >> 3;  // src: GUESS (medium) (element count from vector-like range)
+    long long count = (inner->resultsEnd - inner->resultsBegin) >> 3;  // src: GUESS (medium) (element count from vector-like range)
     int newIdx = oldIdx + 1;  // src: GUESS (medium) (candidate outer index)
     if ((float)(oldSub + 4 * (oldIdx + 1)) >= (float)(int)count) {
         int total = count;  // src: GUESS (medium) (element count as int)
@@ -81,21 +81,21 @@ extern "C" void** sub_141613c50(Struct_141613c50_owner* owner /* src: GUESS (med
         inner->subIndex = subIdx;
         // sub_141613100 is SearchResultsPage::SetFocusIndex (known name, comment only)
         SearchResultsPage_SetFocusIndex(inner, &owner->unk80, subIdx + 4 * newIdx);
-        unsigned long long last = (unsigned long long)(((inner->unk60 - inner->unk58) >> 3) - 1) >> 2;  // src: GUESS (medium) (last valid outer index)
+        unsigned long long last = (unsigned long long)(((inner->resultsEnd - inner->resultsBegin) >> 3) - 1) >> 2;  // src: GUESS (medium) (last valid outer index)
         doBlock = ((float)last == (float)inner->index);
     }
     if (doBlock) {
         // Disable the UI flag object when the index is at its boundary.
         Struct_141613c50_flagHolder* uiObj = owner->uiObj;  // src: GUESS (medium) (UI_Button3 object)
         if (uiObj->unk00 == (void*)UI_Button3_vftable)
-            uiObj->unk08 = 0;
+            uiObj->isActive = 0;
         else
             (*(void (**)(void*, bool))(uiObj->unk00)->unk28)(uiObj, false);
     }
     Struct_141613c50_flagHolder* flagHolder = owner->flagHolder;  // src: GUESS (medium) (object whose flag is set at the end)
     void** vt = (void**)flagHolder->unk00;  // src: GUESS (low) (vtable pointer)
     if (vt == (void**)UI_Button3_vftable) {
-        flagHolder->unk08 = 1;
+        flagHolder->isActive = 1;
         return vt;  // src: GUESS (low)
     }
     return ((void** (*)(void*, bool))vt[5])(flagHolder, true);

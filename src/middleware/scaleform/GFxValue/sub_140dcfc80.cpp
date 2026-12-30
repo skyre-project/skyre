@@ -11,8 +11,8 @@ struct Struct_140dcfc80_a1 {
     unsigned char _pad_8[0x18];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x28];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char snapshotData[0x28];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char prototypeBase[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcfc80_a1) == 0x98, "Struct_140dcfc80_a1 layout");
 }
@@ -55,9 +55,9 @@ extern "C" char* sub_140dcfc80(Struct_140dcfc80_a1* self, void** stringContext, 
     GASObject_ctor_10ff0((Obj*)self, stringContext);
     self->__vftable = GASTextSnapshotObject_vftable;
     self->objectInterfaceVtable = GASTextSnapshotObject_vftable_GASObjectInterface;
-    GFxStaticTextSnapshotData_ctor(&self->unk68);
+    GFxStaticTextSnapshotData_ctor(&self->snapshotData);
     GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, protoObj);
-    b = (Struct_140dcfc80_b*)&self->unk90;
+    b = (Struct_140dcfc80_b*)&self->prototypeBase;
     b->unk08 = 0;
     b->unk10 = 0;
     b->unk18 = 0;

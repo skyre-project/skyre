@@ -151,9 +151,9 @@ static_assert(sizeof(Struct_140185eb0_unk00_el) == 0x10, "Struct_140185eb0_unk00
 namespace {
 // Struct_140185eb0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140185eb0_src {
-    Struct_140185eb0_unk00_el* unk00;  // 00
+    Struct_140185eb0_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140185eb0_src) == 0x18, "Struct_140185eb0_src layout");
@@ -161,10 +161,10 @@ static_assert(sizeof(Struct_140185eb0_src) == 0x18, "Struct_140185eb0_src layout
 namespace {
 // Struct_140185eb0_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140185eb0_hdr {
-    Struct_140185eb0_unk00_el* unk00;   // 00
-    int unk08;                          // 08
+    Struct_140185eb0_unk00_el* entries;   // 00  src: GUESS (medium)
+    int capacity;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140185eb0_hdr) == 0x18, "Struct_140185eb0_hdr layout");
@@ -383,42 +383,42 @@ void ExtraFactionChanges::AddFactionChanges(void* src__p) {
     SKD_FN(140185eb0);
     Struct_140185eb0_src* src /* src: GUESS (medium) */ = (Struct_140185eb0_src*)src__p;
     const char* cur;  // src: GUESS (medium) -- read cursor over src entries
-    if ((int)src->unk10 == 0)
+    if ((int)src->count == 0)
         cur = 0;
     else
-        cur = (const char*)src->unk00;
+        cur = (const char*)src->entries;
     for (;;) {
         const char* end;  // src: GUESS (medium) -- one past the last src entry
-        if (src->unk10 == 0)
+        if (src->count == 0)
             end = 0;
         else
-            end = (char*)(src->unk00)[(unsigned long long)src->unk10].unk00;
+            end = (char*)(src->entries)[(unsigned long long)src->count].unk00;
         if (end == cur) break;
         bool found = false;  // src: GUESS (high) -- set when a matching key was seen
         Struct_140185eb0_hdr* hdr = (Struct_140185eb0_hdr*)&this->factionChanges;  // src: GUESS (medium) -- the destination entry array
-        unsigned n = hdr->unk10;  // src: GUESS (medium) -- current entry count
+        unsigned n = hdr->count;  // src: GUESS (medium) -- current entry count
         char* p;  // src: GUESS (medium) -- scan cursor over destination entries
         if (n == 0)
             p = 0;
         else
-            p = (char*)hdr->unk00;
+            p = (char*)hdr->entries;
         for (;;) {
             char* pe;  // src: GUESS (medium) -- one past the last destination entry
             if (n == 0)
                 pe = 0;
             else
-                pe = (char*)((unsigned long long)n * 16 + (long long)hdr->unk00);
+                pe = (char*)((unsigned long long)n * 16 + (long long)hdr->entries);
             if (pe == p) break;
             found = *(long long*)p == *(const long long*)cur;
             if (found) {
                 p[8] = cur[8];
-                n = hdr->unk10;
+                n = hdr->count;
             }
             p += 16;
         }
         if (!found) {
-            unsigned i = BSTArrayBase_AddUninitialized(&hdr->unk10, AddrOf(RetailAF_140185eb0{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(hdr)}), hdr->unk08, 0x10);  // src: GUESS (medium) -- slot index returned by the allocator, 0xffffffff on failure
-            if (i != 0xffffffff) *(V16_140185eb0*)(hdr->unk00)[(unsigned long long)i].unk00 = *(const V16_140185eb0*)cur;
+            unsigned i = BSTArrayBase_AddUninitialized(&hdr->count, AddrOf(RetailAF_140185eb0{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(hdr)}), hdr->capacity, 0x10);  // src: GUESS (medium) -- slot index returned by the allocator, 0xffffffff on failure
+            if (i != 0xffffffff) *(V16_140185eb0*)(hdr->entries)[(unsigned long long)i].unk00 = *(const V16_140185eb0*)cur;
         }
         cur += 16;
     }

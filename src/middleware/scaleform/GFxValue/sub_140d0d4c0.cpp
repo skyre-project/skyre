@@ -16,7 +16,7 @@ namespace {
 // Struct_140d0d4c0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0d4c0_unkF0 {
     unsigned char _pad_0[0x10];
-    Struct_140d0d4c0_v14* unk10;  // 10
+    Struct_140d0d4c0_v14* emptyString;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d0d4c0_unkF0) == 0x18, "Struct_140d0d4c0_unkF0 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d0d4c0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0d4c0_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0d4c0_v14) == 0x18, "Struct_140d0d4c0_v14 layout");
@@ -37,11 +37,11 @@ extern "C" GASFunctionObject* GASGlobalContext_ResolveFunctionName(void* self, v
 
 extern "C" GFxValueTaggedSlot* sub_140d0d4c0(GASValue* self, GFxValueTaggedSlot* valueTaggedSlot, GASEnvironment* environment) {
     if (environment && self->T == 0xB) {
-        Struct_140d0d4c0_v14* functionName = ((Struct_140d0d4c0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk10;
-        ++*(unsigned int*)&functionName->unk10;
+        Struct_140d0d4c0_v14* functionName = ((Struct_140d0d4c0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->emptyString;
+        ++*(unsigned int*)&functionName->refCount;
         Struct_140d0cbf0* unk08 = (Struct_140d0cbf0*)self->unk08;
         ++*(unsigned int*)&unk08->unk10;
-        if (--functionName->unk10 == 0)
+        if (--functionName->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)functionName);
         Struct_140d12200* globalContext = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
         functionName = (Struct_140d0d4c0_v14*)unk08;
@@ -62,7 +62,7 @@ extern "C" GFxValueTaggedSlot* sub_140d0d4c0(GASValue* self, GFxValueTaggedSlot*
             }
         }
         Struct_140d0d4c0_v14* nameNode = functionName;
-        if (--functionName->unk10 == 0) {
+        if (--functionName->refCount == 0) {
             GASStringNode_ReleaseNode((Obj*)nameNode);
             return valueTaggedSlot;
         }

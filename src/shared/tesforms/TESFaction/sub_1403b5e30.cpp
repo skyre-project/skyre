@@ -10,10 +10,10 @@ namespace {
 // Struct_1403b5e30_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b5e30_base {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04  src: GUESS (medium)
     int available;                          // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
-    Struct_1403b5e30_bucket* unk10;     // 10
+    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
+    Struct_1403b5e30_bucket* sentinel;     // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     Struct_1403b5e30_bucket* buckets;     // 20  src: GUESS (low)
 };
@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_1403b5e30_base) == 0x28, "Struct_1403b5e30_base layo
 namespace {
 // Struct_1403b5e30_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b5e30_bucket {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int storedValue;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_1403b5e30_bucket* unk10;     // 10
+    Struct_1403b5e30_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5e30_bucket) == 0x18, "Struct_1403b5e30_bucket layout");
 }
@@ -38,9 +38,9 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 namespace {
 // stores a new entry into a slot: key, value and the link to the next node
 void SetEntry_1403b5e30(Struct_1403b5e30_bucket* slot, const u64& key, const unsigned int& val, Struct_1403b5e30_bucket* next) {
-    slot->unk00 = key;
-    slot->unk08 = val;
-    slot->unk10 = next;
+    slot->key = key;
+    slot->storedValue = val;
+    slot->next = next;
 }
 
 // takes the next free node, searching down from the last one handed out; a node is free when its link is null
@@ -48,11 +48,11 @@ Struct_1403b5e30_bucket* GetNewEntry_1403b5e30(Struct_1403b5e30_base* base, Stru
     Struct_1403b5e30_bucket* result = 0;
     const unsigned int available = base->available;
     if (available != 0) {
-        const unsigned int mask = base->unk04 - 1;
+        const unsigned int mask = base->capacity - 1;
         do {
-            base->unk0C = (base->unk0C - 1) & mask;
-            Struct_1403b5e30_bucket* candidate = &table[base->unk0C];
-            if (candidate->unk10 == 0)
+            base->lastFreeIndex = (base->lastFreeIndex - 1) & mask;
+            Struct_1403b5e30_bucket* candidate = &table[base->lastFreeIndex];
+            if (candidate->next == 0)
                 result = candidate;
         } while (result == 0);
         base->available = available - 1;
@@ -70,41 +70,41 @@ extern "C" char sub_1403b5e30(Table* self, u64* key, unsigned* val, bool* /* unu
     for (;;) {
         Struct_1403b5e30_bucket* buckets = base->buckets;  // src: GUESS (medium) (bucket array base)
         if (buckets) {
-            Struct_1403b5e30_bucket* bucket = &buckets[hash & (base->unk04 - 1)];  // src: GUESS (medium) (bucket for key)
-            if (!bucket->unk10) {
+            Struct_1403b5e30_bucket* bucket = &buckets[hash & (base->capacity - 1)];  // src: GUESS (medium) (bucket for key)
+            if (!bucket->next) {
                 // empty bucket: the new entry takes it and the sentinel ends its chain
-                SetEntry_1403b5e30(bucket, *key, *val, base->unk10);
+                SetEntry_1403b5e30(bucket, *key, *val, base->sentinel);
                 --base->available;
                 return 1;
             }
 
             Struct_1403b5e30_bucket* node = bucket;  // src: GUESS (medium) (chain iterator)
             do {
-                if (node->unk00 == *key) {
-                    node->unk08 = *val;
+                if (node->key == *key) {
+                    node->storedValue = *val;
                     return 1;
                 }
-                node = node->unk10;
-            } while (node != base->unk10);
+                node = node->next;
+            } while (node != base->sentinel);
 
             // take the next free node, searching down from the last one handed out
             Struct_1403b5e30_bucket* freeSlot = GetNewEntry_1403b5e30(base, buckets);  // src: GUESS (medium) (free node found by search)
             if (freeSlot) {
                 unsigned existingKey;
-                BSCRC32_CRC_8Bytes(&existingKey, bucket->unk00);
-                Struct_1403b5e30_bucket* home = &buckets[existingKey & (base->unk04 - 1)];  // src: GUESS (low) (home bucket of the displaced entry)
+                BSCRC32_CRC_8Bytes(&existingKey, bucket->key);
+                Struct_1403b5e30_bucket* home = &buckets[existingKey & (base->capacity - 1)];  // src: GUESS (low) (home bucket of the displaced entry)
                 if (bucket == home) {
                     // the existing entry stays; the new one is linked in behind it
-                    SetEntry_1403b5e30(freeSlot, *key, *val, bucket->unk10);
-                    bucket->unk10 = freeSlot;
+                    SetEntry_1403b5e30(freeSlot, *key, *val, bucket->next);
+                    bucket->next = freeSlot;
                 } else {
                     // the existing entry belongs to another chain: move it to the free node and take its place
                     Struct_1403b5e30_bucket* prev = home;  // src: GUESS (low) (chain walker)
-                    while (prev->unk10 != bucket)
-                        prev = prev->unk10;
+                    while (prev->next != bucket)
+                        prev = prev->next;
                     *freeSlot = *bucket;
-                    prev->unk10 = freeSlot;
-                    SetEntry_1403b5e30(bucket, *key, *val, base->unk10);
+                    prev->next = freeSlot;
+                    SetEntry_1403b5e30(bucket, *key, *val, base->sentinel);
                 }
                 return 1;
             }

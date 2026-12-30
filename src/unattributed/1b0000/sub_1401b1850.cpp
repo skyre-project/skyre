@@ -4,17 +4,17 @@
 namespace {
 // Struct_1401b1850_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b1850_obj {
-    void* unk00;  // 00
+    void* primaryEntries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int primaryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* secondaryEntries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int secondaryCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* tertiaryEntries;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int tertiaryCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401b1850_obj) == 0x48, "Struct_1401b1850_obj layout");
@@ -26,27 +26,27 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void sub_1401b1850(Struct_1401b1850_obj* self) {
     Struct_1401b1850_obj* obj = self;  // src: GUESS (low) local alias of self for byte-offset access
     // Step 1: sub-object at +0x30; reset its companion field at +0x40 when it was set.
-    if (obj->unk30) {
-        BSTArrayHeapAllocator_Deallocate(&obj->unk30);
-        obj->unk40 = 0;
+    if (obj->tertiaryEntries) {
+        BSTArrayHeapAllocator_Deallocate(&obj->tertiaryEntries);
+        obj->tertiaryCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&obj->unk40);
+        BSTArrayBase_dtor_e0ca0(&obj->tertiaryCount);
     }
-    BSTArrayHeapAllocator_dtor(&obj->unk30);
+    BSTArrayHeapAllocator_dtor(&obj->tertiaryEntries);
     // Step 2: sub-object at +0x18; reset its companion field at +0x28 when it was set.
-    if (obj->unk18) {
-        BSTArrayHeapAllocator_Deallocate(&obj->unk18);
-        obj->unk28 = 0;
+    if (obj->secondaryEntries) {
+        BSTArrayHeapAllocator_Deallocate(&obj->secondaryEntries);
+        obj->secondaryCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&obj->unk28);
+        BSTArrayBase_dtor_e0ca0(&obj->secondaryCount);
     }
-    BSTArrayHeapAllocator_dtor(&obj->unk18);
+    BSTArrayHeapAllocator_dtor(&obj->secondaryEntries);
     // Step 3: sub-object at +0x00; reset its companion field at +0x10 when it was set.
-    if (obj->unk00) {
+    if (obj->primaryEntries) {
         BSTArrayHeapAllocator_Deallocate(obj);
-        obj->unk10 = 0;
+        obj->primaryCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&obj->unk10);
+        BSTArrayBase_dtor_e0ca0(&obj->primaryCount);
     }
     BSTArrayHeapAllocator_dtor(obj);
 }

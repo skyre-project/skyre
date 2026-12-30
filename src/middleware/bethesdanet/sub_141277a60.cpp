@@ -10,7 +10,7 @@ namespace {
 // Struct_141277a60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141277a60_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141277a60_a1) == 0x14, "Struct_141277a60_a1 layout");
 }
@@ -19,16 +19,16 @@ namespace {
 // Struct_141277a60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141277a60_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (low)
+    unsigned char chars;                // 10  src: GUESS (low)
     unsigned char _pad_11[0xFF];
-    unsigned char unk110[0x60];         // 110  src: SHAPE (embedded object: address only)
+    unsigned char collectionTitle[0x60];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk170[0x120];        // 170  src: SHAPE (embedded object: address only)
     unsigned char unk290[0x120];        // 290  src: SHAPE (embedded object: address only)
-    unsigned char unk3B0[0x68];         // 3B0  src: SHAPE (embedded object: address only)
-    unsigned char unk418[0x208];        // 418  src: SHAPE (embedded object: address only)
+    unsigned char platformTags[0x68];         // 3B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentEntries[0x208];        // 418  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int userLanguage;                         // 620  src: GUESS (low)
-    unsigned char unk624;               // 624
+    unsigned char hasUserLanguage;               // 624  src: GUESS (medium)
     unsigned char _pad_625[0x3];
 };
 static_assert(sizeof(Struct_141277a60_a2) == 0x628, "Struct_141277a60_a2 layout");
@@ -140,8 +140,8 @@ __forceinline void ResetField(char* base) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) */, Struct_141277a60_a2* object /* src: GUESS (low) */) {
     unsigned long long text = sub_1412b4b20();
-    object->unk08 = 0;
-    object->unk10 = 0;
+    object->length = 0;
+    object->chars = 0;
     FixedString_Assign_OrWarn_70690((char*)object, (char*)text);
 
     BSString str;
@@ -155,8 +155,8 @@ extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) *
         titleText = str_Empty_19;
     }
 
-    ResetField((char*)&object->unk110);
-    FixedString_Append_70c10(&object->unk110, (void*)titleText);
+    ResetField((char*)&object->collectionTitle);
+    FixedString_Append_70c10(&object->collectionTitle, (void*)titleText);
 
     ResetField((char*)&object->unk170);
     FixedString_Assign_OrWarn_70450(&object->unk170, str_Empty_19);
@@ -179,14 +179,14 @@ extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) *
         if (cursor == itemsEnd) {
             break;
         }
-        bnet_FixedVector_push_back_7af60((long long*)&object->unk3B0, cursor);
+        bnet_FixedVector_push_back_7af60((long long*)&object->platformTags, cursor);
         ++cursor;
         size = arr.size;
         itemsBegin = (long long*)arr.data;
     }
 
     unsigned int i = 0;
-    if (self->unk10 > 0) {
+    if (self->count > 0) {
         do {
             ItemEntry entry;
             entry.f8 = 0;
@@ -202,16 +202,16 @@ extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) *
             entry.f10 = s ? s : str_Empty_19;
             entry.f18 = 1;
 
-            FixedVector_push_back_7ad30(&object->unk418, &entry);
+            FixedVector_push_back_7ad30(&object->contentEntries, &entry);
             ++i;
-        } while (i < self->unk10);
+        } while (i < self->count);
     }
 
     int userLanguage = BSPlatform_GetUserLanguage();
-    if (object->unk624 != 0) {
+    if (object->hasUserLanguage != 0) {
         *(int*)bnet_Optional_Get_Checked4(&object->userLanguage) = userLanguage;
     } else {
         object->userLanguage = userLanguage;
-        object->unk624 = 1;
+        object->hasUserLanguage = 1;
     }
 }

@@ -8,11 +8,11 @@ namespace {
 // Struct_1412cc3a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cc3a0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
+    unsigned long long requestId;           // 18  src: GUESS (medium)
+    unsigned int cachedStatus;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    char* unk30;                        // 30
+    void* names;                        // 28  src: GUESS (medium)
+    char* head;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cc3a0_a1) == 0x38, "Struct_1412cc3a0_a1 layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_1412cc3a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cc3a0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cc3a0_a2) == 0x18, "Struct_1412cc3a0_a2 layout");
 }
@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_1412cc3a0_a2) == 0x18, "Struct_1412cc3a0_a2 layout")
 namespace {
 // Struct_1412cc3a0_el: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cc3a0_el {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* chars;                        // 00  src: GUESS (medium)
+    unsigned int length;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412cc3a0_el) == 0x10, "Struct_1412cc3a0_el layout");
@@ -41,9 +41,9 @@ static_assert(sizeof(Struct_1412cc3a0_el) == 0x10, "Struct_1412cc3a0_el layout")
 namespace {
 // Struct_1412cc3a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cc3a0_node {
-    char* unk00;  // 00
+    char* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cc3a0_node) == 0x28, "Struct_1412cc3a0_node layout");
 }
@@ -78,17 +78,17 @@ struct StrTmp {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (medium) */, Struct_1412cc3a0_a2* object /* src: GUESS (low) */) {
-    unsigned long long key = self->unk18;
+    unsigned long long key = self->requestId;
     unsigned status;
     if (key == 0xFFFFFFFFFFFFFFFFull || (status = BSPlatform_BSAsyncRequestMap_Wait(key)) == 0) {
-        if (!self->unk28)
-            NameList_Add("NONE", &self->unk28);
-        status = self->unk20;
+        if (!self->names)
+            NameList_Add("NONE", &self->names);
+        status = self->cachedStatus;
     }
-    for (Struct_1412cc3a0_node* node = (Struct_1412cc3a0_node*)self->unk30; node; node = (Struct_1412cc3a0_node*)node->unk20) {
+    for (Struct_1412cc3a0_node* node = (Struct_1412cc3a0_node*)self->head; node; node = (Struct_1412cc3a0_node*)node->next) {
         const char* s = str_Empty_19;
-        if (node->unk00)
-            s = node->unk00;
+        if (node->name)
+            s = node->name;
         StrTmp strTmp;
         strTmp.p = 0;
         strTmp.n = 0;
@@ -96,12 +96,12 @@ extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (mediu
         AllocFunctor allocFunctor;
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.owner = object;
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)&allocFunctor,
-                                                     object->unk08, 0x10u);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)&allocFunctor,
+                                                     object->capacity, 0x10u);
         allocFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         Struct_1412cc3a0_el* el = (Struct_1412cc3a0_el*)(*(char**)object + (unsigned long long)idx * 16);
-        el->unk00 = 0;
-        el->unk08 = 0;
+        el->chars = 0;
+        el->length = 0;
         void* nameBuffer = strTmp.p;
         const char* t = nameBuffer ? (const char*)nameBuffer : str_Empty_19;
         BSString_Set_0d710((BSStr*)el, t, 0);

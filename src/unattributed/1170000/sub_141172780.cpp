@@ -9,7 +9,7 @@ namespace {
 // Struct_141172780_tlsBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141172780_tlsBase_h {
     unsigned char _pad_0[0xA00];
-    unsigned char unkA00[0x8];  // A00
+    unsigned char delimiterBits[0x8];  // A00  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_141172780_setBits_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141172780_setBits_h {
     unsigned char _pad_0[0xA00];
-    unsigned char unkA00[0x8];  // A00
+    unsigned char delimiterBits[0x8];  // A00  src: GUESS (medium)
 };
 }
 
@@ -25,21 +25,21 @@ namespace {
 // Struct_141172780_clearSet_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141172780_clearSet_h {
     unsigned char _pad_0[0xA00];
-    unsigned char unkA00[0x8];  // A00
+    unsigned char delimiterBits[0x8];  // A00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_141172780_set: the fields this code uses; src: SHAPE (class not known)
 struct Struct_141172780_set {
     unsigned char _pad_0[0xA00];
-    long unkA00[8];  // A00
+    long delimiterBits[8];  // A00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141172780_tlsSetPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141172780_tlsSetPtr {
-    void* unk00;  // 00
+    void* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141172780_tlsSetPtr) == 0x8, "Struct_141172780_tlsSetPtr layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_141172780_reader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141172780_reader {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunc;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141172780_reader) == 0x18, "Struct_141172780_reader layout");
 }
@@ -58,9 +58,9 @@ static_assert(sizeof(Struct_141172780_reader) == 0x18, "Struct_141172780_reader 
 namespace {
 // Struct_141172780_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141172780_self {
-    char unk00;  // 00
+    char buffer;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0xFF];
-    void* unk100;                       // 100
+    void* cursor;                       // 100  src: GUESS (medium)
     void* stream;                       // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141172780_self) == 0x110, "Struct_141172780_self layout");
@@ -76,7 +76,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" bool sub_141172780(Struct_141172780_self* self /* src: GUESS (medium) */, BSStr* outToken /* src: GUESS (medium) */, const char* addChars /* src: GUESS (medium) */) {
     bool found = false;  // src: GUESS (medium)
     const char* removeChars = addChars;  // src: GUESS (medium)
-    if (!self->unk100) return false;
+    if (!self->cursor) return false;
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     if (addChars) {
         char ch = *addChars;  // src: GUESS (medium)
@@ -85,7 +85,7 @@ extern "C" bool sub_141172780(Struct_141172780_self* self /* src: GUESS (medium)
             do {
                 ++addChars;
                 char bitChar = ch;  // src: GUESS (medium)
-                unsigned* wordPtr = ARRAY_ELEMENT(unsigned, ((Struct_141172780_tlsBase_h*)tlsBase)->unkA00, (((unsigned)(int)bitChar >> 5) & 7));  // src: GUESS (medium)
+                unsigned* wordPtr = ARRAY_ELEMENT(unsigned, ((Struct_141172780_tlsBase_h*)tlsBase)->delimiterBits, (((unsigned)(int)bitChar >> 5) & 7));  // src: GUESS (medium)
                 *wordPtr |= 1u << (bitChar & 0x1f);
                 ch = *addChars;
             } while (*addChars);
@@ -94,44 +94,44 @@ extern "C" bool sub_141172780(Struct_141172780_self* self /* src: GUESS (medium)
     Struct_141172780_tlsSetPtr* tlsSetPtr = (Struct_141172780_tlsSetPtr*)(((char**)__readgsqword(0x58)) + tlsSlot);  // src: GUESS (medium)
 LABEL_7:
     for (;;) {
-        char* cursor = (char*)self->unk100;  // src: GUESS (medium)
+        char* cursor = (char*)self->cursor;  // src: GUESS (medium)
         if (!*cursor) {
             BSStreamParserData* stream = (BSStreamParserData*)self->stream;  // src: GUESS (medium) [retyped stream -> BSStreamParserData: GUESS (confidence: medium), read off the code]
             unsigned readCap = 1;  // src: GUESS (low)
             Struct_141172780_reader* reader = (Struct_141172780_reader*)stream->GetStream();  // src: GUESS (medium)
             Struct_141172780_reader* readerRef = reader;  // src: GUESS (medium)
             if (!reader) break;
-            unsigned bytesRead = (((unsigned int (*)(void*, char*, unsigned int, unsigned int*, int))reader->unk10))(reader, (char*)self, 0x100 - readCap, &readCap, 1);  // src: GUESS (medium)
-            readerRef->unk08 += bytesRead;
+            unsigned bytesRead = (((unsigned int (*)(void*, char*, unsigned int, unsigned int*, int))reader->readFunc))(reader, (char*)self, 0x100 - readCap, &readCap, 1);  // src: GUESS (medium)
+            readerRef->position += bytesRead;
             unsigned tokenLen = bytesRead / readCap;  // src: GUESS (medium)
             cursor = (char*)self;
             ((char*)self)[tokenLen] = 0;
-            self->unk100 = self;
+            self->cursor = self;
             if (!tokenLen) break;
         }
         char c = *cursor;  // src: GUESS (medium)
         if (c) {
             while (!found) {
-                long bits = ((Struct_141172780_set*)tlsSetPtr->unk00)->unkA00[((unsigned)(int)c >> 5) & 7];  // src: GUESS (medium)
+                long bits = ((Struct_141172780_set*)tlsSetPtr->tlsBlock)->delimiterBits[((unsigned)(int)c >> 5) & 7];  // src: GUESS (medium)
                 if (!_bittest(&bits, c & 0x1f)) break;
-                self->unk100 = ++cursor;
+                self->cursor = ++cursor;
                 c = *cursor;
                 if (!*cursor) goto LABEL_7;
             }
             char nextChar = *cursor;  // src: GUESS (medium)
             if (nextChar) {
-                char* setBits = (char*)tlsSetPtr->unk00;  // src: GUESS (medium)
+                char* setBits = (char*)tlsSetPtr->tlsBlock;  // src: GUESS (medium)
                 char* scan = cursor;  // src: GUESS (medium)
                 for (;;) {
-                    long bits2 = *ARRAY_ELEMENT(long, ((Struct_141172780_setBits_h*)setBits)->unkA00, (((unsigned)(int)nextChar >> 5) & 7));  // src: GUESS (medium)
+                    long bits2 = *ARRAY_ELEMENT(long, ((Struct_141172780_setBits_h*)setBits)->delimiterBits, (((unsigned)(int)nextChar >> 5) & 7));  // src: GUESS (medium)
                     if (_bittest(&bits2, nextChar & 0x1f)) break;
-                    self->unk100 = ++scan;
+                    self->cursor = ++scan;
                     nextChar = *scan;
                     if (!*scan) goto LABEL_21;
                 }
                 if (nextChar) {
                     *scan = 0;
-                    ++*(char**)&self->unk100;
+                    ++*(char**)&self->cursor;
                     if (found)
                         BSString_Append_497e0(outToken, cursor);  // BSString::Append  // src: GUESS (low)
                     else
@@ -151,10 +151,10 @@ LABEL_7:
     if (removeChars) {
         char rc = *removeChars;  // src: GUESS (medium)
         if (rc) {
-            char* clearSet = (char*)tlsSetPtr->unk00;  // src: GUESS (medium)
+            char* clearSet = (char*)tlsSetPtr->tlsBlock;  // src: GUESS (medium)
             do {
                 ++removeChars;
-                *ARRAY_ELEMENT(unsigned, ((Struct_141172780_clearSet_h*)clearSet)->unkA00, (((unsigned)(int)rc >> 5) & 7)) &= ~(1u << (rc & 0x1f));
+                *ARRAY_ELEMENT(unsigned, ((Struct_141172780_clearSet_h*)clearSet)->delimiterBits, (((unsigned)(int)rc >> 5) & 7)) &= ~(1u << (rc & 0x1f));
                 rc = *removeChars;
             } while (*removeChars);
         }

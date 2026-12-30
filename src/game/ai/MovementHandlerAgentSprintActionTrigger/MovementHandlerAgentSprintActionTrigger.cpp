@@ -31,7 +31,7 @@ struct Struct_1407a61e0_g_BGSDefaultObjectManager_h {
 namespace {
 // Struct_1407a5d00_self_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1407a5d00_self_b {
-    void* unk00;  // 00
+    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_1407a5d00_d70: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407a5d00_d70 {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float speedThreshold;  // 18  src: GUESS (low)
 };
 }
 
@@ -55,11 +55,11 @@ namespace {
 // Struct_1407a5d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a5d00_self {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char actorHandle[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* handlerAgent;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
-    unsigned char unk24;                // 24
-    unsigned char unk25;                // 25
+    unsigned char isSprintRequested;                // 24  src: GUESS (low)
+    unsigned char isSprinting;                // 25  src: GUESS (medium)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_1407a5d00_self) == 0x28, "Struct_1407a5d00_self layout");
@@ -80,7 +80,7 @@ struct Struct_1407a5d00_p {
     unsigned char _pad_0[0x74];
     float targetHeading;                        // 74  src: GUESS (low)
     unsigned int unk78;                 // 78
-    float unk7C;                        // 7C
+    float unscaledSpeed;                        // 7C  src: GUESS (low)
     float targetSpeed;                        // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
@@ -330,15 +330,15 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
     float speedScale = fSprintAccelerationMult_Pathfinding;  // src: GUESS (medium)
     float angleLimit = fSprintAngleToPathThreshold_Pathfinding;  // src: GUESS (medium)
     float rangeScale = fSprintDistToPathThresholdRadiusMult_Pathfinding;  // src: GUESS (medium)
-    bool wantsSprint = self->unk25 != 0 || self->unk24 != 0;  // src: GUESS (medium)
+    bool wantsSprint = self->isSprinting != 0 || self->isSprintRequested != 0;  // src: GUESS (medium)
 
     char* resolvedRef = nullptr;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&self->unk14, &resolvedRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&self->actorHandle, &resolvedRef);
     RefGuard g{resolvedRef};
     Actor* actorRef = (Actor*)resolvedRef;  // src: GUESS (medium)
 
     if (actorRef && wantsSprint) {
-        if (self->unk25 != 0 && self->unk24 == 0) {
+        if (self->isSprinting != 0 && self->isSprintRequested == 0) {
             MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self - 0x18, false);
         } else {
             bool inRange = false;  // src: GUESS (medium)
@@ -348,23 +348,23 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                 void* agentIface = handlerAgent->GetInterface_3(IMovementQueryPathFollowing_TypeString);  // src: GUESS (low)
                 if (agentIface) {
                     float out50 = 0.0f;
-                    IMovementState* controller = *(IMovementState**)&((Struct_1407a5d00_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+                    IMovementState* controller = *(IMovementState**)&((Struct_1407a5d00_self_b*)self)[-1].movementState;  // src: GUESS (medium)
                     float rotationSpeed = controller->DoGetRotationSpeed();
                     Struct_1407a5d00_p* rcx_a2 = (Struct_1407a5d00_p*)*targetRef;
                     float targetHeading = rcx_a2->targetHeading;
                     float targetSpeed = rcx_a2->targetSpeed;
                     float f_xmm = *(float*)&movementRecord.xmm;
                     if (((bool (*)(void*, float, float, float, float, float*))(*(const IMovementQueryPathFollowing_vtbl**)agentIface)->CalculateMaximumSpeedToFollowPath)(agentIface, rotationSpeed, targetSpeed, targetHeading, f_xmm, &out50)) {
-                        float thresh = ((Struct_1407a5d00_d70*)(&movementRecord))->unk18;
+                        float thresh = ((Struct_1407a5d00_d70*)(&movementRecord))->speedThreshold;
                         inRange = (out50 >= thresh);
                         if (inRange) {
-                            if (!self->unk25) {
+                            if (!self->isSprinting) {
                                 Vec3 pos1 = {0.0f, 0.0f, 0.0f};
-                                IMovementState* m8_1 = (IMovementState*)((Struct_1407a5d00_self_b*)self)[-1].unk00;
+                                IMovementState* m8_1 = (IMovementState*)((Struct_1407a5d00_self_b*)self)[-1].movementState;
                                 m8_1->DoGetLocation((clib::NiPoint3*)&pos1);
 
                                 Vec3 rot1 = {0.0f, 0.0f, 0.0f};
-                                void* m8_2 = ((Struct_1407a5d00_self_b*)self)[-1].unk00;
+                                void* m8_2 = ((Struct_1407a5d00_self_b*)self)[-1].movementState;
                                 ((IMovementState*)m8_2)->DoGetEulerAngles((clib::NiPoint3*)&rot1);
 
                                 Vec3 pos2 = pos1;
@@ -380,7 +380,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                                     float dx = pos2.x - pos1.x;
                                     float distSq = dx * dx + dy * dy + dz * dz;
 
-                                    void* m8_3 = ((Struct_1407a5d00_self_b*)self)[-1].unk00;
+                                    void* m8_3 = ((Struct_1407a5d00_self_b*)self)[-1].movementState;
                                     float r = ((IMovementState*)m8_3)->DoGetMovementRadius();
                                     float maxDist = r * rangeScale;
                                     float maxDistSq = maxDist * maxDist;
@@ -405,7 +405,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                 }
             }
 
-            if (self->unk25) {
+            if (self->isSprinting) {
                 if (!inRange) {
                     MovementHandlerAgentSprintActionTrigger_DoSprintAction((char*)self - 0x18, false);
                 }
@@ -415,11 +415,11 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                 }
             }
 
-            if (self->unk25) {
+            if (self->isSprinting) {
                 Struct_1407a5d00_p* p = (Struct_1407a5d00_p*)*targetRef;
                 p->unk78 = 0;
                 float f = *(float*)&movementRecord.xmm;
-                p->unk7C = f;
+                p->unscaledSpeed = f;
                 p->targetSpeed = f * speedScale;
             }
         }

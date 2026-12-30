@@ -156,7 +156,7 @@ namespace {
 // Struct_1408ac9f0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac9f0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac9f0_unk158) == 0x28, "Struct_1408ac9f0_unk158 layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_1408ac9f0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac9f0_mgr {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac9f0_mgr) == 0x160, "Struct_1408ac9f0_mgr layout");
 }
@@ -172,13 +172,13 @@ namespace {
 // Struct_1408ac9f0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac9f0_sub {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    char* unkD0;                        // D0
-    char* unkD8;                        // D8
+    char* cachedAttacker;                        // D0  src: GUESS (medium)
+    char* cachedTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac9f0_sub) == 0xE0, "Struct_1408ac9f0_sub layout");
 }
@@ -186,7 +186,7 @@ namespace {
 // Struct_1408ac9f0_p1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac9f0_p1_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac9f0_p1_2) == 0x10, "Struct_1408ac9f0_p1_2 layout");
 }
@@ -194,7 +194,7 @@ namespace {
 // Struct_1408ac9f0_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac9f0_raw {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorStateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ac9f0_raw) == 0xCC, "Struct_1408ac9f0_raw layout");
 }
@@ -213,7 +213,7 @@ namespace {
 // Struct_1408ac9f0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ac9f0_info {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1408ac9f0_info) == 0x28, "Struct_1408ac9f0_info layout");
@@ -222,9 +222,9 @@ namespace {
 // Struct_1408ac9f0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ac9f0_target {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ac9f0_target) == 0x60, "Struct_1408ac9f0_target layout");
 }
@@ -403,26 +403,26 @@ void CombatBehaviorFlyingAttack::Update() {
         } else if ((unsigned)(state - 1) <= 2) {
             if (AITimer_fTimer - self->checkTargetTimerStartTime > (*(float*)&self->checkTargetTimerTargetTime)) {
                 Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_6a0;
-                Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->unk158)->unk20;
+                Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
                 RefKey key;
-                if (sub->unkC8) {
-                    key.ptr = sub->unkD8;
+                if (sub->cacheCount) {
+                    key.ptr = sub->cachedTarget;
                     key.handle = 0;
                 } else {
-                    key.handle = sub->unk2C;
+                    key.handle = sub->targetHandle;
                     key.ptr = nullptr;
                 }
                 ResolvedRef ref(key);
                 Struct_1408ac9f0_target* target = (Struct_1408ac9f0_target*)ref.raw;
                 Struct_1408ac9f0_info* info = (*(Struct_1408ac9f0_info**)&self->targetSelector);
-                unsigned char flags = info->unk20 >> 1;
+                unsigned char flags = info->flags >> 1;
                 if ((~flags & 1) == 0) {
                     CombatBehaviorThread_Ascend((char*)mgr);
                 } else {
                     float thresh = fCombatFlyingAttackTargetDistanceThreshold;
-                    float dz = target->unk5C - (*(float*)&self->targetLocationZ);
-                    float dy = target->unk58 - (*(float*)&self->targetLocationY);
-                    float dx = target->unk54 - (*(float*)&self->targetLocation);
+                    float dz = target->locationZ - (*(float*)&self->targetLocationZ);
+                    float dy = target->locationY - (*(float*)&self->targetLocationY);
+                    float dx = target->locationX - (*(float*)&self->targetLocation);
                     if (dx * dx + dy * dy + dz * dz > thresh * thresh) {
                         CombatBehaviorThread_Ascend((char*)mgr);
                     }
@@ -433,24 +433,24 @@ void CombatBehaviorFlyingAttack::Update() {
         } else if (pathState) {
             (*(Struct_1408ac9f0_p1**)&self->path) = nullptr;
             if (pathState) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ac9f0_p1_2*)pathState)->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ac9f0_p1_2*)pathState)->refCount, -1) == 1) {
                     ((NiRefObject*)pathState)->DeleteThis();
                 }
             }
         }
     } else {
         Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_6a0;
-        Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->unk158)->unk20;
+        Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
         RefKey key;
-        if (sub->unkC8) {
-            key.ptr = sub->unkD0;
+        if (sub->cacheCount) {
+            key.ptr = sub->cachedAttacker;
             key.handle = 0;
         } else {
-            key.handle = sub->unk28;
+            key.handle = sub->attackerHandle;
             key.ptr = nullptr;
         }
         ResolvedRef ref(key);
-        if ((((Struct_1408ac9f0_raw*)ref.raw)->unkC8 & 0x1C0000u) != 0x180000u) {
+        if ((((Struct_1408ac9f0_raw*)ref.raw)->actorStateFlags & 0x1C0000u) != 0x180000u) {
             CombatBehaviorThread_Ascend((char*)mgr);
         }
     }

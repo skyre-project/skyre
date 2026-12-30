@@ -30,14 +30,14 @@ namespace {
 // Struct_141541f40_r15_base_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141541f40_r15_base_h {
     unsigned char _pad_0[0x20A0];
-    unsigned char unk20A0[0x8];  // 20A0
+    unsigned char depthStencils[0x8];  // 20A0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141541f40_r15_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141541f40_r15_base_el {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];         // 08
 };
 }
@@ -45,7 +45,7 @@ struct Struct_141541f40_r15_base_el {
 namespace {
 // Struct_141541f40_r15_base_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141541f40_r15_base_el_b {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -53,7 +53,7 @@ struct Struct_141541f40_r15_base_el_b {
 namespace {
 // Struct_141541f40_r15_base_el_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141541f40_r15_base_el_c {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -61,7 +61,7 @@ struct Struct_141541f40_r15_base_el_c {
 namespace {
 // Struct_141541f40_r15_base_el_d: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141541f40_r15_base_el_d {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -69,7 +69,7 @@ struct Struct_141541f40_r15_base_el_d {
 namespace {
 // Struct_141541f40_r15_base_el_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141541f40_r15_base_el_e {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -77,7 +77,7 @@ struct Struct_141541f40_r15_base_el_e {
 namespace {
 // Struct_141541f40_r15_base_el_f: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141541f40_r15_base_el_f {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_141541f40_r15_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141541f40_r15_base {
     unsigned char _pad_0[0xA70];
-    unsigned long long unkA70;  // A70
+    unsigned long long shaderView;  // A70  src: GUESS (medium)
 };
 }
 
@@ -94,8 +94,8 @@ namespace {
 // Struct_141564a80_dst0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141564a80_dst0 {
     unsigned long long unk00;           // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float invHalfWidth;                        // 08  src: GUESS (medium)
+    float invHalfHeight;                        // 0C  src: GUESS (medium)
 };
 }
 
@@ -103,7 +103,7 @@ namespace {
 // Struct_141564a80_stateA_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141564a80_stateA_b {
     unsigned char _pad_0[0x50];
-    unsigned char unk50;  // 50
+    unsigned char constantOffset;  // 50  src: GUESS (medium)
 };
 }
 
@@ -111,7 +111,7 @@ namespace {
 // Struct_141564a80_stateB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141564a80_stateB {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char constantOffset;  // 40  src: GUESS (medium)
 };
 }
 
@@ -163,9 +163,9 @@ namespace {
 // Struct_141564a80_DAT_143698a80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141564a80_DAT_143698a80 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* vsConstants;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* psConstants;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564a80_DAT_143698a80) == 0x48, "Struct_141564a80_DAT_143698a80 layout");
 }
@@ -183,8 +183,8 @@ namespace {
 // Struct_141564a80_stateA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141564a80_stateA {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50;                // 50
+    unsigned char vsConstantBuffer[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char constantOffset;                // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564a80_stateA) == 0x51, "Struct_141564a80_stateA layout");
 }
@@ -201,7 +201,7 @@ struct Opaque_141564df0_firstResult;
 namespace {
 // Struct_141564a80_psCbSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141564a80_psCbSlot {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     void* pData;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564a80_psCbSlot) == 0x10, "Struct_141564a80_psCbSlot layout");
@@ -634,7 +634,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0x32, 3, 1);
 
         int idx_37c = g_UI_RenderMenus_6ac80_int;  // src: GUESS (low)
-        uint64_t depthView = (idx_37c == -1) ? 0 : *(uint64_t*)&((Struct_141541f40_r15_base_el*)((Struct_141541f40_r15_base_h*)r15_base)->unk20A0)[(int64_t)idx_37c].unk00;
+        uint64_t depthView = (idx_37c == -1) ? 0 : *(uint64_t*)&((Struct_141541f40_r15_base_el*)((Struct_141541f40_r15_base_h*)r15_base)->depthStencils)[(int64_t)idx_37c].shaderView;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != depthView) {
             g_BSGraphics_Renderer_Init_07b70_ptr = depthView;
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -703,7 +703,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
                 }
             }
 
-            uint64_t tex_i = *(uint64_t*)&((Struct_141541f40_r15_base_el_b*)&((BSGraphics__Renderer*)r15_base)->unk13A0)[(int64_t)(int)i].unk00;  // src: GUESS (low)
+            uint64_t tex_i = *(uint64_t*)&((Struct_141541f40_r15_base_el_b*)&((BSGraphics__Renderer*)r15_base)->unk13A0)[(int64_t)(int)i].shaderView;  // src: GUESS (low)
             if (g_BSGraphics_Renderer_Init_07b70_ptr != tex_i) {
                 g_BSGraphics_Renderer_Init_07b70_ptr = tex_i;
                 g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -772,7 +772,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
             indexFlags |= 1u;
             g_BSGraphics_Renderer_Init_07b70_index = indexFlags;
         }
-        uint64_t tex_1610 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)idx_sub].unk00;  // src: GUESS (low)
+        uint64_t tex_1610 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)idx_sub].shaderView;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != tex_1610) {
             g_BSGraphics_Renderer_Init_07b70_ptr_3 = tex_1610;
             indexFlags |= 4u;
@@ -798,7 +798,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         }
 
         int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
-        uint64_t tex_a70 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].unk00;  // src: GUESS (low)
+        uint64_t tex_a70 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].shaderView;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != tex_a70) {
             g_BSGraphics_Renderer_Init_07b70_ptr_2 = tex_a70;
             g_BSGraphics_Renderer_Init_07b70_index |= 2u;
@@ -878,7 +878,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         sub_14158b880(((char**)this)[0], &b880_buf);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, (int)g_ConfigureSAO_Execute_flag + 0x42, 3, 1);
 
-        uint64_t tex_56 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)slotBase].unk00;  // src: GUESS (low)
+        uint64_t tex_56 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)slotBase].shaderView;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr != tex_56) {
             g_BSGraphics_Renderer_Init_07b70_ptr = tex_56;
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -894,7 +894,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         sub_14158b950(*(char**)&this->_refCount, &b950_buf);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, (int)g_ConfigureSAO_Execute_flag + 0x2E, 3, 1);
 
-        uint64_t tex_16d0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_e*)&((BSGraphics__Renderer*)r15_base)->unk16D0)[(int64_t)g_ConfigureSAO_Execute_flag].unk00;  // src: GUESS (low)
+        uint64_t tex_16d0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_e*)&((BSGraphics__Renderer*)r15_base)->unk16D0)[(int64_t)g_ConfigureSAO_Execute_flag].shaderView;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr != tex_16d0) {
             g_BSGraphics_Renderer_Init_07b70_ptr = tex_16d0;
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -915,14 +915,14 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, targetSlot, 3, 1);
 
     unsigned int indexMask = g_BSGraphics_Renderer_Init_07b70_index;
-    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[stageIndex].unk00;  // src: GUESS (low)
+    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[stageIndex].shaderView;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr != tex0) {
         g_BSGraphics_Renderer_Init_07b70_ptr = tex0;
         indexMask |= 1u;
         g_BSGraphics_Renderer_Init_07b70_index = indexMask;
     }
 
-    uint64_t tex1 = *(uint64_t*)&((Struct_141541f40_r15_base_el_f*)&((BSGraphics__Renderer*)r15_base)->unk1310)[(int64_t)g_ConfigureSAO_Execute_flag].unk00;  // src: GUESS (low)
+    uint64_t tex1 = *(uint64_t*)&((Struct_141541f40_r15_base_el_f*)&((BSGraphics__Renderer*)r15_base)->unk1310)[(int64_t)g_ConfigureSAO_Execute_flag].shaderView;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != tex1) {
         g_BSGraphics_Renderer_Init_07b70_ptr_2 = tex1;
         indexMask |= 2u;
@@ -930,7 +930,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     }
 
     int idx_37c = g_UI_RenderMenus_6ac80_int;  // src: GUESS (low)
-    uint64_t depthTarget = (idx_37c == -1) ? 0 : *(uint64_t*)&((Struct_141541f40_r15_base_el*)((Struct_141541f40_r15_base_h*)r15_base)->unk20A0)[(int64_t)idx_37c].unk00;
+    uint64_t depthTarget = (idx_37c == -1) ? 0 : *(uint64_t*)&((Struct_141541f40_r15_base_el*)((Struct_141541f40_r15_base_h*)r15_base)->depthStencils)[(int64_t)idx_37c].shaderView;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != depthTarget) {
         g_BSGraphics_Renderer_Init_07b70_ptr_3 = depthTarget;
         g_BSGraphics_Renderer_Init_07b70_index = indexMask | 4u;
@@ -939,7 +939,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     }
 
     int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
-    uint64_t tex3 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].unk00;  // src: GUESS (low)
+    uint64_t tex3 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].shaderView;  // src: GUESS (low)
     unsigned int indexFlagsLate = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != tex3) {
         g_BSGraphics_Renderer_Init_07b70_ptr_4 = tex3;
@@ -960,7 +960,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     }
 
     int64_t off_77 = g_ConfigureR_Execute_flag ? 0x1470 : 0x14a0;  // src: GUESS (low)
-    uint64_t tex6 = ((Struct_141541f40_r15_base*)((char*)r15_base + off_77))->unkA70;  // src: GUESS (low)
+    uint64_t tex6 = ((Struct_141541f40_r15_base*)((char*)r15_base + off_77))->shaderView;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr_7 != tex6) {
         g_BSGraphics_Renderer_Init_07b70_ptr_7 = tex6;
         g_BSGraphics_Renderer_Init_07b70_index = indexFlagsLate | 0x40u;
@@ -1317,37 +1317,37 @@ void BSImagespaceShader::SetupGeometry() {
     float invHalfH = 0.5f / (float)h;  // src: GUESS (low)
 
     Struct_141564a80_stateA* stateA = (Struct_141564a80_stateA*)BSGraphics_pDefaultContext;  // src: GUESS (low)
-    Struct_141564a80_psCbSlot* vsCbSlot = (Struct_141564a80_psCbSlot*)&stateA->unk38;  // src: GUESS (medium)
+    Struct_141564a80_psCbSlot* vsCbSlot = (Struct_141564a80_psCbSlot*)&stateA->vsConstantBuffer;  // src: GUESS (medium)
     char* stateB = g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (low)
 
     MappedSubresource mapped;
-    if (vsCbSlot->unk00) {
-        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, MappedSubresource*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, vsCbSlot->unk00, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (vsCbSlot->buffer) {
+        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, MappedSubresource*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, vsCbSlot->buffer, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
         vsCbSlot->pData = mapped.pData;
     }
 
     Struct_141564a80_psCbSlot* psCbSlot = (Struct_141564a80_psCbSlot*)(stateB + 0x30);  // src: GUESS (medium)
-    if (psCbSlot->unk00) {
-        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, MappedSubresource*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, psCbSlot->unk00, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (psCbSlot->buffer) {
+        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, MappedSubresource*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, psCbSlot->buffer, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
         psCbSlot->pData = mapped.pData;
     }
 
-    uintptr_t off0 = stateA->unk50;  // src: GUESS (low)
+    uintptr_t off0 = stateA->constantOffset;  // src: GUESS (low)
     char* dst0 = (char*)vsCbSlot->pData;  // src: GUESS (low)
-    ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->unk08 = invHalfW;
-    ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->unk0C = invHalfH;
+    ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->invHalfWidth = invHalfW;
+    ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->invHalfHeight = invHalfH;
     ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->unk00 = 0;
 
     unsigned int vsIdx = 1;  // src: GUESS (low)
     int vsSrcOffset = 4;  // src: GUESS (low)
     if (this->vsConstantNames.size > 1u) {
-        uint32_t* src = (uint32_t*)((Struct_141564a80_DAT_143698a80*)BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam)->unk30;
+        uint32_t* src = (uint32_t*)((Struct_141564a80_DAT_143698a80*)BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam)->vsConstants;
         do {
             uint32_t* dst = (uint32_t*)vsCbSlot->pData;
             intptr_t s = vsSrcOffset;
             vsSrcOffset += 4;
             uintptr_t k = vsIdx++;
-            uintptr_t d = ((Struct_141564a80_stateA_b*)((char*)stateA + k))->unk50;
+            uintptr_t d = ((Struct_141564a80_stateA_b*)((char*)stateA + k))->constantOffset;
             dst[d] = src[s - 4];
             dst[d + 1] = src[s - 3];
             dst[d + 2] = src[s - 2];
@@ -1358,13 +1358,13 @@ void BSImagespaceShader::SetupGeometry() {
     unsigned int samplerIdx = 0;  // src: GUESS (low)
     if (this->psConstantNames.size > 0u) {
         int samplerSrcOffset = 0;  // src: GUESS (low)
-        uint32_t* src = (uint32_t*)((Struct_141564a80_DAT_143698a80*)BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam)->unk40;
+        uint32_t* src = (uint32_t*)((Struct_141564a80_DAT_143698a80*)BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam)->psConstants;
         do {
             uint32_t* dst = (uint32_t*)psCbSlot->pData;
             intptr_t s = samplerSrcOffset;
             samplerSrcOffset += 4;
             uintptr_t k = samplerIdx++;
-            uintptr_t d = ((Struct_141564a80_stateB*)((char*)stateB + k))->unk40;
+            uintptr_t d = ((Struct_141564a80_stateB*)((char*)stateB + k))->constantOffset;
             dst[d] = src[s];
             dst[d + 1] = src[s + 1];
             dst[d + 2] = src[s + 2];
@@ -1372,11 +1372,11 @@ void BSImagespaceShader::SetupGeometry() {
         } while (samplerIdx < this->psConstantNames.size);
     }
 
-    if (vsCbSlot->unk00) {
-        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, vsCbSlot->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (vsCbSlot->buffer) {
+        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, vsCbSlot->buffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if (psCbSlot->unk00) {
-        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, psCbSlot->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (psCbSlot->buffer) {
+        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, psCbSlot->buffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 
     ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, (void**)vsCbSlot);  // class: GUESS (confidence: medium) (read, not recorded)

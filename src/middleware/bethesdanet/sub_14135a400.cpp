@@ -94,13 +94,13 @@ struct Struct_14135a400_task {
     unsigned char _pad_0[0x80];
     void* data;                         // 80  // src: GUESS (confidence: medium) (result object, owned)
     Struct_14135a400_deleter deleter;   // 88  // src: GUESS (confidence: medium) (frees data)
-    unsigned long long unk90;           // 90
+    unsigned long long error;           // 90  src: GUESS (medium)
     unsigned char _pad_98[0x430];
-    unsigned char unk4C8;  // 4C8  // src: GUESS (confidence: low) (done flag)
+    unsigned char hasResponse;  // 4C8  // src: GUESS (confidence: low) (done flag); name src: GUESS (medium)
     unsigned char _pad_4c9[0x7];
 };
 static_assert(sizeof(Struct_14135a400_task) == 0x4D0, "Struct_14135a400_task layout");
-static_assert(offsetof(Struct_14135a400_task, unk4C8) == 0x4C8, "unk4C8");
+static_assert(offsetof(Struct_14135a400_task, hasResponse) == 0x4C8, "unk4C8");
 
 // what the request returns: task and its completion callback; src: SHAPE
 struct Struct_14135a400_result {
@@ -280,8 +280,8 @@ extern "C" Struct_14135a400_result* sub_14135a400(Struct_14135a400_request* self
     task->data = list;
     if (oldDeleter)
         oldDeleter(oldData);
-    task->unk4C8 = 1;
-    self->pending->unk90 = 0;
+    task->hasResponse = 1;
+    self->pending->error = 0;
     Struct_14135a400_task* finished = self->pending;
     self->pending = nullptr;
     out->task = finished;

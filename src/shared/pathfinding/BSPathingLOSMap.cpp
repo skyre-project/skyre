@@ -15,28 +15,28 @@ namespace {
 // Struct_141202cb0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141202cb0_i {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;                 // 38
+    unsigned int triangleCount;                 // 38  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_141202bd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141202bd0_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    char* unk18;                        // 18
+    unsigned char tableSizes[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    char* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long tableEntries;           // 28  src: GUESS (medium)
+    unsigned long long triangleScores;           // 30  src: GUESS (low) (field of BSPathingLOSMap)
     unsigned char _pad_38[0x18];
-    unsigned long long unk50;           // 50
+    unsigned long long totalTriangleCount;           // 50  src: GUESS (low) (field of BSPathingLOSMap)
     unsigned int unk58;                 // 58
     unsigned short unk5C;               // 5C
     unsigned char _pad_5E[0x2];
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
+    unsigned int originX;                 // 60  src: GUESS (low)
+    unsigned int originY;                 // 64  src: GUESS (low)
+    unsigned int originZ;                 // 68  src: GUESS (low)
+    float radius;                        // 6C  src: GUESS (medium)
     unsigned int unk70;                 // 70
     unsigned char _pad_74[0x4];
 };
@@ -67,17 +67,17 @@ namespace {
 // Struct_141202cb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141202cb0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char offsetTable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202cb0_self) == 0x10, "Struct_141202cb0_self layout");
 }
 namespace {
 // Struct_141202cb0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202cb0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202cb0_arr) == 0x18, "Struct_141202cb0_arr layout");
 }
@@ -85,9 +85,9 @@ namespace {
 // Struct_141202cb0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202cb0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* navmeshes;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;                 // 18
+    unsigned int navmeshCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141202cb0_list) == 0x20, "Struct_141202cb0_list layout");
@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_141202cb0_slot_unk00) == 0x10, "Struct_141202cb0_slo
 namespace {
 // Struct_141202cb0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202cb0_slot {
-    Struct_141202cb0_slot_unk00* unk00; // 00
+    Struct_141202cb0_slot_unk00* navmesh; // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202cb0_slot) == 0x8, "Struct_141202cb0_slot layout");
 }
@@ -243,23 +243,23 @@ struct Obj141203110 {
 char* BSPathingLOSMap::Construct_141202bd0(unsigned int* src /* src: GUESS (low) */, float value /* src: GUESS (medium) */) {
     SKD_FN(141202bd0);
     char* self /* src: GUESS (medium) */ = (char*)this;
-    *(unsigned long long*)((Struct_141202bd0_self*)self)->unk0C = 0;
-    ((Struct_141202bd0_self*)self)->unk14 = 0;
-    ((Struct_141202bd0_self*)self)->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;  // vtbl pointer
-    ((Struct_141202bd0_self*)self)->unk28 = 0;
-    ((Struct_141202bd0_self*)self)->unk30 = 0;
+    *(unsigned long long*)((Struct_141202bd0_self*)self)->tableSizes = 0;
+    ((Struct_141202bd0_self*)self)->lastFreeIndex = 0;
+    ((Struct_141202bd0_self*)self)->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;  // vtbl pointer
+    ((Struct_141202bd0_self*)self)->tableEntries = 0;
+    ((Struct_141202bd0_self*)self)->triangleScores = 0;
     {
         CALL(BSTArrayHeapAllocator_ctor(self + 0x38));  // src: GUESS (low)
         CALL(BSTArrayBase_ctor(self + 0x48));  // src: GUESS (low)
     }
-    ((Struct_141202bd0_self*)self)->unk50 = 0;
+    ((Struct_141202bd0_self*)self)->totalTriangleCount = 0;
     ((Struct_141202bd0_self*)self)->unk58 = 0;
     ((Struct_141202bd0_self*)self)->unk5C = 0;
     // copy three dwords from src, then the float value
-    ((Struct_141202bd0_self*)self)->unk60 = src[0];
-    ((Struct_141202bd0_self*)self)->unk64 = src[1];
-    ((Struct_141202bd0_self*)self)->unk68 = src[2];
-    ((Struct_141202bd0_self*)self)->unk6C = value;
+    ((Struct_141202bd0_self*)self)->originX = src[0];
+    ((Struct_141202bd0_self*)self)->originY = src[1];
+    ((Struct_141202bd0_self*)self)->originZ = src[2];
+    ((Struct_141202bd0_self*)self)->radius = value;
     ((Struct_141202bd0_self*)self)->unk70 = 0;
     return self;  // src: GUESS (low)
 }
@@ -289,22 +289,22 @@ bool BSPathingLOSMap::Setup(void* list__p) {
     Struct_141202cb0_list* list /* src: GUESS (medium) */ = (Struct_141202cb0_list*)list__p;
     unsigned* total = (unsigned*)&self->triangleCount;  // src: GUESS (medium) running size
     *total = 0;
-    for (unsigned i = 0; i < list->unk18; ++i) {  // src: GUESS (high) loop index
-        BSNavmesh* obj = (BSNavmesh*)((char**)list->unk08)[i];  // src: GUESS (medium) list element
+    for (unsigned i = 0; i < list->navmeshCount; ++i) {  // src: GUESS (high) loop index
+        BSNavmesh* obj = (BSNavmesh*)((char**)list->navmeshes)[i];  // src: GUESS (medium) list element
         int id = obj->QNavmeshID();  // src: GUESS (medium) object id
         char inserted;  // src: GUESS (low) out flag for table insert
         // BSTScatterTable<int,int>::InsertOrAssign: record id -> current offset
-        BSTScatterTable_int_int_InsertOrAssign(((Struct_141202cb0_self*)self)->unk08, &id, total, &inserted);
-        *total += ((Struct_141202cb0_i*)(((char**)list->unk08)[i]))->unk38;
-        Struct_141202cb0_slot* slot = (Struct_141202cb0_slot*)((char**)list->unk08 + i);  // src: GUESS (medium) element slot
+        BSTScatterTable_int_int_InsertOrAssign(((Struct_141202cb0_self*)self)->offsetTable, &id, total, &inserted);
+        *total += ((Struct_141202cb0_i*)(((char**)list->navmeshes)[i]))->triangleCount;
+        Struct_141202cb0_slot* slot = (Struct_141202cb0_slot*)((char**)list->navmeshes + i);  // src: GUESS (medium) element slot
         Struct_141202cb0_arr* arr = (Struct_141202cb0_arr*)&self->navmeshes;  // src: GUESS (medium) counted reference array
         Functor f = { vtbl_1417e16e8, (char*)arr };  // src: GUESS (medium) allocator functor
         // BSTArrayBase::ReserveSlot
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) array slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);  // src: GUESS (low) array slot index
         if (idx != 0xffffffffu) {
-            ((char**)arr->unk00)[idx] = (char*)slot->unk00;
-            if (slot->unk00)
-                _InterlockedIncrement((volatile long*)&slot->unk00->unk08);
+            ((char**)arr->entries)[idx] = (char*)slot->navmesh;
+            if (slot->navmesh)
+                _InterlockedIncrement((volatile long*)&slot->navmesh->unk08);
         }
     }
     if (void* old = self->cachedObject)  // src: GUESS (medium) previous buffer

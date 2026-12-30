@@ -16,7 +16,7 @@ namespace {
 // Struct_141563880_newEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563880_newEntries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563880_newEntries) == 0x10, "Struct_141563880_newEntries layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141563880_oldNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141563880_oldNode {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563880_oldNode) == 0x10, "Struct_141563880_oldNode layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_141563880_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563880_candidate {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563880_candidate) == 0x10, "Struct_141563880_candidate layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_141563880_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563880_walk {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563880_walk) == 0x10, "Struct_141563880_walk layout");
 }
@@ -67,8 +67,8 @@ struct MemoryManager;
 namespace {
 // Struct_141563880_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563880_bucket {
-    void* unk00;                        // 00
-    Struct_141563880_freeSlot* unk08;   // 08
+    void* key;                        // 00  src: GUESS (medium)
+    Struct_141563880_freeSlot* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563880_bucket) == 0x10, "Struct_141563880_bucket layout");
 }
@@ -94,7 +94,7 @@ extern "C" void sub_141563880(clib::BSTScatterTableBody* table /* src: GUESS (lo
     table->free = newCapacity;
     table->good = newCapacity;
     if (newEntries && newCapacity) {
-        char* slot = (char*)&newEntries->unk08;  // src: GUESS (medium)
+        char* slot = (char*)&newEntries->next;  // src: GUESS (medium)
         do {
             *(void**)slot = 0;
             slot += 16;
@@ -105,12 +105,12 @@ extern "C" void sub_141563880(clib::BSTScatterTableBody* table /* src: GUESS (lo
         Struct_141563880_oldNode* oldNode = (Struct_141563880_oldNode*)oldEntries;  // src: GUESS (medium)
         while (oldCapacity) {
             --oldCapacity;
-            if (oldNode->unk08) {
+            if (oldNode->next) {
                 char* entries = (char*)table->entries;  // src: GUESS (medium)
                 if (entries) {
                     int mask = table->capacity - 1;  // src: GUESS (medium)
                     Struct_141563880_bucket* bucket = (Struct_141563880_bucket*)&((Struct_TES_interiorCell_el_2*)entries)[(unsigned long long)((unsigned)mask & *(unsigned*)*(void**)oldNode)];  // src: GUESS (low)
-                    if (bucket->unk08) {
+                    if (bucket->next) {
                         int freeSlots = table->free;  // src: GUESS (low)
                         Struct_141563880_oldNode* freeSlot = 0;  // src: GUESS (low)
                         if (freeSlots) {
@@ -120,26 +120,26 @@ extern "C" void sub_141563880(clib::BSTScatterTableBody* table /* src: GUESS (lo
                                 candidate = (Struct_141563880_candidate*)&((Struct_TES_interiorCell_el_2*)entries)[(unsigned long long)((unsigned)mask & (unsigned)(freeIdx - 1))];
                                 freeIdx = mask & (freeIdx - 1);
                                 table->good = freeIdx;
-                                if (candidate->unk08)
+                                if (candidate->next)
                                     candidate = (Struct_141563880_candidate*)freeSlot;
                                 freeSlot = (Struct_141563880_oldNode*)candidate;
                             } while (!candidate);
                             table->free = freeSlots - 1;
                         }
-                        Struct_141563880_head* head = (Struct_141563880_head*)&((Struct_TES_interiorCell_el_2*)entries)[(unsigned long long)((unsigned)mask & *(unsigned*)bucket->unk00)];  // src: GUESS (medium)
+                        Struct_141563880_head* head = (Struct_141563880_head*)&((Struct_TES_interiorCell_el_2*)entries)[(unsigned long long)((unsigned)mask & *(unsigned*)bucket->key)];  // src: GUESS (medium)
                         if ((char*)bucket == (char*)head) {
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)oldNode));
-                                freeSlot->unk08 = bucket->unk08;
-                                *(void**)&bucket->unk08 = freeSlot;
+                                freeSlot->next = bucket->next;
+                                *(void**)&bucket->next = freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                freeSlot->unk08 = bucket->unk08;
-                                bucket->unk08 = 0;
+                                freeSlot->next = bucket->next;
+                                bucket->next = 0;
                             }
                         } else {
-                            for (Struct_141563880_walk* walk = (Struct_141563880_walk*)head->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_141563880_walk*)walk->unk08)  // src: GUESS (medium)
+                            for (Struct_141563880_walk* walk = (Struct_141563880_walk*)head->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_141563880_walk*)walk->next)  // src: GUESS (medium)
                                 head = (Struct_141563880_head*)walk;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
@@ -149,11 +149,11 @@ extern "C" void sub_141563880(clib::BSTScatterTableBody* table /* src: GUESS (lo
                             }
                             head->freeSlot = (char*)freeSlot;
                             _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNode));
-                            *(void**)&bucket->unk08 = table->sentinel;
+                            *(void**)&bucket->next = table->sentinel;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNode));
-                        *(void**)&bucket->unk08 = table->sentinel;
+                        *(void**)&bucket->next = table->sentinel;
                         --*(int*)&table->free;
                     }
                 }

@@ -10,9 +10,9 @@ namespace {
 // Struct_1409c9ff0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c9ff0_cur {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char flags;  // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c9ff0_cur) == 0x10, "Struct_1409c9ff0_cur layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_1409c9ff0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c9ff0_owner {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned long long unk20;  // 20
+    unsigned long long entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c9ff0_owner) == 0x28, "Struct_1409c9ff0_owner layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1409c9ff0_owner) == 0x28, "Struct_1409c9ff0_owner la
 namespace {
 // Struct_1409c9ff0_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c9ff0_writer {
-    unsigned char unk00;  // 00
+    unsigned char isOk;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     void* stream;  // 08  src: GUESS (low)
 };
@@ -79,30 +79,30 @@ extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (
     bool boolVal;  // src: GUESS (medium) value written as a bool
     unsigned int key;  // src: GUESS (medium) dword key from record
 
-    head = owner->unk20;
+    head = owner->entries;
     tableEnd = 0;
     cur = 0;
     scanEnd = 0;
     if (head) {
-        cur = (Struct_1409c9ff0_cur*)owner->unk20;
-        scanEnd = head + 0x10ULL * owner->unk04;
+        cur = (Struct_1409c9ff0_cur*)owner->entries;
+        scanEnd = head + 0x10ULL * owner->capacity;
         found = 0;
         do {
             if ((unsigned long long)cur >= scanEnd)
                 break;
-            if (cur->unk08)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
         } while (!found);
-        tableEnd = head + 0x10ULL * owner->unk04;
+        tableEnd = head + 0x10ULL * owner->capacity;
     }
     status = 1;
     while ((unsigned long long)cur != tableEnd) {
         if ((int)status != 1)
             return status;  // src: GUESS (low)
-        flag = cur->unk04;
-        if (!writer->unk00)
+        flag = cur->flags;
+        if (!writer->isOk)
             goto LABEL_25;
         stream = (SaveStorageWrapper*)writer->stream;
         key = *(unsigned int*)cur;
@@ -118,7 +118,7 @@ extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (
             goto LABEL_25;
         }
         stream2 = (SaveStorageWrapper*)writer->stream;
-        writer->unk00 = 1;
+        writer->isOk = 1;
         boolVal = flag != 0;
         if (stream2->useStreamBuffer && stream2->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(stream2, 1)) {
@@ -135,11 +135,11 @@ extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (
     LABEL_25:
         status = 0;
     LABEL_26:
-        writer->unk00 = status;
+        writer->isOk = status;
         status = (unsigned char)status;
         do {
             ++cur;
-        } while ((unsigned long long)cur < scanEnd && !cur->unk08);
+        } while ((unsigned long long)cur < scanEnd && !cur->next);
     }
     return status;  // src: GUESS (low)
 }

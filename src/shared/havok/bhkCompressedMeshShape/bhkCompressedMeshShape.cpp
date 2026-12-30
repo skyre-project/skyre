@@ -36,9 +36,9 @@ namespace {
 // Struct_1410a9e80_shape_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a9e80_shape_2 {
     unsigned char _pad_0[0xD0];
-    float unkD0;  // D0
+    float aabbMin;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0xC];
-    float unkE0;  // E0
+    float aabbMax;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a9e80_shape_2) == 0xE4, "Struct_1410a9e80_shape_2 layout");
 }
@@ -75,9 +75,9 @@ namespace {
 // Struct_1410a9e80_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a9e80_shape {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x16];
-    void* unk20;  // 20
+    void* containerVtable;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x108];
     void* ref;  // 130  src: GUESS (low)
 };
@@ -88,10 +88,10 @@ namespace {
 // Struct_1410a9e80_input: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a9e80_input {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    float unk10;                        // 10
+    void* shapeData;                        // 08  src: GUESS (medium)
+    float radius;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a9e80_input) == 0x28, "Struct_1410a9e80_input layout");
 }
@@ -482,24 +482,24 @@ void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) 
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread slot array
     hkMemoryAllocator* allocRouter = threadData->heap;  // src: GUESS (low) tls[11] allocator
     Struct_1410a9e80_shape* shape = (Struct_1410a9e80_shape*)allocRouter->blockAlloc(0x140);  // src: GUESS (medium) new hkpCompressedMeshShapeShared
-    shape->unk08 = 0x140;
+    shape->memSizeAndFlags = 0x140;
 
-    hkpCompressedMeshShape_ctor((char*)shape, 0x11, ((Struct_1410a9e80_input*)input)->unk10);
+    hkpCompressedMeshShape_ctor((char*)shape, 0x11, ((Struct_1410a9e80_input*)input)->radius);
     shape->unk00 = vtbl_141a8b9e0;
-    shape->unk20 = vtbl_141a8ba50;
+    shape->containerVtable = vtbl_141a8ba50;
 
-    RefObj* ref = (RefObj*)((Struct_1410a9e80_input*)input)->unk08;  // src: GUESS (low) input+0x08 object ref
+    RefObj* ref = (RefObj*)((Struct_1410a9e80_input*)input)->shapeData;  // src: GUESS (low) input+0x08 object ref
     shape->ref = ref;
-    ref = (RefObj*)((Struct_1410a9e80_input*)input)->unk08;
+    ref = (RefObj*)((Struct_1410a9e80_input*)input)->shapeData;
     if (ref) {
         _InterlockedIncrement(&ref->refCount);
     }
     shape->ref = ref;
 
-    sub_1410e5f90(shape, (char*)&((Struct_1410a9e80_input*)input)->unk20[0]);
+    sub_1410e5f90(shape, (char*)&((Struct_1410a9e80_input*)input)->scale[0]);
 
     RefObj* oldData = (RefObj*)this->data;  // src: GUESS (medium) previous this->data
-    RefObj* newData = (RefObj*)((Struct_1410a9e80_input*)input)->unk08;  // src: GUESS (medium) new data from input
+    RefObj* newData = (RefObj*)((Struct_1410a9e80_input*)input)->shapeData;  // src: GUESS (medium) new data from input
     if (oldData != newData) {
         if (newData) {
             _InterlockedIncrement(&newData->refCount);
@@ -514,17 +514,17 @@ void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) 
 
     this->data->CopyTo((hkpCompressedMeshShape*)shape);
 
-    __m128 boundsMax = _mm_loadu_ps(&((Struct_1410a9e80_shape_2*)shape)->unkE0);  // src: GUESS (medium) shape AABB max
-    __m128 boundsMin = _mm_loadu_ps(&((Struct_1410a9e80_shape_2*)shape)->unkD0);  // src: GUESS (medium) shape AABB min
+    __m128 boundsMax = _mm_loadu_ps(&((Struct_1410a9e80_shape_2*)shape)->aabbMax);  // src: GUESS (medium) shape AABB max
+    __m128 boundsMin = _mm_loadu_ps(&((Struct_1410a9e80_shape_2*)shape)->aabbMin);  // src: GUESS (medium) shape AABB min
     __m128 sum = _mm_add_ps(boundsMin, boundsMax);  // src: GUESS (medium) min+max
     __m128 diff = _mm_sub_ps(boundsMax, boundsMin);  // src: GUESS (medium) max-min
-    __m128 halfExt = _mm_mul_ps(_mm_mul_ps(diff, hkQuadRealHalf), *(__m128*)((Struct_1410a9e80_input*)input)->unk20);  // src: GUESS (medium) half extents scaled
-    __m128 center = _mm_mul_ps(_mm_mul_ps(sum, hkQuadRealHalf), *(__m128*)((Struct_1410a9e80_input*)input)->unk20);  // src: GUESS (medium) AABB center scaled
+    __m128 halfExt = _mm_mul_ps(_mm_mul_ps(diff, hkQuadRealHalf), *(__m128*)((Struct_1410a9e80_input*)input)->scale);  // src: GUESS (medium) half extents scaled
+    __m128 center = _mm_mul_ps(_mm_mul_ps(sum, hkQuadRealHalf), *(__m128*)((Struct_1410a9e80_input*)input)->scale);  // src: GUESS (medium) AABB center scaled
 
     __m128 rotation[3];  // src: GUESS (low) 3x3 rotation rows
     hkRotation_set((float*)rotation, kVec4_0_0_0_1_copy3);
 
-    __m128 radius = _mm_set_ss(((Struct_1410a9e80_input*)input)->unk10);  // src: GUESS (low) input+0x10 scalar
+    __m128 radius = _mm_set_ss(((Struct_1410a9e80_input*)input)->radius);  // src: GUESS (low) input+0x10 scalar
     __m128 extentX = _mm_shuffle_ps(halfExt, halfExt, 0x00);  // src: GUESS (medium) broadcast X extent
     __m128 extentY = _mm_shuffle_ps(halfExt, halfExt, 0x55);  // src: GUESS (medium) broadcast Y extent
     __m128 extentZ = _mm_shuffle_ps(halfExt, halfExt, 0xAA);  // src: GUESS (medium) broadcast Z extent
@@ -538,8 +538,8 @@ void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) 
     termY = _mm_add_ps(_mm_add_ps(termY, termX), termZ);  // src: GUESS (low) extent sum
     __m128 extentSumNeg = _mm_xor_ps(termY, kMask_AllS);  // src: GUESS (low) sign-flipped extent sum
 
-    _mm_storeu_ps(&((Struct_1410a9e80_shape_2*)shape)->unkE0, _mm_add_ps(termY, center));
-    _mm_storeu_ps(&((Struct_1410a9e80_shape_2*)shape)->unkD0, _mm_add_ps(extentSumNeg, center));
+    _mm_storeu_ps(&((Struct_1410a9e80_shape_2*)shape)->aabbMax, _mm_add_ps(termY, center));
+    _mm_storeu_ps(&((Struct_1410a9e80_shape_2*)shape)->aabbMin, _mm_add_ps(extentSumNeg, center));
 
     this->SetReferencedObject((hkReferencedObject*)shape);
     hkReferencedObject_RemoveReference((RefObj*)shape);

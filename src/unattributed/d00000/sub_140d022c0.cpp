@@ -4,12 +4,12 @@
 namespace {
 // Struct_140d022c0_rotRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d022c0_rotRecord {
-    float unk00;                        // 00
+    float cosAngle;                        // 00  src: GUESS (medium)
     float sinAngle;                        // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float negativeSine;                        // 10  src: GUESS (medium)
+    float secondCosine;                        // 14  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned long long unk20;           // 20
@@ -32,9 +32,9 @@ extern "C" void sub_140d022c0(Struct_140d022c0_rotRecord* rotRecord /* src: GUES
     float cosAngle = crt_cosf(angle);  // src: GUESS (high)
     float sinAngle = crt_sinf(angle);  // src: GUESS (high)
     rotRecord->sinAngle = sinAngle;
-    rotRecord->unk00 = cosAngle;
-    rotRecord->unk14 = cosAngle;
-    rotRecord->unk10 = -sinAngle;
+    rotRecord->cosAngle = cosAngle;
+    rotRecord->secondCosine = cosAngle;
+    rotRecord->negativeSine = -sinAngle;
     rotRecord->unk08 = 0;
     rotRecord->unk18 = 0;
     rotRecord->unk20 = 0;

@@ -9,8 +9,8 @@ namespace {
 // Struct_140c67ff0_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c67ff0_base {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned long long unk20;           // 20
+    unsigned char copiedHandle[0x10];          // 10  src: GUESS (medium)
+    unsigned long long refCount;           // 20  src: GUESS (low)
 };
 }
 
@@ -18,17 +18,17 @@ namespace {
 // Struct_140c67ff0_base2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c67ff0_base2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned long long unk20;           // 20
+    unsigned char copiedHandle[0x10];          // 10  src: GUESS (medium)
+    unsigned long long refCount;           // 20  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c67ff0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c67ff0_a2 {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    void* destination;                        // 00  src: GUESS (medium)
+    unsigned char writeFullHandle;                // 08  src: GUESS (medium)
+    unsigned char countsReference;                // 09  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140c67ff0_a2) == 0x10, "Struct_140c67ff0_a2 layout");
@@ -48,7 +48,7 @@ extern "C" int hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_findKey(__int
 extern "C" void** DAT_1420bce08;
 
 extern "C" int sub_140c67ff0(Struct_140c66710* copier /* src: GUESS (medium) */, Struct_140c67ff0_a2* outRec /* src: GUESS (medium) */, const __m128i* keyIn /* src: GUESS (medium) */) {
-    if ((uint32_t)copier->unk78 != 0 && outRec->unk09 != 0) {
+    if ((uint32_t)copier->unk78 != 0 && outRec->countsReference != 0) {
         int32_t count = copier->unk50;
         int32_t idx = 0;
         if (count > 0) {
@@ -74,21 +74,21 @@ lookup_table:
     if (pos <= copier->unk44) {
         char* base = (char*)copier->unk38;
         int64_t off = (int64_t)pos * 40;
-        uint64_t extra = *(uint64_t*)&((Struct_140c67ff0_base*)((char*)base + off))->unk20;
-        __m128i val = _mm_loadu_si128((const __m128i*)&((Struct_140c67ff0_base*)((char*)base + off))->unk10[0]);
-        if (outRec->unk08 != 0) {
-            _mm_storeu_si128((__m128i*)outRec->unk00, val);
+        uint64_t extra = *(uint64_t*)&((Struct_140c67ff0_base*)((char*)base + off))->refCount;
+        __m128i val = _mm_loadu_si128((const __m128i*)&((Struct_140c67ff0_base*)((char*)base + off))->copiedHandle[0]);
+        if (outRec->writeFullHandle != 0) {
+            _mm_storeu_si128((__m128i*)outRec->destination, val);
         } else {
-            _mm_storel_epi64((__m128i*)outRec->unk00, val);
+            _mm_storel_epi64((__m128i*)outRec->destination, val);
         }
         char* base2 = (char*)copier->unk38;
-        uint32_t inc = (outRec->unk09 != 0) ? 1 : 0;
+        uint32_t inc = (outRec->countsReference != 0) ? 1 : 0;
         extra = (extra & 0xFFFFFFFF00000000ULL) | (uint32_t)((uint32_t)extra + inc);
-        _mm_storeu_si128((__m128i*)&((Struct_140c67ff0_base2*)((char*)base2 + off))->unk10[0], val);
-        *(uint64_t*)&((Struct_140c67ff0_base2*)((char*)base2 + off))->unk20 = extra;
+        _mm_storeu_si128((__m128i*)&((Struct_140c67ff0_base2*)((char*)base2 + off))->copiedHandle[0], val);
+        *(uint64_t*)&((Struct_140c67ff0_base2*)((char*)base2 + off))->refCount = extra;
     } else {
         key = _mm_loadu_si128(keyIn);
-        if ((uint32_t)hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert((__int64*)&copier->unk10, &key, (__m128i*)outRec) != 0 && outRec->unk09 != 0) {
+        if ((uint32_t)hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert((__int64*)&copier->unk10, &key, (__m128i*)outRec) != 0 && outRec->countsReference != 0) {
             if (copier->unk08 == (copier->unk0C & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)copier, 0x10);
             }

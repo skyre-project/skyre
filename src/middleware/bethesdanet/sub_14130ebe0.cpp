@@ -21,7 +21,7 @@ struct Struct_14130ebe0_callback {
     unsigned long long unk78;           // 78
     char unk80[0x48];                   // 80  // copied by sub_14130c6e0
     unsigned long long unkC8;           // C8
-    char unkD0[0x428];                  // D0  // copied by sub_1412eea70
+    char params[0x428];                  // D0  // copied by sub_1412eea70  src: GUESS (medium)
     unsigned long long unk4F8;          // 4F8
     unsigned char unk500;               // 500
     unsigned char _pad_501[0x7];
@@ -79,7 +79,7 @@ extern "C" Struct_14130ebe0_owned* sub_14130ebe0(Struct_14130ebe0_callback* self
     copy->unk78 = self->unk78;
     FixedString_FixedString_Move_0c6e0(copy->unk80, self->unk80);
     copy->unkC8 = self->unkC8;
-    bnet_DownloadParams_DownloadParams_Move(copy->unkD0, self->unkD0);
+    bnet_DownloadParams_DownloadParams_Move(copy->params, self->params);
     copy->unk4F8 = self->unk4F8;
     copy->unk500 = self->unk500;
     copy->vtable = &vtbl_141ae9230;

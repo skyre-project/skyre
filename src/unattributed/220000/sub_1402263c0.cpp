@@ -16,9 +16,9 @@ namespace {
 // Struct_1402263c0_childList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402263c0_childList {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402263c0_childList) == 0x128, "Struct_1402263c0_childList layout");
@@ -29,7 +29,7 @@ namespace {
 struct Struct_1402263c0_base {
     Struct_1402263c0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402263c0_base) == 0x18, "Struct_1402263c0_base layout");
 }
@@ -43,8 +43,8 @@ extern "C" __int64 sub_1402263c0(Struct_1402263c0_base* self /* src: GUESS (medi
     Struct_1402263c0_base* base = self;  // src: GUESS (medium)
     if ((*(FnI*)(self->unk00)->unk48)(self)) {
         // Name-based filter: skip matches until skipCount runs out.
-        if ((!filterDecal || (base->unk10 != nullptr && strncmp((const char*)base->unk10, "Decal", 5))) &&
-            (!filterBlock || !strncmp((const char*)base->unk10, "Block (", 7))) {
+        if ((!filterDecal || (base->name != nullptr && strncmp((const char*)base->name, "Decal", 5))) &&
+            (!filterBlock || !strncmp((const char*)base->name, "Block (", 7))) {
             if (!*skipCount)
                 return (__int64)self;
             --*skipCount;
@@ -55,15 +55,15 @@ extern "C" __int64 sub_1402263c0(Struct_1402263c0_base* self /* src: GUESS (medi
     if (!childList)
         return 0;
     unsigned int index = 0;  // src: GUESS (medium)
-    if (!node->unk122)
+    if (!node->childCount)
         return 0;
     __int64 result;  // src: GUESS (medium) (first non-zero recursive hit)
     while (1) {
-        result = sub_1402263c0((Struct_1402263c0_base*)(*(void**)((char*)node->unk118 + 8 * index)), skipCount, filterDecal, filterBlock);
+        result = sub_1402263c0((Struct_1402263c0_base*)(*(void**)((char*)node->children + 8 * index)), skipCount, filterDecal, filterBlock);
         if (result)
             break;
         index = index + 1;
-        if (index >= node->unk122)
+        if (index >= node->childCount)
             return 0;
     }
     return result;

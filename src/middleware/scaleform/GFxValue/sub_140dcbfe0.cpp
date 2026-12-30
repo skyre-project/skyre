@@ -9,14 +9,14 @@ namespace {
 // Struct_140dcbfe0_tbl_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dcbfe0_tbl_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char entries[0x8];  // 28  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140dcbfe0_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dcbfe0_tbl_el {
-    char* unk00;                        // 00
+    char* child;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140dcbfe0_curTbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dcbfe0_curTbl_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // 10
+    unsigned char nextInChain[0x10];  // 10  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140dcbfe0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcbfe0_tbl {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcbfe0_tbl) == 0x10, "Struct_140dcbfe0_tbl layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_140dcbfe0_node {
     unsigned char _pad_0[0x8];
     char* prev;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int pPrev;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -65,7 +65,7 @@ namespace {
 struct Struct_140dcbfe0_table {
     unsigned char _pad_0[0x8];
     unsigned long long mask;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcbfe0_table) == 0x18, "Struct_140dcbfe0_table layout");
 }
@@ -84,7 +84,7 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
     if (table) {
         uint64_t mask = table->mask;
         uint64_t idx = 0;
-        int64_t* pEntry = (int64_t*)&table->unk10;
+        int64_t* pEntry = (int64_t*)&table->entries;
         do {
             if (*pEntry != -2)
                 break;
@@ -104,12 +104,12 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
 
     while (iterTable) {
         Struct_140dcbfe0_tbl* tbl = (Struct_140dcbfe0_tbl*)*iterTable;
-        if (!tbl || idx > (int64_t)tbl->unk08)
+        if (!tbl || idx > (int64_t)tbl->sizeMask)
             break;
 
-        Struct_140dcbfe0_node* node = (Struct_140dcbfe0_node*)((Struct_140dcbfe0_tbl_el*)((Struct_140dcbfe0_tbl_h*)tbl)->unk28)[idx].unk00;
-        uint32_t rc = node->unk10 - 1;
-        node->unk10 = rc;
+        Struct_140dcbfe0_node* node = (Struct_140dcbfe0_node*)((Struct_140dcbfe0_tbl_el*)((Struct_140dcbfe0_tbl_h*)tbl)->entries)[idx].child;
+        uint32_t rc = node->refCount - 1;
+        node->refCount = rc;
 
         if ((rc & 0x3FFFFFF) != 0) {
             GRefCountBaseGC_323_ReleaseInternal((char*)node);
@@ -124,13 +124,13 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
                     page[slot & 0x3FF] = (prcc->unk30 * 2) | 1;
                     prcc->unk30 = node->pPrev;
                 }
-                newRc = node->unk10 & 0x7FFFFFFF;
+                newRc = node->refCount & 0x7FFFFFFF;
                 if ((newRc & 0x8000000) == 0) {
                     node->pPrev = 0xFFFFFFFF;
                 }
             }
             newRc |= 0x4000000;
-            node->unk10 = newRc;
+            node->refCount = newRc;
             if ((newRc & 0x8000000) == 0) {
                 GRefCountBaseGC_323* head = prcc->pLastPtr;
                 GRefCountBaseGC_323* prev = (GRefCountBaseGC_323*)(char*)head->pNext;
@@ -142,14 +142,14 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
                 head = prcc->pLastPtr;
                 *(char**)&head->pNext = (char*)node;
                 prcc->pLastPtr = (GRefCountBaseGC_323*)node;
-                node->unk10 |= 0x8000000;
+                node->refCount |= 0x8000000;
             }
         }
 
         Struct_140dcbfe0_curTbl* curTbl = (Struct_140dcbfe0_curTbl*)*iterTable;
         uint64_t mask = curTbl->mask;
         if (idx <= (int64_t)mask && (uint64_t)(++idx) <= mask) {
-            int64_t* pEntry = (int64_t*)&((Struct_140dcbfe0_curTbl_el*)curTbl)[idx].unk10[0];
+            int64_t* pEntry = (int64_t*)&((Struct_140dcbfe0_curTbl_el*)curTbl)[idx].nextInChain[0];
             do {
                 if (*pEntry != -2)
                     break;

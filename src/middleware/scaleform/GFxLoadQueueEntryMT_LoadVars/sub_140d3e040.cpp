@@ -22,7 +22,7 @@ namespace {
 // Struct_140d3e040_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3e040_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d3e040_ownerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3e040_ownerObj {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long urlString;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3e040_ownerObj) == 0x18, "Struct_140d3e040_ownerObj layout");
 }
@@ -48,13 +48,13 @@ namespace {
 // Struct_140d3e040_obj48: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e040_obj48 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
+    unsigned int taskType;                 // 10  src: GUESS (low)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    void* loadStates;                        // 18  src: GUESS (medium)
+    unsigned long long parentPath;           // 20  src: GUESS (medium)
+    unsigned long long urlString;           // 28  src: GUESS (low)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
@@ -122,15 +122,15 @@ extern "C" unsigned long long* sub_140d3e040(GFxLoadQueueEntryMT_LoadVars* self 
         void* prevSub = (void*)((unsigned long long*)self)[6];  // src: GUESS (medium)
         obj48->unk00 = GRefCountImplCore_vftable;
         *(void* volatile*)&obj48->unk00 = (void*)GFxTask_vftable;
-        obj48->unk08 = 1;
-        obj48->unk10 = 0x20001;
+        obj48->refCount = 1;
+        obj48->taskType = 0x20001;
         obj48->unk00 = DAT_141a2ad58;
         obj48->unk14 = 0;
         if (prevSub)
             RefCountImpl_AddRef(prevSub);
-        obj48->unk18 = prevSub;
-        GString_ctor_fc640(&obj48->unk20, &keyStr);
-        GString_ctor_fc640(&obj48->unk28, &ownerObj->unk10);
+        obj48->loadStates = prevSub;
+        GString_ctor_fc640(&obj48->parentPath, &keyStr);
+        GString_ctor_fc640(&obj48->urlString, &ownerObj->urlString);
         GString_ctor_fc9d0(&obj48->unk30);
         obj48->unk38 = 0;
         obj48->unk3C = 0;
@@ -149,7 +149,7 @@ extern "C" unsigned long long* sub_140d3e040(GFxLoadQueueEntryMT_LoadVars* self 
     void (*setFn)(void*, unsigned long long) = *(void (**)(void*, unsigned long long))(*(char**)created + 8);  // src: GUESS (low)
     setFn(created, ((unsigned long long*)self)[5]);
     RefCountImpl_Release(created);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e040_xFFFFFFFFFFFFFFFCull*)(keyStr & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e040_xFFFFFFFFFFFFFFFCull*)(keyStr & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1) {
         // retail 0x140d3e1d4: rdx = ptr & ~3 (and rdx,-4) is the block passed to Free
         void (*freeFn)(void*, void*) = *(void (**)(void*, void*))(*(char**)GMemory_pGlobalHeap + 0x60);  // src: GUESS (medium)
         freeFn(GMemory_pGlobalHeap, (void*)(keyStr & 0xFFFFFFFFFFFFFFFCull));

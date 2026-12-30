@@ -32,18 +32,18 @@ namespace {
 // Struct_140b80500_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b80500_lhs {
     unsigned char _pad_0[0x8];
-    Struct_140b80500_lhs_unk08* unk08;  // 08
-    Struct_140b80500_lhs_unk10* unk10;  // 10
+    Struct_140b80500_lhs_unk08* first;  // 08  src: GUESS (low)
+    Struct_140b80500_lhs_unk10* second;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b80500_lhs) == 0x18, "Struct_140b80500_lhs layout");
 }
 
 extern "C" bool* sub_140b80500(bool* result /* src: GUESS (high) */, Struct_140b80500_lhs* lhs /* src: GUESS (medium) */, Struct_140b80500_lhs* rhs /* src: GUESS (medium) */) {
-    unsigned lhsKey = lhs->unk08->unk130->unk2C;  // src: GUESS (medium)
-    unsigned rhsKey = rhs->unk08->unk130->unk2C;  // src: GUESS (medium)
+    unsigned lhsKey = lhs->first->unk130->unk2C;  // src: GUESS (medium)
+    unsigned rhsKey = rhs->first->unk130->unk2C;  // src: GUESS (medium)
     if (lhsKey < rhsKey ||
-        (lhsKey == rhsKey && lhs->unk10->unk130->unk2C <
-                                 rhs->unk10->unk130->unk2C)) {
+        (lhsKey == rhsKey && lhs->second->unk130->unk2C <
+                                 rhs->second->unk130->unk2C)) {
         *result = true;
         return result;
     }

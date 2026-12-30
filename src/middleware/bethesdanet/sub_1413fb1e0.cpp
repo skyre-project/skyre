@@ -38,7 +38,7 @@ namespace {
 // Struct_1413fb1e0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fb1e0_d {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char inlineText;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fb1e0_d) == 0x21, "Struct_1413fb1e0_d layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1413fb1e0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fb1e0_s {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char inlineText;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fb1e0_s) == 0x21, "Struct_1413fb1e0_s layout");
 }
@@ -96,10 +96,10 @@ extern "C" char* sub_1413fb1e0(Struct_1413fb1e0_dst* dst, Struct_1413fb1e0_src* 
     ((char**)d)[1] = 0;
     ((char**)d)[2] = 0;
     ((char**)d)[3] = 0;
-    d->unk20 = 0;
+    d->inlineText = 0;
     ((char**)d)[1] = ((char**)d)[0];
     if (((char**)s)[2] == ((char**)s)[0]) {
-        bnet_FixedString_Append_8bbf0(d, &s->unk20, (unsigned long long)((char**)s)[3]);
+        bnet_FixedString_Append_8bbf0(d, &s->inlineText, (unsigned long long)((char**)s)[3]);
     } else {
         if ((char**)d != (char**)s) {
             ((char**)d)[0] = ((char**)s)[0];
@@ -112,7 +112,7 @@ extern "C" char* sub_1413fb1e0(Struct_1413fb1e0_dst* dst, Struct_1413fb1e0_src* 
         ((char**)d)[3] = ((char**)s)[3];
     }
     ((char**)s)[3] = 0;
-    s->unk20 = 0;
+    s->inlineText = 0;
     ((char**)s)[1] = ((char**)s)[0];
 
     bnet_FixedVector_unsigned_int64_FixedVector_Move(&dst->unkC30, &src->unkC30);

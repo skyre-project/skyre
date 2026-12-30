@@ -26,13 +26,13 @@ namespace {
 struct Struct_1415c6900_itemName {
     Struct_1415c6900_itemName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xA8];
-    int unkC8;  // C8
+    int price;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    int unkD0;  // D0
+    int salePrice;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x14];
-    char unkE8;  // E8
+    char isOnSale;  // E8  src: GUESS (medium)
     unsigned char _pad_E9[0x7];
 };
 static_assert(sizeof(Struct_1415c6900_itemName) == 0xF0, "Struct_1415c6900_itemName layout");
@@ -42,8 +42,8 @@ namespace {
 // Struct_1415c6900_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6900_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6900_vec) == 0x18, "Struct_1415c6900_vec layout");
 }
@@ -52,10 +52,10 @@ namespace {
 // Struct_1415c6900_page: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6900_page {
     unsigned char _pad_0[0x68];
-    unsigned long long unk68;           // 68
+    unsigned long long itemDetails;           // 68  src: GUESS (medium)
     Struct_1415c6900_unk70* unk70;      // 70
     unsigned char _pad_78[0x188];
-    unsigned long long unk200;  // 200
+    unsigned long long confirmDialog;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6900_page) == 0x208, "Struct_1415c6900_page layout");
 }
@@ -63,15 +63,15 @@ static_assert(sizeof(Struct_1415c6900_page) == 0x208, "Struct_1415c6900_page lay
 namespace {
 // Struct_1415c6900_pageData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6900_pageData {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long nameCapacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xA8];
-    int unkC8;  // C8
+    int price;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    int unkD0;  // D0
+    int salePrice;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x14];
-    char unkE8;  // E8
+    char isOnSale;  // E8  src: GUESS (medium)
     unsigned char _pad_E9[0x7];
 };
 static_assert(sizeof(Struct_1415c6900_pageData) == 0xF0, "Struct_1415c6900_pageData layout");
@@ -203,19 +203,19 @@ struct FuncObj {
 }  // namespace
 
 extern "C" void sub_1415c6900(Struct_1415c6900_page* page /* src: GUESS (medium) (UI page, a1[0xD]/a1[0xE] used as sub-objects) */) {
-    Struct_1415c6900_pageData* pageData = (Struct_1415c6900_pageData*)page->unk68;  // src: GUESS (low)
+    Struct_1415c6900_pageData* pageData = (Struct_1415c6900_pageData*)page->itemDetails;  // src: GUESS (low)
     // Credit cost lives at 0xD0 when the flag byte at 0xE8 is set, else 0xC8
-    int creditCost = pageData->unkE8 ? pageData->unkD0 : pageData->unkC8;  // src: GUESS (medium)
+    int creditCost = pageData->isOnSale ? pageData->salePrice : pageData->price;  // src: GUESS (medium)
     if (g_MemoryManager_Shutdown_bb9b0_ptr_8 >= (unsigned long long)(long long)creditCost) {
         DialogYesNo* dlg = new DialogYesNo();
-        page->unk200 = (unsigned long long)dlg;
+        page->confirmDialog = (unsigned long long)dlg;
 
         const char* promptKey = (const char*)StringInternMap_GetOrInsert("CreationsSurePromptBuy");  // src: GUESS (medium)
         StdString prompt(promptKey);
         prompt.append(" ", 1);
 
-        const Struct_1415c6900_itemName* itemName = (Struct_1415c6900_itemName*)page->unk68;  // src: GUESS (medium)
-        if (itemName->unk18 >= 0x10)
+        const Struct_1415c6900_itemName* itemName = (Struct_1415c6900_itemName*)page->itemDetails;  // src: GUESS (medium)
+        if (itemName->capacity >= 0x10)
             itemName = itemName->next;
         unsigned long long len = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (high) (strlen loop)
         do {
@@ -240,16 +240,16 @@ extern "C" void sub_1415c6900(Struct_1415c6900_page* page /* src: GUESS (medium)
         yesCallback.obj = page;
         yesCallback.self = &yesCallback;
 
-        UI_DialogYesNo_InitChildWidgets((char*)page->unk200, (long long)&iconRect, (long long)prompt.c_str(), (char*)&yesCallback, (char*)&noCallback);
+        UI_DialogYesNo_InitChildWidgets((char*)page->confirmDialog, (long long)&iconRect, (long long)prompt.c_str(), (char*)&yesCallback, (char*)&noCallback);
 
-        UI_DialogYesNo* dlgHandle = (UI_DialogYesNo*)page->unk200;  // src: GUESS (medium)
+        UI_DialogYesNo* dlgHandle = (UI_DialogYesNo*)page->confirmDialog;  // src: GUESS (medium)
         Struct_1415c6900_vec* vec = (Struct_1415c6900_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (low)
-        char* end = (char*)vec->unk08;  // src: GUESS (medium)
-        if ((char*)vec->unk10 == end) {
+        char* end = (char*)vec->end;  // src: GUESS (medium)
+        if ((char*)vec->capacityEnd == end) {
             std_vector_EmplaceReallocate_2f9c0((Vec3*)vec, end, (void**)&dlgHandle);
         } else {
             *(void**)end = dlgHandle;
-            *(char**)&vec->unk08 += 8;
+            *(char**)&vec->end += 8;
         }
     } else {
         // Not enough credits: show the message instead of the prompt

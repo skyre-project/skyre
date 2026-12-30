@@ -28,16 +28,16 @@ namespace {
 // Struct_140fa80d0_particleData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa80d0_particleData {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;               // 12
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    unsigned short maxParticles;               // 12  src: GUESS (low)
+    float boundX;                        // 14  src: GUESS (medium)
+    float boundY;                        // 18  src: GUESS (medium)
+    float boundZ;                        // 1C  src: GUESS (medium)
+    float boundRadius;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x1C];
-    char* unk40;                        // 40
-    char* unk48;                        // 48
+    char* radii;                        // 40  src: GUESS (medium)
+    char* sizes;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x2C];
-    unsigned short unk7C;  // 7C
+    unsigned short particleCount;  // 7C  src: GUESS (medium)
     unsigned char _pad_7E[0x2];
 };
 static_assert(sizeof(Struct_140fa80d0_particleData) == 0x80, "Struct_140fa80d0_particleData layout");
@@ -229,7 +229,7 @@ void NiPSysBoundUpdateModifier::Destruct_140fa8060() {
 // to the owner system's bound at +0x110.
 unsigned int NiPSysBoundUpdateModifier::Update(float time /* src: GUESS (medium) */, char* particleData /* src: GUESS (medium) */, float* positions /* src: GUESS (medium) */) {
     SKD_FN(140fa80d0);
-    unsigned short count = ((Struct_140fa80d0_particleData*)particleData)->unk7C;  // src: GUESS (medium)
+    unsigned short count = ((Struct_140fa80d0_particleData*)particleData)->particleCount;  // src: GUESS (medium)
     if (count) {
         if (IsKindOf(particleData, NiMeshPSysData_ms_RTTI)) {
             NiPSysBoundUpdateModifier_UpdateMeshBounds((char*)this, time, particleData);
@@ -238,13 +238,13 @@ unsigned int NiPSysBoundUpdateModifier::Update(float time /* src: GUESS (medium)
         } else {
             short cap = this->updateSkip;  // src: GUESS (medium)
             if (cap == (short)-1) {
-                this->SetUpdateSkip(((Struct_140fa80d0_particleData*)particleData)->unk12 / 0x32u + 1);
+                this->SetUpdateSkip(((Struct_140fa80d0_particleData*)particleData)->maxParticles / 0x32u + 1);
                 cap = this->updateSkip;
             }
             float minx = positions[0], miny = positions[1], minz = positions[2];  // src: GUESS (medium)
             float maxx = minx, maxy = miny, maxz = minz;  // src: GUESS (medium)
-            Opaque_140fa80d0_radA* radA = (Opaque_140fa80d0_radA*)((Struct_140fa80d0_particleData*)particleData)->unk40;  // src: GUESS (medium)
-            Opaque_140fa80d0_radB* radB = (Opaque_140fa80d0_radB*)((Struct_140fa80d0_particleData*)particleData)->unk48;  // src: GUESS (medium)
+            Opaque_140fa80d0_radA* radA = (Opaque_140fa80d0_radA*)((Struct_140fa80d0_particleData*)particleData)->radii;  // src: GUESS (medium)
+            Opaque_140fa80d0_radB* radB = (Opaque_140fa80d0_radB*)((Struct_140fa80d0_particleData*)particleData)->sizes;  // src: GUESS (medium)
             unsigned int cnt = count;  // src: GUESS (medium)
             int span = cnt / 0x32u + 1;  // src: GUESS (medium)
             if ((int)cap < span) span = cap;
@@ -316,29 +316,29 @@ unsigned int NiPSysBoundUpdateModifier::Update(float time /* src: GUESS (medium)
                         NiBound_Merge(tmp, sph);
                 }
             }
-            ((unsigned*)&((Struct_140fa80d0_particleData*)particleData)->unk14)[0] = ((unsigned*)tmp)[0];
-            ((unsigned*)&((Struct_140fa80d0_particleData*)particleData)->unk14)[1] = *(unsigned*)&((NiBound*)tmp)->center.y;
-            ((unsigned*)&((Struct_140fa80d0_particleData*)particleData)->unk14)[2] = *(unsigned*)&((NiBound*)tmp)->center.z;
-            ((Struct_140fa80d0_particleData*)particleData)->unk20 = tmp[3];
+            ((unsigned*)&((Struct_140fa80d0_particleData*)particleData)->boundX)[0] = ((unsigned*)tmp)[0];
+            ((unsigned*)&((Struct_140fa80d0_particleData*)particleData)->boundX)[1] = *(unsigned*)&((NiBound*)tmp)->center.y;
+            ((unsigned*)&((Struct_140fa80d0_particleData*)particleData)->boundX)[2] = *(unsigned*)&((NiBound*)tmp)->center.z;
+            ((Struct_140fa80d0_particleData*)particleData)->boundRadius = tmp[3];
             if (tmp[3] == 0.0f)
-                ((Struct_140fa80d0_particleData*)particleData)->unk20 = *(float*)((Struct_140fa80d0_particleData*)particleData)->unk48 * *(float*)((Struct_140fa80d0_particleData*)particleData)->unk40;
+                ((Struct_140fa80d0_particleData*)particleData)->boundRadius = *(float*)((Struct_140fa80d0_particleData*)particleData)->sizes * *(float*)((Struct_140fa80d0_particleData*)particleData)->radii;
             unsigned short nx = this->updateCount + 1;  // src: GUESS (medium)
             this->updateCount = nx;
             if ((int)nx >= stride)
                 this->updateCount = 0;
         }
     } else {
-        ((Struct_140fa80d0_particleData*)particleData)->unk14 = NiPoint3_ZERO;
-        ((Struct_140fa80d0_particleData*)particleData)->unk18 = g_HighProcessData_ctor_float;
-        ((Struct_140fa80d0_particleData*)particleData)->unk1C = g_HighProcessData_ctor_float_2;
-        *(unsigned*)&((Struct_140fa80d0_particleData*)particleData)->unk20 = 0;
+        ((Struct_140fa80d0_particleData*)particleData)->boundX = NiPoint3_ZERO;
+        ((Struct_140fa80d0_particleData*)particleData)->boundY = g_HighProcessData_ctor_float;
+        ((Struct_140fa80d0_particleData*)particleData)->boundZ = g_HighProcessData_ctor_float_2;
+        *(unsigned*)&((Struct_140fa80d0_particleData*)particleData)->boundRadius = 0;
         this->updateCount = 0;
     }
     NiParticleSystem* sys = this->target;  // src: GUESS (medium)
-    unsigned w = *(unsigned*)&((Struct_140fa80d0_particleData*)particleData)->unk20;  // src: GUESS (medium)
-    sys->modelBound.center.x = ((Struct_140fa80d0_particleData*)particleData)->unk14;
-    sys->modelBound.center.y = ((Struct_140fa80d0_particleData*)particleData)->unk18;
-    sys->modelBound.center.z = ((Struct_140fa80d0_particleData*)particleData)->unk1C;
+    unsigned w = *(unsigned*)&((Struct_140fa80d0_particleData*)particleData)->boundRadius;  // src: GUESS (medium)
+    sys->modelBound.center.x = ((Struct_140fa80d0_particleData*)particleData)->boundX;
+    sys->modelBound.center.y = ((Struct_140fa80d0_particleData*)particleData)->boundY;
+    sys->modelBound.center.z = ((Struct_140fa80d0_particleData*)particleData)->boundZ;
     *(unsigned int*)&sys->modelBound.radius = w;
     return 1;
 }

@@ -47,7 +47,7 @@ extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 namespace {
 // Struct_140dff030_StrData_s: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dff030_StrData_s {
-    unsigned long long unk00;  // 00
+    unsigned long long stringBits;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dff030_StrData_s) == 0x8, "Struct_140dff030_StrData_s layout");
 }
@@ -75,7 +75,7 @@ extern "C" void GFxTextFormat_SetEnabled(void*, unsigned char);  // 140e00240
 extern "C" void GFxTextFormat_SetItalic(void*, unsigned char);  // 140e00740
 namespace {
 static __forceinline bool Bit16(u16 v, int n) { return (u16)(v >> n) & 1; }
-static __forceinline const char* StrData(Struct_140dff030_StrData_s* s) { return (const char*)((s->unk00 & ~3ull) + 0xc); }
+static __forceinline const char* StrData(Struct_140dff030_StrData_s* s) { return (const char*)((s->stringBits & ~3ull) + 0xc); }
 }
 namespace {
 struct Struct_140dffb60_base;

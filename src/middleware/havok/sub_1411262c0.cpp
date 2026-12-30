@@ -10,7 +10,7 @@ namespace {
 // Struct_1411262c0_unk08_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411262c0_unk08_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1411262c0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411262c0_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 struct Struct_1411262c0_a2 {
     unsigned char _pad_0[0x38];
     void* cmdBase;                        // 38  src: GUESS (low)
-    int unk40;                          // 40
+    int commandCount;                          // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1411262c0_a2) == 0x48, "Struct_1411262c0_a2 layout");
@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_1411262c0_a2) == 0x48, "Struct_1411262c0_a2 layout")
 namespace {
 // Struct_1411262c0_collidable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411262c0_collidable {
-    unsigned long long unk00;  // 00
+    unsigned long long shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411262c0_collidable) == 0x18, "Struct_1411262c0_collidable layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_1411262c0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411262c0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411262c0_tls) == 0x20, "Struct_1411262c0_tls layout");
 }
@@ -58,9 +58,9 @@ namespace {
 // Struct_1411262c0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411262c0_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411262c0_tlsEnd) == 0x20, "Struct_1411262c0_tlsEnd layout");
 }
@@ -135,15 +135,15 @@ struct alignas(16) ShapeRayCastCommand {
 struct Opaque_1411262c0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCriticalSection, Struct_1411262c0_a2* rayJob /* src: GUESS (medium) */) {
     Struct_1411262c0_tls* tls = (Struct_1411262c0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    uint64_t cur = tls->unk08;
-    if (cur < tls->unk18) {
+    uint64_t cur = tls->streamCursor;
+    if (cur < tls->streamEnd) {
         *reinterpret_cast<const char**>(cur) = "TtCollQueryShapeRayCast";
-        *(uint32_t*)&((Struct_1411262c0_unk08_2*)cur)->unk08 = __rdtsc();
-        tls->unk08 = cur + 0x10;
+        *(uint32_t*)&((Struct_1411262c0_unk08_2*)cur)->timeStamp = __rdtsc();
+        tls->streamCursor = cur + 0x10;
     }
 
     int cmdIdx = 0;
-    if (rayJob->unk40 > 0) {
+    if (rayJob->commandCount > 0) {
         int64_t cmdOffset = 0;
         do {
             uint8_t* cmdBase = (uint8_t*)rayJob->cmdBase;
@@ -186,10 +186,10 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
                 do {
                     const Struct_1411262c0_collidable* collidable = (Struct_1411262c0_collidable*)*reinterpret_cast<const uint8_t* const*>(
                         reinterpret_cast<const uint8_t*>(cmd->m_collidables) + collByteOffset);
-                    void* shape = (void* const)collidable->unk00;
+                    void* shape = (void* const)collidable->shape;
                     if (shape) {
                         bool singleHit = (cmd->m_collectAllHits == 0);
-                        const __m128* motion = (const __m128* const)collidable->unk10;
+                        const __m128* motion = (const __m128* const)collidable->transform;
 
                         __m128 dTo = _mm_sub_ps(cmd->m_to, motion[3]);
                         __m128 r2 = motion[2];
@@ -290,15 +290,15 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
             }
             ++cmdIdx;
             cmdOffset += 0x60;
-        } while (cmdIdx < rayJob->unk40);
+        } while (cmdIdx < rayJob->commandCount);
     }
 
     Struct_1411262c0_tlsEnd* tlsEnd = (Struct_1411262c0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    uint64_t curEnd = tlsEnd->unk08;
-    if (curEnd < tlsEnd->unk18) {
+    uint64_t curEnd = tlsEnd->streamCursor;
+    if (curEnd < tlsEnd->streamEnd) {
         *reinterpret_cast<void**>(curEnd) = str_Et;
-        *(uint32_t*)&((Struct_1411262c0_unk08*)curEnd)->unk08 = __rdtsc();
-        tlsEnd->unk08 = curEnd + 0x10;
+        *(uint32_t*)&((Struct_1411262c0_unk08*)curEnd)->timeStamp = __rdtsc();
+        tlsEnd->streamCursor = curEnd + 0x10;
     }
 
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)rayJob, rayJob, 0);

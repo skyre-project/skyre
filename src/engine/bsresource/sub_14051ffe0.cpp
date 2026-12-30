@@ -13,7 +13,7 @@ namespace {
 // Struct_14051ffe0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051ffe0_holder {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051ffe0_holder) == 0x18, "Struct_14051ffe0_holder layout");
 }
@@ -24,11 +24,11 @@ struct Opaque_14051ffe0_payload;
 namespace {
 // Struct_14051ffe0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051ffe0_node {
-    unsigned int unk00;  // 00
+    unsigned int keyHash;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
-    unsigned char unk0C[0x14];          // 0C  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    unsigned char state[0x14];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* stream;                        // 20  src: GUESS (low)
+    void* resource;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051ffe0_node) == 0x30, "Struct_14051ffe0_node layout");
 }
@@ -39,12 +39,12 @@ struct Struct_14051ffe0_self {
     unsigned char _pad_0[0x40];
     void* slots;                        // 40  src: GUESS (low)
     int capacity;                          // 48  src: GUESS (low)
-    int unk4C;                          // 4C
-    int unk50;                          // 50
+    int freeCount;                          // 4C  src: GUESS (medium)
+    int entryCount;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x8];
-    int unk5C;  // 5C
+    int lock;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0xC8];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char pendingQueue[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051ffe0_self) == 0x130, "Struct_14051ffe0_self layout");
 }
@@ -57,48 +57,48 @@ extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned l
 
 extern "C" void sub_14051ffe0(Struct_14051ffe0_self* self, Struct_14051ffe0_node* node, int deferArg /* src: GUESS (low) */) {
     int state;  // src: GUESS (medium) (0 = retired, 2 = checked, 3 = state flipped)
-    if (_InterlockedCompareExchange((volatile long*)&self->unk5C, 0x80000000, 0) != 0) goto fallback;
+    if (_InterlockedCompareExchange((volatile long*)&self->lock, 0x80000000, 0) != 0) goto fallback;
     state = 2;
-    if (ReturnTrue_1d570(node, &node->unk28) &&
-        _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+    if (ReturnTrue_1d570(node, &node->resource) &&
+        _InterlockedCompareExchange((volatile long*)&node->state, 0x70000000, 0x40000000) == 0x40000000) {
         int capacity = self->capacity;  // src: GUESS (high)
         char** slots = (char**)self->slots;  // src: GUESS (high)
         int mask = capacity - 1;  // src: GUESS (high)
-        unsigned idx = (unsigned)mask & node->unk00;  // src: GUESS (medium)
+        unsigned idx = (unsigned)mask & node->keyHash;  // src: GUESS (medium)
         state = 3;
         while (slots[idx] != (char*)node) {
             idx = (unsigned)mask & (5 * idx + 1);
             if (!--capacity) goto done;
         }
         slots[idx] = g_BSResource_GetOrCreateEntry_pNode;
-        ++self->unk4C;
-        --self->unk50;
+        ++self->freeCount;
+        --self->entryCount;
         state = 0;
     done:
         _mm_mfence();
     }
-    self->unk5C = 0;
+    self->lock = 0;
     if (state &&
-        (state != 3 || _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
+        (state != 3 || _InterlockedCompareExchange((volatile long*)&node->state, 0x70000000, 0x40000000) != 0x40000000)) {
     fallback:
-        BSResource_EntryBucketQueue_Push(&self->unk128, node, deferArg + 0xf);
+        BSResource_EntryBucketQueue_Push(&self->pendingQueue, node, deferArg + 0xf);
     } else {
-        Opaque_14051ffe0_payload* payload = (Opaque_14051ffe0_payload*)node->unk28;  // src: GUESS (medium)
+        Opaque_14051ffe0_payload* payload = (Opaque_14051ffe0_payload*)node->resource;  // src: GUESS (medium)
         if (payload) {
             BGSTerrainVisibilityData_dtor(payload);
             operator_delete_sized(payload, 8);
         }
-        node->unk28 = 0;
+        node->resource = 0;
         if (node) {
-            Struct_14051ffe0_holder* holder = (Struct_14051ffe0_holder*)node->unk20;  // src: GUESS (medium)
+            Struct_14051ffe0_holder* holder = (Struct_14051ffe0_holder*)node->stream;  // src: GUESS (medium)
             if (holder) {
-                long old = *(volatile long*)&holder->unk10;  // src: GUESS (medium) (refcount word)
+                long old = *(volatile long*)&holder->refCount;  // src: GUESS (medium) (refcount word)
                 long expected;  // src: GUESS (medium)
                 long newVal;  // src: GUESS (medium)
                 do {
                     expected = old;
                     newVal = expected - 0x1000;
-                    old = _InterlockedCompareExchange((volatile long*)&holder->unk10, newVal, expected);
+                    old = _InterlockedCompareExchange((volatile long*)&holder->refCount, newVal, expected);
                 } while (old != expected);
                 if ((newVal & 0xfffff000) == 0) ((PolymorphicObject*)holder)->DeletingDtor(1);
             }

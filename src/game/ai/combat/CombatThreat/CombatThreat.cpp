@@ -64,20 +64,20 @@ namespace {
 // field names: those of CombatThreat at the same offsets
 struct Struct_140863ac0_self {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float locationX;                        // 18  src: GUESS (medium)
+    float locationY;                        // 1C  src: GUESS (medium)
+    float locationZ;                        // 20  src: GUESS (medium)
+    float angleX;                        // 24  src: GUESS (medium)
+    float angleY;                        // 28  src: GUESS (medium)
+    float angleZ;                        // 2C  src: GUESS (medium)
     float radius;                        // 30
     unsigned char _pad_34[0x4];
     float coneLength;                        // 38
     float coneAngle;                        // 3C
     unsigned char _pad_40[0x18];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float velocityX;                        // 58  src: GUESS (medium)
+    float velocityY;                        // 5C  src: GUESS (medium)
+    float velocityZ;                        // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140863ac0_self) == 0x68, "Struct_140863ac0_self layout");
@@ -274,9 +274,9 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
     SKD_FN(140863ac0);
     Struct_140863ac0_self* self = (Struct_140863ac0_self*)this;
     Opaque_140863ac0_out* out = (Opaque_140863ac0_out*)out__p;
-    float vx = scale * self->unk58;
-    float vz = scale * self->unk60;
-    float vy = scale * self->unk5C;
+    float vx = scale * self->velocityX;
+    float vz = scale * self->velocityZ;
+    float vy = scale * self->velocityY;
     float angle = self->coneAngle;
 
     Vec3 scaledVel;
@@ -289,9 +289,9 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
             Mat3x3 mat;
             NiMatrix3_FromEulerAnglesZYX(
                 (unsigned int*)&mat,
-                self->unk2C,
-                self->unk28,
-                self->unk24);
+                self->angleZ,
+                self->angleY,
+                self->angleX);
 
             float unitY = NiPoint3_UNIT_Y;
             float speedScale = self->coneLength;
@@ -315,7 +315,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
                 tmp.tag = g_InitCollisionPairDispatchTable_index_4;
                 memset(tmp.f, 0, 6 * sizeof(float));
                 float radiusEnd = s * speedScale + radiusBase;
-                MakeSegment_PointAndDelta((char*)tmp.f, (char*)&self->unk18, (char*)&rotVec);
+                MakeSegment_PointAndDelta((char*)tmp.f, (char*)&self->locationX, (char*)&rotVec);
                 tmp.r0 = radiusBase;
                 tmp.r1 = radiusEnd;
 
@@ -343,7 +343,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
                 TempBlock tmp;
                 tmp.tag = g_InitCollisionPairDispatchTable_index_2;
                 memset(tmp.f, 0, 6 * sizeof(float));
-                MakeSegment_PointAndDelta((char*)tmp.f, (char*)&self->unk18, (char*)&rotVec);
+                MakeSegment_PointAndDelta((char*)tmp.f, (char*)&self->locationX, (char*)&rotVec);
                 tmp.r0 = radiusBase;
 
                 Out52 dst;
@@ -372,7 +372,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
                 Out40 dst;
                 memset(&dst.f[0], 0, 6 * sizeof(float));
                 dst.tag = g_InitCollisionPairDispatchTable_index_4;
-                MakeSegment_PointAndDelta((char*)&dst.f[0], (char*)&self->unk18, (char*)&scaledVel);
+                MakeSegment_PointAndDelta((char*)&dst.f[0], (char*)&self->locationX, (char*)&scaledVel);
                 dst.f[7] = radiusBase;
                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
                 float s = crt_sinf(angle);
@@ -385,7 +385,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
                 Out36 dst;
                 memset(&dst.f[0], 0, 6 * sizeof(float));
                 dst.tag = g_InitCollisionPairDispatchTable_index_2;
-                MakeSegment_PointAndDelta((char*)&dst.f[0], (char*)&self->unk18, (char*)&scaledVel);
+                MakeSegment_PointAndDelta((char*)&dst.f[0], (char*)&self->locationX, (char*)&scaledVel);
                 dst.f[7] = radiusBase;
                 if (out) {
                     memcpy(out, &dst, sizeof(dst));
@@ -395,10 +395,10 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
         }
     } else {
         Out36Alt dst;
-        dst.p0 = self->unk18;
-        dst.p1 = self->unk1C;
+        dst.p0 = self->locationX;
+        dst.p1 = self->locationY;
         dst.tag0 = g_InitCollisionPairDispatchTable_index_3;
-        dst.p2 = self->unk20;
+        dst.p2 = self->locationZ;
         dst.r = self->radius;
         dst.vx = vx;
         dst.vy = vy;

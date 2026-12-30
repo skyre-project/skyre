@@ -11,7 +11,7 @@
 namespace {
 // Struct_140c5c790_tbl_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c5c790_tbl_el {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c5c790_unkA8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5c790_unkA8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int nextIndex;  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140c5c790_tbl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5c790_tbl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int nextIndex;  // 08  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 struct Struct_140c5c790_obj {
     unsigned char _pad_0[0x18];
     char* table;                        // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int entryCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c5c790_obj) == 0x28, "Struct_140c5c790_obj layout");
@@ -58,8 +58,8 @@ namespace {
 // Struct_140c5c790_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5c790_arr {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* entries;                        // 10  src: GUESS (medium)
+    int entryCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140c5c790_arr) == 0x20, "Struct_140c5c790_arr layout");
@@ -69,8 +69,8 @@ namespace {
 // Struct_140c5c790_klass: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5c790_klass {
     unsigned char _pad_0[0x40];
-    Struct_140c5c790_unk40_el* unk40;   // 40
-    int unk48;                          // 48
+    Struct_140c5c790_unk40_el* members;   // 40  src: GUESS (medium)
+    int memberCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140c5c790_klass) == 0x50, "Struct_140c5c790_klass layout");
@@ -128,12 +128,12 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
     hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase((char*)self->tracker, (long long)cls, 1, 0, (char*)&objs);
     for (int i = 0; i < objs.size; ++i) {
         Struct_140c5c790_obj* obj = (Struct_140c5c790_obj*)objs.data[i];
-        long long n = obj->unk20;
+        long long n = obj->entryCount;
         if (n > 0) {
             char* tbl = obj->table;
             for (long long j = 0; j < n; ++j) {
-                if (((Struct_140c5c790_tbl_el*)tbl)[j].unk00 == oldName) {
-                    ((Struct_140c5c790_tbl_el*)tbl)[j].unk00 = newName;
+                if (((Struct_140c5c790_tbl_el*)tbl)[j].name == oldName) {
+                    ((Struct_140c5c790_tbl_el*)tbl)[j].name = newName;
                     break;
                 }
             }
@@ -153,7 +153,7 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
             hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, &arrays, 8);
         arrays.data[arrays.size] = *(char**)(tbl + o);
         arrays.size = arrays.size + 1;
-        idx = ((Struct_140c5c790_unkA8*)((char*)tracker->arraysFromClass + o))->unk08;
+        idx = ((Struct_140c5c790_unkA8*)((char*)tracker->arraysFromClass + o))->nextIndex;
     }
     idx = hkSerializeMultiMap_getFirstIndex_60ad0(&tracker->subclasses, klass);
     if (idx != -1) {
@@ -162,14 +162,14 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
             long long o = (long long)idx * 0x10;
             hkDataWorldDict_ObjectTracker_getTrackedStructArrays((char*)tracker, *(void**)(tbl + o), 1, &arrays);
             tbl = (char*)tracker->subclasses;
-            idx = ((Struct_140c5c790_tbl*)((char*)tbl + o))->unk08;
+            idx = ((Struct_140c5c790_tbl*)((char*)tbl + o))->nextIndex;
         } while (idx != -1);
     }
     for (int i = 0; i < arrays.size; ++i) {
         Struct_140c5c790_arr* arr = (Struct_140c5c790_arr*)arrays.data[i];
-        long long n = arr->unk18;
+        long long n = arr->entryCount;
         if (n > 0) {
-            char* p = (char*)arr->unk10;
+            char* p = (char*)arr->entries;
             for (long long j = 0; j < n; ++j, p += 0x10) {
                 if (*(void**)p == oldName) {
                     *(void**)p = newName;
@@ -179,10 +179,10 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
         }
     }
 
-    int k = klass->unk48 - 1;
+    int k = klass->memberCount - 1;
     if (k >= 0) {
         long long j = k;
-        char* rec = (char*)&klass->unk40[j].unk00;
+        char* rec = (char*)&klass->members[j].unk00;
         for (;;) {
             if (*(void**)rec == oldName)
                 break;
@@ -196,7 +196,7 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
     } else {
         k = -1;
     }
-    klass->unk40[(long long)k].unk00 = newName;
+    klass->members[(long long)k].unk00 = newName;
 
     int cap = arrays.cap;
     arrays.size = 0;

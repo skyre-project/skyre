@@ -20,15 +20,15 @@ namespace {
 // Struct_14101d750_a0: the fields this code uses; src: SHAPE (13 accesses, class not known)
 struct Struct_14101d750_a0 {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
-    void* unk88;                        // 88
-    void* unk90;                        // 90
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
-    void* unkB0;                        // B0
+    void* defaultHeightMap;                        // 70  src: GUESS (medium)
+    void* defaultWhiteMap;                        // 78  src: GUESS (medium)
+    void* defaultGreyMap;                        // 80  src: GUESS (medium)
+    void* altHeightMap;                        // 88  src: GUESS (low)
+    void* defaultCubeMap;                        // 90  src: GUESS (medium)
+    void* defaultFacegenDetailMap;                        // 98  src: GUESS (medium)
+    void* defaultTexEffectMap;                        // A0  src: GUESS (medium)
+    void* defaultNormalMap;                        // A8  src: GUESS (medium)
+    void* ditheringNoiseMap;                        // B0  src: GUESS (medium)
 };
 }
 
@@ -89,8 +89,8 @@ namespace {
 // Struct_14101e360_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14101e360_self_2 {
     unsigned char _pad_0[0xD4];
-    unsigned char unkD4[0x20];          // D4  src: SHAPE (embedded object: address only)
-    unsigned char unkF4[0x4];           // F4  src: SHAPE (embedded object: address only)
+    unsigned char jitterOffsetsX[0x20];          // D4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char jitterOffsetsY[0x4];           // F4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101e360_self_2) == 0xF8, "Struct_14101e360_self_2 layout");
 }
@@ -98,13 +98,13 @@ namespace {
 // Struct_14101e360_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101e360_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int screenWidth;                 // 24  src: GUESS (medium)
+    unsigned int screenHeight;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x18];
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float projectionOffsetX;                        // 44  src: GUESS (medium)
+    float projectionOffsetY;                        // 48  src: GUESS (medium)
     float offsetX;                        // 4C  src: GUESS (low)
-    float unk50;                        // 50
+    float offsetY;                        // 50  src: GUESS (medium)
     unsigned char _pad_54[0x7C];
     unsigned int jitterIndex;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x4];
@@ -475,7 +475,7 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
             t = (Tex*)NiSourceTexture_Create_f3b40(&n);
         }
         t->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 8, 8, data, 0, 0x1C, false);
-        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unkB0, t);
+        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->ditheringNoiseMap, t);
     }
     {
         Buf b(0x400, 8);  // src: GUESS (medium)
@@ -490,7 +490,7 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
             t = (Tex*)NiSourceTexture_Create_f3b40(&n);
         }
         t->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 16, 16, data, 0, 0x1C, false);
-        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unkA8, t);
+        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->defaultNormalMap, t);
     }
     {
         Buf b(0x400, 8);  // src: GUESS (medium)
@@ -505,8 +505,8 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
             t = (Tex*)NiSourceTexture_Create_f3b40(&n);
         }
         t->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 16, 16, data, 0, 0x1C, false);
-        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unk88, t);
-        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unk70, t);
+        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->altHeightMap, t);
+        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->defaultHeightMap, t);
     }
     {
         Buf b(0x400, 8);  // src: GUESS (medium)
@@ -521,7 +521,7 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
             t = (Tex*)NiSourceTexture_Create_f3b40(&n);
         }
         t->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 16, 16, data, 0, 0x1C, false);
-        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unk98, t);
+        Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->defaultFacegenDetailMap, t);
     }
     {
         Buf b(4, 8);  // src: GUESS (medium)
@@ -529,9 +529,9 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
         *data = 0xFFFFFFFF;
         {
             FS n("DefaultWhiteMap");  // src: GUESS (medium)
-            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unk78, (Tex*)NiSourceTexture_Create_f3b40(&n));
+            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->defaultWhiteMap, (Tex*)NiSourceTexture_Create_f3b40(&n));
         }
-        (*(Tex**)&((Struct_14101d750_a0*)self)->unk78)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 1, 1, data, 0, 0x1C, false);
+        (*(Tex**)&((Struct_14101d750_a0*)self)->defaultWhiteMap)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 1, 1, data, 0, 0x1C, false);
     }
     {
         Buf b(4, 8);  // src: GUESS (medium)
@@ -539,9 +539,9 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
         *data = 0x80808080;
         {
             FS n("DefaultGreyMap");  // src: GUESS (medium)
-            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unk80, (Tex*)NiSourceTexture_Create_f3b40(&n));
+            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->defaultGreyMap, (Tex*)NiSourceTexture_Create_f3b40(&n));
         }
-        (*(Tex**)&((Struct_14101d750_a0*)self)->unk80)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 1, 1, data, 0, 0x1C, false);
+        (*(Tex**)&((Struct_14101d750_a0*)self)->defaultGreyMap)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 1, 1, data, 0, 0x1C, false);
     }
     {
         Buf b(0x40, 8);  // src: GUESS (medium)
@@ -553,9 +553,9 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
         }
         {
             FS n("BSShader_DefCubeMap");  // src: GUESS (medium)
-            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unk90, (Tex*)NiSourceTexture_Create_f3b40(&n));
+            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->defaultCubeMap, (Tex*)NiSourceTexture_Create_f3b40(&n));
         }
-        (*(Tex**)&((Struct_14101d750_a0*)self)->unk90)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 4, 4, b.p, 0, 0x1C, false);
+        (*(Tex**)&((Struct_14101d750_a0*)self)->defaultCubeMap)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 4, 4, b.p, 0, 0x1C, false);
     }
     {
         Buf b(0x40, 8);  // src: GUESS (medium)
@@ -569,9 +569,9 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
         }
         {
             FS n("BSShader_DefTexEffectMap");  // src: GUESS (medium)
-            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->unkA0, (Tex*)NiSourceTexture_Create_f3b40(&n));
+            Assign(&*(Tex**)&((Struct_14101d750_a0*)self)->defaultTexEffectMap, (Tex*)NiSourceTexture_Create_f3b40(&n));
         }
-        (*(Tex**)&((Struct_14101d750_a0*)self)->unkA0)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 4, 4, b.p, 0, 0x1C, false);
+        (*(Tex**)&((Struct_14101d750_a0*)self)->defaultTexEffectMap)->res = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, 4, 4, b.p, 0, 0x1C, false);
     }
 }
 
@@ -583,18 +583,18 @@ void BSShaderManager::SetFlatAmbientColor(void* self__p) {
     if (*(char*)&((Struct_14101e360_BSImagespaceShaderISTemporalAA*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA)->unk18) {
         unsigned int jitterIndex = (self->jitterIndex + 1) & 7;  // src: GUESS (high) 8-entry wrap via & 7
         self->jitterIndex = jitterIndex;
-        float jitterX = ((float*)(((Struct_14101e360_self_2*)self)->unkD4))[jitterIndex];  // src: GUESS (medium) x table entry
-        self->unk44 = jitterX;
-        float jitterY = ((float*)(((Struct_14101e360_self_2*)self)->unkF4))[jitterIndex];  // src: GUESS (medium) y table entry
-        float offsetX = ((jitterX + jitterX) - kFloat_1_copy10) / (float)(unsigned long long)self->unk24;  // src: GUESS (medium) NDC offset, width divide
+        float jitterX = ((float*)(((Struct_14101e360_self_2*)self)->jitterOffsetsX))[jitterIndex];  // src: GUESS (medium) x table entry
+        self->projectionOffsetX = jitterX;
+        float jitterY = ((float*)(((Struct_14101e360_self_2*)self)->jitterOffsetsY))[jitterIndex];  // src: GUESS (medium) y table entry
+        float offsetX = ((jitterX + jitterX) - kFloat_1_copy10) / (float)(unsigned long long)self->screenWidth;  // src: GUESS (medium) NDC offset, width divide
         self->offsetX = offsetX;
-        float offsetY = ((jitterY + jitterY) - kFloat_1_copy10) / (float)(unsigned long long)self->unk28;  // src: GUESS (medium) NDC offset, height divide
-        self->unk50 = offsetY;
-        self->unk44 = offsetX;
-        self->unk48 = offsetY;
+        float offsetY = ((jitterY + jitterY) - kFloat_1_copy10) / (float)(unsigned long long)self->screenHeight;  // src: GUESS (medium) NDC offset, height divide
+        self->offsetY = offsetY;
+        self->projectionOffsetX = offsetX;
+        self->projectionOffsetY = offsetY;
     } else {
-        self->unk44 = 0.0f;
-        self->unk48 = 0.0f;
+        self->projectionOffsetX = 0.0f;
+        self->projectionOffsetY = 0.0f;
     }
 }
 

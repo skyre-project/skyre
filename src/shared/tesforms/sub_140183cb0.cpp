@@ -7,8 +7,8 @@
 namespace {
 // Struct_140183cb0_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140183cb0_curNode {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long storedItem;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183cb0_curNode) == 0x10, "Struct_140183cb0_curNode layout");
 }
@@ -50,34 +50,34 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
                 }
                 dstList->nextNode = nextNode;
             }
-            head->unk00 = 0;
+            head->storedItem = 0;
             h5_tlsAllocTag = savedTag;
         }
         // Walk the source list and push each non-duplicate entry onto the destination.
         for (Struct_140183cb0_curNode* srcLink = (Struct_140183cb0_curNode*)(srcList + 2);  // src: GUESS (medium)
-             srcLink != 0 && (srcLink->unk08 != 0 || srcLink->unk00 != 0);
-             srcLink = (Struct_140183cb0_curNode*)srcLink->unk08) {
-            s64 entry = srcLink->unk00;  // src: GUESS (medium)
+             srcLink != 0 && (srcLink->next != 0 || srcLink->storedItem != 0);
+             srcLink = (Struct_140183cb0_curNode*)srcLink->next) {
+            s64 entry = srcLink->storedItem;  // src: GUESS (medium)
             unsigned savedTag = h5_tlsAllocTag;  // src: GUESS (medium)
             h5_tlsAllocTag = 0x61;
             bool isDup = false;  // src: GUESS (medium)
-            for (Struct_140183cb0_curNode* scan = head; scan != 0; scan = (Struct_140183cb0_curNode*)scan->unk08) {  // src: GUESS (medium)
-                if (scan->unk00 == entry) {
+            for (Struct_140183cb0_curNode* scan = head; scan != 0; scan = (Struct_140183cb0_curNode*)scan->next) {  // src: GUESS (medium)
+                if (scan->storedItem == entry) {
                     isDup = true;
                     break;
                 }
             }
             if (!isDup && entry != 0) {
-                if (head->unk00 != 0) {
+                if (head->storedItem != 0) {
                     long long* newNode = (long long*)MMAlloc(0x10);  // src: GUESS (medium)
                     if (newNode != 0) {
-                        *newNode = head->unk00;
+                        *newNode = head->storedItem;
                         newNode[1] = 0;
                     }
                     newNode[1] = dstList->nextNode;
                     dstList->nextNode = (long long)newNode;
                 }
-                head->unk00 = entry;
+                head->storedItem = entry;
             }
             h5_tlsAllocTag = savedTag;
         }

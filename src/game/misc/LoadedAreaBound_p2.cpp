@@ -25,7 +25,7 @@ namespace {
 // Struct_140400180_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140400180_i {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* phantom;  // 10  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140400180_motion: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140400180_motion {
     unsigned char _pad_0[0x230];
-    float unk230;  // 230
+    float linearVelocity;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140400180_motion) == 0x234, "Struct_140400180_motion layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140400180_currentCell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140400180_currentCell {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_140400180_currentCell) == 0x41, "Struct_140400180_currentCell layout");
 }
@@ -55,9 +55,9 @@ namespace {
 // Struct_140400180_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140400180_body {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* havokWrapper;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x140];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_140400180_body) == 0x168, "Struct_140400180_body layout");
@@ -66,7 +66,7 @@ namespace {
 // Struct_140400180_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140400180_e {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short slotMask;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     Struct_140400180_e* next;  // 10  src: GUESS (medium)
 };
@@ -76,9 +76,9 @@ namespace {
 // Struct_140400180_cd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140400180_cd {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char collidableType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140400180_cd) == 0x30, "Struct_140400180_cd layout");
@@ -95,7 +95,7 @@ namespace {
 // Struct_140400180_p60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140400180_p60 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140400180_p60) == 0x18, "Struct_140400180_p60 layout");
@@ -105,7 +105,7 @@ namespace {
 struct Struct_140400180_phantom {
     void* unk00;  // 00
     unsigned char _pad_8[0x108];
-    void* unk110;                       // 110
+    void* collidables;                       // 110  src: GUESS (medium)
     int count;                         // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
 };
@@ -229,7 +229,7 @@ __forceinline void ClearTable(Table* t) {
             do {
                 --n;
                 if (((Struct_140400180_e*)e)->next) {
-                    EmptyFunction_03550(e, (char*)&((Struct_140400180_e*)e)->unk08);
+                    EmptyFunction_03550(e, (char*)&((Struct_140400180_e*)e)->slotMask);
                     ((Struct_140400180_e*)e)->next = nullptr;
                 }
                 e += 0x18;
@@ -317,9 +317,9 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
     char slotActive;  // src: GUESS (medium)
     for (unsigned i = 0; i < 6; ++i, mask = mask + mask) {
         slotActive = 0;
-        if ((((Struct_140400180_currentCell*)this->currentCell)->unk40 & 1) || i == 0)
+        if ((((Struct_140400180_currentCell*)this->currentCell)->cellFlags & 1) || i == 0)
             slotActive = 1;
-        Struct_140400180_phantom* phantom = (Struct_140400180_phantom*)((Struct_140400180_i*)(((char**)(&this->boundaryPhantoms))[(unsigned long long)i]))->unk10;
+        Struct_140400180_phantom* phantom = (Struct_140400180_phantom*)((Struct_140400180_i*)(((char**)(&this->boundaryPhantoms))[(unsigned long long)i]))->phantom;
         ((hkpPhantom*)phantom)->ensureDeterministicOrder();
         long long count = phantom->count;
         if (!count)
@@ -328,14 +328,14 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
         LocalArray chars((int)count);
         LocalArray bodies(phantom->count);
         for (long long k = 0; k < count; ++k) {
-            Struct_140400180_cd* cd = (Struct_140400180_cd*)((char**)phantom->unk110)[k];
-            unsigned char kind = cd->unk28;
+            Struct_140400180_cd* cd = (Struct_140400180_cd*)((char**)phantom->collidables)[k];
+            unsigned char kind = cd->collidableType;
             if (kind == 1) {
-                char* body = (char*)cd + cd->unk20;
+                char* body = (char*)cd + cd->ownerOffset;
                 if (body)
                     bodies.push(body);
             } else if (kind == 2) {
-                char* body = (char*)cd + cd->unk20;
+                char* body = (char*)cd + cd->ownerOffset;
                 if (body)
                     chars.push(body);
             }
@@ -353,7 +353,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             if (!actor)
                 continue;
             Struct_140400180_p60* cellRecord = (Struct_140400180_p60*)((Actor*)actor)->parentCell;  // src: GUESS (confidence: medium) (read off the code: member Actor)
-            if (cellRecord && ((cellRecord->unk10 >> 13) & 1))
+            if (cellRecord && ((cellRecord->formFlags >> 13) & 1))
                 continue;
             struct {
                 unsigned long long a;
@@ -387,10 +387,10 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                 continue;
             if (!body)
                 continue;
-            unsigned char mt = body->unk160;
+            unsigned char mt = body->motionType;
             if (!(((unsigned char)(mt - 4) & 0xfc) != 0 || mt == 6))
                 continue;
-            bhkRefObject* rb = (bhkRefObject*)body->unk18;
+            bhkRefObject* rb = (bhkRefObject*)body->havokWrapper;
             if (!rb)
                 continue;
             if (slotActive) {
@@ -408,7 +408,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                     if (e->next) {
                         for (;;) {
                             if (*(char**)e == (char*)rb) {
-                                if (e->unk08 & mask)
+                                if (e->slotMask & mask)
                                     skipImpulse = true;
                                 break;
                             }
@@ -420,7 +420,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                 }
                 if (!skipImpulse) {
                     Struct_140400180_motion* motion = (Struct_140400180_motion*)*(char**)&rb->referencedObject;
-                    const float* axis = motion ? (const float*)&motion->unk230 : (const float*)kVec4_Zero_copy2;
+                    const float* axis = motion ? (const float*)&motion->linearVelocity : (const float*)kVec4_Zero_copy2;
                     float s = this->bounceVelocityScale;
                     if (i != 1)
                         s = -s;
@@ -438,7 +438,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                     if (e->next) {
                         for (;;) {
                             if (*(char**)e == (char*)rb) {
-                                value = e->unk08 | mask;
+                                value = e->slotMask | mask;
                                 break;
                             }
                             e = e->next;
@@ -467,7 +467,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
         }
         char* stop = ents ? (char*)&((Struct_LoadedAreaBound_unk70_el*)ents)[(unsigned long long)local.t.capacity] : 0;
         while ((char*)e != stop) {
-            BSTHashMap_unsigned_long_long_unsigned_short_Insert(dst, e, &e->unk08, &slotActive);
+            BSTHashMap_unsigned_long_long_unsigned_short_Insert(dst, e, &e->slotMask, &slotActive);
             do
                 ++e;
             while ((char*)e < end && !e->next);

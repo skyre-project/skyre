@@ -28,7 +28,7 @@ namespace {
 // Struct_14087e6b0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087e6b0_mgr {
     unsigned char _pad_0[0x158];
-    Struct_14087e6b0_unk158* unk158;  // 158
+    Struct_14087e6b0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087e6b0_mgr) == 0x160, "Struct_14087e6b0_mgr layout");
 }
@@ -36,11 +36,11 @@ namespace {
 // Struct_14087e6b0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087e6b0_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087e6b0_ctx) == 0xD8, "Struct_14087e6b0_ctx layout");
 }
@@ -50,13 +50,13 @@ struct Struct_14087e6b0_node {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float positionX;                        // 18  src: GUESS (medium)
+    float positionY;                        // 1C  src: GUESS (medium)
+    float positionZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x34];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float directionX;                        // 58  src: GUESS (medium)
+    float directionY;                        // 5C  src: GUESS (medium)
+    float directionZ;                        // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14087e6b0_node) == 0x68, "Struct_14087e6b0_node layout");
@@ -247,15 +247,15 @@ void CombatBehaviorDodgeThreat::Update() {
     SKD_FN(14087e6b0);
     CombatBehaviorDodgeThreat* detectState /* src: GUESS (low) */ = this;
     Struct_14087e6b0_mgr* tls = (Struct_14087e6b0_mgr*)state_tls6a0;  // src: GUESS (medium)
-    Struct_14087e6b0_ctx* ctx = (tls->unk158)->unk20;  // src: GUESS (medium)
+    Struct_14087e6b0_ctx* ctx = (tls->behaviorController)->unk20;  // src: GUESS (medium)
 
     Actor* target;  // src: GUESS (medium)
     unsigned h;  // src: GUESS (medium)
-    if (ctx->unkC8 != 0) {
-        target = (Actor*)ctx->unkD0;
+    if (ctx->cacheCount != 0) {
+        target = (Actor*)ctx->cachedAttacker;
         h = 0;
     } else {
-        h = ctx->unk28;
+        h = ctx->attackerHandle;
         target = nullptr;
     }
 
@@ -294,10 +294,10 @@ void CombatBehaviorDodgeThreat::Update() {
                 CombatBehaviorThread_Ascend(state_tls6a0);
                 now = AITimer_fTimer;
             } else {
-                float dz = target->data.location.z - node->unk20;  // src: GUESS (low)
-                float dy = target->data.location.y - node->unk1C;  // src: GUESS (low)
-                float dx = target->data.location.x - node->unk18;  // src: GUESS (low)
-                float dot = dx * node->unk58 + dy * node->unk5C + dz * node->unk60;  // src: GUESS (low)
+                float dz = target->data.location.z - node->positionZ;  // src: GUESS (low)
+                float dy = target->data.location.y - node->positionY;  // src: GUESS (low)
+                float dx = target->data.location.x - node->positionX;  // src: GUESS (low)
+                float dot = dx * node->directionX + dy * node->directionY + dz * node->directionZ;  // src: GUESS (low)
                 if (dot < 0.0f) {
                     CombatBehaviorThread_Ascend(state_tls6a0);
                     now = AITimer_fTimer;

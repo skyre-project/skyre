@@ -18,7 +18,7 @@ namespace {
 // Struct_1408bd4d0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bd4d0_unk10 {
     unsigned char _pad_0[0xA9];
-    unsigned char unkA9;  // A9
+    unsigned char isCombatSearch;  // A9  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bd4d0_unk10) == 0xAA, "Struct_1408bd4d0_unk10 layout");
 }
@@ -52,11 +52,11 @@ struct Struct_14088f2b0_self {
     unsigned char _pad_1FC[0x10];
     unsigned char unk20C[0x8];          // 20C  src: SHAPE (embedded object: address only)
     unsigned int unk214;                // 214
-    void* unk218;                       // 218
+    void* sentinel;                       // 218  src: GUESS (medium)
     unsigned char _pad_220[0x8];
     unsigned long long unk228;  // 228
     unsigned char _pad_230[0x8];
-    unsigned long long unk238;          // 238
+    unsigned long long searchPolicy;          // 238  src: GUESS (medium)
     unsigned short unk240;              // 240
     unsigned char _pad_242[0x1];
     unsigned char unk243;  // 243
@@ -69,11 +69,11 @@ namespace {
 // Struct_140894790_search: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140894790_search {
     unsigned char _pad_0[0x1E8];
-    unsigned long long unk1E8;          // 1E8
-    unsigned long long unk1F0;          // 1F0
+    unsigned long long targetX;          // 1E8  src: GUESS (low)
+    unsigned long long targetZ;          // 1F0  src: GUESS (low)
     unsigned long long unk1F8;          // 1F8
     unsigned char _pad_200[0x8];
-    unsigned long long unk208;          // 208
+    unsigned long long searchPolicy;          // 208  src: GUESS (medium)
     unsigned short unk210;              // 210
     unsigned char _pad_212[0x1];
     unsigned char unk213;  // 213
@@ -86,9 +86,9 @@ namespace {
 // Struct_140894790_unk168: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140894790_unk168 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int targetX;                          // 10  src: GUESS (low)
+    int targetY;                          // 14  src: GUESS (low)
+    int targetZ;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
     int unk58;                          // 58
     int unk5C;                          // 5C
@@ -101,7 +101,7 @@ namespace {
 // Struct_140894790_unk160: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140894790_unk160 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* pathParameters;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140894790_unk160) == 0x18, "Struct_140894790_unk160 layout");
 }
@@ -113,15 +113,15 @@ struct Struct_1408587b0_search {
     unsigned char _pad_8[0x160];
     char* navmesh;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x70];
-    int unk1E0;  // 1E0
+    int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
-    unsigned char unk1E8[0x10];         // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x10];         // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk1F8;          // 1F8
     unsigned int unk200;                // 200
     unsigned char _pad_204[0x4];
     unsigned long long unk208;          // 208
     unsigned long long unk210;          // 210
-    unsigned long long unk218;          // 218
+    unsigned long long searchPolicy;          // 218  src: GUESS (medium)
     unsigned short unk220;              // 220
     unsigned char _pad_222[0x1];
     unsigned char unk223;  // 223
@@ -137,13 +137,13 @@ struct Struct_140888e30_search {
     unsigned char _pad_8[0x160];
     char* probe;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x70];
-    int unk1E0;  // 1E0
+    int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
     float unk1E8;                       // 1E8
     float unk1EC;                       // 1EC
     float unk1F0;                       // 1F0
     int unk1F4;                         // 1F4
-    unsigned long long unk1F8;          // 1F8
+    unsigned long long searchPolicy;          // 1F8  src: GUESS (medium)
     unsigned short unk200;              // 200
     unsigned char _pad_202[0x1];
     unsigned char unk203;  // 203
@@ -179,16 +179,16 @@ namespace {
 struct Struct_14089e970_search {
     void* unk00;  // 00
     unsigned char _pad_8[0x160];
-    char* unk168;  // 168
+    char* request;  // 168  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_170[0x70];
-    unsigned int unk1E0;  // 1E0
+    unsigned int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
     float unk1E8;                       // 1E8
     float unk1EC;                       // 1EC
     float unk1F0;                       // 1F0
     unsigned int unk1F4;                // 1F4
     unsigned long long search;          // 1F8  src: GUESS (low)
-    unsigned long long unk200;          // 200
+    unsigned long long searchPolicy;          // 200  src: GUESS (medium)
     unsigned short unk208;              // 208
     unsigned char _pad_20A[0x1];
     unsigned char unk20B;  // 20B
@@ -219,16 +219,16 @@ namespace {
 struct Struct_1408bd370_navSearch {
     void* unk00;  // 00
     unsigned char _pad_8[0x160];
-    char* unk168;  // 168
+    char* request;  // 168  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_170[0x70];
-    unsigned int unk1E0;  // 1E0
+    unsigned int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
     unsigned long long navSearch;          // 1E8  src: GUESS (low)
     float unk1F0;                       // 1F0
     float unk1F4;                       // 1F4
     float unk1F8;                       // 1F8
     unsigned char _pad_1FC[0x4];
-    unsigned long long unk200;          // 200
+    unsigned long long searchPolicy;          // 200  src: GUESS (medium)
     unsigned short unk208;              // 208
     unsigned char _pad_20A[0x1];
     unsigned char unk20B;  // 20B
@@ -242,12 +242,12 @@ namespace {
 struct Struct_1408bd4d0_search {
     void* unk00;  // 00
     unsigned char _pad_8[0x158];
-    Struct_140894790_unk160* unk160;    // 160
+    Struct_140894790_unk160* builder;    // 160  src: GUESS (low) (field of CombatNavmeshSearchT)
     char* checker;                       // 168  src: GUESS (low)
     unsigned char _pad_170[0x70];
-    unsigned int unk1E0;  // 1E0
+    unsigned int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
-    unsigned char unk1E8[0x10];         // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x10];         // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk1F8;          // 1F8
     unsigned int unk200;                // 200
     unsigned char _pad_204[0x4];
@@ -255,7 +255,7 @@ struct Struct_1408bd4d0_search {
     unsigned long long unk210;          // 210
     unsigned int unk218;                // 218
     unsigned char _pad_21C[0x4];
-    unsigned long long unk220;          // 220
+    unsigned long long searchPolicy;          // 220  src: GUESS (medium)
     unsigned short unk228;              // 228
     unsigned char _pad_22A[0x1];
     unsigned char unk22B;  // 22B
@@ -376,16 +376,16 @@ void* CombatPathBuilderT::CreateSearch() {
     search->unk200 = 0;
     search->unk208 = 0;
     search->unk210 = 0;
-    search->unk218 = 0;
+    search->searchPolicy = 0;
     search->unk220 = 0;
     search->unk223 = 0;
     search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindTargetLocation_Com_vftable;
     // Vfunc +0x38 on the owner's sub-object decides whether the search is valid; failure sets status 2.
     CombatPathingRequestGeneric* navmesh = (CombatPathingRequestGeneric*)search->navmesh;  // src: GUESS (medium) [retyped navmesh -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
     if (!navmesh->SetupSearch((CombatNavmeshSearch*)search))
-        search->unk1E0 = 2;
-    CombatPathingGoalPolicyFindTargetLocation_Setup(&search->unk1E8, search);  // src: GUESS (low)
-    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk218, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+        search->state = 2;
+    CombatPathingGoalPolicyFindTargetLocation_Setup(&search->goalPolicy, search);  // src: GUESS (low)
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->searchPolicy, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
     return search;  // src: GUESS (low)
 }
 
@@ -481,7 +481,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     search->unk1EC = g_HighProcessData_ctor_float;
     search->unk1F0 = g_HighProcessData_ctor_float_2;
     search->unk1F4 = 0;
-    search->unk1F8 = 0;
+    search->searchPolicy = 0;
     search->unk200 = 0;
     search->unk203 = 0;
     // install the search vtable
@@ -489,8 +489,8 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     char* probe = search->probe;  // src: GUESS (low)
     // on failure of the sub-object query, mark the search with status 2
     if (!(*(unsigned char (**)(void*, void*))(*(char**)probe + 0x38))(probe, search))
-        search->unk1E0 = 2;
-    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk1F8, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+        search->state = 2;
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->searchPolicy, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
     return search;  // src: GUESS (low)
 }
 
@@ -536,9 +536,9 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
         ((Struct_14088f2b0_self*)self)->unk1F8 = 0;
         *(unsigned long long*)((Struct_14088f2b0_self*)self)->unk20C = 0;
         ((Struct_14088f2b0_self*)self)->unk214 = 0;
-        ((Struct_14088f2b0_self*)self)->unk218 = g_CombatBehaviorFindAttackLocation_Enter_data;
+        ((Struct_14088f2b0_self*)self)->sentinel = g_CombatBehaviorFindAttackLocation_Enter_data;
         ((Struct_14088f2b0_self*)self)->unk228 = 0;
-        ((Struct_14088f2b0_self*)self)->unk238 = 0;
+        ((Struct_14088f2b0_self*)self)->searchPolicy = 0;
         ((Struct_14088f2b0_self*)self)->unk240 = 0;
         ((Struct_14088f2b0_self*)self)->unk243 = 0;
         // install this class's vtable over the base one
@@ -547,7 +547,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
         bool ok = ((CombatPathingRequest*)child)->SetupSearch(self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         if (!ok)
             self->state = 2;
-        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_14088f2b0_self*)self)->unk238, (const CombatNavmeshSearchT*)self);
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_14088f2b0_self*)self)->searchPolicy, (const CombatNavmeshSearchT*)self);
         return self;
     }
     return policy;  // src: GUESS (low)
@@ -575,23 +575,23 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     CombatNavmeshSearchT* search = (CombatNavmeshSearchT*)mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct(this, (long long*)&this->request);  // src: GUESS (low)
-        ((Struct_140894790_search*)search)->unk1E8 = 0;
-        ((Struct_140894790_search*)search)->unk1F0 = 0;
+        ((Struct_140894790_search*)search)->targetX = 0;
+        ((Struct_140894790_search*)search)->targetZ = 0;
         ((Struct_140894790_search*)search)->unk1F8 = 0;
-        ((Struct_140894790_search*)search)->unk208 = 0;
+        ((Struct_140894790_search*)search)->searchPolicy = 0;
         ((Struct_140894790_search*)search)->unk210 = 0;
         ((Struct_140894790_search*)search)->unk213 = 0;
         *(void**)search = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFlankDistant_CombatPat_vftable;
         if (!((CombatPathingRequest*)search->request)->SetupSearch((CombatNavmeshSearch*)search))
             search->state = 2;
-        *(int*)&((Struct_140894790_search*)search)->unk1E8 = ((Struct_140894790_unk168*)search->request)->unk10;
-        *(int*)&search->unk1EC = ((Struct_140894790_unk168*)search->request)->unk14;
-        *(int*)&((Struct_140894790_search*)search)->unk1F0 = ((Struct_140894790_unk168*)search->request)->unk18;
+        *(int*)&((Struct_140894790_search*)search)->targetX = ((Struct_140894790_unk168*)search->request)->targetX;
+        *(int*)&search->unk1EC = ((Struct_140894790_unk168*)search->request)->targetY;
+        *(int*)&((Struct_140894790_search*)search)->targetZ = ((Struct_140894790_unk168*)search->request)->targetZ;
         *(int*)&search->unk1F4 = ((Struct_140894790_unk168*)search->request)->unk58;
         *(int*)&((Struct_140894790_search*)search)->unk1F8 = ((Struct_140894790_unk168*)search->request)->unk5C;
         *(int*)&search->unk1FC = ((Struct_140894790_unk168*)search->request)->unk60;
-        *(unsigned char*)(((Struct_140894790_unk160*)search->builder)->unk10 + 0xa9) = 1;
-        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_140894790_search*)search)->unk208, search);  // src: GUESS (low)
+        *(unsigned char*)(((Struct_140894790_unk160*)search->builder)->pathParameters + 0xa9) = 1;
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_140894790_search*)search)->searchPolicy, search);  // src: GUESS (low)
         return search;  // src: GUESS (low)
     }
     return mem;  // src: GUESS (low)
@@ -624,16 +624,16 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
         search->unk1F0 = g_HighProcessData_ctor_float_2;
         search->unk1F4 = 0;
         search->search = 0;
-        search->unk200 = 0;
+        search->searchPolicy = 0;
         search->unk208 = 0;
         search->unk20B = 0;
         search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFlee_CombatPathingSear_vftable;
-        char* owner = search->unk168;  // src: GUESS (low)
+        char* owner = search->request;  // src: GUESS (low)
         // Vtable slot 0x38 validates the search against its owner; failure sets state 2.
         if (!(*(unsigned char (**)(void*, void*))(*(char**)owner + 0x38))(owner, search))
-            search->unk1E0 = 2;
+            search->state = 2;
         *(void**)&search->search = search;
-        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk200, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->searchPolicy, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
         return search;  // src: GUESS (low)
     }
     return search;  // src: GUESS (low)
@@ -700,17 +700,17 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     navSearch->unk1F0 = NiPoint3_ZERO;
     navSearch->unk1F4 = g_HighProcessData_ctor_float;
     navSearch->unk1F8 = g_HighProcessData_ctor_float_2;
-    navSearch->unk200 = 0;
+    navSearch->searchPolicy = 0;
     navSearch->unk208 = 0;
     navSearch->unk20B = 0;
     // install vtable pointer
     navSearch->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyExitWater_CombatPathin_vftable;
-    char* owner = navSearch->unk168;  // src: GUESS (low)
+    char* owner = navSearch->request;  // src: GUESS (low)
     // query owner; on failure mark the search as failed
     if (!(*(unsigned char (**)(void*, void*))(*(char**)owner + 0x38))(owner, navSearch))
-        navSearch->unk1E0 = 2;
+        navSearch->state = 2;
     *(char**)&navSearch->navSearch = (char*)navSearch;
-    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&navSearch->unk200, (const CombatNavmeshSearchT*)navSearch);  // src: GUESS (low)
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&navSearch->searchPolicy, (const CombatNavmeshSearchT*)navSearch);  // src: GUESS (low)
     return navSearch;  // src: GUESS (low)
 }
 
@@ -739,16 +739,16 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGo
         search->unk208 = 0;
         search->unk210 = 0;
         search->unk218 = 0;
-        search->unk220 = 0;
+        search->searchPolicy = 0;
         search->unk228 = 0;
         search->unk22B = 0;
         search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyReturnToCombatArea_Com_vftable;
         char* checker = search->checker;  // src: GUESS (low) (virtual check target at +0x168)
         if (!(*(unsigned char (**)(void*, void*))(*(char**)checker + 0x38))(checker, search))
-            search->unk1E0 = 2;
-        sub_1408e3eb0((char*)&search->unk1E8, (char*)search);  // src: GUESS (low)
-        ((Struct_1408bd4d0_unk10*)search->unk160->unk10)->unkA9 = 1;
-        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk220, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+            search->state = 2;
+        sub_1408e3eb0((char*)&search->goalPolicy, (char*)search);  // src: GUESS (low)
+        ((Struct_1408bd4d0_unk10*)search->builder->pathParameters)->isCombatSearch = 1;
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->searchPolicy, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
         return search;  // src: GUESS (low)
     }
     return search;  // src: GUESS (low)

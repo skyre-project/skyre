@@ -74,7 +74,7 @@ namespace {
 // Struct_1405f1560_nn: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_1405f1560_nn {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -101,7 +101,7 @@ namespace {
 // Struct_1405ee360_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ee360_self_2 {
     unsigned char _pad_0[0xB7];
-    unsigned char unkB7[0x1];  // B7  src: SHAPE (embedded object: address only)
+    unsigned char packedFlags[0x1];  // B7  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ee360_self_2) == 0xB8, "Struct_1405ee360_self_2 layout");
 }
@@ -166,7 +166,7 @@ namespace {
 // Struct_1405f1560_key: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f1560_key {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f1560_key) == 0x1B, "Struct_1405f1560_key layout");
 }
@@ -177,14 +177,14 @@ struct Struct_1405ee360_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x40];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x40];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuTopicManager)
+    unsigned char blockingBranches[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuTopicManager)
     unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x10];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char topLevelBranches[0x10];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuTopicManager)
     unsigned char unkA8[0x8];           // A8  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
+    unsigned int isGreetingPlayer;                 // B0  src: GUESS (low) (field of MenuTopicManager)
     unsigned char _pad_B4[0xC];
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
+    unsigned char topics[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuTopicManager)
     unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405ee360_self) == 0xD8, "Struct_1405ee360_self layout");
@@ -275,7 +275,7 @@ static_assert(sizeof(Struct_1405f04b0_refObj) == 0x28, "Struct_1405f04b0_refObj 
 namespace {
 // Struct_1405f1560_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f1560_head {
-    unsigned long long unk00;           // 00
+    unsigned long long item;           // 00  src: GUESS (medium)
     unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f1560_head) == 0x10, "Struct_1405f1560_head layout");
@@ -892,20 +892,20 @@ MenuTopicManager* MenuTopicManager::ctor() {
     this->unk28 = nullptr;
     this->rootTopicInfo = nullptr;
     this->lastSelectedDialogue = 0;
-    InitializeCriticalSection((LPCRITICAL_SECTION)&self->unk40);
+    InitializeCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
     this->speaker = BSUntypedPointerHandle_16_10_hNull;
     this->lastSpeaker = BSUntypedPointerHandle_16_10_hNull;
     this->currentTopicInfo = nullptr;
     this->lastTopicInfo = nullptr;
-    BSTArrayHeapAllocator_ctor((char*)&self->unk80);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor((char*)&self->blockingBranches);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->unk90);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor((char*)&self->unk98);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor((char*)&self->topLevelBranches);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->unkA8);  // src: GUESS (low)
-    self->unkB0 = 0;
+    self->isGreetingPlayer = 0;
     *(unsigned char*)&this->rumorTopicAdded = 0;
-    *(unsigned int*)((Struct_1405ee360_self_2*)self)->unkB7 = 0x1000000;
+    *(unsigned int*)((Struct_1405ee360_self_2*)self)->packedFlags = 0x1000000;
     *(unsigned char*)&this->unkBB = 0;
-    BSTArrayHeapAllocator_ctor((char*)&self->unkC0);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor((char*)&self->topics);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->unkD0);  // src: GUESS (low)
     {
         TagScope scope;  // src: GUESS (medium) (RAII tag set/restore around the call)
@@ -1530,7 +1530,7 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
     BGSDialogueBranch* branch = topic->ownerBranch;  // src: GUESS (medium) -- owner branch of topic
     Ref ref(((long long)key));
     char* ownerRef = 0;  // src: GUESS (low)
-    if (key && key->unk1A == 0x3e) ownerRef = (char*)key;
+    if (key && key->formType == 0x3e) ownerRef = (char*)key;
     char nodeFlag = 0;  // src: GUESS (low) -- out flag for sub_1405ed830
     TESTopicInfo* obj = (TESTopicInfo*)TESTopic_GetBestTopicInfo(topic, &nodeFlag, (long long)key, (long long)g_pPlayer, 0, extra, 0);
     DialogueResponseEntry* newObj = 0;  // src: GUESS (medium) -- the 0x58-byte object
@@ -1549,36 +1549,36 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
     }
     if (!head) goto L51;
     for (Struct_1405f1560_head* node = head; node; node = (Struct_1405f1560_head*)node->next)
-        if ((unsigned long long*)node->unk00 == (unsigned long long*)newObj) goto L38;
+        if ((unsigned long long*)node->item == (unsigned long long*)newObj) goto L38;
     {
         TESTopic* unkRef = (TESTopic*)newObj->topic;  // src: GUESS (low)
         if ((tailFlag || unkRef == 0 || ((Struct_1403ef3c0_DAT_14209ce58_el*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[unkRef->data.subtype].unk00 != 1) && !g_MenuTopicManager_flag) {
-            if (head->unk00) {
+            if (head->item) {
                 unsigned long long* nn = (unsigned long long*)allocBytes(0x10);
                 if (nn) {
-                    nn[0] = head->unk00;
-                    ((Struct_1405f1560_nn*)nn)->unk08 = 0;
-                    ((Struct_1405f1560_nn*)nn)->unk08 = head->next;
+                    nn[0] = head->item;
+                    ((Struct_1405f1560_nn*)nn)->next = 0;
+                    ((Struct_1405f1560_nn*)nn)->next = head->next;
                     head->next = (unsigned long long)nn;
-                    head->unk00 = (unsigned long long)newObj;
+                    head->item = (unsigned long long)newObj;
                     return newObj;  // src: GUESS (low)
                 }
                 *(volatile unsigned long long*)8 = head->next;
                 head->next = 0;
             }
-            head->unk00 = (unsigned long long)newObj;
+            head->item = (unsigned long long)newObj;
             return newObj;  // src: GUESS (low)
         }
         for (Struct_1405f1560_head* i = (Struct_1405f1560_head*)head->next; i; i = (Struct_1405f1560_head*)i->next)
             head = i;
-        if (!head->unk00) {
-            head->unk00 = (unsigned long long)newObj;
+        if (!head->item) {
+            head->item = (unsigned long long)newObj;
             return newObj;  // src: GUESS (low)
         }
         unsigned long long* nn = (unsigned long long*)allocBytes(0x10);
         if (nn) {
             nn[0] = (unsigned long long)newObj;
-            ((Struct_1405f1560_nn*)nn)->unk08 = 0;
+            ((Struct_1405f1560_nn*)nn)->next = 0;
             head->next = (unsigned long long)nn;
         } else {
             head->next = 0;
@@ -1588,21 +1588,21 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
 L38:
     if (head) {
         Struct_1405f1560_head* next = (Struct_1405f1560_head*)head->next;  // src: GUESS (low)
-        if (next || head->unk00) {
+        if (next || head->item) {
             Struct_1405f1560_head* cur = head;  // src: GUESS (low)
             Struct_1405f1560_head* prev = head;  // src: GUESS (low)
-            while ((unsigned long long*)cur->unk00 != (unsigned long long*)newObj) {
+            while ((unsigned long long*)cur->item != (unsigned long long*)newObj) {
                 prev = cur;
                 cur = (Struct_1405f1560_head*)cur->next;
                 if (!cur) goto L51;
             }
             if (cur == head) {
                 if (!next) {
-                    head->unk00 = 0;
+                    head->item = 0;
                     goto L51;
                 }
                 head->next = next->next;
-                head->unk00 = next->unk00;
+                head->item = next->item;
                 next->next = 0;
                 cur = next;
             } else {

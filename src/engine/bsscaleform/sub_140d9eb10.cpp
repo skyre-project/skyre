@@ -10,7 +10,7 @@ namespace {
 // Struct_140d9eb10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9eb10_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9eb10_unk00) == 0x10, "Struct_140d9eb10_unk00 layout");
 }
@@ -19,10 +19,10 @@ namespace {
 // Struct_140d9eb10_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9eb10_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long keyString;           // 20  src: GUESS (medium)
+    unsigned long long mappedString;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9eb10_entry) == 0x30, "Struct_140d9eb10_entry layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d9eb10_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9eb10_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9eb10_result) == 0x10, "Struct_140d9eb10_result layout");
 }
@@ -43,8 +43,8 @@ struct Struct_140d9eb10_newTable;
 namespace {
 // Struct_140d9eb10_newTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9eb10_newTable {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9eb10_newTable) == 0x10, "Struct_140d9eb10_newTable layout");
 }
@@ -92,8 +92,8 @@ extern "C" void* sub_140d9eb10(Struct_140d9eb10_table* table /* src: GUESS (medi
         Struct_140d9eb10_newTable* newTable = (Struct_140d9eb10_newTable*)(*(void* (**)(void*, unsigned long long, int*))(*(char**)mgr + 0x50))(  // src: GUESS (low)
             mgr, 0x20 * bucketCount + 0x10, &allocFlags);  // src: GUESS (medium)
         unsigned long long byteOffset = 0;  // src: GUESS (medium)
-        newTable->unk00 = 0;
-        newTable->unk08 = bucketCount - 1;
+        newTable->entryCount = 0;
+        newTable->sizeMask = bucketCount - 1;
         if (bucketCount) {
             u64 slotIdx = 0;  // src: GUESS (medium)
             do {
@@ -103,17 +103,17 @@ extern "C" void* sub_140d9eb10(Struct_140d9eb10_table* table /* src: GUESS (medi
             } while (bucketCount);
         }
         if (table->table) {
-            unsigned long long remaining = ((Struct_140d9eb10_unk00*)table->table)->unk08 + 1;  // src: GUESS (medium)
+            unsigned long long remaining = ((Struct_140d9eb10_unk00*)table->table)->sizeMask + 1;  // src: GUESS (medium)
             do {
                 Struct_140d9eb10_entry* entry = (Struct_140d9eb10_entry*)((char*)table->table + byteOffset);  // src: GUESS (medium)
-                if (entry->unk10 != 0xFFFFFFFFFFFFFFFEull) {
-                    unsigned long long refBlock = entry->unk20 & ~3ull;  // src: GUESS (medium)
+                if (entry->nextInChain != 0xFFFFFFFFFFFFFFFEull) {
+                    unsigned long long refBlock = entry->keyString & ~3ull;  // src: GUESS (medium)
                     unsigned long long hash = GString_BernsteinHashFunctionCIS((void*)(refBlock + 0xC),  // src: GUESS (medium)
                                                                                *(unsigned long long*)refBlock & 0x7FFFFFFFFFFFFFFFull, 0x1505);
-                    GHashSetBase_Add_8bf70(&newTable, (void*)hashSalt, &entry->unk20, hash);  // src: GUESS (low)
-                    rel_ref(entry->unk28);
-                    rel_ref(entry->unk20);
-                    entry->unk10 = 0xFFFFFFFFFFFFFFFEull;
+                    GHashSetBase_Add_8bf70(&newTable, (void*)hashSalt, &entry->keyString, hash);  // src: GUESS (low)
+                    rel_ref(entry->mappedString);
+                    rel_ref(entry->keyString);
+                    entry->nextInChain = 0xFFFFFFFFFFFFFFFEull;
                 }
                 byteOffset += 0x20;
                 --remaining;
@@ -127,13 +127,13 @@ extern "C" void* sub_140d9eb10(Struct_140d9eb10_table* table /* src: GUESS (medi
         result = (Struct_140d9eb10_result*)table->table;
         if (table->table) {
             unsigned long long byteOffset = 0;  // src: GUESS (medium)
-            unsigned long long remaining = result->unk08 + 1;  // src: GUESS (medium)
+            unsigned long long remaining = result->sizeMask + 1;  // src: GUESS (medium)
             do {
                 Struct_140d9eb10_entry* entry = (Struct_140d9eb10_entry*)((char*)table->table + byteOffset);  // src: GUESS (medium)
-                if (entry->unk10 != 0xFFFFFFFFFFFFFFFEull) {
-                    rel_ref(entry->unk28);
-                    rel_ref(entry->unk20);
-                    entry->unk10 = 0xFFFFFFFFFFFFFFFEull;
+                if (entry->nextInChain != 0xFFFFFFFFFFFFFFFEull) {
+                    rel_ref(entry->mappedString);
+                    rel_ref(entry->keyString);
+                    entry->nextInChain = 0xFFFFFFFFFFFFFFFEull;
                 }
                 byteOffset += 0x20;
                 --remaining;

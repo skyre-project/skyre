@@ -23,7 +23,7 @@ namespace {
 // Struct_1408a9a40_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a9a40_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a9a40_ptr_tls6a0) == 0x160, "Struct_1408a9a40_ptr_tls6a0 layout");
 }
@@ -31,16 +31,16 @@ namespace {
 // Struct_1408a9a40_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a9a40_unk10 {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float optimalRange;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a9a40_unk10) == 0x1A4, "Struct_1408a9a40_unk10 layout");
 }
 namespace {
 // Struct_1408a9a40_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a9a40_DAT_14331c458 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a9a40_DAT_14331c458) == 0xC, "Struct_1408a9a40_DAT_14331c458 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1408a9a40_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a9a40_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a9a40_data) == 0x18, "Struct_1408a9a40_data layout");
 }
@@ -239,7 +239,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 long long CombatBehaviorHover::Enter() {
     SKD_FN(1408a9a40);
     CombatBehaviorHover* slots = this;
-    CombatThreadContext* sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
+    CombatThreadContext* sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
     HandleRef actorHolder;
     Character* actor;  // src: GUESS (confidence: medium) (read off the code: actor -> Character)
     if (sel->useActorPointers) {
@@ -255,7 +255,7 @@ long long CombatBehaviorHover::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorHolder.handle, (char**)&actorRef);
         actor = actorRef;
     }
-    sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
+    sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
     HandleRef targetHolder;
     TESObjectREFR* target;
     if (sel->useActorPointers) {
@@ -277,8 +277,8 @@ long long CombatBehaviorHover::Enter() {
     goals.cap = 0;
     BSTArrayBase_ctor((char*)&goals.size);
     if (unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount <= 1) {
-        Struct_14088d9d0* s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
-        float dist = ((Struct_1408a9a40_unk10*)s->unk10)->unk1A0;
+        Struct_14088d9d0* s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
+        float dist = ((Struct_1408a9a40_unk10*)s->unk10)->optimalRange;
         float A[3] = {0.0f, 0.0f, 0.0f};
         float B[3] = {0.0f, 0.0f, 0.0f};
         CombatUtilities::CalculateAnticipatedLocation(target, Flt(fCombatAnticipateTime), A);
@@ -313,9 +313,9 @@ long long CombatBehaviorHover::Enter() {
             unsigned i = 0;
             do {
                 Goal e;
-                e.pos[0] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->unk00;
-                e.pos[1] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-                e.pos[2] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+                e.pos[0] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->x;
+                e.pos[1] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->y;
+                e.pos[2] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->z;
                 e.f0c = 3.402823466e+38F;
                 BSPathingLocation_ctor_b65c0(&e.loc);
                 e.f40 = 3.402823466e+38F;
@@ -359,9 +359,9 @@ long long CombatBehaviorHover::Enter() {
                     GoalParams gp;
                     float heading = NiPoint3_GetUnclampedZAngleFromVector(w);
                     gp.kind = 1;
-                    gp.maxv[0] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->unk00;
-                    gp.maxv[1] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->unk04;
-                    gp.maxv[2] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->unk08;
+                    gp.maxv[0] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->x;
+                    gp.maxv[1] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->y;
+                    gp.maxv[2] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->z;
                     gp.heading = heading;
                     gp.zero = 0;
                     BSPathingGoal_SetFaceTarget(&e, &gp);
@@ -381,7 +381,7 @@ long long CombatBehaviorHover::Enter() {
                         d->f44 = e.f44;
                         d->f48 = e.f48;
                     }
-                    s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
+                    s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
                 }
                 BSPathingLocation_dtor_b6ab0(&e.loc);
                 ++i;
@@ -404,7 +404,7 @@ long long CombatBehaviorHover::Enter() {
     if (goals.data) {
         unsigned cnt = goals.size;
         if (cnt) {
-            char* q = (char*)((Struct_1408a9a40_data*)goals.data)->unk10;
+            char* q = (char*)((Struct_1408a9a40_data*)goals.data)->location;
             u64 k = cnt;
             do {
                 BSPathingLocation_dtor_b6ab0(q);

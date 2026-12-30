@@ -21,7 +21,7 @@ struct Struct_14117ba40_v4 {
     unsigned char _pad_0[0x8];
     unsigned int buttonKey;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1];
-    unsigned char unk0D;  // 0D
+    unsigned char isRemappable;  // 0D  src: GUESS (low)
     unsigned char _pad_E[0xA];
 };
 static_assert(sizeof(Struct_14117ba40_v4) == 0x18, "Struct_14117ba40_v4 layout");
@@ -33,10 +33,10 @@ struct Struct_14117ba40_q;
 namespace {
 // Struct_14117ba40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ba40_a2 {
-    long long unk00;                    // 00
+    long long movieView;                    // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_14117ba40_q* unk10;  // 10
+    Struct_14117ba40_q* resultArray;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ba40_a2) == 0x18, "Struct_14117ba40_a2 layout");
 }
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_14117ba40_a2) == 0x18, "Struct_14117ba40_a2 layout")
 namespace {
 // Struct_14117ba40_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ba40_q {
-    long long unk00;  // 00
+    long long objectInterface;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long objectHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ba40_q) == 0x18, "Struct_14117ba40_q layout");
 }
@@ -54,9 +54,9 @@ static_assert(sizeof(Struct_14117ba40_q) == 0x18, "Struct_14117ba40_q layout");
 namespace {
 // Struct_14117ba40_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ba40_v3 {
-    void* unk00;  // 00
+    void* mappings;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int mappingCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14117ba40_v3) == 0x18, "Struct_14117ba40_v3 layout");
@@ -85,14 +85,14 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
     Struct_14117ba40_v3* inputMappings = &((Struct_14117ba40_v3*)controlMap->controlMap[0])[(long long)idx];
     Struct_14117ba40_v4* unk00 = 0;
     long long result;
-    if (inputMappings->unk10)
-        unk00 = (Struct_14117ba40_v4*)inputMappings->unk00;
+    if (inputMappings->mappingCount)
+        unk00 = (Struct_14117ba40_v4*)inputMappings->mappings;
     for (;;) {
-        unsigned unk10 = inputMappings->unk10;
-        result = unk10 ? (long long)((Struct_14117ba40_unk00_el*)inputMappings->unk00)[(unsigned long long)unk10].unk00 : 0;
+        unsigned unk10 = inputMappings->mappingCount;
+        result = unk10 ? (long long)((Struct_14117ba40_unk00_el*)inputMappings->mappings)[(unsigned long long)unk10].unk00 : 0;
         if ((long long)unk00 == result)
             break;
-        if (unk00->unk0D) {
+        if (unk00->isRemappable) {
             unsigned buttonKey = unk00->buttonKey;
             void* buttonName = 0;
             GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &buttonName);
@@ -103,7 +103,7 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
                 nameValue.p = 0;
                 nameValue.t = 0;
                 typedef void (*MkFn)(void*, GV*, int, int, int);
-                (*(MkFn*)(*(char**)mappingRequest->unk00 + 0x68))((void*)mappingRequest->unk00, &eventObject, 0, 0, 0);
+                (*(MkFn*)(*(char**)mappingRequest->movieView + 0x68))((void*)mappingRequest->movieView, &eventObject, 0, 0, 0);
                 long long eventName = *(long long*)unk00;
                 if (nameValue.t & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(nameValue.p, &nameValue, nameValue.x);
@@ -117,8 +117,8 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
                 buttonValue.t = 4;
                 buttonValue.x = (long long)buttonName;
                 GFxValue_ObjectInterface_SetMember(eventObject.p, eventObject.x, str_buttonName, &buttonValue, (eventObject.t & 0x8f) == 8);
-                Struct_14117ba40_q* q = mappingRequest->unk10;
-                GFxValue_ObjectInterface_PushBack(q->unk00, q->unk10, &eventObject);
+                Struct_14117ba40_q* q = mappingRequest->resultArray;
+                GFxValue_ObjectInterface_PushBack(q->objectInterface, q->objectHandle, &eventObject);
                 if (buttonValue.t & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(buttonValue.p, &buttonValue, buttonValue.x);
                     buttonValue.p = 0;

@@ -6,7 +6,7 @@ namespace {
 // Struct_141468590_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468590_v5 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char isTerminated[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141468590_v5) == 0x18, "Struct_141468590_v5 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141468590_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141468590_unk08 {
     unsigned char _pad_0[0x2280];
-    long long unk2280;  // 2280
+    long long webSocket;  // 2280  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141468590_unk08) == 0x2288, "Struct_141468590_unk08 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_141468590_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468590_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* socketJob;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141468590_a1) == 0x10, "Struct_141468590_a1 layout");
 }
@@ -55,13 +55,13 @@ extern "C" int sub_141468590(Struct_141468590_a1* self /* src: GUESS (medium) */
     L[2] = request->unk10;
     FixedString_FixedString_Move_60320(payload, (long long*)&request->unk18);
     payload[68] = request->unk238;
-    long long unk2280 = ((Struct_141468590_unk08*)self->unk08)->unk2280;
+    long long unk2280 = ((Struct_141468590_unk08*)self->socketJob)->webSocket;
     if (unk2280 && !(*(char (**)(void*))(*(char**)unk2280 + 0x28))((void*)unk2280)) {
-        long long v = ((Struct_141468590_unk08*)self->unk08)->unk2280;
+        long long v = ((Struct_141468590_unk08*)self->socketJob)->webSocket;
         (*(void (**)(void*))(*(char**)v + 0x18))((void*)v);
     }
-    Struct_141468590_v5* unk08 = (Struct_141468590_v5*)self->unk08;
-    result = _InterlockedExchange8((char*)&unk08->unk11, 1);
+    Struct_141468590_v5* unk08 = (Struct_141468590_v5*)self->socketJob;
+    result = _InterlockedExchange8((char*)&unk08->isTerminated, 1);
     if (!result)
         result = (*(char (**)(void*))(*(char**)unk08 + 0x20))(unk08);
     if (payload[0] && g_bnet_ModDetails_dtor_pItem) {

@@ -25,7 +25,7 @@ namespace {
 // Struct_14106c040_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106c040_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char boneCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106c040_subObj) == 0x18, "Struct_14106c040_subObj layout");
 }
@@ -34,11 +34,11 @@ namespace {
 // Struct_14106c040_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106c040_this {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float translation;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float rotation;  // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float scale;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x7C];
     float unkC0;  // C0
     unsigned char _pad_C4[0xC];
@@ -53,7 +53,7 @@ namespace {
 // Struct_14106c040_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106c040_v20 {
     unsigned char _pad_0[0x900];
-    unsigned long long unk900;  // 900
+    unsigned long long nextBlock;  // 900  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106c040_v20) == 0x908, "Struct_14106c040_v20 layout");
 }
@@ -534,10 +534,10 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     this->unk10 = 2;
 
     __m128 zero = _mm_setzero_ps();
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk20, zero);
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk30, kVec4_0_0_0_1_copy2);
+    _mm_storeu_ps(&((Struct_14106c040_this*)this)->translation, zero);
+    _mm_storeu_ps(&((Struct_14106c040_this*)this)->rotation, kVec4_0_0_0_1_copy2);
     __m128 unitVec = kVec4_1;
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk40, unitVec);
+    _mm_storeu_ps(&((Struct_14106c040_this*)this)->scale, unitVec);
 
     this->ragdollInstance = nullptr;
     this->rigidBodyController = 0;
@@ -553,7 +553,7 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
 
     Struct_14106c040_subObj* subObj = (Struct_14106c040_subObj*)&this->boneNodes[0];
     BSTArrayHeapAllocator_ctor((char*)subObj);
-    BSTArrayBase_ctor((char*)&subObj->unk10);
+    BSTArrayBase_ctor((char*)&subObj->boneCount);
 
     _mm_storeu_ps(&((Struct_14106c040_this*)this)->unkC0, kVec4_0_0_0_1_copy3);
     _mm_storeu_ps(&((Struct_14106c040_this*)this)->unkD0, kVec4_Zero_copy2);
@@ -711,8 +711,8 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
         do {
             poolOffset += 0x48;
             sh.v35 = poolOffset;
-            if (poolOffset >= (uint64_t)&poolHead->unk900) {
-                uint64_t poolNext = poolHead->unk900;
+            if (poolOffset >= (uint64_t)&poolHead->nextBlock) {
+                uint64_t poolNext = poolHead->nextBlock;
                 if ((uint64_t)poolHead == sh.v33) {
                     sh.v34_hi = 0;
                     sh.v35 = 0;
@@ -734,7 +734,7 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     if (poolHead) {
         uint64_t poolChainNext;
         do {
-            poolChainNext = poolHead->unk900;
+            poolChainNext = poolHead->nextBlock;
             if ((uint64_t)poolHead == sh.v33) {
                 sh.v34_hi = 0;
                 sh.v35 = 0;

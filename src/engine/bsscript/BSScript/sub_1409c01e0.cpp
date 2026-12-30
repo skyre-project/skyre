@@ -6,11 +6,11 @@
 namespace {
 // Struct_1409c01e0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c01e0_src {
-    int unk00;  // 00
+    int kind;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* scriptObject;                        // 08  src: GUESS (medium)
     void* ref;                        // 10  src: GUESS (medium)
-    void* unk18;                        // 18
+    void* boundScript;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c01e0_src) == 0x20, "Struct_1409c01e0_src layout");
 }
@@ -22,14 +22,14 @@ extern "C" void* GameScript_ObjectBindPolicy_QueuedObject_ctor(void* d, void* s)
 extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (medium) */, Struct_1409c01e0_src* srcArg /* src: GUESS (medium) */) {
     Struct_1409c01e0_src* dst = dstArg;  // src: GUESS (medium)
     Struct_1409c01e0_src* src = srcArg;  // src: GUESS (medium)
-    if (src->unk00 == 1) {
-        if (dst->unk00 == 1) {
-            BSScript__Object* srcObj = (BSScript__Object*)src->unk08;  // src: GUESS (medium)
-            BSScript__Object* dstObj = (BSScript__Object*)dst->unk08;  // src: GUESS (medium)
+    if (src->kind == 1) {
+        if (dst->kind == 1) {
+            BSScript__Object* srcObj = (BSScript__Object*)src->scriptObject;  // src: GUESS (medium)
+            BSScript__Object* dstObj = (BSScript__Object*)dst->scriptObject;  // src: GUESS (medium)
             if (srcObj != dstObj) {
                 if (srcObj)
                     srcObj->IncRef();  // IncRef on the new object
-                dst->unk08 = srcObj;
+                dst->scriptObject = srcObj;
                 dstObj->ReleaseAndFree();
             }
             volatile int* srcRef = (volatile int*)src->ref;  // src: GUESS (low)
@@ -40,27 +40,27 @@ extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (mediu
                 *(volatile int**)&dst->ref = srcRef;
                 BSScript_BoundScript_DecRef((int*)dstRef);
             }
-            volatile int* srcRef2 = (volatile int*)src->unk18;  // src: GUESS (low)
-            volatile int* dstRef2 = (volatile int*)dst->unk18;  // src: GUESS (low)
+            volatile int* srcRef2 = (volatile int*)src->boundScript;  // src: GUESS (low)
+            volatile int* dstRef2 = (volatile int*)dst->boundScript;  // src: GUESS (low)
             if (srcRef2 != dstRef2) {
                 if (srcRef2)
                     _InterlockedIncrement((volatile long*)srcRef2);
-                *(volatile int**)&dst->unk18 = srcRef2;
+                *(volatile int**)&dst->boundScript = srcRef2;
                 BSScript_BoundScript_DecRef((int*)dstRef2);
             }
         } else {
             // destination holds no refs yet; plain copy of the 0x8 payload
-            GameScript_ObjectBindPolicy_QueuedObject_ctor(&dst->unk08, &src->unk08);
+            GameScript_ObjectBindPolicy_QueuedObject_ctor(&dst->scriptObject, &src->scriptObject);
         }
     } else {
-        if (dst->unk00 == 1) {
+        if (dst->kind == 1) {
             // release the old destination references before overwriting
-            BSScript_BoundScript_DecRef(dst->unk18);
+            BSScript_BoundScript_DecRef(dst->boundScript);
             BSScript_BoundScript_DecRef(dst->ref);
-            BSScript_Object_ReleaseHeld(&dst->unk08);
+            BSScript_Object_ReleaseHeld(&dst->scriptObject);
         }
-        dst->unk08 = src->unk08;
+        dst->scriptObject = src->scriptObject;
     }
-    dst->unk00 = src->unk00;
+    dst->kind = src->kind;
     return dstArg;  // src: GUESS (low)
 }

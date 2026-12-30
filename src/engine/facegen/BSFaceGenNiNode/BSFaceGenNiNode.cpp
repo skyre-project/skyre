@@ -38,7 +38,7 @@ namespace {
 // Struct_140439270_oldAnimData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140439270_oldAnimData {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of BSFaceGenAnimationData)
 };
 static_assert(sizeof(Struct_140439270_oldAnimData) == 0xC, "Struct_140439270_oldAnimData layout");
 }
@@ -48,14 +48,14 @@ namespace {
 struct Struct_140439270_clone {
     void* unk00;  // 00
     unsigned char _pad_8[0x120];
-    unsigned char unk128[0x10];         // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x10];         // 138  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    unsigned char baseRotation[0x10];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFaceGenNiNode)
+    unsigned char baseRotationRest[0x10];         // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int baseRotationEnd;                         // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
     char* animData;                       // 150  src: GUESS (medium)
-    unsigned int unk158;                // 158
-    int unk15C;                         // 15C
-    unsigned short unk160;              // 160
+    unsigned int lastTime;                // 158  src: GUESS (low) (field of BSFaceGenNiNode)
+    int refHandle;                         // 15C  src: GUESS (low) (field of BSFaceGenNiNode)
+    unsigned short morphFlags;              // 160  src: GUESS (medium)
     unsigned char _pad_162[0x6];
 };
 static_assert(sizeof(Struct_140439270_clone) == 0x168, "Struct_140439270_clone layout");
@@ -295,14 +295,14 @@ BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high)
     if (clone) {
         NiNode_Ctor((Node*)clone, 0);  // src: GUESS (low)
         clone->unk00 = BSFaceGenNiNode_vftable;
-        _mm_storeu_ps((float*)&clone->unk128, _mm_loadu_ps((float*)NiMatrix3_IDENTITY));
-        _mm_storeu_ps((float*)&clone->unk138, _mm_loadu_ps((float*)g_Sun_Update_float));
-        clone->unk148 = g_Sun_Update_float_2;
+        _mm_storeu_ps((float*)&clone->baseRotation, _mm_loadu_ps((float*)NiMatrix3_IDENTITY));
+        _mm_storeu_ps((float*)&clone->baseRotationRest, _mm_loadu_ps((float*)g_Sun_Update_float));
+        clone->baseRotationEnd = g_Sun_Update_float_2;
         clone->animData = 0;
-        clone->unk158 = 0xBF800000u;
-        clone->unk15C = BSUntypedPointerHandle_16_10_hNull;
+        clone->lastTime = 0xBF800000u;
+        clone->refHandle = BSUntypedPointerHandle_16_10_hNull;
         unsigned short flags160Value = bFacegenDisableMorphs_General ? 0x8C : 0xC;  // src: GUESS (low)
-        clone->unk160 = flags160Value;
+        clone->morphFlags = flags160Value;
     } else {
         clone = 0;
     }
@@ -314,14 +314,14 @@ BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high)
             if (newAnimData)
                 _InterlockedIncrement((volatile long*)&newAnimData->_refCount);
             clone->animData = (char*)newAnimData;
-            if (oldAnimData && _InterlockedExchangeAdd((volatile long*)&oldAnimData->unk08, -1) == 1)
+            if (oldAnimData && _InterlockedExchangeAdd((volatile long*)&oldAnimData->_refCount, -1) == 1)
                 ((NiRefObject*)oldAnimData)->DeleteThis();
         }
-        _mm_storeu_ps((float*)&clone->unk128, _mm_loadu_ps((float*)(&this->baseRotation)));
-        _mm_storeu_ps((float*)&clone->unk138, _mm_loadu_ps((float*)((char*)this + 0x138)));
-        clone->unk148 = *(int*)((char*)this + 0x148);
-        clone->unk160 = this->flags_160;
-        clone->unk158 = *(int*)&this->lastTime;
+        _mm_storeu_ps((float*)&clone->baseRotation, _mm_loadu_ps((float*)(&this->baseRotation)));
+        _mm_storeu_ps((float*)&clone->baseRotationRest, _mm_loadu_ps((float*)((char*)this + 0x138)));
+        clone->baseRotationEnd = *(int*)((char*)this + 0x148);
+        clone->morphFlags = this->flags_160;
+        clone->lastTime = *(int*)&this->lastTime;
     }
     this->ProcessClone((__int64)(cloning));
     return (BSFaceGenNiNode*)clone;  // src: GUESS (low)

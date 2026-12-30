@@ -26,8 +26,8 @@ struct Struct_1410b7670_v2 {
     unsigned char _pad_74[0xC];
     float unk80;  // 80
     unsigned char _pad_84[0x10];
-    float unk94;                        // 94
-    float unk98;                        // 98
+    float minAngle;                        // 94  src: GUESS (low)
+    float maxAngle;                        // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b7670_v2) == 0x9C, "Struct_1410b7670_v2 layout");
 }
@@ -42,8 +42,8 @@ struct Struct_1410b7670_v6 {
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x14];          // 80  src: SHAPE (embedded object: address only)
-    float unk94;                        // 94
-    float unk98;                        // 98
+    float minAngle;                        // 94  src: GUESS (low)
+    float maxAngle;                        // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b7670_v6) == 0x9C, "Struct_1410b7670_v6 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1410b7670_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b7670_v8 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b7670_v8) == 0xA, "Struct_1410b7670_v8 layout");
 }
@@ -81,7 +81,7 @@ extern "C" void sub_1410b7670(hkHingeLimitsConstraintCinfo* self /* src: GUESS (
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = t->heap;
         Struct_1410b7670_v8* memory = (Struct_1410b7670_v8*)heap->blockAlloc(0xB0);
-        memory->unk08 = 0xB0;
+        memory->memSize = 0xB0;
         hingeLimitsData = (Struct_1410b7670_v2*)hkpHingeLimitsData_ctor(memory);
     }
     _mm_storeu_ps((float*)&hingeLimitsData->unk30, _mm_loadu_ps((float*)&unk08->unk30));
@@ -90,7 +90,7 @@ extern "C" void sub_1410b7670(hkHingeLimitsConstraintCinfo* self /* src: GUESS (
     _mm_storeu_ps((float*)&hingeLimitsData->unk60, _mm_loadu_ps((float*)&unk08->unk60));
     _mm_storeu_ps((float*)&hingeLimitsData->unk70, _mm_loadu_ps((float*)&unk08->unk70));
     _mm_storeu_ps((float*)&hingeLimitsData->unk80, _mm_loadu_ps((float*)&unk08->unk80));
-    hingeLimitsData->unk94 = unk08->unk94;
-    hingeLimitsData->unk98 = unk08->unk98;
+    hingeLimitsData->minAngle = unk08->minAngle;
+    hingeLimitsData->maxAngle = unk08->maxAngle;
     hkConstraintCinfo_CloneData(self, hingeLimitsData, cloneOpts);
 }

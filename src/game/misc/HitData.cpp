@@ -92,7 +92,7 @@ namespace {
 // Struct_1407f1040_bodyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f1040_bodyObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f1040_bodyObj) == 0x28, "Struct_1407f1040_bodyObj layout");
 }
@@ -112,8 +112,8 @@ struct Struct_1407f1040_pickRec {
     unsigned char _pad_0[0x10];
     unsigned short unk10;  // 10
     unsigned char _pad_12[0xE];
-    unsigned char unk20[0x8];  // +20
-    void* unk28;  // 28
+    unsigned char results[0x8];  // +20  src: GUESS (medium)
+    void* firstResult;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f1040_pickRec) == 0x30, "Struct_1407f1040_pickRec layout");
 }
@@ -141,9 +141,9 @@ namespace {
 // Struct_1407f1040_pickedRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f1040_pickedRec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int hitX;                 // 08  src: GUESS (low)
+    unsigned int hitY;                 // 0C  src: GUESS (low)
+    unsigned int hitZ;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407f1040_pickedRec) == 0x18, "Struct_1407f1040_pickedRec layout");
@@ -165,8 +165,8 @@ namespace {
 // Struct_1407f1040_shooterNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f1040_shooterNode {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
+    float shooterCenterX;                        // E4  src: GUESS (medium)
+    float shooterCenterY;                        // E8  src: GUESS (medium)
     float shooterCenterZ;                        // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f1040_shooterNode) == 0xF0, "Struct_1407f1040_shooterNode layout");
@@ -943,7 +943,7 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
         {
             float hitCenterX = hitNode->worldBound.center.x, hitCenterY = hitNode->worldBound.center.y, hitCenterZ = hitNode->worldBound.center.z;  // src: GUESS (medium)
             Struct_1407f1040_shooterNode* shooterNode = (Struct_1407f1040_shooterNode*)Node(shooterRef);  // src: GUESS (medium)
-            float shooterCenterX = shooterNode->unkE4, shooterCenterY = shooterNode->unkE8, shooterCenterZ = shooterNode->shooterCenterZ;  // src: GUESS (medium)
+            float shooterCenterX = shooterNode->shooterCenterX, shooterCenterY = shooterNode->shooterCenterY, shooterCenterZ = shooterNode->shooterCenterZ;  // src: GUESS (medium)
             bool hitFound = false;  // src: GUESS (medium)
             if (shooterRef == TESObjectREFR_pPlayerRefr) {
                 float rayOrigin[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
@@ -961,12 +961,12 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
                     pickDir[2] = rayHit->worldBound.center.z - rayOrigin[2];
                     NiPoint3_Unitize(pickDir);
                     if (sub_140fcd130(pickRec, rayOrigin, pickDir, 256.0f, rayHit, 0)) {
-                        NiPick_Results_FindClosest((char*)&((Struct_1407f1040_pickRec*)pickRec)->unk20[0]);
-                        Struct_1407f1040_pickedRec* pickedRec = (Struct_1407f1040_pickedRec*)*(char**)((Struct_1407f1040_pickRec*)pickRec)->unk28;  // src: GUESS (medium)
+                        NiPick_Results_FindClosest((char*)&((Struct_1407f1040_pickRec*)pickRec)->results[0]);
+                        Struct_1407f1040_pickedRec* pickedRec = (Struct_1407f1040_pickedRec*)*(char**)((Struct_1407f1040_pickRec*)pickRec)->firstResult;  // src: GUESS (medium)
                         if (pickedRec) {
-                            *(unsigned*)&this->hitPosition.x = pickedRec->unk08;
-                            *(unsigned int*)&this->hitPosition.y = pickedRec->unk0C;
-                            *(unsigned int*)&this->hitPosition.z = pickedRec->unk10;
+                            *(unsigned*)&this->hitPosition.x = pickedRec->hitX;
+                            *(unsigned int*)&this->hitPosition.y = pickedRec->hitY;
+                            *(unsigned int*)&this->hitPosition.z = pickedRec->hitZ;
                             hitFound = true;
                         }
                     } else {
@@ -1006,7 +1006,7 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
             bhkRefObject* hitBody = AnimationUtils_GetClosestBody(Node((char*)hitRef), rayVec, 0);  // src: GUESS (medium)
             if (!hitBody) goto L51;
             Struct_1407f1040_bodyObj* bodyObj = (Struct_1407f1040_bodyObj*)*(char**)&hitBody->referencedObject;  // src: GUESS (medium)
-            NiAVObject* collObj = TESHavokUtilities_FindCollidableObject(bodyObj ? (char*)&bodyObj->unk20 : 0);  // src: GUESS (medium)
+            NiAVObject* collObj = TESHavokUtilities_FindCollidableObject(bodyObj ? (char*)&bodyObj->collidable : 0);  // src: GUESS (medium)
             if (collObj) {
                 NiNode* asNode = collObj->AsNode();  // src: GUESS (medium)
                 NiNode* partKey = (NiNode*)(asNode ? ((char*)asNode) : (char*)collObj->parent);  // src: GUESS (low)

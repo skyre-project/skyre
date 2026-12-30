@@ -8,7 +8,7 @@ namespace {
 // Struct_140577260_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577260_e {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140577260_e) == 0x18, "Struct_140577260_e layout");
 }
@@ -17,16 +17,16 @@ namespace {
 // Struct_140577260_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140577260_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned char removedLock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* removedEntries;                        // 20  src: GUESS (low)
+    unsigned int removedCapacity;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned int unk30;  // 30
+    unsigned int removedCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* entries;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int entryCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140577260_self) == 0x58, "Struct_140577260_self layout");
@@ -56,13 +56,13 @@ struct AllocFn {
 
 extern "C" void sub_140577260(Struct_140577260_self* self, const char* name) {
     LockGuard g;
-    g.l = (char*)&self->unk38;
-    BSReadWriteLock_LockForWrite((volatile unsigned long*)&self->unk38);
+    g.l = (char*)&self->lock;
+    BSReadWriteLock_LockForWrite((volatile unsigned long*)&self->lock);
     unsigned idx = 0;
-    if (self->unk50) {
+    if (self->entryCount) {
         for (;;) {
-            Struct_140577260_e* e = (Struct_140577260_e*)((char**)self->unk40)[idx];
-            void* raw = e->unk10;
+            Struct_140577260_e* e = (Struct_140577260_e*)((char**)self->entries)[idx];
+            void* raw = e->name;
             const char* nm = raw ? (const char*)raw : str_Empty_19;
             bool match;
             if (name)
@@ -70,29 +70,29 @@ extern "C" void sub_140577260(Struct_140577260_self* self, const char* name) {
             else
                 match = raw == 0;
             if (match) {
-                BSReadWriteLock_LockForWrite((volatile unsigned long*)&self->unk18);
-                char* data = (char*)self->unk40;
+                BSReadWriteLock_LockForWrite((volatile unsigned long*)&self->removedLock);
+                char* data = (char*)self->entries;
                 AllocFn f;
                 f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                f.p = &self->unk20;
-                unsigned r = BSTArrayBase_AddUninitialized(&self->unk30, (IAllocatorFunctor*)&f,
-                                                           self->unk28, 8);
+                f.p = &self->removedEntries;
+                unsigned r = BSTArrayBase_AddUninitialized(&self->removedCount, (IAllocatorFunctor*)&f,
+                                                           self->removedCapacity, 8);
                 if (r != 0xFFFFFFFFu)
-                    ((void**)self->unk20)[r] = ((void**)data)[idx];
-                unsigned n = self->unk50;
+                    ((void**)self->removedEntries)[r] = ((void**)data)[idx];
+                unsigned n = self->entryCount;
                 if (n == 1) {
-                    if (self->unk40)
-                        self->unk50 = 0;
+                    if (self->entries)
+                        self->entryCount = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&self->unk50, (char*)self->unk40, idx, (int)idx + 1,
+                    BSTArrayBase_MoveItems(&self->entryCount, (char*)self->entries, idx, (int)idx + 1,
                                            (int)n - (int)idx - 1, 8);
-                    --*(int*)&self->unk50;
+                    --*(int*)&self->entryCount;
                 }
-                BSReadWriteLock_UnlockForWrite((char*)&self->unk18);
+                BSReadWriteLock_UnlockForWrite((char*)&self->removedLock);
                 return;
             }
             idx = idx + 1;
-            if (idx >= self->unk50)
+            if (idx >= self->entryCount)
                 break;
         }
     }

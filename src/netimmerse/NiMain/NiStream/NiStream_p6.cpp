@@ -12,8 +12,8 @@ namespace {
 // Struct_140ee8320_workerRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee8320_workerRec {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int processor;                 // 0C  src: GUESS (low)
+    unsigned int affinityMask;                 // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee8320_workerRec) == 0x14, "Struct_140ee8320_workerRec layout");
 }
@@ -81,8 +81,8 @@ unsigned int NiStream::InitBackgroundLoadThread() {
     params[0] = 4;
     params[1] = 0xc;
     if (SetThreadAffinityFromConfig((NiThread*)workerRec, params)) {
-        workerRec->unk10 = params[1];
-        workerRec->unk0C = params[0];
+        workerRec->affinityMask = params[1];
+        workerRec->processor = params[0];
     }
     {
         char* namePtr = (char*)&self->unk108;  // src: GUESS (medium)

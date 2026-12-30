@@ -33,20 +33,20 @@ namespace {
 // Struct_140838340_apCombatController: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140838340_apCombatController {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (low) (field of CombatController)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    char* unkD0;                        // D0
-    char* unkD8;                        // D8
+    char* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
+    char* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_140838340_apCombatController) == 0xE0, "Struct_140838340_apCombatController layout");
 }
 namespace {
 // Struct_140838340_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140838340_node {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int storageOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -56,12 +56,12 @@ namespace {
 // Struct_140838340_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140838340_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* bucketHead;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* storage;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140838340_table) == 0x38, "Struct_140838340_table layout");
 }
@@ -159,15 +159,15 @@ bool CombatMagicCasterScript::CheckShouldEquip(CombatInventoryItemMagicT* apComb
         char* bucketHead = (char*)table->bucketHead;  // src: GUESS (medium)
         bool found = false;  // src: GUESS (high) (lookup hit flag)
         if (bucketHead) {
-            node = (Struct_140838340_node*)(bucketHead + 0x18 * (hashKey & (unsigned)(table->unk0C - 1)));
+            node = (Struct_140838340_node*)(bucketHead + 0x18 * (hashKey & (unsigned)(table->mapCapacity - 1)));
             while (node->next != nullptr) {
-                if ((char*)node->unk00 == MagicScriptRestrictionTimerKey) {
-                    thresholds = (float*)((char*)table->unk30 + node->unk08);
+                if ((char*)node->key == MagicScriptRestrictionTimerKey) {
+                    thresholds = (float*)((char*)table->storage + node->storageOffset);
                     found = true;
                     break;
                 }
                 node = (Struct_140838340_node*)node->next;
-                if ((char*)node == (char*)table->unk18) break;
+                if ((char*)node == (char*)table->sentinel) break;
             }
         }
         if (!found) {
@@ -179,19 +179,19 @@ bool CombatMagicCasterScript::CheckShouldEquip(CombatInventoryItemMagicT* apComb
             Actor* selected;  // src: GUESS (medium) (handle pointer chosen below) [retyped selected -> Actor: GUESS (confidence: medium), read off the code]
             unsigned selectedId;  // src: GUESS (medium) (handle id chosen below)
             if (!(*(unsigned (**)(char*))(*(char**)ownerRef + 0x2B8))(ownerRef)) {
-                if (((Struct_140838340_apCombatController*)apCombatController)->unkC8) {
-                    selected = (Actor*)((Struct_140838340_apCombatController*)apCombatController)->unkD0;
+                if (((Struct_140838340_apCombatController*)apCombatController)->cacheCount) {
+                    selected = (Actor*)((Struct_140838340_apCombatController*)apCombatController)->cachedAttacker;
                     selectedId = 0;
                 } else {
                     selectedId = apCombatController->itemSlot.unk08;
                     selected = 0;
                 }
             } else {
-                if (((Struct_140838340_apCombatController*)apCombatController)->unkC8) {
-                    selected = (Actor*)((Struct_140838340_apCombatController*)apCombatController)->unkD8;
+                if (((Struct_140838340_apCombatController*)apCombatController)->cacheCount) {
+                    selected = (Actor*)((Struct_140838340_apCombatController*)apCombatController)->cachedTarget;
                     selectedId = 0;
                 } else {
-                    selectedId = ((Struct_140838340_apCombatController*)apCombatController)->unk2C;
+                    selectedId = ((Struct_140838340_apCombatController*)apCombatController)->targetHandle;
                     selected = 0;
                 }
             }

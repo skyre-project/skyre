@@ -11,12 +11,12 @@ namespace {
 struct Struct_140e378a0_self {
     int state;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long fontList;           // 08  src: GUESS (low)
+    unsigned long long heap;           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* fontHandle;                        // 30  src: GUESS (medium)
     unsigned int tint;                 // 38  src: GUESS (medium)
     unsigned short packed;               // 3C  src: GUESS (medium)
     unsigned short unk3E;               // 3E
@@ -24,7 +24,7 @@ struct Struct_140e378a0_self {
     unsigned char _pad_41[0x1];
     unsigned short flagWord;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char paragraphFormat[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e378a0_self) == 0x50, "Struct_140e378a0_self layout");
 }
@@ -63,7 +63,7 @@ struct Rec {
 }  // namespace
 extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium) */) {
     Loc loc;  // src: GUESS (medium)
-    unsigned long long srcHandle = self->unk10;  // src: GUESS (medium)
+    unsigned long long srcHandle = self->heap;  // src: GUESS (medium)
     loc.state = 1;
     GFxValue_ctor_fcc30(loc.handleA, (GMemoryHeap*)srcHandle);
     GFxValue_ctor_fcc30(loc.handleB, (GMemoryHeap*)srcHandle);
@@ -74,8 +74,8 @@ extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium)
     loc.ptrPair[1] = 0;
     loc.flagWord = 0;
     self->state = loc.state;
-    GString_assign_fd1f0(&self->unk08, loc.handleA);
-    self->unk10 = loc.handleA[1];
+    GString_assign_fd1f0(&self->fontList, loc.handleA);
+    self->heap = loc.handleA[1];
     GString_assign_fd1f0(&self->unk18, loc.handleB);
     self->unk20 = loc.handleB[1];
     // Take a reference on the new object before releasing the old one.
@@ -87,10 +87,10 @@ extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium)
     int* refObj = (int*)loc.ptrPair[1];  // src: GUESS (low)
     if (refObj)
         ++*refObj;
-    if (self->unk30)
-        GFxFontHandle_Release(self->unk30);
+    if (self->fontHandle)
+        GFxFontHandle_Release(self->fontHandle);
     refObj = (int*)loc.ptrPair[1];
-    self->unk30 = refObj;
+    self->fontHandle = refObj;
     self->tint = loc.tint;
     self->packed = loc.packed;
     self->unk3E = (unsigned int)loc.packed >> 16;
@@ -110,6 +110,6 @@ extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium)
     rec.ptrA = 0;
     rec.ptrB = 0;
     rec.count = 0;
-    GFxTextParagraphFormat_assign(&self->unk48, &rec);
+    GFxTextParagraphFormat_assign(&self->paragraphFormat, &rec);
     GFxTextParagraphFormat_FreeTabStops(&rec);
 }

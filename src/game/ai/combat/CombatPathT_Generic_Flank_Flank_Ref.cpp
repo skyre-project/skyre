@@ -33,7 +33,7 @@ namespace {
 // Struct_140894dc0_ref60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894dc0_ref60 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894dc0_ref60) == 0xC, "Struct_140894dc0_ref60 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140894dc0_ref70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894dc0_ref70 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894dc0_ref70) == 0xC, "Struct_140894dc0_ref70 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140894dc0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894dc0_request {
     void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk118;                       // 118
     unsigned short unk120;              // 120
     unsigned char _pad_122[0x6];
@@ -89,7 +89,7 @@ struct Struct_140894dc0_request {
     void* targetLocationSearch;                       // 138  src: GUESS (medium)
     void* unk140;                       // 140
     void* unk148;                       // 148
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894dc0_request) == 0x158, "Struct_140894dc0_request layout");
 }
@@ -326,15 +326,15 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         // Each copied refcounted pointer gets its own reference for the new request.
         ref60 = (Struct_140894dc0_ref60*)*(char**)&this->targetLocationSearch;
         if (ref60)
-            _InterlockedIncrement((volatile long*)&ref60->unk08);
+            _InterlockedIncrement((volatile long*)&ref60->refCount);
         request->targetLocationSearch = ref60;
         request->unk140 = (void*)this->unk68;
         request->unk148 = (void*)this->unk70;
         ref70 = (Struct_140894dc0_ref70*)*(char**)&this->unk70;
         if (ref70)
-            _InterlockedIncrement((volatile long*)&ref70->unk08);
+            _InterlockedIncrement((volatile long*)&ref70->refCount);
         request->unk148 = ref70;
-        CombatPathingSearchPolicyFlank_ctor(&request->unk150, &this->searchPolicy);
+        CombatPathingSearchPolicyFlank_ctor(&request->searchPolicy, &this->searchPolicy);
     } else {
         request = 0;
     }
@@ -343,7 +343,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
     if ((char*)request == oldRequest)
         return (long long)this->request;
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!oldRequest)
         return (long long)request;

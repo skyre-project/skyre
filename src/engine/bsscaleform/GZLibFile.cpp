@@ -10,7 +10,7 @@ namespace {
 // Struct_141195ad0_owned: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141195ad0_owned {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char zStream[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141195ad0_owned) == 0x10, "Struct_141195ad0_owned layout");
 }
@@ -72,7 +72,7 @@ void GZLibFile::Destruct_141195ad0() {
             ((const Struct_141195ad0_vt*)*(void**)owned->unk00)->vf0E(owned->unk00, liveCount - owned->unk10, 0);
             owned = self->unk10;  // re-read in case the release changed it
         }
-        inflateEnd(((Struct_141195ad0_owned*)owned)->unk08);
+        inflateEnd(((Struct_141195ad0_owned*)owned)->zStream);
         Struct_141195ad0* current = self->unk10;  // src: GUESS (low)
         if (current) {
             if (current->unk00)

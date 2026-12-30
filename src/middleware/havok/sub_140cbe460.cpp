@@ -16,7 +16,7 @@ namespace {
 // Struct_140cbe460_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cbe460_data_el {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24
+    unsigned char memberCapacityAndFlags[0x4];  // 24  src: GUESS (medium)
 };
 }
 
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140cbe460_DAT_1420bce08) == 0x28, "Struct_140cbe460_
 namespace {
 // Struct_140cbe460_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbe460_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* destWorld;                        // 00  src: GUESS (medium)
+    void* sourceWorld;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbe460_a1) == 0x10, "Struct_140cbe460_a1 layout");
 }
@@ -42,9 +42,9 @@ namespace {
 // Struct_140cbe460_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbe460_slot {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned long long members;           // 18  src: GUESS (medium)
+    unsigned int memberCount;                 // 20  src: GUESS (medium)
+    unsigned int memberCapacityAndFlags;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbe460_slot) == 0x28, "Struct_140cbe460_slot layout");
 }
@@ -89,7 +89,7 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
     *(int*)&cinfoHandle = 0;
     void* cur = rootClass;
 
-    void* c0 = classPair->unk00;
+    void* c0 = classPair->destWorld;
     void* res = (*(void* (**)(void*, void*))(*(char**)c0 + 0x48))(c0, rootClass);
     if (res) {
         return (hkDataClassImpl*)res;
@@ -103,11 +103,11 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
 
     if (rootClass) {
         do {
-            void* c0_loop = classPair->unk00;
+            void* c0_loop = classPair->destWorld;
             if ((*(void* (**)(void*, void*))(*(char**)c0_loop + 0x48))(c0_loop, cur)) {
                 break;
             }
-            void* c1_loop = classPair->unk08;
+            void* c1_loop = classPair->sourceWorld;
             char* childCls = (*(char* (**)(void*, void*))(*(char**)c1_loop + 0x48))(c1_loop, cur);
             hkDataClass_ctor((char*)&cinfoHandle, childCls);
 
@@ -119,9 +119,9 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
             char* base = arr.data;
             Struct_140cbe460_slot* slot = (Struct_140cbe460_slot*)&((Struct_140cbe460_a1_el*)base)[sz];
             if (slot) {
-                slot->unk18 = 0;
-                slot->unk20 = 0;
-                slot->unk24 = 0x80000000u;
+                slot->members = 0;
+                slot->memberCount = 0;
+                slot->memberCapacityAndFlags = 0x80000000u;
                 sz = arr.size;
                 base = arr.data;
             }
@@ -151,14 +151,14 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
     if (idx >= 0) {
         ptrdiff_t off = 0x28LL * idx;
         do {
-            void* c0_step = classPair->unk00;
+            void* c0_step = classPair->destWorld;
             (*(void (**)(void*, char*))(*(char**)c0_step + 0x18))(c0_step, arr.data + off);
             off -= 0x28;
             --idx;
         } while (idx >= 0);
     }
 
-    void* c1 = classPair->unk08;
+    void* c1 = classPair->sourceWorld;
     void** elemArr = (void**)(*(void* (**)(void*, void*))(*(char**)c1 + 0x48))(c1, rootClass);
     int count = (*(int (**)(void*))((char*)*elemArr + 0x48))(elemArr);
     for (int i = 0; i < count; count = (*(int (**)(void*))((char*)*elemArr + 0x48))(elemArr)) {
@@ -177,12 +177,12 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
         ++i;
     }
 
-    void* c0_end = classPair->unk00;
+    void* c0_end = classPair->destWorld;
     void* finalRes = (*(void* (**)(void*, void*))(*(char**)c0_end + 0x48))(c0_end, rootClass);
 
     ptrdiff_t k = arr.size - 1;
     if (k >= 0) {
-        int* pCap = (int*)&((Struct_140cbe460_data_el*)arr.data)[k].unk24[0];
+        int* pCap = (int*)&((Struct_140cbe460_data_el*)arr.data)[k].memberCapacityAndFlags[0];
         do {
             int c = *pCap;
             pCap[-1] = 0;

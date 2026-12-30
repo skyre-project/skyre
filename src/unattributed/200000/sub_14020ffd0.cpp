@@ -13,7 +13,7 @@ namespace {
 // Struct_14020ffd0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ffd0_parent {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int keyCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020ffd0_parent) == 0x400, "Struct_14020ffd0_parent layout");
 }
@@ -46,9 +46,9 @@ struct Struct_14020ffd0_path_a_e0 {
 static_assert(sizeof(Struct_14020ffd0_path_a_e0) == 0x10, "Struct_14020ffd0_path_a_e0 layout");
 // Struct_14020ffd0_path_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14020ffd0_path_a {
-    Struct_14020ffd0_path_a_e0 unk00[1];  // 00
+    Struct_14020ffd0_path_a_e0 nodes[1];  // 00  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned int unk40[1];  // 40
+    unsigned int indices[1];  // 40  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_14020ffd0_node_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14020ffd0_node_a {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0[1];  // 1F0
+    long long children[1];  // 1F0  src: GUESS (medium)
 };
 }
 
@@ -64,7 +64,7 @@ namespace {
 // Struct_14020ffd0_parent_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14020ffd0_parent_a {
     unsigned char _pad_0[0x1F0];
-    void* unk1F0[1];  // 1F0
+    void* children[1];  // 1F0  src: GUESS (medium)
 };
 }
 
@@ -84,13 +84,13 @@ extern "C" char sub_14020ffd0(DirTreeNode* tree /* src: GUESS (medium) */, char*
         unsigned cont;  // src: GUESS (medium)
         long long newInner;  // src: GUESS (medium)
         for (;;) {
-            Struct_14020ffd0_node* node = (Struct_14020ffd0_node*)*(char**)&((Struct_14020ffd0_path_a*)path)->unk00[lvl].unk00;  // src: GUESS (medium)
-            unsigned long long slot = *(unsigned*)&((Struct_14020ffd0_path_a*)path)->unk40[lvl];  // src: GUESS (medium)
+            Struct_14020ffd0_node* node = (Struct_14020ffd0_node*)*(char**)&((Struct_14020ffd0_path_a*)path)->nodes[lvl].unk00;  // src: GUESS (medium)
+            unsigned long long slot = *(unsigned*)&((Struct_14020ffd0_path_a*)path)->indices[lvl];  // src: GUESS (medium)
             unsigned count = node->count;  // src: GUESS (medium)
             if (count < 0x3e) {
-                ShiftSlotRunUpByOne(*(char**)&((Struct_14020ffd0_path_a*)path)->unk00[lvl].unk00, slot, count);
+                ShiftSlotRunUpByOne(*(char**)&((Struct_14020ffd0_path_a*)path)->nodes[lvl].unk00, slot, count);
                 ((unsigned long long*)node)[slot] = sepKey;
-                ((Struct_14020ffd0_node_a*)node)->unk1F0[(unsigned)(slot + 1)] = sepAux;
+                ((Struct_14020ffd0_node_a*)node)->children[(unsigned)(slot + 1)] = sepAux;
                 node->count = count + 1;
             l5:
                 needRoot = 0;
@@ -99,12 +99,12 @@ extern "C" char sub_14020ffd0(DirTreeNode* tree /* src: GUESS (medium) */, char*
                 goto l7;
             }
             if (lvl) {
-                char* parent = *(char**)&((Struct_14020ffd0_path_a*)path)->unk00[(lvl - 1)].unk00;  // src: GUESS (medium)
-                int pidx = *(int*)&((Struct_14020ffd0_path_a*)path)->unk40[(lvl - 1)];  // src: GUESS (medium)
+                char* parent = *(char**)&((Struct_14020ffd0_path_a*)path)->nodes[(lvl - 1)].unk00;  // src: GUESS (medium)
+                int pidx = *(int*)&((Struct_14020ffd0_path_a*)path)->indices[(lvl - 1)];  // src: GUESS (medium)
                 unsigned long long sibIdx = (unsigned)(pidx + 1);  // src: GUESS (medium)
-                if (((unsigned)sibIdx <= ((Struct_14020ffd0_parent*)parent)->unk3FC &&
-                     BTree_InsertIntoRightSibling(*(char**)&((Struct_14020ffd0_parent_a*)parent)->unk1F0[sibIdx], (char*)node, &sepKey, sepAux, slot, parent, pidx)) ||
-                    (pidx && BTreeNode_RotateIntoLeftSibling(*(char**)&((Struct_14020ffd0_parent_a*)parent)->unk1F0[(unsigned)(pidx - 1)], (char*)node, &sepKey, sepAux, slot, parent, pidx))) {
+                if (((unsigned)sibIdx <= ((Struct_14020ffd0_parent*)parent)->keyCount &&
+                     BTree_InsertIntoRightSibling(*(char**)&((Struct_14020ffd0_parent_a*)parent)->children[sibIdx], (char*)node, &sepKey, sepAux, slot, parent, pidx)) ||
+                    (pidx && BTreeNode_RotateIntoLeftSibling(*(char**)&((Struct_14020ffd0_parent_a*)parent)->children[(unsigned)(pidx - 1)], (char*)node, &sepKey, sepAux, slot, parent, pidx))) {
                     goto l5;
                 }
                 curTree = tree;

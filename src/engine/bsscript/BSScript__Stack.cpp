@@ -92,31 +92,31 @@ static_assert(sizeof(Struct_14149e2a0_sharedObj_unk00) == 0xC, "Struct_14149e2a0
 namespace {
 // Struct_14149e2a0_sharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149e2a0_sharedObj {
-    Struct_14149e2a0_sharedObj_unk00* unk00;  // 00
+    Struct_14149e2a0_sharedObj_unk00* refCounted;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149e2a0_sharedObj) == 0x8, "Struct_14149e2a0_sharedObj layout");
 }
 namespace {
 // Struct_14149e2a0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149e2a0_record {
-    int unk00;  // 00
+    int _refCount;  // 00  src: GUESS (low) (field of BSScript__Stack)
     unsigned char _pad_4[0x4];
     void* policy;                       // 08  // src: FO4_PDB (confidence: medium) (BSScript::Stack::rkPolicy)
     void* profilePolicy;                // 10  // src: FO4_PDB (confidence: medium) (BSScript::Stack::pProfilePolicy)
-    int unk18;                          // 18
+    int pages;                          // 18  src: GUESS (low) (field of BSScript__Stack)
     unsigned char _pad_1C[0x34];
-    unsigned char unk50[0x8];           // 50
-    int unk58;                          // 58
+    unsigned char pagesSize[0x8];           // 50  src: GUESS (low) (field of BSScript__Stack)
+    int frames;                          // 58  src: GUESS (low) (field of BSScript__Stack)
     unsigned char _pad_5C[0x4];
-    long long unk60;                    // 60
-    long long unk68;                    // 68
-    long long unk70;                    // 70
+    long long top;                    // 60  src: GUESS (low) (field of BSScript__Stack)
+    long long state;                    // 68  src: GUESS (low) (field of BSScript__Stack)
+    long long returnValue;                    // 70  src: GUESS (low) (field of BSScript__Stack)
     long long unk78;                    // 78
     int stackID;                        // 80  // src: FO4_PDB (confidence: medium) (BSScript::Stack::uiStackID)
     int valB;                          // 84  src: GUESS (low)
-    long long unk88;                    // 88
-    void* unk90;                        // 90
-    long long unk98;                    // 98
+    long long owningTasklet;                    // 88  src: GUESS (low) (field of BSScript__Stack)
+    void* callback;                        // 90  src: GUESS (low) (field of BSScript__Stack)
+    long long nextStack;                    // 98  src: GUESS (low) (field of BSScript__Stack)
 };
 static_assert(sizeof(Struct_14149e2a0_record) == 0xA0, "Struct_14149e2a0_record layout");
 }
@@ -240,7 +240,7 @@ namespace {
 // Struct_14149f110_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149f110_buf {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149f110_buf) == 0x18, "Struct_14149f110_buf layout");
 }
@@ -259,7 +259,7 @@ namespace {
 // Struct_14149f110_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149f110_head {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int stackId;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14149f110_head) == 0x88, "Struct_14149f110_head layout");
@@ -270,19 +270,19 @@ struct Struct_14149f110_stack {
     unsigned char _pad_0[0x58];
     unsigned int count;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
-    void* unk60;                        // 60
-    unsigned char unk68;                // 68
+    void* top;                        // 60  src: GUESS (low) (field of BSScript__Stack)
+    unsigned char state;                // 68  src: GUESS (low) (field of BSScript__Stack)
     unsigned char _pad_69[0x3];
-    unsigned char unk6C;  // 6C
+    unsigned char freezeState;  // 6C  src: GUESS (low) (field of BSScript__Stack)
     unsigned char _pad_6D[0x3];
-    unsigned int unk70;  // 70
+    unsigned int savedVariable;  // 70  src: GUESS (low)
     unsigned char _pad_74[0xC];
-    unsigned int unk80;                 // 80
-    unsigned char unk84;                // 84
+    unsigned int stackID;                 // 80  src: GUESS (low) (field of BSScript__Stack)
+    unsigned char stackType;                // 84  src: GUESS (low) (field of BSScript__Stack)
     unsigned char _pad_85[0x3];
-    void* unk88;                        // 88
-    unsigned char unk90[0x8];           // 90
-    void* unk98;                        // 98
+    void* owningTasklet;                        // 88  src: GUESS (low) (field of BSScript__Stack)
+    unsigned char callback[0x8];           // 90  src: GUESS (low) (field of BSScript__Stack)
+    void* nextStack;                        // 98  src: GUESS (low) (field of BSScript__Stack)
 };
 static_assert(sizeof(Struct_14149f110_stack) == 0xA0, "Struct_14149f110_stack layout");
 }
@@ -364,9 +364,9 @@ __forceinline bool WriteByte(char* s, unsigned char val) {
         if (BSStorage_PrepareStreamBuffer((Stream*)s, 1u))
             return false;
         char* buf = *(char**)(s + 0x10);
-        unsigned char* p = (unsigned char*)((Struct_14149f110_buf*)buf)->unk10;
+        unsigned char* p = (unsigned char*)((Struct_14149f110_buf*)buf)->writeCursor;
         *p = tmp;
-        *(unsigned char**)&((Struct_14149f110_buf*)buf)->unk10 = p + 1;
+        *(unsigned char**)&((Struct_14149f110_buf*)buf)->writeCursor = p + 1;
         return true;
     } else {
         typedef unsigned int(__fastcall * WriteFn)(char*, unsigned int, unsigned char*);
@@ -634,23 +634,23 @@ char* BSScript__Stack::Stack(BSScript__SimpleAllocMemoryPagePolicy* ptrA /* src:
     Struct_14149e2a0_sharedObj* sharedObj /* src: GUESS (medium) */ = (Struct_14149e2a0_sharedObj*)sharedObj__p;
     record->policy = ptrA;
     record->profilePolicy = ptrB;
-    record->unk00 = 0;
-    record->unk18 = 0x80000000;
-    BSTArrayBase_ctor(&record->unk50);  // src: GUESS (low)
-    record->unk58 = 0;
-    record->unk60 = 0;
-    record->unk68 = 0;
-    record->unk70 = 0;
-    *(int*)&record->unk70 = 0;
+    record->_refCount = 0;
+    record->pages = 0x80000000;
+    BSTArrayBase_ctor(&record->pagesSize);  // src: GUESS (low)
+    record->frames = 0;
+    record->top = 0;
+    record->state = 0;
+    record->returnValue = 0;
+    *(int*)&record->returnValue = 0;
     record->unk78 = 0;
     record->stackID = valA;
     record->valB = valB;
-    record->unk88 = 0;
-    record->unk90 = sharedObj->unk00;
+    record->owningTasklet = 0;
+    record->callback = sharedObj->refCounted;
     // addref the shared object's refcount (+8) when it is non-null
-    if (sharedObj->unk00)
-        _InterlockedIncrement((volatile long*)&sharedObj->unk00->unk08);
-    record->unk98 = 0;
+    if (sharedObj->refCounted)
+        _InterlockedIncrement((volatile long*)&sharedObj->refCounted->unk08);
+    record->nextStack = 0;
     return (char*)record;  // src: GUESS (low)
 }
 
@@ -962,36 +962,36 @@ bool BSScript__Stack::SaveStack(BSMemStorage* arkStorage /* name src: FO4_PDB */
     unsigned char b;
     bool isHeaderWritten;
 
-    b = stack->unk68;
+    b = stack->state;
     if (arkStorage->useStreamBuffer && arkStorage->streamBuffer) {
         if (BSStorage_PrepareStreamBuffer((Stream*)arkStorage, 1u))
             goto fail1;
         Struct_14149f110_buf* buf = (Struct_14149f110_buf*)*(char**)&arkStorage->streamBuffer;  // src: GUESS (medium)
-        *(*(unsigned char**)&buf->unk10)++ = b;
+        *(*(unsigned char**)&buf->writeCursor)++ = b;
     } else if (arkStorage->Write(1u, &b)) {
         goto fail1;
     }
 
-    b = stack->unk6C;
+    b = stack->freezeState;
     if (arkStorage->useStreamBuffer && arkStorage->streamBuffer) {
         if (BSStorage_PrepareStreamBuffer((Stream*)arkStorage, 1u))
             goto fail1;
         Struct_14149f110_buf* buf = (Struct_14149f110_buf*)*(char**)&arkStorage->streamBuffer;  // src: GUESS (medium)
-        *(*(unsigned char**)&buf->unk10)++ = b;
+        *(*(unsigned char**)&buf->writeCursor)++ = b;
     } else if (arkStorage->Write(1u, &b)) {
         goto fail1;
     }
 
-    if (BSScript_Variable_WriteVariable(&stack->unk70, arkStorage, (char*)akSaveLoadInterface)) {
+    if (BSScript_Variable_WriteVariable(&stack->savedVariable, arkStorage, (char*)akSaveLoadInterface)) {
         isHeaderWritten = true;
         goto after1;
     }
 fail1:
     isHeaderWritten = false;
 after1:
-    bool has98 = (stack->unk98 != nullptr);
+    bool has98 = (stack->nextStack != nullptr);
     unsigned char flags = has98 ? 1 : 0;
-    if (stack->unk88 != nullptr)
+    if (stack->owningTasklet != nullptr)
         flags |= 2;
 
     bool isFlagsWritten;
@@ -1003,16 +1003,16 @@ after1:
         if (BSStorage_PrepareStreamBuffer((Stream*)arkStorage, 1u))
             goto fail2;
         Struct_14149f110_buf* buf = (Struct_14149f110_buf*)*(char**)&arkStorage->streamBuffer;  // src: GUESS (medium)
-        *(*(unsigned char**)&buf->unk10)++ = b;
+        *(*(unsigned char**)&buf->writeCursor)++ = b;
     } else if (arkStorage->Write(1u, &b)) {
         goto fail2;
     }
 
-    b = stack->unk84;
+    b = stack->stackType;
     if (arkStorage->useStreamBuffer && arkStorage->streamBuffer) {
         if (!BSStorage_PrepareStreamBuffer((Stream*)arkStorage, 1u)) {
             Struct_14149f110_buf* buf = (Struct_14149f110_buf*)*(char**)&arkStorage->streamBuffer;  // src: GUESS (medium)
-            *(*(unsigned char**)&buf->unk10)++ = b;
+            *(*(unsigned char**)&buf->writeCursor)++ = b;
             isFlagsWritten = true;
             goto after2;
         }
@@ -1023,15 +1023,15 @@ after1:
 fail2:
     isFlagsWritten = false;
 after2:
-    Struct_14149f110_head* head = (Struct_14149f110_head*)stack->unk98;  // src: GUESS (medium)
+    Struct_14149f110_head* head = (Struct_14149f110_head*)stack->nextStack;  // src: GUESS (medium)
     if (head) {
-        if (!isFlagsWritten || BSStream_WriteUInt32((char*)arkStorage, head->unk80))
+        if (!isFlagsWritten || BSStream_WriteUInt32((char*)arkStorage, head->stackId))
             return false;
     } else if (!isFlagsWritten) {
         return false;
     }
 
-    if (!(*(bool(__fastcall**)(void*, char*, char*))(*(char**)akStackCallbackSaveInterface + 0x8))(akStackCallbackSaveInterface, (char*)arkStorage, (char*)&stack->unk90) ||
+    if (!(*(bool(__fastcall**)(void*, char*, char*))(*(char**)akStackCallbackSaveInterface + 0x8))(akStackCallbackSaveInterface, (char*)arkStorage, (char*)&stack->callback) ||
         BSStream_WriteUInt32((char*)arkStorage, stack->count)) {
         return false;
     }
@@ -1040,7 +1040,7 @@ after2:
     unsigned int count = stack->count;
     if (count) {
         ScrapPtrArray arr(count);
-        Struct_14149f110_cur* cur = (Struct_14149f110_cur*)stack->unk60;
+        Struct_14149f110_cur* cur = (Struct_14149f110_cur*)stack->top;
         unsigned int idx = stack->count - 1;
         char buffer[1024];
 
@@ -1057,7 +1057,7 @@ after2:
                         buffer,
                         0x400u,
                         "Internal stack frame count doesn't match actual frame count (internal count too small) in stack %u",
-                        stack->unk80);
+                        stack->stackID);
                     akVM->PostErrorToLogger_3(buffer, 2);
                     res = false;
                 }
@@ -1075,21 +1075,21 @@ after2:
                     buffer,
                     0x400u,
                     "Internal stack frame count doesn't match actual frame count (internal count too big) in stack %u",
-                    stack->unk80);
+                    stack->stackID);
                 akVM->PostErrorToLogger_3(buffer, 2);
                 res = false;
             }
         }
 
         for (unsigned int i = 0; i < arr.size && res; ++i) {
-            res = BSScript_StackFrame_SaveFrame(arr.data[i], arkStorage, (char*)akSaveLoadInterface, akVM, stack->unk80, i);
+            res = BSScript_StackFrame_SaveFrame(arr.data[i], arkStorage, (char*)akSaveLoadInterface, akVM, stack->stackID, i);
         }
 
         if (!res)
             return res;
     }
 
-    BSScript__Internal__CodeTasklet* obj = (BSScript__Internal__CodeTasklet*)stack->unk88;  // src: GUESS (low)
+    BSScript__Internal__CodeTasklet* obj = (BSScript__Internal__CodeTasklet*)stack->owningTasklet;  // src: GUESS (low)
     if (obj)
         return BSScript_Internal_CodeTasklet_SaveTasklet(obj, arkStorage);
     return res;

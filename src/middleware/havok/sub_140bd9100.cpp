@@ -7,14 +7,14 @@ struct Struct_140bd9100_a1 {
     unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x20];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char records[0x20];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkA0[0x20];          // A0  src: SHAPE (embedded object: address only)
     unsigned char unkC0[0x20];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x20];          // E0  src: SHAPE (embedded object: address only)
+    unsigned char namedRecords[0x20];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
     unsigned char unk120[0x20];         // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk140[0x20];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char largeItems[0x20];         // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char namedItems[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd9100_a1) == 0x168, "Struct_140bd9100_a1 layout");
 }
@@ -28,14 +28,14 @@ extern "C" void BSScrapArray_NamedRecord0x48_dtor(void* p);  // 140bd79d0
 extern "C" void BSScrapArray_Record0x28_dtor(Cont23* s);  // 140bd7d50
 extern "C" void BSScrapArray_NamedValue0x10_dtor(void* p);  // 140bd7c70
 extern "C" long long sub_140bd9100(Struct_140bd9100_a1* self /* src: GUESS (high) */) {
-    BSScrapArray_32_byte_named_items_dtor(&self->unk160);
-    BSScrapArray_160_byte_named_items_dtor(&self->unk140);
+    BSScrapArray_32_byte_named_items_dtor(&self->namedItems);
+    BSScrapArray_160_byte_named_items_dtor(&self->largeItems);
     BSTArray_dtor_d7bf0(&self->unk120);
     BSScrapArray_NamedValue0x10_dtor(&self->unk100);
-    BSScrapArray_NamedRecord0x48_dtor(&self->unkE0);
+    BSScrapArray_NamedRecord0x48_dtor(&self->namedRecords);
     BSScrapArray_16_byte_named_items_dtor(&self->unkC0);
     BSScrapArray_16_byte_named_items_dtor(&self->unkA0);
-    BSScrapArray_Record0x28_dtor((Cont23*)&self->unk80);
+    BSScrapArray_Record0x28_dtor((Cont23*)&self->records);
     BSScrapArray_NamedValue0x10_dtor(&self->unk60);
     BSScrapArray_16_byte_named_items_dtor(&self->unk40);
     BSScrapArray_16_byte_named_items_dtor(&self->unk20);

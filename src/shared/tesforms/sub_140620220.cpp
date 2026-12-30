@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140620220_srcBytes) == 0x18, "Struct_140620220_srcBy
 namespace {
 // Struct_140620220_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140620220_dst {
-    unsigned int unk00;                 // 00
+    unsigned int formId;                 // 00  src: GUESS (low)
     unsigned char unk04[0x8];           // 04
     unsigned char unk0C[0x8];           // 0C
     unsigned char unk14[0x8];           // 14
@@ -34,7 +34,7 @@ extern "C" unsigned int BGSNumericIDIndex_func(void*);  // 140632cc0
 extern "C" unsigned int sub_140620220(Struct_140620220_dst* record /* src: GUESS (medium) */, Struct_140620220* apReferenceLocationInitialData /* name src: FO4_PDB */) {
     Struct_140620220_dst* dst = record;  // src: GUESS (medium)
     Struct_140620220_srcBytes* srcBytes = (Struct_140620220_srcBytes*)apReferenceLocationInitialData;  // src: GUESS (medium)
-    dst->unk00 = BGSNumericIDIndex_func(apReferenceLocationInitialData);
+    dst->formId = BGSNumericIDIndex_func(apReferenceLocationInitialData);
     // clear the id-adjacent fields before copying payloads
     (*(unsigned long long*)&dst->unk04) = 0;
     (*(unsigned long long*)&dst->unk0C) = 0;

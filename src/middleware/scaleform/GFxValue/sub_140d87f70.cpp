@@ -10,7 +10,7 @@ namespace {
 // Struct_140d87f70_sVal: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d87f70_sVal {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d87f70_sVal) == 0x14, "Struct_140d87f70_sVal layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d87f70_keyStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d87f70_keyStr {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d87f70_keyStr) == 0x14, "Struct_140d87f70_keyStr layout");
 }
@@ -83,25 +83,25 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
             char* valPtr = buf2.data ? buf2.data : emptyStr;
             long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
             Struct_140d87f70_sVal* sVal = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
-            ++sVal->unk10;
+            ++sVal->refCount;
             val.str = (void**)sVal;
             val.type = 5;
-            ++sVal->unk10;
+            ++sVal->refCount;
 
             char* keyPtr = buf1.data ? buf1.data : emptyStr;
             flag = 0;
             mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
             Struct_140d87f70_sVal* sKey = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, keyPtr, buf1.size);
             keyStr = (Struct_140d87f70_keyStr*)sKey;
-            ++sKey->unk10;
+            ++sKey->refCount;
 
             (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
                 objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
-            if ((keyStr->unk10)-- == 1)
+            if ((keyStr->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)keyStr);
             GASValue_dtor((char*)&val);
-            if ((sVal->unk10)-- == 1)
+            if ((sVal->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)sVal);
 
             GStringBuffer_Clear((char*)&buf1);
@@ -123,10 +123,10 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
         char* valPtr = buf2.data ? buf2.data : emptyStr;
         long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
         Struct_140d87f70_sVal* sVal = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
-        ++sVal->unk10;
+        ++sVal->refCount;
         val.str = (void**)sVal;
         val.type = 5;
-        ++sVal->unk10;
+        ++sVal->refCount;
 
         flag = 0;
         if (buf1.data)
@@ -134,15 +134,15 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
         mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
         Struct_140d87f70_sVal* sKey = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, emptyStr, buf1.size);
         keyStr = (Struct_140d87f70_keyStr*)sKey;
-        ++sKey->unk10;
+        ++sKey->refCount;
 
         (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
             objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
-        if ((keyStr->unk10)-- == 1)
+        if ((keyStr->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)keyStr);
         GASValue_dtor((char*)&val);
-        if ((sVal->unk10)-- == 1)
+        if ((sVal->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)sVal);
     }
 

@@ -7,8 +7,8 @@ namespace {
 // Struct_140a79800_ins_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a79800_ins_ptr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
 };
@@ -56,12 +56,12 @@ extern "C" Elem40* sub_140a79800(Vec40* self /* src: GUESS (medium) */, Elem40* 
     Elem40* ins_ptr = new_vec + off;
     Elem40* ufirst = ins_ptr + 1;
 
-    ((Struct_140a79800_ins_ptr*)ins_ptr)->unk10 = 0;
-    ((Struct_140a79800_ins_ptr*)ins_ptr)->unk18 = 0;
+    ((Struct_140a79800_ins_ptr*)ins_ptr)->length = 0;
+    ((Struct_140a79800_ins_ptr*)ins_ptr)->capacity = 0;
     _mm_storeu_si128((__m128i*)ins_ptr, _mm_loadu_si128((const __m128i*)srcElem));
-    _mm_storeu_si128((__m128i*)&((Struct_140a79800_ins_ptr*)ins_ptr)->unk10, _mm_loadu_si128((const __m128i*)(&((Struct_140a79800_ins_ptr*)srcElem)->unk10)));
-    ((Struct_140a79800_ins_ptr*)srcElem)->unk10 = 0;
-    ((Struct_140a79800_ins_ptr*)srcElem)->unk18 = 0xF;
+    _mm_storeu_si128((__m128i*)&((Struct_140a79800_ins_ptr*)ins_ptr)->length, _mm_loadu_si128((const __m128i*)(&((Struct_140a79800_ins_ptr*)srcElem)->length)));
+    ((Struct_140a79800_ins_ptr*)srcElem)->length = 0;
+    ((Struct_140a79800_ins_ptr*)srcElem)->capacity = 0xF;
     *(char*)srcElem = 0;
     ((Struct_140a79800_ins_ptr*)ins_ptr)->unk20 = ((Struct_140a79800_ins_ptr*)srcElem)->unk20;
     ((Struct_140a79800_ins_ptr*)ins_ptr)->unk24 = ((Struct_140a79800_ins_ptr*)srcElem)->unk24;

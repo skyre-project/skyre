@@ -280,7 +280,7 @@ namespace {
 // Struct_1401bb980_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401bb980_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* cell;                        // 08  src: GUESS (medium)
     void* nextNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401bb980_entry) == 0x18, "Struct_1401bb980_entry layout");
@@ -289,11 +289,11 @@ namespace {
 // Struct_1401bb980_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401bb980_cell {
     unsigned char _pad_0[0x64];
-    int unk64;  // 64
+    int capacity;  // 64  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    unsigned long long unk70;  // 70
+    unsigned long long sentinel;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
-    unsigned long long unk80;  // 80
+    unsigned long long cellEntries;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401bb980_cell) == 0x88, "Struct_1401bb980_cell layout");
 }
@@ -301,9 +301,9 @@ namespace {
 // Struct_1401bb980_dataHandler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401bb980_dataHandler {
     unsigned char _pad_0[0x6B8];
-    void* unk6B8;  // 6B8
+    void* worldSpaces;  // 6B8  src: GUESS (medium)
     unsigned char _pad_6C0[0x8];
-    unsigned int unk6C8;  // 6C8
+    unsigned int worldCount;  // 6C8  src: GUESS (medium)
     unsigned char _pad_6CC[0x4];
 };
 static_assert(sizeof(Struct_1401bb980_dataHandler) == 0x6D0, "Struct_1401bb980_dataHandler layout");
@@ -974,8 +974,8 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
             return g_TESDataHandler_FindCellForRef_pTESWorldSpace;
         }
     }
-    if ((int)((Struct_1401bb980_dataHandler*)this)->unk6C8 != 0) {
-        cursor = (longlong*)((Struct_1401bb980_dataHandler*)this)->unk6B8;
+    if ((int)((Struct_1401bb980_dataHandler*)this)->worldCount != 0) {
+        cursor = (longlong*)((Struct_1401bb980_dataHandler*)this)->worldSpaces;
     }
     holder = (longlong*)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8);
     cellIndex = 0;
@@ -983,8 +983,8 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
         do {
             found = nullptr;
             end = found;
-            if ((uint)((Struct_1401bb980_dataHandler*)this)->unk6C8 != 0) {
-                end = (longlong*)((longlong)((Struct_1401bb980_dataHandler*)this)->unk6B8 + (ulonglong)(uint)((Struct_1401bb980_dataHandler*)this)->unk6C8 * 8);
+            if ((uint)((Struct_1401bb980_dataHandler*)this)->worldCount != 0) {
+                end = (longlong*)((longlong)((Struct_1401bb980_dataHandler*)this)->worldSpaces + (ulonglong)(uint)((Struct_1401bb980_dataHandler*)this)->worldCount * 8);
             }
             if (cursor == end) {
                 return cellIndex;  // src: GUESS (low)
@@ -1001,17 +1001,17 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
                 // The cell-map lock guards the grid bucket walk below.
                 LockGuard lock(CellMapLock);
                 BSCRC32_CRC_4Bytes(bucketHash, refKey);
-                if ((longlong)cell->unk80 != 0) {
-                    entry = (Struct_1401bb980_entry*)((longlong)cell->unk80 +
-                                                      (ulonglong)(cell->unk64 - 1U & bucketHash[0]) * 0x18);
+                if ((longlong)cell->cellEntries != 0) {
+                    entry = (Struct_1401bb980_entry*)((longlong)cell->cellEntries +
+                                                      (ulonglong)(cell->capacity - 1U & bucketHash[0]) * 0x18);
                     nextNode = (longlong)entry->nextNode;
                     while (nextNode != 0) {
                         if (*(int*)entry == refKey) {
-                            found = (longlong*)entry->unk08;
+                            found = (longlong*)entry->cell;
                             break;
                         }
                         entry = (Struct_1401bb980_entry*)*(int**)&entry->nextNode;
-                        nextNode = (longlong)entry - (longlong)cell->unk70;
+                        nextNode = (longlong)entry - (longlong)cell->sentinel;
                     }
                 }
             }
@@ -1023,8 +1023,8 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
             found = (longlong*)TESWorldSpace_GetPersistentCell((TESWorldSpace*)cell);
         }
         if ((found == ref) &&
-            (cursor = nullptr, cellIndex = (longlong)cell, (uint)((Struct_1401bb980_dataHandler*)this)->unk6C8 != 0)) {
-            cursor = (longlong*)((longlong)((Struct_1401bb980_dataHandler*)this)->unk6B8 + (ulonglong)(uint)((Struct_1401bb980_dataHandler*)this)->unk6C8 * 8);
+            (cursor = nullptr, cellIndex = (longlong)cell, (uint)((Struct_1401bb980_dataHandler*)this)->worldCount != 0)) {
+            cursor = (longlong*)((longlong)((Struct_1401bb980_dataHandler*)this)->worldSpaces + (ulonglong)(uint)((Struct_1401bb980_dataHandler*)this)->worldCount * 8);
         }
     } while (true);
 }

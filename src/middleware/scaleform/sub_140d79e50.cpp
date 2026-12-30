@@ -9,7 +9,7 @@ namespace {
 // Struct_140d79e50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d79e50_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d79e50_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d79e50_o {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -43,8 +43,8 @@ extern "C" bool sub_140d79e50(void* self, Struct_140d79e50_a2* lookupRec /* src:
     if (lookupRec->unk18 != o->unk18) return false;
     if (lookupRec->unk28 != o->unk28) return false;
     if (lookupRec->unk20 != o->unk20) return false;
-    const unsigned char* s = (const unsigned char*)((GString__DataDesc*)(lookupRec->unk10 & ~3ull))->Data;
-    const unsigned char* t = (const unsigned char*)((GString__DataDesc*)(o->unk10 & ~3ull))->Data;
+    const unsigned char* s = (const unsigned char*)((GString__DataDesc*)(lookupRec->name & ~3ull))->Data;
+    const unsigned char* t = (const unsigned char*)((GString__DataDesc*)(o->name & ~3ull))->Data;
     int d;
     for (;;) {
         unsigned c = *t;

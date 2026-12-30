@@ -51,7 +51,7 @@ namespace {
 struct Struct_14101bbe0_self {
     Struct_14101bbe0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    Struct_14101bbe0_child* unk18;  // 18
+    Struct_14101bbe0_child* controllers;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101bbe0_self) == 0x20, "Struct_14101bbe0_self layout");
 }
@@ -61,7 +61,7 @@ namespace {
 struct Struct_14101bbe0_child {
     Struct_14101bbe0_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x78];
     long long unkC0;  // C0
 };
@@ -72,7 +72,7 @@ extern "C" char DAT_14331dd58[];
 
 extern "C" long long sub_14101bbe0(Struct_14101bbe0_self* self /* src: GUESS (high) */) {
     long long hasOwner = (*(long long (**)(char*))(self->unk00)->unk28)((char*)self);  // src: GUESS (medium) virtual check at slot 5
-    Struct_14101bbe0_child* child = self->unk18;  // src: GUESS (medium) child object at +0x18
+    Struct_14101bbe0_child* child = self->controllers;  // src: GUESS (medium) child object at +0x18
     if (hasOwner) {
         if (!child) return 0;
         Struct_14101bbe0_node* node = (Struct_14101bbe0_node*)(*(char* (**)(char*))(child->unk00)->unk10)((char*)child);  // src: GUESS (low) slot 2 returns head node
@@ -90,7 +90,7 @@ extern "C" long long sub_14101bbe0(Struct_14101bbe0_self* self /* src: GUESS (hi
             if ((char*)loopNode == NiControllerManager_ms_RTTI) return child->unkC0;
             loopNode = loopNode->next;  // src: GUESS (low) next pointer at +8
         }
-        child = (Struct_14101bbe0_child*)child->unk40;  // src: GUESS (medium) sibling chain at +0x40
+        child = (Struct_14101bbe0_child*)child->next;  // src: GUESS (medium) sibling chain at +0x40
         if (!child) return 0;
     }
 }

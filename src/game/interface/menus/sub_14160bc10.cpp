@@ -11,16 +11,16 @@ namespace {
 // Struct_14160bc10_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160bc10_child {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned long long unk70;           // 70
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned long long unk90;           // 90
-    unsigned char unk98[0x48];          // 98  src: SHAPE (embedded object: address only)
-    char unkE0;                         // E0
+    unsigned char text[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long textCapacity;           // 70  src: GUESS (medium)
+    unsigned char upperText[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long upperTextCapacity;           // 90  src: GUESS (medium)
+    unsigned char textStyle[0x48];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isUppercase;                         // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_14160bc10_child) == 0xE8, "Struct_14160bc10_child layout");
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14160bc10_child) == 0xE8, "Struct_14160bc10_child la
 namespace {
 // Struct_14160bc10_childList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160bc10_childList {
-    Struct_14160bc10_child* unk00;  // 00
+    Struct_14160bc10_child* firstChild;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160bc10_childList) == 0x8, "Struct_14160bc10_childList layout");
 }
@@ -54,8 +54,8 @@ struct Struct_14160bc10_self {
     float headerZ;                        // 0C  src: GUESS (low)
     float headerW;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
-    void* unk28;                        // 28
-    unsigned long long unk30;           // 30
+    void* childrenStart;                        // 28  src: GUESS (medium)
+    unsigned long long childrenEnd;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160bc10_self) == 0x38, "Struct_14160bc10_self layout");
 }
@@ -74,32 +74,32 @@ extern "C" unsigned long long sub_14160bc10(Struct_14160bc10_self* self /* src: 
     self->headerY = src->headerY;
     self->headerZ = src->headerZ;
     self->headerW = headerW;
-    Struct_14160bc10_childList* childList = (Struct_14160bc10_childList*)self->unk28;  // src: GUESS (medium) children begin
-    count = (self->unk30 - (unsigned long long)childList) >> 3;
+    Struct_14160bc10_childList* childList = (Struct_14160bc10_childList*)self->childrenStart;  // src: GUESS (medium) children begin
+    count = (self->childrenEnd - (unsigned long long)childList) >> 3;
     if (count) {
         do {
-            Struct_14160bc10_child* child = childList->unk00;  // src: GUESS (medium) child object
+            Struct_14160bc10_child* child = childList->firstChild;  // src: GUESS (medium) child object
             int headerX = self->headerX;  // src: GUESS (medium) copied header dword
             float headerY = self->headerY;  // src: GUESS (medium) copied header float
             float headerZ = self->headerZ;  // src: GUESS (medium) copied header float
-            float span = child->unk14 - child->unk0C;  // src: GUESS (medium) child extent
+            float span = child->right - child->left;  // src: GUESS (medium) child extent
             float childSpan;  // src: GUESS (medium) span returned by helper
-            if (child->unkE0) {
+            if (child->isUppercase) {
                 float out1[2];
-                char* nameBuf = (char*)&child->unk78;  // src: GUESS (low) inline or heap string
-                if (child->unk90 >= 0x10)
+                char* nameBuf = (char*)&child->upperText;  // src: GUESS (low) inline or heap string
+                if (child->upperTextCapacity >= 0x10)
                     nameBuf = *(char**)nameBuf;
-                MeasureTextExtent(g_pGFxDrawTextManager, out1, nameBuf, span, &child->unk98);
+                MeasureTextExtent(g_pGFxDrawTextManager, out1, nameBuf, span, &child->textStyle);
                 childSpan = out1[1];
             } else {
                 float out2[2];
-                char* nameBuf = (char*)&child->unk58;  // src: GUESS (low) inline or heap string
-                if (child->unk70 >= 0x10)
+                char* nameBuf = (char*)&child->text;  // src: GUESS (low) inline or heap string
+                if (child->textCapacity >= 0x10)
                     nameBuf = *(char**)nameBuf;
-                MeasureTextExtent(g_pGFxDrawTextManager, out2, nameBuf, span, &child->unk98);
+                MeasureTextExtent(g_pGFxDrawTextManager, out2, nameBuf, span, &child->textStyle);
                 childSpan = out2[1];
             }
-            char* listNow = (char*)self->unk28;  // src: GUESS (medium) reload children begin
+            char* listNow = (char*)self->childrenStart;  // src: GUESS (medium) reload children begin
             int msg[4];  // src: GUESS (medium) message payload passed to child vfunc
             *(float*)&msg[1] = headerY;
             msg[0] = headerX;
@@ -107,9 +107,9 @@ extern "C" unsigned long long sub_14160bc10(Struct_14160bc10_self* self /* src: 
             char* target = *(char**)(listNow + 8 * index);  // src: GUESS (medium) child being notified
             *(float*)&msg[3] = headerY + childSpan;
             (*(void (**)(void*, void*))(*(char**)target + 0x40))(target, msg);
-            childList = (Struct_14160bc10_childList*)self->unk28;
+            childList = (Struct_14160bc10_childList*)self->childrenStart;
             ++index;
-            count = (self->unk30 - (unsigned long long)childList) >> 3;
+            count = (self->childrenEnd - (unsigned long long)childList) >> 3;
         } while (index < count);
     }
     return count;  // src: GUESS (low)

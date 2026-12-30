@@ -39,12 +39,12 @@ namespace {
 // Struct_14029f4e0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029f4e0_data {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float rotationVelocity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    float unk18;                        // 18
-    unsigned int unk1C;                 // 1C
+    float rotationRange;                        // 18  src: GUESS (medium)
+    unsigned int columnCount;                 // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x4];
-    unsigned int unk24;  // 24
+    unsigned int particleType;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029f4e0_data) == 0x28, "Struct_14029f4e0_data layout");
 }
@@ -53,8 +53,8 @@ namespace {
 // Struct_14029f4e0_DAT_1420cee1e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029f4e0_DAT_1420cee1e {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x4];           // 02  src: SHAPE (embedded object: address only)
-    unsigned char unk06[0x2];           // 06  src: SHAPE (embedded object: address only)
+    unsigned char jitterX[0x4];           // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char jitterY[0x2];           // 06  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14029f4e0_DAT_1420cee1e) == 0x8, "Struct_14029f4e0_DAT_1420cee1e layout");
 }
@@ -96,15 +96,15 @@ namespace {
 // Struct_14029f4e0_dataBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029f4e0_dataBase {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float particleWidth;                        // 08  src: GUESS (medium)
+    float particleHeight;                        // 0C  src: GUESS (medium)
+    float offsetMin;                        // 10  src: GUESS (low)
+    float offsetMax;                        // 14  src: GUESS (low)
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int columnCount;                 // 1C  src: GUESS (medium)
+    unsigned int rowCount;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned int unk28;  // 28
+    unsigned int boxSize;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14029f4e0_dataBase) == 0x30, "Struct_14029f4e0_dataBase layout");
@@ -445,18 +445,18 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
     unsigned short* indexBuf = (unsigned short*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2EE0, 0, false);  // src: GUESS (medium)
 
     Struct_14029f4e0_dataBase* dataBase = (Struct_14029f4e0_dataBase*)this->data.data;  // src: GUESS (medium)
-    float cellSize = U2F(dataBase->unk28);  // src: GUESS (low)
+    float cellSize = U2F(dataBase->boxSize);  // src: GUESS (low)
     float step = cellSize * F(0x3DE38E39);  // 1/9  src: GUESS (low)
-    float h = dataBase->unk0C;  // src: GUESS (low)
-    float w = dataBase->unk08;  // src: GUESS (low)
+    float h = dataBase->particleHeight;  // src: GUESS (low)
+    float w = dataBase->particleWidth;  // src: GUESS (low)
     float nh = -h;  // src: GUESS (low)
     float nw = -w;  // src: GUESS (low)
-    unsigned cnt1 = dataBase->unk1C;  // src: GUESS (low)
-    unsigned cnt2 = dataBase->unk20;  // src: GUESS (low)
+    unsigned cnt1 = dataBase->columnCount;  // src: GUESS (low)
+    unsigned cnt2 = dataBase->rowCount;  // src: GUESS (low)
     unsigned totalCells = cnt2 * cnt1;  // src: GUESS (low)
     float invCnt2 = F(0x3F800000) / U2F(cnt2);  // src: GUESS (low)
     float invCnt1 = F(0x3F800000) / U2F(cnt1);  // src: GUESS (low)
-    float rangeT = dataBase->unk14 - dataBase->unk10;  // src: GUESS (low)
+    float rangeT = dataBase->offsetMax - dataBase->offsetMin;  // src: GUESS (low)
     float halfJitter = step * F(0x3F000000);  // 0.5  src: GUESS (low)
 
     for (unsigned i = 0; i < 10; ++i) {
@@ -479,20 +479,20 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
                     py = crt_fmodf(py, cellSize) + cellSize;
                     coordZ = crt_fmodf(coordZ, cellSize) + cellSize;
                 }
-                float ang = (U2F(Rand(0xFFFFFFFFu)) * F(0x2C8EFA35) - F(0x3C0EFA35)) * ((Struct_14029f4e0_data*)this->data.data)->unk18;  // src: GUESS (low)
+                float ang = (U2F(Rand(0xFFFFFFFFu)) * F(0x2C8EFA35) - F(0x3C0EFA35)) * ((Struct_14029f4e0_data*)this->data.data)->rotationRange;  // src: GUESS (low)
                 __m128 rot = sincosf_a8050(ang, 0.0f, 0.0f);  // src: GUESS (low)
                 float cosA = _mm_cvtss_f32(rot);  // src: GUESS (low)
                 float sinA = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));  // src: GUESS (low)
                 float negCos = -cosA;  // src: GUESS (low)
                 float offT = U2F(Rand(0xFFFFFFFFu)) * F(0x2F800000) * rangeT;  // src: GUESS (low)
-                float jitterScaleX = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->unk02;  // src: GUESS (low)
-                float jitterScaleY = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->unk06;  // src: GUESS (low)
+                float jitterScaleX = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->jitterX;  // src: GUESS (low)
+                float jitterScaleY = *(float*)((Struct_14029f4e0_DAT_1420cee1e*)g_RefHandleTable_BindSlotRef_short_2)->jitterY;  // src: GUESS (low)
                 float scaledX = jitterScaleX * offT;  // src: GUESS (low)
                 float scaledY = jitterScaleY * offT;  // src: GUESS (low)
                 float lane2 = scaledY * cosA + scaledX * sinA;  // src: GUESS (low)
                 float lane3 = scaledX * negCos + scaledY * sinA;  // src: GUESS (low)
                 unsigned rnd = Rand(totalCells);  // src: GUESS (low)
-                unsigned divisor = ((Struct_14029f4e0_data*)this->data.data)->unk1C;  // src: GUESS (low)
+                unsigned divisor = ((Struct_14029f4e0_data*)this->data.data)->columnCount;  // src: GUESS (low)
                 unsigned quot = rnd / divisor;  // src: GUESS (low)
                 unsigned rem = rnd % divisor;  // src: GUESS (low)
                 float uRow = U2F(quot) * invCnt2;  // src: GUESS (low)
@@ -609,7 +609,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
         Release((char*)prevTex);
     }
     BSParticleShaderSnowEmitter* emitterObj;  // src: GUESS (medium)
-    unsigned type = ((Struct_14029f4e0_data*)this->data.data)->unk24;  // src: GUESS (medium)
+    unsigned type = ((Struct_14029f4e0_data*)this->data.data)->particleType;  // src: GUESS (medium)
     if (type == 1) {
         EnsureMM();
         emitterObj = (BSParticleShaderSnowEmitter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFE0, 0, false);
@@ -636,7 +636,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
     float ng = -*(float*)this->data.data;  // src: GUESS (low)
     *(unsigned long long*)&emitterObj->gravityVelocity.x = 0;
     emitterObj->gravityVelocity.z = ng;
-    emitterObj->rotationVelocity = ((Struct_14029f4e0_data*)this->data.data)->unk04 * F(0x3C8EFA35);
+    emitterObj->rotationVelocity = ((Struct_14029f4e0_data*)this->data.data)->rotationVelocity * F(0x3C8EFA35);
     emitterObj->cubeSize = cellSize;
     float* ptr = &emitterObj->instanceOffsets[0].z;  // src: GUESS (low)
     for (int n = 10; n; --n) {

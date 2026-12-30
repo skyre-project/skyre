@@ -8,11 +8,11 @@ namespace {
 // Struct_14130c2d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130c2d0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char unk80[0x48];          // 80  src: SHAPE (embedded object: address only)
     unsigned long long unkC8;           // C8
-    unsigned char unkD0[0x428];         // D0  src: SHAPE (embedded object: address only)
+    unsigned char params[0x428];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk4F8;          // 4F8
     unsigned char unk500;               // 500
     unsigned char _pad_501[0x7];
@@ -24,11 +24,11 @@ namespace {
 // Struct_14130c2d0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130c2d0_v2 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char unk80[0x48];          // 80  src: SHAPE (embedded object: address only)
     unsigned long long unkC8;           // C8
-    unsigned char unkD0[0x428];         // D0  src: SHAPE (embedded object: address only)
+    unsigned char params[0x428];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk4F8;          // 4F8
     unsigned char unk500;               // 500
     unsigned char _pad_501[0x7];
@@ -57,10 +57,10 @@ struct TempPtr {
 extern "C" void* sub_14130c2d0(Struct_14130c2d0_a1* source /* src: GUESS (medium) */) {
     Struct_14130c2d0_v2* created = (Struct_14130c2d0_v2*)g_bnet_ModDetails_dtor_pItem(0x508);
     created->unk00 = off_141AE9218;
-    void** dst = (void**)&created->unk08;
+    void** dst = (void**)&created->callback;
     dst[0] = nullptr;
     dst[1] = nullptr;
-    void** src = (void**)&source->unk08;
+    void** src = (void**)&source->callback;
     if (dst != src) {
         void* owned = src[0];
         if (owned && owned == (void*)(src + 2)) {
@@ -88,7 +88,7 @@ after_move:
     created->unk78 = source->unk78;
     FixedString_FixedString_Move_0c6e0((long long*)&created->unk80, (long long*)&source->unk80);
     created->unkC8 = source->unkC8;
-    bnet_DownloadParams_DownloadParams_Move((char*)&created->unkD0, (char*)&source->unkD0);
+    bnet_DownloadParams_DownloadParams_Move((char*)&created->params, (char*)&source->params);
     created->unk4F8 = source->unk4F8;
     created->unk500 = source->unk500;
     created->unk00 = off_141AE9230;

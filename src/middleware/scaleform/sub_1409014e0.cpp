@@ -16,7 +16,7 @@ namespace {
 // Struct_1409014e0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409014e0_item {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entryData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409014e0_item) == 0x10, "Struct_1409014e0_item layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1409014e0_listObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409014e0_listObj {
     unsigned char _pad_0[0x50];
-    char unk50;  // 50
+    char isUpdating;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409014e0_listObj) == 0x51, "Struct_1409014e0_listObj layout");
 }
@@ -62,7 +62,7 @@ namespace {
 struct Struct_1409014e0_sub168 {
     unsigned char _pad_0[0xA8];
     unsigned char unkA8[0x28];          // A8  src: SHAPE (embedded object: address only)
-    char* unkD0;                        // D0
+    char* merchantContainer;                        // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409014e0_sub168) == 0xD8, "Struct_1409014e0_sub168 layout");
 }
@@ -73,11 +73,11 @@ struct Struct_1409014e0_menu {
     unsigned char _pad_0[0x30];
     void* listObj;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x28];
-    unsigned char unk60[0x38];          // 60  src: SHAPE (embedded object: address only)
-    int unk98;                          // 98
+    unsigned char itemCard[0x38];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int playerGold;                          // 98  src: GUESS (low)
     int maxGold;                          // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x4];
-    char unkA4;  // A4
+    char isViewingVendor;  // A4  src: GUESS (low)
     unsigned char _pad_A5[0x3];
 };
 static_assert(sizeof(Struct_1409014e0_menu) == 0xA8, "Struct_1409014e0_menu layout");
@@ -157,7 +157,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     if (menu) {
         Struct_1409014e0_item* item = (Struct_1409014e0_item*)ItemList_GetSelectedItem((char*)menu->listObj);
         if (item) {
-            entry = (InventoryEntryData*)*(char***)&item->unk08;
+            entry = (InventoryEntryData*)*(char***)&item->entryData;
         }
     }
     if (!entry) {
@@ -176,7 +176,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     Struct_1409014e0_sub168* sub168 = (Struct_1409014e0_sub168*)merchant->unk168;
     char* target;
     if (sub168 && (&sub168->unkA8) != nullptr) {
-        target = sub168->unkD0;
+        target = sub168->merchantContainer;
     } else {
         target = (char*)merchant;
     }
@@ -184,7 +184,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     Struct_1409014e0* args2 = (Struct_1409014e0*)self->_args;
     int cost = (int)args2->unk28 * (int)count;
     if (args2->unk40 != 0) {
-        if (cost > menu->unk98) {
+        if (cost > menu->playerGold) {
             SendHUDMessage_ShowHUDMessage(sItemTooExpensive, "UIMenuCancel", true);
         } else {
             char* player = g_pPlayer;
@@ -198,9 +198,9 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
             ((PlayerCharacter*)g_pPlayer)->AddPlayerAddItemEvent((char*)entry->object, nullptr, nullptr, 2);
             char* player3 = g_pPlayer;
             (*(void (**)(char*, char*, bool, void*))(*(char**)player3 + 0x518))(player3, (char*)entry->object, true, nullptr);
-            if (menu->unkA4 == 0) {
+            if (menu->isViewingVendor == 0) {
                 __int64 item = ItemList_GetSelectedItem((char*)menu->listObj);
-                ItemList_FillItemReference(&menu->unk60, (void*)item);
+                ItemList_FillItemReference(&menu->itemCard, (void*)item);
             }
             char* mgr = TimesBartered_QEventSource();
             BSTEventSource_SendEvent_054c0(mgr, &countCopy);
@@ -231,9 +231,9 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
             }
             TESDataHandler_RemoveItemBarterContainer(g_pTESDataHandler, (undefined8*)&tempEntry, maxGold, (undefined8)merchant);
         }
-        if (menu->unkA4 == 0) {
+        if (menu->isViewingVendor == 0) {
             __int64 item = ItemList_GetSelectedItem((char*)menu->listObj);
-            ItemList_FillItemReference(&menu->unk60, (void*)item);
+            ItemList_FillItemReference(&menu->itemCard, (void*)item);
         }
         __int64 eventPayload;
         char* mgr = TimesBartered_QEventSource();
@@ -244,7 +244,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     Struct_1409014e0_listObj* listObj = (Struct_1409014e0_listObj*)menu->listObj;
     {
         TagScope tag(0x46);
-        listObj->unk50 = 1;
+        listObj->isUpdating = 1;
         SendUIMessage_SendInventoryUpdateMessage(playerEnd, nullptr);
     }
 }

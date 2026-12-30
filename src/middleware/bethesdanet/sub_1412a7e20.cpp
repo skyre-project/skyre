@@ -8,7 +8,7 @@ namespace {
 // Struct_1412a7e20_a2c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7e20_a2c {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callable;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
     long long unk78;  // 78
     unsigned char _pad_80[0x1968];
@@ -21,14 +21,14 @@ namespace {
 // Struct_1412a7e20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7e20_obj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
     long long unk90;                    // 90
-    unsigned char unk98[0x1950];        // 98  src: SHAPE (embedded object: address only)
+    unsigned char documentStatus[0x1950];        // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk19E8;                  // 19E8
 };
 static_assert(sizeof(Struct_1412a7e20_obj) == 0x19F0, "Struct_1412a7e20_obj layout");
@@ -50,7 +50,7 @@ struct Pair {
 extern "C" void* sub_1412a7e20(void* out /* src: GUESS (medium) */, Struct_1412a7e20_a2c* sourceCallback) {
     Struct_1412a7e20_obj* obj = (Struct_1412a7e20_obj*)g_bnet_ModDetails_dtor_pItem(0x19F8);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
-    void* cn = sourceCallback->unk08;
+    void* cn = sourceCallback->callable;
     Pair P0;
     Pair P1;
     Pair* pair;
@@ -61,7 +61,7 @@ extern "C" void* sub_1412a7e20(void* out /* src: GUESS (medium) */, Struct_1412a
     P1.a = 0;
     P1.b = 0;
     if (cn) {
-        pair = (Pair*)(*(void* (**)(void*, Pair*, char*, int, int))(*(char**)cn + 0x10))(cn, &P1, (char*)&obj->unk18, 0x60, 0);
+        pair = (Pair*)(*(void* (**)(void*, Pair*, char*, int, int))(*(char**)cn + 0x10))(cn, &P1, (char*)&obj->inlineStorage, 0x60, 0);
         cleanupFlags = 2;
         unk08 = pair->a;
     } else {
@@ -70,8 +70,8 @@ extern "C" void* sub_1412a7e20(void* out /* src: GUESS (medium) */, Struct_1412a
         cleanupFlags = 4;
         unk08 = 0;
     }
-    obj->unk08 = unk08;
-    obj->unk10 = pair->b;
+    obj->callable = unk08;
+    obj->destroyFn = pair->b;
     pair->a = 0;
     pair->b = 0;
     if ((cleanupFlags & 4) != 0) {
@@ -85,7 +85,7 @@ extern "C" void* sub_1412a7e20(void* out /* src: GUESS (medium) */, Struct_1412a
     obj->unk80 = 0;
     obj->unk88 = 0;
     obj->unk90 = 0;
-    bnet_DocumentStatus_ctor_abc90(&obj->unk98);
+    bnet_DocumentStatus_ctor_abc90(&obj->documentStatus);
     obj->unk19E8 = 0;
     ((char*)obj)[0x19F0] = 0;
     obj->unk78 = sourceCallback->unk78;

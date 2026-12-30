@@ -22,7 +22,7 @@ struct Struct_141182310_cfgSrc {
     int unk0C;                          // 0C
     float unk10;                        // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char fontName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
     unsigned char unk22;                // 22
@@ -157,7 +157,7 @@ extern "C" float* sub_141182310(Struct_141181d70* self /* src: GUESS (high) */,
     cfg.f8 = cfgSrc->unk08;
     cfg.fC = cfgSrc->unk0C;
     cfg.f10 = cfgSrc->unk10;
-    GString_ctor_fc640((GString*)&cfg.str_ptr, &cfgSrc->unk18);
+    GString_ctor_fc640((GString*)&cfg.str_ptr, &cfgSrc->fontName);
     cfg.b20 = cfgSrc->unk20;
     cfg.b21 = cfgSrc->unk21;
     cfg.b22 = cfgSrc->unk22;

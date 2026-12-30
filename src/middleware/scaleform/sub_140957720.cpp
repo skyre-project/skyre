@@ -12,13 +12,13 @@ namespace {
 struct Struct_140957720_entryObj {
     unsigned char _pad_0[0x8];
     char* buffer;                        // 08  src: GUESS (medium)
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
+    unsigned short nameLength;               // 10  src: GUESS (medium)
+    unsigned short nameCapacity;               // 12  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* objectInterface;                        // 20  src: GUESS (medium)
+    unsigned int valueType;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    char* unk30;  // 30
+    char* objectValue;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140957720_entryObj) == 0x38, "Struct_140957720_entryObj layout");
 }
@@ -38,10 +38,10 @@ struct Struct_140957720_matchedVal {
     unsigned char _pad_0[0x8];
     void* effectStr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* objectInterface;                        // 20  src: GUESS (medium)
+    unsigned int valueType;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* objectValue;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140957720_matchedVal) == 0x38, "Struct_140957720_matchedVal layout");
 }
@@ -208,7 +208,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
 
             unsigned int reqSize = (unsigned int)len + 1;
             char* oldBuf = entryObj->buffer;
-            unsigned int curCap = entryObj->unk12;
+            unsigned int curCap = entryObj->nameCapacity;
             char* dstBuf = oldBuf;
 
             if (reqSize > curCap) {
@@ -218,7 +218,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                 entryObj->buffer = newBuf;
                 unsigned int allocCap = newBuf ? reqSize : 0;
                 uint16_t capped = (allocCap <= 0xFFFF) ? (uint16_t)allocCap : 0xFFFF;
-                entryObj->unk12 = capped;
+                entryObj->nameCapacity = capped;
                 curCap = capped;
                 if (capped < reqSize)
                     reqSize = capped;
@@ -238,16 +238,16 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                             crt_memcpy_s_0c240(dstBuf, (uint16_t)curCap, srcStr, copyLen);
                         }
                         (entryObj->buffer)[copyLen] = 0;
-                        entryObj->unk10 = (copyLen <= 0xFFFF) ? (uint16_t)copyLen : 0xFFFF;
+                        entryObj->nameLength = (copyLen <= 0xFFFF) ? (uint16_t)copyLen : 0xFFFF;
                     } else {
-                        entryObj->unk10 = 0;
+                        entryObj->nameLength = 0;
                     }
                 } else if (reqSize) {
                     *dstBuf = 0;
-                    entryObj->unk10 = 0;
+                    entryObj->nameLength = 0;
                 } else {
                     entryObj->buffer = nullptr;
-                    *(uint32_t*)&entryObj->unk10 = 0;
+                    *(uint32_t*)&entryObj->nameLength = 0;
                 }
 
                 if (oldBuf != entryObj->buffer && oldBuf) {
@@ -264,26 +264,26 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
             {
                 GFxVal strEffectsVal(effectStr);
                 GFxValue_ObjectInterface_SetMember(
-                    (void**)entryObj->unk20,
-                    entryObj->unk30,
+                    (void**)entryObj->objectInterface,
+                    entryObj->objectValue,
                     "strEffects",
                     &strEffectsVal,
-                    (entryObj->unk28 & 0x8F) == 8);
+                    (entryObj->valueType & 0x8F) == 8);
             }
 
             GFxValue_ObjectInterface_GetMember(
-                (void**)matchedVal->unk20,
-                (VObj*)matchedVal->unk30,
+                (void**)matchedVal->objectInterface,
+                (VObj*)matchedVal->objectValue,
                 "negativeEffect",
                 (char*)&negEffect,
-                (matchedVal->unk28 & 0x8F) == 8);
+                (matchedVal->valueType & 0x8F) == 8);
 
             GFxValue_ObjectInterface_SetMember(
-                (void**)entryObj->unk20,
-                entryObj->unk30,
+                (void**)entryObj->objectInterface,
+                entryObj->objectValue,
                 "negativeEffect",
                 &negEffect,
-                (entryObj->unk28 & 0x8F) == 8);
+                (entryObj->valueType & 0x8F) == 8);
         }
 
         do {
@@ -354,11 +354,11 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                 char* name = ItemChange_GetDisplayFullName(foundEntry);
                 cardNameVal.SetString(name);
                 GFxValue_ObjectInterface_SetMember(
-                    (void**)entryObj->unk20,
-                    entryObj->unk30,
+                    (void**)entryObj->objectInterface,
+                    entryObj->objectValue,
                     "cardName",
                     &cardNameVal,
-                    (entryObj->unk28 & 0x8F) == 8);
+                    (entryObj->valueType & 0x8F) == 8);
             }
         }
 

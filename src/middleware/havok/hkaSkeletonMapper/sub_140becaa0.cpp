@@ -62,9 +62,9 @@ namespace {
 // Struct_140becaa0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140becaa0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* splitName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140becaa0_cur) == 0x18, "Struct_140becaa0_cur layout");
 }
@@ -79,8 +79,8 @@ struct Struct_140becaa0_c {
     short startB;                        // 04  src: GUESS (low)
     short endB;                        // 06  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char startTransform[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endTranslation[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140becaa0_c) == 0x48, "Struct_140becaa0_c layout");
 }
@@ -88,10 +88,10 @@ static_assert(sizeof(Struct_140becaa0_c) == 0x48, "Struct_140becaa0_c layout");
 namespace {
 // Struct_140becaa0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140becaa0_m {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short sourceBone;                        // 00  src: GUESS (medium)
+    short targetBone;                        // 02  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140becaa0_m) == 0x18, "Struct_140becaa0_m layout");
 }
@@ -100,9 +100,9 @@ namespace {
 // Struct_140becaa0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140becaa0_s {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140becaa0_s) == 0x20, "Struct_140becaa0_s layout");
 }
@@ -143,8 +143,8 @@ __forceinline void Profile(const char* name) {
     char* cur = ((Struct_Profile_ret*)s)->unk08;
     if (cur < ((Struct_Profile_ret*)s)->unk18) {
         *(const char**)cur = name;
-        ((Struct_140becaa0_cur*)cur)->unk08 = __rdtsc();
-        ((Struct_Profile_ret*)s)->unk08 = (char*)&((Struct_140becaa0_cur*)cur)->unk10;
+        ((Struct_140becaa0_cur*)cur)->timeStamp = __rdtsc();
+        ((Struct_Profile_ret*)s)->unk08 = (char*)&((Struct_140becaa0_cur*)cur)->splitName;
     }
 }
 
@@ -189,12 +189,12 @@ __forceinline void MulQsT(QsT* out, const QsT* A, const QsT* B) {
 extern "C" void sub_140becaa0(hkaSkeletonMapper* mapper /* src: GUESS (high) */, QsT* poseA, QsT* poseBLocal, QsT* poseOut, int constraintSource) {
     {
         Struct_140becaa0_s* s = (Struct_140becaa0_s*)Tls(hkMonitorStream_m_instance);
-        Struct_140becaa0_cur* cur = (Struct_140becaa0_cur*)s->unk08;
-        if ((char*)cur < (char*)s->unk18) {
+        Struct_140becaa0_cur* cur = (Struct_140becaa0_cur*)s->timerCursor;
+        if ((char*)cur < (char*)s->timerEnd) {
             *(const char**)cur = "LtMapPoseModelSpace";
-            cur->unk10 = "Stinit";
-            cur->unk08 = __rdtsc();
-            s->unk08 = ((Struct_140becaa0_cur_2*)cur)->unk18;
+            cur->splitName = "Stinit";
+            cur->timeStamp = __rdtsc();
+            s->timerCursor = ((Struct_140becaa0_cur_2*)cur)->unk18;
         }
     }
     Profile("StsimpleMappings");
@@ -207,10 +207,10 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* mapper /* src: GUESS (high) */,
             char* base = (char*)mapper->mapping.simpleMappings.data;
             _mm_prefetch((char*)&((Struct_140becaa0_base_el*)base)[((long long)i + 2)], _MM_HINT_NTA);
             Struct_140becaa0_m* m = (Struct_140becaa0_m*)(base + off);
-            QsT* src = &poseA[m->unk00];
-            MulQsT(&poseOut[m->unk02], src, (QsT*)&m->unk10);
-            _mm_prefetch((char*)&((Struct_140becaa0_unk00*)(&poseA[m->unk00]))->unk80[0], _MM_HINT_NTA);
-            _mm_prefetch((char*)&((Struct_140becaa0_unk02*)(&poseOut[m->unk02]))->unk80[0], _MM_HINT_NTA);
+            QsT* src = &poseA[m->sourceBone];
+            MulQsT(&poseOut[m->targetBone], src, (QsT*)&m->transform);
+            _mm_prefetch((char*)&((Struct_140becaa0_unk00*)(&poseA[m->sourceBone]))->unk80[0], _MM_HINT_NTA);
+            _mm_prefetch((char*)&((Struct_140becaa0_unk02*)(&poseOut[m->targetBone]))->unk80[0], _MM_HINT_NTA);
         }
     }
 
@@ -225,7 +225,7 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* mapper /* src: GUESS (high) */,
             short startB = c->startB;
             short endB = c->endB;
             QsT* startOut = &poseOut[startB];
-            MulQsT(startOut, &poseA[startA], (QsT*)&c->unk10);
+            MulQsT(startOut, &poseA[startA], (QsT*)&c->startTransform);
 
             int n = endB - startB + 1;
             ShortLocal chain;
@@ -267,7 +267,7 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* mapper /* src: GUESS (high) */,
                 __m128 pb = _mm_add_ps(RotDir(startOut->q, _mm_mul_ps(startOut->s, endPos)), t0);
                 from = _mm_sub_ps(pb, t0);
                 QsT* ea = &poseA[endA];
-                __m128 pa = _mm_add_ps(RotDir(ea->q, *(__m128*)&c->unk40), ea->t);
+                __m128 pa = _mm_add_ps(RotDir(ea->q, *(__m128*)&c->endTranslation), ea->t);
                 to = _mm_sub_ps(pa, t0);
             }
             sub_140bef780(&from, &to);

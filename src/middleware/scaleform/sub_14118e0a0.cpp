@@ -13,14 +13,14 @@ namespace {
 // Struct_14118e0a0_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118e0a0_a1_h {
     unsigned char _pad_0[0x3D8];
-    unsigned char unk3D8[0x8];  // 3D8
+    unsigned char blendStates[0x8];  // 3D8  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14118e0a0_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118e0a0_a0_el {
-    unsigned char unk00[0xF0];  // 00
+    unsigned char savedState[0xF0];  // 00  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ struct Struct_14118e0a0_a1 {
     unsigned char unk5A8[0x10];         // 5A8  src: SHAPE (embedded object: address only)
     unsigned char unk5B8[0x10];         // 5B8  src: SHAPE (embedded object: address only)
     unsigned char unk5C8[0x180];        // 5C8  src: SHAPE (embedded object: address only)
-    unsigned char unk748[0x8];          // 748  src: SHAPE (embedded object: address only)
+    unsigned char stateStack[0x8];          // 748  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118e0a0_a1) == 0x750, "Struct_14118e0a0_a1 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14118e0a0_unk740: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14118e0a0_unk740 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* depthStencilView;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118e0a0_unk740) == 0x60, "Struct_14118e0a0_unk740 layout");
 }
@@ -54,8 +54,8 @@ namespace {
 // Struct_14118e0a0_v31: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118e0a0_v31 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int width;                 // 38  src: GUESS (medium)
+    unsigned int height;                 // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118e0a0_v31) == 0x40, "Struct_14118e0a0_v31 layout");
 }
@@ -63,9 +63,9 @@ static_assert(sizeof(Struct_14118e0a0_v31) == 0x40, "Struct_14118e0a0_v31 layout
 namespace {
 // Struct_14118e0a0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118e0a0_v5 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* states;                        // 00  src: GUESS (medium)
+    void* stateCount;                        // 08  src: GUESS (medium)
+    void* capacity;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118e0a0_v5) == 0x18, "Struct_14118e0a0_v5 layout");
 }
@@ -145,7 +145,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     _mm_storeu_ps(&saved.f20[8], matrixC);
     __m128 matrixE = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk598);
     saved.fE8 = v17_lo;
-    uint64_t stateCount = (uint64_t)stackView->unk08;
+    uint64_t stateCount = (uint64_t)stackView->stateCount;
     _mm_storeu_ps(&saved.f20[12], matrixD);
     __m128 matrixF = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk5A8);
     _mm_storeu_ps(&saved.f20[16], matrixE);
@@ -157,7 +157,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     float f510 = renderer->unk510;
     _mm_storeu_ps(&saved.f20[28], matrixG);
     float f514 = renderer->unk514;
-    uint64_t capacity = (uint64_t)stackView->unk10;
+    uint64_t capacity = (uint64_t)stackView->capacity;
     saved.fD0 = f510;
     saved.fD4 = f514;
 
@@ -171,8 +171,8 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
         }
     }
 
-    char* base = (char*)stackView->unk00 - 0xF0;
-    stackView->unk08 = (void*)nextCount;
+    char* base = (char*)stackView->states - 0xF0;
+    stackView->stateCount = (void*)nextCount;
     sub_141187220((char*)&((Struct_14118e0a0_a0_el*)base)[nextCount], (char*)&saved);
 
     renderer->unk740 = renderTarget;
@@ -219,8 +219,8 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
             uint32_t b;
             uint64_t z;
         } t0, t1;
-        t0.a = viewData->unk38;
-        t0.b = viewData->unk3C;
+        t0.a = viewData->width;
+        t0.b = viewData->height;
         t1.a = targetState->unk60;
         t0.z = 0;
         t1.b = targetState->unk64;
@@ -276,7 +276,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     __m128 clearZero = _mm_setzero_ps();
     ((void (*)(char*, void*, __m128*))(*(ID3D11DeviceContext_vtbl**)ctx4)->ClearRenderTargetView)(ctx4, rt2->unk50, &clearZero);
 
-    void* depthView = ((Struct_14118e0a0_unk740*)renderer->unk740)->unk58;
+    void* depthView = ((Struct_14118e0a0_unk740*)renderer->unk740)->depthStencilView;
     if (depthView) {
         char* ctx5 = (char*)renderer->unk498;
         ((void (*)(char*, void*, uint32_t, float, uint8_t))(*(ID3D11DeviceContext_vtbl**)ctx5)->ClearDepthStencilView)(ctx5, depthView, 3, 1.0f, 0);
@@ -290,7 +290,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
             blendIndex = mode;
         }
         int idx = kBlendModeToBlendStateIndex[blendIndex];
-        void* blendState = ((void**)((Struct_14118e0a0_a1_h*)renderer)->unk3D8)[idx];
+        void* blendState = ((void**)((Struct_14118e0a0_a1_h*)renderer)->blendStates)[idx];
         ((void (*)(char*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx6)->OMSetBlendState)(ctx6, blendState, &blendFactor, 0xFFFFFFFF);
     }
 }

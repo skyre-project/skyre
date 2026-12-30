@@ -51,17 +51,17 @@ namespace {
 // Struct_1401b6ea0_handler: a record only this function uses, as far as it is known; src: SHAPE (used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401b6ea0_handler {
     unsigned char _pad_0[0x6B8];
-    unsigned char unk6B8[0x650];        // 6B8  src: SHAPE (embedded object: address only)
+    unsigned char addonForms[0x650];        // 6B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char interiorCells[0x8];          // D08  src: SHAPE (embedded object: address only)
     long long unkD10;                   // D10
     unsigned char _pad_D18[0x2];
     short ringCount;                       // D1A  src: GUESS (low)
-    short unkD1C;                       // D1C
+    short usedCount;                       // D1C  src: GUESS (low)
     unsigned char _pad_D1E[0xA];
-    long long unkD28;  // D28
+    long long addonNodes;  // D28  src: GUESS (medium)
     unsigned char _pad_D30[0x2];
-    unsigned char unkD32[0x2];          // D32  src: SHAPE (embedded object: address only)
-    short unkD34;                       // D34
+    unsigned char addonSize[0x2];          // D32  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    short addonCount;                       // D34  src: GUESS (low)
     unsigned char _pad_D36[0x2];
 };
 static_assert(sizeof(Struct_1401b6ea0_handler) == 0xD38, "Struct_1401b6ea0_handler layout");
@@ -70,7 +70,7 @@ namespace {
 // Struct_1401b6ea0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6ea0_info {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* dialogueData;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401b6ea0_info) == 0x28, "Struct_1401b6ea0_info layout");
 }
@@ -87,9 +87,9 @@ namespace {
 // Struct_1401b6ea0_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b6ea0_cell {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0xE7];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b6ea0_cell) == 0x130, "Struct_1401b6ea0_cell layout");
 }
@@ -496,10 +496,10 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         TagScope inner(0x6a);  // src: GUESS (high) -- cell removal tag scope
         Struct_1401b6ea0_cell* cell = (Struct_1401b6ea0_cell*)FormCast(pKill, desc_1420de160);  // src: GUESS (medium) -- cell form
         if (cell != 0) {
-            if (((byte)cell->unk40 & 1) == 0) {
+            if (((byte)cell->cellFlags & 1) == 0) {
                 // not in the ring: detach from owner if one is set
-                if (cell->unk128 != 0)
-                    TESWorldSpace_ReleaseCell(cell->unk128, cell);
+                if (cell->worldSpace != 0)
+                    TESWorldSpace_ReleaseCell(cell->worldSpace, cell);
             } else {
                 ushort ringCount = handler->ringCount;  // src: GUESS (medium) -- ring entry count
                 ulonglong i = 0;  // src: GUESS (medium) -- ring scan index
@@ -509,7 +509,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
                         if (cur == (long long)cell) {
                             if ((uint)i < (uint)ringCount) {
                                 if (cur != 0)
-                                    handler->unkD1C = handler->unkD1C - 1;
+                                    handler->usedCount = handler->usedCount - 1;
                             } else {
                                 handler->ringCount = (short)i + 1;
                             }
@@ -532,13 +532,13 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         break;
     case 0x47: {
         TagScope inner(0x6a);  // src: GUESS (high) -- array removal tag scope
-        BSTArrayBase_RemoveFirstMatch(&handler->unk6B8, (void**)&slot);
+        BSTArrayBase_RemoveFirstMatch(&handler->addonForms, (void**)&slot);
         break;
     }
     case 0x4c: {
         Struct_1401b6ea0_info* info = (Struct_1401b6ea0_info*)FormCast(pKill, desc_1420de310);  // src: GUESS (medium) -- topic info
-        if (info != 0 && info->unk20 != 0)
-            sub_1403f2470(info, info->unk20);  // retail 0x1401b7029: rdx = info+0x20
+        if (info != 0 && info->dialogueData != 0)
+            sub_1403f2470(info, info->dialogueData);  // retail 0x1401b7029: rdx = info+0x20
         break;
     }
     case 0x5e: {
@@ -546,14 +546,14 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         if (node != 0) {
             TagScope inner(0x65);  // src: GUESS (high) -- addon slot tag scope
             uint slotIndex = node->slotIndex;  // src: GUESS (medium) -- index into the +0xd28 table
-            if (slotIndex < *(ushort*)&handler->unkD32) {
-                long long old = ((long long*)handler->unkD28)[(ulonglong)slotIndex];  // src: GUESS (medium) -- previous slot value
-                ((long long*)handler->unkD28)[(ulonglong)slotIndex] = 0;
+            if (slotIndex < *(ushort*)&handler->addonSize) {
+                long long old = ((long long*)handler->addonNodes)[(ulonglong)slotIndex];  // src: GUESS (medium) -- previous slot value
+                ((long long*)handler->addonNodes)[(ulonglong)slotIndex] = 0;
                 if (old != 0)
-                    handler->unkD34 = handler->unkD34 - 1;
-                ushort last = *(ushort*)&handler->unkD32 - 1;  // src: GUESS (medium) -- new table count
+                    handler->addonCount = handler->addonCount - 1;
+                ushort last = *(ushort*)&handler->addonSize - 1;  // src: GUESS (medium) -- new table count
                 if (slotIndex == last)
-                    *(ushort*)&handler->unkD32 = last;
+                    *(ushort*)&handler->addonSize = last;
             }
         }
         goto generic;

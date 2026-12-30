@@ -31,7 +31,7 @@ namespace {
 // Struct_1401ee0e0_newResource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ee0e0_newResource {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ee0e0_newResource) == 0xC, "Struct_1401ee0e0_newResource layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1401ee0e0_oldResource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ee0e0_oldResource {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401ee0e0_oldResource) == 0x10, "Struct_1401ee0e0_oldResource layout");
@@ -50,9 +50,9 @@ namespace {
 // Struct_1401ee0e0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ee0e0_node {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x30];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ee0e0_node) == 0x130, "Struct_1401ee0e0_node layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1401ee0e0_map: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ee0e0_map {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int entryCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ee0e0_map) == 0x1C, "Struct_1401ee0e0_map layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_1401ee0e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ee0e0_bucket {
     Struct_1401ee0e0_bucket* next;     // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int key;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long entryData;  // 10  src: GUESS (low)
 };
@@ -144,8 +144,8 @@ static_assert(sizeof(Struct_1401ee0e0_bucket) == 0x18, "Struct_1401ee0e0_bucket 
 namespace {
 // Struct_1401ee0e0_bucketHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ee0e0_bucketHead {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long next;           // 00  src: GUESS (medium)
+    unsigned int key;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401ee0e0_bucketHead) == 0x10, "Struct_1401ee0e0_bucketHead layout");
@@ -338,7 +338,7 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
     void** mapVtbl = *(void***)map;  // src: GUESS (high) -- map interface vtable
     Struct_1401ee0e0_bucket* bucket = (Struct_1401ee0e0_bucket*)((unsigned long long**)map->buckets)[((unsigned int (*)(void*, unsigned int))((BSMapBase_vtbl*)mapVtbl)->KeyToHashIndex)(map, key)];  // src: GUESS (medium) -- bucket head; class: RECORDED (receiver seen in the original game)
     if (!bucket) goto L13;
-    while (!((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, key, bucket->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
+    while (!((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, key, bucket->key)) {  // class: GUESS (confidence: medium) (read, not recorded)
         bucket = bucket->next;
         if (!bucket) goto L13;
     }
@@ -348,7 +348,7 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
         if (*entryData == (unsigned long long)GetGlobal_2dd70()) {
             node->flags |= 1;  // mark owner
         } else {
-            BSShaderProperty* proxy = (BSShaderProperty*)((Struct_1401ee0e0_node*)node)->unk128;  // src: GUESS (medium) -- proxy object
+            BSShaderProperty* proxy = (BSShaderProperty*)((Struct_1401ee0e0_node*)node)->shaderProperty;  // src: GUESS (medium) -- proxy object
             if (proxy && ((char*)proxy->GetRTTI() == BSLightingShaderProperty_ms_RTTI || (char*)proxy->GetRTTI() == BSGrassShaderProperty_ms_RTTI)) {
                 Struct_1401ee0e0_newResource* newResource = (Struct_1401ee0e0_newResource*)BGSTextureSet_CreateShaderTextureSet((void*)(*entryData));  // src: GUESS (medium) -- resource to bind
                 Struct_1401ee0e0_material* material = (Struct_1401ee0e0_material*)*(char**)&proxy->material;  // src: GUESS (medium) -- proxy material
@@ -358,9 +358,9 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
                 }
                 Struct_1401ee0e0_oldResource* oldResource = (Struct_1401ee0e0_oldResource*)material->resource;  // src: GUESS (medium) -- currently bound resource
                 if ((char*)oldResource != (char*)newResource) {
-                    if (newResource) _InterlockedIncrement((volatile long*)&newResource->unk08);
+                    if (newResource) _InterlockedIncrement((volatile long*)&newResource->refCount);
                     material->resource = newResource;
-                    if (oldResource && _InterlockedExchangeAdd((volatile long*)&oldResource->unk08, -1) == 1)
+                    if (oldResource && _InterlockedExchangeAdd((volatile long*)&oldResource->refCount, -1) == 1)
                         ((NiRefObject*)oldResource)->DeleteThis();
                 }
                 ((BSLightingShaderMaterialBase*)material)->ClearTextures();
@@ -376,33 +376,33 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
         Struct_1401ee0e0_bucketHead* bucketHead = (Struct_1401ee0e0_bucketHead*)*(unsigned long long**)(bucketOffset + (char*)map->buckets);  // src: GUESS (medium) -- bucket chain head
         if (bucketHead) {
             unsigned long long* erased;  // src: GUESS (medium) -- entry being removed
-            if (((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, removeKey, bucketHead->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                *(unsigned long long*)(bucketOffset + (char*)map->buckets) = bucketHead->unk00;
+            if (((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, removeKey, bucketHead->key)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                *(unsigned long long*)(bucketOffset + (char*)map->buckets) = bucketHead->next;
                 ((void (*)(void*, void*))(*(BSMapBase_vtbl**)map)->ClearValue)(map, bucketHead);  // class: RECORDED (receiver seen in the original game)
                 erased = (unsigned long long*)bucketHead;
             } else {
-                Struct_1401ee0e0_bucketHead* next = (Struct_1401ee0e0_bucketHead*)bucketHead->unk00;  // src: GUESS (medium) -- next in chain
+                Struct_1401ee0e0_bucketHead* next = (Struct_1401ee0e0_bucketHead*)bucketHead->next;  // src: GUESS (medium) -- next in chain
                 if (!next) goto L39;
                 for (;;) {
-                    bool eq = ((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, removeKey, next->unk08);  // src: GUESS (medium) -- key match; class: GUESS (confidence: medium) (read, not recorded)
-                    Struct_1401ee0e0_bucketHead* nextNext = (Struct_1401ee0e0_bucketHead*)next->unk00;  // src: GUESS (medium) -- chain successor
+                    bool eq = ((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, removeKey, next->key);  // src: GUESS (medium) -- key match; class: GUESS (confidence: medium) (read, not recorded)
+                    Struct_1401ee0e0_bucketHead* nextNext = (Struct_1401ee0e0_bucketHead*)next->next;  // src: GUESS (medium) -- chain successor
                     if (eq) {
-                        bucketHead->unk00 = (unsigned long long)nextNext;
+                        bucketHead->next = (unsigned long long)nextNext;
                         ((void (*)(void*, void*))(*(BSMapBase_vtbl**)map)->ClearValue)(map, next);  // class: RECORDED (receiver seen in the original game)
                         erased = (unsigned long long*)next;
                         break;
                     }
                     bucketHead = next;
-                    next = (Struct_1401ee0e0_bucketHead*)next->unk00;
+                    next = (Struct_1401ee0e0_bucketHead*)next->next;
                     if (!nextNext) goto L39;
                 }
             }
             ((void (*)(void*, void*))(*(BSMapBase_vtbl**)map)->DeleteItem)(map, erased);  // class: RECORDED (receiver seen in the original game)
-            --((Struct_1401ee0e0_map*)map)->unk18;
+            --((Struct_1401ee0e0_map*)map)->entryCount;
         }
     }
 L39:
-    if (((Struct_1401ee0e0_map*)map)->unk18) goto L13;
+    if (((Struct_1401ee0e0_map*)map)->entryCount) goto L13;
     return true;
 L13:
     ++*cursor;

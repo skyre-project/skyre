@@ -12,8 +12,8 @@ namespace {
 // Struct_1405fe3c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fe3c0_v8 {
     char* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fe3c0_v8) == 0x10, "Struct_1405fe3c0_v8 layout");
 }
@@ -31,15 +31,15 @@ namespace {
 // Struct_1405fe3c0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fe3c0_v3 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18[0x38];          // 18  src: SHAPE (embedded object: address only)
-    void* unk50;                        // 50
+    void* sharedOwner;                        // 10  src: GUESS (low)
+    unsigned char callbackStorage[0x38];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                        // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* buffer;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
     unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    void* unk88;                        // 88
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    void* fileStorage;                        // 88  src: GUESS (medium)
+    unsigned char contentId[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fe3c0_v3) == 0x98, "Struct_1405fe3c0_v3 layout");
 }
@@ -62,31 +62,31 @@ extern "C" void sub_1405fe3c0() {
     for (unsigned int i = g_FileStreamRequests_DestroyAll_BSTArrayBase; index < i; ++index) {
         Struct_1405fe3c0_v3* object = (Struct_1405fe3c0_v3*)((void**)g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator)[index];
         if (object) {
-            void* unk60 = object->unk60;
+            void* unk60 = object->buffer;
             if (unk60) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(unk60, false);
             }
-            Struct_1405fe3c0_v5* unk88 = (Struct_1405fe3c0_v5*)object->unk88;
+            Struct_1405fe3c0_v5* unk88 = (Struct_1405fe3c0_v5*)object->fileStorage;
             if (unk88) {
                 if (unk88->unk140)
                     unk88->unk140 = 0;
                 BSSystemFileStorage_dtor_c32f0((void**)unk88);
                 ((SizedFree)operator_delete_sized)(unk88, 0x160);
             }
-            BSPlatform_ContentId_dtor((char*)&object->unk90);
+            BSPlatform_ContentId_dtor((char*)&object->contentId);
             BSTArray_BSFixedString_dtor((char**)&object->unk70);
-            char* unk50 = (char*)object->unk50;
+            char* unk50 = (char*)object->callback;
             if (unk50) {
-                (*(void (**)(void*, bool))(*(char**)unk50 + 0x20))(unk50, unk50 != (char*)&object->unk18);
-                object->unk50 = 0;
+                (*(void (**)(void*, bool))(*(char**)unk50 + 0x20))(unk50, unk50 != (char*)&object->callbackStorage);
+                object->callback = 0;
             }
-            Struct_1405fe3c0_v8* unk10 = (Struct_1405fe3c0_v8*)object->unk10;
+            Struct_1405fe3c0_v8* unk10 = (Struct_1405fe3c0_v8*)object->sharedOwner;
             if (unk10) {
-                if (_InterlockedExchangeAdd((volatile long*)&unk10->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1) == 1) {
                     (*(void (**)(void*))(unk10->unk00))(unk10);
-                    if (_InterlockedExchangeAdd((volatile long*)&unk10->unk0C, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
                         ((NiRefObject*)unk10)->DeleteThis();
                 }
             }

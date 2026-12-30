@@ -19,8 +19,8 @@ struct Opaque_1405ec1e0_raw_record;
 namespace {
 // Struct_1405ec1e0_next_after: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ec1e0_next_after {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long dialogueItem;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
     long long scan;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ec1e0_next_after) == 0x18, "Struct_1405ec1e0_next_after layout");
@@ -50,21 +50,21 @@ extern "C" void sub_1405ec1e0(Struct_1405ec1e0_next_after* list_head /* src: GUE
             DialogueItem_LoadGame(entry, stream);
             if (entry) {
                 Struct_1405ec1e0_next_after* tail = list_head;  // src: GUESS (medium) (last node of the list)
-                for (Struct_1405ec1e0_next_after* node = (Struct_1405ec1e0_next_after*)list_head->unk08; node; node = (Struct_1405ec1e0_next_after*)node->unk08)
+                for (Struct_1405ec1e0_next_after* node = (Struct_1405ec1e0_next_after*)list_head->next; node; node = (Struct_1405ec1e0_next_after*)node->next)
                     tail = node;
-                if (tail->unk00) {
+                if (tail->dialogueItem) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     Struct_1405ec1e0_next_after* link = (Struct_1405ec1e0_next_after*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                     if (link) {
-                        link->unk00 = (long long)entry;
-                        link->unk08 = 0;
-                        tail->unk08 = (long long)link;
+                        link->dialogueItem = (long long)entry;
+                        link->next = 0;
+                        tail->next = (long long)link;
                     } else {
-                        tail->unk08 = 0;
+                        tail->next = 0;
                     }
                 } else {
-                    tail->unk00 = (long long)entry;
+                    tail->dialogueItem = (long long)entry;
                 }
             }
             --remaining;
@@ -76,26 +76,26 @@ extern "C" void sub_1405ec1e0(Struct_1405ec1e0_next_after* list_head /* src: GUE
         short pos = 0;  // src: GUESS (medium)
         Struct_1405ec1e0_next_after* cur = list_head;  // src: GUESS (medium)
         for (bool has_cur = (list_head == nullptr); !has_cur; has_cur = (cur == nullptr)) {
-            Struct_1405ec1e0_next_after* next_after = (Struct_1405ec1e0_next_after*)cur->unk08;  // src: GUESS (low)
-            if (!next_after && !cur->unk00)
+            Struct_1405ec1e0_next_after* next_after = (Struct_1405ec1e0_next_after*)cur->next;  // src: GUESS (low)
+            if (!next_after && !cur->dialogueItem)
                 break;
             if (pos == target_index) {
-                found_payload = cur->unk00;
+                found_payload = cur->dialogueItem;
                 break;
             }
             ++pos;
-            cur = (Struct_1405ec1e0_next_after*)cur->unk08;
+            cur = (Struct_1405ec1e0_next_after*)cur->next;
         }
         Struct_1405ec1e0_next_after* scan = list_head;  // src: GUESS (medium)
         for (bool has_scan = (list_head == nullptr); !has_scan; has_scan = (scan == nullptr)) {
-            Struct_1405ec1e0_next_after* scan_next = (Struct_1405ec1e0_next_after*)scan->unk08;  // src: GUESS (low)
-            if (!scan_next && !scan->unk00)
+            Struct_1405ec1e0_next_after* scan_next = (Struct_1405ec1e0_next_after*)scan->next;  // src: GUESS (low)
+            if (!scan_next && !scan->dialogueItem)
                 break;
-            if (found_payload == scan->unk00) {
+            if (found_payload == scan->dialogueItem) {
                 list_head->scan = (long long)scan;
                 return;
             }
-            scan = (Struct_1405ec1e0_next_after*)scan->unk08;
+            scan = (Struct_1405ec1e0_next_after*)scan->next;
         }
     }
 }

@@ -12,9 +12,9 @@
 namespace {
 // Struct_1401f96b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f96b0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* cellsMap;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f96b0_node) == 0x18, "Struct_1401f96b0_node layout");
@@ -23,11 +23,11 @@ namespace {
 // Struct_1401f96b0_cacheEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f96b0_cacheEntry {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
+    int lastFreeIndex;                          // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
 };
@@ -37,11 +37,11 @@ namespace {
 // Struct_1401f96b0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f96b0_newNode {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
+    int lastFreeIndex;                          // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f96b0_newNode) == 0x30, "Struct_1401f96b0_newNode layout");
 }
@@ -77,10 +77,10 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
             if (!cacheEntry) {
                 cacheEntry = (Struct_1401f96b0_cacheEntry*)MemoryManager_Allocate_0b9f0(0x38);  // src: GUESS (low)
                 if (cacheEntry) {
-                    (*(unsigned long long*)&cacheEntry->unk0C) = 0;
-                    cacheEntry->unk18 = g_TESFormMap_FindOrInsertForwarding_data;
-                    cacheEntry->unk14 = 0;
-                    cacheEntry->unk28 = 0;
+                    (*(unsigned long long*)&cacheEntry->capacity) = 0;
+                    cacheEntry->sentinel = g_TESFormMap_FindOrInsertForwarding_data;
+                    cacheEntry->lastFreeIndex = 0;
+                    cacheEntry->entries = 0;
                     cacheEntry->unk30 = 0;
                 } else {
                     cacheEntry = 0;
@@ -98,12 +98,12 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
     Struct_1401f96b0_node* node;  // src: GUESS (low)
     if (bucketArray && (node = (Struct_1401f96b0_node*)(bucketArray + 0x18ULL * ((unsigned)hashValue & (self->cellBlockMapCapacity - 1))),
                         *(char**)&node->next)) {
-        while (node->unk00 != formKey) {
+        while (node->key != formKey) {
             node = (Struct_1401f96b0_node*)node->next;
             if ((char*)node == (char*)self->cellBlockMapSentinel)
                 goto LABEL_16;
         }
-        entry = (char*)node->unk08;
+        entry = (char*)node->cellsMap;
     } else {
     LABEL_16:
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -112,10 +112,10 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
         hashValue = (unsigned long long)newNode;
         entry = (char*)newNode;
         if (newNode) {
-            (*(unsigned long long*)&newNode->unk0C) = 0;
-            newNode->unk14 = 0;
-            newNode->unk18 = g_BGSConstructCellBlocksMap_AddCellForm_data;
-            newNode->unk28 = 0;
+            (*(unsigned long long*)&newNode->capacity) = 0;
+            newNode->lastFreeIndex = 0;
+            newNode->sentinel = g_BGSConstructCellBlocksMap_AddCellForm_data;
+            newNode->entries = 0;
         } else {
             entry = 0;
         }

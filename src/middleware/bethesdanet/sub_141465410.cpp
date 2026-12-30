@@ -7,11 +7,11 @@
 namespace {
 // Struct_141465410_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465410_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long begin;           // 00  src: GUESS (medium)
+    unsigned long long end;           // 08  src: GUESS (medium)
+    unsigned long long textOwner;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineText;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141465410_a1) == 0x28, "Struct_141465410_a1 layout");
@@ -37,20 +37,20 @@ struct Scope {
 }
 
 extern "C" void* sub_141465410(Struct_141465410_a1* self /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk08 = self->unk00;
+    self->begin = 0;
+    self->end = 0;
+    self->textOwner = 0;
+    self->length = 0;
+    self->inlineText = 0;
+    self->end = self->begin;
     FixedString_Append_63de0(self, text);
     const char* g = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
     unsigned long long h = bnet_StringLength(g);
     FixedString_Append_63e90(self, g, h);
     Scope scope;
     char buffer[128];
-    char* p = ((char*)self->unk10 != (char*)self->unk00) ? (char*)self->unk00 : (char*)&self->unk20;
-    void* r8 = (void*)self->unk18;
+    char* p = ((char*)self->textOwner != (char*)self->begin) ? (char*)self->begin : (char*)&self->inlineText;
+    void* r8 = (void*)self->length;
     ((void (*)(void*, void*, void*))sha1_process_Thunk)(scope.d, p, r8);
     bnet_Sha1State_Finish(scope.d);
     EncodeBase64_078b0(buffer, 0x14, self);

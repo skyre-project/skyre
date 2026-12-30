@@ -13,7 +13,7 @@ namespace {
 // Struct_1410542d0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410542d0_cur {
     unsigned char _pad_0[0x180];
-    unsigned char unk180[0x8];  // 180  src: SHAPE (embedded object: address only)
+    unsigned char bufferEnd[0x8];  // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_cur) == 0x188, "Struct_1410542d0_cur layout");
 }
@@ -22,12 +22,12 @@ namespace {
 // Struct_1410542d0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410542d0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    int unk24;                          // 24
+    unsigned char useShapeFilter[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int collisionFilterInfo;                          // 24  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    float unk40;  // 40
+    float hitFraction;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x3C];
-    char* unk80;  // 80
+    char* hitCollidable;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_a2) == 0x88, "Struct_1410542d0_a2 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1410542d0_collisionFilter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410542d0_collisionFilter {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeCollectionFilter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_collisionFilter) == 0x28, "Struct_1410542d0_collisionFilter layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1410542d0_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410542d0_best {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_best) == 0x18, "Struct_1410542d0_best layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1410542d0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410542d0_guard {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_guard) == 0x438, "Struct_1410542d0_guard layout");
 }
@@ -64,9 +64,9 @@ namespace {
 struct Struct_1410542d0_node {
     char* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* transform;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x14];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_node) == 0x30, "Struct_1410542d0_node layout");
 }
@@ -75,8 +75,8 @@ namespace {
 // Struct_1410542d0_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410542d0_link {
     unsigned char _pad_0[0x18];
-    Struct_1410542d0_node* unk18;       // 18
-    Struct_1410542d0_node* unk20;       // 20
+    Struct_1410542d0_node* collidableA;       // 18  src: GUESS (medium)
+    Struct_1410542d0_node* collidableB;       // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_link) == 0x28, "Struct_1410542d0_link layout");
 }
@@ -165,17 +165,17 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
     unsigned char ret = 0;
     Struct_1410542d0_guard* guard = (Struct_1410542d0_guard*)*(char**)&phantom->world;
     if (guard) {
-        char* g = guard->unk430;
+        char* g = guard->ownerWorld;
         if (g) bhkWorld_LockForRead(g);
     }
     res.frac = 1.0f;
     res.k0 = res.k1 = 0xffffffff;
     res.z = 0;
     res.id = 0xffffffff;
-    in.filter = ((Struct_1410542d0_a2*)ray)->unk24;
+    in.filter = ((Struct_1410542d0_a2*)ray)->collisionFilterInfo;
     hkpWorld* sh = phantom->world;
-    if (*((char*)((Struct_1410542d0_a2*)ray)->unk20) && sh && sh->collisionFilter)
-        in.user = (long long)((Struct_1410542d0_collisionFilter*)sh->collisionFilter)->unk20;
+    if (*((char*)((Struct_1410542d0_a2*)ray)->useShapeFilter) && sh && sh->collisionFilter)
+        in.user = (long long)((Struct_1410542d0_collisionFilter*)sh->collisionFilter)->shapeCollectionFilter;
     else
         in.user = 0;
     char hit = 0;
@@ -185,7 +185,7 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
     arr.cap = 0x14;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_1410542d0_cur* cur = (Struct_1410542d0_cur*)tls->stack.cur;
-    char* nxt = (char*)&cur->unk180;
+    char* nxt = (char*)&cur->bufferEnd;
     if (tls->stack.slabSize < 0x180 || nxt > (char*)tls->stack.end)
         cur = (Struct_1410542d0_cur*)hkLifoAllocator_allocateFromNewSlab(tls, 0x180);
     else
@@ -201,11 +201,11 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
         long long self = collAddr;
         do {
             Struct_1410542d0_link* link = (Struct_1410542d0_link*)*(char**)(arr.data + off);
-            Struct_1410542d0_node* node = link->unk18;
-            if ((long long)node == self) node = link->unk20;
+            Struct_1410542d0_node* node = link->collidableA;
+            if ((long long)node == self) node = link->collidableB;
             char* shape = node->shape;
-            if (shape && bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter_pInstance, ((Struct_1410542d0_a2*)ray)->unk24, node->unk2C)) {
-                const __m128* m = (const __m128*)node->unk10;
+            if (shape && bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter_pInstance, ((Struct_1410542d0_a2*)ray)->collisionFilterInfo, node->collisionFilterInfo)) {
+                const __m128* m = (const __m128*)node->transform;
                 in.from = xf(m, _mm_loadu_ps((const float*)&ray[0]));
                 in.to = xf(m, _mm_loadu_ps((const float*)&ray[1]));
                 res.frac = 1.0f;
@@ -214,11 +214,11 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
                 res.id = 0xffffffff;
                 (*(CastVf*)(*(char**)shape + 0x40))(shape, &collAddr, &in, &res);
                 if (*(char*)&collAddr) {
-                    if (!hit || res.frac < ((Struct_1410542d0_a2*)ray)->unk40) {
+                    if (!hit || res.frac < ((Struct_1410542d0_a2*)ray)->hitFraction) {
                         hit = 1;
-                        ((Struct_1410542d0_a2*)ray)->unk40 = res.frac;
+                        ((Struct_1410542d0_a2*)ray)->hitFraction = res.frac;
                         _mm_storeu_ps((float*)&ray[3], res.pos);
-                        ((Struct_1410542d0_a2*)ray)->unk80 = (char*)node;
+                        ((Struct_1410542d0_a2*)ray)->hitCollidable = (char*)node;
                     }
                 }
             }
@@ -226,9 +226,9 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
         } while (--n);
         ret = 0;
     }
-    Struct_1410542d0_best* best = (Struct_1410542d0_best*)((Struct_1410542d0_a2*)ray)->unk80;
+    Struct_1410542d0_best* best = (Struct_1410542d0_best*)((Struct_1410542d0_a2*)ray)->hitCollidable;
     if (best) {
-        hkVector4_setRotatedDir(ray + 3, (const __m128*)best->unk10, ray + 3);
+        hkVector4_setRotatedDir(ray + 3, (const __m128*)best->transform, ray + 3);
         ret = 1;
     }
     int sz = arr.size;
@@ -249,7 +249,7 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
     arr.data = 0;
     arr.capFlags = 0x80000000;
     if (guard) {
-        char* g = guard->unk430;
+        char* g = guard->ownerWorld;
         if (g) bhkWorld_UnlockForRead(g);
     }
     return ret;

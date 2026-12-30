@@ -16,7 +16,7 @@ namespace {
 // Struct_1406bb800_hitActorBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bb800_hitActorBase {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bb800_hitActorBase) == 0x158, "Struct_1406bb800_hitActorBase layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1406bb800_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406bb800_unk00 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* collidableObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bb800_unk00) == 0x18, "Struct_1406bb800_unk00 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1406bb800_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406bb800_unk00_2 {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406bb800_unk00_2) == 0x100, "Struct_1406bb800_unk00_2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1406bb800_hitRefHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bb800_hitRefHandle {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sceneObject;  // 10  src: GUESS (low) (field of bhkNiCollisionObject)
 };
 static_assert(sizeof(Struct_1406bb800_hitRefHandle) == 0x18, "Struct_1406bb800_hitRefHandle layout");
 }
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1406bb800_hitRefHandle) == 0x18, "Struct_1406bb800_h
 namespace {
 // Struct_1406bb800_hitData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bb800_hitData {
-    void* unk00;  // 00
+    void* source;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bb800_hitData) == 0x8, "Struct_1406bb800_hitData layout");
 }
@@ -114,8 +114,8 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
     bhkCharacterController* hitShape = nullptr;  // src: GUESS (low)
     NiAVObject* hitRef;  // src: GUESS (low)
     Struct_1406bb800_hitRefHandle* hitRefHandle;  // src: GUESS (low)
-    if (hitData->unk00 && (hitRefHandle = (Struct_1406bb800_hitRefHandle*)bhkNiCollisionObject_Getbhk(((Struct_1406bb800_unk00*)hitData->unk00)->unk10)) != 0)
-        hitRef = (NiAVObject*)hitRefHandle->unk10;
+    if (hitData->source && (hitRefHandle = (Struct_1406bb800_hitRefHandle*)bhkNiCollisionObject_Getbhk(((Struct_1406bb800_unk00*)hitData->source)->collidableObject)) != 0)
+        hitRef = (NiAVObject*)hitRefHandle->sceneObject;
     else
         hitRef = nullptr;
 
@@ -141,25 +141,25 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
                     hitDir[0] = hitFloats[2];
                     hitDir[1] = hitFloats[3];
                     hitDir[2] = hitFloats[4];
-                    AIProcess* sourceNode = (AIProcess*)((Struct_1406bb800_unk00_2*)sourceRef->unk00)->unkF8;  // src: GUESS (low)
+                    AIProcess* sourceNode = (AIProcess*)((Struct_1406bb800_unk00_2*)sourceRef->source)->currentProcess;  // src: GUESS (low)
                     if (sourceNode)
                         hitShape = (bhkCharacterController*)AIProcess_GetCharController(sourceNode);
                     GrenadeProjectile_ReportCollision(targetActor, (char*)hitShape, hitDir, hitPos);
                 }
-            } else if ((char*)sourceRef->unk00 != TESObjectREFR_pPlayerRefr || !TESHavokUtilities_IsNonSelfDamagingThrownObject((char*)hitData->unk00)) {
+            } else if ((char*)sourceRef->source != TESObjectREFR_pPlayerRefr || !TESHavokUtilities_IsNonSelfDamagingThrownObject((char*)hitData->source)) {
                 float* hitFloats = (float*)hitData;  // src: GUESS (low)
                 float x = hitFloats[8];  // src: GUESS (low)
                 float y = hitFloats[9];  // src: GUESS (low)
                 float z = hitFloats[10];  // src: GUESS (low)
                 float lenSq = (x * x + y * y) + z * z;  // src: GUESS (low)
                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (low)
-                Struct_1406bb800_hitActorBase* hitActorBase = (Struct_1406bb800_hitActorBase*)((Struct_1406bb800_unk00*)hitData->unk00)->unk10;  // src: GUESS (low)
-                float mass = hitActorBase ? bhkRigidBody_GetInverseMass((char*)&hitActorBase->unk150) : 0.0f;  // src: GUESS (low)
+                Struct_1406bb800_hitActorBase* hitActorBase = (Struct_1406bb800_hitActorBase*)((Struct_1406bb800_unk00*)hitData->source)->collidableObject;  // src: GUESS (low)
+                float mass = hitActorBase ? bhkRigidBody_GetInverseMass((char*)&hitActorBase->motion) : 0.0f;  // src: GUESS (low)
                 float mag = TESHavokUtilities_GetDamageForImpact(mass, len);  // src: GUESS (medium)
                 HitDataScope hd;
-                HitData_InitializeImpactData(hd.buf, targetRef, (char*)sourceRef->unk00, mag, hitData);
+                HitData_InitializeImpactData(hd.buf, targetRef, (char*)sourceRef->source, mag, hitData);
                 if (hd.totalDamage > 0.0f)
-                    Actor_HitMe((char*)sourceRef->unk00, (float*)hd.buf);
+                    Actor_HitMe((char*)sourceRef->source, (float*)hd.buf);
             }
         }
     }

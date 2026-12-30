@@ -10,16 +10,16 @@ namespace {
 // Struct_140ad0d70_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad0d70_base {
     unsigned char _pad_0[0x58];
-    char* unk58;                        // 58
-    char* unk60;                        // 60
+    char* node;                        // 58  src: GUESS (medium)
+    char* behavior;                        // 60  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ad0d70_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad0d70_rec {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140ad0d70_rec) == 0x18, "Struct_140ad0d70_rec layout
 namespace {
 // Struct_140ad0d70_rec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad0d70_rec2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -41,7 +41,7 @@ namespace {
 // Struct_140ad0d70_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad0d70_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* behavior;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad0d70_a2) == 0x10, "Struct_140ad0d70_a2 layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_140ad0d70_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad0d70_result {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad0d70_result) == 0x20, "Struct_140ad0d70_result layout");
 }
@@ -72,9 +72,9 @@ namespace {
 // Struct_140ad0d70_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad0d70_tls {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad0d70_tls) == 0x20, "Struct_140ad0d70_tls layout");
 }
@@ -85,35 +85,35 @@ extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool on
 
 extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* ctx /* src: GUESS (medium) */, bool only /* src: GUESS (medium) */) {
     Struct_140ad0d70_tls* tls = (Struct_140ad0d70_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad0d70_rec* rec = (Struct_140ad0d70_rec*)tls->unk08;
-    if ((char*)rec < (char*)tls->unk18) {
-        rec->unk00 = "TthkbBehaviorGraph::copyVariablesToMembersRoot";
-        rec->unk08 = __rdtsc();
-        tls->unk08 = &rec->unk10;
+    Struct_140ad0d70_rec* rec = (Struct_140ad0d70_rec*)tls->timerCursor;
+    if ((char*)rec < (char*)tls->timerEnd) {
+        rec->label = "TthkbBehaviorGraph::copyVariablesToMembersRoot";
+        rec->timeStamp = __rdtsc();
+        tls->timerCursor = &rec->unk10;
     }
-    char* saved = (char*)ctx->unk08;
+    char* saved = (char*)ctx->behavior;
     if (self->variableValueSet.unk00) {
         long long n = self->activeNodes->unk08;
         if (n > 0) {
             long long off = 0;
             do {
                 char* base = *(char**)(self->activeNodes);
-                char* obj = ((Struct_140ad0d70_base*)((char*)base + off))->unk58;
-                ctx->unk08 = ((Struct_140ad0d70_base*)((char*)base + off))->unk60;
+                char* obj = ((Struct_140ad0d70_base*)((char*)base + off))->node;
+                ctx->behavior = ((Struct_140ad0d70_base*)((char*)base + off))->behavior;
                 hkbBindable_copyVariablesToMembers(obj, ctx, only);
                 off += 0x90;
                 --n;
             } while (n);
         }
     }
-    ctx->unk08 = saved;
+    ctx->behavior = saved;
     Struct_140ad0d70_result* result = (Struct_140ad0d70_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad0d70_rec2* rec2 = (Struct_140ad0d70_rec2*)result->unk08;
-    if ((char*)rec2 < (char*)result->unk18) {
-        rec2->unk00 = str_Et;
+    Struct_140ad0d70_rec2* rec2 = (Struct_140ad0d70_rec2*)result->timerCursor;
+    if ((char*)rec2 < (char*)result->timerEnd) {
+        rec2->label = str_Et;
         unsigned long long t = __rdtsc();
-        rec2->unk08 = t;
-        result->unk08 = &rec2->unk10;
+        rec2->timeStamp = t;
+        result->timerCursor = &rec2->unk10;
         return (void*)t;
     }
     return result;

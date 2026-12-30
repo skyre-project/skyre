@@ -5,8 +5,8 @@ namespace {
 // Struct_140d05b60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d05b60_p {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x1];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk02[0x1];           // 02  src: SHAPE (embedded object: address only)
+    unsigned char secondByte[0x1];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdByte[0x1];           // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk03[0x1];           // 03  src: SHAPE (embedded object: address only)
     unsigned char unk04[0x1];           // 04  src: SHAPE (embedded object: address only)
     unsigned char unk05[0x3];           // 05  src: SHAPE (embedded object: address only)
@@ -36,7 +36,7 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
         if (0 < maxBytes) {
             unsigned char leadByte;
             while (leadByte = *(const unsigned char*)p, leadByte != 0) {
-                const unsigned char* q = (const unsigned char*)&p->unk01;
+                const unsigned char* q = (const unsigned char*)&p->secondByte;
                 unsigned v;
                 bool small;
                 if ((char)leadByte < 0) {
@@ -44,7 +44,7 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
                         unsigned char secondByte = *q;
                         if (secondByte == 0) return count;
                         if ((secondByte & 0xc0) == 0x80) {
-                            q = (const unsigned char*)&p->unk02;
+                            q = (const unsigned char*)&p->thirdByte;
                             v = ((int)(char)leadByte & 0x1fU) << 6 | (int)(char)secondByte & 0x3fU;
                             small = v < 0x80;
                         lab_c1:
@@ -54,7 +54,7 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
                         unsigned char secondByte = *q;
                         if (secondByte == 0) return count;
                         if ((secondByte & 0xc0) == 0x80) {
-                            q = (const unsigned char*)&p->unk02;
+                            q = (const unsigned char*)&p->thirdByte;
                             unsigned char thirdByte = *q;
                             if (thirdByte == 0) return count;
                             if ((thirdByte & 0xc0) == 0x80) {
@@ -67,7 +67,7 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
                         unsigned char secondByte = *q;
                         if (secondByte == 0) return count;
                         if ((secondByte & 0xc0) == 0x80) {
-                            q = (const unsigned char*)&p->unk02;
+                            q = (const unsigned char*)&p->thirdByte;
                             unsigned char thirdByte = *q;
                             if (thirdByte == 0) return count;
                             if ((thirdByte & 0xc0) == 0x80) {
@@ -88,7 +88,7 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
                         unsigned char secondByte = *q;
                         if (secondByte == 0) return count;
                         if ((secondByte & 0xc0) == 0x80) {
-                            q = (const unsigned char*)&p->unk02;
+                            q = (const unsigned char*)&p->thirdByte;
                             unsigned char thirdByte = *q;
                             if (thirdByte == 0) return count;
                             if ((thirdByte & 0xc0) == 0x80) {
@@ -113,7 +113,7 @@ extern "C" long long sub_140d05b60(const unsigned char* s, s64 maxBytes) {
                         unsigned char secondByte = *q;
                         if (secondByte == 0) return count;
                         if ((secondByte & 0xc0) == 0x80) {
-                            q = (const unsigned char*)&p->unk02;
+                            q = (const unsigned char*)&p->thirdByte;
                             unsigned char thirdByte = *q;
                             if (thirdByte == 0) return count;
                             if ((thirdByte & 0xc0) == 0x80) {

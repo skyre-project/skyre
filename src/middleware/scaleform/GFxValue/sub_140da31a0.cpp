@@ -35,7 +35,7 @@ struct Struct_140da31a0_v4 {
     unsigned char _pad_0[0x10];
     unsigned int refCountBits;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da31a0_v4) == 0x28, "Struct_140da31a0_v4 layout");
 }
@@ -53,11 +53,11 @@ namespace {
 // Struct_140da31a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da31a0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* result;                        // 08  src: GUESS (medium)
+    void* thisObject;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    Struct_140da31a0_a1_unk30* unk30;   // 30
-    int unk38;                          // 38
+    Struct_140da31a0_a1_unk30* environment;   // 30  src: GUESS (medium)
+    int argCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140da31a0_a1) == 0x40, "Struct_140da31a0_a1 layout");
@@ -88,7 +88,7 @@ __forceinline void Slot(char* a1, char* v4, char** v7, int k, const char* s, siz
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */) {
-    char* unk10 = (char*)object->unk10;
+    char* unk10 = (char*)object->thisObject;
     Struct_140da31a0_v4* matrixObject;
     if (unk10 && (*(unsigned (**)(char*))(*(char**)unk10 + 0x10))(unk10) == 0xF &&
         !(*(unsigned char (**)(char*))(*(char**)unk10 + 0x80))(unk10)) {
@@ -98,26 +98,26 @@ extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */
         if (matrixObject)
             matrixObject->refCountBits = (matrixObject->refCountBits + 1) & 0x8FFFFFFF;
     } else {
-        char* unk520 = object->unk30->unkF0->unk520;
+        char* unk520 = object->environment->unkF0->unk520;
         void* matrixMemory = (*(void* (**)(void*, int))(*(char**)unk520 + 0x50))(unk520, 0x68);
         if (matrixMemory)
-            matrixObject = (Struct_140da31a0_v4*)GASMatrixObject_ctor((void**)matrixMemory, (char*)object->unk30);
+            matrixObject = (Struct_140da31a0_v4*)GASMatrixObject_ctor((void**)matrixMemory, (char*)object->environment);
         else
             matrixObject = 0;
     }
-    GASValue_SetAsObject((char*)object->unk08, (char*)matrixObject);
-    if (object->unk38 > 0) {
-        char** unkF0 = (char**)&object->unk30->unkF0;
+    GASValue_SetAsObject((char*)object->result, (char*)matrixObject);
+    if (object->argCount > 0) {
+        char** unkF0 = (char**)&object->environment->unkF0;
         Slot((char*)object, (char*)matrixObject, unkF0, 0, "a", 1);
-        if (object->unk38 > 1) {
+        if (object->argCount > 1) {
             Slot((char*)object, (char*)matrixObject, unkF0, 1, "b", 1);
-            if (object->unk38 > 2) {
+            if (object->argCount > 2) {
                 Slot((char*)object, (char*)matrixObject, unkF0, 2, "c", 1);
-                if (object->unk38 > 3) {
+                if (object->argCount > 3) {
                     Slot((char*)object, (char*)matrixObject, unkF0, 3, "d", 1);
-                    if (object->unk38 > 4) {
+                    if (object->argCount > 4) {
                         Slot((char*)object, (char*)matrixObject, unkF0, 4, "tx", 2);
-                        if (object->unk38 > 5) {
+                        if (object->argCount > 5) {
                             Slot((char*)object, (char*)matrixObject, unkF0, 5, "ty", 2);
                         }
                     }

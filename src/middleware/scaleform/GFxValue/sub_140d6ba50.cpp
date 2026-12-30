@@ -10,7 +10,7 @@ namespace {
 // Struct_140d6ba50_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6ba50_unk68 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char scriptLog[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6ba50_unk68) == 0x20, "Struct_140d6ba50_unk68 layout");
 }
@@ -28,10 +28,10 @@ namespace {
 // Struct_140d6ba50_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6ba50_v8 {
     unsigned char _pad_0[0x20];
-    Struct_140d6ba50_unk20* unk20;  // 20
+    Struct_140d6ba50_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    void* unk70;                        // 70
-    long long unk78;                    // 78
+    void* elements;                        // 70  src: GUESS (medium)
+    long long elementCount;                    // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6ba50_v8) == 0x80, "Struct_140d6ba50_v8 layout");
 }
@@ -60,14 +60,14 @@ extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv 
     unsigned long long newCapacity;
 
     if ((int)++self->unk90 >= 0xff) {
-        GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d6ba50_unk68*)self->unk68)->unk18, "256 levels of recursion is reached\n");
+        GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d6ba50_unk68*)self->unk68)->scriptLog, "256 levels of recursion is reached\n");
         --self->unk90;
         return;
     }
     contextHeap = *(char**)(void**)&scriptEnv->StringContext_pContext->pHeap;
     argumentObject = GASValue_ToObject((char*)environment, (long long*)scriptEnv);
     argumentArray = (Struct_140d6ba50_v8*)argumentObject;
-    if (!argumentObject || (*(unsigned int (**)(void*))(argumentArray->unk20)->unk10)(&argumentArray->unk20) != 7) {
+    if (!argumentObject || (*(unsigned int (**)(void*))(argumentArray->objectInterface)->unk10)(&argumentArray->objectInterface) != 7) {
         valueMemory = (*(long long (**)(void*, int, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x20, 0);
         if (valueMemory)
             appendedValue = (long long)GASValue_ctor_0b700((char*)valueMemory, (char*)environment);
@@ -91,16 +91,16 @@ extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv 
         --self->unk90;
         return;
     }
-    if (!argumentArray->unk78) {
+    if (!argumentArray->elementCount) {
         --self->unk90;
         return;
     }
     oldSize = *(unsigned int*)&self->unk78;
-    GASArrayObject_Resize((char*)self, argumentArray->unk78 + oldSize);
-    for (i = 0; i < (unsigned long long)argumentArray->unk78;) {
+    GASArrayObject_Resize((char*)self, argumentArray->elementCount + oldSize);
+    for (i = 0; i < (unsigned long long)argumentArray->elementCount;) {
         elementMemory = (*(long long (**)(void*, int, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x20, 0);
         if (elementMemory)
-            copiedValue = (long long)GASValue_ctor_0b700((char*)elementMemory, ((char**)(argumentArray->unk70))[i]);
+            copiedValue = (long long)GASValue_ctor_0b700((char*)elementMemory, ((char**)(argumentArray->elements))[i]);
         else
             copiedValue = 0;
         destIndex = oldSize + (long long)i;

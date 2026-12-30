@@ -5,18 +5,18 @@ namespace {
 // Struct_1413fc940_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fc940_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char views[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char enableds[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bookmarks[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unbookmarks[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char subscribes[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unsubscribes[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char likes[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unlikes[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char downloadStarts[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char downloadEnds[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char reports[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char subscribeAndLikes[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fc940_a2) == 0x68, "Struct_1413fc940_a2 layout");
 }
@@ -37,17 +37,17 @@ extern "C" bool sub_1413fc940(void* json /* src: GUESS (low) */, Struct_1413fc94
     numberContext[0] = "ConvertAuthorStatsBucket";
     bucketContext[0] = "ConvertAuthorStatsBucket";
     bool r = ReadJsonDate(bucketContext, "bucket", object, 0);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "views", &object->unk08, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "enableds", &object->unk10, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "bookmarks", &object->unk18, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unbookmarks", &object->unk20, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "subscribes", &object->unk28, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unsubscribes", &object->unk30, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "likes", &object->unk38, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unlikes", &object->unk40, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "download_starts", &object->unk48, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "download_ends", &object->unk50, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "reports", &object->unk58, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(numberContext, "subscribe_and_likes", &object->unk60, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "views", &object->views, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "enableds", &object->enableds, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "bookmarks", &object->bookmarks, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unbookmarks", &object->unbookmarks, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "subscribes", &object->subscribes, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unsubscribes", &object->unsubscribes, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "likes", &object->likes, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unlikes", &object->unlikes, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "download_starts", &object->downloadStarts, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "download_ends", &object->downloadEnds, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "reports", &object->reports, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "subscribe_and_likes", &object->subscribeAndLikes, 0, false);
     return r;
 }

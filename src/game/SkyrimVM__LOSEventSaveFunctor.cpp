@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1409e71b0_entry_unk00) == 0x20, "Struct_1409e71b0_en
 namespace {
 // Struct_1409e71b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e71b0_entry {
-    Struct_1409e71b0_entry_unk00* unk00;  // 00
+    Struct_1409e71b0_entry_unk00* losData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e71b0_entry) == 0x8, "Struct_1409e71b0_entry layout");
 }
@@ -37,22 +37,22 @@ bool SkyrimVM__LOSEventSaveFunctor::sub_1409e71b0(void* entry__p) {
     SKD_FN(1409e71b0);
     SkyrimVM__LOSEventSaveFunctor* state /* src: GUESS (medium) */ = this;
     Struct_1409e71b0_entry* entry /* src: GUESS (medium) */ = (Struct_1409e71b0_entry*)entry__p;
-    if (state->succeeded && entry->unk00) {
+    if (state->succeeded && entry->losData) {
         state->succeeded = true;
         char* owner = (char*)state->unk10;  // src: GUESS (medium) (vcall receiver)
         bool valid = (*(bool (**)(void*, void*, void*))(*(char**)owner + 0x10))(  // src: GUESS (low)
-            owner, state->saveStream, entry->unk00->unk08);
+            owner, state->saveStream, entry->losData->unk08);
         state->succeeded = valid;
-        if (valid && GameScript_WriteFormIDToSave((SaveStorageWrapper*)(state->saveStream), entry->unk00->unk10)) {
+        if (valid && GameScript_WriteFormIDToSave((SaveStorageWrapper*)(state->saveStream), entry->losData->unk10)) {
             SaveStorageWrapper* target = (SaveStorageWrapper*)state->saveStream;  // src: GUESS (medium)
             state->succeeded = true;
-            if (GameScript_WriteFormIDToSave(target, entry->unk00->unk14)) {
+            if (GameScript_WriteFormIDToSave(target, entry->losData->unk14)) {
                 Opaque_1409e71b0_target2* target2 = (Opaque_1409e71b0_target2*)state->saveStream;  // src: GUESS (medium)
                 state->succeeded = true;
-                if (!BSStorage_Write_unsigned_char(target2, entry->unk00->unk18)) {
+                if (!BSStorage_Write_unsigned_char(target2, entry->losData->unk18)) {
                     Opaque_1409e71b0_target2* target3 = (Opaque_1409e71b0_target2*)state->saveStream;  // src: GUESS (medium)
                     state->succeeded = true;
-                    if (!BSStorage_Write_unsigned_char(target3, entry->unk00->unk1C)) {
+                    if (!BSStorage_Write_unsigned_char(target3, entry->losData->unk1C)) {
                         state->succeeded = true;
                         return true;
                     }

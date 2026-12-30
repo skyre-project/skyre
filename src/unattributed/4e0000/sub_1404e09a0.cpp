@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e09a0_newTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e09a0_newTable {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e09a0_newTable) == 0x18, "Struct_1404e09a0_newTable layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1404e09a0_oldTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e09a0_oldTable {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e09a0_oldTable) == 0x18, "Struct_1404e09a0_oldTable layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1404e09a0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e09a0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e09a0_candidate) == 0x18, "Struct_1404e09a0_candidate layout");
 }
@@ -60,9 +60,9 @@ static_assert(sizeof(Struct_1404e09a0_home) == 0x18, "Struct_1404e09a0_home layo
 namespace {
 // Struct_1404e09a0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e09a0_slot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e09a0_slot) == 0x18, "Struct_1404e09a0_slot layout");
 }
@@ -90,7 +90,7 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
     self->unk0C = resultValue;
     if (newTable != nullptr && (unsigned)resultValue) {
         // Clear the chain link of every new slot before reinserting old entries.
-        char* entry = (char*)&newTable->unk10;  // src: GUESS (medium)
+        char* entry = (char*)&newTable->next;  // src: GUESS (medium)
         unsigned remaining = resultValue;  // src: GUESS (medium)
         do {
             *(unsigned long long*)entry = 0;
@@ -103,13 +103,13 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
         // Reinsert each live old entry; collisions are linked through the +0x10 chain field.
         do {
             --oldCapacity;
-            if (oldTable->unk10) {
+            if (oldTable->next) {
                 BSCRC32_CRC_4Bytes(&slotHash, *(unsigned*)oldTable);
                 char* table = (char*)self->unk618;  // src: GUESS (medium)
                 if (table) {
                     int mask = self->unk04 - 1;  // src: GUESS (medium)
                     Struct_1404e09a0_slot* slot = (Struct_1404e09a0_slot*)(table + 0x18ULL * (slotHash & (unsigned)mask));  // src: GUESS (medium)
-                    if (slot->unk10) {
+                    if (slot->next) {
                         int freeCount = self->unk08;  // src: GUESS (low)
                         Struct_1404e09a0_freeSlot* freeSlot = 0;  // src: GUESS (low)
                         if (freeCount) {
@@ -119,25 +119,25 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
                                 self->unk0C = freeIdx;
                                 candidate = (Struct_1404e09a0_candidate*)(table + 0x18ULL * freeIdx);
-                                if (candidate->unk10) candidate = (Struct_1404e09a0_candidate*)freeSlot;
+                                if (candidate->next) candidate = (Struct_1404e09a0_candidate*)freeSlot;
                                 freeSlot = (Struct_1404e09a0_freeSlot*)candidate;
                             } while (!candidate);
                             self->unk08 = freeCount - 1;
                         }
-                        BSCRC32_CRC_4Bytes(&homeHash, slot->unk00);
+                        BSCRC32_CRC_4Bytes(&homeHash, slot->key);
                         Struct_1404e09a0_home* home = (Struct_1404e09a0_home*)(table + 0x18ULL * (homeHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
                         if ((char*)slot == (char*)home) {
                             if (freeSlot) {
                                 copy24((char*)freeSlot, (unsigned*)oldTable);
-                                resultValue = (unsigned long long)slot->unk10;
+                                resultValue = (unsigned long long)slot->next;
                                 freeSlot->resultValue = resultValue;
-                                slot->unk10 = freeSlot;
+                                slot->next = freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                resultValue = (unsigned long long)slot->unk10;
+                                resultValue = (unsigned long long)slot->next;
                                 freeSlot->resultValue = resultValue;
-                                slot->unk10 = 0;
+                                slot->next = 0;
                             }
                         } else {
                             Struct_1404e09a0_chain* chain = (Struct_1404e09a0_chain*)home->freeSlot;  // src: GUESS (low)
@@ -154,12 +154,12 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
                             home->freeSlot = (char*)freeSlot;
                             copy24((char*)slot, (unsigned*)oldTable);
                             resultValue = self->unk10;
-                            *(unsigned long long*)&slot->unk10 = resultValue;
+                            *(unsigned long long*)&slot->next = resultValue;
                         }
                     } else {
                         copy24((char*)slot, (unsigned*)oldTable);
                         resultValue = self->unk10;
-                        *(unsigned long long*)&slot->unk10 = resultValue;
+                        *(unsigned long long*)&slot->next = resultValue;
                         --*(int*)&self->unk08;
                     }
                 }

@@ -53,8 +53,8 @@ namespace {
 // Struct_140d46660_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d46660_state {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    float unk28;                        // 28
+    void* fillTexture;                        // 20  src: GUESS (low)
+    float cachedBounds;                        // 28  src: GUESS (low)
     unsigned char _pad_2C[0xC];
     int unk38;                          // 38
     int unk3C;                          // 3C
@@ -198,11 +198,11 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
                         ctx.field_18 = GFxCharacter_GetPerspective3D((char*)node, 1);
                         ctx.vftable = GRenderer_Cxform_Identity;
 
-                        ReleaseRef(*(RefObject**)&state->unk20);
+                        ReleaseRef(*(RefObject**)&state->fillTexture);
 
                         (*(void (**)(char*, RenderContext*))(*(char**)node + 0xE8))((char*)node, &ctx);
 
-                        _mm_storeu_ps(&state->unk28, ctx.field_40);
+                        _mm_storeu_ps(&state->cachedBounds, ctx.field_40);
                         state->unk38 = ctx.field_50;
                         state->unk3C = ctx.field_54;
 
@@ -210,11 +210,11 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
                         if (newObj) {
                             _InterlockedExchangeAdd(&newObj->refCount, 1);
                         }
-                        RefObject* oldObj = (RefObject*)state->unk20;
+                        RefObject* oldObj = (RefObject*)state->fillTexture;
                         if (oldObj && _InterlockedExchangeAdd(&oldObj->refCount, -1) == 1) {
                             delete oldObj;
                         }
-                        state->unk20 = ctx.field_60;
+                        state->fillTexture = ctx.field_60;
 
                         ReleaseRef(ctx.field_60);
                     }

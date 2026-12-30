@@ -17,8 +17,8 @@ namespace {
 // Struct_14111b210_nextList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14111b210_nextList {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x270];         // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk280[0x8];          // 280  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x270];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char blockEnd[0x8];          // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14111b210_nextList) == 0x288, "Struct_14111b210_nextList layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14111b210_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14111b210_blk {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x8];  // 280  src: SHAPE (embedded object: address only)
+    unsigned char blockEnd[0x8];  // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14111b210_blk) == 0x288, "Struct_14111b210_blk layout");
 }
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_14111b210_blk) == 0x288, "Struct_14111b210_blk layou
 namespace {
 // Struct_14111b210_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14111b210_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long vertices;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int vertexCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14111b210_a2) == 0x18, "Struct_14111b210_a2 layout");
@@ -55,9 +55,9 @@ static_assert(sizeof(Struct_14111b210_a2) == 0x18, "Struct_14111b210_a2 layout")
 namespace {
 // Struct_14111b210_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14111b210_a3 {
-    unsigned long long unk00;  // 00
+    unsigned long long vertices;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int vertexCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14111b210_a3) == 0x18, "Struct_14111b210_a3 layout");
@@ -147,11 +147,11 @@ extern "C" void hkAlgorithm_quickSortRecursive_EdgeEntry(void* data, int low, un
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (medium) */, Struct_14111b210_a2* hullA /* src: GUESS (medium) */, Struct_14111b210_a3* hullB /* src: GUESS (medium) */, uint64_t* keyOut /* src: GUESS (low) */) {
     int iter = 0;
-    *keyOut = hullA->unk00;
+    *keyOut = hullA->vertices;
     if (*sub_14111bc50(&iter, tolerances->unk08, hullA, hullB, keyOut))
         return 0;
 
-    uint64_t baseVerts = hullA->unk00;
+    uint64_t baseVerts = hullA->vertices;
     unsigned int result = 1;
 
     InplaceArr32_1 initArr;
@@ -165,7 +165,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
     ArrData* curList = (ArrData*)&initArr;
     __m128 savedAxis = baseAxis;
     float tol = tolerances->unk20;
-    int limit = hullA->unk10 + 2 + hullB->unk10;
+    int limit = hullA->vertexCount + 2 + hullB->vertexCount;
 
     InplaceArrPtr_64 allocList;
     allocList.data = allocList.storage;
@@ -196,7 +196,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
             Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             ArrData* nextList = (ArrData*)lifo->cur;
-            char* nextCur = (char*)((Struct_14111b210_nextList*)nextList)->unk280;
+            char* nextCur = (char*)((Struct_14111b210_nextList*)nextList)->blockEnd;
             if (lifo->slabSize < 0x280 || nextCur > lifo->end)
                 nextList = (ArrData*)hkLifoAllocator_allocateFromNewSlab(lifo, 0x280);
             else
@@ -204,7 +204,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
             if (nextList) {
                 nextList->size = 0;
-                nextList->data = ((Struct_14111b210_nextList*)nextList)->unk10;
+                nextList->data = ((Struct_14111b210_nextList*)nextList)->inlineStorage;
                 nextList->capAndFlags = 0x80000010;
             }
 
@@ -345,7 +345,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
                     hkGeomConvexHullBuilder_findWeightedNeighbours(tolerances, hullA, &dirArg, entry->flags, vertIdxA, v0Ptr, v1Ptr, &slotA);
                     hkGeomConvexHullBuilder_findWeightedNeighbours(tolerances, hullB, &dirArg, entry->flags, entry->p1, v0Ptr, v1Ptr, &slotB);
-                    sub_14111cb00(tolerances, (void*)hullB->unk00, &dirArg, entry->flags, entry, v0Ptr, v1Ptr, &slotA, &slotB);
+                    sub_14111cb00(tolerances, (void*)hullB->vertices, &dirArg, entry->flags, entry, v0Ptr, v1Ptr, &slotA, &slotB);
                     sub_14111ce80(stepParams, entry, &slotA, &slotB, nextList);
 
                     slotB.size = 0;
@@ -399,7 +399,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
         ArrData* blk = allocList.data[i];
         Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        if (lifo->slabSize < 0x280 || (char*)((Struct_14111b210_blk*)blk)->unk280 != lifo->cur || lifo->firstNonLifo == blk)
+        if (lifo->slabSize < 0x280 || (char*)((Struct_14111b210_blk*)blk)->blockEnd != lifo->cur || lifo->firstNonLifo == blk)
             hkLifoAllocator_slowBlockFree(lifo, blk, 0x280);
         else
             lifo->cur = (char*)blk;

@@ -31,7 +31,7 @@ namespace {
 // Struct_1410e98a0_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e98a0_cfg {
     unsigned char _pad_0[0x45];
-    unsigned char unk45;  // 45
+    unsigned char materialType;  // 45  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e98a0_cfg) == 0x46, "Struct_1410e98a0_cfg layout");
 }
@@ -40,11 +40,11 @@ namespace {
 // Struct_1410e98a0_rdx_cfg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e98a0_rdx_cfg {
     unsigned char _pad_0[0x30];
-    int unk30;                          // 30
-    int unk34;                          // 34
-    unsigned int unk38;                 // 38
+    int windingShift;                          // 30  src: GUESS (low)
+    int chunkShift;                          // 34  src: GUESS (medium)
+    unsigned int indexMask;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x9];
-    unsigned char unk45;  // 45
+    unsigned char materialType;  // 45  src: GUESS (low)
     unsigned char _pad_46[0x2];
 };
 static_assert(sizeof(Struct_1410e98a0_rdx_cfg) == 0x48, "Struct_1410e98a0_rdx_cfg layout");
@@ -117,7 +117,7 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
 
     if (geometry->a.size <= 0xFF && (builder->unk00 * DAT_141a9714c) >= tempFloats[axis]) {
         Struct_1410e98a0_cfg* cfg = (Struct_1410e98a0_cfg*)builder->unkF8;
-        if (cfg->unk45 != 1 || !hkpCompressedMeshShapeBuilder_hasSeveralMaterials(geometry)) {
+        if (cfg->materialType != 1 || !hkpCompressedMeshShapeBuilder_hasSeveralMaterials(geometry)) {
             TargetObj obj;
             obj.v0 = _mm_setzero_ps();
             obj.a0.data = nullptr;
@@ -158,9 +158,9 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
                     unsigned int maskWord = *(unsigned int*)(base + off - 0x10);
                     *(int*)(base + off - 0xC) = idx;
                     Struct_1410e98a0_rdx_cfg* rdx_cfg = (Struct_1410e98a0_rdx_cfg*)builder->unkF8;
-                    unsigned int sh1 = flagBit << rdx_cfg->unk30;
-                    unsigned int sh2 = (unsigned int)(idx + 1) << rdx_cfg->unk34;
-                    unsigned int msk = rdx_cfg->unk38 & maskWord;
+                    unsigned int sh1 = flagBit << rdx_cfg->windingShift;
+                    unsigned int sh2 = (unsigned int)(idx + 1) << rdx_cfg->chunkShift;
+                    unsigned int msk = rdx_cfg->indexMask & maskWord;
                     *(unsigned int*)(base + off - 4) = sh1 | sh2 | msk;
                 } while (i < mapping->size);
             }

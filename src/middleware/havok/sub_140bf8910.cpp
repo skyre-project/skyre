@@ -11,17 +11,17 @@ namespace {
 // Struct_140bf8910_state_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf8910_state_h {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40
+    unsigned char jobRings[0x8];  // 40  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bf8910_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf8910_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf8910_cur) == 0x18, "Struct_140bf8910_cur layout");
 }
@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_140bf8910_cur) == 0x18, "Struct_140bf8910_cur layout
 namespace {
 // Struct_140bf8910_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf8910_curEnd {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf8910_curEnd) == 0x18, "Struct_140bf8910_curEnd layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140bf8910_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf8910_src {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short byteSize;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf8910_src) == 0x6, "Struct_140bf8910_src layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_140bf8910_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf8910_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf8910_tls) == 0x20, "Struct_140bf8910_tls layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_140bf8910_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf8910_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf8910_tlsEnd) == 0x20, "Struct_140bf8910_tlsEnd layout");
 }
@@ -99,11 +99,11 @@ struct BatchList {
 
 extern "C" void sub_140bf8910(hkJobQueue* self, BatchList* jobs /* name src: FO4_PDB */, int priority /* name src: FO4_PDB */) {
     Struct_140bf8910_tls* tls = (Struct_140bf8910_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf8910_cur* cur = (Struct_140bf8910_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtAddJobBatch";
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_140bf8910_cur* cur = (Struct_140bf8910_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = "TtAddJobBatch";
+        cur->timeStamp = __rdtsc();
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 
     char lockBuf[688];
@@ -115,9 +115,9 @@ extern "C" void sub_140bf8910(hkJobQueue* self, BatchList* jobs /* name src: FO4
         do {
             JobItem job;
             Struct_140bf8910_src* src = (Struct_140bf8910_src*)jobs->items[i];
-            hkString_memCpy((char*)&job, (char*)src, (char*)(uintptr_t)src->unk04);
+            hkString_memCpy((char*)&job, (char*)src, (char*)(uintptr_t)src->byteSize);
             int idx = hkJobQueue_getQueueIndexForJob((char*)self, (unsigned char*)&job);
-            JobRing* q = &((JobRing*)((Struct_140bf8910_state_h*)state)->unk40)[(intptr_t)idx];
+            JobRing* q = &((JobRing*)((Struct_140bf8910_state_h*)state)->jobRings)[(intptr_t)idx];
             if (!priority) {
                 int cap = q->cap;
                 if (q->count >= cap) {
@@ -148,10 +148,10 @@ extern "C" void sub_140bf8910(hkJobQueue* self, BatchList* jobs /* name src: FO4
     ((void (*)(void*, void*))hkJobQueue_unlockQueue)(self, state);  // retail: mov rdx,rsi; mov rcx,r15 (LeaveCriticalSection)
 
     Struct_140bf8910_tlsEnd* tlsEnd = (Struct_140bf8910_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf8910_curEnd* curEnd = (Struct_140bf8910_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140bf8910_curEnd* curEnd = (Struct_140bf8910_curEnd*)tlsEnd->streamCursor;
+    if ((uint64_t)curEnd < tlsEnd->streamEnd) {
+        curEnd->timerName = str_Et;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
     }
 }

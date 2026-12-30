@@ -19,14 +19,14 @@ namespace {
 // Struct_1408c40a0_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c40a0_unk158_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1408c40a0_sourceFiles_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c40a0_sourceFiles_array {
     unsigned char _pad_0[0x9];
-    signed char unk09;  // 09
+    signed char requiresAimCheck;  // 09  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c40a0_sourceFiles_array) == 0xA, "Struct_1408c40a0_sourceFiles_array layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1408c40a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c40a0_target {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float locationX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c40a0_target) == 0x58, "Struct_1408c40a0_target layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1408c40a0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c40a0_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c40a0_unk6A0) == 0x160, "Struct_1408c40a0_unk6A0 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1408c40a0_old: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c40a0_old {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c40a0_old) == 0x10, "Struct_1408c40a0_old layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1408c40a0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c40a0_m {
     unsigned char _pad_0[0x158];
-    Struct_1408c40a0_unk158* unk158;  // 158
+    Struct_1408c40a0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c40a0_m) == 0x160, "Struct_1408c40a0_m layout");
 }
@@ -80,10 +80,10 @@ struct Struct_1408c40a0_ctx {
     unsigned int firstId;                 // 28  src: GUESS (low)
     unsigned int secondId;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* actor;                        // D0  src: GUESS (low)
-    Struct_1408c40a0_target* unkD8;     // D8
+    Struct_1408c40a0_target* cachedTarget;     // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c40a0_ctx) == 0xE0, "Struct_1408c40a0_ctx layout");
 }
@@ -183,13 +183,13 @@ void CombatBehaviorStrafe::Enter() {
     s64* flankSlot = (s64*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408c40a0_m* mgr = (Struct_1408c40a0_m*)tls->unk6A0;
-    Struct_1408c40a0_ctx* ctx = (mgr->unk158)->unk20;
+    Struct_1408c40a0_ctx* ctx = (mgr->behaviorController)->unk20;
     unsigned idx = 0;
 
     // ctx+0xC8 selects between a live actor pointer and a handle to resolve
     Actor* actor;
     unsigned firstId;
-    if (ctx->unkC8) {
+    if (ctx->cacheCount) {
         actor = (Actor*)ctx->actor;
         firstId = 0;
     } else {
@@ -209,11 +209,11 @@ void CombatBehaviorStrafe::Enter() {
     }
     firstGuard.ptr = (char*)actor;
 
-    Struct_1408c40a0_ctx* ctx2 = (mgr->unk158)->unk20;
+    Struct_1408c40a0_ctx* ctx2 = (mgr->behaviorController)->unk20;
     Struct_1408c40a0_target* target;
     unsigned secondId;
-    if (ctx2->unkC8) {
-        target = ctx2->unkD8;
+    if (ctx2->cacheCount) {
+        target = ctx2->cachedTarget;
         secondId = 0;
     } else {
         secondId = ctx2->secondId;
@@ -231,7 +231,7 @@ void CombatBehaviorStrafe::Enter() {
     }
     secondGuard.ptr = (char*)target;
 
-    float* targetPos = &target->unk54;
+    float* targetPos = &target->locationX;
     if (!actor->IsMovementAnimationDriven() && actor->IsPointInViewCone(targetPos, kFloat_1p047198)) {
         float dz = actor->data.location.z - targetPos[2];
         float dy = actor->data.location.y - targetPos[1];
@@ -279,11 +279,11 @@ void CombatBehaviorStrafe::Enter() {
                 r = minRad;
             }
 
-            TESForm* nav = (TESForm*)(((Struct_1408c40a0_unk158_b*)(((Struct_1408c40a0_unk6A0*)tls->unk6A0)->unk158))->unk20);
+            TESForm* nav = (TESForm*)(((Struct_1408c40a0_unk158_b*)(((Struct_1408c40a0_unk6A0*)tls->unk6A0)->behaviorController))->combatController);
             flip ^= 1;
             float flankSpeed = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flip + 2);
             if (CombatController_CheckStraightPath((char*)nav, pos, flankSpeed, r)) {
-                if (!((Struct_1408c40a0_sourceFiles_array*)nav->sourceFiles.array)->unk09 || CombatController_CheckAim((char*)nav, (long long)pos)) {
+                if (!((Struct_1408c40a0_sourceFiles_array*)nav->sourceFiles.array)->requiresAimCheck || CombatController_CheckAim((char*)nav, (long long)pos)) {
                     CombatPathT* pkg = (CombatPathT*)CombatPathUtilities_CreateStraightPath(actor, (int*)pos, kFloat_Neg1_copy2, 1);
                     void* old = (void*)(*flankSlot);
                     if (old != pkg) {
@@ -291,7 +291,7 @@ void CombatBehaviorStrafe::Enter() {
                             _InterlockedIncrement((volatile long*)&pkg->_refCount);
                         }
                         *flankSlot = (long long)pkg;
-                        if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1408c40a0_old*)old)->unk08, -1) == 1) {
+                        if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1408c40a0_old*)old)->refCount, -1) == 1) {
                             ((NiRefObject*)old)->DeleteThis();
                         }
                     }

@@ -85,7 +85,7 @@ namespace {
 // Struct_140c3fea0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3fea0_ctx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* behaviorGraph;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3fea0_ctx) == 0x10, "Struct_140c3fea0_ctx layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_140c3fea0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3fea0_unk08 {
     unsigned char _pad_0[0x58];
-    Struct_140c3fea0_table* unk58;  // 58
+    Struct_140c3fea0_table* poseStateTable;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3fea0_unk08) == 0x60, "Struct_140c3fea0_unk08 layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_140c3fea0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3fea0_node_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char savedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3fea0_node_2) == 0x10, "Struct_140c3fea0_node_2 layout");
 }
@@ -121,11 +121,11 @@ struct Opaque_140c3f7c0_typeTag;
 namespace {
 // Struct_140c3fea0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c3fea0_node {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     int flags;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    Struct_140c3fea0_node* unk20;  // 20
+    Struct_140c3fea0_node* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3fea0_node) == 0x28, "Struct_140c3fea0_node layout");
 }
@@ -134,11 +134,11 @@ namespace {
 // Struct_140c3fea0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c3fea0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3fea0_table) == 0x30, "Struct_140c3fea0_table layout");
 }
@@ -814,7 +814,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
 
     out.name = 0;
     out.flag = 0;
-    BShkbUtils_BuildNodePath((hkbBehaviorGraph*)((Struct_140c3fea0_ctx*)ctx)->unk08, (u64*)&poseState->name, out.buf);
+    BShkbUtils_BuildNodePath((hkbBehaviorGraph*)((Struct_140c3fea0_ctx*)ctx)->behaviorGraph, (u64*)&poseState->name, out.buf);
 
     key = out.name ? out.name : str_Empty_19;
     BSFixedString_ctor_b0f90((char**)&h, key);
@@ -824,22 +824,22 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
         BSFixedString_assign_b11e0((char**)&h, (char**)defaultName);
     }
 
-    table = ((Struct_140c3fea0_unk08*)this->saveData)->unk58;
+    table = ((Struct_140c3fea0_unk08*)this->saveData)->poseStateTable;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)h.s);
 
-    if (table->unk28) {
-        char* base = (char*)table->unk28;  // src: GUESS (medium)
+    if (table->buckets) {
+        char* base = (char*)table->buckets;  // src: GUESS (medium)
         // Bucket index from the hash, then walk the collision chain linked via +0x20.
-        unsigned long long idx = (unsigned long long)(table->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+        unsigned long long idx = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         node = (Struct_140c3fea0_node*)(base + idx * 40);
-        if (node->unk20) {
-            while (node->unk00 != (unsigned long long)h.s) {
-                node = node->unk20;
-                if ((char*)node == (char*)table->unk18)
+        if (node->next) {
+            while (node->key != (unsigned long long)h.s) {
+                node = node->next;
+                if ((char*)node == (char*)table->sentinel)
                     goto LABEL_11;
             }
             {
-                __m128i vec = *(__m128i*)((Struct_140c3fea0_node_2*)node)->unk08;  // src: GUESS (medium)
+                __m128i vec = *(__m128i*)((Struct_140c3fea0_node_2*)node)->savedState;  // src: GUESS (medium)
                 int flags = node->flags;  // src: GUESS (medium)
                 PoseArg arg;  // src: GUESS (medium)
                 poseState->mode = (unsigned char)flags;

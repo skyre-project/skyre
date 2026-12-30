@@ -16,7 +16,7 @@ namespace {
 // Struct_141611c60_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141611c60_entry_2 {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC[0x4];  // DC  src: SHAPE (embedded object: address only)
+    unsigned char elapsedTime[0x4];  // DC  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141611c60_entry_2) == 0xE0, "Struct_141611c60_entry_2 layout");
 }
@@ -26,13 +26,13 @@ namespace {
 struct Struct_141611c60_entry {
     unsigned char _pad_0[0xC8];
     float startPos;                        // C8  src: GUESS (low)
-    float unkCC;                        // CC
+    float fromPos;                        // CC  src: GUESS (medium)
     float targetPos;                        // D0  src: GUESS (low)
-    int unkD4;                          // D4
+    int isAnimating;                          // D4  src: GUESS (medium)
     float fadeAlpha;                        // D8  src: GUESS (low)
     unsigned char _pad_DC[0x18];
     int count;                          // F4  src: GUESS (medium)
-    float unkF8;                        // F8
+    float rowHeight;                        // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141611c60_entry) == 0xFC, "Struct_141611c60_entry layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_141611c60_sink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611c60_sink {
     void* unk00;                        // 00
-    bool unk08;                         // 08
+    bool isVisible;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141611c60_sink) == 0x10, "Struct_141611c60_sink layout");
@@ -52,10 +52,10 @@ namespace {
 struct Struct_141611c60_str {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long length;           // 10  src: GUESS (medium)
     unsigned long long capacity;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
-    unsigned int unk30;  // 30
+    unsigned int cursorPosition;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141611c60_str) == 0x38, "Struct_141611c60_str layout");
@@ -261,9 +261,9 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
     if (cancelPressed) {
         SendMarketplaceEvent(0x17u);
         Struct_141611c60_str* str = (Struct_141611c60_str*)&this->unk68;  // src: GUESS (medium)
-        str->unk30 = 0;
+        str->cursorPosition = 0;
         uint64_t cap = str->capacity;  // src: GUESS (medium)
-        str->unk10 = 0;
+        str->length = 0;
         if (cap >= 0x10)
             str = (Struct_141611c60_str*)str->next;
         *(char*)str = 0;
@@ -343,7 +343,7 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
                 float fadeAlpha = 0.35f;  // src: GUESS (low)
                 entry->count = newCount;
                 float curPos = entry->startPos;  // src: GUESS (low)
-                float targetPos = (float)newCount * entry->unkF8;  // src: GUESS (low)
+                float targetPos = (float)newCount * entry->rowHeight;  // src: GUESS (low)
                 float startPos;  // src: GUESS (low)
                 if (curPos == targetPos) {
                     fadeAlpha = 0.0f;
@@ -352,11 +352,11 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
                     startPos = curPos;
                 }
                 entry->startPos = startPos;
-                entry->unkCC = curPos;
+                entry->fromPos = curPos;
                 entry->targetPos = targetPos;
                 entry->fadeAlpha = fadeAlpha;
-                entry->unkD4 = 1;
-                *(uint64_t*)((Struct_141611c60_entry_2*)entry)->unkDC = 0;
+                entry->isAnimating = 1;
+                *(uint64_t*)((Struct_141611c60_entry_2*)entry)->elapsedTime = 0;
             }
             --state->unk08;
         }
@@ -382,7 +382,7 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
         this->unkE1 = newFlag;
         void** vtbl = (void**)sink->unk00;  // src: GUESS (high)
         if ((char*)vtbl == vtbl_141b5ba50)
-            sink->unk08 = newFlag;
+            sink->isVisible = newFlag;
         else
             ((void (*)(void*, bool))vtbl[5])(sink, newFlag);
     }

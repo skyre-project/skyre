@@ -14,7 +14,7 @@ namespace {
 // Struct_1407ce470_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ce470_b_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ce470_b_2) == 0xA8, "Struct_1407ce470_b_2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1407ce470_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ce470_refr {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ce470_refr) == 0x40, "Struct_1407ce470_refr layout");
 }
@@ -32,10 +32,10 @@ namespace {
 // Struct_1407ce470_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ce470_b {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    char* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    char* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1407ce470_b) == 0x58, "Struct_1407ce470_b layout");
@@ -134,16 +134,16 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
         {
             unsigned char visitFlag /* src: GUESS (medium) */ = 0;
             RefGuard graphGuard;
-            IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->unk38;  // src: GUESS (confidence: medium) (read off the code: vcall IAnimationGraphManagerHolder)
+            IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->graphHolder;  // src: GUESS (confidence: medium) (read off the code: vcall IAnimationGraphManagerHolder)
             if (lockField->GetAnimationGraphManagerImpl(&graphGuard.p)) {
                 Struct_1407ce470_b* b = (Struct_1407ce470_b*)graphGuard.p;
                 TagScope ts(0x3A);
-                SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->unkA0);
+                SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->lock);
                 int res = 1;
-                for (unsigned int i = 0; i < b->unk50; ++i) {
+                for (unsigned int i = 0; i < b->graphCount; ++i) {
                     if (res != 1)
                         break;
-                    char* base = b->unk40 < 0 ? (char*)&b->unk48 : b->unk48;
+                    char* base = b->graphCapacity < 0 ? (char*)&b->graphs : b->graphs;
                     res = sub_140556050(&visitFlag, (void**)(base + 8 * (size_t)i));
                 }
             }
@@ -156,16 +156,16 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
             {
                 char visitFlag2 /* src: GUESS (medium) */ = 0;
                 RefGuard directGraphGuard;
-                IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->unk38;
+                IAnimationGraphManagerHolder* lockField /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)((Struct_1407ce470_refr*)refr)->graphHolder;
                 if (lockField->GetAnimationGraphManagerImpl(&directGraphGuard.p)) {
                     Struct_1407ce470_b* b = (Struct_1407ce470_b*)directGraphGuard.p;
                     TagScope ts(0x3A);
-                    SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->unkA0);
+                    SpinLockGuard lg((volatile unsigned long*)((Struct_1407ce470_b_2*)b)->lock);
                     int res = 1;
-                    for (unsigned int j = 0; j < b->unk50; ++j) {
+                    for (unsigned int j = 0; j < b->graphCount; ++j) {
                         if (res != 1)
                             break;
-                        char* base = b->unk40 < 0 ? (char*)&b->unk48 : b->unk48;
+                        char* base = b->graphCapacity < 0 ? (char*)&b->graphs : b->graphs;
                         res = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(&visitFlag2, (long long**)(base + 8 * (size_t)j));
                     }
                 }

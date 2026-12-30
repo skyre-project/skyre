@@ -9,7 +9,7 @@ namespace {
 // Struct_1404d2680_unk10: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_1404d2680_unk10 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -17,16 +17,16 @@ namespace {
 // Struct_1404d2680_1404d2680: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1404d2680_1404d2680 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1404d2680_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d2680_cur {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long ref;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d2680_cur) == 0x18, "Struct_1404d2680_cur layout");
 }
@@ -50,10 +50,10 @@ extern "C" char sub_1404d2680(clib::BSTScatterTableBody* map /* src: GUESS (medi
     }
     int mask = map->capacity - 1;  // src: GUESS (medium)
     Struct_1404d2680_cur* head = &((Struct_1404d2680_cur*)nodes)[(bucketHash & (unsigned)mask)];  // src: GUESS (medium)
-    if (head->unk10) {
+    if (head->next) {
         Struct_1404d2680_cur* cur = &((Struct_1404d2680_cur*)nodes)[(bucketHash & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
         do {
-            if (cur->unk00 == *key) {
+            if (cur->key == *key) {
                 NiRefObject* oldValue = (NiRefObject*)cur->ref;  // src: GUESS (medium)
                 volatile long* newValue = *value;  // src: GUESS (medium)
                 if ((volatile long*)oldValue != newValue) {
@@ -65,7 +65,7 @@ extern "C" char sub_1404d2680(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 }
                 return 1;
             }
-            cur = (Struct_1404d2680_cur*)cur->unk10;
+            cur = (Struct_1404d2680_cur*)cur->next;
         } while ((unsigned long long*)cur != (unsigned long long*)map->sentinel);
         int freeCount = map->free;  // src: GUESS (medium)
         Struct_1404d2680_cur* freeNode = nullptr;  // src: GUESS (medium)
@@ -76,44 +76,44 @@ extern "C" char sub_1404d2680(clib::BSTScatterTableBody* map /* src: GUESS (medi
             cursor = (unsigned)mask & (cursor - 1);
             map->good = cursor;
             cand = nodes + 3ULL * cursor;
-            if (((Struct_1404d2680_unk10*)cand)->unk10) cand = (unsigned long long*)freeNode;
+            if (((Struct_1404d2680_unk10*)cand)->next) cand = (unsigned long long*)freeNode;
             freeNode = (Struct_1404d2680_cur*)cand;
         } while (!cand);
         map->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(&headHash, head->unk00);
+        BSCRC32_CRC_8Bytes(&headHash, head->key);
         unsigned long long* prev = nodes + 3ULL * (headHash & (unsigned)(map->capacity - 1));  // src: GUESS (medium)
         if ((unsigned long long*)head == prev) {
-            unsigned long long nextSaved = head->unk10;  // src: GUESS (medium)
-            freeNode->unk00 = *key;
+            unsigned long long nextSaved = head->next;  // src: GUESS (medium)
+            freeNode->key = *key;
             freeNode->ref = (unsigned long long)*value;
             volatile long* newRef = *value;  // src: GUESS (medium)
             if (newRef) _InterlockedIncrement(newRef + 2);
             freeNode->ref = (unsigned long long)newRef;
-            freeNode->unk10 = nextSaved;
-            head->unk10 = (unsigned long long)freeNode;
+            freeNode->next = nextSaved;
+            head->next = (unsigned long long)freeNode;
         } else {
             unsigned long long* i;  // src: GUESS (medium)
-            for (i = (unsigned long long*)((Struct_1404d2680_unk10*)prev)->unk10; i != (unsigned long long*)head; i = (unsigned long long*)((Struct_1404d2680_1404d2680*)i)->unk10)
+            for (i = (unsigned long long*)((Struct_1404d2680_unk10*)prev)->next; i != (unsigned long long*)head; i = (unsigned long long*)((Struct_1404d2680_1404d2680*)i)->next)
                 prev = i;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)head));
-            freeNode->unk10 = head->unk10;
-            ((Struct_1404d2680_unk10*)prev)->unk10 = (unsigned long long)freeNode;
+            freeNode->next = head->next;
+            ((Struct_1404d2680_unk10*)prev)->next = (unsigned long long)freeNode;
             unsigned long long sentinel = (unsigned long long)map->sentinel;  // src: GUESS (medium)
-            head->unk00 = *key;
+            head->key = *key;
             head->ref = (unsigned long long)*value;
             volatile long* newRef2 = *value;  // src: GUESS (medium)
             if (newRef2) _InterlockedIncrement(newRef2 + 2);
             head->ref = (unsigned long long)newRef2;
-            head->unk10 = sentinel;
+            head->next = sentinel;
         }
     } else {
         unsigned long long sentinel2 = (unsigned long long)map->sentinel;  // src: GUESS (medium)
-        head->unk00 = *key;
+        head->key = *key;
         head->ref = (unsigned long long)*value;
         volatile long* newRef3 = *value;  // src: GUESS (medium)
         if (newRef3) _InterlockedIncrement(newRef3 + 2);
         head->ref = (unsigned long long)newRef3;
-        head->unk10 = sentinel2;
+        head->next = sentinel2;
         --*(int*)&map->free;
     }
     return 1;

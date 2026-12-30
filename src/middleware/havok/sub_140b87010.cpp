@@ -13,7 +13,7 @@
 namespace {
 // Struct_140b87010_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87010_v10 {
-    char* unk00;                        // 00
+    char* label;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140b87010_v10) == 0x18, "Struct_140b87010_v10 layout
 namespace {
 // Struct_140b87010_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87010_v16 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -36,9 +36,9 @@ namespace {
 // Struct_140b87010_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87010_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87010_Value) == 0x20, "Struct_140b87010_Value layout");
 }
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_140b87010_Value) == 0x20, "Struct_140b87010_Value la
 namespace {
 // Struct_140b87010_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87010_obj {
-    unsigned short unk00;  // 00
+    unsigned short atomType;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0xE];
-    unsigned short unk10;  // 10
+    unsigned short atomSize;  // 10  src: GUESS (medium)
     unsigned char _pad_12[0x1E];
     float usedImpulseFraction;                        // 30  src: GUESS (low)
     float maxAcceleration;                        // 34  src: GUESS (low)
@@ -72,7 +72,7 @@ struct Struct_140b87010_v15 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87010_v15) == 0x20, "Struct_140b87010_v15 layout");
 }
@@ -90,12 +90,12 @@ extern "C" void* sub_140b87010(hkpDynamicsContactMgr* manager, hkpRigidBody* bod
     if (instance) {
         constraintOwner->checkAccessRw();
         Struct_140b87010_Value* Value = (Struct_140b87010_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b87010_v10* unk08 = (Struct_140b87010_v10*)Value->unk08;
-        if ((unsigned long long)unk08 < Value->unk18) {
-            unk08->unk00 = str_TtSetSoftContact;
+        Struct_140b87010_v10* unk08 = (Struct_140b87010_v10*)Value->timerCursor;
+        if ((unsigned long long)unk08 < Value->timerEnd) {
+            unk08->label = str_TtSetSoftContact;
             unsigned long long timeStamp = __rdtsc();
             unk08->timeStamp = timeStamp;
-            Value->unk08 = (unsigned long long)&unk08->unk10;
+            Value->timerCursor = (unsigned long long)&unk08->unk10;
         }
         Struct_140b87010_v12* modifierAtom = (Struct_140b87010_v12*)hkpConstraintInstance_FindModifierAtom((long long)instance, 0x1a);
         if (modifierAtom) {
@@ -106,8 +106,8 @@ extern "C" void* sub_140b87010(hkpDynamicsContactMgr* manager, hkpRigidBody* bod
             hkMemoryAllocator* mm = tb->heap;
             Struct_140b87010_obj* obj = (Struct_140b87010_obj*)mm->blockAlloc(0x40);
             if (obj) {
-                obj->unk00 = 0x1a;
-                obj->unk10 = 0x40;
+                obj->atomType = 0x1a;
+                obj->atomSize = 0x40;
                 *(unsigned int*)&obj->usedImpulseFraction = 0x3DCCCCCD;
                 *(unsigned int*)&obj->maxAcceleration = 0x41A00000;
             }
@@ -117,10 +117,10 @@ extern "C" void* sub_140b87010(hkpDynamicsContactMgr* manager, hkpRigidBody* bod
         }
         Struct_140b87010_v15* result = (Struct_140b87010_v15*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87010_v16* monitorEntry = (Struct_140b87010_v16*)result->monitorEntry;
-        if ((unsigned long long)monitorEntry < result->unk18) {
-            monitorEntry->unk00 = str_Et;
+        if ((unsigned long long)monitorEntry < result->timerEnd) {
+            monitorEntry->label = str_Et;
             unsigned long long t = __rdtsc();
-            monitorEntry->unk08 = t;
+            monitorEntry->timeStamp = t;
             result->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
         return result;

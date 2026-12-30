@@ -10,7 +10,7 @@ namespace {
 // Struct_14137dbe0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14137dbe0_p {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long error;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137dbe0_p) == 0x98, "Struct_14137dbe0_p layout");
 }
@@ -80,7 +80,7 @@ extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium)
     if (object->unk0C == 0x194 && object->unk10 == 0x1389) {
         ResponseGuard g(bnet_Messages_NewListResponse(), &bnet_Messages_DeleteMessageNode_7b9c0);
         Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
-        p->unk90 = 0;
+        p->error = 0;
         bnet_Callback_SetAnswer_7bd10(self->unk23028, &g.ptr);
         void* unk23028 = self->unk23028;
         self->unk23028 = nullptr;
@@ -120,7 +120,7 @@ extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium)
                 (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, errorCode);
             } else {
                 Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
-                p->unk90 = unk1E30;
+                p->error = unk1E30;
                 bnet_Callback_SetAnswer_7bd10(self->unk23028, &g.ptr);
                 void* unk23028 = self->unk23028;
                 self->unk23028 = nullptr;

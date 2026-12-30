@@ -55,7 +55,7 @@ struct Struct_140625b90_currentCharacterID {
 namespace {
 // Struct_140629e70_entries_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140629e70_entries_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char characterEntry[0x48];  // 00  src: GUESS (low)
 };
 }
 
@@ -92,8 +92,8 @@ namespace {
 // Struct_140623a00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140623a00_base {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char saveNameMap[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char characterName[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140623a00_base) == 0x48, "Struct_140623a00_base layout");
 }
@@ -101,7 +101,7 @@ static_assert(sizeof(Struct_140623a00_base) == 0x48, "Struct_140623a00_base layo
 namespace {
 // Struct_140623a00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140623a00_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char characterId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_140623a00_data_el) == 0x48, "Struct_140623a00_data_el layout");
@@ -200,7 +200,7 @@ namespace {
 // Struct_140629e70_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140629e70_buffer {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstNext[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140629e70_buffer) == 0x18, "Struct_140629e70_buffer layout");
 }
@@ -221,9 +221,9 @@ namespace {
 // Struct_140629e70_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140629e70_entries {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140629e70_entries) == 0x18, "Struct_140629e70_entries layout");
 }
@@ -259,8 +259,8 @@ namespace {
 // Struct_140629e70_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140629e70_resolved {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int autoSaveIndex;                 // 08  src: GUESS (low)
+    unsigned int saveIndex;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140629e70_resolved) == 0x10, "Struct_140629e70_resolved layout");
 }
@@ -307,9 +307,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_140623a00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140623a00_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    Struct_140623a00_node* unk10;       // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long name;           // 08  src: GUESS (medium)
+    Struct_140623a00_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140623a00_node) == 0x18, "Struct_140623a00_node layout");
 }
@@ -369,9 +369,9 @@ namespace {
 // Struct_140624ff0_rbx1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140624ff0_rbx1 {
     unsigned char _pad_0[0x100];
-    void* unk100;                       // 100
-    unsigned short unk108;              // 108
-    unsigned short unk10A;              // 10A
+    void* buffer;                       // 100  src: GUESS (medium)
+    unsigned short length;              // 108  src: GUESS (medium)
+    unsigned short capacity;              // 10A  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_140624ff0_rbx1) == 0x110, "Struct_140624ff0_rbx1 layout");
@@ -380,9 +380,9 @@ namespace {
 // Struct_140624ff0_rbx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140624ff0_rbx2 {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    unsigned short unk88;               // 88
-    unsigned short unk8A;               // 8A
+    void* buffer;                        // 80  src: GUESS (medium)
+    unsigned short length;               // 88  src: GUESS (medium)
+    unsigned short capacity;               // 8A  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_140624ff0_rbx2) == 0x90, "Struct_140624ff0_rbx2 layout");
@@ -391,11 +391,11 @@ namespace {
 // Struct_140624ff0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140624ff0_v15 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* fileBuffer;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x148];
-    unsigned char unk180[0x110];        // 180
-    unsigned char unk290[0x90];         // 290
-    unsigned char unk320[0x648];        // 320
+    unsigned char title[0x110];        // 180  src: GUESS (low)
+    unsigned char locationName[0x90];         // 290  src: GUESS (medium)
+    unsigned char description[0x648];        // 320  src: GUESS (medium)
     unsigned int saveDataIconEncodedImageSize;                // 968  src: GUESS (medium)
     unsigned int saveDataIconEncodedImageWidth;                // 96C  src: GUESS (medium)
     unsigned int saveDataIconEncodedImageHeight;                // 970  src: GUESS (medium)
@@ -809,13 +809,13 @@ extern "C" void HashMap_InsertOrUpdate_2b560(void* a, void* b, void* c, void* d)
 namespace {
 // Struct_140629e70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140629e70_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long characterId;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0xC];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    void* unk28;                        // 28
+    unsigned int capacity;                 // 1C  src: GUESS (medium)
+    unsigned int freeCount;                 // 20  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 24  src: GUESS (medium)
+    void* sentinel;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     void* buffer;                        // 38  src: GUESS (low)
     unsigned long long unk40;           // 40
@@ -1170,34 +1170,34 @@ void BGSSaveLoadManager::RemoveSaveGameEntry(void** entry /* src: GUESS (medium)
     if (table) {
         unsigned int mask = this->characterIDNameMap.unk04 - 1;  // src: GUESS (medium) bucket mask
         Struct_140623a00_node* node = &((Struct_140623a00_node*)table)[(hash & mask)];  // src: GUESS (medium) current bucket node
-        if (node->unk10) {
+        if (node->next) {
             Struct_140623a00_node* prev = 0;  // src: GUESS (medium) previous node in chain
             while (!SaveCharacterID_Equal((char*)node, (char*)&key)) {
                 prev = node;
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)this->characterIDNameMap.unk10)
                     goto after_table;
             }
-            Struct_140623a00_node* next = node->unk10;  // src: GUESS (medium) successor node
+            Struct_140623a00_node* next = node->next;  // src: GUESS (medium) successor node
             Struct_140623a00_node* sentinel = (Struct_140623a00_node*)this->characterIDNameMap.unk10;  // src: GUESS (medium) chain end sentinel
             if (next == sentinel) {
                 if (prev)
-                    prev->unk10 = sentinel;
-                node->unk10 = 0;
-                BSFixedString_Release((clib::BSFixedString*)&node->unk08);
+                    prev->next = sentinel;
+                node->next = 0;
+                BSFixedString_Release((clib::BSFixedString*)&node->name);
             } else {
-                node->unk10 = 0;
-                BSFixedString_Release((clib::BSFixedString*)&node->unk08);
+                node->next = 0;
+                BSFixedString_Release((clib::BSFixedString*)&node->name);
                 if (next) {
                     memcpy(node, next, 0x18);
                 } else {
-                    node->unk00 = 0;
-                    node->unk08 = 0;
-                    node->unk10 = 0;
+                    node->key = 0;
+                    node->name = 0;
+                    node->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                next->unk10 = 0;
+                next->next = 0;
             }
             ++*(unsigned int*)&this->characterIDNameMap.unk08;
         }
@@ -1211,7 +1211,7 @@ after_table:
         do {
             if (idx2 != 0xFFFFFFFF)
                 break;
-            if (SaveCharacterID_Equal((char*)((Struct_140623a00_data_el*)mgr->loadedEntries.data)[j].unk00, (char*)&key))
+            if (SaveCharacterID_Equal((char*)((Struct_140623a00_data_el*)mgr->loadedEntries.data)[j].characterId, (char*)&key))
                 idx2 = j;
             ++j;
         } while (j < count2);
@@ -1220,12 +1220,12 @@ after_table:
             if (mgr->loadedEntries.size == 1) {
                 Struct_140623a00_base* base = (Struct_140623a00_base*)mgr->loadedEntries.data;  // src: GUESS (medium) loadedEntries base
                 if (base) {
-                    BSFixedString_Release((clib::BSFixedString*)&base->unk40);
-                    BSTHashMap_dtor_2bf20((char*)&base->unk18);
+                    BSFixedString_Release((clib::BSFixedString*)&base->characterName);
+                    BSTHashMap_dtor_2bf20((char*)&base->saveNameMap);
                     mgr->loadedEntries.size = 0;
                 }
             } else {
-                char* elem = (char*)((Struct_140623a00_data_el*)mgr->loadedEntries.data)[idx2].unk00;  // src: GUESS (medium) entry being removed
+                char* elem = (char*)((Struct_140623a00_data_el*)mgr->loadedEntries.data)[idx2].characterId;  // src: GUESS (medium) entry being removed
                 BSFixedString_Release((clib::BSFixedString*)(elem + 0x40));
                 BSTHashMap_dtor_2bf20(elem + 0x18);
                 BSTArrayBase_MoveItems(&this->loadedEntries.size, (char*)mgr->loadedEntries.data, idx2, idx2 + 1, mgr->loadedEntries.size - idx2 - 1, 0x48);
@@ -1405,7 +1405,7 @@ void BGSSaveLoadManager::CopySaveGames() {
                         Struct_140624ff0_v15* saveRecord = saveObj.ptr;
 
                         u64 uibytesRead /* name src: FO4_PDB */ = 0;
-                        int err2 = BSSystemFile_DoRead((char*)stream.data, saveRecord->unk30, fileSize, &uibytesRead);
+                        int err2 = BSSystemFile_DoRead((char*)stream.data, saveRecord->fileBuffer, fileSize, &uibytesRead);
                         stream.data[0] = (stream.data[0] & 0xA0000000) | err2;
 
                         if ((stream.data[0] & 0x5FFFFFFF) != 0) {
@@ -1434,28 +1434,28 @@ void BGSSaveLoadManager::CopySaveGames() {
                             BGSSaveLoadHeader_LoadHeaderData((BSSaveDataSystemUtilityFile*)saveObj.ptr, (BGSSaveLoadFileEntry*)&hdr);
                             hdr.v54 = 2;
 
-                            Struct_140624ff0_rbx1* rbx1 = (Struct_140624ff0_rbx1*)&saveRecord->unk180;
-                            uint16_t cap1 = rbx1->unk10A;
+                            Struct_140624ff0_rbx1* rbx1 = (Struct_140624ff0_rbx1*)&saveRecord->title;
+                            uint16_t cap1 = rbx1->capacity;
                             char* dst1;
                             if (cap1 < 0xE) {
-                                rbx1->unk100 = rbx1;
+                                rbx1->buffer = rbx1;
                                 cap1 = 0x100;
-                                rbx1->unk10A = 0x100;
+                                rbx1->capacity = 0x100;
                                 dst1 = (char*)rbx1;
                             } else {
-                                dst1 = (char*)rbx1->unk100;
+                                dst1 = (char*)rbx1->buffer;
                             }
                             if (dst1) {
                                 if (cap1 < 1) {
-                                    rbx1->unk108 = 0;
+                                    rbx1->length = 0;
                                 } else {
                                     if (dst1 > str_SAVEPLAYER && dst1 <= str_SAVEPLAYER + 0xD) {
                                         crt_memmove_s_0c1d0(dst1, cap1, str_SAVEPLAYER, 0xD);
                                     } else if (dst1 != str_SAVEPLAYER) {
                                         crt_memcpy_s_0c240(dst1, cap1, str_SAVEPLAYER, 0xD);
                                     }
-                                    ((char*)rbx1->unk100)[0xD] = 0;
-                                    rbx1->unk108 = 0xD;
+                                    ((char*)rbx1->buffer)[0xD] = 0;
+                                    rbx1->length = 0xD;
                                 }
                             }
 
@@ -1468,33 +1468,33 @@ void BGSSaveLoadManager::CopySaveGames() {
                                 if (strlen(hdr.v51) != 0) {
                                     if (BSFixedString_IsEmpty((char*)&hdr.v51))
                                         ((BGSSaveLoadFileEntry*)&hdr.v48)->PopulateFileEntryData();
-                                    BSMaxSizeString_Set(&saveRecord->unk290, hdr.v51, 0);
+                                    BSMaxSizeString_Set(&saveRecord->locationName, hdr.v51, 0);
                                     assignedLoc = true;
                                 }
                             }
                             if (!assignedLoc) {
-                                Struct_140624ff0_rbx2* rbx2 = (Struct_140624ff0_rbx2*)&saveRecord->unk290;
-                                uint16_t cap2 = rbx2->unk8A;
+                                Struct_140624ff0_rbx2* rbx2 = (Struct_140624ff0_rbx2*)&saveRecord->locationName;
+                                uint16_t cap2 = rbx2->capacity;
                                 char* dst2;
                                 if (cap2 < 9) {
-                                    rbx2->unk80 = rbx2;
+                                    rbx2->buffer = rbx2;
                                     cap2 = 0x80;
-                                    rbx2->unk8A = 0x80;
+                                    rbx2->capacity = 0x80;
                                     dst2 = (char*)rbx2;
                                 } else {
-                                    dst2 = (char*)rbx2->unk80;
+                                    dst2 = (char*)rbx2->buffer;
                                 }
                                 if (dst2) {
                                     if (cap2 < 1) {
-                                        rbx2->unk88 = 0;
+                                        rbx2->length = 0;
                                     } else {
                                         if (dst2 > str_Location && dst2 <= str_Location + 8) {
                                             crt_memmove_s_0c1d0(dst2, cap2, str_Location, 8);
                                         } else if (dst2 != str_Location) {
                                             crt_memcpy_s_0c240(dst2, cap2, str_Location, 8);
                                         }
-                                        ((char*)rbx2->unk80)[8] = 0;
-                                        rbx2->unk88 = 8;
+                                        ((char*)rbx2->buffer)[8] = 0;
+                                        rbx2->length = 8;
                                     }
                                 }
                             }
@@ -1526,7 +1526,7 @@ void BGSSaveLoadManager::CopySaveGames() {
                             ((BGSSaveLoadFileEntry*)&hdr.v48)->PopulateFileEntryData();
 
                             BSString_Format_c9390(infoBuf.buf, str_SSDSSS, playerNameText, sLevelAbbrev, hdr.v53, locationText, playTimeDefault, playTimeText);
-                            BSStringT_char_1024_FixedLengthMemoryManagementPolicy_Set(&saveRecord->unk320, infoBuf.data ? infoBuf.data : str_Empty_19, 0);
+                            BSStringT_char_1024_FixedLengthMemoryManagementPolicy_Set(&saveRecord->description, infoBuf.data ? infoBuf.data : str_Empty_19, 0);
 
                             saveRecord->saveDataIconEncodedImageSize = this->saveDataIconEncodedImageSize;
                             saveRecord->saveDataIconEncodedImageWidth = this->saveDataIconEncodedImageWidth;
@@ -2493,11 +2493,11 @@ BGSSaveLoadManagerEntry* BGSSaveLoadManager::FindOrAllocateEntry(char* key /* sr
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator.arr = (char*)entries;
         allocator.pad = 0;
-        index = BSTArrayBase_AddUninitialized((unsigned*)&entries->unk10, &allocator, entries->unk08, 0x48);  // src: GUESS (low)
+        index = BSTArrayBase_AddUninitialized((unsigned*)&entries->count, &allocator, entries->capacity, 0x48);  // src: GUESS (low)
         allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFF) {
             Struct_140629e70_entry* entry = (Struct_140629e70_entry*)&((Struct_140629e70_entries_el*)(*(char**)entries))[(unsigned long long)index];  // src: GUESS (medium)
-            entry->unk00 = 0;
+            entry->characterId = 0;
             entry->unk08 = 0;
             unsigned count = iAutoSaveCount_SaveGame;  // src: GUESS (low)
             unsigned pow2;  // src: GUESS (low)
@@ -2509,10 +2509,10 @@ BGSSaveLoadManagerEntry* BGSSaveLoadManager::FindOrAllocateEntry(char* key /* sr
             } else {
                 pow2 = 0;
             }
-            entry->unk1C = pow2;
-            entry->unk20 = pow2;
-            entry->unk24 = pow2;
-            entry->unk28 = g_BSTScatterTable_ctor_26c70_data;
+            entry->capacity = pow2;
+            entry->freeCount = pow2;
+            entry->lastFreeIndex = pow2;
+            entry->sentinel = g_BSTScatterTable_ctor_26c70_data;
             Opaque_140629e70_buffer* buffer;  // src: GUESS (medium)
             if (count) {
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -2524,9 +2524,9 @@ BGSSaveLoadManagerEntry* BGSSaveLoadManager::FindOrAllocateEntry(char* key /* sr
             entry->buffer = buffer;
             if (count) {
                 if (buffer) {
-                    unsigned remaining = entry->unk1C;  // src: GUESS (low)
+                    unsigned remaining = entry->capacity;  // src: GUESS (low)
                     if (remaining) {
-                        char* cursor = (char*)((Struct_140629e70_buffer*)buffer)->unk10;  // src: GUESS (low)
+                        char* cursor = (char*)((Struct_140629e70_buffer*)buffer)->firstNext;  // src: GUESS (low)
                         do {
                             *(unsigned long long*)cursor = 0;
                             cursor += 0x18;
@@ -2539,8 +2539,8 @@ BGSSaveLoadManagerEntry* BGSSaveLoadManager::FindOrAllocateEntry(char* key /* sr
         }
         Struct_140629e70_resolved* resolved = (Struct_140629e70_resolved*)&((Struct_140629e70_entries_el*)(*(char**)entries))[(unsigned long long)index];  // src: GUESS (medium)
         SaveCharacterID_Assign((char*)resolved, key);
-        resolved->unk0C = 1;
-        resolved->unk08 = 1;
+        resolved->saveIndex = 1;
+        resolved->autoSaveIndex = 1;
     }
     return (BGSSaveLoadManagerEntry*)&((Struct_140629e70_entries_el*)(*(char**)entries))[(unsigned long long)index];
 }

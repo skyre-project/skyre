@@ -68,8 +68,8 @@ namespace {
 // Struct_14040d030_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040d030_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
-    char* unk100;                       // 100
+    unsigned char entries[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* next;                       // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040d030_node) == 0x108, "Struct_14040d030_node layout");
 }
@@ -78,8 +78,8 @@ namespace {
 // Struct_14040d030_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040d030_state {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x640];         // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk660;                // 660
+    unsigned char cloudTextures[0x640];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWeather)
+    unsigned int cloudLayerDisabledBits;                // 660  src: GUESS (low) (field of TESWeather)
 };
 static_assert(sizeof(Struct_14040d030_state) == 0x664, "Struct_14040d030_state layout");
 }
@@ -319,9 +319,9 @@ void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d
             unsigned layerIdx = 0;  // src: GUESS (medium) loop counter
             if (this->numLayers) {
                 unsigned layerBit = 1;  // src: GUESS (medium) one-hot mask of current layer
-                Struct_14040cdc0_node* slot = (Struct_14040cdc0_node*)&state->unk20;  // src: GUESS (medium) 0x10-stride slot table entry
+                Struct_14040cdc0_node* slot = (Struct_14040cdc0_node*)&state->cloudTextures;  // src: GUESS (medium) 0x10-stride slot table entry
                 do {
-                    if ((layerBit & state->unk660) == 0 && slot &&
+                    if ((layerBit & state->cloudLayerDisabledBits) == 0 && slot &&
                         (unsigned)((long long (*)(char* const* self))BSFixedString_length)((char* const*)&slot->unk08)) {
                         void* name = (void*)((TESTexture*)slot)->GetDefaultPath();  // src: GUESS (low) slot name
                         StrTmp tmpStr;  // src: GUESS (medium) temporary string
@@ -333,18 +333,18 @@ void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d
                         if (!head || (node = (Struct_14040d030_node*)*tail, (char*)*tail == (char*)&head->unk100)) {
                             node = (Struct_14040d030_node*)*(char**)&outList->unk20;
                             if (node)
-                                outList->unk20 = node->unk100;
+                                outList->unk20 = node->next;
                             else
                                 node = (Struct_14040d030_node*)((char* (*)(char*, unsigned))AllocateFromScrapHeap)((char*)outList, 0x108);
-                            node->unk100 = 0;
+                            node->next = 0;
                             *(char**)outList->unk10 = (char*)node;
-                            outList->unk10 = &node->unk100;
+                            outList->unk10 = &node->next;
                             *(char**)&outList->unk18 = (char*)node;
                             *tail = node;
                             if (!outList->unk30)
                                 *(char**)&outList->unk30 = (char*)node;
                         }
-                        *tail = &node->unk08;
+                        *tail = &node->entries;
                         ++*(int*)&outList->unk38;
                         BSFixedString_ctor_b1090((long long*)node, (long long*)&tmpStr);
                     }

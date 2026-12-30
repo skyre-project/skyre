@@ -18,7 +18,7 @@ namespace {
 struct Struct_1415c6260_namePtr {
     Struct_1415c6260_namePtr* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6260_namePtr) == 0x20, "Struct_1415c6260_namePtr layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_1415c6260_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6260_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6260_vec) == 0x18, "Struct_1415c6260_vec layout");
 }
@@ -69,7 +69,7 @@ struct Struct_1415c6260_self {
     unsigned char _pad_78[0x108];
     Struct_1415c6260_self_unk180* unk180;  // 180
     unsigned char _pad_188[0x78];
-    void* unk200;  // 200
+    void* confirmDialog;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6260_self) == 0x208, "Struct_1415c6260_self layout");
 }
@@ -200,7 +200,7 @@ extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) *
     (*(void (**)(char*, unsigned int))(*(char**)target + 0x30))(target, 0);
 
     DialogYesNo* dlg = new DialogYesNo();
-    self->unk200 = dlg;
+    self->confirmDialog = dlg;
 
     const char* promptKey = (const char*)StringInternMap_GetOrInsert("CreationsSurePromptDownload");
     StdString prompt;
@@ -215,7 +215,7 @@ extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) *
     std_string_append_14530((u64*)&prompt, " ", 1);
 
     const Struct_1415c6260_namePtr* namePtr = (Struct_1415c6260_namePtr*)self->namePtr;
-    if ((u64)namePtr->unk18 >= 0x10) {
+    if ((u64)namePtr->capacity >= 0x10) {
         namePtr = namePtr->next;
     }
     u64 len2 = -1;
@@ -245,14 +245,14 @@ extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) *
     fnYes.slots[7] = &fnYes;
 
     const char* promptCStr = (prompt.res >= 0x10) ? prompt.ptr : prompt.buf;
-    UI_DialogYesNo_InitChildWidgets((char*)self->unk200, (long long)&dlgData, (long long)promptCStr, (char*)&fnYes, (char*)&fnNo);
+    UI_DialogYesNo_InitChildWidgets((char*)self->confirmDialog, (long long)&dlgData, (long long)promptCStr, (char*)&fnYes, (char*)&fnNo);
 
-    UI_DialogYesNo* dlgPtr = (UI_DialogYesNo*)self->unk200;
+    UI_DialogYesNo* dlgPtr = (UI_DialogYesNo*)self->confirmDialog;
     Struct_1415c6260_vec* vec = (Struct_1415c6260_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);
-    char* end = (char*)vec->unk08;
-    if ((char*)vec->unk10 != end) {
+    char* end = (char*)vec->end;
+    if ((char*)vec->capacityEnd != end) {
         *(void**)end = dlgPtr;
-        *(char**)&vec->unk08 += 8;
+        *(char**)&vec->end += 8;
     } else {
         std_vector_EmplaceReallocate_2f9c0((Vec3*)vec, end, (void**)&dlgPtr);
     }

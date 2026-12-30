@@ -12,7 +12,7 @@ namespace {
 // Struct_14104e210_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104e210_entry_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e210_entry_2) == 0x28, "Struct_14104e210_entry_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 struct Struct_14104e210_this {
     unsigned char _pad_0[0x978];
     void* unk978;                       // 978
-    void* unk980;                       // 980
+    void* pendingRemoveEntities;                       // 980  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e210_this) == 0x988, "Struct_14104e210_this layout");
 }
@@ -31,11 +31,11 @@ namespace {
 // Struct_14104e210_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104e210_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
     signed char offset;  // 40  src: GUESS (low)
     unsigned char _pad_41[0x7];
-    char unk48;  // 48
+    char broadPhaseType;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
 };
 static_assert(sizeof(Struct_14104e210_entry) == 0x50, "Struct_14104e210_entry layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_14104e210_refNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e210_refNode {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short flags;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_14104e210_refNode) == 0x28, "Struct_14104e210_refNode layout");
@@ -112,12 +112,12 @@ void bhkWorld::RemoveBatchedEntities() {
                 // Compact: move entries with a non-null field at +0x10 to the front.
                 long long kept = 0;  // src: GUESS (medium)
                 void** tail = (void**)&((Struct_14104e210_this*)this)->unk978 + liveCount;  // src: GUESS (medium)
-                void** cursor = &((Struct_14104e210_this*)this)->unk980;  // src: GUESS (medium)
+                void** cursor = &((Struct_14104e210_this*)this)->pendingRemoveEntities;  // src: GUESS (medium)
                 do {
                     if (count64 <= 0)
                         break;
                     Struct_14104e210_entry* entry = (Struct_14104e210_entry*)*cursor;  // src: GUESS (medium)
-                    if (entry->unk10) {
+                    if (entry->world) {
                         ++kept;
                         ++cursor;
                     } else {
@@ -129,22 +129,22 @@ void bhkWorld::RemoveBatchedEntities() {
                     }
                 } while (kept < count64);
                 if (liveCount > 0)
-                    hkpWorld_removeEntityBatch(owner, &((Struct_14104e210_this*)this)->unk980, liveCount);
+                    hkpWorld_removeEntityBatch(owner, &((Struct_14104e210_this*)this)->pendingRemoveEntities, liveCount);
             }
             unsigned int idx = 0;  // src: GUESS (medium)
             unsigned int queuedCount = this->pendingRemoveEntityCount;  // src: GUESS (medium)
             if (queuedCount) {
                 do {
-                    Struct_14104e210_entry* entry = (Struct_14104e210_entry*)*(char**)((char*)&((Struct_14104e210_this*)this)->unk980 + 8 * (unsigned long long)idx);  // src: GUESS (medium)
-                    if (entry->unk48 == 1) {
-                        char* fieldBase = (char*)((Struct_14104e210_entry_2*)entry)->unk20;  // src: GUESS (low)
+                    Struct_14104e210_entry* entry = (Struct_14104e210_entry*)*(char**)((char*)&((Struct_14104e210_this*)this)->pendingRemoveEntities + 8 * (unsigned long long)idx);  // src: GUESS (medium)
+                    if (entry->broadPhaseType == 1) {
+                        char* fieldBase = (char*)((Struct_14104e210_entry_2*)entry)->collidable;  // src: GUESS (low)
                         long long offset = entry->offset;  // src: GUESS (low)
                         Struct_14104e210_target* target = (Struct_14104e210_target*)(fieldBase + offset);  // src: GUESS (low)
                         if (target) {
                             Struct_14104e210_refNode* refNode = target->refNode;  // src: GUESS (low)
                             if (refNode) {
-                                refNode->unk20 &= 0xFFDF;
-                                entry = (Struct_14104e210_entry*)*(char**)((char*)&((Struct_14104e210_this*)this)->unk980 + 8 * (unsigned long long)idx);
+                                refNode->flags &= 0xFFDF;
+                                entry = (Struct_14104e210_entry*)*(char**)((char*)&((Struct_14104e210_this*)this)->pendingRemoveEntities + 8 * (unsigned long long)idx);
                             }
                         }
                     }
@@ -154,7 +154,7 @@ void bhkWorld::RemoveBatchedEntities() {
                 } while (idx < queuedCount);
             }
             // Clear the processed slots and reset the count.
-            memset(&((Struct_14104e210_this*)this)->unk980, 0, 8 * (size_t)queuedCount);
+            memset(&((Struct_14104e210_this*)this)->pendingRemoveEntities, 0, 8 * (size_t)queuedCount);
             this->pendingRemoveEntityCount = 0;
         }
     }

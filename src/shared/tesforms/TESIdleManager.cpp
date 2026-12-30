@@ -39,36 +39,36 @@ namespace {
 // Struct_1403b88c0_bucket_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b88c0_bucket_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1403b88c0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b88c0_it {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* entryValue;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1403b88c0_bucket: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b88c0_bucket {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1403b88c0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b88c0_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* forms;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int count;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];           // 20
-    void* unk28;                        // 28
+    unsigned char otherArray[0x8];           // 20  src: GUESS (low)
+    void* otherForms;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x4];
-    unsigned int unk34;  // 34
+    unsigned int otherCount;  // 34  src: GUESS (medium)
 };
 }
 typedef unsigned int u32;
@@ -287,7 +287,7 @@ void TESIdleManager::DestroyRootIdleArrays() {
         it = (u64)buckets;
         do {
             if (it >= end) break;
-            if (((Struct_1403b88c0_it*)it)->unk10)
+            if (((Struct_1403b88c0_it*)it)->next)
                 found = 1;
             else
                 it += 0x18;
@@ -296,29 +296,29 @@ void TESIdleManager::DestroyRootIdleArrays() {
     if (it != last) {
         do {
             if (it) {
-                Struct_1403b88c0_rec* rec = (Struct_1403b88c0_rec*)((Struct_1403b88c0_it*)it)->unk08;  // src: GUESS (medium) (record owned by bucket)
+                Struct_1403b88c0_rec* rec = (Struct_1403b88c0_rec*)((Struct_1403b88c0_it*)it)->entryValue;  // src: GUESS (medium) (record owned by bucket)
                 if (rec) {
-                    u32 n = rec->unk14;
+                    u32 n = rec->count;
                     for (u32 i = 0; i < n; ++i) {
                         TESIdleForm* o = (TESIdleForm*)NiFormArray_GetFormAt((NiFormArray*)rec, i);  // src: GUESS (confidence: medium) (read off the code: o -> TESIdleForm)
                         if (o) ((PolymorphicObject*)o)->DeletingDtor(1);
                     }
-                    n = rec->unk14;
-                    for (u32 i = 0; n && i < (u32)rec->unk14; ++i) ((u64*)rec->unk08)[i] = 0;
-                    *(u64*)&rec->unk14 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1403b88c0_rec)
-                    u32 m = rec->unk34;  // src: GUESS (low) (second array count)
+                    n = rec->count;
+                    for (u32 i = 0; n && i < (u32)rec->count; ++i) ((u64*)rec->forms)[i] = 0;
+                    *(u64*)&rec->count = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1403b88c0_rec)
+                    u32 m = rec->otherCount;  // src: GUESS (low) (second array count)
                     for (u32 i = 0; i < m; ++i) {
-                        TESIdleForm* o = (TESIdleForm*)NiFormArray_GetFormAt((NiFormArray*)&rec->unk20, i);
+                        TESIdleForm* o = (TESIdleForm*)NiFormArray_GetFormAt((NiFormArray*)&rec->otherArray, i);
                         if (o) ((PolymorphicObject*)o)->DeletingDtor(1);
                     }
-                    m = rec->unk34;
-                    for (u32 i = 0; m && i < (u32)rec->unk34; ++i) ((u64*)rec->unk28)[i] = 0;
-                    *(u64*)&rec->unk34 = 0;
+                    m = rec->otherCount;
+                    for (u32 i = 0; m && i < (u32)rec->otherCount; ++i) ((u64*)rec->otherForms)[i] = 0;
+                    *(u64*)&rec->otherCount = 0;
                     delete (Record*)rec;
                 }
             }
             do it += 0x18;
-            while (it < end && !((Struct_1403b88c0_it*)it)->unk10);
+            while (it < end && !((Struct_1403b88c0_it*)it)->next);
         } while (it != last);
     }
     u64* cur = nullptr;  // src: GUESS (medium) (object array cursor)
@@ -340,9 +340,9 @@ void TESIdleManager::DestroyRootIdleArrays() {
         if (n) {
             do {
                 --n;
-                if (bucket->unk10) {
-                    EmptyFunction_bb1d0(bucket, ((Struct_1403b88c0_bucket_2*)bucket)->unk08);
-                    bucket->unk10 = 0;
+                if (bucket->next) {
+                    EmptyFunction_bb1d0(bucket, ((Struct_1403b88c0_bucket_2*)bucket)->entryValue);
+                    bucket->next = 0;
                     BSFixedString_Release(bucket);
                 }
                 ++bucket;

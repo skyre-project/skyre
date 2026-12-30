@@ -11,7 +11,7 @@ namespace {
 // Struct_140d951c0_unkF0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d951c0_unkF0_2 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d951c0_unkF0_2) == 0x500, "Struct_140d951c0_unkF0_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d951c0_ctx2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d951c0_ctx2 {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d951c0_ctx2) == 0xF8, "Struct_140d951c0_ctx2 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140d951c0_ctx1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d951c0_ctx1 {
     unsigned char _pad_0[0xF0];
-    Struct_140d951c0_unkF0* unkF0;  // F0
+    Struct_140d951c0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d951c0_ctx1) == 0xF8, "Struct_140d951c0_ctx1 layout");
 }
@@ -132,7 +132,7 @@ extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium)
         }
 
         Struct_140d951c0_ctx1* ctx1 = (Struct_140d951c0_ctx1*)ctxHolder->unk30;
-        char* pool1 = ctx1->unkF0->unk4F8;
+        char* pool1 = ctx1->globalContext->unk4F8;
         Obj* strNode = (Obj*)GASStringManager_CreateConstStringNode(pool1, styleStr, strlen(styleStr), 0);
         char propFlags = 0;
         ++strNode->refCount;
@@ -143,13 +143,13 @@ extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium)
         ++strNode->refCount;
 
         Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
-        char* pool2 = ((Struct_140d951c0_unkF0_2*)ctx2->unkF0)->unk4F8;
+        char* pool2 = ((Struct_140d951c0_unkF0_2*)ctx2->globalContext)->stringManager;
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool2, "underlineStyle", 14, 0);
         ++nameNode->refCount;
 
         (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
             (char*)&obj->objectInterfaceVtable,
-            (char*)&ctx2->unkF0,
+            (char*)&ctx2->globalContext,
             &nameNode,
             &val,
             &propFlags);
@@ -170,13 +170,13 @@ after_style:
         char propFlags = 0;
         val.u.num = (double)(int64_t)color;
 
-        char* pool = ((Struct_140d951c0_unkF0_2*)ctx2->unkF0)->unk4F8;
+        char* pool = ((Struct_140d951c0_unkF0_2*)ctx2->globalContext)->stringManager;
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineColor", 14, 0);
         ++nameNode->refCount;
 
         (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
             (char*)&obj->objectInterfaceVtable,
-            (char*)&ctx2->unkF0,
+            (char*)&ctx2->globalContext,
             &nameNode,
             &val,
             &propFlags);
@@ -194,13 +194,13 @@ after_style:
         char propFlags = 0;
         val.u.num = (double)(int64_t)color;
 
-        char* pool = ((Struct_140d951c0_unkF0_2*)ctx2->unkF0)->unk4F8;
+        char* pool = ((Struct_140d951c0_unkF0_2*)ctx2->globalContext)->stringManager;
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool, "backgroundColor", 15, 0);
         ++nameNode->refCount;
 
         (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
             (char*)&obj->objectInterfaceVtable,
-            (char*)&ctx2->unkF0,
+            (char*)&ctx2->globalContext,
             &nameNode,
             &val,
             &propFlags);
@@ -218,13 +218,13 @@ after_style:
         char propFlags = 0;
         val.u.num = (double)(int64_t)color;
 
-        char* pool = ((Struct_140d951c0_unkF0_2*)ctx2->unkF0)->unk4F8;
+        char* pool = ((Struct_140d951c0_unkF0_2*)ctx2->globalContext)->stringManager;
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool, "textColor", 9, 0);
         ++nameNode->refCount;
 
         (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
             (char*)&obj->objectInterfaceVtable,
-            (char*)&ctx2->unkF0,
+            (char*)&ctx2->globalContext,
             &nameNode,
             &val,
             &propFlags);

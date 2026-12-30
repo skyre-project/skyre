@@ -12,8 +12,8 @@
 namespace {
 // Struct_140b87360_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87360_v11 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140b87360_v11) == 0x18, "Struct_140b87360_v11 layout
 namespace {
 // Struct_140b87360_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87360_v6 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -35,9 +35,9 @@ namespace {
 // Struct_140b87360_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87360_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87360_Value) == 0x20, "Struct_140b87360_Value layout");
 }
@@ -48,7 +48,7 @@ struct Struct_140b87360_v10 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87360_v10) == 0x20, "Struct_140b87360_v10 layout");
 }
@@ -66,11 +66,11 @@ extern "C" void* sub_140b87360(hkpDynamicsContactMgr* manager, hkpConstraintOwne
     if (result) {
         constraintOwner->checkAccessRw();
         Struct_140b87360_Value* Value = (Struct_140b87360_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b87360_v6* unk08 = (Struct_140b87360_v6*)Value->unk08;
-        if ((unsigned long long)unk08 < Value->unk18) {
-            unk08->unk00 = str_TtSetSurfVisc;
-            unk08->unk08 = __rdtsc();
-            Value->unk08 = (unsigned long long)&unk08->unk10;
+        Struct_140b87360_v6* unk08 = (Struct_140b87360_v6*)Value->timerCursor;
+        if ((unsigned long long)unk08 < Value->timerEnd) {
+            unk08->label = str_TtSetSurfVisc;
+            unk08->timeStamp = __rdtsc();
+            Value->timerCursor = (unsigned long long)&unk08->unk10;
         }
         if (!hkpConstraintInstance_FindModifierAtom(instance, 0x1c)) {
             hkMemoryRouter* tl = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -85,10 +85,10 @@ extern "C" void* sub_140b87360(hkpDynamicsContactMgr* manager, hkpConstraintOwne
         result = TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87360_v10* savedResult = (Struct_140b87360_v10*)result;
         Struct_140b87360_v11* monitorEntry = (Struct_140b87360_v11*)savedResult->monitorEntry;
-        if ((unsigned long long)monitorEntry < savedResult->unk18) {
-            monitorEntry->unk00 = str_Et;
+        if ((unsigned long long)monitorEntry < savedResult->timerEnd) {
+            monitorEntry->label = str_Et;
             result = (void*)__rdtsc();
-            monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
+            monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
             savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
     }

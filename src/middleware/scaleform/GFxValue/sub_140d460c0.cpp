@@ -15,14 +15,14 @@ namespace {
 // Struct_140d460c0_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d460c0_a1_h {
     unsigned char _pad_0[0x2694];
-    unsigned char unk2694[0x8];  // 2694
+    unsigned char focusShownFlags[0x8];  // 2694  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140d460c0_a1_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d460c0_a1_el_b {
-    signed char unk00;                  // 00
+    signed char isFocusRectShown;                  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x4F];         // 01
 };
 }
@@ -30,7 +30,7 @@ struct Struct_140d460c0_a1_el_b {
 namespace {
 // Struct_140d460c0_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d460c0_a1_el {
-    char* unk00;  // 00
+    char* focusedCharacter;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140d460c0_a1_el) == 0x50, "Struct_140d460c0_a1_el layout");
@@ -92,7 +92,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
     if (movieRoot->FocusGroupsCnt) {
         int run = 0;
         do {
-            Struct_140d460c0_slot* slot = (Struct_140d460c0_slot*)((Struct_140d460c0_a1_el*)movieRoot)[i + 0x7B].unk00;
+            Struct_140d460c0_slot* slot = (Struct_140d460c0_slot*)((Struct_140d460c0_a1_el*)movieRoot)[i + 0x7B].focusedCharacter;
             if (slot) {
                 unsigned int* charRef = (unsigned int*)slot->charRef;
                 if (charRef) {
@@ -100,7 +100,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                     ++charRef[2];
                     GRefCountNTSImpl_Release(charRef);
                     void** vt7 = *(void***)charRef;
-                    if (*(char*)&((Struct_140d460c0_a1_el_b*)((Struct_140d460c0_a1_h*)movieRoot)->unk2694)[i].unk00 && ((char (*)(void*))vt7[0x1B0 / 8])(charRef)) {
+                    if (*(char*)&((Struct_140d460c0_a1_el_b*)((Struct_140d460c0_a1_h*)movieRoot)->focusShownFlags)[i].isFocusRectShown && ((char (*)(void*))vt7[0x1B0 / 8])(charRef)) {
                         alignas(16) float m28[16];
                         alignas(16) float m29[16];
                         alignas(16) float tightBounds[4];
@@ -193,7 +193,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                         void** gv = *(void***)GMemory_pGlobalHeap;
                         ((void (*)(void*, void*))gv[0x60 / 8])(GMemory_pGlobalHeap, slot);  // rdx = slot passes through
                     }
-                    ((Struct_140d460c0_a1_el*)movieRoot)[i + 0x7B].unk00 = nullptr;
+                    ((Struct_140d460c0_a1_el*)movieRoot)[i + 0x7B].focusedCharacter = nullptr;
                 }
             }
             i = (unsigned int)(i + 1);

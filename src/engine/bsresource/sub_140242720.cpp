@@ -6,7 +6,7 @@
 namespace {
 // Struct_140242720_g_BSResource_GetOrInitResourceTable_data_4: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140242720_g_BSResource_GetOrInitResourceTable_data_4 {
-    unsigned int unk00;                 // 00
+    unsigned int queueCursor;                 // 00  src: GUESS (low)
     unsigned char _pad_4[0x404];        // 04
 };
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_140242720_DAT_1431a4400_v: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140242720_DAT_1431a4400_v {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    unsigned long long unk48;           // 48
+    void* allocatedBlock;                        // 40  src: GUESS (low)
+    unsigned long long capacity;           // 48  src: GUESS (medium)
     long long unk50;                    // 50
     long long unk58;                    // 58
     unsigned char _pad_60[0x710];
@@ -35,8 +35,8 @@ struct Struct_140242720_DAT_1431a4400 {
     long long unk28;                    // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0xC];
-    void* unk40;                        // 40
-    unsigned long long unk48;           // 48
+    void* allocatedBlock;                        // 40  src: GUESS (low)
+    unsigned long long capacity;           // 48  src: GUESS (medium)
     long long unk50;                    // 50
     long long unk58;                    // 58
     unsigned char _pad_60[0x710];
@@ -62,9 +62,9 @@ namespace {
 // Struct_140242720_DAT_1431a4300: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140242720_DAT_1431a4300 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int primaryExtension;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0xC];
-    unsigned int unk1C;  // 1C
+    unsigned int secondaryExtension;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242720_DAT_1431a4300) == 0x20, "Struct_140242720_DAT_1431a4300 layout");
 }
@@ -97,13 +97,13 @@ extern "C" __int64 sub_140242720() {
             ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk18 = g_BSResource_GetOrInitResourceTable_data;
             ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk28 = 0;
             ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk30 = 0;
-            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk40 = BSResource_DAP_Allocate(0x200);
-            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk48 = 0x40;
+            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->allocatedBlock = BSResource_DAP_Allocate(0x200);
+            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->capacity = 0x40;
             ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk50 = 0;
             ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk58 = 0;
-            crt_memset(((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk40, 0, 0x200);
+            crt_memset(((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->allocatedBlock, 0, 0x200);
             EHVectorConstructorIterator(g_BSResource_GetOrInitResourceTable_data_3, 0x18, 8, sub_140244970, EmptyFunction_45450);
-            *(unsigned*)&((Struct_140242720_g_BSResource_GetOrInitResourceTable_data_4*)g_BSResource_GetOrInitResourceTable_data_4)[-1].unk00 = 0;
+            *(unsigned*)&((Struct_140242720_g_BSResource_GetOrInitResourceTable_data_4*)g_BSResource_GetOrInitResourceTable_data_4)[-1].queueCursor = 0;
             EHVectorConstructorIterator(g_BSResource_GetOrInitResourceTable_data_4, 0x18, 2, sub_140244970, EmptyFunction_45450);
             ((Struct_140242720_DAT_1431a4528*)g_BSResource_GetOrInitResourceTable_data_4)->unk30 = 0;
             ((Struct_140242720_DAT_1431a4528*)g_BSResource_GetOrInitResourceTable_data_4)->unk38 = 0;
@@ -114,8 +114,8 @@ extern "C" __int64 sub_140242720() {
         }
         BSResource_GetLocationRoot(&slot, 0);
         ((Struct_140546d20*)(*(char**)BSResource_EntryDB_LipSynchAnim_pInstance))->unk230 = slot;
-        BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->unk0C, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
-        return BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->unk1C, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
+        BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->primaryExtension, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
+        return BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->secondaryExtension, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
     } catch (...) {
         throw;
     }

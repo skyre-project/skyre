@@ -8,7 +8,7 @@ namespace {
 // Struct_14108e8b0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108e8b0_inner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108e8b0_inner) == 0x28, "Struct_14108e8b0_inner layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14108e8b0_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108e8b0_shapeA {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int type;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14108e8b0_shapeA) == 0x20, "Struct_14108e8b0_shapeA layout");
@@ -65,13 +65,13 @@ namespace {
 // Struct_14108e8b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108e8b0_a1 {
     unsigned char _pad_0[0x10];
-    Struct_14108e8b0_a1_unk10* unk10;  // 10
+    Struct_14108e8b0_a1_unk10* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0xD8];
-    unsigned char unkF0[0x10];          // F0
-    unsigned char unk100[0x40];         // 100
-    unsigned int unk140;                // 140
+    unsigned char boundsMin[0x10];          // F0  src: GUESS (medium)
+    unsigned char boundsMax[0x40];         // 100  src: GUESS (medium)
+    unsigned int boxIndex;                // 140  src: GUESS (low)
     unsigned char _pad_144[0x4];
-    Struct_14108e8b0_a1_unk148* unk148;  // 148
+    Struct_14108e8b0_a1_unk148* phantom;  // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108e8b0_a1) == 0x150, "Struct_14108e8b0_a1 layout");
 }
@@ -112,11 +112,11 @@ struct FirstCdBodyPairCollector {
 
 extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low) */, Struct_14108e8b0_a2* query /* src: GUESS (low) */, void* scratch /* src: GUESS (low) */, unsigned int gridY /* src: GUESS (low) */, unsigned int gridX /* src: GUESS (low) */) {
     (void)scratch;
-    __m128 minPt = (*(__m128*)&controller->unkF0);
-    __m128 span = _mm_sub_ps((*(__m128*)&controller->unk100), minPt);
+    __m128 minPt = (*(__m128*)&controller->boundsMin);
+    __m128 span = _mm_sub_ps((*(__m128*)&controller->boundsMax), minPt);
     __m128 pos = span;
 
-    uintptr_t idx = (uintptr_t)gridX + 3 * ((uintptr_t)gridY + 3 * (uintptr_t)controller->unk140);
+    uintptr_t idx = (uintptr_t)gridX + 3 * ((uintptr_t)gridY + 3 * (uintptr_t)controller->boxIndex);
     unsigned int code = g_hkAvoidBox_data[idx];
     unsigned int div3 = code / 3u;
     unsigned int mod3 = code % 3u;
@@ -134,25 +134,25 @@ extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low
     tmp = _mm_shuffle_ps(tmp, tmp, 0xC9);
     pos = _mm_add_ps(minPt, tmp);
 
-    char* obj = (char*)controller->unk148;
+    char* obj = (char*)controller->phantom;
     (*(void(__fastcall**)(char*, __m128*))(*(uintptr_t*)obj + 0x1A8))(obj, &pos);
 
     Struct_14108e8b0_disp* disp;
     {
-        LockGuard lock((char*)controller->unk10);
-        disp = (Struct_14108e8b0_disp*)controller->unk10->unkC8;
+        LockGuard lock((char*)controller->world);
+        disp = (Struct_14108e8b0_disp*)controller->world->unkC8;
     }
 
     char* tbl = (char*)disp->table;
-    Struct_14108e8b0_inner* inner = (Struct_14108e8b0_inner*)controller->unk148->unk10;
-    char* cdBodyA = inner ? (char*)&inner->unk20 : nullptr;
+    Struct_14108e8b0_inner* inner = (Struct_14108e8b0_inner*)controller->phantom->unk10;
+    char* cdBodyA = inner ? (char*)&inner->collidable : nullptr;
     Struct_14108e8b0_shapeA* shapeA = (Struct_14108e8b0_shapeA*)*(char**)cdBodyA;
     Struct_14108e8b0_shapeA* shapeB = query->shapeB;
     if (!shapeB)
         return false;
 
-    intptr_t typeA = shapeA->unk18;
-    intptr_t typeB = shapeB->unk18;
+    intptr_t typeA = shapeA->type;
+    intptr_t typeB = shapeB->type;
     unsigned char agentIdx = *(unsigned char*)(tbl + (typeA << 5) + typeB + 0x2B0);
     typedef void(__fastcall * GetClosestsFn)(char*, char**, char**, FirstCdBodyPairCollector*);
     GetClosestsFn fn = *(GetClosestsFn*)(tbl + (uintptr_t)agentIdx * 0x28 + 0xAB8);

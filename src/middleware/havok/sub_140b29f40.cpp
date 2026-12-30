@@ -27,7 +27,7 @@ namespace {
 // Struct_140b29f40_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b29f40_data {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -35,11 +35,11 @@ namespace {
 // Struct_140b29f40_info: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b29f40_info {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* node;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    char* unk60;  // 60
+    char* behaviorGraph;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x20];
-    signed char unk88;  // 88
+    signed char isCloned;  // 88  src: GUESS (low)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140b29f40_att: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b29f40_att {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int listenerCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -86,7 +86,7 @@ namespace {
 // Struct_140b29f40_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b29f40_m {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMod;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b29f40_m) == 0x10, "Struct_140b29f40_m layout");
 }
@@ -207,7 +207,7 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
     if ((int)n > 0) {
         long long off = 0;
         for (long long k = n; k; --k) {
-            hkMapBase_insert_a6a60(map, &hkContainerHeapAllocator_s_alloc, ((Struct_140b29f40_data*)((char*)self->active->data + off))->unk50, idx);
+            hkMapBase_insert_a6a60(map, &hkContainerHeapAllocator_s_alloc, ((Struct_140b29f40_data*)((char*)self->active->data + off))->node, idx);
             ++idx;
             off += 0x90;
         }
@@ -245,10 +245,10 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
             for (long long k = n; k; --k) {
                 char* info = (char*)old->data;
                 Struct_140b29f40_m* m = self->map;
-                void* node = ((Struct_140b29f40_info*)((char*)info + off))->unk50;
-                if (hkMapBase_findKey(m, node) > m->unk0C) {
-                    if (*(char*)&((Struct_140b29f40_info*)((char*)info + off))->unk88) {
-                        Struct_140b29f40_beh* beh = (Struct_140b29f40_beh*)((Struct_140b29f40_info*)((char*)info + off))->unk60;
+                void* node = ((Struct_140b29f40_info*)((char*)info + off))->node;
+                if (hkMapBase_findKey(m, node) > m->hashMod) {
+                    if (*(char*)&((Struct_140b29f40_info*)((char*)info + off))->isCloned) {
+                        Struct_140b29f40_beh* beh = (Struct_140b29f40_beh*)((Struct_140b29f40_info*)((char*)info + off))->behaviorGraph;
                         ctx->behavior = (char*)beh;
                         cc->saveA = beh->saveA;
                         cc->saveB = 1;
@@ -276,7 +276,7 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
         cc->saveB = saveB;
         hkbBehaviorGraph_discardUnusedStateListenerClones(self);
         void* att = ctx->character->unk78;
-        if (att && ((Struct_140b29f40_att*)(hkbWorld_getListeners(att)))->unk08 > 0) {
+        if (att && ((Struct_140b29f40_att*)(hkbWorld_getListeners(att)))->listenerCount > 0) {
             long long off = 0;
             int i = 0;
             do {
@@ -284,7 +284,7 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
                 ((void (*)(void*, void*))(*(void***)h)[4])(h, ctx->character);
                 off += 8;
                 ++i;
-            } while (i < ((Struct_140b29f40_att*)(hkbWorld_getListeners(att)))->unk08);
+            } while (i < ((Struct_140b29f40_att*)(hkbWorld_getListeners(att)))->listenerCount);
         }
         hkbBehaviorGraph_clearAllJobs(self);
         Timer(str_Et);

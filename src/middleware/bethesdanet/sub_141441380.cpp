@@ -13,7 +13,7 @@ struct Struct_141441380_p {
     void* unk80;                        // 80
     unsigned char _pad_88[0x808];
     unsigned char unk890[0x18];         // 890  src: SHAPE (embedded object: address only)
-    unsigned char unk8A8[0x8];          // 8A8  src: SHAPE (embedded object: address only)
+    unsigned char contentItems[0x8];          // 8A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141441380_p) == 0x8B0, "Struct_141441380_p layout");
 }
@@ -25,7 +25,7 @@ extern "C" void* DAT_143356370;
 // Tears down a 0x8a8+ object: releases members at +0x8a8/+0x890, frees the buffers at +0x70 and +0x0, then frees self.
 extern "C" void sub_141441380(Struct_141441380_p* p) {
     if (!p) return;
-    std_vector_bnet_Catalog_ContentItem_dtor(&p->unk8A8);
+    std_vector_bnet_Catalog_ContentItem_dtor(&p->contentItems);
     std_vector_dtor_41d40(&p->unk890);
     void* v = p->unk70;
     if (v) {

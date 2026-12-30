@@ -9,26 +9,26 @@ namespace {
 // Struct_1413d22f0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d22f0_a3 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x60];         // 160  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0;               // 1C0
+    unsigned char contentType[0x60];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasContentType;               // 1C0  src: GUESS (medium)
     unsigned char _pad_1C1[0xF];
-    unsigned char unk1D0[0x8];          // 1D0  src: SHAPE (embedded object: address only)
-    unsigned char unk1D8[0xC8];         // 1D8  src: SHAPE (embedded object: address only)
-    unsigned char unk2A0;               // 2A0
+    unsigned char searchTextLength[0x8];          // 1D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char searchText[0xC8];         // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasSearchText;               // 2A0  src: GUESS (medium)
     unsigned char _pad_2A1[0x7];
-    unsigned char unk2A8;               // 2A8
-    unsigned char unk2A9;               // 2A9
+    unsigned char isMarketplace;               // 2A8  src: GUESS (medium)
+    unsigned char hasMarketplace;               // 2A9  src: GUESS (medium)
     unsigned char _pad_2AA[0x6];
-    void* unk2B0;                       // 2B0
-    void* unk2B8;                       // 2B8
+    void* platformsBegin;                       // 2B0  src: GUESS (medium)
+    void* platformsEnd;                       // 2B8  src: GUESS (medium)
     unsigned char _pad_2C0[0x8];
-    unsigned long long unk2C8;          // 2C8
-    unsigned char unk2D0[0x48];         // 2D0  src: SHAPE (embedded object: address only)
-    void* unk318;                       // 318
-    void* unk320;                       // 320
+    unsigned long long platformCount;          // 2C8  src: GUESS (medium)
+    unsigned char inlinePlatforms[0x48];         // 2D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* moderationStatesBegin;                       // 318  src: GUESS (medium)
+    void* moderationStatesEnd;                       // 320  src: GUESS (medium)
     unsigned char _pad_328[0x8];
-    unsigned long long unk330;          // 330
-    unsigned char unk338[0x8];          // 338  src: SHAPE (embedded object: address only)
+    unsigned long long moderationStateCount;          // 330  src: GUESS (medium)
+    unsigned char inlineModerationStates[0x8];          // 338  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d22f0_a3) == 0x340, "Struct_1413d22f0_a3 layout");
 }
@@ -119,20 +119,20 @@ extern "C" char* sub_1413d22f0(char* urlBuilder /* src: GUESS (medium) */, void*
     ContentListUrl(urlBuilder, path, (unsigned int*)query);
     rg.flag = 1;
 
-    if (query->unk1C0) {
-        TempStr ts((unsigned long long*)&query->unk160);
+    if (query->hasContentType) {
+        TempStr ts((unsigned long long*)&query->contentType);
         char* val = ts.inline_buf;
         if (ts.q[2] != ts.q[0])
             val = (char*)ts.q[0];
         bnet_Url_AppendParameter(urlBuilder, "content_type", val);
     }
 
-    if (query->unk2A0) {
+    if (query->hasSearchText) {
         FixedStr200 fs;
         fs.len = 0;
         fs.buf[0] = 0;
-        size_t n = *(size_t*)&query->unk1D0;
-        const char* src = (char*)&query->unk1D8;
+        size_t n = *(size_t*)&query->searchTextLength;
+        const char* src = (char*)&query->searchText;
         if (src) {
             if (n) {
                 FixedString_WarnUnless_5a520(&fs, true, "Source is bigger than available space on buffer");
@@ -162,23 +162,23 @@ extern "C" char* sub_1413d22f0(char* urlBuilder /* src: GUESS (medium) */, void*
         bnet_Url_AppendParameter(urlBuilder, "text", fs.buf);
     }
 
-    if (query->unk2A9) {
+    if (query->hasMarketplace) {
         const char* mp = "false";
-        if (query->unk2A8)
+        if (query->isMarketplace)
             mp = "true";
         bnet_Url_AppendParameter(urlBuilder, "marketplace", (void*)mp);
     }
 
-    if (query->unk2C8) {
+    if (query->platformCount) {
         JsonArrBuilder jb;
-        unsigned long long* p = (unsigned long long*)query->unk2B0;
+        unsigned long long* p = (unsigned long long*)query->platformsBegin;
         unsigned long long* cur = p;
         unsigned long long* end;
-        if (p == (unsigned long long*)query->unk2B8) {
-            cur = (unsigned long long*)&query->unk2D0;
-            end = &((unsigned long long*)query)[query->unk2C8 + 0x5aULL];
+        if (p == (unsigned long long*)query->platformsEnd) {
+            cur = (unsigned long long*)&query->inlinePlatforms;
+            end = &((unsigned long long*)query)[query->platformCount + 0x5aULL];
         } else {
-            end = p + query->unk2C8;
+            end = p + query->platformCount;
         }
         size_t idx = 0;
         size_t count = ((uintptr_t)end - (uintptr_t)cur + 7) >> 3;
@@ -196,16 +196,16 @@ extern "C" char* sub_1413d22f0(char* urlBuilder /* src: GUESS (medium) */, void*
         bnet_Url_AppendQuery(urlBuilder, "hardware_platforms", &jb.ptr);
     }
 
-    if (query->unk330) {
+    if (query->moderationStateCount) {
         JsonArrBuilder jb;
-        unsigned long long* p = (unsigned long long*)query->unk318;
+        unsigned long long* p = (unsigned long long*)query->moderationStatesBegin;
         unsigned long long* cur = p;
         unsigned long long* end;
-        if (p == (unsigned long long*)query->unk320) {
-            cur = (unsigned long long*)&query->unk338;
-            end = &((unsigned long long*)query)[query->unk330 + 0x67ULL];
+        if (p == (unsigned long long*)query->moderationStatesEnd) {
+            cur = (unsigned long long*)&query->inlineModerationStates;
+            end = &((unsigned long long*)query)[query->moderationStateCount + 0x67ULL];
         } else {
-            end = p + query->unk330;
+            end = p + query->moderationStateCount;
         }
         for (; cur != end; ++cur) {
             const char* s;

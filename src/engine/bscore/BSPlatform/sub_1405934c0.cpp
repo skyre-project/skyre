@@ -8,9 +8,9 @@ namespace {
 // Struct_1405934c0_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405934c0_object {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int resultCode;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char content[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405934c0_object) == 0x40, "Struct_1405934c0_object layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1405934c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405934c0_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char contents[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int count;                          // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1405934c0_self) == 0x58, "Struct_1405934c0_self layo
 namespace {
 // Struct_1405934c0_holderArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405934c0_holderArr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_1405934c0_objRef_unk00) == 0x28, "Struct_1405934c0_o
 namespace {
 // Struct_1405934c0_objRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405934c0_objRef {
-    Struct_1405934c0_objRef_unk00* unk00;  // 00
-    void* unk08;                           // 08
+    Struct_1405934c0_objRef_unk00* response;  // 00  src: GUESS (medium)
+    void* controlBlock;                           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405934c0_objRef) == 0x10, "Struct_1405934c0_objRef layout");
 }
@@ -63,7 +63,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
 extern "C" __int64 sub_1405934c0(Struct_1405934c0_self* self /* src: GUESS (low) */, Struct_1405934c0_objRef* objRef /* src: GUESS (medium) */) {
     bool isFlagged;  // src: GUESS (medium)
-    switch (objRef->unk00->unk18) {
+    switch (objRef->response->unk18) {
     case 0:
     case 0x24:
     case 0x2B:
@@ -86,15 +86,15 @@ extern "C" __int64 sub_1405934c0(Struct_1405934c0_self* self /* src: GUESS (low)
     int count = self->count;  // src: GUESS (medium)
     if (count)
         self->count = --count;
-    Struct_1405934c0_object* object = (Struct_1405934c0_object*)objRef->unk00;  // src: GUESS (medium)
-    Struct_1405934c0_holderArr* holderArr = (Struct_1405934c0_holderArr*)&self->unk38;  // src: GUESS (medium)
-    if (!object->unk18) {
-        BSTArray_AppendAndInitElement(holderArr, (BSPlatform__BSUserContent*)&object->unk38);
+    Struct_1405934c0_object* object = (Struct_1405934c0_object*)objRef->response;  // src: GUESS (medium)
+    Struct_1405934c0_holderArr* holderArr = (Struct_1405934c0_holderArr*)&self->contents;  // src: GUESS (medium)
+    if (!object->resultCode) {
+        BSTArray_AppendAndInitElement(holderArr, (BSPlatform__BSUserContent*)&object->content);
         count = self->count;
     }
     if (!count) {
-        BSPlatform_NotifyUserContentEvent(0x25, holderArr, objRef->unk00->unk24, true);
-        char* entry = (char*)holderArr->unk00;  // src: GUESS (medium)
+        BSPlatform_NotifyUserContentEvent(0x25, holderArr, objRef->response->unk24, true);
+        char* entry = (char*)holderArr->entries;  // src: GUESS (medium)
         if (entry) {
             unsigned entryCount = holderArr->entryCount;  // src: GUESS (medium)
             if (entryCount) {
@@ -109,7 +109,7 @@ extern "C" __int64 sub_1405934c0(Struct_1405934c0_self* self /* src: GUESS (low)
             holderArr->entryCount = 0;
         }
     }
-    volatile long* refCount = (volatile long*)objRef->unk08;  // src: GUESS (medium)
+    volatile long* refCount = (volatile long*)objRef->controlBlock;  // src: GUESS (medium)
     if (refCount) {
         // Last strong reference: destroy the object, then drop the weak count.
         if (!_InterlockedDecrement(refCount + 2)) {

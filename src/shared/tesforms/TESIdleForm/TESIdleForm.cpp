@@ -200,8 +200,8 @@ namespace {
 // Struct_1403b8b50_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b8b50_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* entryValue;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b8b50_cur) == 0x18, "Struct_1403b8b50_cur layout");
 }
@@ -209,14 +209,14 @@ namespace {
 // Struct_1403b8b50_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b8b50_child {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* forms;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
     unsigned int count;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];           // 20
-    void* unk28;                        // 28
+    unsigned char otherArray[0x8];           // 20  src: GUESS (low)
+    void* otherForms;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x4];
-    unsigned int unk34;  // 34
+    unsigned int otherCount;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b8b50_child) == 0x38, "Struct_1403b8b50_child layout");
 }
@@ -802,7 +802,7 @@ void TESIdleForm::ClearAnimationRecords() {
         do {
             if ((char*)cur >= limit)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = true;
             else
                 ++cur;
@@ -811,7 +811,7 @@ void TESIdleForm::ClearAnimationRecords() {
 
     while ((char*)cur != endSentinel) {
         if (cur) {
-            Struct_1403b8b50_child* child = (Struct_1403b8b50_child*)cur->unk08;  // src: GUESS (medium)
+            Struct_1403b8b50_child* child = (Struct_1403b8b50_child*)cur->entryValue;  // src: GUESS (medium)
             if (child) {
                 unsigned int count = child->count;  // src: GUESS (medium)
                 unsigned int i = 0;  // src: GUESS (medium)
@@ -829,36 +829,36 @@ void TESIdleForm::ClearAnimationRecords() {
                 if (count) {
                     do {
                         size_t idx = j++;  // src: GUESS (medium)
-                        ((unsigned long long*)child->unk08)[idx] = 0;
+                        ((unsigned long long*)child->forms)[idx] = 0;
                     } while (j < child->count);
                 }
                 *(unsigned long long*)&child->count = 0;
 
                 unsigned int k = 0;  // src: GUESS (medium)
-                unsigned int count2 = child->unk34;  // src: GUESS (medium)
+                unsigned int count2 = child->otherCount;  // src: GUESS (medium)
                 if (count2) {
                     do {
-                        BaseFormComponent* entry2 = ((TESIdleForm * (*)(void* p, unsigned int idx)) NiFormArray_GetFormAt)(&child->unk20, k);  // src: GUESS (medium)
+                        BaseFormComponent* entry2 = ((TESIdleForm * (*)(void* p, unsigned int idx)) NiFormArray_GetFormAt)(&child->otherArray, k);  // src: GUESS (medium)
                         if (entry2)
                             entry2->__vecDelDtor(1);
                         ++k;
                     } while (k < count2);
-                    count2 = child->unk34;
+                    count2 = child->otherCount;
                 }
 
                 unsigned int m = 0;  // src: GUESS (medium)
                 if (count2) {
                     do {
                         size_t idx2 = m++;  // src: GUESS (medium)
-                        ((unsigned long long*)child->unk28)[idx2] = 0;
-                    } while (m < child->unk34);
+                        ((unsigned long long*)child->otherForms)[idx2] = 0;
+                    } while (m < child->otherCount);
                 }
-                *(unsigned long long*)&child->unk34 = 0;
+                *(unsigned long long*)&child->otherCount = 0;
             }
         }
         do
             ++cur;
-        while ((char*)cur < limit && !cur->unk10);
+        while ((char*)cur < limit && !cur->next);
     }
 }
 

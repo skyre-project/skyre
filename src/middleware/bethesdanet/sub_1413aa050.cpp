@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1413aa050_queued) == 0x18, "Struct_1413aa050_queued 
 
 struct Struct_1413aa050_entry {
     Struct_1413aa050_queued* task;      // 00
-    void* unk08;                        // 08
+    void* taskDeleter;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413aa050_entry) == 0x10, "Struct_1413aa050_entry layout");
 

@@ -42,8 +42,8 @@ namespace {
 // Struct_140864270_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140864270_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char threats[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatThreatMap)
 };
 static_assert(sizeof(Struct_140864270_self) == 0x38, "Struct_140864270_self layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140864270_firstLive: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140864270_firstLive {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864270_firstLive) == 0x18, "Struct_140864270_firstLive layout");
 }
@@ -59,8 +59,8 @@ namespace {
 // Struct_140864270_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140864270_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* threat;                        // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864270_cur) == 0x18, "Struct_140864270_cur layout");
 }
@@ -76,15 +76,15 @@ namespace {
 // Struct_140864270_handleTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140864270_handleTarget {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* handleRefObject;                        // 20  src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x1C];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float angleX;                        // 48  src: GUESS (medium)
+    float angleY;                        // 4C  src: GUESS (medium)
+    float angleZ;                        // 50  src: GUESS (medium)
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864270_handleTarget) == 0x60, "Struct_140864270_handleTarget layout");
 }
@@ -92,15 +92,15 @@ namespace {
 // Struct_140864270_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140864270_target {
     unsigned char _pad_0[0x20];
-    Struct_140864270_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_140864270_unk20* handleRefObject;      // 20  src: GUESS (low)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x1C];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float angleX;                        // 48  src: GUESS (medium)
+    float angleY;                        // 4C  src: GUESS (medium)
+    float angleZ;                        // 50  src: GUESS (medium)
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864270_target) == 0x60, "Struct_140864270_target layout");
 }
@@ -409,8 +409,8 @@ CombatThreatMap* CombatThreatMap::Construct() {
 void CombatThreatMap::UpdateThreats() {
     SKD_FN(140864270);
     clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
-    LockGuard g{(char*)((Struct_140864270_self*)self)->unk30};
-    BSReadWriteLock_LockForWrite((volatile unsigned long*)((Struct_140864270_self*)self)->unk30);
+    LockGuard g{(char*)((Struct_140864270_self*)self)->lock};
+    BSReadWriteLock_LockForWrite((volatile unsigned long*)((Struct_140864270_self*)self)->lock);
     unsigned count = self->capacity;  // src: GUESS (medium)
     if (count != self->free) {
         Struct_140864270_firstLive* firstLive = 0;  // src: GUESS (medium)
@@ -422,7 +422,7 @@ void CombatThreatMap::UpdateThreats() {
             firstLive = (Struct_140864270_firstLive*)*(char**)&self->entries;
             do {
                 if ((char*)firstLive >= arrEnd) break;
-                if (firstLive->unk10)
+                if (firstLive->next)
                     found = 1;
                 else
                     ++firstLive;
@@ -438,7 +438,7 @@ void CombatThreatMap::UpdateThreats() {
             CombatThreat* actor = 0;  // src: GUESS (medium)
             CombatThreat* actorHeld = 0;  // src: GUESS (medium)
             if (it.cur) {
-                CombatThreat* actorObj = (CombatThreat*)((Struct_140864270_cur*)it.cur)->unk08;  // src: GUESS (medium)
+                CombatThreat* actorObj = (CombatThreat*)((Struct_140864270_cur*)it.cur)->threat;  // src: GUESS (medium)
                 if (actorObj) {
                     actor = actorObj;
                     _InterlockedIncrement((volatile long*)&actorObj->_refCount);
@@ -452,31 +452,31 @@ void CombatThreatMap::UpdateThreats() {
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&actor->threatRefHandle, (char**)&handleTarget);
                 Struct_140864270_target* target = (Struct_140864270_target*)handleTarget;  // src: GUESS (medium)
                 if (target) {
-                    actor->threatLocation.x = target->unk54;
-                    actor->threatLocation.y = target->unk58;
-                    actor->threatLocation.z = target->unk5C;
-                    actor->threatAngle.x = target->unk48;
-                    actor->threatAngle.y = target->unk4C;
-                    actor->threatAngle.z = target->unk50;
+                    actor->threatLocation.x = target->locationX;
+                    actor->threatLocation.y = target->locationY;
+                    actor->threatLocation.z = target->locationZ;
+                    actor->threatAngle.x = target->angleX;
+                    actor->threatAngle.y = target->angleY;
+                    actor->threatAngle.z = target->angleZ;
                     CombatThreat_UpdateThreatDirection((char*)actor, (char*)target);
                 } else {
                     dropNode = true;
                 }
                 if (target) {
-                    if ((_InterlockedExchangeAdd(&target->unk28, -1) - 1 & 0x3FF) == 0)
-                        ((NiRefObject*)&target->unk20)->DeleteThis();
+                    if ((_InterlockedExchangeAdd(&target->refCount, -1) - 1 & 0x3FF) == 0)
+                        ((NiRefObject*)&target->handleRefObject)->DeleteThis();
                     actor = actorHeld;
                 }
             }
             if (skip || dropNode) {
                 actor->threatID = 0;
                 Range out;
-                BSTHashMap_EraseIterator_660d0((char*)((Struct_140864270_self*)self)->unk08, &out, &it);
+                BSTHashMap_EraseIterator_660d0((char*)((Struct_140864270_self*)self)->threats, &out, &it);
                 it = out;
             } else {
                 do {
                     it.cur += 0x18;
-                } while (it.cur < it.end && !((Struct_140864270_cur*)it.cur)->unk10);
+                } while (it.cur < it.end && !((Struct_140864270_cur*)it.cur)->next);
             }
             if (_InterlockedExchangeAdd((volatile long*)&actor->_refCount, -1) == 1)
                 ((NiRefObject*)actorHeld)->DeleteThis();

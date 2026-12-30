@@ -8,13 +8,13 @@
 namespace {
 // Struct_140c5b5d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5b5d0_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long name;           // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    unsigned long long parentName;           // 10  src: GUESS (medium)
+    void* members;                        // 18  src: GUESS (medium)
+    int memberCount;                          // 20  src: GUESS (medium)
+    int memberCapacityAndFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5b5d0_a2) == 0x28, "Struct_140c5b5d0_a2 layout");
 }
@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_140c5b5d0_a2) == 0x28, "Struct_140c5b5d0_a2 layout")
 namespace {
 // Struct_140c5b5d0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5b5d0_base {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long name;           // 00  src: GUESS (low)
+    unsigned int memberType;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
+    unsigned long long className;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5b5d0_base) == 0x18, "Struct_140c5b5d0_base layout");
 }
@@ -48,7 +48,7 @@ struct Tmp {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c5b5d0(void** self, Struct_140c5b5d0_a2* cinfo /* name src: FO4_PDB */) {
     void** obj = (void**)*self;
-    cinfo->unk00 = (*(unsigned long long (**)(void*))((char*)*obj + 0x10))(obj);
+    cinfo->name = (*(unsigned long long (**)(void*))((char*)*obj + 0x10))(obj);
     cinfo->unk08 = (*(unsigned long long (**)(void*))((char*)*obj + 0x18))(obj);
     unsigned long long unk10;
     if ((*(unsigned long long (**)(void*))((char*)*obj + 0x20))(obj)) {
@@ -57,17 +57,17 @@ extern "C" long long sub_140c5b5d0(void** self, Struct_140c5b5d0_a2* cinfo /* na
     } else {
         unk10 = 0;
     }
-    cinfo->unk10 = unk10;
+    cinfo->parentName = unk10;
     long long result = (*(long long (**)(void*))((char*)*obj + 0x30))(obj);
-    int cur = cinfo->unk24 & 0x3FFFFFFF;
+    int cur = cinfo->memberCapacityAndFlags & 0x3FFFFFFF;
     int n = result;
     if (cur < n) {
         int doubledCapacity = 2 * cur;
         int capNeeded = n;
         if (n < doubledCapacity) capNeeded = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&cinfo->unk18, capNeeded, 0x20);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&cinfo->members, capNeeded, 0x20);
     }
-    cinfo->unk20 = n;
+    cinfo->memberCount = n;
     unsigned int memberIndex = 0;
     long long remaining = n;
     if (n > 0) {
@@ -82,7 +82,7 @@ extern "C" long long sub_140c5b5d0(void** self, Struct_140c5b5d0_a2* cinfo /* na
             t.v22 = 0;
             t.v23 = 0;
             (*(void (**)(void*, unsigned int, Tmp*))(*(char**)classImpl + 0x38))(classImpl, memberIndex, &t);
-            Struct_140c5b5d0_base* base = (Struct_140c5b5d0_base*)((char*)cinfo->unk18 + offset);
+            Struct_140c5b5d0_base* base = (Struct_140c5b5d0_base*)((char*)cinfo->members + offset);
             unsigned long long r16;
             if (t.v21)
                 r16 = (*(unsigned long long (**)(void*))(*(char**)t.v21 + 0x10))((void*)t.v21);
@@ -93,9 +93,9 @@ extern "C" long long sub_140c5b5d0(void** self, Struct_140c5b5d0_a2* cinfo /* na
             unsigned int unk0C = t.v22;
             offset += 0x20;
             unsigned int unk08 = t.v20;
-            base->unk00 = t.lo;
-            base->unk08 = unk08;
-            base->unk10 = r16;
+            base->name = t.lo;
+            base->memberType = unk08;
+            base->className = r16;
             base->unk0C = unk0C;
             --remaining;
         } while (remaining);

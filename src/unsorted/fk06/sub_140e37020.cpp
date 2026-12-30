@@ -11,7 +11,7 @@ namespace {
 // Struct_140e37020_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e37020_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e37020_node) == 0xC, "Struct_140e37020_node layout");
 }
@@ -20,17 +20,17 @@ namespace {
 // Struct_140e37020_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e37020_target {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;                 // 38
-    unsigned short unk3C;               // 3C
-    unsigned short unk3E;               // 3E
+    unsigned int color;                 // 38  src: GUESS (medium)
+    unsigned short letterSpacing;               // 3C  src: GUESS (medium)
+    unsigned short fontSize;               // 3E  src: GUESS (medium)
     unsigned char _pad_40[0x2];
-    unsigned short unk42;  // 42
+    unsigned short presentMask;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x16];
-    unsigned short unk5A;  // 5A
+    unsigned short indent;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x2];
-    unsigned short unk5E;               // 5E
-    unsigned short unk60;               // 60
-    unsigned short unk62;               // 62
+    unsigned short leftMargin;               // 5E  src: GUESS (medium)
+    unsigned short rightMargin;               // 60  src: GUESS (medium)
+    unsigned short paragraphMask;               // 62  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e37020_target) == 0x64, "Struct_140e37020_target layout");
 }
@@ -42,8 +42,8 @@ namespace {
 // Struct_140e37020_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e37020_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long text;           // 08  src: GUESS (medium)
+    unsigned long long length;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e37020_a2) == 0x18, "Struct_140e37020_a2 layout");
 }
@@ -95,7 +95,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (low) */, Struct_140e37020_a2* cssProperty /* src: GUESS (low) */, CssTokenArray* tokenList /* src: GUESS (low) */, TargetArray* targets /* src: GUESS (low) */) {
     void* propName;
     GString_ctor_fc9d0(&propName);
-    GString_AppendString_fde30((unsigned long long*)&propName, (void*)cssProperty->unk08, cssProperty->unk10);
+    GString_AppendString_fde30((unsigned long long*)&propName, (void*)cssProperty->text, cssProperty->length);
 
     uint64_t count = tokenList->size;
     if (count >= 1) {
@@ -131,9 +131,9 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
                         colorVal &= 0xFFFFFF;
                         do {
                             Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
-                            target->unk38 &= 0xFF000000;
-                            target->unk38 |= colorVal;
-                            target->unk42 |= 1;
+                            target->color &= 0xFF000000;
+                            target->color |= colorVal;
+                            target->presentMask |= 1;
                         } while (i < targets->size);
                     }
                 }
@@ -207,8 +207,8 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
                             } else {
                                 encoded = (uint16_t)(int)(val * 20.0f);
                             }
-                            target->unk42 |= 8;
-                            target->unk3E = encoded;
+                            target->presentMask |= 8;
+                            target->fontSize = encoded;
                         } while (i < targets->size);
                     }
                 }
@@ -231,8 +231,8 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
                         uint16_t encoded = (uint16_t)(int)(val * 20.0f);
                         do {
                             Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
-                            target->unk42 |= 2;
-                            target->unk3C = encoded;
+                            target->presentMask |= 2;
+                            target->letterSpacing = encoded;
                         } while (i < targets->size);
                     }
                 }
@@ -249,8 +249,8 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
                         uint16_t encoded = (uint16_t)(int64_t)val;
                         do {
                             Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
-                            target->unk62 |= 0x10;
-                            target->unk5E = encoded;
+                            target->paragraphMask |= 0x10;
+                            target->leftMargin = encoded;
                         } while (i < targets->size);
                     }
                 }
@@ -267,8 +267,8 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
                         uint16_t encoded = (uint16_t)(int64_t)val;
                         do {
                             Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
-                            target->unk62 |= 0x20;
-                            target->unk60 = encoded;
+                            target->paragraphMask |= 0x20;
+                            target->rightMargin = encoded;
                         } while (i < targets->size);
                     }
                 }
@@ -289,8 +289,8 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
                         uint16_t encoded = (uint16_t)(int)val;
                         do {
                             Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
-                            target->unk62 |= 4;
-                            target->unk5A = encoded;
+                            target->paragraphMask |= 4;
+                            target->indent = encoded;
                         } while (i < targets->size);
                     }
                 }
@@ -299,7 +299,7 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
     }
 
     Struct_140e37020_node* node = (Struct_140e37020_node*)((uintptr_t)propName & ~3ULL);
-    if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, node);
     }

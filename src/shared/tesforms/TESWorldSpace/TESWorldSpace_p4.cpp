@@ -13,9 +13,9 @@ struct TESWorldSpace;
 namespace {
 // Struct_14030ebe0_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030ebe0_c {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030ebe0_c) == 0x18, "Struct_14030ebe0_c layout");
 }
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_14030ebe0_c) == 0x18, "Struct_14030ebe0_c layout");
 namespace {
 // Struct_14030ebe0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030ebe0_e {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* cell;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030ebe0_e) == 0x18, "Struct_14030ebe0_e layout");
@@ -67,26 +67,26 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* obj) {
         if (base) {
             Struct_14030ebe0_e* e = (Struct_14030ebe0_e*)(base + 0x18ull * ((unsigned)h & (this->cellMap.capacity - 1)));  // src: GUESS (medium)
             for (bool z = e->next == nullptr; !z; z = ((char*)e == ((char*)this->cellMap.sentinel))) {  // src: GUESS (low)
-                if (e->unk00 == key) {
-                    if (((char*)obj) == (char*)e->unk08) {
+                if (e->key == key) {
+                    if (((char*)obj) == (char*)e->cell) {
                         BSCRC32_CRC_4Bytes(&h, key);
                         char* bucketHead = ((char*)this->cellMap.entries);  // src: GUESS (low)
                         if (bucketHead) {
                             Struct_14030ebe0_c* c = (Struct_14030ebe0_c*)(bucketHead + 0x18ull * ((unsigned)h & (this->cellMap.capacity - 1)));  // src: GUESS (medium)
-                            if (c->unk10) {
+                            if (c->next) {
                                 Struct_14030ebe0_c* prev = 0;  // src: GUESS (medium)
-                                while (c->unk00 != key) {
+                                while (c->key != key) {
                                     prev = c;
-                                    c = (Struct_14030ebe0_c*)c->unk10;
+                                    c = (Struct_14030ebe0_c*)c->next;
                                     if ((char*)c == ((char*)this->cellMap.sentinel)) goto done;
                                 }
-                                Struct_14030ebe0* nx = (Struct_14030ebe0*)c->unk10;  // successor entry  // src: GUESS (medium)
+                                Struct_14030ebe0* nx = (Struct_14030ebe0*)c->next;  // successor entry  // src: GUESS (medium)
                                 Struct_14030ebe0* sent = ((Struct_14030ebe0*)this->cellMap.sentinel);  // src: GUESS (medium)
                                 if (nx == sent) {
-                                    if (prev) prev->unk10 = sent;
-                                    c->unk10 = 0;
+                                    if (prev) prev->next = sent;
+                                    c->next = 0;
                                 } else {
-                                    c->unk10 = 0;
+                                    c->next = 0;
                                     memcpy_s(c, 0x18, nx, 0x18);
                                     nx->unk10 = 0;
                                 }

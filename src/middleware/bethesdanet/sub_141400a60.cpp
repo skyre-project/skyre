@@ -7,16 +7,16 @@ namespace {
 // Struct_141400a60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141400a60_a2 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned char unk58[0x60];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x420];         // B8  src: SHAPE (embedded object: address only)
-    unsigned char unk4D8[0x88];         // 4D8  src: SHAPE (embedded object: address only)
-    unsigned char unk560[0x30];         // 560  src: SHAPE (embedded object: address only)
-    unsigned char unk590[0x4];          // 590  src: SHAPE (embedded object: address only)
-    unsigned char unk594[0x4];          // 594  src: SHAPE (embedded object: address only)
-    unsigned char unk598[0x8];          // 598  src: SHAPE (embedded object: address only)
-    unsigned char unk5A0[0x8];          // 5A0  src: SHAPE (embedded object: address only)
+    unsigned long long classification;           // 48  src: GUESS (medium)
+    unsigned long long mediaStatus;           // 50  src: GUESS (medium)
+    unsigned char storageBucket[0x60];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char storageKey[0x420];         // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileName[0x88];         // 4D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileType[0x30];         // 560  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char width[0x4];          // 590  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char height[0x4];          // 594  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sortOrder[0x8];          // 598  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isDraftDeleted[0x8];          // 5A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141400a60_a2) == 0x5A8, "Struct_141400a60_a2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141400a60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141400a60_a1 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long memberCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141400a60_a1) == 0x38, "Struct_141400a60_a1 layout");
 }
@@ -48,7 +48,7 @@ extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) *
     unsigned long long mediaContext[4], sizeContext[4], urlContext[4], typeContext[4], idContext[4];
     char r = 0;
     *out = 0;
-    if (self->unk30 == 0)
+    if (self->memberCount == 0)
         return r;
     idContext[0] = (unsigned long long)str_ConvertMediaItem;
     sizeContext[0] = (unsigned long long)str_ConvertMediaItem;
@@ -73,24 +73,24 @@ extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) *
 
     r = bnet_Json_ReadString_Required(mediaContext, (unsigned long long)"media_id", (unsigned long long)object, 0, 0);
     if (!r) return r;
-    r = ReadJsonEnum_eccb0(sizeContext, (unsigned long long)"classification", (unsigned long long)ClassificationFromText, &object->unk48, 0);
+    r = ReadJsonEnum_eccb0(sizeContext, (unsigned long long)"classification", (unsigned long long)ClassificationFromText, &object->classification, 0);
     if (!r) return r;
-    r = ReadJsonEnum_eceb0(sizeContext, (unsigned long long)"media_status", (unsigned long long)MediaStatusFromText, &object->unk50, 0);
+    r = ReadJsonEnum_eceb0(sizeContext, (unsigned long long)"media_status", (unsigned long long)MediaStatusFromText, &object->mediaStatus, 0);
     if (!r) return r;
-    r = ReadJsonString_ee900(mediaContext, (unsigned long long)"s3bucket", (unsigned long long)&object->unk58, 0, 0);
+    r = ReadJsonString_ee900(mediaContext, (unsigned long long)"s3bucket", (unsigned long long)&object->storageBucket, 0, 0);
     if (!r) return r;
-    r = ReadJsonString_eecc0(mediaContext, (unsigned long long)"s3key", (unsigned long long)&object->unkB8, 0, 0);
+    r = ReadJsonString_eecc0(mediaContext, (unsigned long long)"s3key", (unsigned long long)&object->storageKey, 0, 0);
     if (!r) return r;
-    r = ReadJsonString_ef1e0(mediaContext, (unsigned long long)"filename", (unsigned long long)&object->unk4D8, 0, 0);
+    r = ReadJsonString_ef1e0(mediaContext, (unsigned long long)"filename", (unsigned long long)&object->fileName, 0, 0);
     if (!r) return r;
-    r = ReadJsonString_ed8a0(mediaContext, (unsigned long long)"file_type", (unsigned long long)&object->unk560, 0, 0);
+    r = ReadJsonString_ed8a0(mediaContext, (unsigned long long)"file_type", (unsigned long long)&object->fileType, 0, 0);
     if (!r) return r;
-    r = ReadJsonInt(urlContext, (unsigned long long)"width", (unsigned long long)&object->unk590, 0, 0);
+    r = ReadJsonInt(urlContext, (unsigned long long)"width", (unsigned long long)&object->width, 0, 0);
     if (!r) return r;
-    r = ReadJsonInt(urlContext, (unsigned long long)"height", (unsigned long long)&object->unk594, 0, 0);
+    r = ReadJsonInt(urlContext, (unsigned long long)"height", (unsigned long long)&object->height, 0, 0);
     if (!r) return r;
-    r = bnet_Json_ReadNumberMember(typeContext, (unsigned long long)"order", (unsigned long long)&object->unk598, 0, 0);
+    r = bnet_Json_ReadNumberMember(typeContext, (unsigned long long)"order", (unsigned long long)&object->sortOrder, 0, 0);
     if (!r) return r;
-    r = ReadJsonBool(idContext, (unsigned long long)"draft_deleted", (unsigned long long)&object->unk5A0, 0, 0);
+    r = ReadJsonBool(idContext, (unsigned long long)"draft_deleted", (unsigned long long)&object->isDraftDeleted, 0, 0);
     return r;
 }

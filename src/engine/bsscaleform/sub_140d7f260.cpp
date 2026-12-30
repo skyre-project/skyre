@@ -7,7 +7,7 @@
 namespace {
 // Struct_140d7f260_entriesBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7f260_entriesBase_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char nameString[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d7f260_lockedSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7f260_lockedSelf {
     unsigned char _pad_0[0x138];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
+    unsigned char ResourceLock[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieDataDef__LoadTaskData)
 };
 static_assert(sizeof(Struct_140d7f260_lockedSelf) == 0x140, "Struct_140d7f260_lockedSelf layout");
 }
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140d7f260_lockedSelf) == 0x140, "Struct_140d7f260_lo
 namespace {
 // Struct_140d7f260_hashTable_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7f260_hashTable_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char resourceEntry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char chainNode[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140d7f260_hashTable_el) == 0x20, "Struct_140d7f260_hashTable_el layout");
@@ -34,7 +34,7 @@ namespace {
 // Struct_140d7f260_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7f260_entries {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f260_entries) == 0x10, "Struct_140d7f260_entries layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140d7f260_hashTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7f260_hashTable {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f260_hashTable) == 0x10, "Struct_140d7f260_hashTable layout");
 }
@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_140d7f260_hashTable) == 0x10, "Struct_140d7f260_hash
 namespace {
 // Struct_140d7f260_keyNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7f260_keyNode {
-    unsigned long long unk00;  // 00
+    unsigned long long length;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f260_keyNode) == 0x10, "Struct_140d7f260_keyNode layout");
 }
@@ -61,9 +61,9 @@ static_assert(sizeof(Struct_140d7f260_keyNode) == 0x10, "Struct_140d7f260_keyNod
 namespace {
 // Struct_140d7f260_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7f260_newNode {
-    int unk00;  // 00
+    int resourceId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long exportName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f260_newNode) == 0x10, "Struct_140d7f260_newNode layout");
 }
@@ -80,9 +80,9 @@ struct Opaque_140d7f260_slotValue;
 namespace {
 // Struct_140d7f260_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7f260_entry {
-    int unk00;  // 00
+    int handleType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f260_entry) == 0x10, "Struct_140d7f260_entry layout");
 }
@@ -91,8 +91,8 @@ namespace {
 // Struct_140d7f260_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7f260_node {
     unsigned long long index;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long homeIndex;           // 08  src: GUESS (medium)
+    unsigned int resourceId;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d7f260_node) == 0x18, "Struct_140d7f260_node layout");
@@ -146,11 +146,11 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     tableSlot = (char**)&self->Exports;
     keyArg = keyPtr;
     index = BSTHashMap_BSFixedString_FindIndex(&self->Exports, &keyArg);
-    if (index < 0 || (entries = (Struct_140d7f260_entries*)*tableSlot) == 0 || index > entries->unk08) {
+    if (index < 0 || (entries = (Struct_140d7f260_entries*)*tableSlot) == 0 || index > entries->sizeMask) {
         keyNode = (Struct_140d7f260_keyNode*)(*keyPtr & 0xFFFFFFFFFFFFFFFCULL);
         kvPair[0] = keyPtr;
         kvPair[1] = value;
-        keyHash = GString_BernsteinHashFunctionCIS(&keyNode->unk0C, (u64)keyNode->unk00 & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
+        keyHash = GString_BernsteinHashFunctionCIS(&keyNode->chars, (u64)keyNode->length & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
         BSTScatterTable_Insert_7a9d0(&self->Exports, &self->Exports, kvPair, keyHash);
     } else {
         entry = (Struct_140d7f260_entry*)(&((unsigned long long*)entries)[5 * index + 5]);
@@ -159,13 +159,13 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
             if (ptr)
                 GFxResource_AddRef_077d0(ptr);
         }
-        if (!entry->unk00) {
-            Opaque_140d7f260_old* old = (Opaque_140d7f260_old*)entry->unk08;  // src: GUESS (low)
+        if (!entry->handleType) {
+            Opaque_140d7f260_old* old = (Opaque_140d7f260_old*)entry->resource;  // src: GUESS (low)
             if (old)
                 GFxResource_Release_07fb0(old);  // src: GUESS (low)
         }
-        entry->unk00 = value->tag;
-        entry->unk08 = value->ptr;
+        entry->handleType = value->tag;
+        entry->resource = value->ptr;
     }
 
     keyArg = keyPtr;
@@ -184,25 +184,25 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     hash = keyBytes[0] + 0x1003FULL * (keyBytes[1] + 0x1003FULL * hashLo) - 0x476F700348970FFBULL;
     if (!hashTable)
         goto LABEL_26;
-    bucketIdx = hash & hashTable->unk08;
+    bucketIdx = hash & hashTable->sizeMask;
     idx = (long long)bucketIdx;
-    node = (Struct_140d7f260_node*)((Struct_140d7f260_hashTable_el*)hashTable)[bucketIdx].unk10;
-    if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != bucketIdx)
+    node = (Struct_140d7f260_node*)((Struct_140d7f260_hashTable_el*)hashTable)[bucketIdx].chainNode;
+    if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->homeIndex != bucketIdx)
         goto LABEL_26;
-    while (node->unk08 != bucketIdx || node->unk10 != *(unsigned int*)keyBytes) {
+    while (node->homeIndex != bucketIdx || node->resourceId != *(unsigned int*)keyBytes) {
         idx = (long long)node->index;
         if (idx == -1)
             goto LABEL_26;
-        node = (Struct_140d7f260_node*)((Struct_140d7f260_hashTable_el*)hashTable)[idx].unk10;
+        node = (Struct_140d7f260_node*)((Struct_140d7f260_hashTable_el*)hashTable)[idx].chainNode;
     }
     if (idx >= 0) {
-        newNode = (Struct_140d7f260_newNode*)((Struct_140d7f260_hashTable_el*)hashTable)[idx + 1].unk00;
-        newNode->unk00 = *(unsigned int*)keyBytes;
-        GString_assign_fd1f0(&newNode->unk08, slotValue);
+        newNode = (Struct_140d7f260_newNode*)((Struct_140d7f260_hashTable_el*)hashTable)[idx + 1].resourceEntry;
+        newNode->resourceId = *(unsigned int*)keyBytes;
+        GString_assign_fd1f0(&newNode->exportName, slotValue);
     } else {
     LABEL_26:
         BSTHashMap_Insert_7a660(&self->InvExports, &self->InvExports, kvPair, hash);
     }
     if (lockedSelf)
-        LeaveCriticalSection((LPCRITICAL_SECTION)&lockedSelf->unk138);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&lockedSelf->ResourceLock);
 }

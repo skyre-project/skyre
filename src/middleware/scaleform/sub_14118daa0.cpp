@@ -14,7 +14,7 @@ namespace {
 // Struct_14118daa0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118daa0_self_h {
     unsigned char _pad_0[0x3D8];
-    unsigned char unk3D8[0x8];  // 3D8
+    unsigned char blendStates[0x8];  // 3D8  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_14118daa0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118daa0_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118daa0_v5) == 0xC, "Struct_14118daa0_v5 layout");
 }
@@ -54,9 +54,9 @@ static_assert(sizeof(Struct_14118daa0_v11) == 0xF0, "Struct_14118daa0_v11 layout
 namespace {
 // Struct_14118daa0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118daa0_arr {
-    Struct_14118daa0_unk00_el* unk00;   // 00
+    Struct_14118daa0_unk00_el* states;   // 00  src: GUESS (medium)
     unsigned long long size;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118daa0_arr) == 0x18, "Struct_14118daa0_arr layout");
 }
@@ -133,7 +133,7 @@ extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */)
     uint64_t remaining = 0xFFFFFFFFFFFFFFFFULL;
     if (unk740->unk68) {
         Struct_14118daa0_v5* unk40 = (Struct_14118daa0_v5*)unk740->unk40;
-        if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->unk08, -1) == 1) {
+        if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->refCount, -1) == 1) {
             if (unk40) {
                 (**(void (***)(void*, uint32_t))unk40)(unk40, 1);
             }
@@ -143,10 +143,10 @@ extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */)
 
     Struct_14118daa0_arr* arr = (Struct_14118daa0_arr*)&self->unk748;
     RenderStateEntry entry;
-    sub_141187220((char*)&entry, (char*)arr->unk00 + 0xF0ULL * arr->size - 0xF0);
+    sub_141187220((char*)&entry, (char*)arr->states + 0xF0ULL * arr->size - 0xF0);
 
     uint64_t unk08 = arr->size;
-    uint64_t unk10 = arr->unk10;
+    uint64_t unk10 = arr->capacity;
     uint64_t newSize = unk08 - 1;
     uint64_t reserveCount;
     if (newSize < unk08) {
@@ -163,7 +163,7 @@ extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */)
 LABEL_12:
     arr->size = newSize;
     if (newSize > unk08) {
-        char* unk00 = (char*)(arr->unk00)[unk08].unk00;
+        char* unk00 = (char*)(arr->states)[unk08].unk00;
         Struct_14118daa0_v11* cursor = (Struct_14118daa0_v11*)(unk00 + 0xB4);
         do {
             GFxMatrix2D_SetIdentity((unsigned long long*)((char*)cursor - 0xAC));
@@ -236,6 +236,6 @@ LABEL_12:
         __m128 stereoConstants = kVec4_1;
         if (idx < 0xF)
             stencilValue = idx;
-        ((void (*)(char*, uint64_t, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)reloadedContext)->OMSetBlendState)(reloadedContext, ((uint64_t*)((Struct_14118daa0_self_h*)self)->unk3D8)[kBlendModeToBlendStateIndex[stencilValue]], &stereoConstants, 0xFFFFFFFFU);
+        ((void (*)(char*, uint64_t, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)reloadedContext)->OMSetBlendState)(reloadedContext, ((uint64_t*)((Struct_14118daa0_self_h*)self)->blendStates)[kBlendModeToBlendStateIndex[stencilValue]], &stereoConstants, 0xFFFFFFFFU);
     }
 }

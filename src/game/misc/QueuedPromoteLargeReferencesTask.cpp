@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_140293f50_unk08_el) == 0x8, "Struct_140293f50_unk08_
 namespace {
 // Struct_140293f50_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140293f50_guardObj {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140293f50_guardObj) == 0x8, "Struct_140293f50_guardObj layout");
 }
@@ -40,10 +40,10 @@ static_assert(sizeof(Struct_140293f50_guardObj) == 0x8, "Struct_140293f50_guardO
 namespace {
 // Struct_140293f50_tlsSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140293f50_tlsSlot {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    Struct_140293f50_unk08_el* unk08;   // 08
-    long unk10;                         // 10
+    unsigned int capacity;                 // 00  src: GUESS (medium)
+    unsigned int tlsIndex;                 // 04  src: GUESS (medium)
+    Struct_140293f50_unk08_el* slots;   // 08  src: GUESS (medium)
+    long slotCount;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140293f50_tlsSlot) == 0x18, "Struct_140293f50_tlsSlot layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_140293f50_unk08_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140293f50_unk08_a {
     unsigned char _pad_0[0x8];
-    void* unk08[1];  // 08
+    void* interfaces[1];  // 08  src: GUESS (medium)
 };
 }
 
@@ -192,29 +192,29 @@ long long QueuedPromoteLargeReferencesTask::Finish_140293f50() {
     Struct_140293f50_guardObj* guardHolder;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guardHolder, (volatile unsigned long*)&slotEntry->queueLock);
     Struct_140293f50_tlsSlot* tlsSlot = (Struct_140293f50_tlsSlot*)slotEntry->threadLocalSlots;  // src: GUESS (medium)
-    void* tlsValue = TlsGetValue(tlsSlot->unk04);  // src: GUESS (medium)
+    void* tlsValue = TlsGetValue(tlsSlot->tlsIndex);  // src: GUESS (medium)
     if (!tlsValue) {
         tlsValue = 0;
-        unsigned int slotIdx = _InterlockedExchangeAdd(&tlsSlot->unk10, 1);  // src: GUESS (medium)
-        if (slotIdx < tlsSlot->unk00) {
+        unsigned int slotIdx = _InterlockedExchangeAdd(&tlsSlot->slotCount, 1);  // src: GUESS (medium)
+        if (slotIdx < tlsSlot->capacity) {
             tlsValue = slotEntry->AllocateInterface(slotIdx);
             u64 slotPair = 2ULL * slotIdx;  // src: GUESS (low)
-            ((Struct_140293f50_unk08_a*)tlsSlot->unk08)->unk08[slotPair] = tlsValue;
-            tlsSlot->unk08[slotPair].unk00 = GetCurrentThreadId();
-            TlsSetValue(tlsSlot->unk04, tlsValue);
+            ((Struct_140293f50_unk08_a*)tlsSlot->slots)->interfaces[slotPair] = tlsValue;
+            tlsSlot->slots[slotPair].unk00 = GetCurrentThreadId();
+            TlsSetValue(tlsSlot->tlsIndex, tlsValue);
         }
     }
     sub_14019d530(tlsValue, (void**)&selfRef);
     Struct_140293f50_guardObj* guardObj = guardHolder;  // src: GUESS (medium)
     if (guardObj) {
         _mm_lfence();
-        if ((unsigned long)guardObj->unk00 == GetCurrentThreadId()) {
-            if (guardObj->unk04 == 1) {
-                guardObj->unk00 = 0;
+        if ((unsigned long)guardObj->ownerThread == GetCurrentThreadId()) {
+            if (guardObj->lockCount == 1) {
+                guardObj->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardObj->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardObj->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardObj->unk04);
+                _InterlockedDecrement((volatile long*)&guardObj->lockCount);
             }
         }
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1412d1140_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412d1140_v2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -38,7 +38,7 @@ extern "C" void* sub_1412d1140(void** source /* src: GUESS (medium) */) {
         void* unk08;
         void* src = source[1];
         if (src) {
-            movedPair = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)src + 0x10))(src, copiedCallable, ((Struct_1412d1140_v2*)result)->unk18, 0x60);
+            movedPair = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)src + 0x10))(src, copiedCallable, ((Struct_1412d1140_v2*)result)->inlineStorage, 0x60);
             cleanupFlags = 1;
             unk08 = *movedPair;
         } else {

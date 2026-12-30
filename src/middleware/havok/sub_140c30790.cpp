@@ -18,10 +18,10 @@ namespace {
 // Struct_140c30790_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c30790_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char rotationRowX[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationRowY[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationRowZ[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char translation[0x20];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c30790_a1) == 0x88, "Struct_140c30790_a1 layout");
@@ -33,10 +33,10 @@ namespace {
 // Struct_140c30790_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c30790_shape {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float convexRadius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30790_shape) == 0x48, "Struct_140c30790_shape layout");
 }
@@ -80,10 +80,10 @@ static_assert(offsetof(GskTemp, out) == 0x20, "gsk temp");
 
 extern "C" float sub_140c30790(Struct_140c2fc10* fatPair /* src: GUESS (medium) */, char* a2, unsigned char* agentState /* src: GUESS (medium) */) {
     InputCopy c;
-    c.m60 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk60;
-    c.m30 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk30;
-    c.m40 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk40;
-    c.m50 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk50;
+    c.m60 = *(__m128*)((Struct_140c30790_a1*)fatPair)->translation;
+    c.m30 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowX;
+    c.m40 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowY;
+    c.m50 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowZ;
     c.q[0] = (char*)fatPair->unk00;
     c.q[1] = (char*)fatPair->unk08;
     c.q[2] = (char*)fatPair->unk10;
@@ -104,9 +104,9 @@ extern "C" float sub_140c30790(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
             hkMemoryAllocator* alloc = router->heap;
             hkpCapsuleShape* mem = (hkpCapsuleShape*)(char*)alloc->blockAlloc(0x50);
             mem->memSizeAndFlags = 0x50;
-            float r = shape->unk20;
+            float r = shape->convexRadius;
             r = (hkpCylinderShape_GetCylRadius((char*)shape) + r) + 0.002f;
-            void* cap = hkpCapsuleShape_ctor_3b6e0(mem, (const __m128*)&shape->unk30, (const __m128*)&shape->unk40, r);
+            void* cap = hkpCapsuleShape_ctor_3b6e0(mem, (const __m128*)&shape->vertexA, (const __m128*)&shape->vertexB, r);
             CdBody* e = &entries[i];
             if (e) {
                 CdBody* b = *slot;
@@ -122,7 +122,7 @@ extern "C" float sub_140c30790(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
         }
     }
     GskTemp t;
-    hkpGskCache_init(t.entry, *(long long*)c.q[0], *(void**)c.q[1], ((Struct_140c30790_a1*)fatPair)->unk30);
+    hkpGskCache_init(t.entry, *(long long*)c.q[0], *(void**)c.q[1], ((Struct_140c30790_a1*)fatPair)->rotationRowX);
     hkPredGskAgent3_sepNormal((float***)&c, (int64_t)a2, t.entry, &t.out);
     for (int i = 0; i < 2; ++i) {
         CdBody* s = saved[i];

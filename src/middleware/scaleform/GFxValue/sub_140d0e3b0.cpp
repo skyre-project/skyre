@@ -8,7 +8,7 @@ namespace {
 // Struct_140d0e3b0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0e3b0_res {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e3b0_res) == 0x14, "Struct_140d0e3b0_res layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140d0e3b0_scope {
     unsigned char _pad_0[0x8];
     int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x8C];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e3b0_scope) == 0xA0, "Struct_140d0e3b0_scope layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_140d0e3b0_a1 {
     unsigned char T;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e3b0_a1) == 0x10, "Struct_140d0e3b0_a1 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 struct Struct_140d0e3b0_inner {
     unsigned char _pad_0[0x20];
     void* getter;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* localFrame;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d0e3b0_inner) == 0x30, "Struct_140d0e3b0_inner layout");
 }
@@ -89,9 +89,9 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
     unsigned char tag = self->T;
     switch (tag) {
     case 6:
-        return (char*)self->unk08;
+        return (char*)self->payload;
     case 8: {
-        char* res = (char*)self->unk08;
+        char* res = (char*)self->payload;
         if (res)
             return res;
         return 0;
@@ -105,7 +105,7 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
                 val19.type = 0;
                 scope->count = cnt;
                 if (self->T == 9) {
-                    Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)self->unk08;
+                    Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)self->payload;
                     char* getter = (char*)inner->getter;
                     if (getter) {
                         GFxVal val20;
@@ -117,10 +117,10 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
                         frame.zero0 = 0;
                         frame.zero1 = 0;
                         frame.env = environment;
-                        frame.envSub = &scope->unk98;
+                        frame.envSub = &scope->objectInterface;
                         frame.zero2 = 0;
                         (*(void (**)(void*, GetterFrame*, void*, void*))(*(char**)getter + 0x50))(
-                            getter, &frame, inner->unk28, 0);
+                            getter, &frame, inner->localFrame, 0);
                         GASFnCall_dtor((char*)&frame);
                         GASValue_assign(&val19.type, &val20.type);
                         if (val20.type >= 5u)
@@ -148,9 +148,9 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
         if (res) {
             unsigned char f = rp.flags;
             if ((f & 2) == 0) {
-                int rc = res->unk10;
+                int rc = res->refCount;
                 if ((rc & 0x3ffffff) != 0) {
-                    res->unk10 = rc - 1;
+                    res->refCount = rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)res);
                     f = rp.flags;
                 }
@@ -159,9 +159,9 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
             if ((f & 1) == 0) {
                 Struct_140d0e3b0_res* b = (Struct_140d0e3b0_res*)rp.b;
                 if (b) {
-                    int rc = b->unk10;
+                    int rc = b->refCount;
                     if ((rc & 0x3ffffff) != 0) {
-                        b->unk10 = rc - 1;
+                        b->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)b);
                     }
                 }
@@ -172,9 +172,9 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
         if ((rp.flags & 1) == 0) {
             Struct_140d0e3b0_res* b = (Struct_140d0e3b0_res*)rp.b;
             if (b) {
-                int rc = b->unk10;
+                int rc = b->refCount;
                 if ((rc & 0x3ffffff) != 0) {
-                    b->unk10 = rc - 1;
+                    b->refCount = rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)b);
                     return 0;
                 }

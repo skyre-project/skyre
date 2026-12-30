@@ -14,9 +14,9 @@
 namespace {
 // Struct_140811b70_unk58_el: the fields this code uses; src: SHAPE (10 accesses, class not known)
 struct Struct_140811b70_unk58_el {
-    long long unk00;                    // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    long long coverLocation;                    // 00  src: GUESS (medium)
+    float rangeStart;                        // 08  src: GUESS (medium)
+    float rangeEnd;                        // 0C  src: GUESS (medium)
 };
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -124,25 +124,25 @@ bool CombatCoverReservation::UnreserveCover(CombatCoverLocation* key /* src: GUE
     unsigned idx = 0;  // src: GUESS (medium)
     if (count) {
         char* entries = (char*)self->unk58;  // src: GUESS (medium)
-        while (((Struct_140811b70_unk58_el*)entries)[(size_t)idx].unk00 != (long long)key) {
+        while (((Struct_140811b70_unk58_el*)entries)[(size_t)idx].coverLocation != (long long)key) {
             if (++idx >= count)
                 return (unsigned int)self->unk68 == 1 && !*(long long*)self->unk58;
         }
-        bool hasPrev = idx && !((Struct_140811b70_unk58_el*)entries)[(size_t)(idx - 1)].unk00;  // src: GUESS (medium)
-        bool hasNext = idx < count - 1 && !((Struct_140811b70_unk58_el*)entries)[(size_t)(idx + 1)].unk00;  // src: GUESS (medium)
+        bool hasPrev = idx && !((Struct_140811b70_unk58_el*)entries)[(size_t)(idx - 1)].coverLocation;  // src: GUESS (medium)
+        bool hasNext = idx < count - 1 && !((Struct_140811b70_unk58_el*)entries)[(size_t)(idx + 1)].coverLocation;  // src: GUESS (medium)
         float mergedStart;  // src: GUESS (medium)
         float mergedEnd;  // src: GUESS (medium)
         if (hasPrev)
-            mergedStart = ((Struct_140811b70_unk58_el*)entries)[(size_t)(idx - 1)].unk08;
+            mergedStart = ((Struct_140811b70_unk58_el*)entries)[(size_t)(idx - 1)].rangeStart;
         else
-            mergedStart = ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].unk08;
+            mergedStart = ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].rangeStart;
         if (hasNext)
-            mergedEnd = ((Struct_140811b70_unk58_el*)entries)[(size_t)(idx + 1)].unk0C;
+            mergedEnd = ((Struct_140811b70_unk58_el*)entries)[(size_t)(idx + 1)].rangeEnd;
         else
-            mergedEnd = ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].unk0C;
-        ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].unk08 = mergedStart;
-        ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].unk0C = mergedEnd;
-        ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].unk00 = 0;
+            mergedEnd = ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].rangeEnd;
+        ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].rangeStart = mergedStart;
+        ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].rangeEnd = mergedEnd;
+        ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].coverLocation = 0;
         if (hasNext) {
             int remaining = self->unk68;  // src: GUESS (medium)
             char* arr = (char*)self->unk58;  // src: GUESS (medium)

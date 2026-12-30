@@ -20,9 +20,9 @@ namespace {
 // Struct_141380f00_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141380f00_v13 {
     unsigned char _pad_0[0x4B8];
-    unsigned char unk4B8[0x8];          // 4B8  src: SHAPE (embedded object: address only)
-    unsigned long long unk4C0;          // 4C0
-    unsigned char unk4C8;               // 4C8
+    unsigned char errorMessage[0x8];          // 4B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long errorMessageLength;          // 4C0  src: GUESS (medium)
+    unsigned char errorMessageChars;               // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141380f00_v13) == 0x4D0, "Struct_141380f00_v13 layout");
@@ -34,9 +34,9 @@ struct Struct_141380f00_v19 {
     unsigned char _pad_0[0xD9D0];
     void* sessionText;  // D9D0  src: GUESS (low)
     unsigned char _pad_D9D8[0x8];
-    void* unkD9E0;  // D9E0
+    void* sessionIdCapacityEnd;  // D9E0  src: GUESS (low)
     unsigned char _pad_D9E8[0x8];
-    unsigned char unkD9F0[0x8];  // D9F0  src: SHAPE (embedded object: address only)
+    unsigned char inlineSessionId[0x8];  // D9F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141380f00_v19) == 0xD9F8, "Struct_141380f00_v19 layout");
 }
@@ -122,11 +122,11 @@ extern "C" void* sub_141380f00(
 
     if (!eventType) {
         Struct_141380f00_v13* pendingAnswer = (Struct_141380f00_v13*)req->unk23028;
-        if (pendingAnswer->unk4C0 == 0) {
-            pendingAnswer->unk4C0 = 0;
-            pendingAnswer->unk4C8 = 0;
+        if (pendingAnswer->errorMessageLength == 0) {
+            pendingAnswer->errorMessageLength = 0;
+            pendingAnswer->errorMessageChars = 0;
             unsigned long long len = bnet_StringLength(str_TelemetryEventEventTypeInvalid);
-            FixedString_Append_8baf0((char*)&pendingAnswer->unk4B8, str_TelemetryEventEventTypeInvalid, len);
+            FixedString_Append_8baf0((char*)&pendingAnswer->errorMessage, str_TelemetryEventEventTypeInvalid, len);
         }
         req->unk23038 = 0x1000000000001ULL;
     } else {
@@ -148,8 +148,8 @@ extern "C" void* sub_141380f00(
             bnet_Telemetry_WideToJsonText(rbx, str_platformId, platformIndex);
             Struct_141380f00_v19* sessionContext = (Struct_141380f00_v19*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
             void* sessionText = sessionContext->sessionText;
-            if (sessionContext->unkD9E0 == sessionText) {
-                sessionText = &sessionContext->unkD9F0;
+            if (sessionContext->sessionIdCapacityEnd == sessionText) {
+                sessionText = &sessionContext->inlineSessionId;
             }
             JsonWriter_WriteTextMember(rbx, str_sessionId, sessionText);
             if (payloadJson && *payloadJson) {

@@ -65,7 +65,7 @@ namespace {
 // Struct_1408fcb50_newA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fcb50_newA {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fcb50_newA) == 0xC, "Struct_1408fcb50_newA layout");
 }
@@ -73,14 +73,14 @@ namespace {
 // Struct_1408fcb50_newB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fcb50_newB {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fcb50_newB) == 0xC, "Struct_1408fcb50_newB layout");
 }
 namespace {
 // Struct_1408fcb50_srcA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fcb50_srcA {
-    void* unk00;                        // 00
+    void* state;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fcb50_srcA) == 0x8, "Struct_1408fcb50_srcA layout");
 }
@@ -88,11 +88,11 @@ namespace {
 // Struct_1408fcb50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408fcb50_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
-    unsigned short unk3C;               // 3C
+    unsigned int duration;                 // 24  src: GUESS (low) (field of PlayerCameraTransitionState)
+    void* transitionFrom;                        // 28  src: GUESS (low) (field of PlayerCameraTransitionState)
+    void* transitionTo;                        // 30  src: GUESS (low) (field of PlayerCameraTransitionState)
+    unsigned int blendCurveType;                 // 38  src: GUESS (low) (field of PlayerCameraTransitionState)
+    unsigned short updatesFromState;               // 3C  src: GUESS (low) (field of PlayerCameraTransitionState)
     unsigned char _pad_3E[0x2];
 };
 static_assert(sizeof(Struct_1408fcb50_self) == 0x40, "Struct_1408fcb50_self layout");
@@ -165,26 +165,26 @@ void PlayerCameraTransitionState::SetTargets(void* srcA__p, void* srcB__p, unsig
     Struct_1408fcb50_self* self = (Struct_1408fcb50_self*)this;
     Struct_1408fcb50_srcA* srcA /* src: GUESS (medium) */ = (Struct_1408fcb50_srcA*)srcA__p;
     Struct_1408fcb50_srcA* srcB /* src: GUESS (medium) */ = (Struct_1408fcb50_srcA*)srcB__p;
-  Struct_1408fcb50_newA* newA = (Struct_1408fcb50_newA*)srcA->unk00;  // src: GUESS (medium)
-  if (newA != 0 && srcB->unk00 != nullptr) {
-    char* oldA = (char*)self->unk28;  // src: GUESS (medium)
+  Struct_1408fcb50_newA* newA = (Struct_1408fcb50_newA*)srcA->state;  // src: GUESS (medium)
+  if (newA != 0 && srcB->state != nullptr) {
+    char* oldA = (char*)self->transitionFrom;  // src: GUESS (medium)
     // Only retain/release when the pointer actually changes.
     if ((char*)newA != oldA) {
-      _InterlockedIncrement((long*)&newA->unk08);
-      self->unk28 = newA;
+      _InterlockedIncrement((long*)&newA->refCount);
+      self->transitionFrom = newA;
       if (oldA != 0) REL2(oldA);
     }
-    Struct_1408fcb50_newB* newB = (Struct_1408fcb50_newB*)srcB->unk00;  // src: GUESS (medium)
-    char* oldB = (char*)self->unk30;  // src: GUESS (medium)
+    Struct_1408fcb50_newB* newB = (Struct_1408fcb50_newB*)srcB->state;  // src: GUESS (medium)
+    char* oldB = (char*)self->transitionTo;  // src: GUESS (medium)
     if ((char*)newB != oldB) {
-      if (newB != 0) _InterlockedIncrement((long*)&newB->unk08);
-      self->unk30 = newB;
+      if (newB != 0) _InterlockedIncrement((long*)&newB->refCount);
+      self->transitionTo = newB;
       if (oldB != 0) REL2(oldB);
     }
-    self->unk38 = value38;
-    self->unk24 = value24;
-    self->unk3C = 0;
+    self->blendCurveType = value38;
+    self->duration = value24;
+    self->updatesFromState = 0;
     return;
   }
-  self->unk3C = 0;
+  self->updatesFromState = 0;
 }

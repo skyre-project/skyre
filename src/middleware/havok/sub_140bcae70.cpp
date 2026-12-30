@@ -50,7 +50,7 @@ namespace {
 // Struct_140bcae70_v4: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcae70_v4 {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C;  // 1C
+    unsigned char flags;  // 1C  src: GUESS (medium)
 };
 }
 
@@ -58,12 +58,12 @@ namespace {
 // Struct_140bcae70_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcae70_v6 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xA];
-    unsigned char unk12[0x6];           // 12  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x16];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned short unk32;               // 32
+    unsigned char dataCount[0x6];           // 12  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char onFraction[0x4];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flags[0x16];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short poseCount;               // 32  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcae70_v6) == 0x34, "Struct_140bcae70_v6 layout");
 }
@@ -87,7 +87,7 @@ struct Struct_140bcae70_a1 {
     unsigned char _pad_210[0x10];
     void* headerSlot;  // 220  src: GUESS (low)
     unsigned char _pad_228[0x18];
-    unsigned short unk240;  // 240
+    unsigned short boneCount;  // 240  src: GUESS (medium)
     unsigned char _pad_242[0x6];
 };
 static_assert(sizeof(Struct_140bcae70_a1) == 0x248, "Struct_140bcae70_a1 layout");
@@ -238,22 +238,22 @@ extern "C" void sub_140bcae70(Struct_140bcae70_a1* source /* src: GUESS (medium)
     void** headerSlot = (void**)source->headerSlot;
     int i = 0;
     Struct_140bcae70_v6* v6 = (Struct_140bcae70_v6*)*headerSlot;
-    if (v6->unk04 > 0) {
+    if (v6->trackCount > 0) {
         intptr_t offset = 0;
         do {
-            *(uint32_t*)(offset + (char*)&v6->unk18) = 0;
-            *(uint8_t*)&((Struct_140bcae70_v4*)((char*)(*headerSlot) + offset))->unk1C &= 0xFEu;
+            *(uint32_t*)(offset + (char*)&v6->onFraction) = 0;
+            *(uint8_t*)&((Struct_140bcae70_v4*)((char*)(*headerSlot) + offset))->flags &= 0xFEu;
             v6 = (Struct_140bcae70_v6*)*headerSlot;
-            if ((*(uint8_t*)(offset + (char*)&v6->unk1C) & 6) != 0) {
-                *(uint16_t*)(offset + (char*)&v6->unk12) = 0;
+            if ((*(uint8_t*)(offset + (char*)&v6->flags) & 6) != 0) {
+                *(uint16_t*)(offset + (char*)&v6->dataCount) = 0;
                 v6 = (Struct_140bcae70_v6*)*headerSlot;
             }
             ++i;
             offset += 0x10;
-        } while (i < v6->unk04);
+        } while (i < v6->trackCount);
         v6 = (Struct_140bcae70_v6*)*(char**)source->headerSlot;
     }
-    v6->unk32 = source->unk240;
+    v6->poseCount = source->boneCount;
 
     void* innerSlot = new ((char*)&dest->unk80) SubObj80(((char*)source));
     new ((char*)dest) MainObj(source->unk208, source->headerSlot, innerSlot);

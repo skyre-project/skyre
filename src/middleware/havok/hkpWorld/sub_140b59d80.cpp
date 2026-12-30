@@ -26,7 +26,7 @@ struct Struct_140b59d80_caster_obj {
     unsigned char _pad_0[0x4C];
     unsigned int unk4C;  // 4C
     unsigned char _pad_50[0x60];
-    unsigned int unkB0;  // B0
+    unsigned int epsilon;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b59d80_caster_obj) == 0xB4, "Struct_140b59d80_caster_obj layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140b59d80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b59d80_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int timeStamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b59d80_p) == 0xC, "Struct_140b59d80_p layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_140b59d80_pv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b59d80_pv {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b59d80_pv) == 0x20, "Struct_140b59d80_pv layout");
 }
@@ -62,11 +62,11 @@ extern "C" void hkpWorldLinearCaster_linearCast(void*, void*, void*, void*, long
 extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* collidable /* src: LE_MAP */, hkpLinearCastInput* castInput /* src: LE_MAP */, hkpCdPointCollector* collector /* src: GUESS (high) */,
                               hkpCdPointCollector* startCollector /* src: LE_MAP */) {
     Struct_140b59d80_pv* pv = (Struct_140b59d80_pv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b59d80_p* p = (Struct_140b59d80_p*)pv->unk08;
-    if ((unsigned long long*)p < (unsigned long long*)pv->unk18) {
+    Struct_140b59d80_p* p = (Struct_140b59d80_p*)pv->timerCursor;
+    if ((unsigned long long*)p < (unsigned long long*)pv->timerEnd) {
         *(unsigned long long*)p = (unsigned long long)str_TtworldLinCast;
-        p->unk08 = __rdtsc();
-        pv->unk08 = (unsigned long long*)p + 2;
+        p->timeStamp = __rdtsc();
+        pv->timerCursor = (unsigned long long*)p + 2;
     }
 
     long long* caster = (long long*)self->kdTreeManager;
@@ -89,7 +89,7 @@ extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* collidable /* src: 
         __declspec(align(16)) unsigned char caster_obj[0xc0];
         void** local_c8 = (void**)caster_obj;
         local_c8[0] = vtbl_1419f4f40;
-        ((Struct_140b59d80_caster_obj*)caster_obj)->unkB0 = 0x34000000;
+        ((Struct_140b59d80_caster_obj*)caster_obj)->epsilon = 0x34000000;
         ((Struct_140b59d80_caster_obj*)caster_obj)->unk4C = 0;
         long long lVar5 = (long long)self->collisionFilter + 0x10;
         if (self->collisionFilter == nullptr) lVar5 = 0;
@@ -99,10 +99,10 @@ extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* collidable /* src: 
     }
 done:
     pv = (Struct_140b59d80_pv*)TlsGetValue(hkMonitorStream_m_instance);
-    p = (Struct_140b59d80_p*)pv->unk08;
-    if ((unsigned long long*)p < (unsigned long long*)pv->unk18) {
+    p = (Struct_140b59d80_p*)pv->timerCursor;
+    if ((unsigned long long*)p < (unsigned long long*)pv->timerEnd) {
         *(unsigned long long*)p = (unsigned long long)str_Et;
-        p->unk08 = __rdtsc();
-        pv->unk08 = (unsigned long long*)p + 2;
+        p->timeStamp = __rdtsc();
+        pv->timerCursor = (unsigned long long*)p + 2;
     }
 }

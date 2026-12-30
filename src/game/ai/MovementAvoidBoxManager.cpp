@@ -102,7 +102,7 @@ namespace {
 // Struct_141210f20_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210f20_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141210f20_newRef) == 0xC, "Struct_141210f20_newRef layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_141210f20_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210f20_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141210f20_oldRef) == 0x10, "Struct_141210f20_oldRef layout");
@@ -119,8 +119,8 @@ namespace {
 // Struct_141210f20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210f20_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
-    char* unk48;                        // 48
+    unsigned char avoidBoxRequest[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* resultSlot;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141210f20_entry) == 0x50, "Struct_141210f20_entry layout");
 }
@@ -130,7 +130,7 @@ struct Struct_141210f20_slot {
     unsigned int entryId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (medium)
-    int unk10;                          // 10
+    int resultState;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141210f20_slot) == 0x18, "Struct_141210f20_slot layout");
@@ -381,20 +381,20 @@ unsigned long MovementAvoidBoxManager::Update() {
             } o = {0xFFFFFFFF, 0};  // src: GUESS (low) out-param record
             unsigned& entryId = o.id;  // src: GUESS (low)
             char*& entryRef = o.ref;  // src: GUESS (low)
-            if (MovementAvoidBoxManager_CheckAvoidBox(self, &entry->unk08, (unsigned*)&o)) {
-                Struct_141210f20_slot* slot = (Struct_141210f20_slot*)entry->unk48;  // src: GUESS (medium) lock-guarded target
-                while (_InterlockedCompareExchange((volatile long*)&slot->unk10, 0xFFFFFFFF, 0));
+            if (MovementAvoidBoxManager_CheckAvoidBox(self, &entry->avoidBoxRequest, (unsigned*)&o)) {
+                Struct_141210f20_slot* slot = (Struct_141210f20_slot*)entry->resultSlot;  // src: GUESS (medium) lock-guarded target
+                while (_InterlockedCompareExchange((volatile long*)&slot->resultState, 0xFFFFFFFF, 0));
                 slot->entryId = entryId;
                 Struct_141210f20_oldRef* oldRef = (Struct_141210f20_oldRef*)slot->ref;  // src: GUESS (medium)
                 Struct_141210f20_newRef* newRef = (Struct_141210f20_newRef*)entryRef;  // src: GUESS (medium)
                 if ((char*)newRef != (char*)oldRef) {
                     if (newRef)
-                        _InterlockedIncrement((volatile long*)&newRef->unk08);
+                        _InterlockedIncrement((volatile long*)&newRef->refCount);
                     slot->ref = newRef;
-                    if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, 0xFFFFFFFF) == 1)
+                    if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, 0xFFFFFFFF) == 1)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                 }
-                _InterlockedExchange((volatile long*)&slot->unk10, 1);
+                _InterlockedExchange((volatile long*)&slot->resultState, 1);
                 ((void (*)(void* a1, unsigned int a2, unsigned int a3))BSTArray_RemoveRange_115a0)(&self->unk10, 0, 1);
             }
             PathingDoor* ref = (PathingDoor*)entryRef;  // src: GUESS (medium) [retyped ref -> PathingDoor: GUESS (confidence: medium), read off the code]

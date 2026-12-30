@@ -10,9 +10,9 @@ struct Opaque_1412cd7b0_dst;
 namespace {
 // Struct_1412cd7b0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412cd7b0_vec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entriesBegin;                        // 00  src: GUESS (medium)
+    void* entriesEnd;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cd7b0_vec) == 0x18, "Struct_1412cd7b0_vec layout");
 }
@@ -24,14 +24,14 @@ extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long l
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" uint64_t* sub_1412cd7b0(Struct_1412cd7b0_vec* vec, uint64_t* where_ptr, const u64* val) {
-    intptr_t off = where_ptr - (uint64_t*)vec->unk00;
-    intptr_t old_size = (uint64_t*)vec->unk08 - (uint64_t*)vec->unk00;
+    intptr_t off = where_ptr - (uint64_t*)vec->entriesBegin;
+    intptr_t old_size = (uint64_t*)vec->entriesEnd - (uint64_t*)vec->entriesBegin;
 
     if (old_size == 0x1FFFFFFFFFFFFFFFLL)
         std_vector_Xlen_ced90();
 
     size_t new_size = (size_t)old_size + 1;
-    size_t old_cap = (uint64_t*)vec->unk10 - (uint64_t*)vec->unk00;
+    size_t old_cap = (uint64_t*)vec->capacityEnd - (uint64_t*)vec->entriesBegin;
     size_t half = old_cap >> 1;
     size_t new_cap;
 
@@ -57,20 +57,20 @@ extern "C" uint64_t* sub_1412cd7b0(Struct_1412cd7b0_vec* vec, uint64_t* where_pt
         throw;
     }
 
-    uint64_t* old_last = (uint64_t*)vec->unk08;
-    Opaque_1412cd7b0_dst* old_first = (Opaque_1412cd7b0_dst*)vec->unk00;
+    uint64_t* old_last = (uint64_t*)vec->entriesEnd;
+    Opaque_1412cd7b0_dst* old_first = (Opaque_1412cd7b0_dst*)vec->entriesBegin;
     Opaque_1412cd7b0_dst* dst = (Opaque_1412cd7b0_dst*)new_vec;
 
     if (where_ptr == old_last) {
         crt_memmove(dst, old_first, (char*)old_last - (char*)old_first);
     } else {
         crt_memmove(dst, old_first, (char*)where_ptr - (char*)old_first);
-        crt_memmove(&new_vec[off + 1], where_ptr, (char*)vec->unk08 - (char*)where_ptr);
+        crt_memmove(&new_vec[off + 1], where_ptr, (char*)vec->entriesEnd - (char*)where_ptr);
     }
 
-    char* ptr = (char*)vec->unk00;
+    char* ptr = (char*)vec->entriesBegin;
     if (ptr) {
-        size_t dealloc_bytes = ((char*)vec->unk10 - ptr) & ~(size_t)7;
+        size_t dealloc_bytes = ((char*)vec->capacityEnd - ptr) & ~(size_t)7;
         if (dealloc_bytes >= 0x1000) {
             char* raw = *(char**)(ptr - 8);
             if ((size_t)(ptr - raw - 8) > 0x1F)
@@ -80,8 +80,8 @@ extern "C" uint64_t* sub_1412cd7b0(Struct_1412cd7b0_vec* vec, uint64_t* where_pt
         operator_delete_sized((__int64)ptr);
     }
 
-    vec->unk00 = new_vec;
-    vec->unk08 = new_vec + new_size;
-    vec->unk10 = (char*)new_vec + byte_cap;
-    return (uint64_t*)vec->unk00 + off;
+    vec->entriesBegin = new_vec;
+    vec->entriesEnd = new_vec + new_size;
+    vec->capacityEnd = (char*)new_vec + byte_cap;
+    return (uint64_t*)vec->entriesBegin + off;
 }

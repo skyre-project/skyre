@@ -7,9 +7,9 @@ namespace {
 // Struct_140608660_entryTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140608660_entryTable {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long entries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int entryCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140608660_entryTable) == 0x40, "Struct_140608660_entryTable layout");
@@ -51,11 +51,11 @@ extern "C" void sub_140608660(Struct_140608660_entryTable* entryTable /* src: GU
     if (BSPlatform_ContentId_IsSet_AndRelease(BSPlatform_ContentId_ContentId_Copy(tmp.nameBuf, matchKey))) {
         sub_140a68070(g_Main_Init_ptr, matchKey, (const void*)opt1, (void*)opt2, pathInfo, extra, flag);
         if (pathInfo->unk18) {
-            for (unsigned i = 0; i < entryTable->unk38; ++i) {
+            for (unsigned i = 0; i < entryTable->entryCount; ++i) {
                 // last '/' in the path; the entry name is compared against its tail
                 char* lastSlash = crt_strchr_a97e0(*(const char**)pathInfo->unk08, 0x2f);  // src: GUESS (low)
                 long long entryOff = 8LL * i;
-                char* entryName = **(char***)(entryOff + entryTable->unk28);  // src: GUESS (low)
+                char* entryName = **(char***)(entryOff + entryTable->entries);  // src: GUESS (low)
                 long long delta = lastSlash + 1 - entryName;
                 int cmpChar;  // src: GUESS (low)
                 int cmpDiff;  // src: GUESS (low)
@@ -79,7 +79,7 @@ extern "C" void sub_140608660(Struct_140608660_entryTable* entryTable /* src: GU
                     const char* srcStr1 = matchKey->unk18 ? (char*)matchKey->unk18 : str_Empty_19;  // src: GUESS (low)
                     BSString_Set_0d710(&tmp.str1, srcStr1, 0);
                     tmp.selfRef = tmp.nameBuf;
-                    BSPlatform_ContentId_assign(*(char**)(entryOff + entryTable->unk28) + 0x10, tmp.nameBuf);
+                    BSPlatform_ContentId_assign(*(char**)(entryOff + entryTable->entries) + 0x10, tmp.nameBuf);
                     BSPlatform_ContentId_dtor(tmp.nameBuf);
                 }
             }

@@ -18,7 +18,7 @@ namespace {
 // Struct_140bc5c60_ring: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5c60_ring {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int writeIndex;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_140bc5c60_ring) == 0xC8, "Struct_140bc5c60_ring layout");
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_140bc5c60_ring) == 0xC8, "Struct_140bc5c60_ring layo
 namespace {
 // Struct_140bc5c60_ctxCur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc5c60_ctxCur {
-    long long unk00;                    // 00
+    long long cache;                    // 00  src: GUESS (medium)
     long long handler;                    // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int processedCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bc5c60_ctxCur) == 0x18, "Struct_140bc5c60_ctxCur layout");
@@ -38,10 +38,10 @@ static_assert(sizeof(Struct_140bc5c60_ctxCur) == 0x18, "Struct_140bc5c60_ctxCur 
 namespace {
 // Struct_140bc5c60_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc5c60_slot {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long head;                    // 08  src: GUESS (medium)
+    void* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc5c60_slot) == 0x18, "Struct_140bc5c60_slot layout");
 }
@@ -67,12 +67,12 @@ extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (me
     long long nextNode;  // src: GUESS (medium) next node in the detached list
     long long handler;  // src: GUESS (low) object whose vtable slot 1 is called
 
-    _m_prefetchw(&ring->unkC0);
+    _m_prefetchw(&ring->writeIndex);
     // claim the next ring index; retry if another thread advanced it first
     do {
-        index = ring->unkC0;
-        expected = ring->unkC0;
-    } while (expected != _InterlockedCompareExchange((volatile long*)&ring->unkC0, (index + 1) & 7, expected));
+        index = ring->writeIndex;
+        expected = ring->writeIndex;
+    } while (expected != _InterlockedCompareExchange((volatile long*)&ring->writeIndex, (index + 1) & 7, expected));
 
     detachedFlag = 0;
     detached = 0;
@@ -86,16 +86,16 @@ extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (me
         ctxCur = ctxSaved;
     }
     _mm_mfence();
-    ret = slot->unk08;
-    head = &slot->unk08;
+    ret = slot->head;
+    head = &slot->head;
     if (ret) {
-        tail = (long long*)slot->unk10;
+        tail = (long long*)slot->tail;
         detachedFlag = 1;
-        slot->unk10 = head;
+        slot->tail = head;
         detached = ret;
         *head = 0;
     }
-    slot->unk00 = 0;  // release the slot lock
+    slot->lock = 0;  // release the slot lock
     _mm_mfence();
     if (detachedFlag) {
         nextVal = 0;
@@ -105,17 +105,17 @@ extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (me
                 do
                     Sleep(0);
                 while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
-                head = &slot->unk08;
+                head = &slot->head;
             }
             _mm_mfence();
             if (*head) {
-                node = (long long*)slot->unk10;
+                node = (long long*)slot->tail;
                 nextVal = *head;
-                slot->unk10 = head;
+                slot->tail = head;
                 gotNode = 1;
                 *head = 0;
             }
-            slot->unk00 = 0;  // release the slot lock
+            slot->lock = 0;  // release the slot lock
             _mm_mfence();
             if (!gotNode)
                 break;
@@ -127,11 +127,11 @@ extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (me
             do {
                 nextNode = cur->nextNode;
                 cur->nextNode = 0;
-                ReleaseCacheEntry(ctxCur->unk00, cur);
+                ReleaseCacheEntry(ctxCur->cache, cur);
                 handler = ctxCur->handler;
                 if (handler)
                     ret = ((long long (*)(long long))(*(const BSResource__IEntryDB__NotifyLoadDone_vtbl**)handler)->operator_)(handler);
-                ++ctxCur->unk10;
+                ++ctxCur->processedCount;
                 cur = (Struct_140bc5c60_cur*)nextNode;
             } while (nextNode);
         }

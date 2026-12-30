@@ -15,8 +15,8 @@ namespace {
 // Struct_141619a60_outRect: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141619a60_outRect {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float itemWidth;                        // 08  src: GUESS (medium)
+    float itemHeight;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141619a60_outRect) == 0x10, "Struct_141619a60_outRect layout");
 }
@@ -37,13 +37,13 @@ namespace {
 struct Struct_141619a60_owner {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x3C];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long itemsBegin;                    // 58  src: GUESS (medium)
+    long long itemsEnd;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141619a60_owner) == 0x68, "Struct_141619a60_owner layout");
 }
@@ -51,11 +51,11 @@ extern "C" char DAT_141b5a398[];
 
 extern "C" long long sub_141619a60(Struct_141619a60_outRect* outRect /* src: GUESS (medium) */, float* inRect /* src: GUESS (medium) */) {
     float height = inRect[3] - inRect[1];  // src: GUESS (medium)
-    float right = (inRect[2] - inRect[0]) - outRect->unk08;  // src: GUESS (medium)
+    float right = (inRect[2] - inRect[0]) - outRect->itemWidth;  // src: GUESS (medium)
     Struct_141619a60_owner* owner = (Struct_141619a60_owner*)*(char**)outRect;  // src: GUESS (medium)
-    float itemCount = (float)(unsigned)((owner->unk60 - owner->unk58) >> 3);  // src: GUESS (medium)
-    float left = right - itemCount * outRect->unk08;  // src: GUESS (medium)
-    float topBase = height - outRect->unk0C;  // src: GUESS (medium)
+    float itemCount = (float)(unsigned)((owner->itemsEnd - owner->itemsBegin) >> 3);  // src: GUESS (medium)
+    float left = right - itemCount * outRect->itemWidth;  // src: GUESS (medium)
+    float topBase = height - outRect->itemHeight;  // src: GUESS (medium)
     float bottom = height + 93.0f;  // src: GUESS (medium)
     float top = topBase + 83.0f;  // src: GUESS (medium)
     float rectOut[4];  // src: GUESS (medium)
@@ -66,10 +66,10 @@ extern "C" long long sub_141619a60(Struct_141619a60_outRect* outRect /* src: GUE
     Struct_141619a60_vtbl* vtbl = (Struct_141619a60_vtbl*)owner->unk00;  // src: GUESS (medium)
     if ((char*)vtbl == Sizing_mpBoxSizer_vftable) {
         // owner has the expected vtable: store the rect in its fields, then notify via slot 0x b0
-        owner->unk0C = left;
-        owner->unk10 = top;
-        owner->unk14 = right;
-        owner->unk18 = bottom;
+        owner->left = left;
+        owner->top = top;
+        owner->right = right;
+        owner->bottom = bottom;
         (((void (*)(void*, void*))vtbl->unkB0))(owner, Sizing_mpBoxSizer_vftable);
     } else {
         (((void (*)(void*, void*))vtbl->unk40))(owner, rectOut);

@@ -15,7 +15,7 @@ namespace {
 // Struct_140210500_key: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140210500_key {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140210500_key) == 0x400, "Struct_140210500_key layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140210500_lazyObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140210500_lazyObj_2 {
     unsigned char _pad_0[0x1C];
-    int unk1C;  // 1C
+    int levelCount;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140210500_lazyObj_2) == 0x20, "Struct_140210500_lazyObj_2 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140210500_tally: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140210500_tally {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int depth;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140210500_tally) == 0x14, "Struct_140210500_tally layout");
 }
@@ -44,9 +44,9 @@ struct Opaque_140210500_mmBlock;
 namespace {
 // Struct_140210500_lazyObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140210500_lazyObj {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long nodePool;                    // 00  src: GUESS (medium)
+    long long rootNode;                    // 08  src: GUESS (medium)
+    long long rootBlock;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
 };
 static_assert(sizeof(Struct_140210500_lazyObj) == 0x20, "Struct_140210500_lazyObj layout");
@@ -105,17 +105,17 @@ extern "C" void sub_140210500(unsigned group /* src: GUESS (low) */, unsigned* p
         Struct_140210500_lazyObj* lazyObj = (Struct_140210500_lazyObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
         Struct_140210500_lazyObj* singleton;  // src: GUESS (medium) [retyped singleton -> Struct_140210500_lazyObj: GUESS (confidence: low), read off the code]
         if (lazyObj) {
-            lazyObj->unk00 = g_RegisterGroupPairRecords_ptr;
-            lazyObj->unk08 = 0;
-            lazyObj->unk10 = 0;
+            lazyObj->nodePool = g_RegisterGroupPairRecords_ptr;
+            lazyObj->rootNode = 0;
+            lazyObj->rootBlock = 0;
             lazyObj->unk18 = 0;
             Struct_140210500_key* key = 0;  // src: GUESS (low)
             int flag = 0;  // src: GUESS (low)
-            unsigned char r = BSResource_AllocIndexNode((void*)lazyObj->unk00, &key, &lazyObj->unk10, &flag);  // src: GUESS (low)
-            lazyObj->unk08 = (unsigned long long)key;
+            unsigned char r = BSResource_AllocIndexNode((void*)lazyObj->nodePool, &key, &lazyObj->rootBlock, &flag);  // src: GUESS (low)
+            lazyObj->rootNode = (unsigned long long)key;
             if (flag)
-                key->unk3FC = 0x80000000u;
-            ((Struct_140210500_lazyObj_2*)lazyObj)->unk1C += r;
+                key->entryCount = 0x80000000u;
+            ((Struct_140210500_lazyObj_2*)lazyObj)->levelCount += r;
             singleton = lazyObj;
         } else {
             singleton = 0;
@@ -129,7 +129,7 @@ extern "C" void sub_140210500(unsigned group /* src: GUESS (low) */, unsigned* p
     cnt = 0;
     tally[0] = 0;
     tally[1] = 0;
-    ((Struct_140210500_tally*)tally)->unk10 = 0;
+    ((Struct_140210500_tally*)tally)->depth = 0;
 
     if (pairCount) {
         do {
@@ -144,7 +144,7 @@ extern "C" void sub_140210500(unsigned group /* src: GUESS (low) */, unsigned* p
             pairs += 2;
             --pairCount;
         } while (pairCount);
-        cnt = ((Struct_140210500_tally*)tally)->unk10;
+        cnt = ((Struct_140210500_tally*)tally)->depth;
     }
 
     if (cnt) {
@@ -154,6 +154,6 @@ extern "C" void sub_140210500(unsigned group /* src: GUESS (low) */, unsigned* p
             ((Struct_140210500_recVec_el*)recVec)[i].unk08 = 0;
             *((int*)tally + i) = 0;
         }
-        ((Struct_140210500_tally*)tally)->unk10 = 0;
+        ((Struct_140210500_tally*)tally)->depth = 0;
     }
 }

@@ -10,9 +10,9 @@
 namespace {
 // Struct_140cf70c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf70c0_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long elements;                    // 00  src: GUESS (medium)
+    long long elementCount;                    // 08  src: GUESS (medium)
+    long long capacity;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf70c0_a1) == 0x18, "Struct_140cf70c0_a1 layout");
 }
@@ -22,14 +22,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cf70c0(Struct_140cf70c0_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    long long unk00 = self->unk00;
+    long long unk00 = self->elements;
     if (newCapacity == 0) {
         if (unk00) {
             char* mm = (char*)GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)unk00);
-            self->unk00 = 0;
+            self->elements = 0;
         }
-        self->unk10 = 0;
+        self->capacity = 0;
         return;
     }
     unsigned long long unk10 = (newCapacity + 3) & 0xFFFFFFFFFFFFFFFCULL;
@@ -42,20 +42,20 @@ extern "C" void sub_140cf70c0(Struct_140cf70c0_a1* self, long long pheapAddr /* 
     } else {
         unsigned long long index = 0;
         newData = (long long)((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, byteCount, &flag);
-        if (self->unk08) {
+        if (self->elementCount) {
             long long offset = 0;
             do {
-                GFxValue_GFxValue_copy((void*)(offset + newData), (void*)(offset + self->unk00));
-                clib::GFxValue* oldElement = (clib::GFxValue*)(offset + self->unk00);
+                GFxValue_GFxValue_copy((void*)(offset + newData), (void*)(offset + self->elements));
+                clib::GFxValue* oldElement = (clib::GFxValue*)(offset + self->elements);
                 if ((oldElement->type & 0x40) != 0)
                     GFxValue_ReleaseManagedValue(oldElement);
                 ++index;
                 offset += 0x18;
-            } while (index < (unsigned long long)self->unk08);
+            } while (index < (unsigned long long)self->elementCount);
         }
         mm = (char*)GMemory_pGlobalHeap;
-        ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)self->unk00);
+        ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)self->elements);
     }
-    self->unk00 = newData;
-    self->unk10 = unk10;
+    self->elements = newData;
+    self->capacity = unk10;
 }

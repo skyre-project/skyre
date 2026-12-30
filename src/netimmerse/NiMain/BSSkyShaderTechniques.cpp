@@ -18,7 +18,7 @@ namespace {
 // Struct_14055abc0_srcGeom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055abc0_srcGeom {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055abc0_srcGeom) == 0xC, "Struct_14055abc0_srcGeom layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14055abc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055abc0_p {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055abc0_p) == 0x120, "Struct_14055abc0_p layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_14055abc0_root2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055abc0_root2 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055abc0_root2) == 0xF8, "Struct_14055abc0_root2 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_14055abc0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055abc0_src {
     unsigned char _pad_0[0x120];
-    void* unk120;                       // 120
+    void* alphaProperty;                       // 120  src: GUESS (medium)
     void* prop;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055abc0_src) == 0x130, "Struct_14055abc0_src layout");
@@ -61,10 +61,10 @@ struct Struct_14055abc0_g {
     void* unk00;  // 00
     unsigned char _pad_8[0x60];
     unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    unsigned int unk78;                 // 78
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
+    unsigned int scale;                 // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14055abc0_g) == 0x80, "Struct_14055abc0_g layout");
@@ -190,10 +190,10 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
     NiPtr<char> spGeomSrc;  // src: GUESS (medium)
 
     if (BSModelDB_Demand_c92c0(sCloudInstanceMesh_Clouds, (void**)&spStream.p, &params) == 0) {
-        void* resInner = *(void**)((Struct_14055abc0_p*)spStream.p)->unk118;  // src: GUESS (low)
+        void* resInner = *(void**)((Struct_14055abc0_p*)spStream.p)->childArray;  // src: GUESS (low)
         Struct_14055abc0_srcGeom* srcGeom = (Struct_14055abc0_srcGeom*)(*(char* (**)(void*))(*(char**)resInner + 0x48))(resInner);  // src: GUESS (medium)
         if (srcGeom) {
-            _InterlockedIncrement((volatile long*)&srcGeom->unk08);
+            _InterlockedIncrement((volatile long*)&srcGeom->refCount);
             spGeomSrc.p = (char*)srcGeom;
         }
 
@@ -201,9 +201,9 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
         ((NiPtr<Alloc1A0>*)&auiIndex->unk60)->reset(cloudGeom);
 
         Struct_14055abc0_g* g = (Struct_14055abc0_g*)*(char**)&auiIndex->unk60;  // src: GUESS (low)
-        g->unk6C = NiPoint3_ZERO;
-        g->unk70 = g_HighProcessData_ctor_float;
-        g->unk74 = g_HighProcessData_ctor_float_2;
+        g->translateX = NiPoint3_ZERO;
+        g->translateY = g_HighProcessData_ctor_float;
+        g->translateZ = g_HighProcessData_ctor_float_2;
 
         BSMultiStreamInstanceTriShape* cloudTriA = auiIndex->unk60;  // src: GUESS (low)
         _mm_storeu_ps((float*)&cloudTriA->local, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
@@ -215,7 +215,7 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
 
         Struct_14055abc0_src* src = (Struct_14055abc0_src*)spGeomSrc.p;  // src: GUESS (medium)
         BSMultiStreamInstanceTriShape* cloudTriC = auiIndex->unk60;  // src: GUESS (low)
-        cloudTriC->AttachProperty((NiAlphaProperty*)(src->unk120));
+        cloudTriC->AttachProperty((NiAlphaProperty*)(src->alphaProperty));
 
         BSShaderProperty* prop = (BSShaderProperty*)src->prop;  // src: GUESS (medium)
         BSMultiStreamInstanceTriShape* cloudTriD = auiIndex->unk60;  // src: GUESS (low)
@@ -253,7 +253,7 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
 
         void* mgr2 = *(void**)((char*)g_pMainShadowSceneNode->children.data + 0x10);  // src: GUESS (low)
         Struct_14055abc0_root2* root2 = (Struct_14055abc0_root2*)(*(char* (**)(void*))(*(char**)mgr2 + 0x18))(mgr2);  // src: GUESS (low)
-        root2->unkF4 &= ~1u;
+        root2->nodeFlags &= ~1u;
     }
 
     g_BSSkyShaderTechniques_GetString_float = fCloudNearFadeDistance_Clouds;

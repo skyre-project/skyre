@@ -7,9 +7,9 @@ namespace {
 // Struct_141010960_bucketTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010960_bucketTable {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* bucket;  // 20  src: GUESS (low)
 };
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_141010960_bucketTable) == 0x28, "Struct_141010960_bu
 namespace {
 // Struct_141010960_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010960_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* queries;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010960_node) == 0x18, "Struct_141010960_node layout");
@@ -32,11 +32,11 @@ struct MemoryManager;
 namespace {
 // Struct_141010960_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010960_newNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long query;           // 00  src: GUESS (medium)
+    unsigned long long pairedQuery;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
+    unsigned short isIssued;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_141010960_newNode) == 0x28, "Struct_141010960_newNode layout");
@@ -68,13 +68,13 @@ extern "C" void* sub_141010960(char* unusedCtx /* src: GUESS (low) */, unsigned 
     bucket = (char*)bucketTable->bucket;
     if (!bucket) goto L5;
     // bucket index = low hash bits masked by (bucketCount - 1)
-    node = (Struct_141010960_node*)(bucket + 0x18ull * ((unsigned)tag & (bucketTable->unk04 - 1)));
+    node = (Struct_141010960_node*)(bucket + 0x18ull * ((unsigned)tag & (bucketTable->capacity - 1)));
     if (!node->next) goto L5;
-    while (node->unk00 != *key) {
+    while (node->key != *key) {
         node = (Struct_141010960_node*)node->next;
-        if ((char*)node == (char*)bucketTable->unk10) goto L5;
+        if ((char*)node == (char*)bucketTable->sentinel) goto L5;
     }
-    entry = (char*)node->unk08;
+    entry = (char*)node->queries;
     outNode = node;
     goto check;
 L5:
@@ -84,15 +84,15 @@ L5:
     entry = (char*)newNode;
     slot[0] = newNode;
     if (newNode) {
-        newNode->unk00 = 0;
-        newNode->unk08 = 0;
+        newNode->query = 0;
+        newNode->pairedQuery = 0;
         newNode->unk10 = 0;
         newNode->unk18 = 0;
-        newNode->unk20 = 0;
+        newNode->isIssued = 0;
         tag = 0;
         *(unsigned*)&tag = 2;
         ((void (*)(char*, unsigned long long*, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateQuery)(BSGraphics_pDevice, &tag, newNode);
-        ((void (*)(char*, unsigned long long*, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateQuery)(BSGraphics_pDevice, &tag, &newNode->unk08);
+        ((void (*)(char*, unsigned long long*, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateQuery)(BSGraphics_pDevice, &tag, &newNode->pairedQuery);
     } else {
         entry = nullptr;
     }

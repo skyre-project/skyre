@@ -23,7 +23,7 @@ struct Struct_140599a80_rec {
     long long unk18;                    // 18
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140599a80_rec) == 0x30, "Struct_140599a80_rec layout");
 }
@@ -90,14 +90,14 @@ extern "C" long long sub_140599a80(Struct_140588f30* recordsArg /* src: GUESS (m
                     rec->unk20 = 0;
                     const char* nameStr2 = tmp.name2 ? tmp.name2 : str_Empty_19;  // src: GUESS (low) fallback string when name2 is null
                     BSString_Set_0d710(&rec->unk18, nameStr2, 0);
-                    rec->unk28 = 0;
+                    rec->next = 0;
                 } else {
                     rec = 0;
                 }
                 if (prevTail) {
-                    while (prevTail->unk28)
-                        prevTail = (Struct_140599a80_rec*)prevTail->unk28;
-                    prevTail->unk28 = rec;
+                    while (prevTail->next)
+                        prevTail = (Struct_140599a80_rec*)prevTail->next;
+                    prevTail->next = rec;
                 } else {
                     g_MissingContent_CancelAndClear_pNode = (char*)rec;
                 }

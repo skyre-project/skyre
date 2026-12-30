@@ -10,7 +10,7 @@ namespace {
 // Struct_1401415f0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401415f0_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlocks[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401415f0_arr) == 0x10, "Struct_1401415f0_arr layout");
 }
@@ -20,15 +20,15 @@ namespace {
 struct Struct_1401415f0_p {
     void* unk00;                        // 00
     unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
+    void* sizer;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     unsigned char unk68[0x18];          // 68  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x40];          // 80  src: SHAPE (embedded object: address only)
-    char* unkC0;                        // C0
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
+    char* itemsBegin;                        // C0  src: GUESS (medium)
+    void* itemsEnd;                        // C8  src: GUESS (medium)
+    void* itemsCapacityEnd;                        // D0  src: GUESS (medium)
     unsigned char _pad_D8[0x10];
-    void* unkE8;                        // E8
+    void* entries;                        // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
     unsigned int count;                 // F8  src: GUESS (low)
     unsigned char _pad_FC[0x4];
@@ -50,27 +50,27 @@ extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned fr
     Struct_1401415f0_p* p = (Struct_1401415f0_p*)self;
     p->unk00 = &LoadOrderArchive_vftable;
     try {
-        Sizing_mpSizer_DeleteAllChildren(p->unk58);
+        Sizing_mpSizer_DeleteAllChildren(p->sizer);
 
-        Struct_1401415f0_arr* arr = (Struct_1401415f0_arr*)p->unkE8;
+        Struct_1401415f0_arr* arr = (Struct_1401415f0_arr*)p->entries;
         if (arr != 0) {
             unsigned long long cnt = p->count;
             if (cnt != 0) {
-                char* e = (char*)&arr->unk08;
+                char* e = (char*)&arr->controlBlocks;
                 do {
                     void* obj = *(void**)e;
                     if (obj != 0) SharedPtrControlBlock_Decref(obj);
                     e += 0x10;
                 } while (--cnt != 0);
             }
-            BSTArrayHeapAllocator_Deallocate((char*)&p->unkE8);
+            BSTArrayHeapAllocator_Deallocate((char*)&p->entries);
             p->count = 0;
         }
-        ReleaseEntryArray_0bf00((char*)&p->unkE8);
+        ReleaseEntryArray_0bf00((char*)&p->entries);
 
-        char* begin = p->unkC0;
+        char* begin = p->itemsBegin;
         if (begin != 0) {
-            long long           count = (long long*)p->unkD0 - (long long*)begin;
+            long long           count = (long long*)p->itemsCapacityEnd - (long long*)begin;
             unsigned long long  size  = (unsigned long long)count * 8;
             char* base = begin;
             if (size >= 0x1000) {
@@ -81,9 +81,9 @@ extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned fr
                 base = real;
             }
             operator_delete_sized(base, size);
-            p->unkC0 = 0;
-            p->unkC8 = 0;
-            p->unkD0 = 0;
+            p->itemsBegin = 0;
+            p->itemsEnd = 0;
+            p->itemsCapacityEnd = 0;
         }
 
         DestroyElementVector((char*)&p->unk80);

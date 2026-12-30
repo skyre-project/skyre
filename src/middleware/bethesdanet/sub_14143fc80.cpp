@@ -9,7 +9,7 @@ namespace {
 // Struct_14143fc80_r13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143fc80_r13 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143fc80_r13) == 0x18, "Struct_14143fc80_r13 layout");
 }
@@ -20,20 +20,20 @@ struct Struct_14143fc80_a2c {
     unsigned char _pad_0[0x8];
     char* externalId;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* externalIdOwner;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x40];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char inlineExternalId[0x40];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* currencyExternalId;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
-    char* unk78;  // 78
+    char* currencyIdOwner;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    unsigned char unk88[0x40];          // 88  src: SHAPE (embedded object: address only)
-    long long unkC8;                    // C8
+    unsigned char inlineCurrencyId[0x40];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long ltoViewerTime;                    // C8  src: GUESS (medium)
     char* itemExternalId;                        // D0  src: GUESS (low)
     unsigned char _pad_D8[0x8];
-    char* unkE0;  // E0
+    char* itemIdOwner;  // E0  src: GUESS (low)
     unsigned char _pad_E8[0x8];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char inlineItemId[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143fc80_a2c) == 0xF8, "Struct_14143fc80_a2c layout");
 }
@@ -41,11 +41,11 @@ static_assert(sizeof(Struct_14143fc80_a2c) == 0xF8, "Struct_14143fc80_a2c layout
 namespace {
 // Struct_14143fc80_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143fc80_r {
-    char* unk00;  // 00
+    char* textBegin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* textOwner;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143fc80_r) == 0x28, "Struct_14143fc80_r layout");
 }
@@ -91,42 +91,42 @@ extern "C" __int64* sub_14143fc80(__int64* object /* src: GUESS (low) */, int* o
         numberText[1] = 0;
         Guard g = {numberText};
         Struct_14143fc80_r* r = (Struct_14143fc80_r*)FixedString_FixedString_Format_9deb0(numberText, "%u", bundleNumber);
-        char* unk00 = r->unk00;
-        if (r->unk10 == unk00)
-            unk00 = (char*)&r->unk20;
+        char* unk00 = r->textBegin;
+        if (r->textOwner == unk00)
+            unk00 = (char*)&r->inlineText;
         bnet_Url_AppendParameter(object, "catalog_id", unk00);
     } else {
         char* unk08 = bundleOptions->externalId;
-        if (bundleOptions->unk18 == unk08)
-            unk08 = (char*)&bundleOptions->unk28;
+        if (bundleOptions->externalIdOwner == unk08)
+            unk08 = (char*)&bundleOptions->inlineExternalId;
         if (unk08 && strnlen(unk08, -1)) {
             char* externalId = bundleOptions->externalId;
-            if (bundleOptions->unk18 == externalId)
-                externalId = (char*)&bundleOptions->unk28;
+            if (bundleOptions->externalIdOwner == externalId)
+                externalId = (char*)&bundleOptions->inlineExternalId;
             bnet_Url_AppendParameter(object, "catalog_external_id", externalId);
         }
     }
     char* unkD0 = bundleOptions->itemExternalId;
-    if (bundleOptions->unkE0 == unkD0)
-        unkD0 = (char*)&bundleOptions->unkF0;
+    if (bundleOptions->itemIdOwner == unkD0)
+        unkD0 = (char*)&bundleOptions->inlineItemId;
     if (unkD0 && strnlen(unkD0, -1)) {
         char* itemExternalId = bundleOptions->itemExternalId;
-        if (bundleOptions->unkE0 == itemExternalId)
-            itemExternalId = (char*)&bundleOptions->unkF0;
+        if (bundleOptions->itemIdOwner == itemExternalId)
+            itemExternalId = (char*)&bundleOptions->inlineItemId;
         bnet_Url_AppendParameter(object, "catalog_item_external_id", itemExternalId);
     }
     char* unk68 = bundleOptions->currencyExternalId;
-    if (bundleOptions->unk78 == unk68)
-        unk68 = (char*)&bundleOptions->unk88;
+    if (bundleOptions->currencyIdOwner == unk68)
+        unk68 = (char*)&bundleOptions->inlineCurrencyId;
     if (unk68 && strnlen(unk68, -1)) {
         char* currencyExternalId = bundleOptions->currencyExternalId;
-        if (bundleOptions->unk78 == currencyExternalId)
-            currencyExternalId = (char*)&bundleOptions->unk88;
+        if (bundleOptions->currencyIdOwner == currencyExternalId)
+            currencyExternalId = (char*)&bundleOptions->inlineCurrencyId;
         bnet_Url_AppendParameter(object, "currency_external_id", currencyExternalId);
     }
-    if (bundleOptions->unkC8) {
-        Struct_14143fc80_r13* r13 = (Struct_14143fc80_r13*)FixedString_ctor_55310(numberText, "%ju", bundleOptions->unkC8);
-        bnet_Url_AppendParameter(object, "lto_viewer_time", &r13->unk10);
+    if (bundleOptions->ltoViewerTime) {
+        Struct_14143fc80_r13* r13 = (Struct_14143fc80_r13*)FixedString_ctor_55310(numberText, "%ju", bundleOptions->ltoViewerTime);
+        bnet_Url_AppendParameter(object, "lto_viewer_time", &r13->inlineText);
     }
     return object;
 }

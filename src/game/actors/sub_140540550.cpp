@@ -18,9 +18,9 @@ namespace {
 // Struct_140540550_x_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140540550_x_el {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int x;                 // 04  src: GUESS (medium)
+    unsigned int y;                 // 08  src: GUESS (medium)
+    unsigned int z;                 // 0C  src: GUESS (medium)
 };
 }
 
@@ -68,7 +68,7 @@ struct Struct_140540550_rec {
     unsigned long long memB;           // 10  src: GUESS (low)
     unsigned int countB;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float duration;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140540550_rec) == 0x28, "Struct_140540550_rec layout");
@@ -78,9 +78,9 @@ namespace {
 // Struct_140540550_srcB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140540550_srcB {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* keys;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140540550_srcB) == 0x20, "Struct_140540550_srcB layout");
@@ -104,7 +104,7 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
         unsigned remaining = count;  // src: GUESS (high)
         do {
             *(unsigned long long*)rec = 0;
-            unsigned countA = srcA->unk18;  // src: GUESS (medium)
+            unsigned countA = srcA->count;  // src: GUESS (medium)
             rec->countA = countA;
             if (countA) {
                 u64 bytesA = 0xEULL * countA;  // src: GUESS (medium)
@@ -119,11 +119,11 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
                 if (countA2) {
                     do {
                         ((unsigned short*)end)[i] =
-                            ConvertFloatToHalfFloat(((Struct_140540550_unk08_el*)srcA->unk08)[i].unk00);
-                        char* s = (char*)srcA->unk08;  // src: GUESS (medium)
-                        *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk00 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].unk04;
-                        *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk04 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].unk08;
-                        *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk08 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].unk0C;
+                            ConvertFloatToHalfFloat(((Struct_140540550_unk08_el*)srcA->keys)[i].unk00);
+                        char* s = (char*)srcA->keys;  // src: GUESS (medium)
+                        *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk00 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].x;
+                        *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk04 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].y;
+                        *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk08 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].z;
                         i = i + 1;
                     } while (i < rec->countA);
                 }
@@ -131,7 +131,7 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
                     ++*(unsigned long long*)rec;
             }
             rec->memB = 0;
-            unsigned countB = srcB->unk18;  // src: GUESS (medium)
+            unsigned countB = srcB->count;  // src: GUESS (medium)
             rec->countB = countB;
             if (countB) {
                 u64 bytesB = 0x12ULL * countB;  // src: GUESS (medium)
@@ -146,16 +146,16 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
                 if (countB2) {
                     do {
                         end2[j] =
-                            ConvertFloatToHalfFloat(((Struct_140540550_unk08_el_2*)srcB->unk08)[j].unk00);
+                            ConvertFloatToHalfFloat(((Struct_140540550_unk08_el_2*)srcB->keys)[j].unk00);
                         _mm_storeu_si128((__m128i*)&((Struct_140540550_base2_el*)base2)[j],
-                                         _mm_loadu_si128((const __m128i*)((Struct_140540550_unk08_el_2*)srcB->unk08)[j].unk04));
+                                         _mm_loadu_si128((const __m128i*)((Struct_140540550_unk08_el_2*)srcB->keys)[j].unk04));
                         j = j + 1;
                     } while (j < rec->countB);
                 }
                 if ((*(unsigned char*)&rec->memB & 1) == 0)  // tag bit: pointer is untagged, bump it
                     ++rec->memB;
             }
-            rec->unk20 = value;
+            rec->duration = value;
             ++rec;
             --remaining;
         } while (remaining);

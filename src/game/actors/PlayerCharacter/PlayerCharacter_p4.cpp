@@ -988,7 +988,7 @@ namespace {
 // Struct_140743d40_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140743d40_target {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char container[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140743d40_target) == 0x90, "Struct_140743d40_target layout");
 }
@@ -1011,7 +1011,7 @@ static_assert(sizeof(Struct_140743d40_unk00_2) == 0x2D8, "Struct_140743d40_unk00
 namespace {
 // Struct_140743d40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140743d40_table {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140743d40_table) == 0x8, "Struct_140743d40_table layout");
 }
@@ -1021,7 +1021,7 @@ struct Struct_140743d40_entry {
     unsigned char _pad_0[0x10];
     void* entryRef;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* wornCount;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140743d40_entry) == 0x38, "Struct_140743d40_entry layout");
 }
@@ -1030,7 +1030,7 @@ namespace {
 struct Struct_140743d40_other_ {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    Struct_140743d40_target* unk40;  // 40
+    Struct_140743d40_target* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140743d40_other_) == 0x48, "Struct_140743d40_other_ layout");
 }
@@ -1086,7 +1086,7 @@ namespace {
 // Struct_140748650_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140748650_prevRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140748650_prevRef) == 0x28, "Struct_140748650_prevRef layout");
 }
@@ -1094,9 +1094,9 @@ namespace {
 // Struct_140748650_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140748650_parent {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_140748650_parent) == 0x130, "Struct_140748650_parent layout");
 }
@@ -1104,11 +1104,11 @@ namespace {
 // Struct_140748650_resolved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140748650_resolved {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x34];          // 20
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    void* unk60;                        // 60
+    unsigned char handleRefObject[0x34];          // 20  src: GUESS (medium)
+    unsigned int positionX;                 // 54  src: GUESS (low)
+    unsigned int positionY;                 // 58  src: GUESS (low)
+    unsigned int positionZ;                 // 5C  src: GUESS (low)
+    void* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140748650_resolved) == 0x68, "Struct_140748650_resolved layout");
 }
@@ -1116,13 +1116,13 @@ namespace {
 // Struct_140748650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140748650_self {
     unsigned char _pad_0[0x28];
-    long unk28;  // 28
+    long refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x45C];
-    unsigned int unk488;                // 488
-    unsigned int unk48C;                // 48C
-    unsigned int unk490;                // 490
+    unsigned int lastGoodPositionX;                // 488  src: GUESS (low)
+    unsigned int lastGoodPositionY;                // 48C  src: GUESS (low)
+    unsigned int lastGoodPositionZ;                // 490  src: GUESS (low)
     unsigned char _pad_494[0x504];
-    void* unk998;  // 998
+    void* lastKnownGoodLocation;  // 998  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_140748650_self) == 0x9A0, "Struct_140748650_self layout");
 }
@@ -1178,7 +1178,7 @@ struct G50 {
 namespace {
 // Struct_14074e600_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074e600_a1_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char actionTimer[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_14074e600_a1_el) == 0xC, "Struct_14074e600_a1_el layout");
@@ -1187,7 +1187,7 @@ namespace {
 // Struct_14074e600_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074e600_r {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074e600_r) == 0x2C, "Struct_14074e600_r layout");
 }
@@ -1198,7 +1198,7 @@ namespace {
 // Struct_14074e600_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074e600_next {
     void* unk00;                        // 00
-    Struct_14074e600_next* unk08;       // 08
+    Struct_14074e600_next* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074e600_next) == 0x10, "Struct_14074e600_next layout");
 }
@@ -2792,16 +2792,16 @@ void* PlayerCharacter::CopyToInventoryActor(void* other__p) {
     Struct_140743d40_other_* other /* src: GUESS (low) */ = (Struct_140743d40_other_*)other__p;
     Struct_140743d40_other_* self = owner;
     Struct_140743d40_other_* other_ = other;  // src: GUESS (low)
-    Struct_140743d40_target* target = other_->unk40;  // src: GUESS (low)
-    (*(void (**)(void*, void*))(*(char**)target + 0x178))(target, self->unk40);
-    TESContainer_ClearDataComponent_e0360((TESContainer*)&target->unk88);  // TESContainer::ClearContainerObjects on target's container  // src: GUESS (low)
+    Struct_140743d40_target* target = other_->baseForm;  // src: GUESS (low)
+    (*(void (**)(void*, void*))(*(char**)target + 0x178))(target, self->baseForm);
+    TESContainer_ClearDataComponent_e0360((TESContainer*)&target->container);  // TESContainer::ClearContainerObjects on target's container  // src: GUESS (low)
     void* result = (*(void* (**)(void*, int))((Struct_140743d40_unk00*)self->unk00)->unk3F0)(self, 0);  // src: GUESS (low)
     Struct_140743d40_table* table = (Struct_140743d40_table*)result;  // src: GUESS (low)
-    if (table->unk00) {
+    if (table->entries) {
         char* skipRef = (char*)TESNPC_GetSkin((TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)((Actor*)self));  // entry matching this ref is skipped (src: GUESS (low))
         for (int idx = 0; idx < 0x2a; ++idx) {  // 42 entries  // src: GUESS (high)
-            Struct_140743d40_entry* entry = (Struct_140743d40_entry*)((char*)(table->unk00) + 0x78 * idx);  // src: GUESS (low)
-            if (entry->unk30) {
+            Struct_140743d40_entry* entry = (Struct_140743d40_entry*)((char*)(table->entries) + 0x78 * idx);  // src: GUESS (low)
+            if (entry->wornCount) {
                 char* entryRef = (char*)entry->entryRef;  // src: GUESS (low)
                 if (entryRef) {
                     if (entryRef != skipRef) {
@@ -2827,11 +2827,11 @@ void PlayerCharacter::SetLastKnownGoodPosition() {
         Struct_140748650_prevRef* prevRef = (Struct_140748650_prevRef*)guard.p;  // src: GUESS (medium)
         if ((char*)prevRef != (char*)self) {
             if (self) {
-                _InterlockedIncrement(&self->unk28);
+                _InterlockedIncrement(&self->refCount);
             }
             guard.p = (char*)self;
             if (prevRef) {
-                char* ctrl = (char*)&prevRef->unk20;  // refcount block (src: GUESS (low))
+                char* ctrl = (char*)&prevRef->handleRefObject;  // refcount block (src: GUESS (low))
                 if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ((NiRefObject*)ctrl)->DeleteThis();
                 }
@@ -2839,17 +2839,17 @@ void PlayerCharacter::SetLastKnownGoodPosition() {
         }
     }
     Struct_140748650_resolved* resolved = (Struct_140748650_resolved*)guard.p;  // src: GUESS (medium)
-    self->unk488 = resolved->unk54;
-    self->unk48C = resolved->unk58;
-    self->unk490 = resolved->unk5C;
-    Struct_140748650_parent* parent = (Struct_140748650_parent*)resolved->unk60;  // src: GUESS (medium)
-    if (parent && (parent->unk40 & 1) == 0 && parent->unk128) {
-        uint8_t flag = parent->unk40 & 1;  // src: GUESS (low)
-        self->unk998 = flag == 0 ? (char*)parent->unk128 : nullptr;
+    self->lastGoodPositionX = resolved->positionX;
+    self->lastGoodPositionY = resolved->positionY;
+    self->lastGoodPositionZ = resolved->positionZ;
+    Struct_140748650_parent* parent = (Struct_140748650_parent*)resolved->parentCell;  // src: GUESS (medium)
+    if (parent && (parent->cellFlags & 1) == 0 && parent->worldSpace) {
+        uint8_t flag = parent->cellFlags & 1;  // src: GUESS (low)
+        self->lastKnownGoodLocation = flag == 0 ? (char*)parent->worldSpace : nullptr;
     } else {
-        self->unk998 = parent;
+        self->lastKnownGoodLocation = parent;
     }
-    char* ctrl = (char*)&resolved->unk20;  // refcount block (src: GUESS (low))
+    char* ctrl = (char*)&resolved->handleRefObject;  // refcount block (src: GUESS (low))
     if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
         ((NiRefObject*)ctrl)->DeleteThis();
     }
@@ -3086,7 +3086,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
         uint32_t h;
-        if (r && (r->unk28 & 0x3FF) == 0) {
+        if (r && (r->refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             unsigned tmp;
@@ -3102,7 +3102,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->unk28 & 0x3FF) == 0) {
+        if (r && (r->refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;
@@ -3118,14 +3118,14 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
             uint32_t idx;
             loadBuffer->LoadDataEndian(&idx, 4);
             if (idx <= 0xE) {
-                uint32_t* slot = (uint32_t*)((Struct_14074e600_a1_el*)this)[((int64_t)(int32_t)idx + 0xA9)].unk00;
+                uint32_t* slot = (uint32_t*)((Struct_14074e600_a1_el*)this)[((int64_t)(int32_t)idx + 0xA9)].actionTimer;
                 loadBuffer->LoadDataEndian(slot, 4);
                 int id = 0;
                 loadBuffer->ReadTag3(&id);
                 void* f = TESForm_GetFormByNumericID(id);
                 Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
                 unsigned h;
-                if (r && (r->unk28 & 0x3FF) == 0) {
+                if (r && (r->refCount & 0x3FF) == 0) {
                     h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
                 } else {
                     CreateRefHandle(&h, (TESObjectREFR*)r);
@@ -3160,7 +3160,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
                     BGSQuestObjective* questObjective = TESQuestStage_GetStageItem(questStage, bVal);
                     if (questObjective) {
                         Struct_14074e600_newNode* node = (Struct_14074e600_newNode*)&this->questLog;
-                        for (Struct_14074e600_next* next = (Struct_14074e600_next*)node->next; next; next = next->unk08)
+                        for (Struct_14074e600_next* next = (Struct_14074e600_next*)node->next; next; next = next->next)
                             node = (Struct_14074e600_newNode*)next;
                         if (node->questObjective) {
                             Struct_14074e600_newNode* newNode = (Struct_14074e600_newNode*)MMAlloc(0x10);
@@ -3291,7 +3291,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->unk28 & 0x3FF) == 0) {
+        if (r && (r->refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;
@@ -3438,7 +3438,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->unk28 & 0x3FF) == 0) {
+        if (r && (r->refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;
@@ -3454,7 +3454,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
         uint32_t h;
-        if (r && (r->unk28 & 0x3FF) == 0) {
+        if (r && (r->refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             unsigned tmp;
@@ -3470,7 +3470,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->unk28 & 0x3FF) == 0) {
+        if (r && (r->refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;

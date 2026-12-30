@@ -108,7 +108,7 @@ namespace {
 // Struct_140ee2680_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee2680_ctx {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int updateFlags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee2680_ctx) == 0x8, "Struct_140ee2680_ctx layout");
 }
@@ -117,10 +117,10 @@ namespace {
 // Struct_140ee2680_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee2680_child {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;                 // E4
-    unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
-    unsigned int unkF0;                 // F0
+    unsigned int boundX;                 // E4  src: GUESS (low)
+    unsigned int boundY;                 // E8  src: GUESS (low)
+    unsigned int boundZ;                 // EC  src: GUESS (low)
+    unsigned int boundRadius;                 // F0  src: GUESS (low)
     unsigned int childBits;                 // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee2680_child) == 0xF8, "Struct_140ee2680_child layout");
@@ -778,10 +778,10 @@ void NiNode::UpdateDownwardPass(NiUpdateData* ctx__p /* src: GUESS (low) */, uns
 // bound is rebuilt only when ctx bit1 is clear).
 void NiNode::UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ee2680);
-    unsigned ctxFlags = ((Struct_140ee2680_ctx*)ctx)->unk04 | 1;  // src: GUESS (medium)
-    unsigned char ctxBit0Saved = *(unsigned char*)&((Struct_140ee2680_ctx*)ctx)->unk04 & 1;  // src: GUESS (medium)
-    if (!((this->flags >> 3) & 1)) ctxFlags = ((Struct_140ee2680_ctx*)ctx)->unk04 & 0xfffffffeu;
-    ((Struct_140ee2680_ctx*)ctx)->unk04 = ctxFlags;
+    unsigned ctxFlags = ((Struct_140ee2680_ctx*)ctx)->updateFlags | 1;  // src: GUESS (medium)
+    unsigned char ctxBit0Saved = *(unsigned char*)&((Struct_140ee2680_ctx*)ctx)->updateFlags & 1;  // src: GUESS (medium)
+    if (!((this->flags >> 3) & 1)) ctxFlags = ((Struct_140ee2680_ctx*)ctx)->updateFlags & 0xfffffffeu;
+    ((Struct_140ee2680_ctx*)ctx)->updateFlags = ctxFlags;
     if (ctxFlags & 1) {
         NiTimeController* ctrl = this->controllers;  // src: GUESS (medium)
         if (ctrl) {
@@ -789,12 +789,12 @@ void NiNode::UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, uns
                 ctrl->Update(ctx);
                 ctrl = ctrl->next;
             } while (ctrl);
-            ctxFlags = ((Struct_140ee2680_ctx*)ctx)->unk04;
+            ctxFlags = ((Struct_140ee2680_ctx*)ctx)->updateFlags;
         }
     }
     unsigned newCtxFlags = ctxFlags | 1;  // src: GUESS (medium)
     if (!ctxBit0Saved) newCtxFlags = ctxFlags & 0xfffffffeu;
-    ((Struct_140ee2680_ctx*)ctx)->unk04 = newCtxFlags;
+    ((Struct_140ee2680_ctx*)ctx)->updateFlags = newCtxFlags;
     bool ctxClean = !((newCtxFlags >> 1) & 1);  // src: GUESS (medium)
     if (((this->flags >> 2) & 1) && ctxClean)
         this->UpdateWorldData((NiUpdateData*)ctx);
@@ -817,15 +817,15 @@ void NiNode::UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, uns
                         ((NiAVObject*)child)->UpdateSelectedDownwardPass(ctx, passFlags);
                 }
                 // Stop at the first child with a bound when the ctx is clean; its bound seeds the parent's.
-                if (child->unkF0 && ctxClean) break;
+                if (child->boundRadius && ctxClean) break;
             }
             if (++idx >= childCount) return;
         }
         ++idx;
-        float childRadius = *(float*)&child->unkF0;  // src: GUESS (medium)
-        *(unsigned*)&this->worldBound.center.x = child->unkE4;
-        *(unsigned*)&this->worldBound.center.y = child->unkE8;
-        *(unsigned*)&this->worldBound.center.z = child->unkEC;
+        float childRadius = *(float*)&child->boundRadius;  // src: GUESS (medium)
+        *(unsigned*)&this->worldBound.center.x = child->boundX;
+        *(unsigned*)&this->worldBound.center.y = child->boundY;
+        *(unsigned*)&this->worldBound.center.z = child->boundZ;
         this->worldBound.radius = childRadius;
     }
     if (idx < childCount) {
@@ -842,7 +842,7 @@ void NiNode::UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, uns
                         ((NiAVObject*)child)->UpdateSelectedDownwardPass(ctx, passFlags);
                 }
                 if (!((this->flags >> 13) & 1)) {
-                    if (child->unkF0) NiBound_Merge(&this->worldBound, &child->unkE4);
+                    if (child->boundRadius) NiBound_Merge(&this->worldBound, &child->boundX);
                 }
             }
             byteOff += 8;
@@ -911,11 +911,11 @@ void NiNode::UpdateWorldBound() {
 void NiNode::UpdateRigidDownwardPass(char* updateData /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ee2a40);
     // remember the caller's bit 0 so it can be restored after the controller pass
-    unsigned char savedCtlBit = *(unsigned char*)&((Struct_140ee2680_ctx*)updateData)->unk04 & 1;  // src: GUESS (medium)
-    unsigned flagsWord = ((Struct_140ee2680_ctx*)updateData)->unk04;  // src: GUESS (medium)
+    unsigned char savedCtlBit = *(unsigned char*)&((Struct_140ee2680_ctx*)updateData)->updateFlags & 1;  // src: GUESS (medium)
+    unsigned flagsWord = ((Struct_140ee2680_ctx*)updateData)->updateFlags;  // src: GUESS (medium)
     bool hasCtl = (this->flags >> 3) & 1;  // src: GUESS (medium)
     flagsWord = hasCtl ? (flagsWord | 1) : (flagsWord & 0xfffffffeu);
-    ((Struct_140ee2680_ctx*)updateData)->unk04 = flagsWord;
+    ((Struct_140ee2680_ctx*)updateData)->updateFlags = flagsWord;
     if (flagsWord & 1) {
         NiTimeController* ctrl = this->controllers;  // src: GUESS (medium)
         if (ctrl) {
@@ -923,11 +923,11 @@ void NiNode::UpdateRigidDownwardPass(char* updateData /* src: GUESS (medium) */,
                 ctrl->Update((void*)updateData);
                 ctrl = ctrl->next;
             } while (ctrl);
-            flagsWord = ((Struct_140ee2680_ctx*)updateData)->unk04;
+            flagsWord = ((Struct_140ee2680_ctx*)updateData)->updateFlags;
         }
     }
     unsigned newFlags = savedCtlBit ? (flagsWord | 1) : (flagsWord & 0xfffffffeu);  // src: GUESS (medium)
-    ((Struct_140ee2680_ctx*)updateData)->unk04 = newFlags;
+    ((Struct_140ee2680_ctx*)updateData)->updateFlags = newFlags;
     unsigned selfFlags = this->flags;  // src: GUESS (medium)
     if ((selfFlags >> 2) & 1) {
         // vtable slot 0x180 / 8 = 0x30 is UpdateWorldData(NiNode*, void*) in NiNode_vtbl

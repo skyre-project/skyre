@@ -7,7 +7,7 @@ namespace {
 // Struct_1413914d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413914d0_v3 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413914d0_v3) == 0x10, "Struct_1413914d0_v3 layout");
 }
@@ -17,23 +17,23 @@ namespace {
 struct Struct_1413914d0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x10];
-    char* unk18;  // 18
+    char* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
     char* firstBuffer;                        // 48  src: GUESS (low)
-    char* unk50;                        // 50
-    char* unk58;                        // 58
+    char* firstBufferEnd;                        // 50  src: GUESS (low)
+    char* firstBufferCapacity;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x30];
     char* secondBuffer;                        // 90  src: GUESS (low)
-    char* unk98;                        // 98
-    char* unkA0;                        // A0
+    char* secondBufferEnd;                        // 98  src: GUESS (low)
+    char* secondBufferCapacity;                        // A0  src: GUESS (low)
     unsigned char _pad_A8[0x40];
-    unsigned char unkE8;  // E8
+    unsigned char hasValue;  // E8  src: GUESS (low)
     unsigned char _pad_E9[0x7];
-    unsigned char unkF0[0x228];         // F0  src: SHAPE (embedded object: address only)
+    unsigned char socketBuffer[0x228];         // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* weakBlock;                       // 318  src: GUESS (low)
     unsigned char _pad_320[0x8];
-    char* unk328;                       // 328
-    unsigned char unk330[0x8];          // 330  src: SHAPE (embedded object: address only)
+    char* callback;                       // 328  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 330  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413914d0_self) == 0x338, "Struct_1413914d0_self layout");
 }
@@ -49,36 +49,36 @@ extern "C" void* DAT_143356370;
 
 extern "C" void** sub_1413914d0(Struct_1413914d0_self* self) {
     *(char**)self = bnet_NotificationConnectJob_vftable;
-    self->unk18 = bnet_NotificationConnectJob_vftable_for_Observable;
-    bnet_Subscription_Detach((char*)&self->unk18);
-    void (*cb)(char*) = *(void (**)(char*))(&self->unk330);
+    self->observable = bnet_NotificationConnectJob_vftable_for_Observable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*cb)(char*) = *(void (**)(char*))(&self->callbackDeleter);
     if (cb)
-        cb(self->unk328);
-    self->unk328 = nullptr;
+        cb(self->callback);
+    self->callback = nullptr;
     Struct_1413914d0_v3* weakBlock = (Struct_1413914d0_v3*)self->weakBlock;
-    if (weakBlock && _InterlockedExchangeAdd((volatile long*)&weakBlock->unk0C, -1) == 1)
+    if (weakBlock && _InterlockedExchangeAdd((volatile long*)&weakBlock->weakCount, -1) == 1)
         (*(void (**)(char*))(*(char**)weakBlock + 8))((char*)weakBlock);
-    bnet_Buffer_Close_90b30((char*)&self->unkF0);
-    if (self->unkE8)
-        self->unkE8 = 0;
+    bnet_Buffer_Close_90b30((char*)&self->socketBuffer);
+    if (self->hasValue)
+        self->hasValue = 0;
     char* secondBuffer = self->secondBuffer;
     if (secondBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)(secondBuffer);
         self->secondBuffer = nullptr;
-        self->unk98 = nullptr;
-        self->unkA0 = nullptr;
+        self->secondBufferEnd = nullptr;
+        self->secondBufferCapacity = nullptr;
     }
     char* firstBuffer = self->firstBuffer;
     if (firstBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)(firstBuffer);
         self->firstBuffer = nullptr;
-        self->unk50 = nullptr;
-        self->unk58 = nullptr;
+        self->firstBufferEnd = nullptr;
+        self->firstBufferCapacity = nullptr;
     }
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk18);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     *(char**)self = bnet_Job_vftable;
     return (void**)bnet_Job_vftable;
 }

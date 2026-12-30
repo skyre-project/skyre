@@ -15,7 +15,7 @@ namespace {
 // Struct_140e97080_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e97080_ret {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int vertexSize;                 // 04  src: GUESS (medium)
     void* unk08;                        // 08
 };
 }
@@ -23,28 +23,28 @@ struct Struct_140e97080_ret {
 namespace {
 // Struct_140e97080_t_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e97080_t_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char vertexIndices[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e97080_tri_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e97080_tri_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char vertex[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e97080_tri_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e97080_tri_el_b {
-    unsigned char unk00[0xC];  // 00
+    unsigned char vertex[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e97080_tri_el_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e97080_tri_el_c {
-    unsigned char unk00[0xC];  // 00
+    unsigned char vertex[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -73,8 +73,8 @@ namespace {
 struct Struct_140e97080_out {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* vertices;                        // 08  src: GUESS (medium)
+    void* format;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e97080_out) == 0x18, "Struct_140e97080_out layout");
 }
@@ -86,14 +86,14 @@ struct Struct_140e97080_shape {
     unsigned char _pad_4[0x14];
     void* vpages;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x98];
-    unsigned int unkB8;  // B8
+    unsigned int triangleCount;  // B8  src: GUESS (medium)
     unsigned char _pad_BC[0x14];
-    void* unkD0;  // D0
+    void* trianglePages;  // D0  src: GUESS (medium)
     unsigned char _pad_D8[0x20];
-    Struct_140e97080_unkF8_el* unkF8;   // F8
+    Struct_140e97080_unkF8_el* styles;   // F8  src: GUESS (medium)
     int nStyles;                         // 100  src: GUESS (low)
     unsigned char _pad_104[0x8];
-    unsigned int unk10C;  // 10C
+    unsigned int factorColor;  // 10C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e97080_shape) == 0x110, "Struct_140e97080_shape layout");
 }
@@ -137,7 +137,7 @@ __forceinline void* Vf(void* obj, int off) { return *(void**)(*(char**)obj + off
 __forceinline char* Fmt(char* out) { return *(char**)&((GFxVertexArray*)out)->pVertexDesc; }
 __forceinline void* FmtObj(char* out) { return ((Struct_140e97080_ret*)(Fmt(out)))->unk08; }
 __forceinline char* VtxPtr(char* out, unsigned v) {
-    return *(char**)&((GFxVertexArray*)out)->pData + (unsigned)(*(unsigned*)&((Struct_140e97080_ret*)(Fmt(out)))->unk04 * v);
+    return *(char**)&((GFxVertexArray*)out)->pData + (unsigned)(*(unsigned*)&((Struct_140e97080_ret*)(Fmt(out)))->vertexSize * v);
 }
 __forceinline unsigned GetColor(char* out, unsigned v) {  // vfunc +0x38
     void* o = FmtObj(out);
@@ -219,7 +219,7 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
     RemapArr remap;
     remap.data = 0;
     remap.size = 0;
-    int fillType = *(int*)out->unk10;
+    int fillType = *(int*)out->format;
     remap.cap = 0;
     GFxVertexArray_Resize((unsigned*)out, nVerts);
     GArrayDataBase_Reserve_982f0((void**)&remap, (long long)&remap, (unsigned long long)nVerts + ((unsigned long long)nVerts >> 2));
@@ -232,13 +232,13 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
         char* page = ((char**)shape->vpages)[i >> 8];
         Struct_140e97080_e* e = &((Struct_140e97080_e*)page)[(unsigned char)i];
         void* o = FmtObj((char*)out);
-        char* p = out->unk08 + (unsigned)(*(unsigned*)&((Struct_140e97080_ret*)(Fmt((char*)out)))->unk04 * i);
+        char* p = out->vertices + (unsigned)(*(unsigned*)&((Struct_140e97080_ret*)(Fmt((char*)out)))->vertexSize * i);
         ((SetXYFn)Vf(o, 0x08))(o, p, scale * ((float*)e)[0], scale * ((float*)e)[1], 0);
         int flags = e->flags;
         unsigned style = flags & kIdx;
         int nStyles = shape->nStyles;
         char solid;
-        if ((int)style >= nStyles || !shape->unkF8[style].unk00)
+        if ((int)style >= nStyles || !shape->styles[style].unk00)
             solid = 1;
         else
             solid = 0;
@@ -246,7 +246,7 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
             if (fillType == 3) {
                 if ((int)style < nStyles) {
                     if (solid) {
-                        unsigned c = shape->unkF8[style].unk08;
+                        unsigned c = shape->styles[style].unk08;
                         ((SetU32Fn)Vf(o, 0x20))(o, p, SwapRB(c) & kIdx);
                     }
                 } else {
@@ -254,24 +254,24 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
                 }
             } else if ((int)style >= nStyles) {
                 ((SetU32Fn)Vf(o, 0x20))(o, p, 0xffffffffu);
-                ((SetU32Fn)Vf(o, 0x28))(o, p, shape->unk10C);
+                ((SetU32Fn)Vf(o, 0x28))(o, p, shape->factorColor);
             } else if (solid) {
-                unsigned c = shape->unkF8[style].unk08;
+                unsigned c = shape->styles[style].unk08;
                 ((SetU32Fn)Vf(o, 0x20))(o, p, SwapRB(c));
-                ((SetU32Fn)Vf(o, 0x28))(o, p, shape->unk10C);
+                ((SetU32Fn)Vf(o, 0x28))(o, p, shape->factorColor);
             } else {
                 ((SetU32Fn)Vf(o, 0x28))(o, p, 0xffffff);
             }
         } else {
             if ((int)style < nStyles) {
                 if (solid) {
-                    unsigned c = shape->unkF8[style].unk08;
+                    unsigned c = shape->styles[style].unk08;
                     ((SetU32Fn)Vf(o, 0x20))(o, p, SwapRB(c));
                 }
             } else {
                 ((SetU32Fn)Vf(o, 0x20))(o, p, 0xffffffffu);
             }
-            ((SetU32Fn)Vf(o, 0x28))(o, p, shape->unk10C | 0xff000000u);
+            ((SetU32Fn)Vf(o, 0x28))(o, p, shape->factorColor | 0xff000000u);
         }
         anyComplex |= solid;
     }
@@ -281,8 +281,8 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
     unsigned nMeshes = 0;
     float xy0[2], xy1[2], xy2[2];
     uint64_t tmp0[2], tmp1[2], tmp2[2];
-    for (unsigned t = 0; t < shape->unkB8; ++t) {
-        unsigned* tri = (unsigned*)&((Struct_140e97080_t_el*)(((char**)shape->unkD0)[t >> 8]))[(unsigned char)t];
+    for (unsigned t = 0; t < shape->triangleCount; ++t) {
+        unsigned* tri = (unsigned*)&((Struct_140e97080_t_el*)(((char**)shape->trianglePages)[t >> 8]))[(unsigned char)t];
         char** vpages = (char**)shape->vpages;
         unsigned* e0 = (unsigned*)ARRAY_ELEMENT(Struct_140e97080_tri_el, (vpages[tri[0] >> 8]), (unsigned char)tri[0]);
         unsigned* e1 = (unsigned*)ARRAY_ELEMENT(Struct_140e97080_tri_el_b, (vpages[tri[1] >> 8]), (unsigned char)tri[1]);

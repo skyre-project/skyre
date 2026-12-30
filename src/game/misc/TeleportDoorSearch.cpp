@@ -72,9 +72,9 @@ namespace {
 // Struct_1404e6460_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e6460_node {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    long long unk50;                    // 50
+    void* parent;                        // 40  src: GUESS (medium)
+    void* prevLink;                        // 48  src: GUESS (medium)
+    long long next;                    // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6460_node) == 0x58, "Struct_1404e6460_node layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_1404e6460_link: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e6460_link {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* parent;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6460_link) == 0x48, "Struct_1404e6460_link layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_1404e6460_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e6460_cur {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* next;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6460_cur) == 0x58, "Struct_1404e6460_cur layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_1404e6460_cur2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e6460_cur2 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* prevLink;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6460_cur2) == 0x50, "Struct_1404e6460_cur2 layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_1404e6460_idx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e6460_idx {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long next;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6460_idx) == 0x58, "Struct_1404e6460_idx layout");
 }
@@ -119,8 +119,8 @@ namespace {
 // Struct_1404e6460_popped: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e6460_popped {
     unsigned char _pad_0[0x48];
-    long long unk48;                    // 48
-    Struct_1404e6460_cur2* unk50;       // 50
+    long long prevLink;                    // 48  src: GUESS (medium)
+    Struct_1404e6460_cur2* next;       // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6460_popped) == 0x58, "Struct_1404e6460_popped layout");
 }
@@ -824,9 +824,9 @@ bool TeleportDoorSearch::AdvanceBucketQueue() {
                 node = (float*)entriesBase[idx];
                 start = *node;
                 len = node[1];
-                if (((Struct_1404e6460_node*)node)->unk48 != nullptr) *(long long*)((Struct_1404e6460_node*)node)->unk48 = ((Struct_1404e6460_node*)node)->unk50;
+                if (((Struct_1404e6460_node*)node)->prevLink != nullptr) *(long long*)((Struct_1404e6460_node*)node)->prevLink = ((Struct_1404e6460_node*)node)->next;
                 linkA = node + 0x14;
-                if (((Struct_1404e6460_node*)node)->unk50 != 0) *(long long*)(((Struct_1404e6460_node*)node)->unk50 + 0x48) = (long long)((Struct_1404e6460_node*)node)->unk48;
+                if (((Struct_1404e6460_node*)node)->next != 0) *(long long*)(((Struct_1404e6460_node*)node)->next + 0x48) = (long long)((Struct_1404e6460_node*)node)->prevLink;
                 node[0x12] = 0.0f;
                 node[0x13] = 0.0f;
                 linkA[0] = 0.0f;
@@ -836,12 +836,12 @@ bool TeleportDoorSearch::AdvanceBucketQueue() {
                     *node = *link;
                     link = (float*)((long long*)this)[0x24];
                 }
-                if ((float*)((Struct_1404e6460_link*)link)->unk40 == node) {
+                if ((float*)((Struct_1404e6460_link*)link)->parent == node) {
                     ((long long*)this)[0x24] = 0;
                     break;
                 }
                 start = node[1] + *node;
-                ((Struct_1404e6460_node*)node)->unk40 = link;
+                ((Struct_1404e6460_node*)node)->parent = link;
                 if (start < *(float*)(((long long*)this) + 0xe)) {
                     bucket = (unsigned)(long long)((19.0f / *(float*)(((long long*)this) + 0xe)) * start);
                 } else {
@@ -854,18 +854,18 @@ bool TeleportDoorSearch::AdvanceBucketQueue() {
                     do {
                         cur2 = cur;
                         if (start <= cur[1] + *cur) break;
-                        cur2 = (float*)((Struct_1404e6460_cur*)cur)->unk50;
+                        cur2 = (float*)((Struct_1404e6460_cur*)cur)->next;
                         link = cur + 0x14;
                         cur = cur2;
                     } while (cur2 != 0);
                     head = 0;
                     if (cur2 != 0) {
-                        ((Struct_1404e6460_cur2*)cur2)->unk48 = linkA;
+                        ((Struct_1404e6460_cur2*)cur2)->prevLink = linkA;
                         head = *(unsigned long long*)link;
                     }
                 }
                 *(unsigned long long*)linkA = head;
-                ((Struct_1404e6460_node*)node)->unk48 = link;
+                ((Struct_1404e6460_node*)node)->prevLink = link;
                 *(float**)link = node;
                 if (len < *(float*)(((long long*)this)[0x23] + 4)) ((long long*)this)[0x23] = (long long)node;
                 bucket = (unsigned)idx + 1;
@@ -877,16 +877,16 @@ bool TeleportDoorSearch::AdvanceBucketQueue() {
         do {
             popped = (Struct_1404e6460_popped*)*bucketSlot;
             if (popped != 0) {
-                if (popped->unk50 == 0) {
+                if (popped->next == 0) {
                     idx = 0;
                 } else {
-                    popped->unk50->unk48 = bucketSlot;
+                    popped->next->prevLink = bucketSlot;
                     idx = *bucketSlot;
-                    nullVal = ((Struct_1404e6460_idx*)idx)->unk50;
+                    nullVal = ((Struct_1404e6460_idx*)idx)->next;
                 }
                 *bucketSlot = nullVal;
-                popped->unk48 = 0;
-                popped->unk50 = 0;
+                popped->prevLink = 0;
+                popped->next = 0;
                 nullVal = (unsigned long long)popped;
                 break;
             }

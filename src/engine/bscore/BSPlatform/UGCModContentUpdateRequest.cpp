@@ -19,7 +19,7 @@ namespace {
 namespace {
 // Struct_14136d690_urlBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136d690_urlBuf {
-    void* unk00;                        // 00
+    void* heapBuffer;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -29,9 +29,9 @@ namespace {
 // Struct_14136d690_a3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136d690_a3_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x60];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x120];         // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x8];          // 190  src: SHAPE (embedded object: address only)
+    unsigned char title[0x60];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char description[0x120];         // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char overview[0x8];          // 190  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136d690_a3_2) == 0x198, "Struct_14136d690_a3_2 layout");
 }
@@ -58,8 +58,8 @@ struct Opaque_14136d690_bufPtr;
 namespace {
 // Struct_14136d690_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136d690_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* instance;                        // 00  src: GUESS (low)
+    void* controlBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136d690_a2) == 0x10, "Struct_14136d690_a2 layout");
 }
@@ -68,9 +68,9 @@ namespace {
 struct Struct_14136d690_url {
     void* urlStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sentinelString;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136d690_url) == 0x28, "Struct_14136d690_url layout");
 }
@@ -142,8 +142,8 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     bnet_Url_AppendPath(urlBuf, locStr);
 
     char* urlStr = (char*)url->urlStr;
-    if ((char*)url->unk10 == urlStr)
-        urlStr = (char*)&url->unk20;
+    if ((char*)url->sentinelString == urlStr)
+        urlStr = (char*)&url->inlineBuffer;
 
     bnet_Request_ctor_d39a0(self, 10, urlStr, 2, 0, 0);
     *(void**)self = vtbl_141af2038;
@@ -151,10 +151,10 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     char* jsonWriter = (char*)self->jsonWriter;
     JsonWriter_ctor_ffec0(jsonWriter);
 
-    (((Struct_14136d690_self_3*)self)->unk23028) = handler->unk00;
-    (((Struct_14136d690_self_3*)self)->unk23030) = handler->unk08;
-    handler->unk00 = nullptr;
-    handler->unk08 = nullptr;
+    (((Struct_14136d690_self_3*)self)->unk23028) = handler->instance;
+    (((Struct_14136d690_self_3*)self)->unk23030) = handler->controlBlock;
+    handler->instance = nullptr;
+    handler->controlBlock = nullptr;
     (((Struct_14136d690_self_3*)self)->unk23038) = nullptr;
 
     bnet_Request_AddAgentHeader_4a520(self);
@@ -166,7 +166,7 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     if (bufPtr) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(bufPtr);
-        ((Struct_14136d690_urlBuf*)urlBuf)->unk00 = nullptr;
+        ((Struct_14136d690_urlBuf*)urlBuf)->heapBuffer = nullptr;
         ((Struct_14136d690_urlBuf*)urlBuf)->unk08 = nullptr;
         ((Struct_14136d690_urlBuf*)urlBuf)->unk10 = nullptr;
     }
@@ -175,24 +175,24 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     bnet_Request_AddStandardHeaders(self);
 
     SP sp = {nullptr, nullptr};
-    SharedCtrl* ctrl = (SharedCtrl*)clientPtr->unk08;
+    SharedCtrl* ctrl = (SharedCtrl*)clientPtr->controlBlock;
     if (ctrl) {
         _InterlockedIncrement(&ctrl->use_count);
-        ctrl = (SharedCtrl*)clientPtr->unk08;
+        ctrl = (SharedCtrl*)clientPtr->controlBlock;
     }
-    sp.p = clientPtr->unk00;
+    sp.p = clientPtr->instance;
     sp.ctrl = ctrl;
 
     bnet_Request_AddSessionToken((Client*)self, &sp, false);
     bnet_Request_AddHeader_d4050(self, "application/json");
 
     JsonWriter_BeginObject(jsonWriter);
-    JsonWriter_WriteTextMember(jsonWriter, "title", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->unk10));
-    JsonWriter_WriteTextMember(jsonWriter, "description", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->unk70));
-    JsonWriter_WriteTextMember(jsonWriter, "overview", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->unk190));
+    JsonWriter_WriteTextMember(jsonWriter, "title", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->title));
+    JsonWriter_WriteTextMember(jsonWriter, "description", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->description));
+    JsonWriter_WriteTextMember(jsonWriter, "overview", SmallStrPtr((char*)((Struct_14136d690_a3_2*)update)->overview));
     JsonWriter_EndObject((Q*)jsonWriter);
 
-    SharedCtrl* releaseCtrl = (SharedCtrl*)clientPtr->unk08;
+    SharedCtrl* releaseCtrl = (SharedCtrl*)clientPtr->controlBlock;
     if (releaseCtrl) {
         if (_InterlockedExchangeAdd(&releaseCtrl->use_count, -1) == 1) {
             releaseCtrl->vtbl[0](releaseCtrl);

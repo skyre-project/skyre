@@ -18,9 +18,9 @@ struct Struct_14086ca50_out {
     unsigned char _pad_A[0x6];
     unsigned int edge;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float locationX;                        // 18  src: GUESS (medium)
+    float locationY;                        // 1C  src: GUESS (medium)
+    float locationZ;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086ca50_out) == 0x24, "Struct_14086ca50_out layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14086ca50_out) == 0x24, "Struct_14086ca50_out layout
 namespace {
 // Struct_14086ca50_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086ca50_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char edgeType[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_14086ca50_data_el) == 0xC, "Struct_14086ca50_data_el layout");
@@ -46,8 +46,8 @@ struct Struct_14086ca50_start;
 namespace {
 // Struct_14086ca50_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086ca50_ctx {
-    Struct_14086ca50_start* unk00;      // 00
-    long long unk08;                    // 08
+    Struct_14086ca50_start* startLocation;      // 00  src: GUESS (medium)
+    long long endPosition;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086ca50_ctx) == 0x10, "Struct_14086ca50_ctx layout");
 }
@@ -60,9 +60,9 @@ struct Struct_14086ca50_start {
     unsigned char _pad_A[0x6];
     unsigned int edge;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float locationX;                        // 18  src: GUESS (medium)
+    float locationY;                        // 1C  src: GUESS (medium)
+    float locationZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14086ca50_start) == 0x28, "Struct_14086ca50_start layout");
@@ -88,7 +88,7 @@ static __forceinline float Centroid(BSNavmesh* mesh, unsigned short tri, int axi
 }
 }
 extern "C" char sub_14086ca50(Struct_14086ca50_ctx* ctx, Opaque_14086ca50_u1* u1, Opaque_14086ca50_u2* u2, Struct_14086ca50_out* out) {
-    Struct_14086ca50_start* start = ctx->unk00;  // src: GUESS (medium)
+    Struct_14086ca50_start* start = ctx->startLocation;  // src: GUESS (medium)
     Loc cur;  // src: GUESS (medium)
     cur.mesh = start->mesh;
     char ok = cur.mesh != 0;  // src: GUESS (medium)
@@ -96,19 +96,19 @@ extern "C" char sub_14086ca50(Struct_14086ca50_ctx* ctx, Opaque_14086ca50_u1* u1
     float pos[3];  // src: GUESS (medium) working point
     float tgt[3];  // src: GUESS (medium) target point
     float last[3];  // src: GUESS (medium) last location
-    float* tp = (float*)ctx->unk08;  // src: GUESS (medium)
+    float* tp = (float*)ctx->endPosition;  // src: GUESS (medium)
     unsigned count = 0;  // src: GUESS (high) step counter, capped at 1000
-    pos[0] = start->unk18;
-    pos[1] = start->unk1C;
-    pos[2] = start->unk20;
+    pos[0] = start->locationX;
+    pos[1] = start->locationY;
+    pos[2] = start->locationZ;
     tgt[0] = tp[0];
     tgt[1] = tp[1];
     tgt[2] = tp[2];
     cur.tri = start->tri;
     cur.edge = start->edge;
-    last[0] = start->unk18;
-    last[1] = start->unk1C;
-    last[2] = start->unk20;
+    last[0] = start->locationX;
+    last[1] = start->locationY;
+    last[2] = start->locationZ;
     for (;;) {
         unsigned char flagA = 0;  // src: GUESS (medium) pinned-against-edge flag
         unsigned char flagB = 0;  // src: GUESS (medium) target-nudge flag
@@ -129,7 +129,7 @@ extern "C" char sub_14086ca50(Struct_14086ca50_ctx* ctx, Opaque_14086ca50_u1* u1
                     if (((F_(unsigned, mesh->triangles.data, 0xc + (unsigned long long)cur.tri * 0x10) >> (cur.edge & 0x1f)) & 1) != 0) {
                         unsigned short idx = F_(unsigned short, mesh->triangles.data,  // src: GUESS (medium) record index
                                                 6 + ((long long)(int)cur.edge + (unsigned long long)cur.tri * 8) * 2);
-                        if ((unsigned)idx < mesh->extraEdgeInfo.size) edgeRec = (int*)((Struct_14086ca50_data_el*)mesh->extraEdgeInfo.data)[(unsigned long long)idx].unk00;
+                        if ((unsigned)idx < mesh->extraEdgeInfo.size) edgeRec = (int*)((Struct_14086ca50_data_el*)mesh->extraEdgeInfo.data)[(unsigned long long)idx].edgeType;
                     }
                 }
                 Loc nxt;  // src: GUESS (medium) neighbour location
@@ -183,15 +183,15 @@ OUT:
     ((long long*)out)[0] = cur.mesh;
     out->edge = cur.edge;
     out->tri = cur.tri;
-    out->unk18 = last[0];
-    out->unk20 = last[2];
-    out->unk1C = last[1];
+    out->locationX = last[0];
+    out->locationZ = last[2];
+    out->locationY = last[1];
     if (ok == 0) return 0;
     float zt = tgt[2];  // src: GUESS (low) target z copy
     out->edge = 0xffffffffu;
     BSNavmesh_ComputeTriangleZForLocation(((long long*)out)[0], *(long long*)&out->tri, tgt, &zt);
-    out->unk18 = tgt[0];
-    out->unk20 = zt;
-    out->unk1C = tgt[1];
+    out->locationX = tgt[0];
+    out->locationZ = zt;
+    out->locationY = tgt[1];
     return ok;
 }

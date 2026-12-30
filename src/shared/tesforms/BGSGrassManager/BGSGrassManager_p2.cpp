@@ -88,7 +88,7 @@ namespace {
 struct Struct_140206d40_e {
     unsigned char _pad_0[0x8];
     char* sname;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* instanceShape;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140206d40_e) == 0x18, "Struct_140206d40_e layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140206d40_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140206d40_ref {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140206d40_ref) == 0x130, "Struct_140206d40_ref layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_140206d40_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140206d40_rb {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long shaderFlags;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x144];
     unsigned int unk184;  // 184
 };
@@ -115,7 +115,7 @@ namespace {
 struct Struct_140206d40_e2 {
     unsigned char _pad_0[0x10];
     void* instanceShape;                        // 10  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char instanceRange[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140206d40_e2) == 0x20, "Struct_140206d40_e2 layout");
 }
@@ -126,7 +126,7 @@ struct Opaque_140206d40_g2;
 namespace {
 // Struct_140206d40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140206d40_a3 {
-    unsigned char unk00;  // 00
+    unsigned char isCancelled;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140206d40_a3) == 0x8, "Struct_140206d40_a3 layout");
@@ -356,12 +356,12 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
     Struct_140206d40_a3* abCancel /* name src: FO4_PDB */ = (Struct_140206d40_a3*)abCancel__p;
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x22;
-    if (!abCancel->unk00) {
+    if (!abCancel->isCancelled) {
         Opaque_140206d40_g1* createGuard = 0;
         BSAutoLock_BSSpinLock_ctor((void**)&createGuard, (volatile unsigned long*)&arCell->grassCreateLock);
         unsigned quadrant = 0;
-        unsigned char loaded = abCancel->unk00;
-        if (!abCancel->unk00) {
+        unsigned char loaded = abCancel->isCancelled;
+        if (!abCancel->isCancelled) {
             if (((Struct_140206b80*)this)->enabled) {
                 if (bAllowLoadGrass_Grass) {
                     loaded = BGSGrassManager_AddCellGrassFromBuffer(((Struct_140206b80*)this), arCell);
@@ -388,7 +388,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                 BSRandom_Seed(GetSharedRandomGenerator(), cellY * cellX);
                 quadrant = 0;
                 do {
-                    if (abCancel->unk00)
+                    if (abCancel->isCancelled)
                         break;
                     if (arCell->GetLand()) {
                         TESObjectLAND* landRef = arCell->GetLand();
@@ -396,14 +396,14 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                             int gx = ((Struct_140206b80*)this)->unk70;
                             if (gx < 0x10) {
                                 do {
-                                    if (abCancel->unk00)
+                                    if (abCancel->isCancelled)
                                         break;
                                     int gy = ((Struct_140206b80*)this)->unk70;
                                     if (gy < 0x10) {
                                         int stride = 0x11 * step;
                                         int vertexIndex = gx + 0x11 * gy;
                                         do {
-                                            if (abCancel->unk00)
+                                            if (abCancel->isCancelled)
                                                 break;
                                             float pos[3];
                                             ((unsigned long long*)pos)[0] = 0;
@@ -503,11 +503,11 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                         unsigned k = 0;
                         do {
                             Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)grassArray->data)[k];
-                            BSInstanceTriShape* r = (BSInstanceTriShape*)e->unk10;
+                            BSInstanceTriShape* r = (BSInstanceTriShape*)e->instanceShape;
                             if (r->GetIsAddingInstances()) {
                                 Struct_140206d40_e2* arrayEntry = (Struct_140206d40_e2*)((char**)grassArray->data)[k];
                                 BSInstanceTriShape* instanceShape = (BSInstanceTriShape*)arrayEntry->instanceShape;
-                                instanceShape->DoneAddingInstances(&arrayEntry->unk18);
+                                instanceShape->DoneAddingInstances(&arrayEntry->instanceRange);
                             }
                             ++k;
                         } while (k < grassArray->capacity);
@@ -546,14 +546,14 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                 while (sname[len + 7]);
                                 unsigned nameLength = (unsigned)len + 1;
                                 Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)(((char**)grassArray->data)[k] + 0x10);
-                                Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->unk128;
+                                Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->shaderProperty;
                                 wr(writer, &nameLength, 4);
                                 BSIOStreamTraits_Write(writer + 8, (long long)(sname + 7), nameLength);
                                 unsigned f184 = rb->unk184;
                                 wr(writer, &f184, 4);
                                 unsigned id = *(unsigned*)((char**)grassArray->data)[k];
                                 wr(writer, &id, 4);
-                                unsigned long long fl = rb->unk38;
+                                unsigned long long fl = rb->shaderFlags;
                                 unsigned char b1 = (fl & 0x100000000000ull) != 0;
                                 wr(writer, &b1, 1);
                                 unsigned char b2 = (fl & 0x80000000000ull) != 0;
@@ -608,8 +608,8 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                     ++len;
                                 while (sname[len + 7]);
                                 unsigned nameLength = (unsigned)len + 1;
-                                Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)&e->unk10;
-                                Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->unk128;
+                                Struct_140206d40_ref* ref = (Struct_140206d40_ref*)*(char**)&e->instanceShape;
+                                Struct_140206d40_rb* rb = (Struct_140206d40_rb*)ref->shaderProperty;
                                 t = _byteswap_ulong(nameLength);
                                 wr(bigEndianWriter, &t, 4);
                                 BSIOStreamTraits_Write(bigEndianWriter + 8, (long long)(sname + 7), nameLength);
@@ -617,7 +617,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                 wr(bigEndianWriter, &f184, 4);
                                 t = _byteswap_ulong(*(unsigned*)((char**)grassArray->data)[k]);
                                 wr(bigEndianWriter, &t, 4);
-                                unsigned long long fl = rb->unk38;
+                                unsigned long long fl = rb->shaderFlags;
                                 unsigned char b1 = (fl & 0x100000000000ull) != 0;
                                 wr(bigEndianWriter, &b1, 1);
                                 unsigned char b2 = (fl & 0x80000000000ull) != 0;

@@ -40,7 +40,7 @@ namespace {
 // Struct_141228700_this_b: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141228700_this_b {
     unsigned char unk00[0x10];          // 00
-    void* unk10;                        // 10
+    void* movementState;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];        // 18
 };
 }
@@ -88,11 +88,11 @@ namespace {
 // Struct_141228700_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141228700_this {
     unsigned char _pad_0[0x14];
-    float unk14;                        // 14
+    float distanceAlongPath;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* pathingSolution;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;                 // 30
+    unsigned int curPathNodeIndex;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141228700_this) == 0x38, "Struct_141228700_this layout");
@@ -145,7 +145,7 @@ namespace {
 // Struct_141228700_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228700_target {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
+    unsigned int pathNodeCount;                 // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_141228700_target) == 0xA8, "Struct_141228700_target layout");
@@ -321,7 +321,7 @@ namespace {
 // Struct_141229100_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141229100_st {
     unsigned char _pad_0[0xF8];
-    void* unkF8;                        // F8
+    void* movementParameters;                        // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141229100_st) == 0x100, "Struct_141229100_st layout");
 }
@@ -333,7 +333,7 @@ struct Struct_141229100_a1 {
     unsigned char _pad_0[0x10];
     void* movementState;                // 10  // src: FO4_PDB (confidence: medium) (MovementAgent::pMovementState)
     unsigned char _pad_18[0x20];
-    unsigned int unk38;                 // 38
+    unsigned int followState;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     Struct_141229100_st* request;                        // 40
     Struct_141229100_pathData* path;                        // 48
@@ -348,11 +348,11 @@ namespace {
 // Struct_141229100_pathData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141229100_pathData {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int nodeCapacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* elems;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x68];
-    int unk80;                          // 80
+    int pathNodeCount;                          // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_141229100_pathData) == 0x88, "Struct_141229100_pathData layout");
@@ -620,18 +620,18 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDir
     LockGuard_141228700 g((unsigned*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->lock); // src: GUESS (medium)
     bool result = false; // src: GUESS (high)
     if ((*(int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->unk38) == 1) {
-        Struct_141228700_target* target = (Struct_141228700_target*)((Struct_141228700_this*)this)->unk20; // src: GUESS (medium)
-        if (target && target->unkA0 != 0) {
-            IMovementState* owner = *(IMovementState**)&((Struct_141228700_this_b*)this)[-1].unk10; // src: GUESS (low)
+        Struct_141228700_target* target = (Struct_141228700_target*)((Struct_141228700_this*)this)->pathingSolution; // src: GUESS (medium)
+        if (target && target->pathNodeCount != 0) {
+            IMovementState* owner = *(IMovementState**)&((Struct_141228700_this_b*)this)[-1].movementState; // src: GUESS (low)
             float rate = owner->DoGetMovementSpeed(); // src: GUESS (low)
-            float elapsed = (rate * scale) + ((Struct_141228700_this*)this)->unk14; // src: GUESS (low)
+            float elapsed = (rate * scale) + ((Struct_141228700_this*)this)->distanceAlongPath; // src: GUESS (low)
             float limit = BSBezierCurve_QApproximateLength((uint32_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->curve); // src: GUESS (low)
             if (elapsed >= limit) {
                 float t = 0.0f; // src: GUESS (low)
-                BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)((Struct_141228700_this*)this)->unk20,
-                              ((Struct_141228700_this*)this)->unk30 - 1,
+                BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)((Struct_141228700_this*)this)->pathingSolution,
+                              ((Struct_141228700_this*)this)->curPathNodeIndex - 1,
                               elapsed - limit, &t, (int*)ctxA);
-                result = BSPathingSolution_FindTangentOnPath(((Struct_141228700_this*)this)->unk20, t, ctxB);
+                result = BSPathingSolution_FindTangentOnPath(((Struct_141228700_this*)this)->pathingSolution, t, ctxB);
             } else {
                 MovementAgentPathFollowerFlight_GetPositionAtDistance((uint32_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->curve, elapsed, ctxA);
                 KeyframeTrack_GetDeltaAtTime((uint32_t*)&((MovementAgentPathFollowerFlight*)&((Struct_141228700_this_b*)this)[-1].unk00[0])->curve, elapsed, ctxB);
@@ -865,21 +865,21 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
     SKD_FN(141229100);
     Struct_141229100_a1* follower = (Struct_141229100_a1*)this;
     Struct_141229100_st* state = follower->request;
-    if (state->unkF8 == nullptr) {
+    if (state->movementParameters == nullptr) {
         RefPtr tmp;
         void* ctrl = follower->movementState;
         (*(void (__fastcall**)(void*, RefObj**))(*(char**)ctrl + 0x70))(ctrl, &tmp.p);
         Struct_141229100_st* st = follower->request;
-        RefObj* old = (RefObj*)st->unkF8;
+        RefObj* old = (RefObj*)st->movementParameters;
         RefObj* cur = tmp.p;
         if (cur != old) {
             if (cur) cur->AddRef();
-            st->unkF8 = cur;
+            st->movementParameters = cur;
             if (old) old->Release();
         }
     }
 
-    RefObj* speedObj = (RefObj*)(follower->request)->unkF8;  // src: GUESS (confidence: low) (read off the code: member Struct_141229100_st)
+    RefObj* speedObj = (RefObj*)(follower->request)->movementParameters;  // src: GUESS (confidence: low) (read off the code: member Struct_141229100_st)
     void** ctrl = (void**)follower->movementState;
     float baseSpeed = (*(float (__fastcall**)(RefObj*))(speedObj->vtbl)->unk08)(speedObj);
     float dist = IMovementState_DenormalizeSpeed(ctrl, baseSpeed) * (*deltaTime);
@@ -887,7 +887,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
     if (dist <= 0.0f) return;
 
     Struct_141229100_pathData* path = follower->path;
-    if (follower->curPathNodeIndex >= (unsigned int)(path->unk80 - 1)) return;
+    if (follower->curPathNodeIndex >= (unsigned int)(path->pathNodeCount - 1)) return;
 
     Vec3_141229100 pos;
     *(uint64_t*)&pos.x = 0;
@@ -919,7 +919,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
 
     for (;;) {
         char* elems = (char*)&pathData->elems;
-        if (pathData->unk08 >= 0) {
+        if (pathData->nodeCapacity >= 0) {
             elems = (char*)pathData->elems;
         }
         ++idx;
@@ -969,8 +969,8 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
         dist -= segLen;
         follower->curPathNodeIndex = idx;
 
-        if (idx == (unsigned int)(pathData->unk80 - 1)) {
-            follower->unk38 = 2;
+        if (idx == (unsigned int)(pathData->pathNodeCount - 1)) {
+            follower->followState = 2;
             break;
         }
         if (dist <= 0.0f) {
@@ -995,7 +995,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
     if (mem) {
         Struct_141229100_pathData* pData = follower->path;
         char* elems = (char*)&pData->elems;
-        if (pData->unk08 >= 0) {
+        if (pData->nodeCapacity >= 0) {
             elems = (char*)pData->elems;
         }
         Opaque_141229100_ref* ref = (Opaque_141229100_ref*)BSPathingLocation_GetCell(elems + (size_t)(follower->curPathNodeIndex) * 0x38);

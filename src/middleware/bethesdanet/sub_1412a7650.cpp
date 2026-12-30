@@ -8,9 +8,9 @@ namespace {
 // Struct_1412a7650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7650_self {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -56,16 +56,16 @@ extern "C" long long* sub_1412a7650(long long* out /* src: GUESS (medium) */, un
     Struct_1412a7650_self* self = (Struct_1412a7650_self*)obj;
     long long* src;
     if (source[1]) {
-        src = (*(long long* (**)(void*, Pair*, char*, unsigned, unsigned, unsigned long long))(*(char**)source[1] + 0x10))((void*)source[1], &tempPair, (char*)&self->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
+        src = (*(long long* (**)(void*, Pair*, char*, unsigned, unsigned, unsigned long long))(*(char**)source[1] + 0x10))((void*)source[1], &tempPair, (char*)&self->inlineStorage, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
         flags = 2;
-        self->unk08 = *src;
+        self->callable = *src;
     } else {
         emptyPair.del = 0;
         src = (long long*)&emptyPair;
         flags = 4;
-        self->unk08 = 0;
+        self->callable = 0;
     }
-    self->unk10 = src[1];
+    self->destroyFn = src[1];
     src[0] = 0;
     src[1] = 0;
     if (flags & 4) {

@@ -7,8 +7,8 @@ namespace {
 // Struct_141248430_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141248430_elem {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char y[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141248430_elem) == 0x10, "Struct_141248430_elem layout");
 }
@@ -22,9 +22,9 @@ struct Struct_141248430_data {
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
+    int capacity;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* points;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x78];
     unsigned int count;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
@@ -49,16 +49,16 @@ extern "C" long long sub_141248430(Struct_141248430_data* data /* src: GUESS (me
     count = 0;
     // vtbl slot 0x20 reads the element count
     ((FnCount)(*(const MovementPlannerAgentNavmeshBounds_vtbl**)archive)->RegisterWithController)(archive, &count);  // class: GUESS (confidence: medium) (read, not recorded)
-    BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize(&data->unk18, count);  // src: GUESS (low)
+    BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize(&data->capacity, count);  // src: GUESS (low)
     if (count) {
         do {
-            char* base = (char*)&data->unk20;  // src: GUESS (medium) (inline storage unless the header flag at +0x18 is set)
-            if (data->unk18 >= 0)
-                base = data->unk20;
+            char* base = (char*)&data->points;  // src: GUESS (medium) (inline storage unless the header flag at +0x18 is set)
+            if (data->capacity >= 0)
+                base = data->points;
             Struct_141248430_elem* elem = (Struct_141248430_elem*)(base + 12 * idx);  // src: GUESS (medium)
             (*(Fn*)(*(char**)archive + 8))(archive, elem);
-            (*(Fn*)(*(char**)archive + 8))(archive, &elem->unk04);
-            (*(Fn*)(*(char**)archive + 8))(archive, &elem->unk08);
+            (*(Fn*)(*(char**)archive + 8))(archive, &elem->y);
+            (*(Fn*)(*(char**)archive + 8))(archive, &elem->z);
             idx++;
         } while (idx < count);
     }

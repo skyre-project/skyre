@@ -284,7 +284,7 @@ struct Struct_1407eaff0_self {
     unsigned char _pad_8[0x160];
     void* listNode;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x8];
-    unsigned int unk178;  // 178
+    unsigned int modifierCount;  // 178  src: GUESS (low)
     unsigned char _pad_17C[0x4];
 };
 static_assert(sizeof(Struct_1407eaff0_self) == 0x180, "Struct_1407eaff0_self layout");
@@ -293,9 +293,9 @@ namespace {
 // Struct_1407eaff0_childOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407eaff0_childOwner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1407eaff0_childOwner) == 0x128, "Struct_1407eaff0_childOwner layout");
@@ -636,7 +636,7 @@ float FlameProjectile::FindFlameConeAngle(void* self__p) {
         }
         // Walk the list to the node at 'index' and take its max if it has a value.
         do {
-            if (index >= self->unk178) break;
+            if (index >= self->modifierCount) break;
             listNode = (void**)self->listNode;
             nodeIdx = 0;
             if (listNode) {
@@ -668,15 +668,15 @@ float FlameProjectile::FindFlameConeAngle(void* self__p) {
     }
 L19:
     childOwner = (Struct_1407eaff0_childOwner*)(*(void* (**)(void*))(self->unk00)->unk18)(self);
-    if (!childOwner || childOwner->unk122 == 0) return maxValue;
+    if (!childOwner || childOwner->childCount == 0) return maxValue;
     childIdx = 0;
     // Recurse into each child and keep the running maximum.
     do {
-        float childValue = FlameProjectile_FindFlameConeAngle((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->unk118 + 8 * childIdx)));  // src: GUESS (medium)
+        float childValue = FlameProjectile_FindFlameConeAngle((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->children + 8 * childIdx)));  // src: GUESS (medium)
         result = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(childValue), _mm_set_ss(maxValue)));
         childIdx++;
         maxValue = result;
-    } while (childIdx < childOwner->unk122);
+    } while (childIdx < childOwner->childCount);
     return result;
 }
 

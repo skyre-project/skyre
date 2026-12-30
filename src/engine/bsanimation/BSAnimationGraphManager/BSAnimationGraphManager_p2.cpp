@@ -34,10 +34,10 @@ namespace {
 // Struct_1405510d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405510d0_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405510d0_arr) == 0x20, "Struct_1405510d0_arr layout");
 }
@@ -75,8 +75,8 @@ namespace {
 // Struct_1405510d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405510d0_ctx {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    char unk10;                         // 10
+    void* synchronizedClips;                        // 08  src: GUESS (low)
+    char hasVisitedGraph;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1405510d0_ctx) == 0x18, "Struct_1405510d0_ctx layout");
@@ -85,8 +85,8 @@ static_assert(sizeof(Struct_1405510d0_ctx) == 0x18, "Struct_1405510d0_ctx layout
 namespace {
 // Struct_1405510d0_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405510d0_elem {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* clipGenerator;                        // 00  src: GUESS (low)
+    void* characterInstance;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405510d0_elem) == 0x10, "Struct_1405510d0_elem layout");
 }
@@ -648,18 +648,18 @@ void BSAnimationGraphManager::CollectSynchronizedClipGenerators(char** ctxRef /*
                     Visitor vis(((void* const*)ctx->unk00));  // src: GUESS (high)
                     sub_140bca0d0(item, &vis);
                     Opaque_1405510d0_res* res = (Opaque_1405510d0_res*)vis.result;  // src: GUESS (medium)
-                    Struct_1405510d0_arr* arr = (Struct_1405510d0_arr*)ctx->unk08;  // src: GUESS (medium)
+                    Struct_1405510d0_arr* arr = (Struct_1405510d0_arr*)ctx->synchronizedClips;  // src: GUESS (medium)
                     unsigned idx;  // src: GUESS (medium)
                     {
                         ScrapAllocFunctor func(((char*)arr));  // src: GUESS (high)
-                        idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk18, &func, arr->unk10, 0x10);
+                        idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &func, arr->capacity, 0x10);
                     }
                     if (idx != 0xFFFFFFFFu) {
-                        Struct_1405510d0_elem* elem = (Struct_1405510d0_elem*)(arr->unk08 + (size_t)idx * 0x10);  // src: GUESS (medium)
-                        elem->unk00 = res;
-                        elem->unk08 = &item->characterInstance;
+                        Struct_1405510d0_elem* elem = (Struct_1405510d0_elem*)(arr->entries + (size_t)idx * 0x10);  // src: GUESS (medium)
+                        elem->clipGenerator = res;
+                        elem->characterInstance = &item->characterInstance;
                     }
-                    ctx->unk10 = 1;
+                    ctx->hasVisitedGraph = 1;
                 }
             }
             ++i;

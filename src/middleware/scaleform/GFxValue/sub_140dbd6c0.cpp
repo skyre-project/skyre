@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbd6c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbd6c0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char functionFlags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbd6c0_a1) == 0x18, "Struct_140dbd6c0_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140dbd6c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbd6c0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbd6c0_v11) == 0x14, "Struct_140dbd6c0_v11 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140dbd6c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbd6c0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbd6c0_v9) == 0x14, "Struct_140dbd6c0_v9 layout");
 }
@@ -61,7 +61,7 @@ struct Struct_140dbd6c0_v7 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x60];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbd6c0_v7) == 0xA0, "Struct_140dbd6c0_v7 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140dbd6c0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dbd6c0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dbd6c0_v8) == 0x18, "Struct_140dbd6c0_v8 layout");
@@ -131,7 +131,7 @@ extern "C" long long* sub_140dbd6c0(Struct_140dbd6c0_a1* src /* src: GUESS (medi
         ctorFunctionObject = nullptr;
     }
 
-    *(unsigned char*)&src->unk10 = 0;
+    *(unsigned char*)&src->functionFlags = 0;
     ((long long*)src)[0] = (long long)ctorFunctionObject;
     ((long long*)src)[1] = 0;
 
@@ -149,18 +149,18 @@ extern "C" long long* sub_140dbd6c0(Struct_140dbd6c0_a1* src /* src: GUESS (medi
             GASValue_dtor((char*)propertySlots);
         }
         if (prototype) {
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFFu;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFFu;
         }
         Struct_140dbd6c0_v9* unk30 = (Struct_140dbd6c0_v9*)pthis->pProto;
         if (unk30) {
-            unsigned int unk10 = unk30->unk10;
+            unsigned int unk10 = unk30->refCount;
             if ((unk10 & 0x3FFFFFFu) != 0) {
-                unk30->unk10 = unk10 - 1;
+                unk30->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }
         pthis->pProto = prototype;
-        Struct_140dbd6c0_rbx_sub* rbx_sub = (Struct_140dbd6c0_rbx_sub*)&pthis->unk98;
+        Struct_140dbd6c0_rbx_sub* rbx_sub = (Struct_140dbd6c0_rbx_sub*)&pthis->prototypeBase;
         rbx_sub->unk18 = 0;
         rbx_sub->unk08 = 0;
         rbx_sub->unk10 = 0;
@@ -195,9 +195,9 @@ extern "C" long long* sub_140dbd6c0(Struct_140dbd6c0_a1* src /* src: GUESS (medi
 
     Struct_140dbd6c0_v11* heldObject = (Struct_140dbd6c0_v11*)flagsOrObject;
     if (heldObject) {
-        unsigned int unk10 = heldObject->unk10;
+        unsigned int unk10 = heldObject->refCount;
         if ((unk10 & 0x3FFFFFFu) != 0) {
-            heldObject->unk10 = unk10 - 1;
+            heldObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)heldObject);
         }
     }

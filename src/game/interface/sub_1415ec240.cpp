@@ -18,15 +18,15 @@ namespace {
 // Struct_1415ec240_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ec240_self_2 {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int styleIndex;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    unsigned int unk58;  // 58
+    unsigned int layoutMode;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
+    void* frameButton;                        // 60  src: GUESS (medium)
+    void* image;                        // 68  src: GUESS (medium)
+    float opacity;                        // 70  src: GUESS (low)
+    float previousOpacity;                        // 74  src: GUESS (low)
+    float targetOpacity;                        // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1415ec240_self_2) == 0x80, "Struct_1415ec240_self_2 layout");
@@ -40,7 +40,7 @@ struct Struct_1415ec240_panel {
     unsigned char _pad_8[0x68];
     void* image3;  // 70
     unsigned char _pad_78[0x28];
-    unsigned int unkA0;  // A0
+    unsigned int color;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_1415ec240_panel) == 0xA8, "Struct_1415ec240_panel layout");
@@ -126,16 +126,16 @@ static __forceinline void SetRect(char* o, Rect* rc) {
 extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */) {
     *(void**)&self->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
     Struct_1415ec240_panel* panel = (Struct_1415ec240_panel*)new Panel(((char*)self));  // src: GUESS (medium)
-    (((Struct_1415ec240_self_2*)self)->unk60) = panel;
-    if ((u32)panel->unkA0 != 0xffaaaaaa) {
-        panel->unkA0 = 0xffaaaaaa;
+    (((Struct_1415ec240_self_2*)self)->frameButton) = panel;
+    if ((u32)panel->color != 0xffaaaaaa) {
+        panel->color = 0xffaaaaaa;
         if (panel->image3) UI_Button3_SetFromRgba(panel, 0xffaaaaaa);
     }
-    (((Struct_1415ec240_self_2*)self)->unk68) = new Image(((char*)self));
-    float a = (((Struct_1415ec240_self_2*)self)->unk70);  // src: GUESS (low)
-    (((Struct_1415ec240_self_2*)self)->unk70) = 0.25f;
-    (((Struct_1415ec240_self_2*)self)->unk74) = a;
-    (((Struct_1415ec240_self_2*)self)->unk78) = 0.25f;
+    (((Struct_1415ec240_self_2*)self)->image) = new Image(((char*)self));
+    float a = (((Struct_1415ec240_self_2*)self)->opacity);  // src: GUESS (low)
+    (((Struct_1415ec240_self_2*)self)->opacity) = 0.25f;
+    (((Struct_1415ec240_self_2*)self)->previousOpacity) = a;
+    (((Struct_1415ec240_self_2*)self)->targetOpacity) = 0.25f;
     F_(u64, self, 0x7c) = 3;
     F_(u64, self, 0x84) = 0;
     UI_image* inner = (UI_image*)new Image(0);  // src: GUESS (medium)
@@ -157,7 +157,7 @@ extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */
     }
     tex = Style(mode > 1 ? 6 : 0x24);
     {
-        UI_image* img = (UI_image*)(((Struct_1415ec240_self_2*)self)->unk68);  // src: GUESS (medium)
+        UI_image* img = (UI_image*)(((Struct_1415ec240_self_2*)self)->image);  // src: GUESS (medium)
         *(char**)&img->unkB0 = tex;
         float w = def, h = def;  // src: GUESS (medium)
         if (tex) {
@@ -221,7 +221,7 @@ extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */
         self->bottom = A.t;
     }
     rc = A;
-    SetRect((char*)(((Struct_1415ec240_self_2*)self)->unk68), &rc);
+    SetRect((char*)(((Struct_1415ec240_self_2*)self)->image), &rc);
     rc = B;
     SetRect((char*)inner, &rc);
     float dy = (self->bottom + self->top) * 0.5f - (B.t + B.b) * 0.5f;  // src: GUESS (medium) centring offset
@@ -231,9 +231,9 @@ extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */
     rc.t = (b < t ? b : t) - 30.0f;
     rc.r = (r > l ? r : l) + 30.0f;
     rc.b = (b > t ? b : t) + 30.0f;
-    char* p = (char*)(((Struct_1415ec240_self_2*)self)->unk60);  // src: GUESS (medium) the panel
+    char* p = (char*)(((Struct_1415ec240_self_2*)self)->frameButton);  // src: GUESS (medium) the panel
     VF(p, 0x40, void(char*, Rect*))(p, &rc);
-    UIContainer_SetContent((((Struct_1415ec240_self_2*)self)->unk60), inner);
-    (((Struct_1415ec240_self_2*)self)->unk58) = mode;
-    (((Struct_1415ec240_self_2*)self)->unk50) = 0xe;
+    UIContainer_SetContent((((Struct_1415ec240_self_2*)self)->frameButton), inner);
+    (((Struct_1415ec240_self_2*)self)->layoutMode) = mode;
+    (((Struct_1415ec240_self_2*)self)->styleIndex) = 0xe;
 }

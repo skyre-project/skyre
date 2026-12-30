@@ -11,7 +11,7 @@ namespace {
 // Struct_140d982a0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d982a0_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d982a0_a2) == 0x50, "Struct_140d982a0_a2 layout");
 }
@@ -21,14 +21,14 @@ namespace {
 // field names: those of GFxEditTextCharacterDef at the same offsets
 struct Struct_140d982a0_a1 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int handleType;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    long long unk28;                    // 28
+    long long fontResource;                    // 28  src: GUESS (medium)
     unsigned int FontId;                 // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
+    float rectLeft;                        // 34  src: GUESS (medium)
+    float rectTop;                        // 38  src: GUESS (medium)
+    float rectRight;                        // 3C  src: GUESS (medium)
+    float rectBottom;                        // 40  src: GUESS (medium)
     float TextHeight;                        // 44
     unsigned char Color[0x4];           // 48  src: SHAPE (embedded object: address only)
     unsigned int MaxLength;                 // 4C
@@ -99,11 +99,11 @@ __forceinline void SetBit(unsigned short* w, unsigned short mask, bool on) {
 extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* object /* src: GUESS (low) */) {
     char* unk3E8 = (char*)object->unk3E8;
     if (!unk3E8)
-        unk3E8 = (char*)((Struct_140d982a0_a2*)object)->unk48;
+        unk3E8 = (char*)((Struct_140d982a0_a2*)object)->stream;
     unsigned short* flags = &self->Flags;
-    GFxStream_ReadRect(unk3E8, &self->unk34);
-    GFxLogBase_LogParse_634c0(unk3E8, "  TextRect = { l: %f, t: %f, r: %f, b: %f }\n", (double)self->unk34, (double)self->unk38,
-                              (double)self->unk3C, (double)self->unk40);
+    GFxStream_ReadRect(unk3E8, &self->rectLeft);
+    GFxLogBase_LogParse_634c0(unk3E8, "  TextRect = { l: %f, t: %f, r: %f, b: %f }\n", (double)self->rectLeft, (double)self->rectTop,
+                              (double)self->rectRight, (double)self->rectBottom);
     unk3E8[0x29] = 0;
     bool hasFont = GFxStream_ReadUInt(unk3E8, 1) != 0;
     SetBit(flags, 1, GFxStream_ReadUInt(unk3E8, 1) != 0);
@@ -137,10 +137,10 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
         GFxMovieDataDef_LoadTaskData_GetResourceHandle((long long)object->unk38, &v, &key);
         if (!v.tag && v.ptr)
             GFxResource_AddRef_077d0(v.ptr);
-        if (!self->unk20 && self->unk28)
-            GFxResource_Release_07fb0(self->unk28);
-        self->unk20 = v.tag;
-        self->unk28 = v.ptr;
+        if (!self->handleType && self->fontResource)
+            GFxResource_Release_07fb0(self->fontResource);
+        self->handleType = v.tag;
+        self->fontResource = v.ptr;
         if (!v.tag && v.ptr)
             GFxResource_Release_07fb0(v.ptr);
     }

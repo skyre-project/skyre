@@ -9,14 +9,14 @@ namespace {
 struct Struct_140b3ffa0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* containerVtable;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
-    int unk38;                          // 38
-    unsigned int unk3C;                 // 3C
+    unsigned long long childInfo;           // 30  src: GUESS (medium)
+    int childCount;                          // 38  src: GUESS (medium)
+    unsigned int childCapacity;                 // 3C  src: GUESS (medium)
     int unk40;                          // 40
     unsigned char _pad_44[0x2C];
-    unsigned long long unk70;           // 70
+    unsigned long long enabledChildren;           // 70  src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
@@ -38,18 +38,18 @@ struct Opaque_140b3ffa0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" char* sub_140b3ffa0(Struct_140b3ffa0_a1* self, Opaque_140b3ffa0_a2* shapeArray, int numShapes, int reference) {
     hkpShapeCollection_ctor((char*)self, (char*)9, nullptr);
     self->unk00 = hkpListShape_vftable;
-    self->unk20 = hkpListShape_vftable_20;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk3C = 0x80000000u;
-    if ((int)(self->unk3C & 0x3FFFFFFFu) < 4) {
-        int cap2 = (int)(self->unk3C & 0x3FFFFFFFu) * 2;
+    self->containerVtable = hkpListShape_vftable_20;
+    self->childInfo = 0;
+    self->childCount = 0;
+    self->childCapacity = 0x80000000u;
+    if ((int)(self->childCapacity & 0x3FFFFFFFu) < 4) {
+        int cap2 = (int)(self->childCapacity & 0x3FFFFFFFu) * 2;
         int cnt = 4;
         if (cap2 > 4) cnt = cap2;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk30, cnt, 0x20);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->childInfo, cnt, 0x20);
     }
     hkpListShape_setShapes((char*)self, shapeArray, numShapes, 0, reference);
-    self->unk70 = -1;
+    self->enabledChildren = -1;
     self->unk78 = -1;
     self->unk80 = -1;
     self->unk88 = -1;

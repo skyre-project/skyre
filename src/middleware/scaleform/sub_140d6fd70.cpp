@@ -12,18 +12,18 @@ struct Struct_140d6fd70_a1 {
     unsigned char IsConverted;                // 10
     unsigned char _pad_11[0x7];
     void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    unsigned char unk24;                // 24
-    unsigned char unk25;                // 25
-    unsigned char unk26;                // 26
+    unsigned int formatBits;                 // 20  src: GUESS (medium)
+    unsigned char fillChar;                // 24  src: GUESS (medium)
+    unsigned char separatorChar;                // 25  src: GUESS (medium)
+    unsigned char formatFlags;                // 26  src: GUESS (medium)
     unsigned char _pad_27[0x1];
     void* buffer;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
-    unsigned char unk34;                // 34
+    unsigned char signFlags;                // 34  src: GUESS (low)
     unsigned char _pad_35[0x3];
     unsigned long long Value;  // 38
     unsigned char _pad_40[0x1C];
-    unsigned char unk5C[0x4];  // 5C  src: SHAPE (embedded object: address only)
+    unsigned char digitBuffer[0x4];  // 5C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6fd70_a1) == 0x60, "Struct_140d6fd70_a1 layout");
 }
@@ -39,11 +39,11 @@ extern "C" void* sub_140d6fd70(Struct_140d6fd70_a1* self, void* parentFmt /* src
 
     _ReadWriteBarrier();
 
-    uint8_t unk26 = self->unk26;
-    self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
-    self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (unk26 & 0xF1u) | 0x01u;
-    self->unk25 = 0;
+    uint8_t unk26 = self->formatFlags;
+    self->formatBits = (self->formatBits & 0xFFFFFC21u) | 0x21u;
+    self->fillChar = (self->fillChar & 0xA0u) | 0x20u;
+    self->formatFlags = (unk26 & 0xF1u) | 0x01u;
+    self->separatorChar = 0;
 
     _ReadWriteBarrier();
 
@@ -54,12 +54,12 @@ extern "C" void* sub_140d6fd70(Struct_140d6fd70_a1* self, void* parentFmt /* src
 
     self->unk00 = vtbl_141a2d0e0;
     self->unk18 = vtbl_141a2d160;
-    self->unk34 = (self->unk34 & 0xFDu) | 0x01u;
+    self->signFlags = (self->signFlags & 0xFDu) | 0x01u;
     self->Value = (int64_t)initialNumber;
 
     _ReadWriteBarrier();
 
-    char* buf = (char*)&self->unk5C;
+    char* buf = (char*)&self->digitBuffer;
     self->buffer = buf;
     *buf = 0;
 

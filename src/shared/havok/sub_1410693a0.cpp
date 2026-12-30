@@ -11,11 +11,11 @@ namespace {
 struct Struct_1410693a0_other {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long primaryItems;                    // 08  src: GUESS (low)
     int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long secondaryItems;                    // 18  src: GUESS (low)
+    int secondaryCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410693a0_other) == 0x28, "Struct_1410693a0_other layout");
@@ -46,29 +46,29 @@ extern "C" Struct_141069160* sub_1410693a0(Struct_141069160* self /* src: GUESS 
     ptrdiff_t count64 = count;  // src: GUESS (low)
     if (count > 0) {
         ptrdiff_t k = 0;  // src: GUESS (low)
-        __int64 delta = other->unk08 - (__int64)dstPtr64;  // src: GUESS (low)
+        __int64 delta = other->primaryItems - (__int64)dstPtr64;  // src: GUESS (low)
         do {
             ++k;
             *dstPtr64 = *(long long*)((char*)dstPtr64 + delta);
             ++dstPtr64;
         } while (k < count);
     }
-    int count2 = other->unk20;  // src: GUESS (medium)
+    int count2 = other->secondaryCount;  // src: GUESS (medium)
     __int64 cap2 = self->unk24 & 0x3FFFFFFF;  // src: GUESS (medium)
     if ((int)cap2 < count2) {
         if (*(int*)&self->unk24 >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)self->unk18, (unsigned)(4 * self->unk24));
-            count2 = other->unk20;
+            count2 = other->secondaryCount;
         }
         int newBytes2 = 4 * count2;  // src: GUESS (medium)
         *(void**)&self->unk18 = (*(void* (**)(void*, int*))((char*)*(char**)hkContainerHeapAllocator_s_alloc + 0x18))(hkContainerHeapAllocator_s_alloc, &newBytes2);
         self->unk24 = newBytes2 / 4;
-        count2 = other->unk20;
+        count2 = other->secondaryCount;
     }
     int* dstPtr32 = (int*)self->unk18;  // src: GUESS (medium)
     self->unk20 = count2;
     if (count2 > 0) {
-        __int64 delta2 = other->unk18 - (__int64)dstPtr32;  // src: GUESS (low)
+        __int64 delta2 = other->secondaryItems - (__int64)dstPtr32;  // src: GUESS (low)
         do {
             ++i;
             *dstPtr32 = *(int*)((char*)dstPtr32 + delta2);

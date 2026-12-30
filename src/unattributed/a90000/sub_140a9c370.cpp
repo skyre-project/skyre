@@ -7,10 +7,10 @@ namespace {
 // Struct_140a9c370_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a9c370_stream {
     unsigned char _pad_0[0x1710];
-    char unk1710;                       // 1710
-    char unk1711;                       // 1711
+    char bitBuffer;                       // 1710  src: GUESS (medium)
+    char bitBufferHigh;                       // 1711  src: GUESS (medium)
     unsigned char _pad_1712[0x2];
-    unsigned short unk1714;  // 1714
+    unsigned short bitCount;  // 1714  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a9c370_stream) == 0x1716, "Struct_140a9c370_stream layout");
 }
@@ -32,8 +32,8 @@ extern "C" Struct_140a97980* sub_140a9c370(Struct_140a97980* self /* src: GUESS 
         short combined = bitBuf | shifted;  // src: GUESS (medium)
         self->unk1710 = combined;
         *(char*)(scratch + outBase) = combined;
-        *(char*)((unsigned int)++*(int*)&self->unk28 + self->unk10) = stream->unk1711;
-        scratch = (short)stream->unk1714;
+        *(char*)((unsigned int)++*(int*)&self->unk28 + self->unk10) = stream->bitBufferHigh;
+        scratch = (short)stream->bitCount;
         ++*(int*)&self->unk28;
         *(int*)&self->unk1714 -= 0xD;
         outWord = value >> (0x10 - (char)scratch);
@@ -44,10 +44,10 @@ extern "C" Struct_140a97980* sub_140a9c370(Struct_140a97980* self /* src: GUESS 
     if (pendingBits <= 8) {
         if (pendingBits <= 0)
             goto LABEL_9;
-        lowByte = stream->unk1710;
+        lowByte = stream->bitBuffer;
     } else {
         *(char*)((unsigned int)(*(int*)&self->unk28)++ + self->unk10) = outWord;
-        lowByte = stream->unk1711;
+        lowByte = stream->bitBufferHigh;
     }
     *(char*)((unsigned int)(*(int*)&self->unk28)++ + self->unk10) = lowByte;
 LABEL_9:

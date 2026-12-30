@@ -10,8 +10,8 @@ struct Struct_141380e50_a1 {
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
     long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    long long expiryTime;                    // 18  src: GUESS (medium)
+    unsigned char details[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141380e50_a1) == 0x28, "Struct_141380e50_a1 layout");
 }
@@ -21,14 +21,14 @@ namespace {
 struct Struct_141380e50_a2 {
     long long unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x238];         // 38  src: SHAPE (embedded object: address only)
-    int unk270;                         // 270
+    unsigned char details[0x238];         // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int detailsType;                         // 270  src: GUESS (medium)
     unsigned char _pad_274[0x4];
     long long unk278;                   // 278
     unsigned char unk280;               // 280
     unsigned char _pad_281[0x7];
-    long long unk288;                   // 288
-    unsigned char unk290;               // 290
+    long long expiryTime;                   // 288  src: GUESS (medium)
+    unsigned char hasExpiryTime;               // 290  src: GUESS (medium)
     unsigned char _pad_291[0x7];
 };
 static_assert(sizeof(Struct_141380e50_a2) == 0x298, "Struct_141380e50_a2 layout");
@@ -43,21 +43,21 @@ extern "C" void* sub_141380e50(Struct_141380e50_a1* self /* src: GUESS (medium) 
         self->unk00 = purchase->unk00;
         self->unk08 = purchase->unk280;
         self->unk10 = purchase->unk278;
-        unsigned char f = purchase->unk290;
-        long long expiryTime = f ? purchase->unk288 : undefinedValue;
+        unsigned char f = purchase->hasExpiryTime;
+        long long expiryTime = f ? purchase->expiryTime : undefinedValue;
         long long unk18 = 0;
         if (f)
             unk18 = expiryTime;
-        self->unk18 = unk18;
-        char* unk38 = (char*)&purchase->unk38;
-        if (purchase->unk270 &&
+        self->expiryTime = unk18;
+        char* unk38 = (char*)&purchase->details;
+        if (purchase->detailsType &&
             bnet_ReportAssert(
                 "GetType() == DetailsType::Entitlement",
                 "Invalid details type",
                 "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\sdk10\\bethesdanet\\bdk\\include\\bnet\\fulfillment\\fulfillmenttype.h",
                 0x90))
             __debugbreak();
-        sub_141326720(&self->unk20, unk38);
+        sub_141326720(&self->details, unk38);
     } catch (...) {
         throw;
     }

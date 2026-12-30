@@ -7,9 +7,9 @@
 namespace {
 // Struct_1409c0c40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c0c40_table {
-    unsigned int unk00;  // 00
+    unsigned int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* entries;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
 };
@@ -35,25 +35,25 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1409c0c40(Struct_1409c0c40_table* table /* src: GUESS (medium) */) {
     try {
-        if ((int)table->unk00 == 1) {
+        if ((int)table->count == 1) {
             // single entry: release inline entry, then the entry array
             BSScript_BoundScript_DecRef(table->unk18);
             BSScript_BoundScript_DecRef(table->unk10);
-            BSScript_Object_ReleaseHeld(&table->unk08);
+            BSScript_Object_ReleaseHeld(&table->entries);
             *(unsigned long long*)table = 0;
-        } else if (table->unk00 <= 1u) {
+        } else if (table->count <= 1u) {
             *(unsigned long long*)table = 0;
         } else {
             unsigned index = 0;  // src: GUESS (medium)
             do {
-                Struct_1409c0c40_entry* entry = ARRAY_ELEMENT(Struct_1409c0c40_entry, table->unk08, index);  // src: GUESS (medium)
+                Struct_1409c0c40_entry* entry = ARRAY_ELEMENT(Struct_1409c0c40_entry, table->entries, index);  // src: GUESS (medium)
                 BSScript_BoundScript_DecRef(entry->unk10);
                 BSScript_BoundScript_DecRef(entry->unk08);
                 BSScript_Object_ReleaseHeld(entry);
                 ++index;
-            } while (index < table->unk00);
+            } while (index < table->count);
             // free the entry array through the memory manager
-            Opaque_1409c0c40_array* array = (Opaque_1409c0c40_array*)table->unk08;  // src: GUESS (medium)
+            Opaque_1409c0c40_array* array = (Opaque_1409c0c40_array*)table->entries;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(array, false);

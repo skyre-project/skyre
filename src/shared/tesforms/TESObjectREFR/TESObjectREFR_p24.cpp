@@ -29,9 +29,9 @@ namespace {
 // Struct_1402f52b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f52b0_rec {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char soundHandle[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f52b0_rec) == 0x20, "Struct_1402f52b0_rec layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1402f52b0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f52b0_target {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char soundHandle[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f52b0_target) == 0x20, "Struct_1402f52b0_target layout");
 }
@@ -72,13 +72,13 @@ namespace {
 struct Struct_1402f52b0_node {
     Struct_1402f52b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x98];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float posX;                        // A0  src: GUESS (medium)
+    float posY;                        // A4  src: GUESS (medium)
+    float posZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x48];
-    char unkF4;  // F4
+    char flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F5[0x37];
-    unsigned int unk12C;  // 12C
+    unsigned int addonIndex;  // 12C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f52b0_node) == 0x130, "Struct_1402f52b0_node layout");
 }
@@ -127,7 +127,7 @@ void TESObjectREFR::UpdateAddonNodeSoundsRecursive(void* node__p, bool inherited
     Struct_1402f52b0_node* node /* src: GUESS (medium) */ = (Struct_1402f52b0_node*)node__p;
     if (!node) return;
     bool removeFlag = inheritedRemove;  // src: GUESS (medium)
-    if (node->unkF4 & 1) removeFlag = true;
+    if (node->flags & 1) removeFlag = true;
     Struct_1402f52b0_rtti* rtti = (Struct_1402f52b0_rtti*)(char*)((NiObject*)node)->GetRTTI();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
     unsigned childIndex = 0;  // src: GUESS (medium)
     if (rtti) {
@@ -135,21 +135,21 @@ void TESObjectREFR::UpdateAddonNodeSoundsRecursive(void* node__p, bool inherited
             rtti = rtti->next;
             if (!rtti) goto next;
         }
-        BGSAddonNode* addon = TESDataHandler_GetAddonNode(g_pTESDataHandler, node->unk12C);  // src: GUESS (medium)
+        BGSAddonNode* addon = TESDataHandler_GetAddonNode(g_pTESDataHandler, node->addonIndex);  // src: GUESS (medium)
         if (addon && addon->sound) {
             RefG g;
             Struct_1402f52b0_rec* rec = (Struct_1402f52b0_rec*)NiObjectNET_GetExtraData((NiObjectNET*)node, BGSAddonNodeSoundHandleExtra_pTag);  // src: GUESS (medium)
             g.p = (char*)rec;
             Struct_1402f52b0_target* target = (Struct_1402f52b0_target*)rec;  // src: GUESS (low)
             if (rec) {
-                _InterlockedIncrement((volatile long*)&rec->unk08);
+                _InterlockedIncrement((volatile long*)&rec->refCount);
                 target = (Struct_1402f52b0_target*)g.p;
             }
             if (removeFlag) {
                 if (rec) {
                     NiObjectNET_RemoveExtraData(node, BGSAddonNodeSoundHandleExtra_pTag);
-                    BSSoundHandle_Stop(&rec->unk18);
-                    BSSoundHandle_NonForwardingRelease(&rec->unk18);
+                    BSSoundHandle_Stop(&rec->soundHandle);
+                    BSSoundHandle_NonForwardingRelease(&rec->soundHandle);
                 }
             } else if (!rec) {
                 BGSAddonNodeSoundHandleExtra* mem = (BGSAddonNodeSoundHandleExtra*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (medium)
@@ -161,10 +161,10 @@ void TESObjectREFR::UpdateAddonNodeSoundsRecursive(void* node__p, bool inherited
                     g.p = (char*)newRec;
                 }
                 unsigned soundId = addon->sound->formID;  // src: GUESS (low)
-                BSAudioManager_GetSoundHandleByNumericID(BSAudioManager_GetSingleton_ca610(), &target->unk18, soundId, 0x10);
-                BSSoundHandle_SetObjectToFollow(&target->unk18, (NiAVObject*)node);
-                BSSoundHandle_SetPosition_c99c0(&target->unk18, node->unkA0, node->unkA4, node->unkA8);
-                BSSoundHandle_Play(&target->unk18);
+                BSAudioManager_GetSoundHandleByNumericID(BSAudioManager_GetSingleton_ca610(), &target->soundHandle, soundId, 0x10);
+                BSSoundHandle_SetObjectToFollow(&target->soundHandle, (NiAVObject*)node);
+                BSSoundHandle_SetPosition_c99c0(&target->soundHandle, node->posX, node->posY, node->posZ);
+                BSSoundHandle_Play(&target->soundHandle);
                 NiObjectNET_AddExtraData_ead40((NiObjectNET*)node, (NiExtraData*)target);
             }
         }

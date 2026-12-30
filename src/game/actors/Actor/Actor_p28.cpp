@@ -39,9 +39,9 @@ namespace {
 // Struct_1406a8d40_p59_reload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a8d40_p59_reload {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float startLocation;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0xC];
-    float unk58;  // 58
+    float goal;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a8d40_p59_reload) == 0x5C, "Struct_1406a8d40_p59_reload layout");
 }
@@ -49,15 +49,15 @@ namespace {
 // Struct_1406a8d40_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a8d40_mgr {
     unsigned char _pad_0[0x2D0];
-    void* unk2D0;  // 2D0
+    void* takeOffAction;  // 2D0  src: GUESS (medium)
     unsigned char _pad_2D8[0x8];
-    void* unk2E0;                       // 2E0
-    void* unk2E8;                       // 2E8
+    void* hoverAction;                       // 2E0  src: GUESS (medium)
+    void* lateTakeOffAction;                       // 2E8  src: GUESS (medium)
     unsigned char _pad_2F0[0x926];
-    signed char unkC16;  // C16
+    signed char hasTakeOffAction;  // C16  src: GUESS (medium)
     unsigned char _pad_C17[0x1];
-    signed char unkC18;                 // C18
-    signed char unkC19;                 // C19
+    signed char hasHoverAction;                 // C18  src: GUESS (medium)
+    signed char hasLateTakeOffAction;                 // C19  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a8d40_mgr) == 0xC20, "Struct_1406a8d40_mgr layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_1406a8d40_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a8d40_p {
     unsigned char _pad_0[0x108];
-    char* unk108;  // 108
+    char* actionData;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a8d40_p) == 0x110, "Struct_1406a8d40_p layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_1406a8d40_p59_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a8d40_p59_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char targetPosition[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a8d40_p59_2) == 0x130, "Struct_1406a8d40_p59_2 layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1406a8d40_p59: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a8d40_p59 {
     unsigned char _pad_0[0x108];
-    char* unk108;  // 108
+    char* actionData;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a8d40_p59) == 0x110, "Struct_1406a8d40_p59 layout");
 }
@@ -365,13 +365,13 @@ int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* pathEvent /* src: GU
             uint32_t flags = this->actorState1.lifeState;
             if ((flags & 0x1C0000) == 0 || (flags & 0x1C0000) == 0x140000) {
                 Struct_1406a8d40_mgr* mgr = (Struct_1406a8d40_mgr*)BGSDefaultObjectManager_func();
-                void* act = mgr->unkC16 ? mgr->unk2D0 : nullptr;
+                void* act = mgr->hasTakeOffAction ? mgr->takeOffAction : nullptr;
                 TESActionData data(0, (char*)this, act, nullptr);
                 RefPtr takeOffRequest;
                 ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&takeOffRequest.p);
                 if (takeOffRequest.p && ((BSPathingRequest*)takeOffRequest.p)->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
                     if (takeOffRequest.p) {
-                        char* subObj = ((Struct_1406a8d40_p*)takeOffRequest.p)->unk108;
+                        char* subObj = ((Struct_1406a8d40_p*)takeOffRequest.p)->actionData;
                         if (subObj) {
                             BSFixedString_assign_b11e0(&data.obj.str1, (char**)(subObj + 0x50));
                         }
@@ -385,13 +385,13 @@ int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* pathEvent /* src: GU
                 ActorMediator_DoAction(ActorMediator_pInstance, (long long*)&data, 0, 0);
             } else if ((flags & 0x1C0000) == 0xC0000) {
                 Struct_1406a8d40_mgr* mgr = (Struct_1406a8d40_mgr*)BGSDefaultObjectManager_func();
-                void* act = mgr->unkC19 ? mgr->unk2E8 : nullptr;
+                void* act = mgr->hasLateTakeOffAction ? mgr->lateTakeOffAction : nullptr;
                 TESActionData data(0, (char*)this, act, nullptr);
                 RefPtr lateTakeOffRequest;
                 ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&lateTakeOffRequest.p);
                 if (lateTakeOffRequest.p && ((BSPathingRequest*)lateTakeOffRequest.p)->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
                     if (lateTakeOffRequest.p) {
-                        char* subObj = ((Struct_1406a8d40_p*)lateTakeOffRequest.p)->unk108;
+                        char* subObj = ((Struct_1406a8d40_p*)lateTakeOffRequest.p)->actionData;
                         if (subObj) {
                             BSFixedString_assign_b11e0(&data.obj.str1, (char**)(subObj + 0x50));
                         }
@@ -403,22 +403,22 @@ int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* pathEvent /* src: GU
             RefObj* hoverPathRequest = (RefObj*)pathEvent->request;
             if (((BSPathingRequest*)hoverPathRequest)->GetType() == PathingRequestFlyHover_GetClassType()) {
                 Struct_1406a8d40_mgr* mgr = (Struct_1406a8d40_mgr*)BGSDefaultObjectManager_func();
-                void* act = mgr->unkC18 ? mgr->unk2E0 : nullptr;
+                void* act = mgr->hasHoverAction ? mgr->hoverAction : nullptr;
                 TESActionData data(0, (char*)this, act, nullptr);
                 RefPtr hoverRequest;
                 ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&hoverRequest.p);
                 if (hoverRequest.p && ((BSPathingRequest*)hoverRequest.p)->GetType() == PathingRequestFlyHover_GetClassType()) {
                     Struct_1406a8d40_p59* hoverRequestData = (Struct_1406a8d40_p59*)hoverRequest.p;
-                    char* subObj = hoverRequestData->unk108;
+                    char* subObj = hoverRequestData->actionData;
                     if (subObj) {
                         BSFixedString_assign_b11e0(&data.obj.str1, (char**)(subObj + 0x50));
                     }
                     Struct_1406a8d40_p59_reload* p59_reload = (Struct_1406a8d40_p59_reload*)hoverRequest.p;
-                    float z = BSPathingGoal_GetZAngle(&p59_reload->unk48, &p59_reload->unk58);
+                    float z = BSPathingGoal_GetZAngle(&p59_reload->startLocation, &p59_reload->goal);
                     RotVec rot;
                     rot.xy = 0;
                     rot.z = z;
-                    Actor_SetupGraphTweener(self_, ((Struct_1406a8d40_p59_2*)hoverRequestData)->unk128, (float*)&rot);
+                    Actor_SetupGraphTweener(self_, ((Struct_1406a8d40_p59_2*)hoverRequestData)->targetPosition, (float*)&rot);
                 }
                 if (!(uint8_t)ActorMediator_DoAction(ActorMediator_pInstance, (long long*)&data, 0, 0)) {
                     this->SetFlyState(3, 0, 0);

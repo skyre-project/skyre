@@ -11,7 +11,7 @@ namespace {
 // Struct_14020c050_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020c050_self_2 {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char requestPool[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020c050_self_2) == 0x170, "Struct_14020c050_self_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14020c050_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020c050_self {
     unsigned char _pad_0[0x158];
-    unsigned int unk158;  // 158
+    unsigned int queueCursor;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020c050_self) == 0x15C, "Struct_14020c050_self layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14020c050_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020c050_obj {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020c050_obj) == 0x20, "Struct_14020c050_obj layout");
 }
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_14020c050_obj) == 0x20, "Struct_14020c050_obj layout
 namespace {
 // Struct_14020c050_ringEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14020c050_ringEntry {
-    unsigned int unk00;  // 00
+    unsigned int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* tail;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020c050_ringEntry) == 0x18, "Struct_14020c050_ringEntry layout");
 }
@@ -66,7 +66,7 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
                 if (flags == expected) {
                     unsigned long long blockAddr = (unsigned long long)obj->unk10;  // src: GUESS (medium)
                     unsigned int retries = 0;  // src: GUESS (medium)
-                    unsigned long long poolBase = (unsigned long long)((Struct_14020c050_self_2*)self)->unk168;  // src: GUESS (medium)
+                    unsigned long long poolBase = (unsigned long long)((Struct_14020c050_self_2*)self)->requestPool;  // src: GUESS (medium)
                     obj->unk10 = 0;
                     if (blockAddr && blockAddr >= poolBase && blockAddr < poolBase + 0x6000) {
                         BSFixedString_Release((void*)&((BSResourceOpenContext*)blockAddr)->blockData);
@@ -98,15 +98,15 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
             flags = prevFlags;
             if (prevFlags == expected) {
                 if (!userCount) {
-                    unsigned int ringIndex = (((unsigned char)self->unk158) + 1) & 1;  // src: GUESS (medium)
+                    unsigned int ringIndex = (((unsigned char)self->queueCursor) + 1) & 1;  // src: GUESS (medium)
                     Struct_14020c050_ringEntry* ringEntry = (Struct_14020c050_ringEntry*)(&((unsigned long long*)self)[ringIndex + 2 * ringIndex + 0x25]);  // src: GUESS (medium)
                     while (_InterlockedCompareExchange((volatile long*)ringEntry, 1, 0)) Sleep(0);
                     _mm_mfence();
-                    *(char**)ringEntry->unk10 = (char*)obj;
-                    ringEntry->unk10 = ((Struct_14020c050_obj*)obj)->unk18;
-                    ringEntry->unk00 = 0;
+                    *(char**)ringEntry->tail = (char*)obj;
+                    ringEntry->tail = ((Struct_14020c050_obj*)obj)->next;
+                    ringEntry->lock = 0;
                     _mm_mfence();
-                    return (unsigned long long)((Struct_14020c050_obj*)obj)->unk18;
+                    return (unsigned long long)((Struct_14020c050_obj*)obj)->next;
                 }
                 return (unsigned int)prevFlags;
             }
@@ -122,7 +122,7 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
     BSResourceOpenContext* block = (BSResourceOpenContext*)obj->unk10;  // src: GUESS (medium)
     obj->unk10 = 0;
     int finalizeOk = sub_14020bed0(self, obj, (const char*)block->blockData, block, state);  // src: GUESS (medium)
-    BSResource_EntryDB_FreeLoadRequest(((Struct_14020c050_self_2*)self)->unk168, (unsigned long long)block);
+    BSResource_EntryDB_FreeLoadRequest(((Struct_14020c050_self_2*)self)->requestPool, (unsigned long long)block);
     if (finalizeOk) {
         long cur = *flagWord, prev;  // src: GUESS (medium)
         do {

@@ -10,17 +10,17 @@ struct Struct_1413a4d60_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
-    void* unkE0;  // E0
+    void* jobQueue;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
-    void* unk120;                       // 120
+    unsigned char taskLists[0x30];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* observable;                       // 120  src: GUESS (medium)
     unsigned char _pad_128[0x18];
     void* unk140;  // 140
     unsigned char _pad_148[0x8];
-    void* unk150;                       // 150
-    unsigned char unk158[0x8];          // 158  src: SHAPE (embedded object: address only)
+    void* callback;                       // 150  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a4d60_self) == 0x160, "Struct_1413a4d60_self layout");
 }
@@ -38,17 +38,17 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 
 extern "C" void sub_1413a4d60(Struct_1413a4d60_self* self) {
     *(void**)self = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
-    self->unk18 = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
-    self->unk120 = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
+    self->jobCollectionVtable = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
+    self->observable = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
-    bnet_Subscription_Detach((char*)&self->unk120);
-    void (*f)(void*) = *(void (**)(void*))(&self->unk158);
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (f)
-        f(self->unk150);
-    self->unk150 = nullptr;
-    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk120);
-    CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
+        f(self->callback);
+    self->callback = nullptr;
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    CRT_EHVectorDestructorIterator(&self->taskLists, 0x18, 2, std_vector_dtor_0a340);
+    self->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
     return bnet_TaskList_dtor((void**)self);
 }

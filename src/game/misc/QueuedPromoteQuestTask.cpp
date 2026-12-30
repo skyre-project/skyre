@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_1403def40_newEntry) == 0x10, "Struct_1403def40_newEn
 namespace {
 // Struct_1403df6e0_slotTable_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403df6e0_slotTable_el {
-    unsigned int unk00;  // 00
+    unsigned int threadID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1403df6e0_slotTable_el) == 0x8, "Struct_1403df6e0_slotTable_el layout");
@@ -121,7 +121,7 @@ struct Struct_1403df6e0_entry {
     unsigned char _pad_8[0x20];
     Struct_1403df6e0_tlsSlot* tlsSlot;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x4];
-    unsigned long unk34;  // 34
+    unsigned long queueLock;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df6e0_entry) == 0x38, "Struct_1403df6e0_entry layout");
 }
@@ -129,8 +129,8 @@ static_assert(sizeof(Struct_1403df6e0_entry) == 0x38, "Struct_1403df6e0_entry la
 namespace {
 // Struct_1403df6e0_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403df6e0_guardObj {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df6e0_guardObj) == 0x8, "Struct_1403df6e0_guardObj layout");
 }
@@ -148,10 +148,10 @@ static_assert(sizeof(Struct_1403e0a50_dst) == 0x10, "Struct_1403e0a50_dst layout
 namespace {
 // Struct_1403df6e0_tlsSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403df6e0_tlsSlot {
-    unsigned int unk00;                    // 00
-    unsigned int unk04;                    // 04
+    unsigned int capacity;                    // 00  src: GUESS (medium)
+    unsigned int tlsIndex;                    // 04  src: GUESS (medium)
     Struct_1403df6e0_slotTable_el* slotTable;  // 08  src: GUESS (low)
-    long unk10;                            // 10
+    long slotCount;                            // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df6e0_tlsSlot) == 0x18, "Struct_1403df6e0_tlsSlot layout");
 }
@@ -303,32 +303,32 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
     unsigned char bucket = slotKey >> 16;  // src: GUESS (medium) (high bits select bucket)
     Struct_1403df6e0_entry* entry = (Struct_1403df6e0_entry*)((void**)((Struct_IOManager_unkE0*)mgr)->unk08)[bucket];  // src: GUESS (medium) (table entry for bucket)
     Struct_1403df6e0_guardObj* guardState = 0;  // src: GUESS (medium) (output of BSAutoLock)
-    BSAutoLock_BSSpinLock_ctor((void**)&guardState, &entry->unk34);
+    BSAutoLock_BSSpinLock_ctor((void**)&guardState, &entry->queueLock);
     Struct_1403df6e0_tlsSlot* tlsSlot = entry->tlsSlot;  // src: GUESS (medium) (per-thread slot descriptor)
-    void* threadValue = TlsGetValue(tlsSlot->unk04);  // src: GUESS (high) (TLS slot read)
+    void* threadValue = TlsGetValue(tlsSlot->tlsIndex);  // src: GUESS (high) (TLS slot read)
     if (!threadValue) {
         threadValue = 0;
-        unsigned slotIndex = _InterlockedExchangeAdd(&tlsSlot->unk10, 1);  // src: GUESS (medium) (atomic slot allocation)
-        if (slotIndex < tlsSlot->unk00) {
+        unsigned slotIndex = _InterlockedExchangeAdd(&tlsSlot->slotCount, 1);  // src: GUESS (medium) (atomic slot allocation)
+        if (slotIndex < tlsSlot->capacity) {
             threadValue = ((void* (*)(void*, unsigned int))(*(const SynchronizedPriorityQueue_vtbl**)entry)->AllocateInterface)(entry, slotIndex);
             size_t slotOffset = (size_t)slotIndex * 2;  // src: GUESS (medium) (pair index into table)
             Struct_1403df6e0_slotTable_el* slotTable = tlsSlot->slotTable;  // src: GUESS (medium) (per-thread cache table)
             ((void**)slotTable)[slotOffset + 1] = threadValue;
-            slotTable[slotOffset].unk00 = GetCurrentThreadId();
-            TlsSetValue(tlsSlot->unk04, threadValue);
+            slotTable[slotOffset].threadID = GetCurrentThreadId();
+            TlsSetValue(tlsSlot->tlsIndex, threadValue);
         }
     }
     sub_14019d530(threadValue, &selfRef);
     Struct_1403df6e0_guardObj* guardObj = guardState;  // src: GUESS (medium) (guard object to release)
     if (guardObj) {
         _mm_lfence();
-        if (guardObj->unk00 == GetCurrentThreadId()) {
-            if ((long)guardObj->unk04 == 1) {
-                guardObj->unk00 = 0;
+        if (guardObj->ownerThread == GetCurrentThreadId()) {
+            if ((long)guardObj->lockCount == 1) {
+                guardObj->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardObj->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardObj->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardObj->unk04);
+                _InterlockedDecrement((volatile long*)&guardObj->lockCount);
             }
         }
     }

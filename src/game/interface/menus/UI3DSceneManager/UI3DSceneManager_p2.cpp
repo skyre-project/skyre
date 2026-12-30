@@ -57,7 +57,7 @@ namespace {
 // Struct_1409899c0_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1409899c0_ret {
     unsigned char _pad_0[0x148];
-    signed char unk148;  // 148
+    signed char isBlurEnabled;  // 148  src: GUESS (low)
 };
 }
 struct NiAVObject;
@@ -159,7 +159,7 @@ namespace {
 // Struct_1409899c0_DAT_143230a00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409899c0_DAT_143230a00 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long shadowSceneNode;  // 30  src: GUESS (low) (field of UI3DSceneManager)
 };
 static_assert(sizeof(Struct_1409899c0_DAT_143230a00) == 0x38, "Struct_1409899c0_DAT_143230a00 layout");
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_1409899c0_DAT_143230740: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409899c0_DAT_143230740 {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* camera;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409899c0_DAT_143230740) == 0x130, "Struct_1409899c0_DAT_143230740 layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_1409899c0_stateBlock_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409899c0_stateBlock_2 {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char colorRed[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409899c0_stateBlock_2) == 0x18, "Struct_1409899c0_stateBlock_2 layout");
 }
@@ -185,8 +185,8 @@ namespace {
 // Struct_1409899c0_stateBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409899c0_stateBlock {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int colorBlue;                 // 1C  src: GUESS (low)
+    unsigned int colorAlpha;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1409899c0_stateBlock) == 0x28, "Struct_1409899c0_stateBlock layout");
@@ -410,10 +410,10 @@ namespace {
 // Struct_14098af00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098af00_node {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x24];          // 48
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned char rotation[0x24];          // 48  src: GUESS (medium)
+    unsigned int translateX;                 // 6C  src: GUESS (low)
+    unsigned int translateY;                 // 70  src: GUESS (low)
+    unsigned int translateZ;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14098af00_node) == 0x78, "Struct_14098af00_node layout");
 }
@@ -424,14 +424,14 @@ struct Struct_14098af00_self {
     unsigned char _pad_0[0x20];
     void* camera;  // 20
     unsigned char _pad_28[0xA0];
-    float unkC8;                        // C8
-    float unkCC;                        // CC
-    float unkD0;                        // D0
-    unsigned char unkD4[0x8];           // D4
-    unsigned char unkDC[0x8];           // DC
-    unsigned char unkE4[0x8];           // E4
-    unsigned char unkEC[0x8];           // EC
-    unsigned int unkF4;                 // F4
+    float savedTranslateX;                        // C8  src: GUESS (medium)
+    float savedTranslateY;                        // CC  src: GUESS (medium)
+    float savedTranslateZ;                        // D0  src: GUESS (medium)
+    unsigned char savedRotation[0x8];           // D4  src: GUESS (medium)
+    unsigned char savedRotationNext[0x8];           // DC  src: GUESS (medium)
+    unsigned char savedRotationMiddle[0x8];           // E4  src: GUESS (medium)
+    unsigned char savedRotationLater[0x8];           // EC  src: GUESS (medium)
+    unsigned int savedRotationLast;                 // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098af00_self) == 0xF8, "Struct_14098af00_self layout");
 }
@@ -634,7 +634,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
         if (stateEntry->unk30) {
             sub_14098bf50(stateEntry->unk30);
         }
-        sub_14150e330(((Struct_1409899c0_DAT_143230a00*)UI3DSceneManager_pInstance)->unk30, stateEntry->unk28);
+        sub_14150e330(((Struct_1409899c0_DAT_143230a00*)UI3DSceneManager_pInstance)->shadowSceneNode, stateEntry->unk28);
     }
 
     long long cameraOut = 0;  // src: GUESS (low)
@@ -649,7 +649,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     if (!renderCamera) {
         renderCamera = this->camera;
         if (!renderCamera) {
-            renderCamera = (NiCamera*)((Struct_1409899c0_DAT_143230740*)Main_spWorldRoot)->unk128;
+            renderCamera = (NiCamera*)((Struct_1409899c0_DAT_143230740*)Main_spWorldRoot)->camera;
         }
     }
 
@@ -789,9 +789,9 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
             g_BSGraphics_RenderLocalMap_pStateCache |= 8u;
         }
         Struct_1409899c0_stateBlock* stateBlock = (Struct_1409899c0_stateBlock*)((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISSimpleColor;  // src: GUESS (medium)
-        *(unsigned long long*)((Struct_1409899c0_stateBlock_2*)stateBlock)->unk14 = 0x3F800000ULL;
-        stateBlock->unk1C = 0;
-        stateBlock->unk20 = 0x3F800000;
+        *(unsigned long long*)((Struct_1409899c0_stateBlock_2*)stateBlock)->colorRed = 0x3F800000ULL;
+        stateBlock->colorBlue = 0;
+        stateBlock->colorAlpha = 0x3F800000;
         sub_141544680((char*)stateBlock, 0xFFFFFFFF, 0x55);
         if (g_UI3DSceneManager_DrawUIElements_int != 0 || g_UI3DSceneManager_DrawUIElements_int_2 != 0xFF) {
             g_UI3DSceneManager_DrawUIElements_int = 0;
@@ -801,8 +801,8 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     }
 
     Opaque_1409899c0_pendingJob* pendingJob = (Opaque_1409899c0_pendingJob*)((ImageSpaceManager*)ImageSpaceManager_pInstance)->overrideBaseData;  // src: GUESS (low)
-    char savedFlag148 = ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->unk148;  // src: GUESS (low)
-    ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->unk148 = 0;
+    char savedFlag148 = ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->isBlurEnabled;  // src: GUESS (low)
+    ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->isBlurEnabled = 0;
     if (pendingJob) {
         ImageSpaceManager_ResetToBaseData_eec10(ImageSpaceManager_pInstance);
         ImageSpaceManager_FinishApplyModifiers(ImageSpaceManager_pInstance);
@@ -812,7 +812,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     } else if (shadowEnabled && requestedScheme != 4) {
         ((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk2C = 2;
     }
-    ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->unk148 = savedFlag148;
+    ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->isBlurEnabled = savedFlag148;
 
     if (shadowEnabled) {
         unsigned int sel1 = 0xFFFFFFFF;  // src: GUESS (low)
@@ -994,21 +994,21 @@ void UI3DSceneManager::SyncTransformFromNode() {
     Struct_14098af00_node* node = (Struct_14098af00_node*)self->camera;  // src: GUESS (medium) (scene node pointer at +0x20)
     if (node) {
         // Copy the node's cached transform block and its 28-byte state.
-        *(uint32_t*)&self->unkC8 = node->unk6C;
-        *(uint32_t*)&self->unkCC = node->unk70;
-        *(uint32_t*)&self->unkD0 = node->unk74;
-        *(Block36*)&self->unkD4 = *(Block36*)&node->unk48;  // src: GUESS (confidence: low) (read off the code: member Struct_14098af00_node)
+        *(uint32_t*)&self->savedTranslateX = node->translateX;
+        *(uint32_t*)&self->savedTranslateY = node->translateY;
+        *(uint32_t*)&self->savedTranslateZ = node->translateZ;
+        *(Block36*)&self->savedRotation = *(Block36*)&node->rotation;  // src: GUESS (confidence: low) (read off the code: member Struct_14098af00_node)
         *(Block28*)((Struct_14098af00_self_2*)self)->viewFrustum = *(Block28*)((Struct_14098af00_node_2*)node)->viewFrustum;
     } else {
         // No node: reset to identity (translation from constants, 3x3 matrix = 1.0 diagonal).
-        self->unkC8 = NiPoint3_ZERO;
-        self->unkCC = g_HighProcessData_ctor_float;
-        self->unkD0 = g_HighProcessData_ctor_float_2;
-        *(uint64_t*)&self->unkD4 = 0x3F800000ULL;
-        (*(uint64_t*)&self->unkDC) = 0;
-        *(uint64_t*)&self->unkE4 = 0x3F800000ULL;
-        (*(uint64_t*)&self->unkEC) = 0;
-        self->unkF4 = 0x3F800000U;
+        self->savedTranslateX = NiPoint3_ZERO;
+        self->savedTranslateY = g_HighProcessData_ctor_float;
+        self->savedTranslateZ = g_HighProcessData_ctor_float_2;
+        *(uint64_t*)&self->savedRotation = 0x3F800000ULL;
+        (*(uint64_t*)&self->savedRotationNext) = 0;
+        *(uint64_t*)&self->savedRotationMiddle = 0x3F800000ULL;
+        (*(uint64_t*)&self->savedRotationLater) = 0;
+        self->savedRotationLast = 0x3F800000U;
     }
 }
 

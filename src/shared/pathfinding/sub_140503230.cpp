@@ -11,7 +11,7 @@
 namespace {
 // Struct_140503230_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140503230_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140503230_data_el) == 0x20, "Struct_140503230_data_el layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_140503230_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140503230_obj {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char goalLocation[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140503230_obj) == 0x60, "Struct_140503230_obj layout");
 }
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140503230_a2) == 0x8, "Struct_140503230_a2 layout");
 namespace {
 // Struct_140503230_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140503230_v30 {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140503230_v30) == 0x10, "Struct_140503230_v30 layout");
 }
@@ -51,11 +51,11 @@ namespace {
 // Struct_140503230_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140503230_v27 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int virtualNodeCapacity;  // 08  src: GUESS (low) (field of BSPathingSolution)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualNodes;  // 10  src: GUESS (low) (field of BSPathingSolution)
     unsigned char _pad_18[0x68];
-    unsigned int unk80;  // 80
+    unsigned int virtualPathingNodesSize;  // 80  src: GUESS (low) (field of BSPathingSolution)
     unsigned char _pad_84[0x8];
     unsigned int nodeIndex;  // 8C  src: GUESS (low)
 };
@@ -298,7 +298,7 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
         }
 
         {
-            PathElem* elem = (PathElem*)((Struct_140503230_data_el*)arr1.alloc.data)[arr1.base.size - 1].unk00;
+            PathElem* elem = (PathElem*)((Struct_140503230_data_el*)arr1.alloc.data)[arr1.base.size - 1].location;
             NavMesh* mesh = elem->mesh;
             uint64_t triIdx = elem->tri;
             unsigned short* tri = (unsigned short*)((char*)mesh->triangles + (triIdx << 4));
@@ -334,7 +334,7 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
                 unsigned long long unk = BSNavmesh_QNavmeshInfo((char*)mesh);
                 TempRec tmp(centroid, unk, (unsigned short)triIdx);
                 unsigned char savedFlag = obj->flag83;
-                BSPathingLocation_assign((Rec*)((Struct_140503230_obj*)obj)->unk58, &tmp.r);
+                BSPathingLocation_assign((Rec*)((Struct_140503230_obj*)obj)->goalLocation, &tmp.r);
                 obj->flag83 = savedFlag;
 
                 SmartPtr argPtr;
@@ -354,13 +354,13 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
         if (losSearch.v72 && BSPathingLOSMap_GetUnseenNavMeshAndTriangle(losSearch.v72, (void**)&unseenRef.p, &triOut)) {
             Struct_140503230_v27* solutionState = outSolution->solutionState;
             uint32_t nodeIndex = solutionState->nodeIndex;
-            if (nodeIndex == 0xFFFFFFFF || solutionState->unk80 == 0) {
+            if (nodeIndex == 0xFFFFFFFF || solutionState->virtualPathingNodesSize == 0) {
                 unsigned long long navHandle = BSNavmesh_QNavmeshInfo((char*)qin.navmesh);
-                Struct_140503230_v30* virtualNodeList = (Struct_140503230_v30*)&solutionState->unk08;
+                Struct_140503230_v30* virtualNodeList = (Struct_140503230_v30*)&solutionState->virtualNodeCapacity;
                 unsigned int idx;
                 {
-                    SmallAllocFunctor sf((&virtualNodeList->unk00));
-                    unsigned int cap = virtualNodeList->unk00 & 0x7FFFFFFF;
+                    SmallAllocFunctor sf((&virtualNodeList->capacity));
+                    unsigned int cap = virtualNodeList->capacity & 0x7FFFFFFF;
                     idx = BSTArrayBase_AddUninitialized((uint32_t*)virtualNodeList + 0x1E, (IAllocatorFunctor*)&sf, cap, 0x38);
                 }
                 if (idx != 0xFFFFFFFF) {
@@ -368,14 +368,14 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
                     posCopy[0] = px;
                     posCopy[1] = py;
                     posCopy[2] = pz;
-                    char* base = ((int32_t)virtualNodeList->unk00 < 0) ? (char*)&virtualNodeList->unk08 : virtualNodeList->unk08;
+                    char* base = ((int32_t)virtualNodeList->capacity < 0) ? (char*)&virtualNodeList->entries : virtualNodeList->entries;
                     BSVirtualPathingNode_ctor_03960(base + (uint64_t)idx * 0x38, (unsigned int*)posCopy, (void*)navHandle);
                 }
                 BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outSolution->solutionState, nullptr, nullptr);
                 nodeIndex = 0;
                 solutionState = outSolution->solutionState;
             }
-            char* arrBase = (solutionState->unk08 < 0) ? (char*)&solutionState->unk10 : (char*)solutionState->unk10;
+            char* arrBase = (solutionState->virtualNodeCapacity < 0) ? (char*)&solutionState->virtualNodes : (char*)solutionState->virtualNodes;
             Rec* target = (Rec*)(arrBase + (uint64_t)nodeIndex * 0x38);
             if (target) {
                 NavMesh* unseenMesh = (NavMesh*)unseenRef.p;

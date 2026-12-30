@@ -18,9 +18,9 @@ struct Struct_1413f8540_d {
 
 // Struct_1413f8540_item: src: SHAPE
 struct Struct_1413f8540_item {
-    Struct_1413f8540_a unk0000;         // 0000
-    Struct_1413f8540_b unk59A8;         // 59A8
-    Struct_1413f8540_c unk5F50;         // 5F50
+    Struct_1413f8540_a bundleInfo;         // 0000  src: GUESS (medium)
+    Struct_1413f8540_b mediaInfo;         // 59A8  src: GUESS (medium)
+    Struct_1413f8540_c mediaItems;         // 5F50  src: GUESS (medium)
     Struct_1413f8540_d unkA350;         // A350
     unsigned long long unkAC70;         // AC70
 };
@@ -36,9 +36,9 @@ extern "C" void std_Destroy_range_0xAC78(Struct_1413f8540_item* first, Struct_14
 extern "C" Struct_1413f8540_item* sub_1413f8540(Struct_1413f8540_item* first /* src: GUESS (high) */, Struct_1413f8540_item* last /* src: GUESS (high) */,
                                                 Struct_1413f8540_item* to /* src: GUESS (high) */, void* allocator /* src: GUESS (high) */) {
     for (; first != last; ++first, ++to) {
-        move_constructor_fa590(&to->unk0000, &first->unk0000);
-        bnet_Mods_MediaInfo_MediaInfo_Move(&to->unk59A8, &first->unk59A8);
-        bnet_FixedVector_0x5A8_FixedVector_Move(&to->unk5F50, &first->unk5F50);
+        move_constructor_fa590(&to->bundleInfo, &first->bundleInfo);
+        bnet_Mods_MediaInfo_MediaInfo_Move(&to->mediaInfo, &first->mediaInfo);
+        bnet_FixedVector_0x5A8_FixedVector_Move(&to->mediaItems, &first->mediaItems);
         bnet_FixedVector_FixedVector_Move_fa1e0(&to->unkA350, &first->unkA350);
         to->unkAC70 = first->unkAC70;
     }

@@ -17,18 +17,18 @@ struct Struct_HeadReset_self {
 namespace {
 // Struct_140bd8d80_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bd8d80_unk00_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char stringEntry[0x8];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bd8d80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd8d80_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* strings;                        // 00  src: GUESS (medium)
+    int stringCount;                          // 08  src: GUESS (medium)
     int capacity;                          // 0C  src: GUESS (low)
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* localStorage;                        // 10  src: GUESS (medium)
+    int localCapacity;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bd8d80_a1) == 0x20, "Struct_140bd8d80_a1 layout");
@@ -65,10 +65,10 @@ struct HeadReset {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140bd8d80(Struct_140bd8d80_a1* self) {
     HeadReset g = {(char*)self};
-    char* unk10 = (char*)self->unk10;
-    char* unk00 = (char*)self->unk00;
+    char* unk10 = (char*)self->localStorage;
+    char* unk00 = (char*)self->strings;
     if (unk10 == unk00) {
-        int remaining = self->unk08 - 1;
+        int remaining = self->stringCount - 1;
         if (remaining >= 0) {
             char* cursor = (char*)&((Struct_140bd8d80_unk00_el*)unk00)[remaining];
             do {
@@ -76,11 +76,11 @@ extern "C" long long sub_140bd8d80(Struct_140bd8d80_a1* self) {
                 cursor -= 8;
                 --remaining;
             } while (remaining >= 0);
-            unk10 = (char*)self->unk10;
+            unk10 = (char*)self->localStorage;
         }
-        self->unk08 = 0;
+        self->stringCount = 0;
     }
-    int unk18 = self->unk18;
+    int unk18 = self->localCapacity;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (8 * unk18 + 0x7F) & -128;
     int size = (alignedSize + 0xF) & -16;
@@ -91,20 +91,20 @@ extern "C" long long sub_140bd8d80(Struct_140bd8d80_a1* self) {
     } else {
         tls->stack.cur = unk10;
     }
-    int lastIndex = self->unk08 - 1;
+    int lastIndex = self->stringCount - 1;
     if (lastIndex >= 0) {
-        char* cursor = (char*)&((unsigned long long*)self->unk00)[lastIndex];
+        char* cursor = (char*)&((unsigned long long*)self->strings)[lastIndex];
         do {
             hkStringPtr_dtor(cursor);
             cursor -= 8;
             --lastIndex;
         } while (lastIndex >= 0);
     }
-    self->unk08 = 0;
+    self->stringCount = 0;
     long long result = (long long)tls;
     int cap = self->capacity;
     if (cap >= 0) {
-        result = ((long long (*)(hkMemoryAllocator*, void*, int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk00, 8 * (cap & 0x3FFFFFFF));
+        result = ((long long (*)(hkMemoryAllocator*, void*, int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->strings, 8 * (cap & 0x3FFFFFFF));
     }
     return result;
 }

@@ -40,11 +40,11 @@ static_assert(sizeof(Struct_1414606c0_ref) == 0x18, "Struct_1414606c0_ref layout
 struct Struct_1414606c0_self {
     Struct_1414606c0_ref ref;           // 00
     unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  // filled by the source object's clone slot
+    unsigned char clonedCallable[0x8];           // 20  // filled by the source object's clone slot  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414606c0_self) == 0x28, "Struct_1414606c0_self layout");
 static_assert(offsetof(Struct_1414606c0_self, unk18) == 0x18, "self unk18");
-static_assert(offsetof(Struct_1414606c0_self, unk20) == 0x20, "self unk20");
+static_assert(offsetof(Struct_1414606c0_self, clonedCallable) == 0x20, "self unk20");
 
 // Struct_1414606c0_client: the 0x2290-byte client; only the linked part is used; src: SHAPE (known prefix)
 struct Struct_1414606c0_client {
@@ -125,7 +125,7 @@ extern "C" Struct_1414606c0_self* sub_1414606c0(Struct_1414606c0_self* self /* s
     self->ref.owner = nullptr;
     self->ref.extra = nullptr;
     self->unk18 = *value;
-    ((CloneFn)source->vtbl[3])(source, self->unk20);
+    ((CloneFn)source->vtbl[3])(source, self->clonedCallable);
 
     void* reserved = nullptr;
     void* memory = g_bnet_ModDetails_dtor_pItem(0x2290);

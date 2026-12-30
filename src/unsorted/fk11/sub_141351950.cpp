@@ -19,26 +19,26 @@ struct Opaque_141351950_v12;
 namespace {
 // Struct_141351950_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141351950_a2 {
-    void* unk00;  // 00
+    void* note;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x100];         // 20
+    unsigned char inlineNote[0x100];         // 20  src: GUESS (medium)
     void* cursorBase;                       // 120  src: GUESS (low)
     void* unk128;                       // 128
     unsigned char _pad_130[0x8];
-    unsigned long long unk138;          // 138
-    uint64_t unk140;                    // 140
+    unsigned long long platformCount;          // 138  src: GUESS (medium)
+    uint64_t inlinePlatforms;                    // 140  src: GUESS (medium)
     unsigned char _pad_148[0x40];
-    void* unk188;  // 188
+    void* versionName;  // 188  src: GUESS (medium)
     unsigned char _pad_190[0x8];
     void* unk198;  // 198
     unsigned char _pad_1A0[0x8];
-    unsigned char unk1A8[0x20];         // 1A8
-    unsigned char unk1C8;               // 1C8
+    unsigned char inlineVersionName[0x20];         // 1A8  src: GUESS (medium)
+    unsigned char hasVersionName;               // 1C8  src: GUESS (medium)
     unsigned char _pad_1C9[0x7];
-    unsigned int unk1D0;                // 1D0
-    unsigned char unk1D4;               // 1D4
+    unsigned int language;                // 1D0  src: GUESS (medium)
+    unsigned char hasLanguage;               // 1D4  src: GUESS (medium)
     unsigned char _pad_1D5[0x3];
 };
 static_assert(sizeof(Struct_141351950_a2) == 0x1D8, "Struct_141351950_a2 layout");
@@ -95,15 +95,15 @@ extern "C" void sub_141351950(Struct_141351950_a1* writer /* src: GUESS (medium)
     char* unk21FB8 = (char*)&writer->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
 
-    void* unk00 = object->unk00;
+    void* unk00 = object->note;
     if (object->unk10 == unk00)
-        unk00 = &object->unk20;
+        unk00 = &object->inlineNote;
     JsonWriter_WriteTextMember(unk21FB8, "note", unk00);
 
-    if (object->unk1C8 != 0) {
-        void* unk188 = object->unk188;
+    if (object->hasVersionName != 0) {
+        void* unk188 = object->versionName;
         if (object->unk198 == unk188)
-            unk188 = &object->unk1A8;
+            unk188 = &object->inlineVersionName;
         JsonWriter_WriteTextMember(unk21FB8, "version_name", unk188);
     }
 
@@ -111,15 +111,15 @@ extern "C" void sub_141351950(Struct_141351950_a1* writer /* src: GUESS (medium)
 
     uint64_t* unk120 = (uint64_t*)object->cursorBase;
     if (unk120 == (uint64_t*)object->unk128)
-        unk120 = &object->unk140;
+        unk120 = &object->inlinePlatforms;
 
     for (;;) {
         uint64_t* cursorBase = (uint64_t*)object->cursorBase;
         uint64_t* endCursor;
         if (cursorBase != (uint64_t*)object->unk128) {
-            endCursor = cursorBase + object->unk138;
+            endCursor = cursorBase + object->platformCount;
         } else {
-            endCursor = &((unsigned long long*)object)[object->unk138 + 0x28];
+            endCursor = &((unsigned long long*)object)[object->platformCount + 0x28];
         }
         if (unk120 == endCursor)
             break;
@@ -135,8 +135,8 @@ extern "C" void sub_141351950(Struct_141351950_a1* writer /* src: GUESS (medium)
 
     JsonWriter_EndArray(unk21FB8);
 
-    if (object->unk1D4 != 0) {
-        Opaque_141351950_v12* languageName = (Opaque_141351950_v12*)bnet_GetLanguageTag_Thunk(object->unk1D0);
+    if (object->hasLanguage != 0) {
+        Opaque_141351950_v12* languageName = (Opaque_141351950_v12*)bnet_GetLanguageTag_Thunk(object->language);
         JsonWriter_WriteTextMember(unk21FB8, "language", languageName);
     }
 

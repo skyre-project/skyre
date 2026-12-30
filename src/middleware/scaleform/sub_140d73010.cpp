@@ -10,7 +10,7 @@ namespace {
 // Struct_140d73010_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d73010_unk08 {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char memoryPool[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d73010_unk08) == 0x1E8, "Struct_140d73010_unk08 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 struct Struct_140d73010_alloc {
     void* unk00;                        // 00
     void* pParentFmt;                        // 08  src: GUESS (medium)
-    unsigned char unk10;                // 10
+    unsigned char isConverted;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
     int adj;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -147,13 +147,13 @@ extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium)
         }
         case 's':
             if (tokenPtr[1] == 'w') {
-                Struct_140d73010_alloc* alloc = (Struct_140d73010_alloc*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(0x48, ((Struct_140d73010_unk08*)doubleFmt->pParentFmt)->unk1E0);
+                Struct_140d73010_alloc* alloc = (Struct_140d73010_alloc*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(0x48, ((Struct_140d73010_unk08*)doubleFmt->pParentFmt)->memoryPool);
                 if (alloc) {
                     double d = doubleFmt->Value;
                     double adj = (d > 0.0) ? (d + 0.5) : (d - 0.5);
                     alloc->pParentFmt = doubleFmt->pParentFmt;
                     alloc->unk00 = vtbl_141a2d290;
-                    alloc->unk10 = 0;
+                    alloc->isConverted = 0;
                     alloc->adj = adj;
                     alloc->unk20 = 0;
                     alloc->unk28 = 0;

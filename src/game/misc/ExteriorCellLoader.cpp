@@ -28,7 +28,7 @@ namespace {
 // Struct_1402a1d90_taskMem: a record only this function uses, as far as it is known; src: SHAPE (used as CellLoaderTask by the code it comes from or goes to, field names from there)
 struct Struct_1402a1d90_taskMem {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
     unsigned long long unk10;           // 10
     char* loader;                        // 18
@@ -53,9 +53,9 @@ namespace {
 // Struct_1402a1d90_cellForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1d90_cellForm {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_14[0x2C];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_1402a1d90_cellForm) == 0x48, "Struct_1402a1d90_cellForm layout");
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_1402a1d90_cellForm) == 0x48, "Struct_1402a1d90_cellF
 namespace {
 // Struct_1402a1d90_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1d90_probe {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_1402a1d90_probe* next;  // 10  src: GUESS (medium)
 };
@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_1402a1d90_probe) == 0x18, "Struct_1402a1d90_probe la
 namespace {
 // Struct_1402a1d90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a1d90_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     long long cellForm;                    // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -332,7 +332,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
         Struct_1402a1d90_node* node = &((Struct_1402a1d90_node*)bucketArr)[(hashes[0] & ((u32)worldSpace->cellMap.capacity - 1))];  // src: GUESS (low)
         bool end = node->next == nullptr;  // src: GUESS (low)
         for (; !end; end = (char*)node == (char*)worldSpace->cellMap.sentinel) {
-            if ((u32)node->unk00 == cellKey) {
+            if ((u32)node->key == cellKey) {
                 cellForm = (Struct_1402a1d90_cellForm*)node->cellForm;
                 break;
             }
@@ -341,8 +341,8 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
     }
     BSReadWriteLock_UnlockForRead(CellMapLock);
     char resolved = 0;  // src: GUESS (medium) -- whether the form was handled directly
-    if (cellForm && (((u32)cellForm->unk10 & 8) || boot_tls5d8)) {
-        if (!(cellForm->unk40 & 1))
+    if (cellForm && (((u32)cellForm->formFlags & 8) || boot_tls5d8)) {
+        if (!(cellForm->cellFlags & 1))
             resolved = TES_IsCellQueued(g_tes, (long long)cellForm);  // src: GUESS (low)
         else
             resolved = sub_1401ab430(g_tes, (long long)cellForm);  // src: GUESS (low)
@@ -359,7 +359,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
             Struct_1402a1d90_probe* probe = &((Struct_1402a1d90_probe*)taskArr)[(hashes[1] & ((u32)this->queuedCellMap.capacity - 1))];  // src: GUESS (low)
             if (probe->next) {
                 for (;;) {
-                    if ((u32)probe->unk00 == cellKey) {
+                    if ((u32)probe->key == cellKey) {
                         found = true;
                         break;
                     }
@@ -375,7 +375,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
             CellLoaderTask* taskPtr = (CellLoaderTask*)taskMem;  // src: GUESS (low)
             if (taskMem) {
                 taskMem->unk00 = BSTask_vftable;
-                taskMem->unk08 = 0;
+                taskMem->refCount = 0;
                 taskMem->unk0C = 0;
                 taskMem->unk10 = 0;
                 _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);

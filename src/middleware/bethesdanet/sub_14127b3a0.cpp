@@ -11,7 +11,7 @@ namespace {
 // Struct_14127b3a0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b3a0_rbx {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127b3a0_rbx) == 0x18, "Struct_14127b3a0_rbx layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14127b3a0_DAT_1431e0138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127b3a0_DAT_1431e0138 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int platformKind;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127b3a0_DAT_1431e0138) == 0x14, "Struct_14127b3a0_DAT_1431e0138 layout");
 }
@@ -85,7 +85,7 @@ extern "C" char* sub_14127b3a0(Struct_14127b3a0_a1* self /* src: GUESS (medium) 
         self->unk80 = 1;
         Struct_14127b3a0_rbx* rbx = (Struct_14127b3a0_rbx*)&self->unk88;
         BSTArrayHeapAllocator_ctor((char*)rbx);
-        BSTArrayBase_ctor((char*)&rbx->unk10);
+        BSTArrayBase_ctor((char*)&rbx->count);
         alignas(8) unsigned char f1_ff[0x40];  // frame_fix: retail frame object v6 (f1), class 25
         typedef FuncImpl f1_ff_t;
         f1_ff_t& f1 = *reinterpret_cast<f1_ff_t*>(f1_ff + 0x0);
@@ -93,7 +93,7 @@ extern "C" char* sub_14127b3a0(Struct_14127b3a0_a1* self /* src: GUESS (medium) 
         f1.cap = (char*)self;
         *(void**)((char*)&f1 + 0x38) = &f1;  // frame_fix: std::function _Impl -> its own storage
         bnet_TitleStorage_Get((char*)self, 0x20, 0, 0, &f1);
-        if (((Struct_14127b3a0_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10 == 3) {
+        if (((Struct_14127b3a0_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->platformKind == 3) {
             alignas(8) unsigned char f2_ff[0x40];  // frame_fix: retail frame object v6 (f2), class 25
             typedef FuncImpl f2_ff_t;
             f2_ff_t& f2 = *reinterpret_cast<f2_ff_t*>(f2_ff + 0x0);

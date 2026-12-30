@@ -13,8 +13,8 @@ struct Struct_14120b260_startLoc_d_v {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x8];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float posY;                        // 1C  src: GUESS (medium)
+    float posZ;                        // 20  src: GUESS (medium)
 };
 }
 extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** way, long long unused, unsigned char* walker, long long* end);  // 14120c9e0
@@ -34,9 +34,9 @@ struct Struct_14120b260_startLoc_d {
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float posX;                        // 18  src: GUESS (medium)
+    float posY;                        // 1C  src: GUESS (medium)
+    float posZ;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120b260_startLoc_d) == 0x28, "Struct_14120b260_startLoc_d layout");
 }
@@ -61,9 +61,9 @@ struct Struct_14120b260_startPos {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0xE];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float posX;                        // 18  src: GUESS (medium)
+    float posY;                        // 1C  src: GUESS (medium)
+    float posZ;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120b260_startPos) == 0x24, "Struct_14120b260_startPos layout");
 }
@@ -77,7 +77,7 @@ struct Struct_14120b260_walker {
     unsigned char canSwim;                // 05
     unsigned char canWalk;                // 06
     unsigned char _pad_7[0x1];
-    void* unk08;                        // 08
+    void* rayCaster;                        // 08  src: GUESS (medium)
     float radius;                        // 10
     unsigned char _pad_14[0x4];
 };
@@ -114,17 +114,17 @@ extern "C" char sub_14120b260(Struct_14120b260_walker* walker /* src: GUESS (hig
 
     ((Struct_14120b260_startLoc_d*)startLoc.d)->unk00 = *(long long*)startPos;
     ((Struct_14120b260_startLoc_d*)startLoc.d)->unk08 = startPos->unk08;
-    ((Struct_14120b260_startLoc_d*)startLoc.d)->unk18 = startPos->unk18;
-    ((Struct_14120b260_startLoc_d_v*)startLoc.d)->unk1C = startPos->unk1C;
-    ((Struct_14120b260_startLoc_d_v*)startLoc.d)->unk20 = startPos->unk20;
+    ((Struct_14120b260_startLoc_d*)startLoc.d)->posX = startPos->posX;
+    ((Struct_14120b260_startLoc_d_v*)startLoc.d)->posY = startPos->posY;
+    ((Struct_14120b260_startLoc_d_v*)startLoc.d)->posZ = startPos->posZ;
     ((Struct_14120b260_startLoc_d_v*)startLoc.d)->unk10 = 0xFFFFFFFFu;
-    Struct_14120b260_obj* obj = (Struct_14120b260_obj*)walker->unk08;
+    Struct_14120b260_obj* obj = (Struct_14120b260_obj*)walker->rayCaster;
     if (!((unsigned char (*)(void*, void*, void*, void*, void*))(*(const IPathSmootherRayCast_vtbl**)obj)->CheckSegmentAgainstNavMesh)(obj, &startLoc, endPos, ctx, ctx2))
         return 0;
 
-    float startX = ((Struct_14120b260_startLoc_d*)startLoc.d)->unk18;  // src: GUESS (medium)
-    float startY = ((Struct_14120b260_startLoc_d_v*)startLoc.d)->unk1C;  // src: GUESS (medium)
-    float startZ = ((Struct_14120b260_startLoc_d_v*)startLoc.d)->unk20;  // src: GUESS (medium)
+    float startX = ((Struct_14120b260_startLoc_d*)startLoc.d)->posX;  // src: GUESS (medium)
+    float startY = ((Struct_14120b260_startLoc_d_v*)startLoc.d)->posY;  // src: GUESS (medium)
+    float startZ = ((Struct_14120b260_startLoc_d_v*)startLoc.d)->posZ;  // src: GUESS (medium)
     float dx = endPos[0] - startX;  // src: GUESS (medium)
     float dy = endPos[1] - startY;  // src: GUESS (medium)
     float dz = endPos[2] - startZ;  // src: GUESS (medium)

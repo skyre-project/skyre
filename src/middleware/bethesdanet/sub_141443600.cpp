@@ -17,7 +17,7 @@ namespace {
 // Struct_141443600_v4: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141443600_v4 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capacityEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x288];
 };
 static_assert(sizeof(Struct_141443600_v4) == 0x298, "Struct_141443600_v4 layout");
@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_141443600_v4) == 0x298, "Struct_141443600_v4 layout"
 namespace {
 // Struct_141443600_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141443600_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
+    unsigned char inlineCount[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineItems[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141443600_a1) == 0x38, "Struct_141443600_a1 layout");
 }
@@ -41,11 +41,11 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" void sub_141443600(Struct_141443600_a1* bnet) {
-    void* unk08 = bnet->unk08;
-    if (bnet->unk00 == unk08) {
+    void* unk08 = bnet->end;
+    if (bnet->begin == unk08) {
         size_t index = 0;
-        if (*(size_t*)&bnet->unk18) {
-            Struct_141443600_v4* unk30 = (Struct_141443600_v4*)&bnet->unk30;
+        if (*(size_t*)&bnet->inlineCount) {
+            Struct_141443600_v4* unk30 = (Struct_141443600_v4*)&bnet->inlineItems;
             do {
                 if (((char*)unk30)[0x280])
                     ((char*)unk30)[0x280] = 0;
@@ -58,25 +58,25 @@ extern "C" void sub_141443600(Struct_141443600_a1* bnet) {
                     }
                     *(void**)((char*)unk30 - 0x8) = 0;
                     *(void**)unk30 = 0;
-                    unk30->unk08 = 0;
+                    unk30->capacityEnd = 0;
                 }
                 ++index;
                 ++unk30;
-            } while (index < *(size_t*)&bnet->unk18);
+            } while (index < *(size_t*)&bnet->inlineCount);
         }
     } else {
-        bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(bnet, bnet->unk00, unk08);
-        bnet->unk08 = bnet->unk00;
+        bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(bnet, bnet->begin, unk08);
+        bnet->end = bnet->begin;
     }
-    *(size_t*)&bnet->unk18 = 0;
-    if (bnet->unk00) {
-        bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(bnet, bnet->unk00, bnet->unk08);
+    *(size_t*)&bnet->inlineCount = 0;
+    if (bnet->begin) {
+        bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(bnet, bnet->begin, bnet->end);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(bnet->unk00);
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(bnet->begin);
         }
-        bnet->unk00 = 0;
-        bnet->unk08 = 0;
-        bnet->unk10 = 0;
+        bnet->begin = 0;
+        bnet->end = 0;
+        bnet->capacityEnd = 0;
     }
 }

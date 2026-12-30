@@ -81,7 +81,7 @@ struct Struct_1404c9730_unk18 {
 namespace {
 // Struct_1404cb8f0_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404cb8f0_unk10_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char entryBytes[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -1206,7 +1206,7 @@ namespace {
 // Struct_1404cb8f0_n_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cb8f0_n_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb8f0_n_2) == 0x10, "Struct_1404cb8f0_n_2 layout");
 }
@@ -1214,8 +1214,8 @@ namespace {
 // Struct_1404cb8f0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404cb8f0_value {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char firstList[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404cb8f0_value) == 0x78, "Struct_1404cb8f0_value layout");
 }
@@ -1223,7 +1223,7 @@ namespace {
 // Struct_1404cb8f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cb8f0_self {
     unsigned char _pad_0[0x220];
-    unsigned int unk220;  // 220
+    unsigned int removalCount;  // 220  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb8f0_self) == 0x224, "Struct_1404cb8f0_self layout");
 }
@@ -1231,8 +1231,8 @@ namespace {
 // Struct_1404cb8f0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cb8f0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* entryValue;                        // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb8f0_cur) == 0x18, "Struct_1404cb8f0_cur layout");
 }
@@ -1240,7 +1240,7 @@ namespace {
 // Struct_1404cb8f0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cb8f0_n {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb8f0_n) == 0x18, "Struct_1404cb8f0_n layout");
 }
@@ -1249,9 +1249,9 @@ struct Opaque_1404cb8f0_nx;
 namespace {
 // Struct_1404cb8f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cb8f0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* obstacle;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb8f0_node) == 0x18, "Struct_1404cb8f0_node layout");
@@ -3014,7 +3014,7 @@ bool NavMeshObstacleManager::IsDoorInLists(void* key__p) {
 void NavMeshObstacleManager::QueueTasks() {
     SKD_FN(1404cb8f0);
     TaskPoolQueueState* self /* src: GUESS (high) */ = (TaskPoolQueueState*)this;
-    unsigned* elemCount = &((Struct_1404cb8f0_self*)self)->unk220;  // src: GUESS (high)
+    unsigned* elemCount = &((Struct_1404cb8f0_self*)self)->removalCount;  // src: GUESS (high)
     unsigned pendingIdx = 0;  // src: GUESS (medium)
     while (pendingIdx < *elemCount) {
         unsigned long long elemOff = 0x18ull * pendingIdx;  // src: GUESS (medium)
@@ -3026,11 +3026,11 @@ void NavMeshObstacleManager::QueueTasks() {
             Struct_1404cb8f0_node* node = &((Struct_1404cb8f0_node*)buckets)[((unsigned long long)(self->mapCapacity - 1) & hash)];  // src: GUESS (medium)
             bool atEnd = node->next == nullptr;  // src: GUESS (low)
             while (!atEnd) {
-                if (node->unk00 == hashKey) {
-                    Struct_1404cb8f0_value* value = (Struct_1404cb8f0_value*)node->unk08;  // src: GUESS (medium)
+                if (node->key == hashKey) {
+                    Struct_1404cb8f0_value* value = (Struct_1404cb8f0_value*)node->obstacle;  // src: GUESS (medium)
                     if (value) {
-                        FindOrAppendKeyIndex((char*)&value->unk70, (char*)self->pendingRemovals + elemOff);
-                        FindOrAppendKeyIndex((char*)&value->unk58, (char*)self->pendingRemovals + elemOff);
+                        FindOrAppendKeyIndex((char*)&value->secondList, (char*)self->pendingRemovals + elemOff);
+                        FindOrAppendKeyIndex((char*)&value->firstList, (char*)self->pendingRemovals + elemOff);
                         unsigned count = *elemCount;  // src: GUESS (medium)
                         unsigned left = count - pendingIdx - 1;  // src: GUESS (low)
                         unsigned move = left < 1u ? left : 1u;  // src: GUESS (low)
@@ -3059,7 +3059,7 @@ void NavMeshObstacleManager::QueueTasks() {
         do {
             if ((char*)cur >= lim)
                 break;
-            Opaque_1404cb8f0_nx* nx = (Opaque_1404cb8f0_nx*)cur->unk10;  // src: GUESS (low)
+            Opaque_1404cb8f0_nx* nx = (Opaque_1404cb8f0_nx*)cur->next;  // src: GUESS (low)
             if (nx)
                 seen = true;
             if (!nx)
@@ -3068,7 +3068,7 @@ void NavMeshObstacleManager::QueueTasks() {
     }
     while ((char*)cur != stop) {
         if (cur)
-            val = cur->unk08;
+            val = cur->entryValue;
         if (bBackgroundNavmeshUpdate_Pathfinding) {
             NavMeshObstacleManager_PushTask(self, val);
         } else {
@@ -3117,7 +3117,7 @@ void NavMeshObstacleManager::QueueTasks() {
         }
         do
             ++cur;
-        while ((char*)cur < lim && !cur->unk10);
+        while ((char*)cur < lim && !cur->next);
     }
 
     Struct_1404cb8f0_n* n = (Struct_1404cb8f0_n*)self->mapEntries;  // src: GUESS (medium)
@@ -3126,9 +3126,9 @@ void NavMeshObstacleManager::QueueTasks() {
         if (left) {
             do {
                 --left;
-                if (n->unk10) {
-                    ((void (*)(char* node, char* val))EmptyFunction_d4580)((char*)n, (char*)((Struct_1404cb8f0_n_2*)n)->unk08);
-                    n->unk10 = 0;
+                if (n->next) {
+                    ((void (*)(char* node, char* val))EmptyFunction_d4580)((char*)n, (char*)((Struct_1404cb8f0_n_2*)n)->entryValue);
+                    n->next = 0;
                 }
                 ++n;
             } while (left);

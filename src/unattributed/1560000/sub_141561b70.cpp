@@ -18,7 +18,7 @@ namespace {
 // Struct_141561b70_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141561b70_i {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561b70_i) == 0x10, "Struct_141561b70_i layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141561b70_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141561b70_v15 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561b70_v15) == 0x10, "Struct_141561b70_v15 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_141561b70_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141561b70_v16 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561b70_v16) == 0x10, "Struct_141561b70_v16 layout");
 }
@@ -52,9 +52,9 @@ struct Opaque_141561b70_a1;
 namespace {
 // Struct_141561b70_fr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141561b70_fr {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    Struct_141561b70_fr* unk08;         // 08
+    int key;                          // 00  src: GUESS (medium)
+    int mappedValue;                          // 04  src: GUESS (medium)
+    Struct_141561b70_fr* next;         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561b70_fr) == 0x10, "Struct_141561b70_fr layout");
 }
@@ -62,8 +62,8 @@ static_assert(sizeof(Struct_141561b70_fr) == 0x10, "Struct_141561b70_fr layout")
 namespace {
 // Struct_141561b70_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141561b70_v12 {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int key;                          // 00  src: GUESS (medium)
+    int mappedValue;                          // 04  src: GUESS (medium)
     Struct_141561b70_v12* next;        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561b70_v12) == 0x10, "Struct_141561b70_v12 layout");
@@ -99,11 +99,11 @@ top:
     }
     mask = (int)self->capacity - 1;
     mainEntry = (Struct_141561b70_fr*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, (unsigned)(hash & (unsigned)mask));
-    if (mainEntry->unk08) {
+    if (mainEntry->next) {
         unk08 = (Struct_141561b70_v12*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, (unsigned)(hash & (unsigned)((int)self->capacity - 1)));
         do {
-            if (unk08->unk00 == *copy) {
-                *out = unk08->unk04;
+            if (unk08->key == *copy) {
+                *out = unk08->mappedValue;
                 inserted = false;
                 return inserted;
             }
@@ -120,34 +120,34 @@ top:
             candidate = (Struct_141561b70_v15*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, (unsigned)(mask & (good - 1)));
             good = mask & (good - 1);
             self->good = good;
-            if (candidate->unk08)
+            if (candidate->next)
                 candidate = (Struct_141561b70_v15*)keyPtr;
             keyPtr = (int*)candidate;
         } while (!candidate);
         fr = (Struct_141561b70_fr*)keyPtr;
         self->free = free - 1;
-        homeEntry = (Struct_141561b70_v16*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, ((unsigned)mask & (unsigned int)mainEntry->unk00));
+        homeEntry = (Struct_141561b70_v16*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, ((unsigned)mask & (unsigned int)mainEntry->key));
         if ((char*)mainEntry == (char*)homeEntry) {
-            nextEntry = (char*)mainEntry->unk08;
-            fr->unk00 = *copy;
-            fr->unk04 = *value;
-            *(char**)&fr->unk08 = nextEntry;
-            mainEntry->unk08 = fr;
+            nextEntry = (char*)mainEntry->next;
+            fr->key = *copy;
+            fr->mappedValue = *value;
+            *(char**)&fr->next = nextEntry;
+            mainEntry->next = fr;
         } else {
-            for (i = (Struct_141561b70_i*)homeEntry->unk08; (char*)i != (char*)mainEntry; i = (Struct_141561b70_i*)i->unk08)
+            for (i = (Struct_141561b70_i*)homeEntry->next; (char*)i != (char*)mainEntry; i = (Struct_141561b70_i*)i->next)
                 homeEntry = (Struct_141561b70_v16*)i;
             _mm_storeu_si128((__m128i*)fr, _mm_loadu_si128((__m128i*)mainEntry));
-            homeEntry->unk08 = (char*)fr;
+            homeEntry->next = (char*)fr;
             sentinel = (char*)self->sentinel;
-            mainEntry->unk00 = *copy;
-            mainEntry->unk04 = *value;
-            *(char**)&mainEntry->unk08 = sentinel;
+            mainEntry->key = *copy;
+            mainEntry->mappedValue = *value;
+            *(char**)&mainEntry->next = sentinel;
         }
     } else {
         reloadedSentinel = (char*)self->sentinel;
-        mainEntry->unk00 = *copy;
-        mainEntry->unk04 = *value;
-        *(char**)&mainEntry->unk08 = reloadedSentinel;
+        mainEntry->key = *copy;
+        mainEntry->mappedValue = *value;
+        *(char**)&mainEntry->next = reloadedSentinel;
         --*(int*)&self->free;
     }
     inserted = true;

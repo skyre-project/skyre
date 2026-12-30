@@ -42,7 +42,7 @@ namespace {
 // Struct_1401db1d0_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401db1d0_v16 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char nextByte[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401db1d0_v16) == 0x8, "Struct_1401db1d0_v16 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1401db1d0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401db1d0_cursor {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char nextByte[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401db1d0_cursor) == 0x8, "Struct_1401db1d0_cursor layout");
 }
@@ -203,19 +203,19 @@ char BGSPerkRankArray::Load(TESFile* file /* src: GUESS (medium) */) {
                         bufSize = rec.v17;
                         bufOff = rec.v15;
                     }
-                    if ((unsigned long long)&cursor->unk01 <= (unsigned long long)(bufSize + bufOff)) {
+                    if ((unsigned long long)&cursor->nextByte <= (unsigned long long)(bufSize + bufOff)) {
                         *(char*)&((Struct_BGSPerkRankArray_perks_el*)this->perks)[index].unk08 = *(char*)cursor;
-                        cursor = (Struct_1401db1d0_cursor*)((Struct_1401db1d0_v16*)rec.v16)->unk01;
+                        cursor = (Struct_1401db1d0_cursor*)((Struct_1401db1d0_v16*)rec.v16)->nextByte;
                         bufSize = rec.v17;
                         bufOff = rec.v15;
                     }
                     unsigned long long end = bufSize + bufOff;  // src: GUESS (medium) buffer end
-                    if ((unsigned long long)&cursor->unk01 <= end)
-                        cursor = (Struct_1401db1d0_cursor*)&cursor->unk01;
-                    if ((unsigned long long)&cursor->unk01 <= end)
-                        cursor = (Struct_1401db1d0_cursor*)&cursor->unk01;
-                    if ((unsigned long long)&cursor->unk01 <= end)
-                        cursor = (Struct_1401db1d0_cursor*)&cursor->unk01;
+                    if ((unsigned long long)&cursor->nextByte <= end)
+                        cursor = (Struct_1401db1d0_cursor*)&cursor->nextByte;
+                    if ((unsigned long long)&cursor->nextByte <= end)
+                        cursor = (Struct_1401db1d0_cursor*)&cursor->nextByte;
+                    if ((unsigned long long)&cursor->nextByte <= end)
+                        cursor = (Struct_1401db1d0_cursor*)&cursor->nextByte;
                     rec.v16 = (unsigned int*)cursor;
                     TESFileChunkBuffer_dtor(&rec);
                     ++index;

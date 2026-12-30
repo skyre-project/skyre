@@ -18,7 +18,7 @@ static_assert(offsetof(Struct_14143e530_fixedString, data) == 0x10, "data");
 // the error as it is built and stored; src: SHAPE (unk<offset>)
 struct Struct_14143e530_errorInfo {
     unsigned int code;                     // 00  // src: GUESS (confidence: medium) (response +0x0C, passed first to slot 5)
-    unsigned int unk04;                    // 04
+    unsigned int errorCode;                    // 04  src: GUESS (medium)
     Struct_14143e530_fixedString message;  // 08  // src: GUESS (confidence: medium) (the decoded error message)
     Struct_14143e530_fixedString unk218;   // 218
 };
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14143e530_errorInfo) == 0x428, "Struct_14143e530_err
 struct Struct_14143e530_errorRecord {
     unsigned char _pad_0[0x98];
     unsigned int code;                     // 98
-    unsigned int unk9C;                    // 9C
+    unsigned int errorCode;                    // 9C  src: GUESS (medium)
     Struct_14143e530_fixedString message;  // A0
     Struct_14143e530_fixedString unk2B0;   // 2B0
 };
@@ -119,7 +119,7 @@ extern "C" void sub_14143e530(Struct_14143e530_self* self /* src: GUESS (high) *
 
     Struct_14143e530_errorInfo info;
     info.code = response->status;
-    info.unk04 = response->code;
+    info.errorCode = response->code;
     info.message.length = 0;
     info.message.data[0] = 0;
     FixedString_Append_8baf0(&info.message, message.data, message.length);
@@ -128,7 +128,7 @@ extern "C" void sub_14143e530(Struct_14143e530_self* self /* src: GUESS (high) *
 
     Struct_14143e530_errorRecord* record = self->unk23028;
     record->code = info.code;
-    record->unk9C = info.unk04;
+    record->errorCode = info.errorCode;
     record->message.length = 0;
     record->message.data[0] = 0;
     FixedString_Append_8baf0(&record->message, info.message.data, info.message.length);

@@ -16,8 +16,8 @@
 namespace {
 // Struct_140ff9f50_guardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff9f50_guardPtr {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff9f50_guardPtr) == 0x8, "Struct_140ff9f50_guardPtr layout");
 }
@@ -174,13 +174,13 @@ signed int BSLog::CycleLog() {
     if (guardPtr) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if (*(volatile int*)&guardPtr->unk00 == status) {
-            if (*(volatile int*)&guardPtr->unk04 == 1) {
-                guardPtr->unk00 = 0;
+        if (*(volatile int*)&guardPtr->owningThread == status) {
+            if (*(volatile int*)&guardPtr->lockCount == 1) {
+                guardPtr->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&guardPtr->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardPtr->unk04);
+                _InterlockedDecrement((volatile long*)&guardPtr->lockCount);
             }
         }
     }

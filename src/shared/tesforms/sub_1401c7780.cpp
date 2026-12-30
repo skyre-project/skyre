@@ -6,7 +6,7 @@ namespace {
 // Struct_1401c7780_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401c7780_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ struct Opaque_1401c7780_item;
 namespace {
 // Struct_1401c7780_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c7780_src {
-    void* unk00;  // 00
+    void* storedItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c7780_src) == 0x8, "Struct_1401c7780_src layout");
 }
@@ -30,8 +30,8 @@ struct MemoryManager;
 namespace {
 // Struct_1401c7780_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c7780_list {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* storedItem;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c7780_list) == 0x10, "Struct_1401c7780_list layout");
 }
@@ -40,29 +40,29 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401c7780(Struct_1401c7780_list* list /* src: GUESS (medium) */, Struct_1401c7780_src* src /* src: GUESS (medium) */, void* (*makeCopy)(void* /* src: GUESS (low) */, void* /* src: GUESS (low) */) /* src: GUESS (medium) */, Opaque_1401c7780_ctx* ctx /* src: GUESS (low) */) {
-    Opaque_1401c7780_item* item = (Opaque_1401c7780_item*)src->unk00;  // src: GUESS (medium)
+    Opaque_1401c7780_item* item = (Opaque_1401c7780_item*)src->storedItem;  // src: GUESS (medium)
     if (item) {
         // Advance to the last node of the list.
-        for (Struct_1401c7780_list* node = (Struct_1401c7780_list*)list->unk08; node; node = (Struct_1401c7780_list*)node->unk08)  // src: GUESS (medium)
+        for (Struct_1401c7780_list* node = (Struct_1401c7780_list*)list->next; node; node = (Struct_1401c7780_list*)node->next)  // src: GUESS (medium)
             list = node;
-        if (list->unk00) {
+        if (list->storedItem) {
             if (makeCopy) {
-                list->unk08 = makeCopy(item, ctx);
+                list->next = makeCopy(item, ctx);
             } else {
                 // Lazily initialise the allocator once before first use.
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 void** newNode = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                 if (newNode) {
-                    *newNode = src->unk00;
-                    ((Struct_1401c7780_unk00*)newNode)->unk08 = 0;
-                    list->unk08 = newNode;
+                    *newNode = src->storedItem;
+                    ((Struct_1401c7780_unk00*)newNode)->next = 0;
+                    list->next = newNode;
                 } else {
-                    list->unk08 = 0;
+                    list->next = 0;
                 }
             }
         } else {
-            list->unk00 = item;
+            list->storedItem = item;
         }
     }
 }

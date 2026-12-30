@@ -15,7 +15,7 @@ namespace {
 // Struct_140281350_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140281350_fullName {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140281350_fullName) == 0x10, "Struct_140281350_fullName layout");
 }
@@ -24,14 +24,14 @@ namespace {
 // Struct_140281350_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140281350_this {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectCONT)
     unsigned char _pad_1B[0x15];
-    void* unk30;  // 30
+    void* container;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    unsigned char fullName[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* modelSwap;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x30];
-    void* unk90;  // 90
+    void* weightForm;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
     void* unkA0;  // A0
     unsigned char _pad_A8[0x8];
@@ -39,8 +39,8 @@ struct Struct_140281350_this {
     unsigned char _pad_B8[0x1];
     unsigned char unkB9;  // B9
     unsigned char _pad_BA[0x6];
-    unsigned long long unkC0;           // C0
-    unsigned long long unkC8;           // C8
+    unsigned long long openSound;           // C0  src: GUESS (low) (field of TESObjectCONT)
+    unsigned long long closeSound;           // C8  src: GUESS (low) (field of TESObjectCONT)
 };
 static_assert(sizeof(Struct_140281350_this) == 0xD0, "Struct_140281350_this layout");
 }
@@ -49,22 +49,22 @@ namespace {
 // Struct_140282800_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140282800_this {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectDOOR)
     unsigned char _pad_1B[0x15];
-    void* unk30;  // 30
+    void* fullName;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* modelSwap;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x30];
-    void* unk78;  // 78
+    void* destructibleForm;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* openCloseForm;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
-    unsigned long long unk98;           // 98
-    unsigned long long unkA0;           // A0
-    unsigned long long unkA8;           // A8
-    unsigned char unkB0;                // B0
+    unsigned long long openSound;           // 98  src: GUESS (low) (field of TESObjectDOOR)
+    unsigned long long closeSound;           // A0  src: GUESS (low) (field of TESObjectDOOR)
+    unsigned long long loopSound;           // A8  src: GUESS (low) (field of TESObjectDOOR)
+    unsigned char flags;                // B0  src: GUESS (low) (field of TESObjectDOOR)
     unsigned char _pad_B1[0x7];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char randomTeleports[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectDOOR)
 };
 static_assert(sizeof(Struct_140282800_this) == 0xC0, "Struct_140282800_this layout");
 }
@@ -246,24 +246,24 @@ TESFullName* TESFullName::TESObjectCONT_140281350() {
     SKD_FN(140281350);
     try {
         TESBoundAnimObject_ctor((char*)this);
-        TESContainer_ctor((char*)&((Struct_140281350_this*)this)->unk30);
-        Struct_140281350_fullName* fullName = (Struct_140281350_fullName*)((Struct_140281350_this*)this)->unk48;  // src: GUESS (medium) TESFullName sub-object at +0x48
+        TESContainer_ctor((char*)&((Struct_140281350_this*)this)->container);
+        Struct_140281350_fullName* fullName = (Struct_140281350_fullName*)((Struct_140281350_this*)this)->fullName;  // src: GUESS (medium) TESFullName sub-object at +0x48
         fullName->unk00 = vtbl_1417e1430;
-        BGSLocalizedString_ctor(&fullName->unk08);
-        BGSModelMaterialSwap_ctor(&((Struct_140281350_this*)this)->unk58);
-        TESWeightForm_ctor((char*)&((Struct_140281350_this*)this)->unk90);
+        BGSLocalizedString_ctor(&fullName->fullName);
+        BGSModelMaterialSwap_ctor(&((Struct_140281350_this*)this)->modelSwap);
+        TESWeightForm_ctor((char*)&((Struct_140281350_this*)this)->weightForm);
         BGSDestructibleObjectForm_ctor((char*)&((Struct_140281350_this*)this)->unkA0);
         *(void**)this = vtbl_141817558;
-        ((Struct_140281350_this*)this)->unk30 = vtbl_1418177f8;
+        ((Struct_140281350_this*)this)->container = vtbl_1418177f8;
         fullName->unk00 = vtbl_141817820;
-        ((Struct_140281350_this*)this)->unk58 = vtbl_141817858;
-        ((Struct_140281350_this*)this)->unk90 = vtbl_141817898;
+        ((Struct_140281350_this*)this)->modelSwap = vtbl_141817858;
+        ((Struct_140281350_this*)this)->weightForm = vtbl_141817898;
         ((Struct_140281350_this*)this)->unkA0 = vtbl_1418178c0;
         ((Struct_140281350_this*)this)->unkB0 = vtbl_1418178e8;
-        ((Struct_140281350_this*)this)->unk1A = 0x1c;
+        ((Struct_140281350_this*)this)->formType = 0x1c;
         ((Struct_140281350_this*)this)->unkB9 = 0;
-        ((Struct_140281350_this*)this)->unkC0 = 0;
-        ((Struct_140281350_this*)this)->unkC8 = 0;
+        ((Struct_140281350_this*)this)->openSound = 0;
+        ((Struct_140281350_this*)this)->closeSound = 0;
         return this;
     } catch (...) {
         throw;
@@ -276,26 +276,26 @@ TESFullName* TESFullName::TESForm_140282800() {
     SKD_FN(140282800);
     // base ctor first, then sub-object at +0x30 gets its vtable before its member ctors run
     TESBoundAnimObject_ctor((char*)this);
-    PinGuard g((char*)&((Struct_140282800_this*)this)->unk30);
+    PinGuard g((char*)&((Struct_140282800_this*)this)->fullName);
     *(void**)g.p = TESFullName_vftable;
     BGSLocalizedString_ctor(g.p + 8);
-    BGSModelMaterialSwap_ctor(&((Struct_140282800_this*)this)->unk40);
-    ((char* (*)(char* a))BGSDestructibleObjectForm_ctor)((char*)&((Struct_140282800_this*)this)->unk78);
+    BGSModelMaterialSwap_ctor(&((Struct_140282800_this*)this)->modelSwap);
+    ((char* (*)(char* a))BGSDestructibleObjectForm_ctor)((char*)&((Struct_140282800_this*)this)->destructibleForm);
     // vtable installs for this and the embedded sub-objects
     (*(void**)this) = TESObjectDOOR_vftable;
-    ((Struct_140282800_this*)this)->unk30 = TESObjectDOOR_vftable_TESFullName;
-    ((Struct_140282800_this*)this)->unk40 = TESObjectDOOR_vftable_TESModelTextureSwap;
-    ((Struct_140282800_this*)this)->unk78 = TESObjectDOOR_vftable_BGSDestructibleObjectForm;
-    ((Struct_140282800_this*)this)->unk88 = TESObjectDOOR_vftable_BGSOpenCloseForm;
-    g.p = (char*)((Struct_140282800_this*)this)->unkB8;
+    ((Struct_140282800_this*)this)->fullName = TESObjectDOOR_vftable_TESFullName;
+    ((Struct_140282800_this*)this)->modelSwap = TESObjectDOOR_vftable_TESModelTextureSwap;
+    ((Struct_140282800_this*)this)->destructibleForm = TESObjectDOOR_vftable_BGSDestructibleObjectForm;
+    ((Struct_140282800_this*)this)->openCloseForm = TESObjectDOOR_vftable_BGSOpenCloseForm;
+    g.p = (char*)((Struct_140282800_this*)this)->randomTeleports;
     BSTArrayHeapAllocator_ctor(g.p);
     BSTArrayBase_ctor(g.p + 0x10);
     // plain field defaults
-    ((Struct_140282800_this*)this)->unk1A = 0x1D;
-    ((Struct_140282800_this*)this)->unk98 = 0;
-    ((Struct_140282800_this*)this)->unkA0 = 0;
-    ((Struct_140282800_this*)this)->unkA8 = 0;
-    ((Struct_140282800_this*)this)->unkB0 = 0;
+    ((Struct_140282800_this*)this)->formType = 0x1D;
+    ((Struct_140282800_this*)this)->openSound = 0;
+    ((Struct_140282800_this*)this)->closeSound = 0;
+    ((Struct_140282800_this*)this)->loopSound = 0;
+    ((Struct_140282800_this*)this)->flags = 0;
     return this;
 }
 

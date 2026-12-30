@@ -19,7 +19,7 @@ namespace {
 // Struct_140d477f0_sprite: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d477f0_sprite {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d477f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d477f0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d477f0_v10) == 0x14, "Struct_140d477f0_v10 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d477f0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d477f0_v13 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d477f0_v13) == 0x14, "Struct_140d477f0_v13 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d477f0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d477f0_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d477f0_v16) == 0x14, "Struct_140d477f0_v16 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140d477f0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d477f0_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d477f0_v7) == 0x14, "Struct_140d477f0_v7 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140d477f0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d477f0_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d477f0_v15) == 0x14, "Struct_140d477f0_v15 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140d477f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d477f0_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d477f0_v9) == 0x14, "Struct_140d477f0_v9 layout");
 }
@@ -81,9 +81,9 @@ namespace {
 // Struct_140d477f0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d477f0_v12 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* emptyStringNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4E0];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d477f0_v12) == 0x500, "Struct_140d477f0_v12 layout");
 }
@@ -138,26 +138,26 @@ extern "C" long long sub_140d477f0(GFxPlaceObject2* self, GFxSprite* sprite, uns
     GFxPlaceObject2_UnpackBase((char*)self, &c, version);
 
     if (c.v29 == 0) {
-        Struct_140d477f0_v12* globalContext = (Struct_140d477f0_v12*)((Struct_140d477f0_sprite*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->unkF0;
+        Struct_140d477f0_v12* globalContext = (Struct_140d477f0_v12*)((Struct_140d477f0_sprite*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->globalContext;
         Struct_140d477f0_v13* unk10;
         Struct_140d477f0_v15* curUnk10;
         Struct_140d477f0_v16* stringNode;
         unsigned cleanupFlags;
         if (!c.v28) {
-            unk10 = (Struct_140d477f0_v13*)globalContext->unk10;
+            unk10 = (Struct_140d477f0_v13*)globalContext->emptyStringNode;
             cleanupFlags = 1;
             curUnk10 = (Struct_140d477f0_v15*)unk10;
-            ++unk10->unk10;
+            ++unk10->refCount;
             stringNode = (Struct_140d477f0_v16*)f.v19;
         } else {
-            stringNode = (Struct_140d477f0_v16*)GASStringManager_CreateStringNode_09c80((char*)globalContext->unk4F8, c.v28);
+            stringNode = (Struct_140d477f0_v16*)GASStringManager_CreateStringNode_09c80((char*)globalContext->stringManager, c.v28);
             curUnk10 = (Struct_140d477f0_v15*)stringNode;
             cleanupFlags = 2;
-            ++stringNode->unk10;
+            ++stringNode->refCount;
             unk10 = (Struct_140d477f0_v13*)f.v19;
         }
         f.v19 = (long long)curUnk10;
-        ++curUnk10->unk10;
+        ++curUnk10->refCount;
         if (cleanupFlags & 2) {
             cleanupFlags &= ~2u;
             rel((char*)stringNode);
@@ -170,26 +170,26 @@ extern "C" long long sub_140d477f0(GFxPlaceObject2* self, GFxSprite* sprite, uns
     } else if (c.v29 == 1) {
         GFxSprite_MoveDisplayObject((char*)sprite, (unsigned long long)&c);
     } else if (c.v29 == 2) {
-        Struct_140d477f0_v12* secondContext = (Struct_140d477f0_v12*)((Struct_140d477f0_sprite*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->unkF0;
+        Struct_140d477f0_v12* secondContext = (Struct_140d477f0_v12*)((Struct_140d477f0_sprite*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->globalContext;
         Struct_140d477f0_v7* unk10;
         Struct_140d477f0_v9* curUnk10;
         Struct_140d477f0_v10* stringNode;
         unsigned secondCleanup;
         if (!c.v28) {
-            unk10 = (Struct_140d477f0_v7*)secondContext->unk10;
+            unk10 = (Struct_140d477f0_v7*)secondContext->emptyStringNode;
             secondCleanup = 4;
             curUnk10 = (Struct_140d477f0_v9*)unk10;
-            ++unk10->unk10;
+            ++unk10->refCount;
             stringNode = (Struct_140d477f0_v10*)f.v19;
         } else {
-            stringNode = (Struct_140d477f0_v10*)GASStringManager_CreateStringNode_09c80((char*)secondContext->unk4F8, c.v28);
+            stringNode = (Struct_140d477f0_v10*)GASStringManager_CreateStringNode_09c80((char*)secondContext->stringManager, c.v28);
             curUnk10 = (Struct_140d477f0_v9*)stringNode;
             secondCleanup = 8;
-            ++stringNode->unk10;
+            ++stringNode->refCount;
             unk10 = (Struct_140d477f0_v7*)f.v19;
         }
         f.v19 = (long long)curUnk10;
-        ++curUnk10->unk10;
+        ++curUnk10->refCount;
         if (secondCleanup & 8) {
             secondCleanup &= ~8u;
             rel((char*)stringNode);

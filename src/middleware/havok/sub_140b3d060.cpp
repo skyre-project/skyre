@@ -11,7 +11,7 @@ struct Struct_140b3d060_body {
     unsigned char _pad_0[0x24];
     unsigned char unk24;  // 24
     unsigned char _pad_25[0x4];
-    unsigned char unk29;  // 29  // src: GUESS (low) (byte offset from +0x24 back to the record start)
+    unsigned char ownerOffset;  // 29  // src: GUESS (low) (byte offset from +0x24 back to the record start); name src: GUESS (medium)
     unsigned char _pad_2A[0x6];
     int unk30;  // 30
     unsigned char _pad_34[0xC];
@@ -22,16 +22,16 @@ struct Struct_140b3d060_body {
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
     unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    int unk78;                          // 78
-    unsigned int unk7C;                 // 7C
+    unsigned long long elements;           // 70  src: GUESS (low)
+    int elementCount;                          // 78  src: GUESS (low)
+    unsigned int elementCapacity;                 // 7C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3d060_body) == 0x80, "Struct_140b3d060_body layout");
 static_assert(offsetof(Struct_140b3d060_body, unk24) == 0x24, "unk24 offset");
-static_assert(offsetof(Struct_140b3d060_body, unk29) == 0x29, "unk29 offset");
+static_assert(offsetof(Struct_140b3d060_body, ownerOffset) == 0x29, "unk29 offset");
 static_assert(offsetof(Struct_140b3d060_body, unk30) == 0x30, "unk30 offset");
 static_assert(offsetof(Struct_140b3d060_body, unk50) == 0x50, "unk50 offset");
-static_assert(offsetof(Struct_140b3d060_body, unk70) == 0x70, "unk70 offset");
+static_assert(offsetof(Struct_140b3d060_body, elements) == 0x70, "unk70 offset");
 }
 
 extern "C" void sub_140b3d060(Struct_140b3d060_body* self /* src: GUESS (high) */, int reset /* src: GUESS (high) */) {
@@ -45,9 +45,9 @@ extern "C" void sub_140b3d060(Struct_140b3d060_body* self /* src: GUESS (high) *
         self->unk40 = 0;
         const unsigned char selfLow = static_cast<unsigned char>(reinterpret_cast<uintptr_t>(self));
         const unsigned char fieldLow = static_cast<unsigned char>(reinterpret_cast<uintptr_t>(&self->unk24));
-        self->unk29 = selfLow - fieldLow;
+        self->ownerOffset = selfLow - fieldLow;
     }
-    self->unk70 = 0;
-    self->unk78 = 0;
-    self->unk7C = 0x80000000u;
+    self->elements = 0;
+    self->elementCount = 0;
+    self->elementCapacity = 0x80000000u;
 }

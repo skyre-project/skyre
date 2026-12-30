@@ -40,15 +40,15 @@ struct Opaque_1411b66b0_srcPtr;
 namespace {
 // Struct_1411b66b0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b66b0_out {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
+    void* navMesh;                        // 10  src: GUESS (low) (field of BSPathingLocation)
+    long long navMeshes;                    // 18  src: GUESS (low) (field of BSPathingLocation)
     void* ref;                        // 20  src: GUESS (medium)
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short triangle;               // 28  src: GUESS (low) (field of BSPathingLocation)
+    unsigned short flags;               // 2A  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411b66b0_out) == 0x30, "Struct_1411b66b0_out layout");
@@ -56,12 +56,12 @@ static_assert(sizeof(Struct_1411b66b0_out) == 0x30, "Struct_1411b66b0_out layout
 namespace {
 // Struct_1411b66b0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b66b0_src {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 10  src: GUESS (medium)
+    unsigned int y;                 // 14  src: GUESS (medium)
+    unsigned int z;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411b66b0_src) == 0x20, "Struct_1411b66b0_src layout");
@@ -71,7 +71,7 @@ namespace {
 // Struct_1411b6760_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6760_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b6760_newRef) == 0xC, "Struct_1411b6760_newRef layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_1411b6760_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6760_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b6760_oldRef) == 0x10, "Struct_1411b6760_oldRef layout");
@@ -90,15 +90,15 @@ struct Opaque_1411b6760_srcPtr;
 namespace {
 // Struct_1411b6760_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6760_dst {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* resolved;                        // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long navMeshes;           // 18  src: GUESS (low) (field of BSPathingLocation)
     void* ref;                        // 20  src: GUESS (medium)
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short triangle;               // 28  src: GUESS (low) (field of BSPathingLocation)
+    unsigned short flags;               // 2A  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411b6760_dst) == 0x30, "Struct_1411b6760_dst layout");
@@ -203,17 +203,17 @@ char* BSPathingLocation::ctor_b66b0(void* arLoc__p) {
     SKD_FN(1411b66b0);
     Struct_1411b66b0_out* out = (Struct_1411b66b0_out*)this;
     Struct_1411b66b0_src* arLoc /* name src: FO4_PDB */ = (Struct_1411b66b0_src*)arLoc__p;
-    out->unk00 = arLoc->unk10;
-    out->unk04 = arLoc->unk14;
-    out->unk08 = arLoc->unk18;
-    Opaque_1411b66b0_srcPtr* srcPtr = (Opaque_1411b66b0_srcPtr*)arLoc->unk00;  // src: GUESS (medium) (raw pointer read from src+0)
-    out->unk10 = (srcPtr != nullptr) ? BSNavmesh_QNavmeshInfo((BSNavmesh*)srcPtr) : nullptr;
-    out->unk18 = 0;
+    out->x = arLoc->x;
+    out->y = arLoc->y;
+    out->z = arLoc->z;
+    Opaque_1411b66b0_srcPtr* srcPtr = (Opaque_1411b66b0_srcPtr*)arLoc->navmesh;  // src: GUESS (medium) (raw pointer read from src+0)
+    out->navMesh = (srcPtr != nullptr) ? BSNavmesh_QNavmeshInfo((BSNavmesh*)srcPtr) : nullptr;
+    out->navMeshes = 0;
     out->ref = 0;
-    out->unk28 = arLoc->unk08;
-    out->unk2A = 1;
+    out->triangle = arLoc->triangleIndex;
+    out->flags = 1;
     _ReadWriteBarrier();
-    BSNavmeshInfo* rec = (BSNavmeshInfo*)out->unk10;  // src: GUESS (medium) (object returned by sub_1411deea0)
+    BSNavmeshInfo* rec = (BSNavmeshInfo*)out->navMesh;  // src: GUESS (medium) (object returned by sub_1411deea0)
     if (rec != nullptr) {
         Opaque_1411b66b0_newRef* newRef = (Opaque_1411b66b0_newRef*)rec->cell;  // src: GUESS (medium) (ref stored at +0x38)
         Opaque_1411b66b0_newRef* oldRef = (Opaque_1411b66b0_newRef*)out->ref;  // src: GUESS (medium) (ref currently held at out+0x20)
@@ -231,28 +231,28 @@ char* BSPathingLocation::ctor_b66b0(void* arLoc__p) {
 char* BSPathingLocation::ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB */) {
     SKD_FN(1411b6760);
     Struct_1411b6760_dst* dst /* src: GUESS (medium) */ = (Struct_1411b6760_dst*)this;
-    dst->unk00 = arLoc->unk18;
-    dst->unk04 = arLoc->unk1C;
-    dst->unk08 = arLoc->unk20;
+    dst->x = arLoc->unk18;
+    dst->y = arLoc->unk1C;
+    dst->z = arLoc->unk20;
     unsigned long long resolved = 0;  // src: GUESS (medium)
     Opaque_1411b6760_srcPtr* srcPtr = (Opaque_1411b6760_srcPtr*)arLoc->unk00;  // src: GUESS (medium)
     if (srcPtr)
         resolved = ((unsigned long long (*)(char* a))BSNavmesh_QNavmeshInfo)((char*)srcPtr);
     *(unsigned long long*)&dst->resolved = resolved;
-    dst->unk18 = 0;
+    dst->navMeshes = 0;
     dst->ref = 0;
-    dst->unk28 = arLoc->unk08;
+    dst->triangle = arLoc->unk08;
     BSNavmeshInfo* obj = (BSNavmeshInfo*)dst->resolved;  // src: GUESS (medium)
-    dst->unk2A = 1;
+    dst->flags = 1;
     if (obj) {
         // Swap the refcounted pointer at dst+0x20 with obj+0x38, adjusting refcounts.
         Struct_1411b6760_newRef* newRef = (Struct_1411b6760_newRef*)obj->cell;  // src: GUESS (medium)
         Struct_1411b6760_oldRef* oldRef = (Struct_1411b6760_oldRef*)dst->ref;  // src: GUESS (medium)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->unk08);
+                _InterlockedIncrement((volatile long*)&newRef->refCount);
             dst->ref = newRef;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }

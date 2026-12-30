@@ -6,9 +6,9 @@
 namespace {
 // Struct_14060aaf0_entry: a record only this function uses (one table entry: name, then the merged record at +0x10); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14060aaf0_entry {
-    char* unk00;  // 00  name
+    char* name;  // 00  name  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char contentID[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060aaf0_entry) == 0x18, "Struct_14060aaf0_entry layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_14060aaf0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060aaf0_table {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int entryCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14060aaf0_table) == 0x40, "Struct_14060aaf0_table layout");
@@ -28,9 +28,9 @@ namespace {
 // Struct_14060aaf0_path: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060aaf0_path {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* fileNames;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int nameCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14060aaf0_path) == 0x20, "Struct_14060aaf0_path layout");
@@ -76,11 +76,11 @@ extern "C" void sub_14060aaf0(Struct_14060aaf0_table* table /* src: GUESS (mediu
                               Struct_14060aaf0_src* src /* src: GUESS (medium) */,
                               Struct_14060aaf0_path* path /* src: GUESS (medium) */) {
     // path+0x18 is the entry count; path+8 holds the name list
-    if (path->unk18) {
-        for (unsigned i = 0; i < table->unk38; ++i) {
-            char* slashPos = crt_strchr_a97e0(*(const char**)path->unk08, 0x2f);  // src: GUESS (medium)
+    if (path->nameCount) {
+        for (unsigned i = 0; i < table->entryCount; ++i) {
+            char* slashPos = crt_strchr_a97e0(*(const char**)path->fileNames, 0x2f);  // src: GUESS (medium)
             u64 entryOffset = (u64)i * 8;  // src: GUESS (medium)
-            char* entryName = (*(Struct_14060aaf0_entry**)((char*)table->unk28 + entryOffset))->unk00;  // src: GUESS (medium)
+            char* entryName = (*(Struct_14060aaf0_entry**)((char*)table->entries + entryOffset))->name;  // src: GUESS (medium)
             s64 nameDelta = slashPos + 1 - entryName;  // src: GUESS (medium)
             unsigned rhsChar;  // src: GUESS (low)
             int diff;  // src: GUESS (low)
@@ -105,8 +105,8 @@ extern "C" void sub_14060aaf0(Struct_14060aaf0_table* table /* src: GUESS (mediu
                 r.n2 = 0;
                 const char* secondText = src->unk18 ? (const char*)src->unk18 : str_Empty_19;  // src: GUESS (medium)
                 BSString_Set_0d710(&r.s2, secondText, 0);
-                Struct_14060aaf0_entry* entry = *(Struct_14060aaf0_entry**)((char*)table->unk28 + entryOffset);  // src: GUESS (medium)
-                BSPlatform_ContentId_assign(entry->unk10, &r);
+                Struct_14060aaf0_entry* entry = *(Struct_14060aaf0_entry**)((char*)table->entries + entryOffset);  // src: GUESS (medium)
+                BSPlatform_ContentId_assign(entry->contentID, &r);
             }
         }
     }

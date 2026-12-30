@@ -12,23 +12,23 @@ namespace {
 // Struct_140d4f710_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4f710_a1 {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupMap;  // 2B4C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d4f710_levels_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d4f710_levels_el {
-    int unk00;  // 00
+    int level;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* movie;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d4f710_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4f710_a1_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char lastFocused[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140d4f710_a1_el) == 0x50, "Struct_140d4f710_a1_el layout");
@@ -38,9 +38,9 @@ namespace {
 // Struct_140d4f710_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4f710_cur {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4f710_cur) == 0x38, "Struct_140d4f710_cur layout");
 }
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_140d4f710_cur) == 0x38, "Struct_140d4f710_cur layout
 namespace {
 // Struct_140d4f710_proxy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4f710_proxy {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4f710_proxy) == 0x10, "Struct_140d4f710_proxy layout");
 }
@@ -63,18 +63,18 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140d4f710(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, GFxASCharacter* focusTarget /* src: GUESS (medium) */, GFxASCharacter* imeOwner /* src: GUESS (medium) */, unsigned controllerIdx /* src: GUESS (medium) */, unsigned fmt /* src: GUESS (medium) */) {
     char* newFocus = (char*)focusTarget;
     Struct_140d4f710_cur* cur = 0;
-    unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)movieRoot + controllerIdx))->unk2B4C + 0x7b;
-    char** slot = (char**)((char*)((Struct_140d4f710_a1_el*)movieRoot)[group].unk00);
+    unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)movieRoot + controllerIdx))->focusGroupMap + 0x7b;
+    char** slot = (char**)((char*)((Struct_140d4f710_a1_el*)movieRoot)[group].lastFocused);
     Struct_140d4f710_proxy* proxy = (Struct_140d4f710_proxy*)*slot;
     if (proxy) {
-        char* obj = (char*)proxy->unk08;
+        char* obj = (char*)proxy->character;
         if (obj) {
             cur = (Struct_140d4f710_cur*)obj;
-            cur->unk08 = cur->unk08 + 1;
-            cur->unk08 = cur->unk08 + 1;
+            cur->refCount = cur->refCount + 1;
+            cur->refCount = cur->refCount + 1;
             GRefCountNTSImpl_Release(cur);
         } else {
-            if (--proxy->unk00 == 0)
+            if (--proxy->refCount == 0)
                 ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, proxy);
             *slot = 0;
         }
@@ -89,7 +89,7 @@ extern "C" void sub_140d4f710(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                 same = true;
         }
         if (!same) {
-            if (!cur || !cur->unk30 ||
+            if (!cur || !cur->parent ||
                 ((bool (*)(void*, void*, unsigned, unsigned))((void**)cur->unk00)[0x1e0 / 8])(cur, newFocus, controllerIdx, fmt)) {
                 if (newFocus)
                     ((void (*)(void*, unsigned))(*(void***)newFocus)[0x1d8 / 8])(newFocus, controllerIdx);
@@ -100,8 +100,8 @@ extern "C" void sub_140d4f710(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                     unsigned i = 0;
                     unsigned long long idx = 0;
                     do {
-                        if (((Struct_140d4f710_levels_el*)levels)[idx].unk00 == 0) {
-                            level0 = ((Struct_140d4f710_levels_el*)levels)[idx].unk08;
+                        if (((Struct_140d4f710_levels_el*)levels)[idx].level == 0) {
+                            level0 = ((Struct_140d4f710_levels_el*)levels)[idx].movie;
                             break;
                         }
                         ++i;

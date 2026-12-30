@@ -104,18 +104,18 @@ namespace {
 // Struct_140b030b0_internalStateIn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b030b0_internalStateIn {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* childStates;                        // 10  src: GUESS (medium)
+    int childStateCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;                        // 20
-    int unk28;                          // 28
+    char* sortedChildren;                        // 20  src: GUESS (medium)
+    int sortedChildCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    int unk30;                          // 30
-    int unk34;                          // 34
-    unsigned short unk38;               // 38
-    unsigned short unk3A;               // 3A
-    unsigned char unk3C;                // 3C
-    unsigned char unk3D;                // 3D
+    int endIntervalWeight;                          // 30  src: GUESS (medium)
+    int activeChildCount;                          // 34  src: GUESS (medium)
+    unsigned short beginIntervalIndex;               // 38  src: GUESS (medium)
+    unsigned short endIntervalIndex;               // 3A  src: GUESS (medium)
+    unsigned char isSyncInitialized;                // 3C  src: GUESS (medium)
+    unsigned char isSubtractiveBlend;                // 3D  src: GUESS (medium)
     unsigned char _pad_3E[0x2];
 };
 static_assert(sizeof(Struct_140b030b0_internalStateIn) == 0x40, "Struct_140b030b0_internalStateIn layout");
@@ -705,18 +705,18 @@ __int64 hkbBlenderGenerator::getInternalState_02f20(char* internalStateOut /* na
 unsigned int hkbBlenderGenerator::setInternalState_030b0(char* internalStateIn /* name src: FO4_PDB */) {
     SKD_FN(140b030b0);
     int stateCapacity = this->childrenInternalStates.capacityAndFlags & 0x3FFFFFFF;
-    if (stateCapacity < ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk18) {
+    if (stateCapacity < ((Struct_140b030b0_internalStateIn*)internalStateIn)->childStateCount) {
         if (this->childrenInternalStates.capacityAndFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(this->childrenInternalStates.data, (unsigned)(2 * stateCapacity));
-        int requestedBytes = 2 * ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk18;
+        int requestedBytes = 2 * ((Struct_140b030b0_internalStateIn*)internalStateIn)->childStateCount;
         this->childrenInternalStates.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&requestedBytes);
         this->childrenInternalStates.capacityAndFlags = requestedBytes / 2;
     }
     unsigned short* data = (unsigned short*)this->childrenInternalStates.data;
-    long long unk18 = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk18;
+    long long unk18 = ((Struct_140b030b0_internalStateIn*)internalStateIn)->childStateCount;
     this->childrenInternalStates.size = (int)unk18;
     if ((int)unk18 > 0) {
-        ptrdiff_t stateOffset = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk10 - (char*)data;
+        ptrdiff_t stateOffset = ((Struct_140b030b0_internalStateIn*)internalStateIn)->childStates - (char*)data;
         do {
             *data = *(unsigned short*)((char*)data + stateOffset);
             ++data;
@@ -725,18 +725,18 @@ unsigned int hkbBlenderGenerator::setInternalState_030b0(char* internalStateIn /
     }
 
     int sortedCapacity = this->sortedChildren.capacityAndFlags & 0x3FFFFFFF;
-    if (sortedCapacity < ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk28) {
+    if (sortedCapacity < ((Struct_140b030b0_internalStateIn*)internalStateIn)->sortedChildCount) {
         if (this->sortedChildren.capacityAndFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(this->sortedChildren.data, (unsigned)(2 * sortedCapacity));
-        int requestedBytes = 2 * ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk28;
+        int requestedBytes = 2 * ((Struct_140b030b0_internalStateIn*)internalStateIn)->sortedChildCount;
         this->sortedChildren.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&requestedBytes);
         this->sortedChildren.capacityAndFlags = requestedBytes / 2;
     }
     unsigned short* dstCursor = (unsigned short*)this->sortedChildren.data;
-    long long unk28 = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk28;
+    long long unk28 = ((Struct_140b030b0_internalStateIn*)internalStateIn)->sortedChildCount;
     this->sortedChildren.size = (int)unk28;
     if ((int)unk28 > 0) {
-        ptrdiff_t sortedOffset = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk20 - (char*)dstCursor;
+        ptrdiff_t sortedOffset = ((Struct_140b030b0_internalStateIn*)internalStateIn)->sortedChildren - (char*)dstCursor;
         do {
             *dstCursor = *(unsigned short*)((char*)dstCursor + sortedOffset);
             ++dstCursor;
@@ -744,12 +744,12 @@ unsigned int hkbBlenderGenerator::setInternalState_030b0(char* internalStateIn /
         } while (unk28);
     }
 
-    *(int*)&this->endIntervalWeight = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk30;
-    this->numActiveChildren = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk34;
-    *(unsigned short*)&this->beginIntervalIndex = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk38;
-    *(unsigned short*)&this->endIntervalIndex = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk3A;
-    *(unsigned char*)&this->initSync = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk3C;
-    unsigned char result = ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk3D;
+    *(int*)&this->endIntervalWeight = ((Struct_140b030b0_internalStateIn*)internalStateIn)->endIntervalWeight;
+    this->numActiveChildren = ((Struct_140b030b0_internalStateIn*)internalStateIn)->activeChildCount;
+    *(unsigned short*)&this->beginIntervalIndex = ((Struct_140b030b0_internalStateIn*)internalStateIn)->beginIntervalIndex;
+    *(unsigned short*)&this->endIntervalIndex = ((Struct_140b030b0_internalStateIn*)internalStateIn)->endIntervalIndex;
+    *(unsigned char*)&this->initSync = ((Struct_140b030b0_internalStateIn*)internalStateIn)->isSyncInitialized;
+    unsigned char result = ((Struct_140b030b0_internalStateIn*)internalStateIn)->isSubtractiveBlend;
     *(unsigned char*)&this->doSubtractiveBlend = result;
     return (unsigned int)(unsigned char)(result);
 }

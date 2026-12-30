@@ -21,8 +21,8 @@ struct Opaque_14027eb80_firstResult;
 namespace {
 // Struct_14027eb80_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027eb80_head {
-    void* unk00;                        // 00
-    Struct_14027eb80_head* unk08;       // 08
+    void* model;                        // 00  src: GUESS (medium)
+    Struct_14027eb80_head* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027eb80_head) == 0x10, "Struct_14027eb80_head layout");
 }
@@ -112,7 +112,7 @@ void TESObjectARMO::BuildDefaultModelList(Struct_14027eb80* list /* src: GUESS (
                     } else {
                         head = nullptr;
                     }
-                    *(void**)&head->unk08 = list->unk08;
+                    *(void**)&head->next = list->unk08;
                     list->unk08 = head;
                 }
                 list->unk00 = firstResult;
@@ -135,7 +135,7 @@ void TESObjectARMO::BuildDefaultModelList(Struct_14027eb80* list /* src: GUESS (
                 } else {
                     head2 = nullptr;
                 }
-                *(void**)&head2->unk08 = list->unk08;
+                *(void**)&head2->next = list->unk08;
                 list->unk08 = head2;
             }
             list->unk00 = secondResult;

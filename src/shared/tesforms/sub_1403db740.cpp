@@ -13,7 +13,7 @@ namespace {
 // Struct_1403db740_dstArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403db740_dstArr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403db740_dstArr) == 0x14, "Struct_1403db740_dstArr layout");
 }
@@ -148,7 +148,7 @@ extern "C" char sub_1403db740(BArr* src /* src: GUESS (high) source array header
             void* vt;
             void* arr;
         } functor = {vtbl_1417e16e8, (char*)dstArr};
-        char result = BSTArrayBase_SetAllocSize(&dstArr->unk10, (void***)&functor, cap, srcCount, 0x20);
+        char result = BSTArrayBase_SetAllocSize(&dstArr->count, (void***)&functor, cap, srcCount, 0x20);
         if (!result)
             return result;
     }

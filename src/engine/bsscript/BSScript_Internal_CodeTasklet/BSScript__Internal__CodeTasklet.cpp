@@ -46,7 +46,7 @@ struct Struct_RefHold_p {
 namespace {
 // Struct_1414ce660_1414ce660_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414ce660_1414ce660_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char bitWord[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -54,14 +54,14 @@ namespace {
 // Struct_1414ce660_p2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_1414ce660_p2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nextWord;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1414ce660_p2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414ce660_p2_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char bitWord[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -83,7 +83,7 @@ namespace {
 // Struct_1414ce660_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ce660_topFrame {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int bitPosition;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ce660_topFrame) == 0x24, "Struct_1414ce660_topFrame layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_1414ce660_stack: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ce660_stack {
     unsigned char _pad_0[0x70];
-    unsigned long long unk70;  // 70
+    unsigned long long returnValue;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ce660_stack) == 0x78, "Struct_1414ce660_stack layout");
 }
@@ -151,10 +151,10 @@ static_assert(sizeof(Struct_1414d6330_stack) == 0x68, "Struct_1414d6330_stack la
 namespace {
 // Struct_1414ce660_v47: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ce660_v47 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ce660_v47) == 0x18, "Struct_1414ce660_v47 layout");
 }
@@ -196,8 +196,8 @@ struct Opaque_1414ce660_defVal;
 namespace {
 // Struct_1414ce660_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ce660_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long currentWord;           // 00  src: GUESS (medium)
+    unsigned long long nextWord;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ce660_p) == 0x10, "Struct_1414ce660_p layout");
 }
@@ -927,7 +927,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
         unsigned bitPosition = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - dataStart);
         Struct_1414ce5e0* ctx10 = (Struct_1414ce5e0*)this->stack;
         if (ctx10->unk6C == 1) {
-            ((Struct_1414ce660_topFrame*)this->topFrame)->unk20 = bitPosition;
+            ((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition = bitPosition;
             sub_1414b9dc0((char*)this->vm, (char*)this->stack);
             return;
         }
@@ -936,9 +936,9 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             uint64_t b = cursor.b;
             u64 nextBit = b + 6;
             Struct_1414ce660_p* p = (Struct_1414ce660_p*)cursor.p;
-            uint64_t sum = p->unk00 >> (uint8_t)b;
+            uint64_t sum = p->currentWord >> (uint8_t)b;
             if (nextBit > 0x40) {
-                sum += p->unk08 << (0x40 - (uint8_t)b);
+                sum += p->nextWord << (0x40 - (uint8_t)b);
             }
             unsigned opcode = (unsigned)sum & 0x3F;
             uint64_t bitInWord = nextBit & 0x3F;
@@ -1049,7 +1049,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 uint64_t* jumpWordPtr = (uint64_t*)cursor.p;
                 uint64_t jumpWord = jumpWordPtr[0] >> (uint8_t)bitInWord;
                 if (bitInWord + jumpBits > 0x40) {
-                    jumpWord += ((Struct_1414ce660_p2*)jumpWordPtr)->unk08 << (0x40 - (uint8_t)bitInWord);
+                    jumpWord += ((Struct_1414ce660_p2*)jumpWordPtr)->nextWord << (0x40 - (uint8_t)bitInWord);
                 }
                 int64_t jumpTargetBit = jumpWord & ((1ULL << (uint8_t)jumpBits) - 1);
                 OW jumpCursor;
@@ -1067,7 +1067,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 uint64_t* jumpWordPtr = (uint64_t*)cursor.p;
                 uint64_t branchRawWord = jumpWordPtr[0] >> (uint8_t)cursorBitOffset;
                 if (branchEndBit > 0x40) {
-                    branchRawWord += ((Struct_1414ce660_p2*)jumpWordPtr)->unk08 << (0x40 - (uint8_t)cursorBitOffset);
+                    branchRawWord += ((Struct_1414ce660_p2*)jumpWordPtr)->nextWord << (0x40 - (uint8_t)cursorBitOffset);
                 }
                 int64_t branchTargetBit = ((1ULL << (uint8_t)branchJumpBits) - 1) & branchRawWord;
                 cursor.b = branchEndBit & 0x3F;
@@ -1090,7 +1090,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 uint64_t* jumpWordPtr = (uint64_t*)cursor.p;
                 uint64_t loopRawWord = jumpWordPtr[0] >> (uint8_t)cursorBitOffset;
                 if (loopEndBit > 0x40) {
-                    loopRawWord += ((Struct_1414ce660_p2*)jumpWordPtr)->unk08 << (0x40 - (uint8_t)cursorBitOffset);
+                    loopRawWord += ((Struct_1414ce660_p2*)jumpWordPtr)->nextWord << (0x40 - (uint8_t)cursorBitOffset);
                 }
                 int64_t loopTargetBit = ((1ULL << (uint8_t)loopJumpBits) - 1) & loopRawWord;
                 cursor.b = loopEndBit & 0x3F;
@@ -1111,7 +1111,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             case 0x1D: {
                 shouldContinue = true;
                 unsigned returnBitPosition = (unsigned)(bitInWord - 6) + 8 * ((unsigned)nextWord - dataStart);
-                ((Struct_1414ce660_topFrame*)this->topFrame)->unk20 = returnBitPosition;
+                ((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition = returnBitPosition;
                 int callResult;
                 {
                     SmartPtr smartPtr((char*)this);
@@ -1141,7 +1141,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                     returnSource = (unsigned long long*)BSScript_GetNoneVariable();
                 }
                 shouldContinue = false;
-                BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->unk70, returnSource);
+                BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, returnSource);
                 Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
                 BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
                 if (stack->unk58 <= 1) {
@@ -1195,7 +1195,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 }
             }
             shouldContinue = false;
-            BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->unk70, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+            BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
             Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
             BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
             if (stack->unk58 <= 1) {
@@ -1212,7 +1212,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
         }
     }
 
-    ((Struct_1414ce660_topFrame*)this->topFrame)->unk20 = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - *(unsigned*)&this->instructionDataStart);
+    ((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition = (unsigned)cursor.b + 8 * ((unsigned)cursor.p - *(unsigned*)&this->instructionDataStart);
     this->resumeReason = 1;
     BSScript__Internal__VirtualMachine* vmInstance = this->vm;
     SpinLockGuard lockGuard((unsigned*)&vmInstance->funcQueueLock);
@@ -1220,10 +1220,10 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
     unsigned queueIndex;
     {
         IAllocatorFunctor_1414ce660 func(((char*)vmTasks));
-        queueIndex = BSTArrayBase_AddUninitialized((unsigned*)&vmTasks->unk10, &func, vmTasks->unk08, 8);
+        queueIndex = BSTArrayBase_AddUninitialized((unsigned*)&vmTasks->count, &func, vmTasks->capacity, 8);
     }
     if (queueIndex != 0xFFFFFFFF) {
-        ((char**)vmTasks->unk00)[queueIndex] = (char*)this;
+        ((char**)vmTasks->entries)[queueIndex] = (char*)this;
     }
 }
 
@@ -1467,7 +1467,7 @@ label9:
 label14:
     argVariant[0] = 0;
     argVariant[1] = 0;
-    BSScript_Variable_Assign((unsigned long long*)argVariant, (unsigned long long*)&((Struct_1414ce660_stack*)this->stack)->unk70);
+    BSScript_Variable_Assign((unsigned long long*)argVariant, (unsigned long long*)&((Struct_1414ce660_stack*)this->stack)->returnValue);
     BSScript_Internal_CodeTasklet_SetVariable_d45c0(this, (int*)opBuf, (unsigned long long*)argVariant, false, false, 0);
     BSScript_Variable_Cleanup((Variant_1414cfb10*)argVariant);
 label15:
@@ -1699,7 +1699,7 @@ void BSScript__Internal__CodeTasklet::InitFunctionState(void* out__p) {
                     *(unsigned char*)&this->localVarBitCount = refData->varBitCount;
                     *(unsigned char*)&this->memberVarBitCount = refData->memberVarBitCount;
                     this->instructionDataBitCount = refData->instructionDataBitCount;
-                    unsigned idx = *(unsigned*)&((Struct_1414ce660_topFrame*)this->topFrame)->unk20;  // src: GUESS (low)
+                    unsigned idx = *(unsigned*)&((Struct_1414ce660_topFrame*)this->topFrame)->bitPosition;  // src: GUESS (low)
                     OW_1414d6330 pair;  // src: GUESS (medium)
                     pair.lo = listPtr + 8 * (unsigned long long)(idx >> 6);
                     pair.hi = idx & 0x3F;

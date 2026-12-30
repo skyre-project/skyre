@@ -8,7 +8,7 @@ namespace {
 // Struct_140d3d630_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3d630_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d3d630_140d3d630_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140d3d630_140d3d630_el {
     unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    long long nextInChain;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d3d630_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3d630_e {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long nextInChain;                    // 10  src: GUESS (medium)
     long long homeSlot;                    // 18  src: GUESS (low)
     long long replacedRef;                    // 20  src: GUESS (low)
 };
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140d3d630_e) == 0x28, "Struct_140d3d630_e layout");
 namespace {
 // Struct_140d3d630_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3d630_h {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entryCount;                    // 00  src: GUESS (medium)
+    long long sizeMask;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d630_h) == 0x10, "Struct_140d3d630_h layout");
 }
@@ -46,7 +46,7 @@ struct Struct_140d3d630_v17 {
     unsigned char _pad_0[0x10];
     long long movedKey;                    // 10  src: GUESS (low)
     long long homeSlot;                    // 18  src: GUESS (medium)
-    long long unk20;                    // 20
+    long long key;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3d630_v17) == 0x28, "Struct_140d3d630_v17 layout");
 }
@@ -61,8 +61,8 @@ extern "C" __int64 sub_140d3d630(long long* self, __int64 heapOwner /* src: GUES
     Struct_140d3d630_h* h = (Struct_140d3d630_h*)*self;
     __int64 newCapacity;
     if (h) {
-        unsigned __int64 unk08 = h->unk08;
-        if ((unsigned __int64)(5 * h->unk00) <= (unsigned __int64)(4 * unk08 + 4))
+        unsigned __int64 unk08 = h->sizeMask;
+        if ((unsigned __int64)(5 * h->entryCount) <= (unsigned __int64)(4 * unk08 + 4))
             goto L6;
         newCapacity = 2 * unk08 + 2;
     } else {
@@ -70,14 +70,14 @@ extern "C" __int64 sub_140d3d630(long long* self, __int64 heapOwner /* src: GUES
     }
     GHashSet_GPtr_GRefCountImpl_SetRawCapacity(self, heapOwner, newCapacity, heapOwner);
 L6: {
-    unsigned __int64 homeSlot = *(__int64*)&((Struct_140d3d630_self*)(*self))->unk08 & hash;
+    unsigned __int64 homeSlot = *(__int64*)&((Struct_140d3d630_self*)(*self))->sizeMask & hash;
     ++*(__int64*)*self;
     char* d = (char*)*self;
-    __int64 movedKey = *(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot].unk10;
+    __int64 movedKey = *(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot].nextInChain;
     Struct_140d3d630_e* e = (Struct_140d3d630_e*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot];
     __int64 result;
     if (movedKey == -2) {
-        e->unk10 = -1;
+        e->nextInChain = -1;
         result = *state;
         if (result) {
             RefCountImpl_AddRef((void*)result);
@@ -88,11 +88,11 @@ L6: {
         unsigned __int64 unk10 = homeSlot;
         do {
             unk10 = ((__int64*)d)[1] & (__int64)(unk10 + 1);
-        } while (*(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[unk10].unk10 != -2);
+        } while (*(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[unk10].nextInChain != -2);
         Struct_140d3d630_v17* entry = (Struct_140d3d630_v17*)&((Struct_140d3d630_140d3d630_el*)d)[unk10];
         __int64 unk18 = e->homeSlot;
         if (unk18 == (__int64)homeSlot) {
-            sub_140d3d7f0(&entry->movedKey, &e->unk10, movedKey, heapOwner);
+            sub_140d3d7f0(&entry->movedKey, &e->nextInChain, movedKey, heapOwner);
             if (*state)
                 RefCountImpl_AddRef((void*)*state);
             __int64 unk20 = e->replacedRef;
@@ -100,7 +100,7 @@ L6: {
                 RefCountImpl_Release((void*)unk20);
             result = *state;
             e->replacedRef = *state;
-            e->unk10 = unk10;
+            e->nextInChain = unk10;
         } else {
             long long* previousLink = &((long long*)d)[(3 * unk18 + 2)];
             __int64 i = *previousLink;
@@ -115,7 +115,7 @@ L6: {
                 RefCountImpl_AddRef((void*)e->replacedRef);
                 unk20 = e->replacedRef;
             }
-            entry->unk20 = unk20;
+            entry->key = unk20;
             *previousLink = unk10;
             if (*state)
                 RefCountImpl_AddRef((void*)*state);
@@ -124,7 +124,7 @@ L6: {
                 RefCountImpl_Release((void*)replacedRef);
             result = *state;
             e->replacedRef = *state;
-            e->unk10 = -1;
+            e->nextInChain = -1;
         }
     }
     e->homeSlot = homeSlot;

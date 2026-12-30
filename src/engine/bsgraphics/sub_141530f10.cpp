@@ -20,7 +20,7 @@ struct Struct_ImageSpaceManager_BSImagespaceShaderISCompositeVolumetricLighting 
 namespace {
 // Struct_141530f10_g_BSVolumetricLightingEffect_Initialize_double_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141530f10_g_BSVolumetricLightingEffect_Initialize_double_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char dimensions[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_141530f10_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141530f10_ctx {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char isValid;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141530f10_ctx) == 0x11, "Struct_141530f10_ctx layout");
 }
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_141530f10_ctx) == 0x11, "Struct_141530f10_ctx layout
 namespace {
 // Struct_141530f10_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141530f10_rec {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long dimensions;           // 00  src: GUESS (medium)
+    unsigned int depth;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141530f10_rec) == 0x10, "Struct_141530f10_rec layout");
@@ -150,8 +150,8 @@ extern "C" void* sub_141530f10(Struct_141530e60* self /* src: GUESS (high) */, B
         if (iVolumetricLightingQuality_Display < 3)
             lvl = iVolumetricLightingQuality_Display;
         Struct_141530f10_rec* rec = (Struct_141530f10_rec*)&((Struct_141530f10_g_BSVolumetricLightingEffect_Initialize_double_el*)(&g_BSVolumetricLightingEffect_Initialize_double))[lvl];  // src: GUESS (medium)
-        self->unk30 = rec->unk00;
-        self->unk38 = rec->unk08;
+        self->unk30 = rec->dimensions;
+        self->unk38 = rec->depth;
         RegisterVolumetricLightingConstants(self);
         self->unk78 = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Repartition", 2, 0x29);
         self->unk80 = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Inverse Repartition", 2, 0x29);
@@ -168,7 +168,7 @@ extern "C" void* sub_141530f10(Struct_141530e60* self /* src: GUESS (high) */, B
             raymarch = m->Construct("ISVolumetricLightingRaymarchCS");
         self->unk58 = raymarch;
         crt_sprintf_s_18990(g_BSVolumetricLightingEffect_Initialize_data, 2, "%i", 3);
-        if (ctx && ((Struct_141530f10_ctx*)ctx)->unk10) {
+        if (ctx && ((Struct_141530f10_ctx*)ctx)->isValid) {
             BSComputeShader_LoadTechniquesFromStream(self->unk50, ctx);
             BSComputeShader_LoadTechniquesFromStream(self->unk58, ctx);
         }

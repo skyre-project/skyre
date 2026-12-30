@@ -136,7 +136,7 @@ static_assert(sizeof(Struct_1410a8810_d_2) == 0x38, "Struct_1410a8810_d_2 layout
 namespace {
 // Struct_1410a7210_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a7210_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char materialId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1410a7210_data_el) == 0x10, "Struct_1410a7210_data_el layout");
@@ -237,7 +237,7 @@ namespace {
 // Struct_1410a7210_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a7210_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a7210_data) == 0x18, "Struct_1410a7210_data layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_1410a7210_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a7210_data_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x2];           // 40  src: SHAPE (embedded object: address only)
     unsigned char unk42[0x6];           // 42  src: SHAPE (embedded object: address only)
@@ -869,7 +869,7 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
         char* base = (char*)this->namedMaterials.data;  // src: GUESS (low)
         const char* s = (const char*)(*(uintptr_t*)(base + 0x10LL * i + 8) & ~1ULL);  // src: GUESS (low)
         stream->SaveCString(s);
-        WriteBytes((char*)stream, ((Struct_1410a7210_data_el*)this->namedMaterials.data)[i].unk00, 4, 4);
+        WriteBytes((char*)stream, ((Struct_1410a7210_data_el*)this->namedMaterials.data)[i].materialId, 4, 4);
     }
 
     int countA8 = this->transforms.size;  // src: GUESS (low)
@@ -877,7 +877,7 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
     for (int j = 0; j < this->transforms.size; ++j) {  // src: GUESS (low)
         intptr_t off = 0x30LL * j;  // src: GUESS (low)
         WriteBytes((char*)stream, (char*)this->transforms.data + off, 0x10, 0x10);
-        WriteBytes((char*)stream, (char*)((Struct_1410a7210_data*)this->transforms.data)->unk10 + off, 0x10, 0x10);
+        WriteBytes((char*)stream, (char*)((Struct_1410a7210_data*)this->transforms.data)->rotation + off, 0x10, 0x10);
     }
 
     SaveHkVector4Array(stream, &this->bigVertices);
@@ -914,7 +914,7 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
         WriteBytes((char*)stream, (char*)this->convexPieces.data + off, 0x10, 0x10);
         WriteBytes((char*)stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk40 + off, 2, 2);
         WriteBytes((char*)stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk42 + off, 2, 2);
-        WriteCountedShortArray(stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk10 + off);
+        WriteCountedShortArray(stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->vertices + off);
 
         char* baseE0 = (char*)this->convexPieces.data;  // src: GUESS (low)
         int subCount = *(int*)(baseE0 + off + 0x28);  // src: GUESS (low)

@@ -18,7 +18,7 @@ namespace {
 // Struct_14025f830_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025f830_old {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14025f830_old) == 0x10, "Struct_14025f830_old layout");
@@ -28,12 +28,12 @@ namespace {
 // Struct_14025f830_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025f830_res {
     void* unk00;                        // 00
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk38;                        // 38
     unsigned char _pad_40[0x18];
-    unsigned int unk58;  // 58
+    unsigned int queuedCapacity;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x24];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char queuedCount[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14025f830_res) == 0x88, "Struct_14025f830_res layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14025f830_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025f830_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* modelPath;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025f830_entry) == 0x10, "Struct_14025f830_entry layout");
 }
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_14025f830_entry) == 0x10, "Struct_14025f830_entry la
 namespace {
 // Struct_14025f830_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025f830_node {
-    long long unk00;                    // 00
+    long long debrisData;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025f830_node) == 0x10, "Struct_14025f830_node layout");
@@ -428,7 +428,7 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
     Struct_14025f830_node* node = (Struct_14025f830_node*)&list->sourceFiles;  // src: GUESS (medium)
     if (node) {
         do {
-            Struct_14025f830_entry* entry = (Struct_14025f830_entry*)node->unk00;  // src: GUESS (medium)
+            Struct_14025f830_entry* entry = (Struct_14025f830_entry*)node->debrisData;  // src: GUESS (medium)
             if (entry) {
                 unsigned desc[4];  // src: GUESS (low)
                 desc[0] = 1;
@@ -444,8 +444,8 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                         ((void (*)(char*, unsigned, void*))BSQueuedResourceCollectionBase_ctor_c8380)(fresh, holder->unk18, holder->unk10);
                         res->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
                         res->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
-                        res->unk58 = 0x80000000u;
-                        BSTArrayBase_ctor((char*)&res->unk80);
+                        res->queuedCapacity = 0x80000000u;
+                        BSTArrayBase_ctor((char*)&res->queuedCount);
                         res->unk00 = TESModelDB_TESQueuedHandles_vftable;
                         res->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
                     } else {
@@ -454,16 +454,16 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                     Struct_14025f830_old* old = (Struct_14025f830_old*)holder->unk08;  // src: GUESS (medium)
                     if ((char*)res != (char*)old) {
                         if (res)
-                            _InterlockedIncrement((volatile long*)&res->unk08);
+                            _InterlockedIncrement((volatile long*)&res->refCount);
                         holder->unk08 = res;
                         if (old) {
                             // drop the previous reference; destroy when it was the last one
-                            if (_InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+                            if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                                 ((PolymorphicObject*)old)->DeletingDtor(1);
                         }
                     }
                 }
-                ret = (void**)BSModelDB_QueuedHandles_AddRequest(holder->unk08, entry->unk08, desc);  // src: GUESS (low)
+                ret = (void**)BSModelDB_QueuedHandles_AddRequest(holder->unk08, entry->modelPath, desc);  // src: GUESS (low)
             }
             node = (Struct_14025f830_node*)node->next;
         } while (node);

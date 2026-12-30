@@ -23,7 +23,7 @@ namespace {
 // Struct_14082b1e0_it_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082b1e0_it_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b1e0_it_2) == 0x10, "Struct_14082b1e0_it_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14082b1e0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082b1e0_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b1e0_data) == 0x18, "Struct_14082b1e0_data layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_14082b1e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082b1e0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b1e0_self) == 0x10, "Struct_14082b1e0_self layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_14082b1e0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082b1e0_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b1e0_it) == 0x18, "Struct_14082b1e0_it layout");
 }
@@ -59,12 +59,12 @@ namespace {
 // Struct_14082b1e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082b1e0_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    char* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int freeIndex;                 // 0C  src: GUESS (medium)
+    char* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b1e0_table) == 0x28, "Struct_14082b1e0_table layout");
 }
@@ -74,7 +74,7 @@ extern "C" void BSTScatterTable_Insert_2a650(char* table, void* key, void* value
 
 extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium) */, clib::BSTScatterTable* src /* src: GUESS (medium) */) {
     unsigned used = src->capacity - src->free;  // src: GUESS (high) (capacity minus free = used count)
-    Struct_14082b1e0_table* table = (Struct_14082b1e0_table*)&self->unk08;  // src: GUESS (high) (embedded BSTScatterTable at +8)
+    Struct_14082b1e0_table* table = (Struct_14082b1e0_table*)&self->table;  // src: GUESS (high) (embedded BSTScatterTable at +8)
     unsigned cap;  // src: GUESS (high) (power-of-two capacity)
     if (used) {
         cap = 1;
@@ -87,10 +87,10 @@ extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium
     } else {
         cap = 0;
     }
-    table->unk04 = cap;
-    table->unk08 = cap;
-    table->unk0C = cap;
-    table->unk10 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_14;
+    table->capacity = cap;
+    table->freeCount = cap;
+    table->freeIndex = cap;
+    table->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_14;
     Struct_14082b1e0_data* data;  // src: GUESS (medium) (entry array of the new table)
     if (used) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -99,11 +99,11 @@ extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium
     } else {
         data = 0;
     }
-    table->unk20 = (char*)data;
+    table->entries = (char*)data;
     if (used && data) {
-        unsigned n = table->unk04;  // src: GUESS (medium) (slot count to clear)
+        unsigned n = table->capacity;  // src: GUESS (medium) (slot count to clear)
         if (n) {
-            char** next = (char**)&data->unk10;  // src: GUESS (medium) (next link of each entry)
+            char** next = (char**)&data->next;  // src: GUESS (medium) (next link of each entry)
             do {
                 *next = 0;
                 next += 3;
@@ -117,15 +117,15 @@ extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium
     if (entries) {
         end = (char*)&((Struct_Holder_cap_el*)entries)[src->capacity];
         it = (Struct_14082b1e0_it*)entries;
-        while ((char*)it < end && !it->unk10)
+        while ((char*)it < end && !it->next)
             ++it;
         stop = end;
     }
     while ((char*)it != stop) {
-        BSTScatterTable_Insert_2a650((char*)table, it, ((Struct_14082b1e0_it_2*)it)->unk08);
+        BSTScatterTable_Insert_2a650((char*)table, it, ((Struct_14082b1e0_it_2*)it)->mappedValue);
         do
             ++it;
-        while ((char*)it < end && !it->unk10);
+        while ((char*)it < end && !it->next);
     }
     return (char*)self;  // src: GUESS (low)
 }

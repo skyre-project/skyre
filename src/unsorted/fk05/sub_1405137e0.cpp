@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1405137e0_a4) == 0x8, "Struct_1405137e0_a4 layout");
 namespace {
 // Struct_1405137e0_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405137e0_v32 {
-    void* unk00;  // 00
+    void* manager;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     short gridX;                        // 48  src: GUESS (low)
     short gridY;                        // 4A  src: GUESS (low)
@@ -47,8 +47,8 @@ struct Struct_1405137e0_a5 {
     void* unk00;                        // 00
     int unk08;                          // 08
     int unk0C;                          // 0C
-    unsigned char unk10[0x8];           // 10
-    char* unk18;                        // 18
+    unsigned char firstStream[0x8];           // 10  src: GUESS (low)
+    char* secondStream;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405137e0_a5) == 0x20, "Struct_1405137e0_a5 layout");
 }
@@ -291,8 +291,8 @@ extern "C" __int64 __fastcall sub_1405137e0(
             BinaryStreamGuard streamBuffer((long long*)&streamRef.p, 1, 0);
             Stream loadedStream;
 
-            BSResource_WaitForStreamReady((char**)&streamSlots->unk10, 1);
-            BSResource_WaitForStreamReady(&streamSlots->unk18, 1);
+            BSResource_WaitForStreamReady((char**)&streamSlots->firstStream, 1);
+            BSResource_WaitForStreamReady(&streamSlots->secondStream, 1);
             BSResource_WaitForStreamReady(&BGSTerrainChunk_NoiseTextureHandle, 1);
 
             if (BSStream_Load((char*)&loadedStream, resourcePath, (void**)streamBuffer.buf)) {
@@ -302,7 +302,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
                 Struct_1405137e0_v32* chunkInfo = obj->f0;
                 int gridY = chunkInfo->gridY;
                 int gridX = chunkInfo->gridX;
-                ((BGSTerrainManager*)chunkInfo->unk00)->SetNeedsImmediateUpdate(&gridX, &gridY);
+                ((BGSTerrainManager*)chunkInfo->manager)->SetNeedsImmediateUpdate(&gridX, &gridY);
             }
         }
 

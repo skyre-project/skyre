@@ -45,8 +45,8 @@ struct Struct_1403f9650_data {
     unsigned char _pad_0[0xD3];
     unsigned char unkD3;  // D3
     unsigned char _pad_D4[0xC];
-    float unkE0;                        // E0
-    float unkE4;                        // E4
+    float minLimit;                        // E0  src: GUESS (medium)
+    float maxLimit;                        // E4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f9650_data) == 0xE8, "Struct_1403f9650_data layout");
 }
@@ -182,7 +182,7 @@ namespace {
 // Struct_1403f9650_bodyData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f9650_bodyData {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f9650_bodyData) == 0x18, "Struct_1403f9650_bodyData layout");
 }
@@ -445,9 +445,9 @@ void bhkCollisionObject::ConstrainCartToHorse(bhkCollisionObject* ownerB /* src:
     }
     ((Struct_1403f9650_data*)cinfo.data)->unkD3 = 0;
     if (cinfo.data) {
-        ((Struct_1403f9650_data*)cinfo.data)->unkE4 = fCartLimitMax_Cart;
+        ((Struct_1403f9650_data*)cinfo.data)->maxLimit = fCartLimitMax_Cart;
         if (cinfo.data)
-            ((Struct_1403f9650_data*)cinfo.data)->unkE0 = fCartLimitMin_Cart;
+            ((Struct_1403f9650_data*)cinfo.data)->minLimit = fCartLimitMin_Cart;
     }
 
     BhkPrismaticConstraint* constraint = new BhkPrismaticConstraint(&cinfo.data);
@@ -461,7 +461,7 @@ void bhkCollisionObject::ConstrainCartToHorse(bhkCollisionObject* ownerB /* src:
     // only wire up when body A has valid body data
     if (targetRef) {
         Struct_1403f9650_bodyData* bodyData = (Struct_1403f9650_bodyData*)nodeA->unk10;  // src: GUESS (low)
-        if (bodyData && bodyData->unk10) {
+        if (bodyData && bodyData->world) {
             if (nodeB)
                 ((bhkRigidBody*)nodeB)->MoveToWorld(targetRef);
             bhkRigidBody_AddActConToWorld(nodeA, targetRef);

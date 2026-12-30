@@ -25,7 +25,7 @@ namespace {
 // Struct_140961a90_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_140961a90_DAT_14219e5c0) == 0x164, "Struct_140961a90_DAT_14219e5c0 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140961a90_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140961a90_DAT_1431a5690) == 0x124, "Struct_140961a90_DAT_1431a5690 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140961a90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_p {
     unsigned char _pad_0[0x40];
-    Struct_140961a90_ext* unk40;  // 40
+    Struct_140961a90_ext* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140961a90_p) == 0x48, "Struct_140961a90_p layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140961a90_ext: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_ext {
     unsigned char _pad_0[0xE0];
-    char unkE0;  // E0
+    char blocksMenus;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140961a90_ext) == 0xE1, "Struct_140961a90_ext layout");
 }
@@ -64,12 +64,12 @@ namespace {
 // Struct_140961a90_map: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_map {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* journalEvent;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x220];
-    void* unk288;                       // 288
-    void* unk290;                       // 290
-    void* unk298;                       // 298
-    void* unk2A0;                       // 2A0
+    void* inventoryEvent;                       // 288  src: GUESS (medium)
+    void* magicEvent;                       // 290  src: GUESS (medium)
+    void* statsEvent;                       // 298  src: GUESS (medium)
+    void* mapEvent;                       // 2A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140961a90_map) == 0x2A8, "Struct_140961a90_map layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140961a90_event: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_event {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char handledState[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140961a90_event) == 0x30, "Struct_140961a90_event layout");
 }
@@ -303,12 +303,12 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
     SKD_FN(140961a90);
     unsigned char handled = 0;  // src: GUESS (high) ; written back to the event at +0x28
     if (!UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->faderMenu) || UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->statsMenu)) {
-        int menuCount = ((Struct_140961a90_DAT_14219e5c0*)UI_pInstance)->unk160;  // src: GUESS (medium)
+        int menuCount = ((Struct_140961a90_DAT_14219e5c0*)UI_pInstance)->numPausesGame;  // src: GUESS (medium)
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         bool sitting = (((player->actorState1.lifeState & 0x1E00000) - 0x200000) & 0xFFDFFFFF) == 0;  // src: GUESS (low) ; furniture state bits
         bool allowed;  // src: GUESS (medium) ; player controls flags check
         if (*(char*)&this->canOpenMenus && !*(char*)&g_pMenuControls->beastForm &&
-            (((Struct_140961a90_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x908) == 0x908)
+            (((Struct_140961a90_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x908) == 0x908)
             allowed = true;
         else
             allowed = false;
@@ -318,7 +318,7 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &ref.p);
         bool blocked;  // src: GUESS (medium) ; ref veto flag at ext + 0xe0
         Struct_140961a90_ext* ext;  // src: GUESS (low)
-        if (ref.p && (ext = ((Struct_140961a90_p*)ref.p)->unk40) != 0 && ext->unkE0)
+        if (ref.p && (ext = ((Struct_140961a90_p*)ref.p)->baseObject) != 0 && ext->blocksMenus)
             blocked = true;
         else
             blocked = false;
@@ -327,17 +327,17 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
         if (!menuCount) {
             if (!sitting && !blocked && allowed) {
                 Struct_140961a90_map* map = (Struct_140961a90_map*)g_pUserEvents;  // src: GUESS (medium) ; ControlMap
-                if (EventName(event) == map->unk288) {
+                if (EventName(event) == map->inventoryEvent) {
                     menu = &g_pInterfaceStrings->inventoryMenu;
                     goto open;
                 }
                 map = (Struct_140961a90_map*)g_pUserEvents;
-                if (EventName(event) == map->unk290) {
+                if (EventName(event) == map->magicEvent) {
                     menu = &g_pInterfaceStrings->magicMenu;
                     goto open;
                 }
                 map = (Struct_140961a90_map*)g_pUserEvents;
-                if (EventName(event) == map->unk298) {
+                if (EventName(event) == map->statsEvent) {
                     ShowFaderMenu(1, 1, kFloat_1_copy10, 1, 0.0f);
                     menu = &g_pInterfaceStrings->statsMenu;
                     goto open;
@@ -345,7 +345,7 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
             }
             if (!menuCount && !sitting && !blocked && allowed) {
                 Struct_140961a90_map* map = (Struct_140961a90_map*)g_pUserEvents;
-                if (EventName(event) == map->unk2A0) {
+                if (EventName(event) == map->mapEvent) {
                     menu = &g_pInterfaceStrings->mapMenu;
                     goto open;
                 }
@@ -353,10 +353,10 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
         }
         {
             Struct_140961a90_map* map = (Struct_140961a90_map*)g_pUserEvents;
-            if (EventName(event) == map->unk60 && !UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->console) &&
+            if (EventName(event) == map->journalEvent && !UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->console) &&
                 !UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->mainMenu) &&
                 !UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->sleepWaitMenu)) {
-                Menu_SendUserEvent(((Struct_140961a90_event*)event)->unk28, 1);
+                Menu_SendUserEvent(((Struct_140961a90_event*)event)->handledState, 1);
                 JournalMenu_ToggleOpenJournal(0);
                 handled = 1;
             }
@@ -368,8 +368,8 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
     done:;
     }
     Struct_140961a90_map* map = (Struct_140961a90_map*)g_pUserEvents;  // src: GUESS (medium) ; ControlMap
-    if (EventName(event) != map->unk60)
-        Menu_SendUserEvent(((Struct_140961a90_event*)event)->unk28, handled);
+    if (EventName(event) != map->journalEvent)
+        Menu_SendUserEvent(((Struct_140961a90_event*)event)->handledState, handled);
     return handled;
 }
 

@@ -79,12 +79,12 @@ namespace {
 // Struct_14025d220_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025d220_obj {
     void* unk00;                        // 00
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSArtObjectCloneTask)
     void* unk38;                        // 38
     unsigned char _pad_40[0x18];
-    unsigned int unk58;  // 58
+    unsigned int entryCapacity;  // 58  src: GUESS (low) (field of BGSArtObjectCloneTask)
     unsigned char _pad_5C[0x14];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char queuedCount[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long apArtObject;                    // 78  src: GUESS (low)
     long long unk80;                    // 80
     unsigned int unk88;                 // 88
@@ -95,7 +95,7 @@ static_assert(sizeof(Struct_14025d220_obj) == 0x90, "Struct_14025d220_obj layout
 namespace {
 // Struct_14025d220_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025d220_slot {
-    void* unk00;  // 00
+    void* cloneTask;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025d220_slot) == 0x8, "Struct_14025d220_slot layout");
 }
@@ -237,8 +237,8 @@ void BGSArtObjectCloneTask::Create(BGSArtObject* apArtObject /* name src: FO4_PD
         alloc->Construct_140fc8380(1, 0);  // retail r8 = 0 (src: GUESS (low))
         obj->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_vftable;
         obj->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_vftable_BSResource_IEntryDB_PostFlushNotify;
-        obj->unk58 = 0x80000000u;
-        BSTArrayBase_ctor((char*)&obj->unk70);
+        obj->entryCapacity = 0x80000000u;
+        BSTArrayBase_ctor((char*)&obj->queuedCount);
         obj->unk00 = BGSArtObjectCloneTask_vftable;
         obj->unk38 = BGSArtObjectCloneTask_vftable_BSResource_IEntryDB_PostFlushNotify;
         obj->apArtObject = (long long)apArtObject;
@@ -247,14 +247,14 @@ void BGSArtObjectCloneTask::Create(BGSArtObject* apArtObject /* name src: FO4_PD
     } else {
         obj = 0;
     }
-    char* old = (char*)arspCloneTask->unk00;  // src: GUESS (medium)
+    char* old = (char*)arspCloneTask->cloneTask;  // src: GUESS (medium)
     if (old != (char*)obj) {
         if (obj)
-            _InterlockedIncrement((volatile long*)&obj->unk08);
-        arspCloneTask->unk00 = obj;
+            _InterlockedIncrement((volatile long*)&obj->refCount);
+        arspCloneTask->cloneTask = obj;
         // release previous holder; last reference runs its destructor
         if (old && _InterlockedExchangeAdd((volatile long*)&((BGSArtObject*)old)->sourceFiles.array, -1) == 1)
             (*(BGSArtObject_vtbl**)old)->__vecDelDtor((BGSArtObject*)old, 1);
     }
-    QueuedFile_QueueMe((char*)arspCloneTask->unk00);
+    QueuedFile_QueueMe((char*)arspCloneTask->cloneTask);
 }

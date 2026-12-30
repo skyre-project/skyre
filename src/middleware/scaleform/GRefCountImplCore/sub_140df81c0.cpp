@@ -8,7 +8,7 @@ namespace {
 // Struct_140df81c0_unk128: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df81c0_unk128 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df81c0_unk128) == 0x20, "Struct_140df81c0_unk128 layout");
 }
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140df81c0_unk128) == 0x20, "Struct_140df81c0_unk128 
 namespace {
 // Struct_140df81c0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df81c0_a4 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* resourceInterface;                        // 00  src: GUESS (medium)
+    void* resourceHandle;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df81c0_a4) == 0x10, "Struct_140df81c0_a4 layout");
 }
@@ -25,11 +25,11 @@ static_assert(sizeof(Struct_140df81c0_a4) == 0x10, "Struct_140df81c0_a4 layout")
 namespace {
 // Struct_140df81c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df81c0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* resourceInterface;                        // 00  src: GUESS (medium)
+    void* resourceHandle;                        // 08  src: GUESS (medium)
+    unsigned int resourceId;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140df81c0_node) == 0x28, "Struct_140df81c0_node layout");
@@ -49,20 +49,20 @@ extern "C" void* sub_140df81c0(GFxLoadProcess* self, unsigned int* entry /* src:
         *(void**)&s->TagMemAllocator = &node->unk20;
         s->TagMemAllocator_BytesLeft = rem - 0x20;
     }
-    node->unk00 = 0;
-    node->unk08 = 0;
-    node->unk18 = 0;
-    if (resData->unk00)
-        (*(void (**)(void*, void*))(*(char**)resData->unk00 + 0x8))(resData->unk00, resData->unk08);
-    if (node->unk00)
-        (*(void (**)(void*, void*))(*(char**)node->unk00 + 0x10))(node->unk00, node->unk08);
-    node->unk00 = resData->unk00;
-    node->unk08 = resData->unk08;
-    node->unk10 = entry[2];
+    node->resourceInterface = 0;
+    node->resourceHandle = 0;
+    node->next = 0;
+    if (resData->resourceInterface)
+        (*(void (**)(void*, void*))(*(char**)resData->resourceInterface + 0x8))(resData->resourceInterface, resData->resourceHandle);
+    if (node->resourceInterface)
+        (*(void (**)(void*, void*))(*(char**)node->resourceInterface + 0x10))(node->resourceInterface, node->resourceHandle);
+    node->resourceInterface = resData->resourceInterface;
+    node->resourceHandle = resData->resourceHandle;
+    node->resourceId = entry[2];
     if (!self->pResourceData)
         *(void**)&self->pResourceData = node;
     if ((void*)s->BindData_pResourceNodes) {
-        ((Struct_140df81c0_unk128*)(void*)s->BindData_pResourceNodesLast)->unk18 = node;
+        ((Struct_140df81c0_unk128*)(void*)s->BindData_pResourceNodesLast)->next = node;
     } else {
         *(void**)&s->BindData_pResourceNodes = node;
     }

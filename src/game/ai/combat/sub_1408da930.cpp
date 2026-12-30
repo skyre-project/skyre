@@ -11,7 +11,7 @@ namespace {
 // Struct_1408da930_newArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408da930_newArr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408da930_newArr) == 0x10, "Struct_1408da930_newArr layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_1408da930_oldArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408da930_oldArr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408da930_oldArr) == 0x10, "Struct_1408da930_oldArr layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_1408da930_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408da930_result {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408da930_result) == 0x10, "Struct_1408da930_result layout");
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_1408da930_result) == 0x10, "Struct_1408da930_result 
 namespace {
 // Struct_1408da930_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408da930_dst {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* loadedRef;                        // 00  src: GUESS (low)
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int entryCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -70,32 +70,32 @@ extern "C" void sub_1408da930(Struct_1408da930_dst* dst /* src: GUESS (medium) (
     (*(void (**)(void*, void**))(*(char**)&guard + 0x68))(&guard, (void**)&result);
     Struct_1408da930_newArr* newArr = (Struct_1408da930_newArr*)result;  // src: GUESS (medium) (refcounted array from vfunc result)
     if (newArr)
-        _InterlockedIncrement((volatile long*)&newArr->unk08);
-    Struct_1408da930_oldArr* oldArr = (Struct_1408da930_oldArr*)dst->unk00;  // src: GUESS (medium) (previously held array)
+        _InterlockedIncrement((volatile long*)&newArr->refCount);
+    Struct_1408da930_oldArr* oldArr = (Struct_1408da930_oldArr*)dst->loadedRef;  // src: GUESS (medium) (previously held array)
     if ((char*)newArr != (char*)oldArr) {
         if (newArr)
-            _InterlockedIncrement((volatile long*)&newArr->unk08);
-        dst->unk00 = newArr;
+            _InterlockedIncrement((volatile long*)&newArr->refCount);
+        dst->loadedRef = newArr;
         // Release the previous array when this was its last reference.
-        if (oldArr && _InterlockedExchangeAdd((volatile long*)&oldArr->unk08, -1) == 1)
+        if (oldArr && _InterlockedExchangeAdd((volatile long*)&oldArr->refCount, -1) == 1)
             ((PolymorphicObject*)oldArr)->DeletingDtor(1);
     }
-    if (newArr && _InterlockedExchangeAdd((volatile long*)&newArr->unk08, -1) == 1)
+    if (newArr && _InterlockedExchangeAdd((volatile long*)&newArr->refCount, -1) == 1)
         ((PolymorphicObject*)newArr)->DeletingDtor(1);
-    if (result && _InterlockedExchangeAdd((volatile long*)&result->unk08, -1) == 1)
+    if (result && _InterlockedExchangeAdd((volatile long*)&result->refCount, -1) == 1)
         ((PolymorphicObject*)result)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(guard.v);
     unsigned count = src->ReadVarCount();  // src: GUESS (medium) (entry count of the source)
     // Grow the array only when the count changed and exceeds the current capacity.
-    if (count && count != dst->count && count > dst->unk10 &&
-        (dst->unk10
-             ? BSTArrayHeapAllocator_Reallocate(&dst->unk08, count, dst->count, 0, 0, 4)
-             : BSTArrayHeapAllocator_Allocate(&dst->unk08, count, 4)))
+    if (count && count != dst->count && count > dst->entryCapacity &&
+        (dst->entryCapacity
+             ? BSTArrayHeapAllocator_Reallocate(&dst->entries, count, dst->count, 0, 0, 4)
+             : BSTArrayHeapAllocator_Allocate(&dst->entries, count, 4)))
         dst->count = count;
     if (count) {
         size_t byteOff = 0;  // src: GUESS (high) (running byte offset into the 4-byte entries)
         do {
-            src->LoadDataEndian((char*)dst->unk08 + byteOff, 4u);
+            src->LoadDataEndian((char*)dst->entries + byteOff, 4u);
             byteOff += 4;
             --count;
         } while (count);

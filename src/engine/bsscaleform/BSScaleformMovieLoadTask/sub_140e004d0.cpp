@@ -10,7 +10,7 @@ namespace {
 // Struct_140e004d0_charIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e004d0_charIdx {
     unsigned char _pad_0[0xC];
-    signed char unk0C;  // 0C
+    signed char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ extern "C" char* sub_140e004d0(GFxTextFormatRecord* self /* src: GUESS (low) */,
             if (!len)
                 goto L12;
             while (1) {
-                prevChar = G_towlower(((Struct_140e004d0_charIdx*)((char*)charIdx + (self->unk08 & 0xFFFFFFFFFFFFFFFCULL)))->unk0C);
+                prevChar = G_towlower(((Struct_140e004d0_charIdx*)((char*)charIdx + (self->unk08 & 0xFFFFFFFFFFFFFFFCULL)))->chars);
                 if (prevChar != G_towlower(name[charIdx]))
                     break;
                 if (++charIdx >= len)

@@ -12,7 +12,7 @@ namespace {
 // Struct_140b37b50_shapesBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b37b50_shapesBase {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* shape;  // 40  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140b37b50_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b37b50_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b37b50_a2) == 0x28, "Struct_140b37b50_a2 layout");
 }
@@ -36,11 +36,11 @@ namespace {
 // Struct_140b37b50_tri1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b37b50_tri1 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexC[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b37b50_tri1) == 0x58, "Struct_140b37b50_tri1 layout");
 }
@@ -49,13 +49,13 @@ namespace {
 // Struct_140b37b50_tri2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b37b50_tri2 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    unsigned short unk28;  // 28
+    unsigned short weldingInfo;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexC[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b37b50_tri2) == 0x58, "Struct_140b37b50_tri2 layout");
 }
@@ -156,7 +156,7 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
         return;
     }
 
-    char* container = (char*)((Struct_140b37b50_a2*)collection)->unk20;
+    char* container = (char*)((Struct_140b37b50_a2*)collection)->shapeContainer;
     unsigned int key = (*(unsigned int (**)(char*))(*(char**)container + 0x10))(container);
     uint64_t checkWinding = (weldMode != 5);
 
@@ -166,12 +166,12 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
 
         do {
             Struct_140b37b50_tri1* tri1 = (Struct_140b37b50_tri1*)(*(char* (**)(char*, unsigned int, char*))(*(char**)container + 0x28))(container, key, shapeBuf1);
-            if (tri1->unk18 == 3) {
-                __m128* vtxPtr = (__m128*)&tri1->unk30;
+            if (tri1->shapeType == 3) {
+                __m128* vtxPtr = (__m128*)&tri1->vertexA;
                 int shapeIdx = 0;
                 unsigned short weldInfo = 0;
                 __m128 tri1Normal;
-                hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal((const __m128*)&tri1->unk30, (const __m128*)&tri1->unk40, (const __m128*)&tri1->unk50, &tri1Normal);
+                hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal((const __m128*)&tri1->vertexA, (const __m128*)&tri1->vertexB, (const __m128*)&tri1->vertexC, &tri1Normal);
 
                 for (int edgeIdx = 0; edgeIdx < 3; ++edgeIdx, ++vtxPtr) {
                     HkArray12 edges;
@@ -209,7 +209,7 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
                         int64_t shapeOffset = 0;
                         do {
                             char* shapesBase = (char*)shapes->shapesBase;
-                            char* targetShape = ((Struct_140b37b50_shapesBase*)((char*)shapesBase + shapeOffset))->unk40;
+                            char* targetShape = ((Struct_140b37b50_shapesBase*)((char*)shapesBase + shapeOffset))->shape;
                             __m128 xf[4];
                             hkTransform_setMulInverseMul_a4460(xf, (const __m128*)&((Struct_hkpCdBody_motion_el*)shapesBase)[(int64_t)shapeIdx], invXf);
 
@@ -256,15 +256,15 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
                                     char* hitContainer = (*(char* (**)(char*))(*(char**)targetShape + 0x20))(targetShape);
                                     Struct_140b37b50_tri2* tri2 = (Struct_140b37b50_tri2*)(*(char* (**)(char*, unsigned int, char*))(*(char**)hitContainer + 0x28))(hitContainer, hitKey, shapeBuf2);
 
-                                    if (tri2->unk18 == 3) {
-                                        __m128* tri2Vtx = (__m128*)&tri2->unk30;
+                                    if (tri2->shapeType == 3) {
+                                        __m128* tri2Vtx = (__m128*)&tri2->vertexA;
                                         char c0, c1, c2, c3, c4;
-                                        if (!*hkpTriangleUtil_isDegenerate(&c0, (__m128*)&tri2->unk30, (__m128*)&tri2->unk40, (__m128*)&tri2->unk50, F32(kFloat_1em5)) &&
+                                        if (!*hkpTriangleUtil_isDegenerate(&c0, (__m128*)&tri2->vertexA, (__m128*)&tri2->vertexB, (__m128*)&tri2->vertexC, F32(kFloat_1em5)) &&
                                             !*hkpTriangleShape_HasSameVertices(&c1, tri1, tri2) &&
                                             !*IsEdgeMatchingTriangleVertices(&c2, &vertB, &vertC, tri2) &&
                                             !*IsEdgeMatchingTriangleVertices(&c3, &vertC, &vertA, tri2)) {
                                             __m128 tri2Normal;
-                                            hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal(tri2Vtx, (const __m128*)&tri2->unk40, (const __m128*)&tri2->unk50, &tri2Normal);
+                                            hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal(tri2Vtx, (const __m128*)&tri2->vertexB, (const __m128*)&tri2->vertexC, &tri2Normal);
                                             if (*IsVectorPerpendicular(&c4, &edgeDirCopy, &tri2Normal)) {
                                                 __m128 edShuf1 = _mm_shuffle_ps(edgeDir, edgeDir, 0xC9);
                                                 __m128 edShuf2 = _mm_shuffle_ps(edgeDir, edgeDir, 0xD2);
@@ -368,7 +368,7 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
                                                                         ((void (*)(char*, unsigned int, unsigned int))(*(hkpTriSampledHeightFieldCollection_vtbl**)collection)->SetWeldingInfo)(
                                                                             (char*)collection,
                                                                             hitKey,
-                                                                            tri2->unk28 | 0x8000u);
+                                                                            tri2->weldingInfo | 0x8000u);
                                                                     } else {
                                                                         unsigned int insIdx = edges.m_size;
                                                                         float maxT = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(t1), _mm_set_ss(t0)));

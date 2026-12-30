@@ -6,7 +6,7 @@ namespace {
 // Struct_1412c00e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c00e0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* categories;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412c00e0_a1) == 0x28, "Struct_1412c00e0_a1 layout");
 }
@@ -36,8 +36,8 @@ struct Struct_1412c00e0_a3 {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0xC];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char label[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char description[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c00e0_a3) == 0x40, "Struct_1412c00e0_a3 layout");
 }
@@ -71,10 +71,10 @@ extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* owner /* src: GUESS 
     a3->unk18 = query->unk18;
     const char* label = str_Empty_19;
     if (query->label) label = (const char*)query->label;
-    BSString_Set_0d710((BSStr*)&a3->unk28, label, 0);
+    BSString_Set_0d710((BSStr*)&a3->label, label, 0);
     const char* description = str_Empty_19;
     if (query->description) description = (const char*)query->description;
-    BSString_Set_0d710((BSStr*)&a3->unk38, description, 0);
+    BSString_Set_0d710((BSStr*)&a3->description, description, 0);
     BSTArrayHeapAllocator_ctor((char*)items);
     BSTArrayBase_ctor((char*)v19);
     BSTArray_CopyTo_AtOffset_0x48((char*)query, (char*)items);
@@ -87,7 +87,7 @@ extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* owner /* src: GUESS 
             char* base = (char*)items[0];
             const char* s = str_Empty_19;
             if (*(void**)(base + 0x10 * i)) s = *(const char**)(base + 0x10 * i);
-            if (sub_1412cc340(owner->unk20, s)) {
+            if (sub_1412cc340(owner->categories, s)) {
                 base = (char*)items[0];
                 char* t = str_Empty_19;
                 if (*(void**)(base + 0x10 * i)) t = *(char**)(base + 0x10 * i);

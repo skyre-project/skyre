@@ -9,9 +9,9 @@ namespace {
 // Struct_14129e940_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129e940_v4 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     void* unk80;                        // 80
     void* unk88;                        // 88
@@ -47,7 +47,7 @@ extern "C" void** sub_14129e940(void** source /* src: GUESS (medium) */, void** 
     unsigned char cleanupFlags;
     if (callable) {
         movedPair = (void**)(*(void* (**)(void*, void*, void*, int, int, unsigned long long))(*(char**)callable + 0x10))(
-            callable, saved, &newCallback->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
+            callable, saved, &newCallback->inlineStorage, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
         cleanupFlags = 4;
         unk08 = *movedPair;
     } else {
@@ -56,8 +56,8 @@ extern "C" void** sub_14129e940(void** source /* src: GUESS (medium) */, void** 
         cleanupFlags = 8;
         unk08 = 0;
     }
-    newCallback->unk08 = unk08;
-    newCallback->unk10 = movedPair[1];
+    newCallback->callable = unk08;
+    newCallback->destroyFn = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if ((cleanupFlags & 8) != 0) {

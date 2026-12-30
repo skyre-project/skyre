@@ -71,8 +71,8 @@ struct Struct_140739180_self {
     void* unkD8;                        // D8
     void* unkE0;                        // E0
     unsigned char _pad_E8[0x188];
-    unsigned int unk270;                // 270
-    unsigned int unk274;                // 274
+    unsigned int armorRating;                // 270  src: GUESS (low) (field of Character)
+    unsigned int armorBaseFactorSum;                // 274  src: GUESS (low) (field of Character)
     unsigned char _pad_278[0x1];
     unsigned char unk279[0x7];          // 279  src: SHAPE (embedded object: address only)
 };
@@ -296,8 +296,8 @@ Character* Character::Construct() {
   ((Struct_140739180_self*)self)->unkD8 = vtbl_141923e08;
   ((Struct_140739180_self*)self)->unkE0 = vtbl_141923e20;
   this->formType = 0x3e;
-  ((Struct_140739180_self*)self)->unk270 = 0xbf800000;  // float -1.0f
-  ((Struct_140739180_self*)self)->unk274 = 0xbf800000;  // float -1.0f
+  ((Struct_140739180_self*)self)->armorRating = 0xbf800000;  // float -1.0f
+  ((Struct_140739180_self*)self)->armorBaseFactorSum = 0xbf800000;  // float -1.0f
   EH(ActorValueStorage_RemoveValue((char*)&((Character*)self)->avStorage, 0x27));  // src: GUESS (low)
   *(unsigned short*)((Struct_140739180_self*)self)->unk279 = 0;
   this->boolBits &= 0xbfff7fff;  // clear flag bits 30 and 15

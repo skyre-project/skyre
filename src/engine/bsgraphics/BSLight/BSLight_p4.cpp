@@ -30,9 +30,9 @@ namespace {
 // Struct_1415776b0_childTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415776b0_childTarget {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of BSMultiBoundNode)
     unsigned char _pad_F8[0x30];
-    Struct_1415776b0_unk128* unk128;  // 128
+    Struct_1415776b0_unk128* multiBound;  // 128  src: GUESS (low) (field of BSMultiBoundNode)
 };
 static_assert(sizeof(Struct_1415776b0_childTarget) == 0x130, "Struct_1415776b0_childTarget layout");
 }
@@ -54,13 +54,13 @@ namespace {
 // Struct_1415776b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415776b0_node {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (low) (field of NiNode)
     unsigned char _pad_38[0xBC];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
     unsigned char _pad_F8[0x20];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    short unk122;  // 122
+    short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1415776b0_node) == 0x128, "Struct_1415776b0_node layout");
@@ -146,10 +146,10 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
     NiNode* resolved = 0;  // src: GUESS (medium)
     if (pobj != 0) resolved = ((NiObject*)pobj)->AsNode();
     Struct_1415776b0_node* node = (Struct_1415776b0_node*)resolved;  // src: GUESS (medium)
-    if ((visitAll == 0 || ((node->unkF4 >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
-         ((node->unkF4 >> 0xb) & 1) != 0) &&
+    if ((visitAll == 0 || ((node->flags >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
+         ((node->flags >> 0xb) & 1) != 0) &&
         node != 0) {
-        NiObject* child30 = (NiObject*)node->unk30;  // src: GUESS (low)
+        NiObject* child30 = (NiObject*)node->parent;  // src: GUESS (low)
         if (child30 == 0 || child30->GetRTTI() != (void*)ShadowSceneNode_ms_RTTI) {
             this->ParseObjectAddRadiusRec((NiAVObject*)node, cullProcess, visitAll);
             return;
@@ -171,9 +171,9 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
         *(unsigned*)&vec4[3] = flagBits;
         u64 childIndex = 0;  // src: GUESS (medium)
         unsigned nextIndex;  // src: GUESS (medium)
-        if (node->unk122 != 0) {
+        if (node->childCount != 0) {
             do {
-                void** child = ((void***)node->unk118)[childIndex];  // src: GUESS (medium)
+                void** child = ((void***)node->children)[childIndex];  // src: GUESS (medium)
                 if (child != 0) {
                     NiNode* childRef = ((NiObject*)child)->AsNode();  // src: GUESS (medium)
                     if (childRef == 0) {
@@ -184,9 +184,9 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
                         void** portalNode;  // src: GUESS (low)
                         if (((((childRef->flags >> 0xb) & 1) != 0 ||
                               (childTarget = (Struct_1415776b0_childTarget*)childRef->AsMultiBoundNode()) == 0) ||
-                             (visitAll != 0 && (((childTarget->unkF4 >> 0x1a) & 1) == 0 && this->objectNode == nullptr &&
-                                          ((childTarget->unkF4 >> 0xb) & 1) == 0))) ||
-                            ((portalNode = (void**)childTarget->unk128->unk18,
+                             (visitAll != 0 && (((childTarget->flags >> 0x1a) & 1) == 0 && this->objectNode == nullptr &&
+                                          ((childTarget->flags >> 0xb) & 1) == 0))) ||
+                            ((portalNode = (void**)childTarget->multiBound->unk18,
                               ((int (*)(void*, void*))(*(const BSMultiBoundShape_vtbl**)portalNode)->CheckBound_28)(portalNode, vec4) != 0))) {  // class: GUESS (confidence: medium) (read, not recorded)
                             u64 edgeIndex = 0;  // src: GUESS (low)
                             if ((short)childRef->children.freeIdx != 0) {
@@ -206,7 +206,7 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
                 }
                 nextIndex = (unsigned)childIndex + 1;
                 childIndex = nextIndex;
-            } while (nextIndex < (unsigned short)node->unk122);
+            } while (nextIndex < (unsigned short)node->childCount);
         }
     }
 }

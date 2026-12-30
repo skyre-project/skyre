@@ -13,7 +13,7 @@ namespace {
 // Struct_141543e90_RaceSexMenu_spFaceTintTexture_h: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141543e90_RaceSexMenu_spFaceTintTexture_h {
     unsigned char _pad_0[0xA70];
-    unsigned char unkA70[0xCC0];        // A70
+    unsigned char renderTargets[0xCC0];        // A70  src: GUESS (medium)
     unsigned char unk1730[0x60];        // 1730
     unsigned char unk1790[0x8];         // 1790
 };
@@ -22,7 +22,7 @@ struct Struct_141543e90_RaceSexMenu_spFaceTintTexture_h {
 namespace {
 // Struct_141543e90_RaceSexMenu_spFaceTintTexture_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141543e90_RaceSexMenu_spFaceTintTexture_el {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -30,7 +30,7 @@ struct Struct_141543e90_RaceSexMenu_spFaceTintTexture_el {
 namespace {
 // Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_b {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -46,7 +46,7 @@ struct Struct_ImageSpaceManager_effects_data {
 namespace {
 // Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_c {
-    unsigned long long unk00;           // 00
+    unsigned long long shaderView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -260,7 +260,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     }
 
     int idx0 = ImageSpaceEffectTemporalAA_GetHistoryTarget();
-    uint64_t historyState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[(int64_t)idx0].unk00;
+    uint64_t historyState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->renderTargets)[(int64_t)idx0].shaderView;
     unsigned int pendingMask = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != historyState) {
         g_BSGraphics_Renderer_Init_07b70_ptr_2 = historyState;
@@ -272,7 +272,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     int b_bc = g_ConfigureIL_Execute_flag;
     int slotBase = b_bc + slotParity * 2;  // src: GUESS (low)
     int64_t idx1 = b_bc - slotParity * 2 + 2;
-    uint64_t parityState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_b*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1790)[idx1].unk00;
+    uint64_t parityState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_b*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1790)[idx1].shaderView;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_5 != parityState) {
         g_BSGraphics_Renderer_Init_07b70_ptr_5 = parityState;
         pendingMask |= 0x10;
@@ -291,7 +291,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
         g_BSGraphics_Renderer_Init_07b70_int = pendingFlags;
     }
 
-    uint64_t passState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[passIdx].unk00;
+    uint64_t passState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->renderTargets)[passIdx].shaderView;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != passState) {
         g_BSGraphics_Renderer_Init_07b70_ptr_4 = passState;
         pendingMask |= 8;
@@ -363,7 +363,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
 
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, outValue, 3, 1);  // src: GUESS (low)
 
-    uint64_t outputState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[passIdx].unk00;
+    uint64_t outputState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->renderTargets)[passIdx].shaderView;
     unsigned int finalMask = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr != outputState) {
         g_BSGraphics_Renderer_Init_07b70_ptr = outputState;
@@ -371,7 +371,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
         g_BSGraphics_Renderer_Init_07b70_index = finalMask;
     }
 
-    uint64_t flagState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_c*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1730)[(int64_t)g_ConfigureIL_Execute_flag].unk00;
+    uint64_t flagState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_c*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1730)[(int64_t)g_ConfigureIL_Execute_flag].shaderView;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != flagState) {
         g_BSGraphics_Renderer_Init_07b70_ptr_2 = flagState;
         finalMask |= 2;

@@ -22,13 +22,13 @@ namespace {
 // Struct_141436220_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141436220_req {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int platform;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* token;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* tokenOwner;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineToken[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141436220_req) == 0x38, "Struct_141436220_req layout");
 }
@@ -84,12 +84,12 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     bnet_Request_AddHeader_d4050(self, str_payload);
     bnet_Request_AddMaskedField_d4330((long long)self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    void* platformName = GetPlatformName_18980(req->unk08);
+    void* platformName = GetPlatformName_18980(req->platform);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
     JsonWriter_BeginObject_Named(&self->unk21FB8, str_token);
-    void* unk10 = req->unk10;
-    if (req->unk20 == unk10)
-        unk10 = &req->unk30;
+    void* unk10 = req->token;
+    if (req->tokenOwner == unk10)
+        unk10 = &req->inlineToken;
     JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     JsonWriter_EndObject((Q*)&self->unk21FB8);

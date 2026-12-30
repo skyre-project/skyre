@@ -16,21 +16,21 @@ namespace {
 // Struct_1411974f0_png_ptr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411974f0_png_ptr {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x4];
-    unsigned char unk158[0x10];         // 158
-    void* unk168;                       // 168
-    unsigned int unk170;                // 170
+    unsigned char zstream[0x10];         // 158  src: GUESS (medium)
+    void* nextOut;                       // 168  src: GUESS (medium)
+    unsigned int availOut;                // 170  src: GUESS (medium)
     unsigned char _pad_174[0x14];
-    void* unk188;                       // 188
-    void* unk190;                       // 190
-    void* unk198;                       // 198
+    void* allocFunc;                       // 188  src: GUESS (medium)
+    void* freeFunc;                       // 190  src: GUESS (medium)
+    void* opaque;                       // 198  src: GUESS (medium)
     unsigned char _pad_1A0[0x10];
-    void* unk1B0;                       // 1B0
-    unsigned int unk1B8;                // 1B8
+    void* buffer;                       // 1B0  src: GUESS (medium)
+    unsigned int bufferSize;                // 1B8  src: GUESS (medium)
     unsigned char _pad_1BC[0x2A0];
-    unsigned int unk45C;                // 45C
-    unsigned int unk460;                // 460
+    unsigned int widthLimit;                // 45C  src: GUESS (medium)
+    unsigned int heightLimit;                // 460  src: GUESS (medium)
     unsigned char _pad_464[0x4];
 };
 static_assert(sizeof(Struct_1411974f0_png_ptr) == 0x468, "Struct_1411974f0_png_ptr layout");
@@ -76,13 +76,13 @@ extern "C" void* sub_1411974f0(
     if (!png_ptr)
         return nullptr;
 
-    png_ptr->unk45C = 1000000;
-    png_ptr->unk460 = 1000000;
+    png_ptr->widthLimit = 1000000;
+    png_ptr->heightLimit = 1000000;
 
     if (setjmp(*(jmp_buf*)png_ptr)) {
         png_ptr = (Struct_1411974f0_png_ptr*)png_ptr_slot;
-        png_free(png_ptr, png_ptr->unk1B0);
-        png_ptr->unk1B0 = nullptr;
+        png_free(png_ptr, png_ptr->buffer);
+        png_ptr->buffer = nullptr;
         png_destroy_struct_2(png_ptr, free_fn, (long long)mem_ptr);
         return nullptr;
     }
@@ -95,10 +95,10 @@ extern "C" void* sub_1411974f0(
     int i = 0;
     do {
         if (user_png_ver[i] != ver_str[i])
-            png_ptr->unk150 |= 0x20000u;
+            png_ptr->flags |= 0x20000u;
     } while (ver_str[i++] != 0);
 
-    if ((png_ptr->unk150 & 0x20000u) != 0) {
+    if ((png_ptr->flags & 0x20000u) != 0) {
         if (!user_png_ver ||
             user_png_ver[0] != ver_str[0] ||
             (user_png_ver[0] == '1' && user_png_ver[2] != ver_str[2]) ||
@@ -109,18 +109,18 @@ extern "C" void* sub_1411974f0(
             }
             crt_sprintf(msg_buf, "Application  is  running with png.c from libpng-%.20s", ver_str);
             png_warning_a16f0((char*)png_ptr, msg_buf);
-            png_ptr->unk150 = 0;
+            png_ptr->flags = 0;
             png_error((char*)png_ptr, "Incompatible libpng version in application and library");
         }
     }
 
-    *(uint64_t*)&png_ptr->unk1B8 = 0x2000;
-    png_ptr->unk1B0 = png_malloc((char*)png_ptr, png_ptr->unk1B8);
-    png_ptr->unk188 = (void*)png_zalloc;
-    png_ptr->unk190 = (void*)png_free_Thunk;
-    png_ptr->unk198 = png_ptr;
+    *(uint64_t*)&png_ptr->bufferSize = 0x2000;
+    png_ptr->buffer = png_malloc((char*)png_ptr, png_ptr->bufferSize);
+    png_ptr->allocFunc = (void*)png_zalloc;
+    png_ptr->freeFunc = (void*)png_free_Thunk;
+    png_ptr->opaque = png_ptr;
 
-    int zret = zlib_inflateInit(&png_ptr->unk158, "1.2.3", 0x58);
+    int zret = zlib_inflateInit(&png_ptr->zstream, "1.2.3", 0x58);
     if (zret != 0) {
         const char* err_msg;
         if (zret == -4 || zret == -2)
@@ -132,8 +132,8 @@ extern "C" void* sub_1411974f0(
         png_error((char*)png_ptr, err_msg);
     }
 
-    png_ptr->unk168 = png_ptr->unk1B0;
-    png_ptr->unk170 = png_ptr->unk1B8;
+    png_ptr->nextOut = png_ptr->buffer;
+    png_ptr->availOut = png_ptr->bufferSize;
     png_set_read_fn((char*)png_ptr, nullptr, nullptr);
 
     if (setjmp(*(jmp_buf*)png_ptr))

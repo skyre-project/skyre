@@ -26,10 +26,10 @@ namespace {
 // Struct_1410efef0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410efef0_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertexIndices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* faceVertexCounts;                        // 20  src: GUESS (medium)
+    int faceCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1410efef0_a2) == 0x30, "Struct_1410efef0_a2 layout");
@@ -38,12 +38,12 @@ static_assert(sizeof(Struct_1410efef0_a2) == 0x30, "Struct_1410efef0_a2 layout")
 namespace {
 // Struct_1410efef0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410efef0_v9 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    Struct_1410efef0_unk10_el* unk10;   // 10
+    void* vertices;                        // 00  src: GUESS (medium)
+    unsigned int vertexCount;                 // 08  src: GUESS (medium)
+    unsigned int vertexCapacityAndFlags;                 // 0C  src: GUESS (medium)
+    Struct_1410efef0_unk10_el* triangles;   // 10  src: GUESS (medium)
     int index;                          // 18  src: GUESS (low)
-    unsigned int unk1C;                 // 1C
+    unsigned int triangleCapacityAndFlags;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410efef0_v9) == 0x20, "Struct_1410efef0_v9 layout");
 }
@@ -64,40 +64,40 @@ extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) *
     Struct_1410efef0_v9* vertices = (Struct_1410efef0_v9*)heap->blockAlloc(0x20);
     int sum = 0;
     if (vertices) {
-        vertices->unk00 = 0;
-        vertices->unk08 = 0;
-        vertices->unk0C = 0x80000000u;
-        vertices->unk10 = 0;
+        vertices->vertices = 0;
+        vertices->vertexCount = 0;
+        vertices->vertexCapacityAndFlags = 0x80000000u;
+        vertices->triangles = 0;
         vertices->index = 0;
-        vertices->unk1C = 0x80000000u;
+        vertices->triangleCapacityAndFlags = 0x80000000u;
     } else {
         vertices = 0;
     }
     hkpConvexVerticesShape_getOriginalVertices(object, vertices);
-    for (int i = 0; i < (int)vertices->unk08; ++i)
-        hkVector4_setTransformedPos_a71c0((char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i], mat,
-                                          (char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i]);
+    for (int i = 0; i < (int)vertices->vertexCount; ++i)
+        hkVector4_setTransformedPos_a71c0((char*)&((Struct_hkpCdBody_motion_el*)vertices->vertices)[(long long)i], mat,
+                                          (char*)&((Struct_hkpCdBody_motion_el*)vertices->vertices)[(long long)i]);
     long long index = 0;
-    long long unk28 = connectivity->unk28;
+    long long unk28 = connectivity->faceCount;
     if (unk28 > 0) {
         do {
-            int faceVertexCount = *(unsigned char*)(index + (char*)connectivity->unk20);
+            int faceVertexCount = *(unsigned char*)(index + (char*)connectivity->faceVertexCounts);
             long long remaining = faceVertexCount - 2;
             if (remaining > 0) {
                 unsigned int triangle[4];
-                triangle[0] = ((unsigned short*)connectivity->unk10)[sum];
+                triangle[0] = ((unsigned short*)connectivity->vertexIndices)[sum];
                 long long position = 2LL * sum + 4;
                 triangle[3] = 0xFFFFFFFFu;
                 do {
-                    char* unk10 = (char*)connectivity->unk10;
+                    char* unk10 = (char*)connectivity->vertexIndices;
                     triangle[1] = *(unsigned short*)(unk10 + position - 2);
                     triangle[2] = *(unsigned short*)(unk10 + position);
-                    if (vertices->index == (int)(vertices->unk1C & 0x3FFFFFFFu))
-                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&vertices->unk10, 0x10);
+                    if (vertices->index == (int)(vertices->triangleCapacityAndFlags & 0x3FFFFFFFu))
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&vertices->triangles, 0x10);
                     position += 2;
                     __m128i val = _mm_loadu_si128((__m128i*)triangle);
                     int idx = vertices->index;
-                    _mm_storeu_si128((__m128i*)(vertices->unk10)[idx].unk00, val);
+                    _mm_storeu_si128((__m128i*)(vertices->triangles)[idx].unk00, val);
                     (vertices->index)++;
                     --remaining;
                 } while (remaining);

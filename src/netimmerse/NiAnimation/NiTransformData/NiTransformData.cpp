@@ -26,9 +26,9 @@ namespace {
 // Struct_140f707d0_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f707d0_writer {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int bytesWritten;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeProc;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f707d0_writer) == 0x20, "Struct_140f707d0_writer layout");
 }
@@ -65,12 +65,12 @@ long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save con
     writer = (Struct_140f707d0_writer*)ctx->writer;
     val = this->numRotKeys;
     valSize = 4;
-    writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &val, 4, &valSize, 1);
+    writer->bytesWritten += (int)((WriteFn)writer->writeProc)(writer, &val, 4, &valSize, 1);
 
     if (this->numRotKeys) {
         writer = (Struct_140f707d0_writer*)ctx->writer;
         valSize = 4;
-        writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &this->rotType, 4, &valSize, 1);
+        writer->bytesWritten += (int)((WriteFn)writer->writeProc)(writer, &this->rotType, 4, &valSize, 1);
         {
             long long idx = this->rotType;
             val = this->numRotKeys;
@@ -81,12 +81,12 @@ long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save con
     writer = (Struct_140f707d0_writer*)ctx->writer;
     val = this->numPosKeys;
     valSize = 4;
-    writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &val, 4, &valSize, 1);
+    writer->bytesWritten += (int)((WriteFn)writer->writeProc)(writer, &val, 4, &valSize, 1);
 
     if (this->numPosKeys) {
         writer = (Struct_140f707d0_writer*)ctx->writer;
         valSize = 4;
-        writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &this->posType, 4, &valSize, 1);
+        writer->bytesWritten += (int)((WriteFn)writer->writeProc)(writer, &this->posType, 4, &valSize, 1);
         {
             long long idx = this->posType;
             val = this->numPosKeys;
@@ -97,13 +97,13 @@ long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save con
     writer = (Struct_140f707d0_writer*)ctx->writer;
     val = this->numScaleKeys;
     valSize = 4;
-    ret = ((WriteFn)writer->unk18)(writer, &val, 4, &valSize, 1);
-    writer->unk08 += (int)ret;
+    ret = ((WriteFn)writer->writeProc)(writer, &val, 4, &valSize, 1);
+    writer->bytesWritten += (int)ret;
 
     if (this->numScaleKeys) {
         writer = (Struct_140f707d0_writer*)ctx->writer;
         valSize = 4;
-        writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &this->scaleType, 4, &valSize, 1);
+        writer->bytesWritten += (int)((WriteFn)writer->writeProc)(writer, &this->scaleType, 4, &valSize, 1);
         {
             long long idx = this->scaleType;
             val = this->numScaleKeys;

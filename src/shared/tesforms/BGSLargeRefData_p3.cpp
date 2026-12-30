@@ -41,9 +41,9 @@ namespace {
 // Struct_140290b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140290b50_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int secondCapacity;                 // 0C  src: GUESS (medium)
+    unsigned int secondFreeCount;                 // 10  src: GUESS (low)
+    unsigned int secondLastFreeIndex;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* secondTable;  // 28  src: GUESS (low)
     unsigned char _pad_30[0xC];
@@ -52,9 +52,9 @@ struct Struct_140290b50_self {
     unsigned char _pad_48[0x10];
     void* thirdTable;  // 58  src: GUESS (low)
     unsigned char _pad_60[0xC];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned int firstCapacity;                 // 6C  src: GUESS (medium)
+    unsigned int firstFreeCount;                 // 70  src: GUESS (low)
+    unsigned int firstLastFreeIndex;                 // 74  src: GUESS (low)
     unsigned char _pad_78[0x10];
     void* firstTable;  // 88  src: GUESS (low)
 };
@@ -145,7 +145,7 @@ namespace {
 // Struct_140290f90_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140290f90_entry_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char timerValue[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140290f90_entry_2) == 0x8, "Struct_140290f90_entry_2 layout");
 }
@@ -155,7 +155,7 @@ struct Struct_140290f90_entry;
 namespace {
 // Struct_140290f90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140290f90_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_140290f90_entry* next;  // 10  src: GUESS (medium)
 };
@@ -164,8 +164,8 @@ static_assert(sizeof(Struct_140290f90_entry) == 0x18, "Struct_140290f90_entry la
 namespace {
 // Struct_140290f90_lk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140290f90_lk {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140290f90_lk) == 0x8, "Struct_140290f90_lk layout");
 }
@@ -173,14 +173,14 @@ namespace {
 // Struct_140290f90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140290f90_self {
     unsigned char _pad_0[0x90];
-    unsigned long unk90;  // 90
+    unsigned long lock;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x3C];
-    unsigned char unkD0[0x4];           // D0
-    unsigned int unkD4;                 // D4
+    unsigned char timerMap[0x4];           // D0  src: GUESS (medium)
+    unsigned int capacity;                 // D4  src: GUESS (medium)
     unsigned char _pad_D8[0x8];
-    void* unkE0;  // E0
+    void* sentinel;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    long long unkF0;  // F0
+    long long entries;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140290f90_self) == 0xF8, "Struct_140290f90_self layout");
 }
@@ -241,7 +241,7 @@ void BGSLargeRefData::ClearAllOverlapData() {
     Entry24* firstTable = (Entry24*)self->firstTable;
     uint32_t firstCount;
     if (firstTable) {
-        firstCount = self->unk6C;
+        firstCount = self->firstCapacity;
         if (firstCount) {
             uint64_t* p = &firstTable->sentinel;
             do {
@@ -252,19 +252,19 @@ void BGSLargeRefData::ClearAllOverlapData() {
                 }
                 p += 3;
             } while (firstCount);
-            firstCount = self->unk6C;
+            firstCount = self->firstCapacity;
         }
     } else {
-        self->unk6C = 0;
+        self->firstCapacity = 0;
         firstCount = 0;
     }
-    self->unk70 = firstCount;
-    self->unk74 = firstCount;
+    self->firstFreeCount = firstCount;
+    self->firstLastFreeIndex = firstCount;
 
     Entry24* secondTable = (Entry24*)self->secondTable;
     uint32_t secondCount;
     if (secondTable) {
-        secondCount = self->unk0C;
+        secondCount = self->secondCapacity;
         if (secondCount) {
             uint64_t* p = &secondTable->sentinel;
             do {
@@ -275,14 +275,14 @@ void BGSLargeRefData::ClearAllOverlapData() {
                 }
                 p += 3;
             } while (secondCount);
-            secondCount = self->unk0C;
+            secondCount = self->secondCapacity;
         }
     } else {
-        self->unk0C = 0;
+        self->secondCapacity = 0;
         secondCount = 0;
     }
-    self->unk10 = secondCount;
-    self->unk14 = secondCount;
+    self->secondFreeCount = secondCount;
+    self->secondLastFreeIndex = secondCount;
 
     Entry16* thirdTable = (Entry16*)self->thirdTable;
     if (thirdTable) {
@@ -382,17 +382,17 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
     if (uLargeRefLODGridSize_General > uGridsToLoad_General) {
         ExtraLargeRefOwnerCells* extraData = (ExtraLargeRefOwnerCells*)BaseExtraList_GetExtraByType(&refr->extraList, 0xA5);  // src: GUESS (medium)
         if (extraData) {
-            BSAutoLock_BSSpinLock_ctor(&g, &((Struct_140290f90_self*)this)->unk90);
+            BSAutoLock_BSSpinLock_ctor(&g, &((Struct_140290f90_self*)this)->lock);
             unsigned key = ExtraLargeRefOwnerCells_GetGridKey(extraData);  // src: GUESS (high)
             unsigned hash;  // src: GUESS (high)
             ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-            Struct_140290f90_entry* buckets = (Struct_140290f90_entry*)((Struct_140290f90_self*)this)->unkF0;  // src: GUESS (high)
+            Struct_140290f90_entry* buckets = (Struct_140290f90_entry*)((Struct_140290f90_self*)this)->entries;  // src: GUESS (high)
             if (buckets) {
-                Struct_140290f90_entry* entry = &buckets[(unsigned long long)(hash & (((Struct_140290f90_self*)this)->unkD4 - 1))];  // src: GUESS (high)
+                Struct_140290f90_entry* entry = &buckets[(unsigned long long)(hash & (((Struct_140290f90_self*)this)->capacity - 1))];  // src: GUESS (high)
                 bool done = entry->next == nullptr;  // src: GUESS (medium)
-                for (; !done; done = (char*)entry == (char*)((Struct_140290f90_self*)this)->unkE0) {
-                    if (entry->unk00 == key) {
-                        unsigned long long val = *(unsigned long long*)((Struct_140290f90_entry_2*)entry)->unk04;  // src: GUESS (medium)
+                for (; !done; done = (char*)entry == (char*)((Struct_140290f90_self*)this)->sentinel) {
+                    if (entry->key == key) {
+                        unsigned long long val = *(unsigned long long*)((Struct_140290f90_entry_2*)entry)->timerValue;  // src: GUESS (medium)
                         unsigned timer = val >> 32;  // src: GUESS (high)
                         if (timer != 0xFFFFFFFFu) {
                             unsigned dec = timer - 1;  // src: GUESS (medium)
@@ -403,7 +403,7 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
                             }
                             unsigned updateKey = ExtraLargeRefOwnerCells_GetGridKey(extraData);  // src: GUESS (medium)
                             char out;  // src: GUESS (low)
-                            BSTScatterTable_InsertOrAssign_93460(&((Struct_140290f90_self*)this)->unkD0, &updateKey, &val, &out);
+                            BSTScatterTable_InsertOrAssign_93460(&((Struct_140290f90_self*)this)->timerMap, &updateKey, &val, &out);
                         }
                         break;
                     }
@@ -413,13 +413,13 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
             Struct_140290f90_lk* lk = (Struct_140290f90_lk*)g.p;  // src: GUESS (medium)
             if (lk) {
                 _mm_lfence();
-                if (*(volatile long*)&lk->unk00 == (long)GetCurrentThreadId()) {
-                    if (*(volatile long*)&lk->unk04 == 1) {
-                        lk->unk00 = 0;
+                if (*(volatile long*)&lk->owningThread == (long)GetCurrentThreadId()) {
+                    if (*(volatile long*)&lk->lockCount == 1) {
+                        lk->owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&lk->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&lk->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&lk->unk04);
+                        _InterlockedDecrement((volatile long*)&lk->lockCount);
                     }
                 }
             }

@@ -70,18 +70,18 @@ namespace {
 // Struct_14094d980_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094d980_self {
     unsigned char _pad_0[0xAC];
-    float unkAC;  // AC
+    float pickAngle;  // AC  src: GUESS (medium)
     unsigned char _pad_B0[0x8];
     float anchor;                        // B8  src: GUESS (low)
-    float unkBC;                        // BC
-    float unkC0;                        // C0
-    char unkC4;                         // C4
-    char unkC5;                         // C5
-    char unkC6;                         // C6
+    float turnAnchor;                        // BC  src: GUESS (medium)
+    float turnOffset;                        // C0  src: GUESS (medium)
+    char isLeftEngaged;                         // C4  src: GUESS (medium)
+    char isRightEngaged;                         // C5  src: GUESS (medium)
+    char isResetPending;                         // C6  src: GUESS (low)
     unsigned char _pad_C7[0x1];
-    float unkC8;  // C8
+    float startPickAngle;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x22];
-    char unkEE;  // EE
+    char isInputBlocked;  // EE  src: GUESS (low)
     unsigned char _pad_EF[0x1];
 };
 static_assert(sizeof(Struct_14094d980_self) == 0xF0, "Struct_14094d980_self layout");
@@ -511,35 +511,35 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
     Struct_14094d980* event = a_event;  // src: GUESS (medium)
     int state = event->unk28;  // src: GUESS (high)
     if (state == 2) {
-        if (self->unkEE) return 0;
-        if (self->unkC6) {
-            self->unkC6 = 0;
+        if (self->isInputBlocked) return 0;
+        if (self->isResetPending) {
+            self->isResetPending = 0;
             return 0;
         }
-        if (!self->unkC4 && bRequireSixaxisLockpickingEngageLeft_Controls) return 0;
+        if (!self->isLeftEngaged && bRequireSixaxisLockpickingEngageLeft_Controls) return 0;
         if (self->anchor == 0.0f)
             *(int*)&self->anchor = *(int*)&event->unk54;
         float anchor = self->anchor;  // src: GUESS (medium)
         float delta = (event->unk54 - anchor) * *(float*)fPickMaxAngle;  // src: GUESS (medium)
         delta = delta * *(float*)kFloat_4;
-        delta = delta - (self->unkAC - self->unkC8);
+        delta = delta - (self->pickAngle - self->startPickAngle);
         LockpickingMenu_RotateLockpick((char*)self - 0x30, delta);
         return 1;
     } else {
         if (state != 3) return 0;
         float minThreshold = *(float*)fLockTurnSixaxisMinThreshhold_Controls;  // src: GUESS (low)
         float slack = *(float*)fLockResetSixaxisWiggleRoom_Controls;  // src: GUESS (low)
-        if (!self->unkC5) return 0;
-        float startX = self->unkBC;  // src: GUESS (medium)
+        if (!self->isRightEngaged) return 0;
+        float startX = self->turnAnchor;  // src: GUESS (medium)
         float velocity;  // src: GUESS (low)
         if (startX == 0.0f) {
             float startPos = event->unk54;  // src: GUESS (low)
             velocity = 0.0f;
-            self->unkBC = startPos;
+            self->turnAnchor = startPos;
             startX = startPos;
-            *(int*)&self->unkC0 = 0;
+            *(int*)&self->turnOffset = 0;
         } else {
-            velocity = self->unkC0;
+            velocity = self->turnOffset;
         }
         float offset = event->unk54 - startX;  // src: GUESS (low)
         if (velocity * offset >= 0.0f) {
@@ -550,7 +550,7 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
             if (absOffset > minThreshold && absOffset > (absVelocity - slack)) {
                 LockpickingMenu_RotateLockInputHelper((char*)self - 0x30, (absOffset - minThreshold) / (*(float*)kFloat_0p25 - minThreshold));
                 if (absOffset > absVelocity)
-                    self->unkC0 = offset;
+                    self->turnOffset = offset;
             }
         }
         return 1;

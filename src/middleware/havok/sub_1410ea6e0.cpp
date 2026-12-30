@@ -16,7 +16,7 @@ namespace {
 // Struct_1410ea6e0_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410ea6e0_data {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int material;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1410ea6e0_unk38_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ea6e0_unk38_el {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int vertexIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x3C];
 };
 static_assert(sizeof(Struct_1410ea6e0_unk38_el) == 0x50, "Struct_1410ea6e0_unk38_el layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_1410ea6e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ea6e0_a1 {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char triangles[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ea6e0_a1) == 0xF0, "Struct_1410ea6e0_a1 layout");
 }
@@ -77,9 +77,9 @@ static_assert(sizeof(Struct_1410ea6e0_DAT_1420bce08) == 0x28, "Struct_1410ea6e0_
 namespace {
 // Struct_1410ea6e0_triBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ea6e0_triBase {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int indexA;                          // 00  src: GUESS (medium)
+    int indexB;                          // 04  src: GUESS (medium)
+    int indexC;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410ea6e0_triBase) == 0x10, "Struct_1410ea6e0_triBase layout");
@@ -128,12 +128,12 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
             *((int*)remap.data + i) = 0;
         }
         for (int i = builder->unk100; i < builder->unk40; ++i) {
-            int idx = ((Struct_1410ea6e0_unk38_el*)builder->unk38)[(int64_t)i].unk10;
+            int idx = ((Struct_1410ea6e0_unk38_el*)builder->unk38)[(int64_t)i].vertexIndex;
             *((int*)remap.data + idx) = -1;
         }
     }
 
-    ArrData* tris = (ArrData*)((Struct_1410ea6e0_a1*)builder)->unkE8;
+    ArrData* tris = (ArrData*)((Struct_1410ea6e0_a1*)builder)->triangles;
     ArrData extraOut;
     extraOut.data = nullptr;
     __m128* triWrite = (__m128*)tris->data;
@@ -148,9 +148,9 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
         do {
             char* verts = (char*)builder->unkD8;
             Struct_1410ea6e0_triBase* triBase = (Struct_1410ea6e0_triBase*)((char*)tris->data + triByteOff);
-            int64_t i0 = triBase->unk00;
-            int64_t i1 = triBase->unk04;
-            int64_t i2 = triBase->unk08;
+            int64_t i0 = triBase->indexA;
+            int64_t i1 = triBase->indexB;
+            int64_t i2 = triBase->indexC;
 
             __m128* vertA = &((__m128*)verts)[i0];
             __m128* vertexB = &((__m128*)verts)[i1];
@@ -163,7 +163,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
                 char* extraElem = extraSrc ? ((char*)&((Struct_1410ea6e0_a2_el*)(*extraSrc))[(int64_t)triIdx]) : nullptr;
                 int* rdata = (int*)remap.data;
                 if (builder->unk0D != 0 && (rdata[i0] == -1 || rdata[i1] == -1 || rdata[i2] == -1)) {
-                    int triData = ((Struct_1410ea6e0_data*)((char*)tris->data + triByteOff))->unk0C;
+                    int triData = ((Struct_1410ea6e0_data*)((char*)tris->data + triByteOff))->material;
                     hkpCompressedMeshShapeBuilder_addLeftOverTriangle(builder, vertA, (__int64)vertexB, (__int64)vertexC, triData, extraElem);
                 } else {
                     __m128 mn = _mm_min_ps(_mm_min_ps(_mm_min_ps(kVec4_3p40282e38, *vertA), *vertexB), *vertexC);
@@ -180,7 +180,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
                     _mm_store_ps(diffArr, diff);
 
                     if (threshold < diffArr[axis]) {
-                        int triData = ((Struct_1410ea6e0_data*)((char*)tris->data + triByteOff))->unk0C;
+                        int triData = ((Struct_1410ea6e0_data*)((char*)tris->data + triByteOff))->material;
                         hkpCompressedMeshShapeBuilder_addLeftOverTriangle(builder, vertA, (__int64)vertexB, (__int64)vertexC, triData, extraElem);
                     } else {
                         _mm_storeu_ps((float*)triWrite, _mm_loadu_ps((const float*)((char*)tris->data + triByteOff)));

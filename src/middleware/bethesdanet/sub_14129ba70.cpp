@@ -7,9 +7,9 @@ namespace {
 // Struct_14129ba70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129ba70_a1 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14129ba70_a1) == 0x30, "Struct_14129ba70_a1 layout");
@@ -19,9 +19,9 @@ namespace {
 // Struct_14129ba70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129ba70_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129ba70_a2) == 0x18, "Struct_14129ba70_a2 layout");
 }
@@ -71,12 +71,12 @@ extern "C" unsigned sub_14129ba70(Struct_14129ba70_a1* self /* src: GUESS (mediu
     if (r)
         return r;
     unsigned i = 0;
-    if (self->unk28) {
+    if (self->count) {
         do {
-            Struct_14129ba70_v6* entry = (Struct_14129ba70_v6*)*(char**)(self->unk18 + (size_t)i * 8);
+            Struct_14129ba70_v6* entry = (Struct_14129ba70_v6*)*(char**)(self->entries + (size_t)i * 8);
             {
                 AllocFn f(((char*)dest));
-                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, (IAllocatorFunctor*)&f, dest->unk08, 0x18);
+                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&dest->count, (IAllocatorFunctor*)&f, dest->capacity, 0x18);
                 f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (slotIndex != 0xFFFFFFFFu) {
                     size_t idx = slotIndex;
@@ -87,7 +87,7 @@ extern "C" unsigned sub_14129ba70(Struct_14129ba70_a1* self /* src: GUESS (mediu
                 }
             }
             i = i + 1;
-        } while (i < self->unk28);
+        } while (i < self->count);
         return 0;
     }
     return r;

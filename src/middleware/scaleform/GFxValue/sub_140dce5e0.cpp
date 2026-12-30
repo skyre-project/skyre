@@ -18,7 +18,7 @@ namespace {
 // Struct_140dce5e0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dce5e0_a2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140dce5e0_nodeObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dce5e0_nodeObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dce5e0_nodeObj) == 0x14, "Struct_140dce5e0_nodeObj layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140dce5e0_objKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dce5e0_objKey {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dce5e0_objKey) == 0x28, "Struct_140dce5e0_objKey layout");
 }
@@ -78,7 +78,7 @@ namespace {
 struct Struct_140dce5e0_a1 {
     unsigned char _pad_0[0x8];
     long long table;                    // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* env;                        // 10  src: GUESS (medium)
     void* sink;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dce5e0_a1) == 0x20, "Struct_140dce5e0_a1 layout");
@@ -87,8 +87,8 @@ static_assert(sizeof(Struct_140dce5e0_a1) == 0x20, "Struct_140dce5e0_a1 layout")
 namespace {
 // Struct_140dce5e0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dce5e0_slot {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long nextInChain;                    // 00  src: GUESS (medium)
+    long long key;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dce5e0_slot) == 0x10, "Struct_140dce5e0_slot layout");
 }
@@ -134,7 +134,7 @@ __forceinline void ReleaseGFxString(void* strPtr) {
 extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low) */, const void*** keyDesc /* src: GUESS (low) */, char* valueSource /* src: GUESS (low) */) {
     void* keyStr;
     const void** desc = *keyDesc;
-    GString_ctor_fc900(&keyStr, *desc, ((Struct_140dce5e0_a2*)desc)->unk18);
+    GString_ctor_fc900(&keyStr, *desc, ((Struct_140dce5e0_a2*)desc)->length);
 
     switch ((unsigned char)*valueSource) {
     case 0: {
@@ -154,7 +154,7 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
         break;
     }
     case 2: {
-        bool b = GASValue_ToBool(valueSource, (long long)sinkHolder->unk10);
+        bool b = GASValue_ToBool(valueSource, (long long)sinkHolder->env);
         void* valStr;
         GString_ctor_fc860(&valStr, b ? "true" : "false");
         void* sink = sinkHolder->sink;
@@ -164,7 +164,7 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
     }
     case 3:
     case 4: {
-        double d = GASValue_ToNumber((Val*)valueSource, (char*)sinkHolder->unk10);
+        double d = GASValue_ToNumber((Val*)valueSource, (char*)sinkHolder->env);
         DoubleFormatter fmt;
         sub_140d6fd00(&fmt, d);
         GDoubleFormatter_Convert(&fmt);
@@ -180,11 +180,11 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
     }
     case 5: {
         long long strNode;
-        GASValue_ToStringImpl(valueSource, &strNode, (long long)sinkHolder->unk10, -1, 0);
+        GASValue_ToStringImpl(valueSource, &strNode, (long long)sinkHolder->env, -1, 0);
         void* valStr;
         GString_ctor_fc860(&valStr, *(const char**)strNode);
         Obj* nodeObj = (Obj*)strNode;
-        if ((((Struct_140dce5e0_nodeObj*)nodeObj)->unk10)-- == 1) {
+        if ((((Struct_140dce5e0_nodeObj*)nodeObj)->refCount)-- == 1) {
             GASStringNode_ReleaseNode(nodeObj);
         }
         void* sink = sinkHolder->sink;
@@ -193,7 +193,7 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
         break;
     }
     case 6: {
-        long long objPtr = GASValue_ToObject(valueSource, (long long*)sinkHolder->unk10);
+        long long objPtr = GASValue_ToObject(valueSource, (long long*)sinkHolder->env);
         Struct_140dce5e0_table* table = (Struct_140dce5e0_table*)sinkHolder->table;
         Struct_140dce5e0_objKey* objKey = (Struct_140dce5e0_objKey*)objPtr;
         long long foundEntry = 0;
@@ -202,16 +202,16 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
             long long idx = objPtr & mask;
             long long cur = idx;
             Struct_140dce5e0_slot* slot = (Struct_140dce5e0_slot*)&((Struct_140dce5e0_table_el_2*)table)[(idx + 2 * (idx + 1))];
-            if (slot->unk00 != -2 && (slot->unk08 & mask) == idx) {
+            if (slot->nextInChain != -2 && (slot->key & mask) == idx) {
                 for (;;) {
-                    long long k = slot->unk08;
+                    long long k = slot->key;
                     if ((k & mask) == idx && k == objPtr) {
                         if (cur >= 0) {
                             foundEntry = (unsigned long long)&((Struct_140dce5e0_table_el*)table)[(cur + 1)];
                         }
                         break;
                     }
-                    cur = slot->unk00;
+                    cur = slot->nextInChain;
                     if (cur == -1) {
                         break;
                     }
@@ -225,22 +225,22 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
             pair[0] = (long long*)&objKey;
             pair[1] = (long long*)&objKey;
             GHashSetBase_add(&sinkHolder->table, &sinkHolder->table, pair, objPtr);
-            char* innerObj = (char*)&objKey->unk20;
+            char* innerObj = (char*)&objKey->objectInterface;
             int kind = (*(int (**)(void*))(*(char**)innerObj + 0x10))(innerObj);
             void* sink = sinkHolder->sink;
             Struct_140dce5e0_sinkVtbl* sinkVtbl = (Struct_140dce5e0_sinkVtbl*)*(void**)sink;
             if (kind == 7) {
                 (*(void (**)(void*, void**))sinkVtbl->unk18)(sink, &keyStr);
-                char* inner = (char*)&objKey->unk20;
+                char* inner = (char*)&objKey->objectInterface;
                 (*(void (**)(void*, long long, char*, long long, long long))(*(char**)inner + 0x40))(
-                    inner, (long long)sinkHolder->unk10 + 0xF0, (char*)sinkHolder, 0, 0);
+                    inner, (long long)sinkHolder->env + 0xF0, (char*)sinkHolder, 0, 0);
                 void* sinkAfter = sinkHolder->sink;
                 (*(void (**)(void*))(*(char**)sinkAfter + 0x30))(sinkAfter);
             } else {
                 (*(void (**)(void*, void**))sinkVtbl->unk10)(sink, &keyStr);
-                char* inner = (char*)&objKey->unk20;
+                char* inner = (char*)&objKey->objectInterface;
                 (*(void (**)(void*, long long, char*, long long, long long))(*(char**)inner + 0x40))(
-                    inner, (long long)sinkHolder->unk10 + 0xF0, (char*)sinkHolder, 0, 0);
+                    inner, (long long)sinkHolder->env + 0xF0, (char*)sinkHolder, 0, 0);
                 void* sinkAfter = sinkHolder->sink;
                 (*(void (**)(void*))(*(char**)sinkAfter + 0x28))(sinkAfter);
             }

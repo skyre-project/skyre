@@ -10,7 +10,7 @@ namespace {
 // Struct_140db10e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db10e0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char functionFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db10e0_a1) == 0x11, "Struct_140db10e0_a1 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_140db10e0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140db10e0_a2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x460];         // A0  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x18];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char builtinNames[0x460];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char classRegistry[0x18];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long pMovieRoot;                   // 518
     void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
@@ -33,7 +33,7 @@ namespace {
 // Struct_140db10e0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db10e0_v13 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db10e0_v13) == 0x28, "Struct_140db10e0_v13 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140db10e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db10e0_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db10e0_v8) == 0x14, "Struct_140db10e0_v8 layout");
 }
@@ -121,7 +121,7 @@ extern "C" long long* sub_140db10e0(Struct_140db10e0_a1* src /* src: GUESS (medi
         stageCtorFunction = GASStageCtorFunction_ctor(o78, &ref, object->pMovieRoot);
     else
         stageCtorFunction = 0;
-    src->unk10 = 0;
+    src->functionFlags = 0;
     ((long long*)src)[0] = (long long)stageCtorFunction;
     ((long long*)src)[1] = 0;
 
@@ -148,7 +148,7 @@ extern "C" long long* sub_140db10e0(Struct_140db10e0_a1* src /* src: GUESS (medi
             GASValue_dtor(vals);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffff;
+            prototype->refCount = (prototype->refCount + 1) & 0x8fffffff;
         relRef((char*)pthis->pProto);
         pthis->pProto = prototype;
         pthis->unk80 = 0;
@@ -175,14 +175,14 @@ extern "C" long long* sub_140db10e0(Struct_140db10e0_a1* src /* src: GUESS (medi
     flags.i = 0x12;
     vals[0] = (long long)&flags;
     vals[1] = (long long)&propertyFlags;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, vals, 0xB8908FFCB768F017ull);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->classRegistry, (char*)&object->classRegistry, vals, 0xB8908FFCB768F017ull);
     relRef(propertyFlags.p);
 
     Struct_140db10e0_v13* unk550 = (Struct_140db10e0_v13*)object->pGlobal;
     flags.b = 0;
-    void** vt = (void**)unk550->unk20;
+    void** vt = (void**)unk550->objectInterface;
     unsigned char* value = GASValue_ctor_0baa0(vals, src);
-    ((void (*)(char*, void*, char*, void*, void*))vt[0xa])((char*)&unk550->unk20, &ref, (char*)&object->unkA0, value, &flags);
+    ((void (*)(char*, void*, char*, void*, void*))vt[0xa])((char*)&unk550->objectInterface, &ref, (char*)&object->builtinNames, value, &flags);
     GASValue_dtor(vals);
     relRef((char*)pthis);
     return (long long*)src;

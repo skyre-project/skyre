@@ -24,7 +24,7 @@ namespace {
 // Struct_140882fb0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140882fb0_self {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (low) (field of CombatPath)
 };
 }
 namespace {
@@ -34,7 +34,7 @@ namespace {
 // Struct_140882fb0_tlsCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140882fb0_tlsCtx {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_140882fb0_p158* threadState;      // 158  src: GUESS (low)
 };
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140882fb0_pathData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140882fb0_pathData {
     unsigned char _pad_0[0x60];
-    float unk60;  // 60
+    float unreachableDistance;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     unsigned int unk68;  // 68
 };
@@ -72,7 +72,7 @@ namespace {
 // Struct_140882fb0_pathSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882fb0_pathSub {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
+    unsigned char flags;  // 2C  src: GUESS (medium)
     unsigned char _pad_2D[0x3];
 };
 }
@@ -80,13 +80,13 @@ namespace {
 // Struct_140882fb0_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140882fb0_tbl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char offsetMap[0x4];           // 08  src: GUESS (medium)
+    unsigned int mapCapacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* entries;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* storage;                        // 30  src: GUESS (medium)
 };
 }
 extern "C" void** ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);  // 14055f110
@@ -185,7 +185,7 @@ void CombatBehaviorAdvance::Update() {
         if (CombatTargetLocationSearchResult_GetResult(*(char**)&self->lastState, (char**)&guard.p)) {
             RefObj* newRef = guard.p;  // src: GUESS (medium) refcounted handle to store in TLS slot
             Struct_140882fb0_tlsCtx* tlsCtx = (Struct_140882fb0_tlsCtx*)core5_tls6a0;  // src: GUESS (medium) TLS context
-            SlicePtr slice = *(SlicePtr*)tlsCtx->unk128;  // src: GUESS (medium) scatter slice
+            SlicePtr slice = *(SlicePtr*)tlsCtx->currentContext;  // src: GUESS (medium) scatter slice
             CombatBehaviorContextCloseMovement* target = (CombatBehaviorContextCloseMovement*)(slice.base ? (*slice.base + slice.offset) : nullptr);  // src: GUESS (medium) slot address
             CombatTargetLocation* oldRef = (CombatTargetLocation*)target->targetLocation;  // src: GUESS (medium) previous handle in slot [retyped vcall CombatTargetLocation: GUESS (confidence: medium), read off the code]
             if (oldRef != (CombatTargetLocation*)newRef) {
@@ -205,22 +205,22 @@ void CombatBehaviorAdvance::Update() {
     pathObj = (Struct_140194c20*)*((char**)self);
     if ((unsigned int)((int)pathObj->unk14 - 1) <= 2) {
         Struct_140882fb0_pathSub* pathSub = (Struct_140882fb0_pathSub*)pathObj->unk30;  // src: GUESS (medium) sub-object at +0x30
-        if ((pathSub->unk2C & 1) != 0) {
+        if ((pathSub->flags & 1) != 0) {
             Struct_140882fb0_pathData* pathData = (Struct_140882fb0_pathData*)*(char**)&self->actor;  // src: GUESS (medium) data block holding float at +0x60
             Struct_140882fb0_tlsCtx* tlsCtx = (Struct_140882fb0_tlsCtx*)core5_tls6a0;  // src: GUESS (medium) TLS context
-            SlicePtr slice = *(SlicePtr*)tlsCtx->unk128;  // src: GUESS (medium) scatter slice
+            SlicePtr slice = *(SlicePtr*)tlsCtx->currentContext;  // src: GUESS (medium) scatter slice
             char* target = slice.base ? (*slice.base + slice.offset) : nullptr;  // src: GUESS (medium) slot address
-            if (CombatBehaviorContextCloseMovement_CheckShouldStop(target, pathData->unk60)) {
+            if (CombatBehaviorContextCloseMovement_CheckShouldStop(target, pathData->unreachableDistance)) {
                 CombatPath_Stop((long long*)*((char**)self));
             }
         }
     }
 
-    int state = ((Struct_140882fb0_self*)(*(char**)self))->unk14;  // src: GUESS (medium) CombatPath state
+    int state = ((Struct_140882fb0_self*)(*(char**)self))->state;  // src: GUESS (medium) CombatPath state
     if (state == 5) {
         Struct_140882fb0_pathData* pathData = (Struct_140882fb0_pathData*)*(char**)&self->actor;  // src: GUESS (medium) data block holding float at +0x60
         if (pathData->unk68 != 2) {
-            float val = pathData->unk60;  // src: GUESS (medium) float parameter
+            float val = pathData->unreachableDistance;  // src: GUESS (medium) float parameter
             Struct_140882fb0_tlsCtx* tlsCtx = (Struct_140882fb0_tlsCtx*)core5_tls6a0;  // src: GUESS (medium) TLS context
             Struct_140882fb0_p158* threadState = tlsCtx->threadState;  // src: GUESS (low) intermediate TLS pointer
             Struct_140882fb0_p20* hashState = threadState->hashState;  // src: GUESS (low) intermediate pointer
@@ -232,7 +232,7 @@ void CombatBehaviorAdvance::Update() {
             unsigned int offset = 0;  // src: GUESS (medium) scatter offset for key
             HashEntry* entries = (HashEntry*)tbl->entries;  // src: GUESS (medium) bucket array
             if (entries) {
-                unsigned int mask = tbl->unk0C - 1;  // src: GUESS (medium) bucket mask
+                unsigned int mask = tbl->mapCapacity - 1;  // src: GUESS (medium) bucket mask
                 HashEntry* cur = &entries[hash & mask];  // src: GUESS (medium) bucket walk cursor
                 if (cur->next != nullptr) {
                     HashEntry* sentinel = (HashEntry*)tbl->sentinel;  // src: GUESS (medium) chain end marker
@@ -247,13 +247,13 @@ void CombatBehaviorAdvance::Update() {
             }
             {
                 AllocResult res;  // src: GUESS (medium) allocation result
-                ByteBuffer_ReserveAdvance(&tbl->unk30, (void**)&res, 4);
+                ByteBuffer_ReserveAdvance(&tbl->storage, (void**)&res, 4);
                 offset = res.offset;
                 u64 key = (unsigned long long)TargetUnreachableDistanceKey;  // src: GUESS (medium) hash key
-                BSTHashMap_Insert_644c0(&tbl->unk08, &key, &offset);
+                BSTHashMap_Insert_644c0(&tbl->offsetMap, &key, &offset);
             }
         found:
-            *(float*)((char*)tbl->unk30 + offset) = val;
+            *(float*)((char*)tbl->storage + offset) = val;
         }
         char* tlsCtx = core5_tls6a0;  // src: GUESS (medium) TLS context
         CombatBehaviorThread_SetStatus(tlsCtx, (char*)1);

@@ -7,7 +7,7 @@
 namespace {
 // Struct_1409b48c0_node: a record only this function uses (the 0x18-byte refcounted node it allocates); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1409b48c0_node {
-    int unk00;  // 00  refcount
+    int refCount;  // 00  refcount  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
@@ -15,20 +15,20 @@ struct Struct_1409b48c0_node {
 static_assert(sizeof(Struct_1409b48c0_node) == 0x18, "Struct_1409b48c0_node layout");
 // Struct_1409b48c0_lock: a record only this function uses (the lock word pair at self+0xD8); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1409b48c0_lock {
-    unsigned int unk00;                 // 00  owner thread id
-    int unk04;                          // 04  recursion count
+    unsigned int ownerThread;                 // 00  owner thread id  src: GUESS (medium)
+    int lockCount;                          // 04  recursion count  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b48c0_lock) == 0x8, "Struct_1409b48c0_lock layout");
 // Struct_1409b48c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b48c0_self {
     unsigned char _pad_0[0xD8];
-    Struct_1409b48c0_lock unkD8;  // D8
+    Struct_1409b48c0_lock lock;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b48c0_self) == 0xE0, "Struct_1409b48c0_self layout");
 // Struct_1409b48c0_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b48c0_pair {
     unsigned char _pad_0[0x8];
-    Struct_1409b48c0_node* unk08;  // 08
+    Struct_1409b48c0_node* fragment;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b48c0_pair) == 0x10, "Struct_1409b48c0_pair layout");
 }
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS 
                                       void* const* srcB /* src: GUESS (low) */) {
     unsigned* tlsSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tag(tlsSlot);
-    Struct_1409b48c0_lock* lockWord = &self->unkD8;  // src: GUESS (medium)
+    Struct_1409b48c0_lock* lockWord = &self->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockWord, 0);
     void* slots[3];  // src: GUESS (medium)
     slots[0] = 0;
@@ -75,18 +75,18 @@ extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS 
     Struct_1409b48c0_node* entry = node;  // src: GUESS (medium)
     slots[2] = node;
     if (node) {
-        node->unk00 = 0;
+        node->refCount = 0;
         BSFixedString_ctor_b1040(node->unk08, (void*)srcA);
         BSFixedString_ctor_b1040(node->unk10, (void*)srcB);  // the entry stores the node itself (entry stays node)
     } else {
         entry = nullptr;
     }
     Struct_1409b48c0_pair* pair = (Struct_1409b48c0_pair*)slots[0];  // src: GUESS (medium)
-    Struct_1409b48c0_node* oldNode = pair->unk08;  // src: GUESS (medium)
+    Struct_1409b48c0_node* oldNode = pair->fragment;  // src: GUESS (medium)
     if (entry != oldNode) {
         if (entry)
             _InterlockedIncrement((volatile long*)entry);
-        pair->unk08 = entry;
+        pair->fragment = entry;
         if (oldNode) {
             if (_InterlockedExchangeAdd((volatile long*)oldNode, -1) == 1) {
                 BSFixedString_Release(oldNode->unk10);
@@ -98,13 +98,13 @@ extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS 
     BSTSmartPointerIntrusiveRefCount_Release_b9000(slots[0]);
     if (lockWord) {
         _mm_lfence();
-        if (lockWord->unk00 == GetCurrentThreadId()) {
-            if (lockWord->unk04 == 1) {
-                lockWord->unk00 = 0;
+        if (lockWord->ownerThread == GetCurrentThreadId()) {
+            if (lockWord->lockCount == 1) {
+                lockWord->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockWord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockWord->unk04);
+                _InterlockedDecrement((volatile long*)&lockWord->lockCount);
             }
         }
     }

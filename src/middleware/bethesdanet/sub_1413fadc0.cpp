@@ -21,8 +21,8 @@ struct Struct_1413fadc0_a2 {
     unsigned char _pad_0[0x58];
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x74];
-    long long unkD0;                    // D0
-    unsigned char unkD8;                // D8
+    long long textLength;                    // D0  src: GUESS (low)
+    unsigned char inlineText;                // D8  src: GUESS (low)
     unsigned char _pad_D9[0x65F];
     unsigned char unk738;               // 738
     unsigned char _pad_739[0x4F];
@@ -51,7 +51,7 @@ namespace {
 // Struct_1413fadc0_o1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fadc0_o1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;                // 48
+    unsigned char hasText;                // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fadc0_o1) == 0x49, "Struct_1413fadc0_o1 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1413fadc0_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fadc0_o2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;                // 48
+    unsigned char hasText;                // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fadc0_o2) == 0x49, "Struct_1413fadc0_o2 layout");
 }
@@ -92,9 +92,9 @@ extern "C" char* sub_1413fadc0(char* dst /* src: GUESS (medium) */, char* src /*
     char* c8 = dst + 0xC8;
     ((Struct_1413fadc0_c8*)c8)->unk08 = 0;
     ((Struct_1413fadc0_c8*)c8)->unk10 = 0;
-    EHCALL(FixedString_Append_59dd0(c8, src + 0xD8, ((Struct_1413fadc0_a2*)src)->unkD0));
-    ((Struct_1413fadc0_a2*)src)->unkD0 = 0;
-    ((Struct_1413fadc0_a2*)src)->unkD8 = 0;
+    EHCALL(FixedString_Append_59dd0(c8, src + 0xD8, ((Struct_1413fadc0_a2*)src)->textLength));
+    ((Struct_1413fadc0_a2*)src)->textLength = 0;
+    ((Struct_1413fadc0_a2*)src)->inlineText = 0;
     EHCALL(FixedString_FixedString_Move_f9910(dst + 0x1D8, src + 0x1D8));
     EHCALL(FixedString_FixedString_Move_f9700(dst + 0x238, src + 0x238));
     EHCALL(FixedString_FixedString_Move_f9700(dst + 0x358, src + 0x358));
@@ -105,13 +105,13 @@ extern "C" char* sub_1413fadc0(char* dst /* src: GUESS (medium) */, char* src /*
     EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x660, src + 0x660));
     EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x6A8, src + 0x6A8));
     Struct_1413fadc0_o1* o1 = (Struct_1413fadc0_o1*)(dst + 0x6F0);
-    o1->unk48 = ((Struct_1413fadc0_a2*)src)->unk738;
+    o1->hasText = ((Struct_1413fadc0_a2*)src)->unk738;
     if (((Struct_1413fadc0_a2*)src)->unk738) {
         EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x6F0, src + 0x6F0));
         ((Struct_1413fadc0_a2*)src)->unk738 = 0;
     }
     Struct_1413fadc0_o2* o2 = (Struct_1413fadc0_o2*)(dst + 0x740);
-    o2->unk48 = ((Struct_1413fadc0_a2*)src)->unk788;
+    o2->hasText = ((Struct_1413fadc0_a2*)src)->unk788;
     if (((Struct_1413fadc0_a2*)src)->unk788) {
         EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x740, src + 0x740));
         ((Struct_1413fadc0_a2*)src)->unk788 = 0;

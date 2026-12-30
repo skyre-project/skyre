@@ -9,7 +9,7 @@ namespace {
 // Struct_1414dc5c0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dc5c0_entry_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char payloadString[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dc5c0_entry_2) == 0x10, "Struct_1414dc5c0_entry_2 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_1414dc5c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dc5c0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int typeTag;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dc5c0_entry) == 0x20, "Struct_1414dc5c0_entry layout");
 }
@@ -31,10 +31,10 @@ struct Struct_1414dc5c0_table {
     unsigned char _pad_0[0x4];
     unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int lastFree;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* scrapHeap;                        // 18  src: GUESS (medium)
+    void* entries;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dc5c0_table) == 0x28, "Struct_1414dc5c0_table layout");
 }
@@ -42,31 +42,31 @@ extern "C" void EmptyFunction_dcc50(void*, void*);  // 1414dcc50
 // sub_140cdfc60 = ScrapHeap::Deallocate (known name, comment only)
 // sub_140eb1100 = BSFixedString::Release (known name, comment only)
 extern "C" void sub_1414dc5c0(Struct_1414dc5c0_table* table /* src: GUESS (medium) */) noexcept {
-    Struct_1414dc5c0_entry* entry = (Struct_1414dc5c0_entry*)table->unk20;  // src: GUESS (medium)
+    Struct_1414dc5c0_entry* entry = (Struct_1414dc5c0_entry*)table->entries;  // src: GUESS (medium)
     if (entry) {
         unsigned count = table->count;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
-                if (entry->unk18) {
+                if (entry->next) {
                     // run the value destructor, then unlink the entry
-                    EmptyFunction_dcc50(entry, &entry->unk08);
-                    entry->unk18 = 0;
+                    EmptyFunction_dcc50(entry, &entry->typeTag);
+                    entry->next = 0;
                     // tag 1 or 2 means the Value holds a BSFixedString payload
-                    if (entry->unk08 - 1 <= 1) BSFixedString_Release(((Struct_1414dc5c0_entry_2*)entry)->unk0C);
+                    if (entry->typeTag - 1 <= 1) BSFixedString_Release(((Struct_1414dc5c0_entry_2*)entry)->payloadString);
                     BSFixedString_Release(entry);
                 }
                 ++entry;
             } while (count);
-            entry = (Struct_1414dc5c0_entry*)table->unk20;
+            entry = (Struct_1414dc5c0_entry*)table->entries;
         }
         // free the entry array, then zero the bookkeeping fields
-        ScrapHeap_Deallocate(table->unk18, entry);
+        ScrapHeap_Deallocate(table->scrapHeap, entry);
         *(long long*)&table->count = 0;
-        table->unk20 = 0;
-        table->unk0C = 0;
+        table->entries = 0;
+        table->lastFree = 0;
     } else {
         *(long long*)&table->count = 0;
-        table->unk0C = 0;
+        table->lastFree = 0;
     }
 }

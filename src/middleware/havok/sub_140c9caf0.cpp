@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140c9caf0_v5_2) == 0x18, "Struct_140c9caf0_v5_2 layo
 namespace {
 // Struct_140c9caf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9caf0_self {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    long long blocks;                    // 00  src: GUESS (medium)
+    int blockCount;                          // 08  src: GUESS (medium)
+    unsigned int blockCapacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9caf0_self) == 0x10, "Struct_140c9caf0_self layout");
 }
@@ -27,11 +27,11 @@ static_assert(sizeof(Struct_140c9caf0_self) == 0x10, "Struct_140c9caf0_self layo
 namespace {
 // Struct_140c9caf0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9caf0_v5 {
-    unsigned int unk00;  // 00
+    unsigned int bytesUsed;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    char unk10;  // 10
+    char firstEntryType;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x2];
-    char unk13;  // 13
+    char firstEntrySize;  // 13  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140c9caf0_v5) == 0x18, "Struct_140c9caf0_v5 layout");
@@ -47,17 +47,17 @@ extern "C" unsigned int DAT_14325a844;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c9caf0(Struct_140c9caf0_self* listObj /* src: GUESS (medium) */) {
     Struct_140c9caf0_self* self = listObj;
-    self->unk08 = 0;
-    if ((int)(self->unk0C & 0x3fffffffu) < 4) {
+    self->blockCount = 0;
+    if ((int)(self->blockCapacityAndFlags & 0x3fffffffu) < 4) {
         int newCap = 4;
-        int t = 2 * (int)(self->unk0C & 0x3fffffffu);
+        int t = 2 * (int)(self->blockCapacityAndFlags & 0x3fffffffu);
         if (t > 4)
             newCap = t;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)listObj, newCap, 8);
     }
-    if (self->unk08 == (int)(self->unk0C & 0x3fffffffu))
+    if (self->blockCount == (int)(self->blockCapacityAndFlags & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)listObj, 8);
-    ++self->unk08;
+    ++self->blockCount;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     void* blockMem = obj->blockAlloc(0x200);
@@ -66,11 +66,11 @@ extern "C" long long sub_140c9caf0(Struct_140c9caf0_self* listObj /* src: GUESS 
         *(unsigned*)blockMem = 0;
     else
         blockRec = 0;
-    long long result = listObj->unk00;
+    long long result = listObj->blocks;
     *(void**)result = blockRec;
-    blockRec->unk13 = 0x10;
-    blockRec->unk10 = 1;
+    blockRec->firstEntrySize = 0x10;
+    blockRec->firstEntryType = 1;
     *(long long*)((Struct_140c9caf0_v5_2*)blockRec)->unk14 = -1LL;
-    blockRec->unk00 = 0x10;
+    blockRec->bytesUsed = 0x10;
     return result;
 }

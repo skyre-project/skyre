@@ -48,7 +48,7 @@ namespace {
 struct Struct_1401d3490_this {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x10];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char model[0x10];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk88[0x18];          // 88  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
     unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
@@ -188,7 +188,7 @@ TESForm* TESForm::GetModelComponent() {
         case 0x1D:
         case 0x27:
         case 0x28:
-            subobject = ((Struct_1401d3490_this*)this)->unk78;
+            subobject = ((Struct_1401d3490_this*)this)->model;
             break;
         case 0x24: {
             DerivedAt20* derived = (DerivedAt20*)((char*)this - 0x20);  // src: GUESS (low)

@@ -7,8 +7,8 @@ namespace {
 // Struct_141288360_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141288360_dst {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long text;           // 08  src: GUESS (low)
+    unsigned int textLength;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -24,7 +24,7 @@ namespace {
 // Struct_141288360_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141288360_src {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long text;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -43,11 +43,11 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" uint64_t sub_141288360(void* allocator /* src: GUESS (low) */, Struct_141288360_dst* dst, Struct_141288360_src* src) {
     dst->unk00 = src->unk00;
     const char* v = str_Empty_19;
-    dst->unk08 = 0;
-    dst->unk10 = 0;
-    if (src->unk08)
-        v = (const char*)src->unk08;
-    BSString_Set_0d710((BSStr*)&dst->unk08, v, 0);
+    dst->text = 0;
+    dst->textLength = 0;
+    if (src->text)
+        v = (const char*)src->text;
+    BSString_Set_0d710((BSStr*)&dst->text, v, 0);
     dst->unk18 = src->unk18;
     dst->unk1C = src->unk1C;
     dst->unk20 = src->unk20;

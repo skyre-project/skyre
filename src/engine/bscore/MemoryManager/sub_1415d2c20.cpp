@@ -13,9 +13,9 @@ struct Struct_1415d2c20_styleData {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
+    float fontSize;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18
+    unsigned char fontName[0x8];           // 18  src: GUESS (medium)
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
     unsigned char unk22;                // 22
@@ -69,8 +69,8 @@ extern "C" float* sub_1415d2c20(float* result /* src: GUESS (medium) */, float* 
     rec.w1 = styleData->unk04;
     rec.w2 = styleData->unk08;
     rec.w3 = styleData->unk0C;
-    rec.f4 = styleData->unk10;
-    Obj fontName((char*)&styleData->unk18);  // src: GUESS (low)
+    rec.f4 = styleData->fontSize;
+    Obj fontName((char*)&styleData->fontName);  // src: GUESS (low)
     fontName.b0 = styleData->unk20;
     fontName.b1 = styleData->unk21;
     fontName.b2 = styleData->unk22;

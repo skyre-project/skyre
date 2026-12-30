@@ -57,8 +57,8 @@ namespace {
 struct Struct_1416170b0_bar {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x30];
-    char* unk38;                        // 38
-    char* unk40;                        // 40
+    char* childBegin;                        // 38  src: GUESS (medium)
+    char* childEnd;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416170b0_bar) == 0x48, "Struct_1416170b0_bar layout");
 }
@@ -68,8 +68,8 @@ namespace {
 struct Struct_1416170b0_child {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    char* unk38;                        // 38
-    char* unk40;                        // 40
+    char* childBegin;                        // 38  src: GUESS (medium)
+    char* childEnd;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416170b0_child) == 0x48, "Struct_1416170b0_child layout");
 }
@@ -79,8 +79,8 @@ namespace {
 struct Struct_141617230_child {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childBegin;                    // 38  src: GUESS (medium)
+    long long childEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141617230_child) == 0x48, "Struct_141617230_child layout");
 }
@@ -90,8 +90,8 @@ namespace {
 struct Struct_141617230_root {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childBegin;                    // 38  src: GUESS (medium)
+    long long childEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141617230_root) == 0x48, "Struct_141617230_root layout");
 }
@@ -106,10 +106,10 @@ namespace {
 // Struct_141617230_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141617230_node {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float x;                        // 0C  src: GUESS (medium)
+    float y;                        // 10  src: GUESS (medium)
+    float width;                        // 14  src: GUESS (medium)
+    float height;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141617230_node) == 0x20, "Struct_141617230_node layout");
@@ -130,10 +130,10 @@ namespace {
 struct Struct_141617230_target {
     void* prev;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float x;                        // 0C  src: GUESS (medium)
+    float y;                        // 10  src: GUESS (medium)
+    float width;                        // 14  src: GUESS (medium)
+    float height;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141617230_target) == 0x20, "Struct_141617230_target layout");
@@ -349,8 +349,8 @@ unsigned __int64 LoadOrderArchive::Update() {
         void (*updateFn)(void*) = *(void (**)(void*))(child->unk00 + 0x10);  // src: GUESS (medium)
         if (child->unk00 == UI_Button3_vftable) {
             if (((char*)child)[8]) {
-                for (unsigned __int64 j = 0; j < (unsigned __int64)((child->unk40 - child->unk38) >> 3); ++j) {
-                    void* grandchild = *(void**)(child->unk38 + 8 * j);  // src: GUESS (low)
+                for (unsigned __int64 j = 0; j < (unsigned __int64)((child->childEnd - child->childBegin) >> 3); ++j) {
+                    void* grandchild = *(void**)(child->childBegin + 8 * j);  // src: GUESS (low)
                     (*(void (**)(void*))(*(char**)grandchild + 0x10))(grandchild);
                 }
             }
@@ -371,13 +371,13 @@ unsigned __int64 LoadOrderArchive::Update() {
         ((char*)bar)[0x68] = 1;
     }
     if (((char*)bar)[8]) {
-        ret = (bar->unk40 - bar->unk38) >> 3;
+        ret = (bar->childEnd - bar->childBegin) >> 3;
         if (ret) {
             do {
-                void* item = *(void**)(bar->unk38 + 8 * dispatched);  // src: GUESS (low)
+                void* item = *(void**)(bar->childBegin + 8 * dispatched);  // src: GUESS (low)
                 (*(void (**)(void*))(*(char**)item + 0x10))(item);
                 ++dispatched;
-                ret = (bar->unk40 - bar->unk38) >> 3;
+                ret = (bar->childEnd - bar->childBegin) >> 3;
             } while (dispatched < ret);
         }
     }
@@ -394,8 +394,8 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
         if (child->unk00 == UI_Button3_vftable) {
             // container child: update each of its own children
             unsigned long long grandIndex = 0;  // src: GUESS (medium)
-            while (grandIndex < (unsigned long long)((child->unk40 - child->unk38) >> 3)) {
-                char* grandchild = ((char**)child->unk38)[grandIndex];  // src: GUESS (medium)
+            while (grandIndex < (unsigned long long)((child->childEnd - child->childBegin) >> 3)) {
+                char* grandchild = ((char**)child->childBegin)[grandIndex];  // src: GUESS (medium)
                 (*(void (**)(void*, float))(*(char**)grandchild + 0x18))(grandchild, f);
                 grandIndex++;
             }
@@ -408,8 +408,8 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
     Struct_141617230_root* root = (Struct_141617230_root*)this->unk58;  // src: GUESS (medium)
     void (*rootUpdate)(void*, float) = *(void (**)(void*, float))(root->unk00 + 0x18);  // src: GUESS (medium)
     if (root->unk00 == UI_bottomBar_vftable) {
-        while (idx < (unsigned long long)((root->unk40 - root->unk38) >> 3)) {
-            char* item = ((char**)root->unk38)[idx];  // src: GUESS (medium)
+        while (idx < (unsigned long long)((root->childEnd - root->childBegin) >> 3)) {
+            char* item = ((char**)root->childBegin)[idx];  // src: GUESS (medium)
             (*(void (**)(void*, float))(*(char**)item + 0x18))(item, f);
             idx++;
         }
@@ -420,19 +420,19 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
     Struct_141617230_node* node = (Struct_141617230_node*)((char**)this->unkC0)[(__int64)this->unkD8];  // src: GUESS (medium)
     Struct_141617230_target* target = (Struct_141617230_target*)this->unkA0;  // src: GUESS (medium)
     float bounds[4];  // src: GUESS (low)
-    bounds[0] = node->unk0C;
-    bounds[1] = node->unk10;
-    bounds[2] = node->unk14;
-    bounds[3] = node->unk18;
+    bounds[0] = node->x;
+    bounds[1] = node->y;
+    bounds[2] = node->width;
+    bounds[3] = node->height;
     void** prev = (void**)target->prev;  // src: GUESS (medium)
     if ((void**)target->prev != (void**)UI_image3_vftable) {
         // target has a custom setter: defer to its vtable slot 8
         return (void**)((void* (*)(void*, void*))((void**)prev)[8])(target, bounds);
     }
-    target->unk0C = bounds[0];
-    target->unk10 = bounds[1];
-    target->unk14 = bounds[2];
-    target->unk18 = bounds[3];
+    target->x = bounds[0];
+    target->y = bounds[1];
+    target->width = bounds[2];
+    target->height = bounds[3];
     return prev;  // src: GUESS (low)
 }
 

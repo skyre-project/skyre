@@ -14,8 +14,8 @@ namespace {
 // Struct_14020e220_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020e220_entry {
     unsigned char _pad_0[0x8];
-    Struct_14020e220_inner* unk08;      // 08
-    void* unk10;                        // 10
+    Struct_14020e220_inner* mappedValue;      // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e220_entry) == 0x18, "Struct_14020e220_entry layout");
 }
@@ -56,11 +56,11 @@ namespace {
 // Struct_14020e220_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e220_inner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_14020e220_refHolder* unk18;  // 18
+    Struct_14020e220_refHolder* stream;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e220_inner) == 0x30, "Struct_14020e220_inner layout");
 }
@@ -70,7 +70,7 @@ namespace {
 struct Struct_14020e220_refHolder {
     Struct_14020e220_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14020e220_refHolder) == 0x18, "Struct_14020e220_refHolder layout");
@@ -80,9 +80,9 @@ namespace {
 // Struct_14020e220_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14020e220_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int freeIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* arrayBase;  // 20  src: GUESS (low)
 };
@@ -99,38 +99,38 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) */, Opaque_14020e220_param2* param2 /* src: GUESS (low) */, bool releaseAll /* src: GUESS (high) */) {
     Struct_14020e220_entry* entry = (Struct_14020e220_entry*)self->arrayBase;  // src: GUESS (medium)
     if (entry) {
-        int remaining = self->unk04;  // src: GUESS (medium)
+        int remaining = self->capacity;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
-                    Struct_14020e220_inner* inner = entry->unk08;  // src: GUESS (medium)
+                if (entry->next) {
+                    Struct_14020e220_inner* inner = entry->mappedValue;  // src: GUESS (medium)
                     if (inner) {
-                        Struct_14020e220_refHolder* refHolder = inner->unk18;  // src: GUESS (medium)
+                        Struct_14020e220_refHolder* refHolder = inner->stream;  // src: GUESS (medium)
                         if (refHolder) {
-                            _mm_prefetch((char*)&refHolder->unk10, _MM_HINT_T0);
+                            _mm_prefetch((char*)&refHolder->refCount, _MM_HINT_T0);
                             // lock-free clear of the low flag bits in the holder's state word
                             int observed;  // src: GUESS (medium)
                             do {
-                                observed = refHolder->unk10;
-                            } while (observed != _InterlockedCompareExchange((volatile long*)&refHolder->unk10,
+                                observed = refHolder->refCount;
+                            } while (observed != _InterlockedCompareExchange((volatile long*)&refHolder->refCount,
                                                                              observed & 0xFFFFFFF1, observed));
                             ((BSResource__StreamBase*)refHolder)->DoClose();  // class: GUESS (confidence: medium) (read, not recorded)
                         }
-                        Opaque_14020e220_payload* payload = (Opaque_14020e220_payload*)inner->unk08;  // src: GUESS (medium)
+                        Opaque_14020e220_payload* payload = (Opaque_14020e220_payload*)inner->buffer;  // src: GUESS (medium)
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         MemoryManager_Instance_cbuffer.Deallocate(payload, false);
-                        BSFixedString_Release((clib::BSFixedString*)&inner->unk28);
-                        Struct_14020e220_refHolder* sharedRef = inner->unk18;  // src: GUESS (medium)
+                        BSFixedString_Release((clib::BSFixedString*)&inner->name);
+                        Struct_14020e220_refHolder* sharedRef = inner->stream;  // src: GUESS (medium)
                         if (sharedRef) {
                             // drop one count (0x1000 step) atomically; release when the high bits reach zero
-                            int curVal = sharedRef->unk10;  // src: GUESS (medium)
+                            int curVal = sharedRef->refCount;  // src: GUESS (medium)
                             int prevVal, newVal;  // src: GUESS (medium)
                             do {
                                 prevVal = curVal;
                                 newVal = curVal - 0x1000;
-                                curVal = _InterlockedCompareExchange((volatile long*)&sharedRef->unk10,
+                                curVal = _InterlockedCompareExchange((volatile long*)&sharedRef->refCount,
                                                                      curVal - 0x1000, curVal);
                             } while (curVal != prevVal);
                             if ((newVal & 0xFFFFF000) == 0)
@@ -138,26 +138,26 @@ extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) *
                         }
                         operator_delete_sized(inner, 0x38);
                     }
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     BSFixedString_Release((clib::BSFixedString*)entry);
                 }
                 ++entry;
             } while (remaining);
-            remaining = self->unk04;
+            remaining = self->capacity;
         }
         if (releaseAll) {
             Struct_14020e220_arrayBase* arrayBase = (Struct_14020e220_arrayBase*)self->arrayBase;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
-            self->unk04 = 0;
+            self->capacity = 0;
             self->arrayBase = 0;
             remaining = 0;
         }
-        self->unk08 = remaining;
-        self->unk0C = remaining;
+        self->freeCount = remaining;
+        self->freeIndex = remaining;
     } else {
-        *(void**)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(void**)&self->capacity = 0;
+        self->freeIndex = 0;
     }
 }

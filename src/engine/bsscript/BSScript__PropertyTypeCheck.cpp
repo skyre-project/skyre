@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_1414e3890_unk00) == 0x18, "Struct_1414e3890_unk00 la
 namespace {
 // Struct_1414e3890_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e3890_ctx {
-    Struct_1414e3890_unk00* unk00;      // 00
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    Struct_1414e3890_unk00* linkerProcessor;      // 00  src: GUESS (medium)
+    void* objectName;                        // 08  src: GUESS (medium)
+    unsigned char hasFailed;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1414e3890_ctx) == 0x18, "Struct_1414e3890_ctx layout");
@@ -121,16 +121,16 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
 
             long long funcPtr = 0;  // src: GUESS (medium) refcounted function object
             BSScript_PropertyTypeInfo_GetGetFunction(prop, &funcPtr);
-            if (!BSScript_LinkerProcessor_FunctionSignaturesMatch((BSScript__LinkerProcessor*)ctx->unk00, &stub, (void*)funcPtr)) {
+            if (!BSScript_LinkerProcessor_FunctionSignaturesMatch((BSScript__LinkerProcessor*)ctx->linkerProcessor, &stub, (void*)funcPtr)) {
                 char buf[1024];  // src: GUESS (medium) error message buffer
                 crt_sprintf_s_18990(
                     buf,
                     0x400u,
                     "Error: Property get function for property \"%s\" in object \"%s\" does not have the correct form.",
                     *propName,
-                    (const char*)ctx->unk08);
-                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->unk00->unk10, buf, 2u);
-                ctx->unk10 = 1;
+                    (const char*)ctx->objectName);
+                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linkerProcessor->unk10, buf, 2u);
+                ctx->hasFailed = 1;
             }
             if (funcPtr && _InterlockedExchangeAdd((volatile long*)(funcPtr + 8), -1) == 1) {
                 ((PolymorphicObject*)funcPtr)->DeletingDtor(1);
@@ -187,16 +187,16 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
 
             long long funcPtr = 0;  // src: GUESS (medium) refcounted function object
             BSScript_PropertyTypeInfo_GetGetFunction(prop, &funcPtr);
-            if (!BSScript_LinkerProcessor_FunctionSignaturesMatch((BSScript__LinkerProcessor*)ctx->unk00, &stub, (void*)funcPtr)) {
+            if (!BSScript_LinkerProcessor_FunctionSignaturesMatch((BSScript__LinkerProcessor*)ctx->linkerProcessor, &stub, (void*)funcPtr)) {
                 char buf[1024];  // src: GUESS (medium) error message buffer
                 crt_sprintf_s_18990(
                     buf,
                     0x400u,
                     "Error: Property set function for property \"%s\" in object \"%s\" does not have the correct form.",
                     *propName,
-                    (const char*)ctx->unk08);
-                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->unk00->unk10, buf, 2u);
-                ctx->unk10 = 1;
+                    (const char*)ctx->objectName);
+                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linkerProcessor->unk10, buf, 2u);
+                ctx->hasFailed = 1;
             }
             if (funcPtr && _InterlockedExchangeAdd((volatile long*)(funcPtr + 8), -1) == 1) {
                 ((PolymorphicObject*)funcPtr)->DeletingDtor(1);

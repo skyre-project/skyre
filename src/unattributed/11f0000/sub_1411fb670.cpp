@@ -5,8 +5,8 @@
 namespace {
 // Struct_1411fb670_outPoint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411fb670_outPoint {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
     float zBits;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -17,7 +17,7 @@ namespace {
 // Struct_1411fb670_segStart: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411fb670_segStart {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int y;                 // 04  src: GUESS (medium)
     int zBits;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -30,9 +30,9 @@ extern "C" __int64 sub_1411fb670(Struct_1411fb670_segStart* segStart /* src: GUE
     s64 result;  // src: GUESS (low) [retyped result -> s64: GUESS (confidence: low), read off the code]
     if (ptA[0] == pointB[0] && pointB[1] == ptA[1] && pointB[2] == ptA[2]) {
         // Points coincide: copy the first endpoint.
-        outPoint->unk00 = ax;
-        result = segStart->unk04;
-        *(int*)&outPoint->unk04 = result;
+        outPoint->x = ax;
+        result = segStart->y;
+        *(int*)&outPoint->y = result;
         *(int*)&outPoint->zBits = segStart->zBits;
     } else {
         float yD = pointD[1];  // src: GUESS (low)
@@ -47,21 +47,21 @@ extern "C" __int64 sub_1411fb670(Struct_1411fb670_segStart* segStart /* src: GUE
         float iz = ((pointB[2] - ptA[2]) * t) + ptA[2];  // src: GUESS (medium)
         if ((sideA * sideB) <= 0.0f) {
             // Segments cross: output the intersection point.
-            outPoint->unk00 = ix;
-            outPoint->unk04 = iy;
+            outPoint->x = ix;
+            outPoint->y = iy;
             outPoint->zBits = iz;
         } else {
             // No crossing: output whichever endpoint is closer to the intersection.
             int zBits;  // src: GUESS (low)
             if ((((iy - ay) * (iy - ay)) + ((ix - ax) * (ix - ax)) + ((iz - ptA[2]) * (iz - ptA[2]))) >= (((iy - by) * (iy - by)) + ((ix - bx) * (ix - bx)) + ((iz - pointB[2]) * (iz - pointB[2])))) {
-                outPoint->unk00 = bx;
+                outPoint->x = bx;
                 result = *((unsigned int*)pointB + 1);
-                *(int*)&outPoint->unk04 = result;
+                *(int*)&outPoint->y = result;
                 zBits = *((int*)pointB + 2);
             } else {
-                outPoint->unk00 = ax;
-                result = segStart->unk04;
-                *(int*)&outPoint->unk04 = result;
+                outPoint->x = ax;
+                result = segStart->y;
+                *(int*)&outPoint->y = result;
                 zBits = segStart->zBits;
             }
             *(int*)&outPoint->zBits = zBits;

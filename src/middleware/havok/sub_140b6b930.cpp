@@ -24,7 +24,7 @@ namespace {
 // Struct_140b6b930_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6b930_child {
     unsigned char _pad_0[0x2B8];
-    char* unk2B8;  // 2B8
+    char* activationListeners;  // 2B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6b930_child) == 0x2C0, "Struct_140b6b930_child layout");
 }
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140b6b930_child) == 0x2C0, "Struct_140b6b930_child l
 namespace {
 // Struct_140b6b930_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6b930_sub {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* listeners;                        // 00  src: GUESS (medium)
+    unsigned short listenerCount;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140b6b930_sub) == 0x10, "Struct_140b6b930_sub layout");
@@ -88,31 +88,31 @@ extern "C" void sub_140b6b930(hkpWorld* self, hkpSimulationIsland* body) {
     }
     for (int c = 0; body->entities.unk08 > c; ++c) {
         Struct_140b6b930_child* child = (Struct_140b6b930_child*)((char**)body->entities.unk00)[(long long)c];
-        Struct_140b6b930_sub* sub = (Struct_140b6b930_sub*)child->unk2B8;
+        Struct_140b6b930_sub* sub = (Struct_140b6b930_sub*)child->activationListeners;
         if (!sub) continue;
-        for (long long k = (long long)(sub->unk08) - 1; k >= 0; --k) {
-            if (((void**)sub->unk00)[k] != nullptr) {
+        for (long long k = (long long)(sub->listenerCount) - 1; k >= 0; --k) {
+            if (((void**)sub->listeners)[k] != nullptr) {
                 tt_mark(str_TtentActCb);
-                void* obj = ((void**)sub->unk00)[k];
+                void* obj = ((void**)sub->listeners)[k];
                 void* arg = ((void**)body->entities.unk00)[(long long)c];
                 ((void (*)(void*, void*))((void**)*(void**)obj)[2])(obj, arg);
                 tt_mark(str_Et);
             }
         }
-        int m = (int)sub->unk08 - 1;
+        int m = (int)sub->listenerCount - 1;
         if (m >= 0) {
             long long off = (long long)m * 8;
             do {
-                if (*(void**)(off + (char*)sub->unk00) == nullptr) {
-                    --sub->unk08;
+                if (*(void**)(off + (char*)sub->listeners) == nullptr) {
+                    --sub->listenerCount;
                     int v = m;
-                    if (v < (int)sub->unk08) {
+                    if (v < (int)sub->listenerCount) {
                         long long o = off;
                         do {
                             o += 8;
                             ++v;
-                            *(void**)((char*)sub->unk00 + o - 8) = *(void**)((char*)sub->unk00 + o);
-                        } while (v < (int)sub->unk08);
+                            *(void**)((char*)sub->listeners + o - 8) = *(void**)((char*)sub->listeners + o);
+                        } while (v < (int)sub->listenerCount);
                     }
                 }
                 off -= 8;

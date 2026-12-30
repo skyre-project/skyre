@@ -10,8 +10,8 @@
 namespace {
 // Struct_141375500_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141375500_v5 {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* chars;                        // 00  src: GUESS (medium)
+    unsigned char length[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141375500_v5) == 0x10, "Struct_141375500_v5 layout");
 }
@@ -25,14 +25,14 @@ struct Struct_141375500_a1 {
     unsigned char _pad_170[0x20];
     unsigned long long expected;  // 190  src: GUESS (low)
     unsigned char _pad_198[0x80];
-    void* unk218;  // 218
+    void* requestHandle;  // 218  src: GUESS (medium)
     unsigned char _pad_220[0x4];
-    unsigned int unk224;                // 224
+    unsigned int errorCode;                // 224  src: GUESS (medium)
     char* headerText;                       // 228  src: GUESS (low)
-    char* unk230;                       // 230
+    char* headerTextCapacityEnd;                       // 230  src: GUESS (low)
     unsigned char _pad_238[0x10];
-    unsigned char unk248[0xFA3];        // 248  src: SHAPE (embedded object: address only)
-    unsigned char unk11EB[0x5];         // 11EB  src: SHAPE (embedded object: address only)
+    unsigned char inlineHeaderText[0xFA3];        // 248  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isReadPending[0x5];         // 11EB  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141375500_a1) == 0x11F0, "Struct_141375500_a1 layout");
 }
@@ -76,10 +76,10 @@ struct HeaderMap {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) */) {
-    int err = bnet_WinHttp_ReadHeaders(self->unk218, &self->headerText);
+    int err = bnet_WinHttp_ReadHeaders(self->requestHandle, &self->headerText);
     if (err) {
-        if (self->unk224 == 0) {
-            self->unk224 = err;
+        if (self->errorCode == 0) {
+            self->errorCode = err;
             bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
         }
         return;
@@ -88,8 +88,8 @@ extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) *
     if (self->expected != kUnknownFileSize) {
         unsigned long long networkId = bnet_GetNetwork_B618_7b480();
         char* headerText = self->headerText;
-        if (headerText == self->unk230) {
-            headerText = (char*)&self->unk248;
+        if (headerText == self->headerTextCapacityEnd) {
+            headerText = (char*)&self->inlineHeaderText;
         }
         void* subObj = &self->unk120;
         long long headerCount = (*(long long (**)(void*))(*(char**)subObj + 0x10))(subObj);
@@ -98,11 +98,11 @@ extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) *
 
         Struct_141375500_v5* contentLengthHeader = (Struct_141375500_v5*)bnet_HttpResponse_FindHeader(hdr.data, "Content-Length");
         if (contentLengthHeader) {
-            size_t len = *(size_t*)&contentLengthHeader->unk08;
+            size_t len = *(size_t*)&contentLengthHeader->length;
             if (len > 0x1F) {
                 len = 0x1F;
             }
-            const void* src = contentLengthHeader->unk00;
+            const void* src = contentLengthHeader->chars;
             char buf[32];
             if (len) {
                 if (src && len <= 0x20) {
@@ -149,8 +149,8 @@ extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) *
                             parsed);
                     }
                 }
-                if (self->unk224 == 0) {
-                    self->unk224 = 0xD;
+                if (self->errorCode == 0) {
+                    self->errorCode = 0xD;
                     bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
                 }
                 return;
@@ -158,12 +158,12 @@ extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) *
         }
     }
 
-    if (!WinHttpQueryDataAvailable(self->unk218, nullptr)) {
+    if (!WinHttpQueryDataAvailable(self->requestHandle, nullptr)) {
         DWORD lastErr = GetLastError();
-        if (self->unk224 == 0 && lastErr != 0) {
-            self->unk224 = lastErr;
+        if (self->errorCode == 0 && lastErr != 0) {
+            self->errorCode = lastErr;
             bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
         }
     }
-    _InterlockedExchange8((char*)&self->unk11EB, 1);
+    _InterlockedExchange8((char*)&self->isReadPending, 1);
 }

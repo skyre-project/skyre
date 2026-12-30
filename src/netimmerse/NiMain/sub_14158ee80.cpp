@@ -12,7 +12,7 @@ namespace {
 // Struct_14158ee80_newBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158ee80_newBuf {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158ee80_newBuf) == 0xC, "Struct_14158ee80_newBuf layout");
 }
@@ -20,11 +20,11 @@ static_assert(sizeof(Struct_14158ee80_newBuf) == 0xC, "Struct_14158ee80_newBuf l
 namespace {
 // Struct_14158ee80_partition: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14158ee80_partition {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    unsigned int vertexCount;                 // 00  src: GUESS (medium)
+    unsigned int indexCount;                 // 04  src: GUESS (medium)
+    char* positions;                        // 08  src: GUESS (medium)
+    char* weights;                        // 10  src: GUESS (low)
+    char* triIndices;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158ee80_partition) == 0x20, "Struct_14158ee80_partition layout");
 }
@@ -37,7 +37,7 @@ extern "C" void* sub_14158ee80(Struct_14158ee80_partition* partition /* src: GUE
     unsigned int addTris = triCount;  // src: GUESS (medium)
     unsigned int addVerts = vertexCount;  // src: GUESS (medium)
     // Split to a fresh buffer set when either 16-bit vertex or triangle limit would overflow.
-    if (vertexCount + partition->unk00 > 0xFFFF || triCount + partition->unk04 > 0x2FFFD) {
+    if (vertexCount + partition->vertexCount > 0xFFFF || triCount + partition->indexCount > 0x2FFFD) {
         Struct_14158ed40* newParts = (Struct_14158ed40*)BSNiTriShapeConstructor_CreateGeometry(partition);  // src: GUESS (medium)
         if (newParts) {
             BSShaderResourceManager* device = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
@@ -47,23 +47,23 @@ extern "C" void* sub_14158ee80(Struct_14158ee80_partition* partition /* src: GUE
             NiRefObject* oldBuf = (NiRefObject*)newParts->unk128;  // src: GUESS (medium)
             if (((char*)oldBuf) != (char*)newBuf) {
                 if (newBuf)
-                    _InterlockedIncrement((volatile long*)&newBuf->unk08);
+                    _InterlockedIncrement((volatile long*)&newBuf->refCount);
                 newParts->unk128 = newBuf;
                 if (oldBuf && _InterlockedExchangeAdd((volatile long*)&oldBuf->_refCount, -1) == 1)
                     oldBuf->DeleteThis();
             }
         }
     }
-    crt_memcpy(partition->unk08 + 12 * (size_t)partition->unk00, positions, 12 * (size_t)addVerts);
-    crt_memcpy(partition->unk10 + ((size_t)partition->unk00 << 4), weights, 16 * (size_t)addVerts);
-    void* ret = crt_memcpy(partition->unk18 + 2 * (size_t)partition->unk04, triIndices, 2 * (size_t)addTris);  // src: GUESS (medium)
+    crt_memcpy(partition->positions + 12 * (size_t)partition->vertexCount, positions, 12 * (size_t)addVerts);
+    crt_memcpy(partition->weights + ((size_t)partition->vertexCount << 4), weights, 16 * (size_t)addVerts);
+    void* ret = crt_memcpy(partition->triIndices + 2 * (size_t)partition->indexCount, triIndices, 2 * (size_t)addTris);  // src: GUESS (medium)
     // Rebase each copied triangle index by the vertex offset of this partition.
     for (unsigned int i = 0; i < addTris; ++i) {  // src: GUESS (medium)
-        unsigned int idx = i + partition->unk04;  // src: GUESS (medium)
+        unsigned int idx = i + partition->indexCount;  // src: GUESS (medium)
         ret = (void*)(uintptr_t)*(unsigned short*)partition;
-        *(unsigned short*)(partition->unk18 + 2 * (size_t)idx) += (unsigned short)(uintptr_t)ret;
+        *(unsigned short*)(partition->triIndices + 2 * (size_t)idx) += (unsigned short)(uintptr_t)ret;
     }
-    partition->unk00 += addVerts;
-    partition->unk04 += addTris;
+    partition->vertexCount += addVerts;
+    partition->indexCount += addTris;
     return ret;  // src: GUESS (low)
 }

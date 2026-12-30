@@ -39,7 +39,7 @@ namespace {
 // Struct_140900580_arrPart: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140900580_arrPart {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char itemCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140900580_arrPart) == 0x18, "Struct_140900580_arrPart layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_140900580_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140900580_msgData {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refHandle;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long userEvent;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140900580_msgData) == 0x20, "Struct_140900580_msgData layout");
 }
@@ -58,8 +58,8 @@ static_assert(sizeof(Struct_140900580_msgData) == 0x20, "Struct_140900580_msgDat
 namespace {
 // Struct_140900580_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140900580_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* items;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -726,7 +726,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
             itemList->entryList.type = 0;
             Struct_140900580_arrPart* arrPart = (Struct_140900580_arrPart*)&itemList->items;
             BSTArrayHeapAllocator_ctor((char*)arrPart);
-            BSTArrayBase_ctor((char*)&arrPart->unk10);
+            BSTArrayBase_ctor((char*)&arrPart->itemCount);
             itemList->updatePending = 0;
 
             GFxVal tempVal;
@@ -839,7 +839,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
     case 7: {
         Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&message->data;
         if (msgData) {
-            uint64_t ev = msgData->unk18;
+            uint64_t ev = msgData->userEvent;
             UserEvents* uis = g_pUserEvents;
             Inventory3DManager* ui = g_pInventory3DManager;
             if (ev == (uint64_t)uis->itemZoom.data ||
@@ -855,9 +855,9 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
     case 8: {
         Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&message->data;
         if (msgData) {
-            unsigned int handle = msgData->unk10;
+            unsigned int handle = msgData->refHandle;
             if (handle == hPlayer || handle == BarterMenu_hVendorRef) {
-                uint64_t item = msgData->unk18;
+                uint64_t item = msgData->userEvent;
                 if (!item) {
                     BarterMenu_UpdateList((char*)this);
                     this->UpdatePlayerInfo();
@@ -874,7 +874,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
                         do {
                             if (idx != 0xFFFFFFFF) break;
                             int mid = low + ((high - low) >> 1);
-                            uint64_t val = ((uint64_t*)(arr->unk00))[mid];
+                            uint64_t val = ((uint64_t*)(arr->items))[mid];
                             if (item > val) {
                                 low = mid + 1;
                             } else if (item >= val) {
@@ -901,7 +901,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
                             do {
                                 if (insIdx != 0xFFFFFFFF) break;
                                 int mid = low + ((high - low) >> 1);
-                                uint64_t val = ((uint64_t*)(arr->unk00))[mid];
+                                uint64_t val = ((uint64_t*)(arr->items))[mid];
                                 if (item > val) {
                                     low = mid + 1;
                                 } else if (item >= val) {
@@ -921,8 +921,8 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
                     void* functor[2];
                     functor[0] = vtbl_1417e16e8;
                     functor[1] = arr;
-                    if (BSTArrayBase_InsertUninitialized(&arr->count, functor, (char*)arr->unk00, arr->unk08, insIdx, 8)) {
-                        ((uint64_t*)(arr->unk00))[insIdx] = item;
+                    if (BSTArrayBase_InsertUninitialized(&arr->count, functor, (char*)arr->items, arr->capacity, insIdx, 8)) {
+                        ((uint64_t*)(arr->items))[insIdx] = item;
                     }
                 }
             }
@@ -932,17 +932,17 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
     case 12: {
         Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&message->data;
         if (!msgData) break;
-        double d = GetItemCategoryIndex((char*)&msgData->unk10);
+        double d = GetItemCategoryIndex((char*)&msgData->refHandle);
         unsigned char handled = 1;
         if (d != kDouble_Neg1) {
             handled = ItemMenu_InvokeSelectCategory((char*)&this->root, d);
-            Menu_SendUserEvent(&msgData->unk18, handled);
+            Menu_SendUserEvent(&msgData->userEvent, handled);
             break;
         }
-        uint64_t str = *(uint64_t*)&msgData->unk10;
+        uint64_t str = *(uint64_t*)&msgData->refHandle;
         if (str == ((uint64_t)g_pInterfaceStrings->closeMenu.data)) {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->barterMenu, 3, nullptr);
-            Menu_SendUserEvent(&msgData->unk18, handled);
+            Menu_SendUserEvent(&msgData->userEvent, handled);
             break;
         }
         unsigned int newMode;
@@ -953,12 +953,12 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
         } else if (str == g_strSortValue) {
             newMode = (this->sortMode != 6) + 5;
         } else {
-            Menu_SendUserEvent(&msgData->unk18, handled);
+            Menu_SendUserEvent(&msgData->userEvent, handled);
             break;
         }
         this->sortMode = newMode;
         BarterMenu_UpdateList((char*)this);
-        Menu_SendUserEvent(&msgData->unk18, handled);
+        Menu_SendUserEvent(&msgData->userEvent, handled);
         break;
     }
     default: {

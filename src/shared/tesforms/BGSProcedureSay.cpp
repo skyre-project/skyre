@@ -22,8 +22,8 @@ namespace {
 // Struct_140482fb0_dataPtr_b: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140482fb0_dataPtr_b {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* owner;                        // 08  src: GUESS (low)
+    void* package;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140482fb0_dataPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140482fb0_dataPtr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140482fb0_dataPtr) == 0x10, "Struct_140482fb0_dataPtr layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140482fb0_arg2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140482fb0_arg2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140482fb0_arg2) == 0x10, "Struct_140482fb0_arg2 layout");
@@ -129,7 +129,7 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
         return;
     }
 
-    Struct_140461c00* stateBlock = (Struct_140461c00*)((Struct_140482fb0_dataPtr*)dataPtr)->unk08;  // src: GUESS (low)
+    Struct_140461c00* stateBlock = (Struct_140461c00*)((Struct_140482fb0_dataPtr*)dataPtr)->execState;  // src: GUESS (low)
     if (stateBlock->unk08 != 0) {
         if (!sub_14016e090(&actor->extraList) && !sub_14016e0c0(&actor->extraList)) {
             BGSProcessContext_SetNodeSucceeded(dataPtr);
@@ -144,12 +144,12 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     }
 
     RefGuard ref;
-    char* targetGetter = BGSProcedureBase_ParameterArray_GetParam(procData, 1, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
+    char* targetGetter = BGSProcedureBase_ParameterArray_GetParam(procData, 1, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->package);
     char* rcx_obj = targetGetter ? (targetGetter - 8) : nullptr;
 
     EvalContext ctx;
     ctx.actor = actor;
-    ctx.target = ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk08;
+    ctx.target = ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->owner;
 
     Character* rbx = nullptr;  // src: GUESS (confidence: medium) (read off the code: rbx -> Character)
     Character* rbp = nullptr;
@@ -171,14 +171,14 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
 
     TESTopic* procedureBody = (TESTopic*)(*(char**)&procedure->parentTopic);  // src: GUESS (low)
 
-    Struct_140482fb0_arg2* continueSlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 2, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
-    bool flag2 = continueSlot ? (((continueSlot->unk08) >> 1) & 1) : true;
+    Struct_140482fb0_arg2* continueSlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 2, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->package);
+    bool flag2 = continueSlot ? (((continueSlot->flags) >> 1) & 1) : true;
 
-    Struct_140482fb0_arg2* headtrackSlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 3, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
-    bool flag3 = headtrackSlot ? (((headtrackSlot->unk08) >> 1) & 1) : true;
+    Struct_140482fb0_arg2* headtrackSlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 3, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->package);
+    bool flag3 = headtrackSlot ? (((headtrackSlot->flags) >> 1) & 1) : true;
 
-    Struct_140482fb0_arg2* greetOnlySlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 4, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->unk10);
-    char flag4 = greetOnlySlot ? (((greetOnlySlot->unk08) >> 1) & 1) : 0;
+    Struct_140482fb0_arg2* greetOnlySlot = (Struct_140482fb0_arg2*)BGSProcedureBase_ParameterArray_GetParam(procData, 4, ((Struct_140482fb0_dataPtr_b*)(*(char**)dataPtr))->package);
+    char flag4 = greetOnlySlot ? (((greetOnlySlot->flags) >> 1) & 1) : 0;
 
     stateBlock->unk08 = 1;
     actor->StopCurrentDialogue();

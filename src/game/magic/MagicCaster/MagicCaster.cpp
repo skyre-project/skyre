@@ -66,8 +66,8 @@ namespace {
 // Struct_1405cc430_hitRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cc430_hitRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cc430_hitRef) == 0x2C, "Struct_1405cc430_hitRef layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1405cc430_rawNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cc430_rawNode {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldRotation[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cc430_rawNode) == 0x80, "Struct_1405cc430_rawNode layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_1405cc430_hitElem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cc430_hitElem {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1405cc430_hitElem) == 0x1B, "Struct_1405cc430_hitElem layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_1405cc430_boundsPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cc430_boundsPtr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotationMiddle[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int boundsFlags;                          // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cc430_boundsPtr) == 0x24, "Struct_1405cc430_boundsPtr layout");
@@ -221,9 +221,9 @@ namespace {
 // Struct_1405cc430_childNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cc430_childNode {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char collidableType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1405cc430_childNode) == 0x30, "Struct_1405cc430_childNode layout");
@@ -233,10 +233,10 @@ namespace {
 // Struct_1405cc430_hits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cc430_hits {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1405cc430_hits) == 0x20, "Struct_1405cc430_hits layout");
@@ -245,8 +245,8 @@ static_assert(sizeof(Struct_1405cc430_hits) == 0x20, "Struct_1405cc430_hits layo
 namespace {
 // Struct_1405cc430_nodeList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cc430_nodeList {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long collidables;           // 00  src: GUESS (medium)
+    int collidableCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405cc430_nodeList) == 0x10, "Struct_1405cc430_nodeList layout");
@@ -1051,9 +1051,9 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
 
     if (explosionData) {
         Struct_1405cc430_rawNode* rawNode = (Struct_1405cc430_rawNode*)this->GetMagicNode();  // src: GUESS (medium)
-        Struct_1405cc430_boundsPtr* boundsPtr = (Struct_1405cc430_boundsPtr*)(rawNode ? (char*)&rawNode->unk7C : NiMatrix3_IDENTITY);  // src: GUESS (low)
+        Struct_1405cc430_boundsPtr* boundsPtr = (Struct_1405cc430_boundsPtr*)(rawNode ? (char*)&rawNode->worldRotation : NiMatrix3_IDENTITY);  // src: GUESS (low)
         __m128 boundsA = _mm_loadu_ps((const float*)boundsPtr);  // src: GUESS (low)
-        __m128 boundsB = _mm_loadu_ps((const float*)&boundsPtr->unk10);  // src: GUESS (low)
+        __m128 boundsB = _mm_loadu_ps((const float*)&boundsPtr->rotationMiddle);  // src: GUESS (low)
         int boundsFlags = boundsPtr->boundsFlags;  // src: GUESS (low)
 
         unsigned int ownerHandle = *((unsigned int*)this + 8);  // src: GUESS (medium)
@@ -1116,16 +1116,16 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
                     if (slot != 0xFFFFFFFF) {
                         Struct_1405cc430_hitRef* hitRef = (Struct_1405cc430_hitRef*)hitGuard.p;  // src: GUESS (medium)
                         if (hitRef) {
-                            _InterlockedIncrement((volatile long*)&hitRef->unk28);
+                            _InterlockedIncrement((volatile long*)&hitRef->refCount);
                         }
                         char** hitArr = (char**)hitList->data;  // src: GUESS (medium)
                         hitArr[slot] = (char*)hitRef;
                         if (hitRef) {
-                            _InterlockedIncrement((volatile long*)&hitRef->unk28);
+                            _InterlockedIncrement((volatile long*)&hitRef->refCount);
                         }
                         hitArr[slot] = (char*)hitRef;
                         if (hitRef) {
-                            NiRefObject* guardRc = (NiRefObject*)&hitRef->unk20;  // src: GUESS (low)
+                            NiRefObject* guardRc = (NiRefObject*)&hitRef->handleRefObject;  // src: GUESS (low)
                             if (((_InterlockedExchangeAdd((volatile long*)&guardRc->_refCount, -1) - 1) & 0x3FF) == 0) {
                                 guardRc->DeleteThis();
                             }
@@ -1194,12 +1194,12 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
 
             Struct_1405cc430_nodeList* nodeList = (Struct_1405cc430_nodeList*)(phantom.g.v82 ? (phantom.g.v82 + 0x110) : nullptr);  // src: GUESS (low)
             int hitCount = 0;  // src: GUESS (medium)
-            if (nodeList->unk08 > 0) {
+            if (nodeList->collidableCount > 0) {
                 uintptr_t byteOff = 0;  // src: GUESS (low)
                 do {
-                    Struct_1405cc430_childNode* childNode = (Struct_1405cc430_childNode*)*(char**)(byteOff + (uintptr_t)nodeList->unk00);  // src: GUESS (low)
-                    if (childNode->unk28 == 1) {
-                        char* target = (char*)childNode + childNode->unk20;  // src: GUESS (low)
+                    Struct_1405cc430_childNode* childNode = (Struct_1405cc430_childNode*)*(char**)(byteOff + (uintptr_t)nodeList->collidables);  // src: GUESS (low)
+                    if (childNode->collidableType == 1) {
+                        char* target = (char*)childNode + childNode->ownerOffset;  // src: GUESS (low)
                         if (target) {
                             float pos0[4];  // src: GUESS (low)
                             pos0[0] = origin[0];
@@ -1210,7 +1210,7 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
                     }
                     ++hitCount;
                     byteOff += 8;
-                } while (hitCount < nodeList->unk08);
+                } while (hitCount < nodeList->collidableCount);
             }
 
             bhkPhantom_RemoveFromCurrentWorld((void***)&phantom.g.vtbl);
@@ -1220,7 +1220,7 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
                 char** hitArr = (char**)hitList->data;  // src: GUESS (medium)
                 Struct_1405cc430_hitElem* hitElem = (Struct_1405cc430_hitElem*)hitArr[hitIdx];  // src: GUESS (medium)
                 RefGuard hitGuard2;  // src: GUESS (medium)
-                if (hitElem->unk1A == 0x3E) {
+                if (hitElem->formType == 0x3E) {
                     hitGuard2.p = (char*)hitElem;
                 }
                 if (hitGuard2.p) {
@@ -1577,7 +1577,7 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
         unsigned handle = ((Struct_1405cefc0_DAT_1431e0b70*)ViewCaster_pInstance)->unk04;
         Struct_1405cc430_hitElem* p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&p);
-        if (p && p->unk1A == 0x3e)
+        if (p && p->formType == 0x3e)
             found = (Struct_1405cefc0_found*)p;
         if (p)
             ReleaseRef((char*)p);

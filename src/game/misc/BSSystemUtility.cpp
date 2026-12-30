@@ -64,7 +64,7 @@ namespace {
 // Struct_141599110_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141599110_self {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x80];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char name[0x80];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unkE0;                    // E0
     long long unkE8;                    // E8
     unsigned long long unkF0;           // F0
@@ -210,7 +210,7 @@ __int64 BSSystemUtility::Initialize(const char* name /* src: GUESS (medium) */, 
     ((BSSystemUtilitiesStrings*)obj)->Destroy();  // class: GUESS (confidence: medium) (read, not recorded)
     sub_141599b80(BSGameDataSystemUtility_QInstance());
     ((void (*)(BSCacheDriveSystemUtility_141599110* a))BSCacheDriveSystemUtility_Destroy)(((BSCacheDriveSystemUtility_141599110 * (*)()) BSCacheDriveSystemUtility_QInstance)());
-    ((void* (*)(void*, int, unsigned long long))crt_memset)(&self->unk60, 0, 0x80);
+    ((void* (*)(void*, int, unsigned long long))crt_memset)(&self->name, 0, 0x80);
     self->unk11C = 0;
     self->unk118 = 0;
     self->unkF0 = 0;
@@ -226,7 +226,7 @@ __int64 BSSystemUtility::Initialize(const char* name /* src: GUESS (medium) */, 
         } while (name[n]);
         if (n > 0x7F)
             n = 0x7F;
-        strncpy_s((char*)&self->unk60, n + 1, name, n);
+        strncpy_s((char*)&self->name, n + 1, name, n);
     }
     self->unkE0 = ctx7;
     self->unkE8 = ctx8;

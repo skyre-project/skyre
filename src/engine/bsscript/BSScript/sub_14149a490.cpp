@@ -6,9 +6,9 @@ namespace {
 // Struct_14149a490_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149a490_cur {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int size;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149a490_cur) == 0x18, "Struct_14149a490_cur layout");
 }
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_14149a490_cur) == 0x18, "Struct_14149a490_cur layout
 namespace {
 // Struct_14149a490_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149a490_owner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a490_owner) == 0x8, "Struct_14149a490_owner layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_14149a490_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149a490_self {
     unsigned char _pad_0[0x60];
-    unsigned long unk60;  // 60
+    unsigned long lock;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x10];
-    unsigned int unk74;  // 74
+    unsigned int capacity;  // 74  src: GUESS (medium)
     unsigned char _pad_78[0x18];
     void* entries;  // 90  src: GUESS (low)
 };
@@ -41,7 +41,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 extern "C" unsigned int sub_14149a490(Struct_14149a490_self* obj /* src: GUESS (medium) */) {
     Struct_14149a490_self* self = obj;
     Struct_14149a490_owner* guard;  // src: GUESS (high) BSAutoLock guard
-    BSAutoLock_BSSpinLock_ctor(&guard, &self->unk60);
+    BSAutoLock_BSSpinLock_ctor(&guard, &self->lock);
     char* entries = (char*)self->entries;  // src: GUESS (medium) array base
     unsigned int total = 0;  // src: GUESS (medium) accumulated size
     Struct_14149a490_cur* cur = 0;  // src: GUESS (medium) current entry
@@ -50,35 +50,35 @@ extern "C" unsigned int sub_14149a490(Struct_14149a490_self* obj /* src: GUESS (
     if (entries) {
         bool found = false;  // src: GUESS (medium) first used entry seen
         cur = (Struct_14149a490_cur*)self->entries;
-        end = entries + 0x18 * self->unk74;
+        end = entries + 0x18 * self->capacity;
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = true;
             else
                 ++cur;
         } while (!found);
-        stop = entries + 0x18 * self->unk74;
+        stop = entries + 0x18 * self->capacity;
     } else {
         stop = 0;
     }
     while ((char*)cur != stop) {
-        total += cur->unk04;
+        total += cur->size;
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk10);
+        while ((char*)cur < end && !cur->next);
     }
     Struct_14149a490_owner* owner = guard;  // src: GUESS (medium) lock owner record
     if (owner) {
         _mm_lfence();
-        if (*(volatile long*)&owner->unk00 == (long)GetCurrentThreadId()) {
-            if (*(volatile long*)&owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if (*(volatile long*)&owner->owningThread == (long)GetCurrentThreadId()) {
+            if (*(volatile long*)&owner->lockCount == 1) {
+                owner->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }

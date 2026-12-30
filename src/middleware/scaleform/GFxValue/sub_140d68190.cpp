@@ -47,7 +47,7 @@ namespace {
 // Struct_140d68190_retVal: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d68190_retVal {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d68190_retVal) == 0xC, "Struct_140d68190_retVal layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140d68190_fn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d68190_fn {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d68190_fn) == 0x14, "Struct_140d68190_fn layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140d68190_sFn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d68190_sFn {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d68190_sFn) == 0x14, "Struct_140d68190_sFn layout");
 }
@@ -75,7 +75,7 @@ namespace {
 struct Struct_140d68190_self {
     unsigned char _pad_0[0x68];
     void* logPtr;                        // 68  src: GUESS (low)
-    void* unk70;                        // 70
+    void* elements;                        // 70  src: GUESS (medium)
     int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x18];
     unsigned char unk94;  // 94
@@ -234,8 +234,8 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
         sf.func.flags = 0;
         sf.func.fn = (char*)fn;
         if (fn) {
-            ++fn->unk10;
-            fn->unk10 &= 0x8FFFFFFF;
+            ++fn->refCount;
+            fn->refCount &= 0x8FFFFFFF;
         }
         sf.func.local = nullptr;
         if (fnRef.local) {
@@ -258,7 +258,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     p->idx = idx;
                     ++p;
                     ++idx;
-                    p[-1].val = *(void**)((char*)self->unk70 + off - 8);
+                    p[-1].val = *(void**)((char*)self->elements + off - 8);
                 } while (idx < self->count);
             }
             if (!G_QuickSortSlicedSafe_GArray_IndexedValue_GASArraySortOnFunctor(&pairs, 0, count, &sf)) {
@@ -279,7 +279,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     if (*(unsigned char*)retVal >= 5u)
                         GASValue_DropRefs((unsigned char*)retVal);
                     *(unsigned char*)retVal = 4;
-                    retVal->unk08 = 0;
+                    retVal->intValue = 0;
                     GArrayData_Resize_6d620((long long*)&newArr->unk70, 0);
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pData);
                     goto CLEANUP_SF;
@@ -337,8 +337,8 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                 sfCopy.func.flags = 0;
                 sfCopy.func.fn = (char*)sFn;
                 if (sFn) {
-                    ++sFn->unk10;
-                    sFn->unk10 &= 0x8FFFFFFF;
+                    ++sFn->refCount;
+                    sFn->refCount &= 0x8FFFFFFF;
                 }
                 sfCopy.func.local = nullptr;
                 if (sf.func.local) {
@@ -371,7 +371,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                 if (*(unsigned char*)retVal >= 5u)
                     GASValue_DropRefs((unsigned char*)retVal);
                 *(unsigned char*)retVal = 4;
-                retVal->unk08 = 0;
+                retVal->intValue = 0;
                 GArrayData_Resize_6d620((long long*)&newArr->unk70, 0);
             } else {
                 GASArrayObject_ShallowCopyFrom((char*)self, (char*)newArr);

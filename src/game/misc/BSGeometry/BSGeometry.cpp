@@ -39,9 +39,9 @@
 namespace {
 // Struct_140fea5d0_cur2: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fea5d0_cur2 {
-    unsigned short* unk00;  // 00
+    unsigned short* vertexMap;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned short unk20;               // 20
+    unsigned short vertexCount;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0xE];         // 22
 };
 }
@@ -49,7 +49,7 @@ struct Struct_140fea5d0_cur2 {
 namespace {
 // Struct_140fea5d0_cur2_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fea5d0_cur2_b {
-    unsigned short* unk00;              // 00
+    unsigned short* vertexMap;              // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -58,8 +58,8 @@ namespace {
 // Struct_140fea5d0_dst: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fea5d0_dst {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04
-    unsigned char unk08[0x8];           // 08
+    unsigned char y[0x4];           // 04  src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -266,7 +266,7 @@ namespace {
 struct Struct_140fea5d0_parts1 {
     unsigned long long description;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char rendererData[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fea5d0_parts1) == 0x50, "Struct_140fea5d0_parts1 layout");
 }
@@ -274,7 +274,7 @@ namespace {
 // Struct_140fea5d0_parts2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fea5d0_parts2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char rendererData[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fea5d0_parts2) == 0x50, "Struct_140fea5d0_parts2 layout");
 }
@@ -284,7 +284,7 @@ namespace {
 // Struct_140fea5d0_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fea5d0_s1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long vertexDesc;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fea5d0_s1) == 0x18, "Struct_140fea5d0_s1 layout");
 }
@@ -914,14 +914,14 @@ bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medi
 
             ScrapBuf buf(totalSize, 8);
 
-            void** pStream1 = (void**)&parts1->unk48;
+            void** pStream1 = (void**)&parts1->rendererData;
             StreamPair* initPair = AllocPair(*pStream1);
             crt_memcpy_s_0c240((void*)buf.ptr, totalSize, initPair->data, totalSize);
             ((void (*)(void* p, unsigned long long size))operator_delete_sized)(initPair, 0x10);
 
             unsigned int mask = 1;
             if (count) {
-                char* cur2 = (char*)&parts2->unk48;
+                char* cur2 = (char*)&parts2->rendererData;
                 ptrdiff_t diff = (char*)parts1 - (char*)parts2;
                 unsigned long long rem = count;
                 do {
@@ -933,16 +933,16 @@ bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medi
 
                         char* base1 = (char*)pair1->data;
                         char* base2 = (char*)pair2->data;
-                        unsigned int elemStride = (selfPartition->unk10 << 2) & 0x3C;
+                        unsigned int elemStride = (selfPartition->vertexDesc << 2) & 0x3C;
                         unsigned int idx = 0;
-                        if (((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].unk20 > 0) {
-                            unsigned short* idx2 = ((Struct_140fea5d0_cur2_b*)cur2)[-1].unk00;
+                        if (((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].vertexCount > 0) {
+                            unsigned short* idx2 = ((Struct_140fea5d0_cur2_b*)cur2)[-1].vertexMap;
                             __m128 otherWeight = _mm_set_ss(1.0f - weight);
                             otherWeight = _mm_shuffle_ps(otherWeight, otherWeight, 0);
                             __m128 selfWeight = _mm_set_ss(weight);
                             selfWeight = _mm_shuffle_ps(selfWeight, selfWeight, 0);
                             do {
-                                unsigned short* idx1 = ((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].unk00;
+                                unsigned short* idx1 = ((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].vertexMap;
                                 unsigned int off1 = (unsigned int)idx1[idx] * elemStride;
                                 unsigned int off2 = (unsigned int)idx2[idx] * elemStride;
                                 __m128 vecA = _mm_loadu_ps((const float*)(base1 + off1));  // src: GUESS (confidence: low)
@@ -950,10 +950,10 @@ bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medi
                                 __m128 res = _mm_add_ps(_mm_mul_ps(selfWeight, vecA), _mm_mul_ps(otherWeight, vecB));
                                 char* dst = (char*)buf.ptr + off1;
                                 _mm_store_ss((float*)dst, res);
-                                _mm_store_ss((float*)&((Struct_140fea5d0_dst*)dst)->unk04[0], _mm_shuffle_ps(res, res, 0x55));
-                                _mm_store_ss((float*)&((Struct_140fea5d0_dst*)dst)->unk08[0], _mm_shuffle_ps(res, res, 0xAA));
+                                _mm_store_ss((float*)&((Struct_140fea5d0_dst*)dst)->y[0], _mm_shuffle_ps(res, res, 0x55));
+                                _mm_store_ss((float*)&((Struct_140fea5d0_dst*)dst)->z[0], _mm_shuffle_ps(res, res, 0xAA));
                                 ++idx;
-                            } while (idx < ((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].unk20);
+                            } while (idx < ((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].vertexCount);
                         }
                         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(pair1, 0x10);
                         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(pair2, 0x10);

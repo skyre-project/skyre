@@ -76,8 +76,8 @@ namespace {
 // Struct_1409c6800_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c6800_record {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    unsigned char unk06[0x2];           // 06  src: SHAPE (embedded object: address only)
+    unsigned short stage;               // 04  src: GUESS (medium)
+    unsigned char stageItem[0x2];           // 06  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c6800_record) == 0x8, "Struct_1409c6800_record layout");
 }
@@ -86,9 +86,9 @@ namespace {
 // Struct_1409c6800_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c6800_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char stageTable[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char records[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c6800_obj) == 0x30, "Struct_1409c6800_obj layout");
 }
@@ -153,9 +153,9 @@ namespace {
 // Struct_1409c6800_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6800_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
-    int unk18;                          // 18
+    unsigned char stageTable[0xC];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int capacity;                          // 14  src: GUESS (medium)
+    int freeCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409c6800_entry) == 0x20, "Struct_1409c6800_entry layout");
@@ -165,7 +165,7 @@ namespace {
 // Struct_1409c6800_subEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6800_subEntry {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409c6800_subEntry) == 0x20, "Struct_1409c6800_subEntry layout");
@@ -405,12 +405,12 @@ namespace {
 // Struct_1409c7060_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c7060_a1_2 {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x14];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x28];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x28];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char questStartCallbacksLock[0x14];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimScript__QuestCallbackMgr)
+    unsigned char questStartCallbacks[0x28];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimScript__QuestCallbackMgr)
+    unsigned char questStageCallbacksLock[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimScript__QuestCallbackMgr)
+    unsigned char stageTable[0x28];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char eventProcessedCallbacksLock[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimScript__QuestCallbackMgr)
+    unsigned char eventProcessedCallbacks[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimScript__QuestCallbackMgr)
 };
 static_assert(sizeof(Struct_1409c7060_a1_2) == 0xA8, "Struct_1409c7060_a1_2 layout");
 }
@@ -421,8 +421,8 @@ struct Struct_1409c7060_a1 {
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x30];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
+    unsigned int stageCapacity;                 // 6C  src: GUESS (medium)
+    unsigned int stageFreeCount;                 // 70  src: GUESS (medium)
     unsigned char _pad_74[0x30];
     unsigned int unkA4;                 // A4
     unsigned int unkA8;                 // A8
@@ -433,7 +433,7 @@ namespace {
 // Struct_1409c7060_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7060_buf {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writePos;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7060_buf) == 0x18, "Struct_1409c7060_buf layout");
 }
@@ -890,36 +890,36 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveCallbackRecord(void* 
         int* tlsState = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
         int savedTlsState = *tlsState;  // src: GUESS (medium)
         *tlsState = 0x14;
-        unsigned int flags = *((unsigned char*)((Struct_1409c6800_record*)record)->unk06);  // src: GUESS (low)
-        int key = ((Struct_1409c6800_record*)record)->unk04;  // src: GUESS (low)
+        unsigned int flags = *((unsigned char*)((Struct_1409c6800_record*)record)->stageItem);  // src: GUESS (low)
+        int key = ((Struct_1409c6800_record*)record)->stage;  // src: GUESS (low)
         Struct_1409c6800_subEntry* subEntryOut = 0;  // src: GUESS (low)
-        bool foundSub = BSTScrapHashMap_Find_cb430(&entry->unk08, &key, (void**)&subEntryOut);  // src: GUESS (low)
+        bool foundSub = BSTScrapHashMap_Find_cb430(&entry->stageTable, &key, (void**)&subEntryOut);  // src: GUESS (low)
         Struct_1409c6800_subEntry* subEntry = subEntryOut;  // src: GUESS (low)
         if (foundSub && subEntryOut) {
             sub_1409cb6b0(subEntryOut, flags);
             // drop the sub-entry from the table once it has no remaining records
-            if (subEntry->unk18 == 0)
-                HashTable_Erase(&entry->unk08, &key);
+            if (subEntry->count == 0)
+                HashTable_Erase(&entry->stageTable, &key);
         }
         if (subEntry) {
             // last reference released: destroy the sub-entry
             if (_InterlockedExchangeAdd((volatile long*)subEntry, -1) == 1) {
                 Struct_1409c6800_obj* obj = (Struct_1409c6800_obj*)subEntryOut;  // src: GUESS (low)
-                ClearEntriesAndFree(obj->unk28);
-                ReleaseAllEntries(obj->unk08);
+                ClearEntriesAndFree(obj->records);
+                ReleaseAllEntries(obj->entries);
                 ((void (*)(void*, unsigned long long))operator_delete_sized)(obj, 0x58);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
             entry = entryOut;
         }
         // if the entry is now empty, erase the record from the table
-        if (entry->unk14 == entry->unk18)
+        if (entry->capacity == entry->freeCount)
             BSTHashMap_Erase_cc6d0(table, record);
         *tlsState = savedTlsState;
     }
     // release the parent entry reference; destroy it on last release
     if (entry && _InterlockedExchangeAdd((volatile long*)entry, -1) == 1) {
         Struct_1409c6800_obj* obj = (Struct_1409c6800_obj*)entryOut;  // src: GUESS (low)
-        ScatterTable_Clear_cae60(obj->unk10);
+        ScatterTable_Clear_cae60(obj->stageTable);
         ((void (*)(void*, unsigned long long))operator_delete_sized)(obj, 0x38);  // retail frees (p, size); this was sub_1415a743c() with no arguments
     }
     return BSEventNotifyControl::kContinue;
@@ -1156,7 +1156,7 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
     bool ok;
     {
         SpinLockGuardNullable lockGuard;
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard.lock, ((Struct_1409c7060_a1_2*)object)->unk1C);
+        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard.lock, ((Struct_1409c7060_a1_2*)object)->questStartCallbacksLock);
 
         unsigned int count = object->unk34 - object->unk38;
         if (*(char*)&memStorage->swapBytes) {
@@ -1168,8 +1168,8 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
             err = BSStorage_PrepareStreamBuffer(memStorage, 4);
             if (!err) {
                 Struct_1409c7060_buf* buf = (Struct_1409c7060_buf*)*(char**)&memStorage->streamBuffer;
-                *(unsigned int*)buf->unk10 = count;
-                *(char**)&buf->unk10 += 4;
+                *(unsigned int*)buf->writePos = count;
+                *(char**)&buf->writePos += 4;
             }
         } else {
             err = memStorage->Write(4, &count);
@@ -1180,18 +1180,18 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
             Visitor visitor;
             visitor.flags = 0x101;
             visitor.stream = memStorage;
-            sub_1409c9dc0(((Struct_1409c7060_a1_2*)object)->unk30, &visitor);
+            sub_1409c9dc0(((Struct_1409c7060_a1_2*)object)->questStartCallbacks, &visitor);
             ok = (unsigned char)visitor.flags;
         }
     }
 
     {
-        SpinLockGuard_1409c7060 g2((SpinLock*)((Struct_1409c7060_a1_2*)object)->unk58);
-        if (ok && !BSStream_WriteUInt32(memStorage, object->unk6C - object->unk70)) {
+        SpinLockGuard_1409c7060 g2((SpinLock*)((Struct_1409c7060_a1_2*)object)->questStageCallbacksLock);
+        if (ok && !BSStream_WriteUInt32(memStorage, object->stageCapacity - object->stageFreeCount)) {
             Visitor visitor;
             visitor.flags = 0x101;
             visitor.stream = memStorage;
-            ScatterTable_SerializeEntries(((Struct_1409c7060_a1_2*)object)->unk68, &visitor);
+            ScatterTable_SerializeEntries(((Struct_1409c7060_a1_2*)object)->stageTable, &visitor);
             ok = (unsigned char)visitor.flags;
         } else {
             ok = false;
@@ -1199,12 +1199,12 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
     }
 
     {
-        SpinLockGuard_1409c7060 g3((SpinLock*)((Struct_1409c7060_a1_2*)object)->unk90);
+        SpinLockGuard_1409c7060 g3((SpinLock*)((Struct_1409c7060_a1_2*)object)->eventProcessedCallbacksLock);
         if (ok && !BSStream_WriteUInt32(memStorage, object->unkA4 - object->unkA8)) {
             Visitor visitor;
             visitor.flags = 0x101;
             visitor.stream = memStorage;
-            sub_1409c9710(((Struct_1409c7060_a1_2*)object)->unkA0, &visitor);
+            sub_1409c9710(((Struct_1409c7060_a1_2*)object)->eventProcessedCallbacks, &visitor);
             ok = (unsigned char)visitor.flags;
         } else {
             ok = false;

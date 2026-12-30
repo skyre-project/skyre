@@ -9,10 +9,10 @@
 namespace {
 // Struct_141127720_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127720_v10 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127720_v10) == 0x18, "Struct_141127720_v10 layout");
 }
@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_141127720_v10) == 0x18, "Struct_141127720_v10 layout
 namespace {
 // Struct_141127720_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127720_v5 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127720_v5) == 0x18, "Struct_141127720_v5 layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_141127720_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141127720_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127720_Value) == 0x20, "Struct_141127720_Value layout");
 }
@@ -44,9 +44,9 @@ namespace {
 struct Struct_141127720_a2 {
     unsigned char _pad_0[0x70];
     long long collidables;                    // 70  src: GUESS (low)
-    void* unk78;                        // 78
-    unsigned int unk80;                 // 80
-    int unk84;                          // 84
+    void* projectedEntries;                        // 78  src: GUESS (low)
+    unsigned int firstPrimitive;                 // 80  src: GUESS (low)
+    int collidableCount;                          // 84  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127720_a2) == 0x88, "Struct_141127720_a2 layout");
 }
@@ -57,7 +57,7 @@ struct Struct_141127720_v9 {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127720_v9) == 0x20, "Struct_141127720_v9 layout");
 }
@@ -75,12 +75,12 @@ extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, i
 struct Opaque_141127720_self;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned int sub_141127720(Opaque_141127720_self* self, Struct_141127720_a2* oldJob) {
     Struct_141127720_Value* Value = (Struct_141127720_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141127720_v5* unk08 = (Struct_141127720_v5*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtCpuKdTreeBuildSetup;
+    Struct_141127720_v5* unk08 = (Struct_141127720_v5*)Value->streamCursor;
+    if ((unsigned long long)unk08 < Value->streamEnd) {
+        unk08->timerName = str_TtCpuKdTreeBuildSetup;
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->streamCursor = (unsigned long long)&unk08->nextCommand;
     }
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x10];
@@ -91,11 +91,11 @@ extern "C" unsigned int sub_141127720(Opaque_141127720_self* self, Struct_141127
     slf_v13_t1& unk84 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x0 + 0x8);
     static_assert(sizeof(slf_v13_t1) <= 0x4, "splitlocal_fix: v14 overruns its retail slot");
     collidables = oldJob->collidables;
-    unk84 = oldJob->unk84;
+    unk84 = oldJob->collidableCount;
     int blockCapacity = unk84 | (int)0x80000000u;
     void* mediator[5];
     hkpCollidableMediator_ctor(mediator, &collidables, 0);
-    hkKdTreeBuildingUtils_projectPrimitives(mediator, oldJob->unk80, oldJob->unk84, oldJob->unk78);
+    hkKdTreeBuildingUtils_projectPrimitives(mediator, oldJob->firstPrimitive, oldJob->collidableCount, oldJob->projectedEntries);
     unsigned int jobResult = hkJobQueue_finishJobAndGetNextJob(self, oldJob, oldJob, 0);
     unk84 = 0;
     unsigned int result = jobResult;
@@ -106,11 +106,11 @@ extern "C" unsigned int sub_141127720(Opaque_141127720_self* self, Struct_141127
     blockCapacity = 0x80000000u;
     Struct_141127720_v9* monitorStream = (Struct_141127720_v9*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127720_v10* timerCommand = (Struct_141127720_v10*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->unk18) {
-        timerCommand->unk00 = str_Et;
+    if ((unsigned long long)timerCommand < monitorStream->streamEnd) {
+        timerCommand->timerName = str_Et;
         unsigned long long timeStamp = __rdtsc();
         timerCommand->timeStamp = timeStamp;
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->nextCommand;
     }
     return result;
 }

@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_140c65050_v3) == 0x19, "Struct_140c65050_v3 layout")
 namespace {
 // Struct_140c65050_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c65050_v5 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long instance;           // 00  src: GUESS (low)
+    unsigned long long classInfo;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c65050_v5) == 0x10, "Struct_140c65050_v5 layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_140c65050_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c65050_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char variant;  // 10  src: GUESS (low)
     unsigned char _pad_11[0xF];
-    void* unk20;  // 20
+    void* world;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c65050_a1) == 0x28, "Struct_140c65050_a1 layout");
 }
@@ -61,13 +61,13 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c65050(Struct_140c65050_a1
     Struct_140c65050_v5* resolvedVariant;
     unsigned int memberType;
 
-    hkClassMemberAccessor_ctor_b0160((char*)accessor, (char*)&self->unk10, handle);
+    hkClassMemberAccessor_ctor_b0160((char*)accessor, (char*)&self->variant, handle);
     classMember = (Struct_140c65050_v3*)hkClassMemberAccessor_getClassMember((char*)accessor);
     resolvedPair[0] = 0;
     resolvedPair[1] = 0;
     memberType = classMember->memberType;
     if (memberType == 0x14) {
-        Struct_140c65050_b* b = (Struct_140c65050_b*)self->unk20;
+        Struct_140c65050_b* b = (Struct_140c65050_b*)self->world;
         unk10 = b->unk10;
         unk18 = b->unk18;
         char* pointerArray = hkClassMemberAccessor_asPointer((char*)accessor, 0);
@@ -75,7 +75,7 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c65050(Struct_140c65050_a1
         address = *(unsigned long long*)pointerArray;
         resolvedVariant = (Struct_140c65050_v5*)getVariantWithMostDerivedClass(variantStorage, declaredClass, address, unk18, unk10);
     } else if (memberType == 0x19) {
-        Struct_140c65050_b* b = (Struct_140c65050_b*)self->unk20;
+        Struct_140c65050_b* b = (Struct_140c65050_b*)self->world;
         unk10 = b->unk10;
         unk18 = b->unk18;
         address = hkClassMemberAccessor_getAddress((char*)accessor);
@@ -86,9 +86,9 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c65050(Struct_140c65050_a1
     } else {
         return nullptr;
     }
-    resolvedPair[0] = resolvedVariant->unk00;
-    resolvedPair[1] = resolvedVariant->unk08;
+    resolvedPair[0] = resolvedVariant->instance;
+    resolvedPair[1] = resolvedVariant->classInfo;
     if (resolvedPair[0] && resolvedPair[1])
-        return (hkDataObjectImpl*)hkNativeDataObjectImplCreate((char*)resolvedPair, (unsigned long long)self->unk20);
+        return (hkDataObjectImpl*)hkNativeDataObjectImplCreate((char*)resolvedPair, (unsigned long long)self->world);
     return nullptr;
 }

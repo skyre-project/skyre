@@ -5,8 +5,8 @@ namespace {
 // Struct_1412730a0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412730a0_rbx {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412730a0_rbx) == 0x10, "Struct_1412730a0_rbx layout");
 }
@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1412730a0_rbx) == 0x10, "Struct_1412730a0_rbx layout
 namespace {
 // Struct_1412730a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412730a0_a1 {
-    char* unk00;                        // 00
+    char* entries;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412730a0_a1) == 0x18, "Struct_1412730a0_a1 layout");
@@ -32,17 +32,17 @@ extern "C" void sub_141272440(void* a, unsigned b, unsigned c);
 extern "C" bool sub_1412730a0(Struct_1412730a0_a1* pointerArray /* src: GUESS (medium) */, unsigned want /* src: GUESS (medium) */) {
     bool allocOk = true;
     if (want == 0) {
-        if (pointerArray->unk00) {
-            unsigned c = pointerArray->unk10;
+        if (pointerArray->entries) {
+            unsigned c = pointerArray->count;
             if (c) {
-                char* p = pointerArray->unk00 + 8;
+                char* p = pointerArray->entries + 8;
                 unsigned n = c;
                 do {
                     Struct_1412730a0_rbx* rbx = (Struct_1412730a0_rbx*)*(char**)p;
                     if (rbx) {
-                        if (_InterlockedExchangeAdd((volatile long*)&rbx->unk08, -1) == 1) {
+                        if (_InterlockedExchangeAdd((volatile long*)&rbx->refCount, -1) == 1) {
                             (*(void (**)(void*))(rbx->unk00))(rbx);
-                            if (_InterlockedExchangeAdd((volatile long*)&rbx->unk0C, -1) == 1)
+                            if (_InterlockedExchangeAdd((volatile long*)&rbx->weakCount, -1) == 1)
                                 (*(void (**)(void*))(rbx->unk00 + 8))(rbx);
                         }
                     }
@@ -54,7 +54,7 @@ extern "C" bool sub_1412730a0(Struct_1412730a0_a1* pointerArray /* src: GUESS (m
         goto done;
     }
     {
-        unsigned cnt = pointerArray->unk10;
+        unsigned cnt = pointerArray->count;
         if (want == cnt)
             goto done;
         unsigned cap = pointerArray->capacity;
@@ -71,10 +71,10 @@ extern "C" bool sub_1412730a0(Struct_1412730a0_a1* pointerArray /* src: GUESS (m
             allocOk = BSTArrayHeapAllocator_Allocate((void**)pointerArray, want, 0x10);
         if (!allocOk)
             return allocOk;
-        cnt = pointerArray->unk10;
+        cnt = pointerArray->count;
         sub_141272440(pointerArray, cnt, want - cnt);
     }
 done:
-    pointerArray->unk10 = want;
+    pointerArray->count = want;
     return allocOk;
 }

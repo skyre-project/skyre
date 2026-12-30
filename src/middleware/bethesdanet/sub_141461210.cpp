@@ -8,7 +8,7 @@ namespace {
 // Struct_141461210_tls_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141461210_tls_base {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* random;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141461210_tls_base) == 0x1A78, "Struct_141461210_tls_base layout");
 }
@@ -20,14 +20,14 @@ struct Struct_141461210_a1 {
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x20];
-    unsigned long long unk40;           // 40
+    unsigned long long owner;           // 40  src: GUESS (low)
     unsigned long long ctrl;           // 48  src: GUESS (medium)
     unsigned long long unk50;           // 50
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x28];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char operationProxy[0x28];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char frameBuffer[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141461210_a1) == 0x98, "Struct_141461210_a1 layout");
 }
@@ -90,23 +90,23 @@ extern "C" void* sub_141461210(
     operation->unk00 = vtbl_141afd3e0;
     operation->unk08 = 0;
     operation->unk10 = 0;
-    bnet_Subscription_ctor(&operation->unk18);
+    bnet_Subscription_ctor(&operation->observable);
 
     operation->unk00 = vtbl_141b1cc68;
-    operation->unk18 = vtbl_141b1cca0;
-    operation->unk40 = 0;
+    operation->observable = vtbl_141b1cca0;
+    operation->owner = 0;
     operation->ctrl = 0;
 
     volatile long* ctrl = sharedArg->ctrl;
     if (ctrl) {
         _InterlockedIncrement(ctrl + 2);
     }
-    *(void**)&operation->unk40 = sharedArg->ptr;
+    *(void**)&operation->owner = sharedArg->ptr;
     *(volatile long**)&operation->ctrl = sharedArg->ctrl;
     operation->unk50 = *extraA;
 
-    (*(void(__fastcall**)(void*, char*))(*(uint64_t*)extraB + 0x18))(extraB, (char*)&operation->unk58);
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&operation->unk68);
+    (*(void(__fastcall**)(void*, char*))(*(uint64_t*)extraB + 0x18))(extraB, (char*)&operation->callback);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&operation->operationProxy);
 
     uint64_t raw_len = ((const uint64_t*)bytes)[1];
     int sc1 = SizeClass(raw_len);
@@ -121,7 +121,7 @@ extern "C" void* sub_141461210(
         total_len = 0;
     }
 
-    unsigned long long* buf_obj = (unsigned long long*)&operation->unk90;
+    unsigned long long* buf_obj = (unsigned long long*)&operation->frameBuffer;
     extraA = buf_obj;
     buf_obj[0] = 0;
     buf_obj[1] = 0;
@@ -171,7 +171,7 @@ extern "C" void* sub_141461210(
     }
 
     Struct_141461210_tls_base* tls_base = (Struct_141461210_tls_base*)bnet_GetGlobalContext();
-    uint32_t mask_key = ((uint32_t(__fastcall*)(char*))BSRandomMT_NextWord_AtOffset_0xb964)(tls_base->unk1A70);
+    uint32_t mask_key = ((uint32_t(__fastcall*)(char*))BSRandomMT_NextWord_AtOffset_0xb964)(tls_base->random);
     uint8_t* mask_dst = data + offset;
     if (!mask_dst) {
         *_errno() = 0x16;

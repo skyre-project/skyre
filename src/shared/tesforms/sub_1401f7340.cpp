@@ -8,7 +8,7 @@ namespace {
 // Struct_1401f7340_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f7340_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char storedValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7340_entry_2) == 0x10, "Struct_1401f7340_entry_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1401f7340_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f7340_handle {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7340_handle) == 0x10, "Struct_1401f7340_handle layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1401f7340_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f7340_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7340_entry) == 0x18, "Struct_1401f7340_entry layout");
 }
@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_1401f7340_entry) == 0x18, "Struct_1401f7340_entry la
 namespace {
 // Struct_1401f7340_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f7340_buffer {
-    void* unk00;  // 00
+    void* handle;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7340_buffer) == 0x18, "Struct_1401f7340_buffer layout");
 }
@@ -45,9 +45,9 @@ namespace {
 // Struct_1401f7340_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f7340_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int lastFreeIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* buffer;  // 20  src: GUESS (low)
 };
@@ -64,25 +64,25 @@ extern "C" long long sub_1401f7340(Struct_1401f7340_self* self /* src: GUESS (me
     long long retval = 0;  // src: GUESS (low)
     Struct_1401f7340_entry* entry = (Struct_1401f7340_entry*)self->buffer;  // src: GUESS (medium)
     if (entry) {
-        int count = self->unk04;  // src: GUESS (medium)
+        int count = self->capacity;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
                 // Only entries with a non-zero payload slot at +0x10 are live.
-                if (entry->unk10) {
-                    retval = onEntry((long long)entry, (long long)((Struct_1401f7340_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                if (entry->next) {
+                    retval = onEntry((long long)entry, (long long)((Struct_1401f7340_entry_2*)entry)->storedValue);
+                    entry->next = 0;
                     Struct_1401f7340_handle* handle = (Struct_1401f7340_handle*)*(char**)entry;  // src: GUESS (low)
                     if (handle) {
                         // Drop one reference; destroy the handle when the count hits zero.
-                        retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&handle->unk08, -1);
+                        retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&handle->refCount, -1);
                         if ((int)retval == 1)
                             retval = ((long long (*)(char*))(*(const NiRefObject_vtbl**)handle)->DeleteThis)((char*)handle);
                     }
                 }
                 ++entry;
             } while (count);
-            count = self->unk04;
+            count = self->capacity;
         }
         if (freeBuffer) {
             // Free the entry array itself and reset the header fields.
@@ -90,15 +90,15 @@ extern "C" long long sub_1401f7340(Struct_1401f7340_self* self /* src: GUESS (me
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
-            self->unk04 = 0;
+            self->capacity = 0;
             self->buffer = 0;
             count = 0;
         }
-        self->unk08 = count;
-        self->unk0C = count;
+        self->freeCount = count;
+        self->lastFreeIndex = count;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->lastFreeIndex = 0;
     }
     return retval;  // src: GUESS (low)
 }

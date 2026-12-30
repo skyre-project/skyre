@@ -14,9 +14,9 @@ namespace {
 // Struct_1403deaf0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403deaf0_list {
     char* ctrl;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403deaf0_list) == 0x18, "Struct_1403deaf0_list layout");
 }
@@ -25,9 +25,9 @@ struct PlayerCharacter;
 namespace {
 // Struct_1403deaf0_timer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403deaf0_timer {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long startTime;                    // 00  src: GUESS (medium)
+    long long timeLimit;                    // 08  src: GUESS (medium)
+    unsigned int checkCounter;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403deaf0_timer) == 0x18, "Struct_1403deaf0_timer layout");
@@ -111,8 +111,8 @@ extern "C" unsigned sub_1403deaf0(ConditionEvalContext* self /* src: GUESS (high
                             Functor f;  // src: GUESS (low)
                             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                             f.p = (char*)list;
-                            unsigned slot = BSTArrayBase_AddUninitialized(&list->unk10, &f,  // src: GUESS (low)
-                                                                          list->unk08, 4);  // src: GUESS (low)
+                            unsigned slot = BSTArrayBase_AddUninitialized(&list->count, &f,  // src: GUESS (low)
+                                                                          list->capacity, 4);  // src: GUESS (low)
                             ctrl = list->ctrl;
                             ((unsigned*)ctrl)[(size_t)slot] = *value;
                         }
@@ -122,9 +122,9 @@ extern "C" unsigned sub_1403deaf0(ConditionEvalContext* self /* src: GUESS (high
         }
         Struct_1403deaf0_timer* timer = (Struct_1403deaf0_timer*)self->unk40;  // src: GUESS (medium)
         if (timer) {
-            if (++timer->unk10 >= 5u) {
-                timer->unk10 = 0;
-                if (BSPrecisionTimer_GetTimer() - timer->unk00 > timer->unk08) {
+            if (++timer->checkCounter >= 5u) {
+                timer->checkCounter = 0;
+                if (BSPrecisionTimer_GetTimer() - timer->startTime > timer->timeLimit) {
                     self->unk50 = form->formID;
                     return 0;
                 }

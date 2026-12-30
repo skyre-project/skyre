@@ -61,7 +61,7 @@ struct Struct_1410ca760_out_b {
 namespace {
 // Struct_1410ca760_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ca760_this_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char supportPoint[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -165,7 +165,7 @@ namespace {
 // Struct_1410ca760_in: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ca760_in {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int filterInfo;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ca760_in) == 0x28, "Struct_1410ca760_in layout");
 }
@@ -174,16 +174,16 @@ namespace {
 // Struct_1410ca760_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ca760_out {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
+    float hitFraction;                        // 10  src: GUESS (medium)
     unsigned char unk14[0xC];           // 14  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
+    unsigned int shapeKey;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x1C];
-    unsigned int unk40;  // 40
+    unsigned int shapeKeyIndex;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0xC];
-    unsigned long long unk50;  // 50
+    unsigned long long collidable;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x18];
     unsigned long long unk70;           // 70
-    void* unk78;                        // 78
+    void* collector;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ca760_out) == 0x80, "Struct_1410ca760_out layout");
 }
@@ -192,15 +192,15 @@ namespace {
 // Struct_1410ca760_hc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ca760_hc {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float earlyOutHitFraction;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
-    float unk20;                        // 20
+    float hitFraction;                        // 20  src: GUESS (medium)
     unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned int shapeKey;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x1C];
-    unsigned int unk50;  // 50
+    unsigned int shapeKeyIndex;  // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
-    unsigned long long unk60;  // 60
+    unsigned long long collidable;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ca760_hc) == 0x68, "Struct_1410ca760_hc layout");
 }
@@ -558,22 +558,22 @@ char bhkQuadOrientationController::FindSupportPoint(bhkCharacterController* cont
     float one = *(float*)kFloat_1_copy10;  // src: GUESS (low)
 
     in[0x20] = 0;
-    ((Struct_1410ca760_in*)in)->unk24 = 0;
-    ((Struct_1410ca760_out*)out)->unk10 = 1.0f;
+    ((Struct_1410ca760_in*)in)->filterInfo = 0;
+    ((Struct_1410ca760_out*)out)->hitFraction = 1.0f;
     *(unsigned long long*)((Struct_1410ca760_out*)out)->unk14 = 0xFFFFFFFFFFFFFFFFull;
-    ((Struct_1410ca760_out*)out)->unk40 = 0;
-    ((Struct_1410ca760_out*)out)->unk20 = 0xFFFFFFFFu;
-    ((Struct_1410ca760_out*)out)->unk50 = 0;
+    ((Struct_1410ca760_out*)out)->shapeKeyIndex = 0;
+    ((Struct_1410ca760_out*)out)->shapeKey = 0xFFFFFFFFu;
+    ((Struct_1410ca760_out*)out)->collidable = 0;
     ((Struct_1410ca760_out*)out)->unk70 = 0;
     out[0x90] = 0;
-    ((Struct_1410ca760_hc*)hc)->unk60 = 0;
-    ((Struct_1410ca760_hc*)hc)->unk20 = 1.0f;
+    ((Struct_1410ca760_hc*)hc)->collidable = 0;
+    ((Struct_1410ca760_hc*)hc)->hitFraction = 1.0f;
     *(unsigned long long*)((Struct_1410ca760_hc*)hc)->unk24 = 0xFFFFFFFFFFFFFFFFull;
-    ((Struct_1410ca760_hc*)hc)->unk50 = 0;
-    ((Struct_1410ca760_hc*)hc)->unk30 = 0xFFFFFFFFu;
-    ((Struct_1410ca760_hc*)hc)->unk08 = 1.0f;
+    ((Struct_1410ca760_hc*)hc)->shapeKeyIndex = 0;
+    ((Struct_1410ca760_hc*)hc)->shapeKey = 0xFFFFFFFFu;
+    ((Struct_1410ca760_hc*)hc)->earlyOutHitFraction = 1.0f;
     *(void**)hc = vtbl_141a92d68;
-    ((Struct_1410ca760_out*)out)->unk78 = hc;
+    ((Struct_1410ca760_out*)out)->collector = hc;
     _mm_store_si128((__m128i*)&((Struct_1410ca760_out_b*)out)->unk80[0], _mm_setzero_si128());
 
     __m128 p = _mm_loadu_ps((const float*)&((Struct_1410ca760_this_el*)this)[(pointIndex + 1ull)]);  // src: GUESS (low)
@@ -586,7 +586,7 @@ char bhkQuadOrientationController::FindSupportPoint(bhkCharacterController* cont
     _mm_store_ps((float*)&((hkpWorldRayCastInput*)in)->to, _mm_loadu_ps((const float*)outPos));
 
     controller->GetCollisionFilterInfo(homeSlots);
-    ((Struct_1410ca760_in*)in)->unk24 = *(unsigned int*)homeSlots;
+    ((Struct_1410ca760_in*)in)->filterInfo = *(unsigned int*)homeSlots;
 
     bhkWorld* world = controller->GetWorldImpl();  // src: GUESS (medium)
     char result = 0;  // src: GUESS (medium)
@@ -611,11 +611,11 @@ char bhkQuadOrientationController::FindSupportPoint(bhkCharacterController* cont
         }
         if (!done) {
             hkpCachingShapePhantomRay_castRay_96bd0((char*)shape, in, out);
-            result = ((Struct_1410ca760_out*)out)->unk50 != 0;
+            result = ((Struct_1410ca760_out*)out)->collidable != 0;
         }
     }
     if (result)
-        ((float*)outPos)[2] = (one - ((Struct_1410ca760_out*)out)->unk10) * *(float*)kFloat_2p5 + ((float*)outPos)[2];
+        ((float*)outPos)[2] = (one - ((Struct_1410ca760_out*)out)->hitFraction) * *(float*)kFloat_2p5 + ((float*)outPos)[2];
     return result;
 }
 

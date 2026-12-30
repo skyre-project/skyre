@@ -19,7 +19,7 @@ namespace {
 // Struct_1408aa590_combined: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa590_combined {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa590_combined) == 0xC, "Struct_1408aa590_combined layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1408aa590_aiCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa590_aiCtx {
     unsigned char _pad_0[0x158];
-    Struct_1408aa590_aiCtx_unk158* unk158;  // 158
+    Struct_1408aa590_aiCtx_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa590_aiCtx) == 0x160, "Struct_1408aa590_aiCtx layout");
 }
@@ -56,13 +56,13 @@ namespace {
 // Struct_1408aa590_ctxData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa590_ctxData {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    long long unkD0;                    // D0
-    long long unkD8;                    // D8
+    long long cachedAttacker;                    // D0  src: GUESS (medium)
+    long long cachedTarget;                    // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa590_ctxData) == 0xE0, "Struct_1408aa590_ctxData layout");
 }
@@ -224,12 +224,12 @@ void CombatBehaviorOrbit::Enter() {
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1408aa590_threadCtx* threadCtx = (Struct_1408aa590_threadCtx*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     Struct_1408aa590_aiCtx* aiCtx = threadCtx->aiContext;  // src: GUESS (low)
-    Struct_1408aa590_ctxData* ctxData = (Struct_1408aa590_ctxData*)aiCtx->unk158->unk20;  // src: GUESS (low)
-    if (ctxData->unkC8) {
-        handle1.b = ctxData->unkD0;
+    Struct_1408aa590_ctxData* ctxData = (Struct_1408aa590_ctxData*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
+    if (ctxData->cacheCount) {
+        handle1.b = ctxData->cachedAttacker;
         handle1.a = 0;
     } else {
-        handle1.a = ctxData->unk28;
+        handle1.a = ctxData->attackerHandle;
         handle1.b = 0;
     }
     if (handle1.a) {
@@ -240,12 +240,12 @@ void CombatBehaviorOrbit::Enter() {
     // -> null target / sub_1402f0b70(null) read 0x60 in the dragon fight)
     Actor* target = (Actor*)(handle1.a ? ref17.p : (char*)handle1.b);  // src: GUESS (low)
     aiCtx = threadCtx->aiContext;
-    Struct_1408aa590_ctxData* ctxData2 = (Struct_1408aa590_ctxData*)aiCtx->unk158->unk20;  // src: GUESS (low)
-    if (ctxData2->unkC8) {
-        handle2.b = ctxData2->unkD8;
+    Struct_1408aa590_ctxData* ctxData2 = (Struct_1408aa590_ctxData*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
+    if (ctxData2->cacheCount) {
+        handle2.b = ctxData2->cachedTarget;
         handle2.a = 0;
     } else {
-        handle2.a = ctxData2->unk2C;
+        handle2.a = ctxData2->targetHandle;
         handle2.b = 0;
     }
     if (handle2.a) {
@@ -258,7 +258,7 @@ void CombatBehaviorOrbit::Enter() {
     NiRefObject* oldRef = (NiRefObject*)refSlot->path;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)combined) {
         if (combined)
-            _InterlockedIncrement((volatile long*)&combined->unk08);
+            _InterlockedIncrement((volatile long*)&combined->refCount);
         refSlot->path = (long long)combined;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();

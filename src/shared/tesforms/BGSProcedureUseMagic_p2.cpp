@@ -28,7 +28,7 @@ namespace {
 // Struct_14048f1d0_DAT_1420a0668: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048f1d0_DAT_1420a0668 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048f1d0_DAT_1420a0668) == 0xC, "Struct_14048f1d0_DAT_1420a0668 layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_14048f1d0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048f1d0_it {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    char* unk08;                        // 08
+    unsigned int handle;                 // 04  src: GUESS (medium)
+    char* entryObject;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048f1d0_it) == 0x10, "Struct_14048f1d0_it layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14048f1d0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048f1d0_ref {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048f1d0_ref) == 0x1B, "Struct_14048f1d0_ref layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_14048f1d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048f1d0_unk00 {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float deltaTime;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048f1d0_unk00) == 0x34, "Struct_14048f1d0_unk00 layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_14048f1d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048f1d0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14048f1d0_p) == 0x10, "Struct_14048f1d0_p layout");
@@ -81,7 +81,7 @@ namespace {
 // Struct_14048f1d0_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048f1d0_p4 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float seconds;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14048f1d0_p4) == 0x18, "Struct_14048f1d0_p4 layout");
@@ -381,7 +381,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             bool dual;  // [rbp+0x180]
             {
                 Struct_14048f1d0_p* p = (Struct_14048f1d0_p*)BGSProcedureBase_ParameterArray_GetParam(params, 0xA, ((char**)ctx->params)[2]);
-                dual = p ? ((p->unk08 >> 1) & 1) != 0 : false;
+                dual = p ? ((p->flags >> 1) & 1) != 0 : false;
             }
             BGSEquipSlot* slotA = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();  // v94
             BGSEquipSlot* slotB = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();  // v106
@@ -505,7 +505,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                 if (los && !((VBoolP)vt((char*)los)[0x28 / 8])((char*)los, tref))
                     data->aimStatus = 1;
                 if (target && target != ((char*)actor) &&
-                    !proc->AimAtTarget(actor, (TESObjectREFR*)tref, 0, ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIUseMagicToleranceDegrees)->unk08 * kFloat_0p01745329))
+                    !proc->AimAtTarget(actor, (TESObjectREFR*)tref, 0, ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIUseMagicToleranceDegrees)->settingValue * kFloat_0p01745329))
                     data->aimStatus = 2;
                 if (checkFriends) {
                     float range = actor->GetDistanceSqFromReference((TESObjectREFR*)tref, false, false);
@@ -516,20 +516,20 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     if (tbl) {
                         end = tbl + 0x10ull * hm->unk14C;
                         it = (Struct_14048f1d0_it*)tbl;
-                        while ((char*)it < end && !it->unk08)
+                        while ((char*)it < end && !it->entryObject)
                             ++it;
                     }
                     char* stop = tbl ? tbl + 0x10ull * hm->unk14C : nullptr;
                     while ((char*)it != stop) {
                         unsigned h = 0;
                         if (it)
-                            h = it->unk04;
+                            h = it->handle;
                         do
                             ++it;
-                        while ((char*)it < end && !it->unk08);
+                        while ((char*)it < end && !it->entryObject);
                         Struct_14048f1d0_ref* ref = nullptr;
                         BSPointerHandleManagerInterface_GetSmartPointer(&h, (char**)&ref);
-                        Actor* other = (Actor*)(ref->unk1A == 0x3E ? (char*)ref : nullptr);
+                        Actor* other = (Actor*)(ref->formType == 0x3E ? (char*)ref : nullptr);
                         if (other && (char*)other != ((char*)actor) && (char*)other != tref && !((other->formFlags >> 0xB) & 1) &&
                             !((bool (*)(char*, int))vt((char*)other)[0x4C8 / 8])((char*)other, 0)) {
                             float d[3];
@@ -547,7 +547,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                                         ang = ang + 6.2831855f;
                                     }
                                 }
-                                if (!(fabsf(ang) >= ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIAimBlockedToleranceDegrees)->unk08 * kFloat_0p01745329)) {
+                                if (!(fabsf(ang) >= ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIAimBlockedToleranceDegrees)->settingValue * kFloat_0p01745329)) {
                                     data->aimStatus = 2;
                                     RefRelease((char*)ref);
                                     break;
@@ -587,8 +587,8 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                         data->castTimer = ((float (*)(char*))vt(sp)[0x320 / 8])(sp);
                         Struct_14048f1d0_p4* castDelayFirst = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 4, (char*)key);
                         Struct_14048f1d0_p4* castDelaySecond = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 5, (char*)key);
-                        float a = castDelaySecond->unk10;
-                        float b = castDelayFirst->unk10;
+                        float a = castDelaySecond->seconds;
+                        float b = castDelayFirst->seconds;
                         float r = BSRandom_Float(FMin(a, b), FMax(a, b));
                         data->castTimer = FMax(r, kFloat_0p5_copy3) + data->castTimer;
                         data->castState = 3;
@@ -602,7 +602,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                 case 3: {
                     int cs = caster->state;
                     if (cs == 6 || (unsigned)(cs - 1) <= 3) {
-                        data->castTimer = data->castTimer - ((Struct_14048f1d0_unk00*)ctx->params)->unk30;
+                        data->castTimer = data->castTimer - ((Struct_14048f1d0_unk00*)ctx->params)->deltaTime;
                         ((void (*)(char*))vt((char*)caster)[0x98 / 8])((char*)caster);
                         if (data->aimStatus != 3 || !(0.0f >= data->castTimer))
                             break;
@@ -642,7 +642,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     break;
                 }
                 case 4: {
-                    float t = data->castTimer - ((Struct_14048f1d0_unk00*)ctx->params)->unk30;
+                    float t = data->castTimer - ((Struct_14048f1d0_unk00*)ctx->params)->deltaTime;
                     data->castTimer = t;
                     if (t > 0.0f)
                         break;
@@ -654,8 +654,8 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     data->castState = 4;
                     Struct_14048f1d0_p4* releaseDelayFirst = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 6, (char*)key);
                     Struct_14048f1d0_p4* releaseDelaySecond = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 7, (char*)key);
-                    float a = releaseDelayFirst->unk10;
-                    float b = releaseDelaySecond->unk10;
+                    float a = releaseDelayFirst->seconds;
+                    float b = releaseDelaySecond->seconds;
                     float r = BSRandom_Float(FMin(a, b), FMax(a, b));
                     data->castTimer = FMax(r, kFloat_0p5_copy3);
                     break;
@@ -689,9 +689,9 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                 Actor_ClearLookAtTarget(actor);
             else {
                 actor->SetLookAtTarget(target + 0x54, fCombatAngleTolerance * kFloat_0p01745329, kFloat_1_copy10, kFloat_1_copy10);
-                proc->AimAtTarget(actor, (TESObjectREFR*)target, 0, ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIUseMagicToleranceDegrees)->unk08 * kFloat_0p01745329);
+                proc->AimAtTarget(actor, (TESObjectREFR*)target, 0, ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIUseMagicToleranceDegrees)->settingValue * kFloat_0p01745329);
             }
-            if (((Struct_14048f1d0_ref*)target)->unk1A == 0x3E) {
+            if (((Struct_14048f1d0_ref*)target)->formType == 0x3E) {
                 _InterlockedIncrement((volatile long*)(target + 0x28));
                 retTarget = target;
                 haveTarget = true;

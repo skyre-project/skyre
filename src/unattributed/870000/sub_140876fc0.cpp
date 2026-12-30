@@ -35,7 +35,7 @@ namespace {
 // Struct_140876fc0_newSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140876fc0_newSrc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140876fc0_newSrc) == 0x10, "Struct_140876fc0_newSrc layout");
 }
@@ -43,12 +43,12 @@ static_assert(sizeof(Struct_140876fc0_newSrc) == 0x10, "Struct_140876fc0_newSrc 
 namespace {
 // Struct_140876fc0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140876fc0_arr {
-    Struct_140876fc0_unk00_el* unk00;   // 00
+    Struct_140876fc0_unk00_el* entries;   // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* aimController;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140876fc0_arr) == 0x20, "Struct_140876fc0_arr layout");
 }
@@ -78,7 +78,7 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
         } else if (newCount >= oldCount) {
             if (newCount != oldCount) {
                 // zero the newly added elements
-                Struct_140876fc0_cursor* cursor = (Struct_140876fc0_cursor*)(arr->unk00)[(unsigned long long)oldCount].unk00;  // src: GUESS (medium)
+                Struct_140876fc0_cursor* cursor = (Struct_140876fc0_cursor*)(arr->entries)[(unsigned long long)oldCount].unk00;  // src: GUESS (medium)
                 unsigned fresh = newCount - oldCount;  // src: GUESS (medium)
                 do {
                     *(unsigned*)cursor = 0;
@@ -103,7 +103,7 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
         u64 remaining = newCount;  // src: GUESS (medium)
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
-            Struct_140875cb0* elem = (Struct_140875cb0*)((char*)arr->unk00 + offset);  // src: GUESS (medium)
+            Struct_140875cb0* elem = (Struct_140875cb0*)((char*)arr->entries + offset);  // src: GUESS (medium)
             CombatAcquireItem_LoadGame(elem, stream);
             CombatAcquireItem_LoadGame(&elem->unk18[0], stream);
             stream->LoadDataEndian(&elem->unk30, 4);
@@ -113,11 +113,11 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
 
     // swap the refcounted source held at +0x18; release the old one when its count hits 1 -> 0
     unsigned long long newSrc = (unsigned long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile long* oldSrc = (volatile long*)arr->unk18;  // src: GUESS (medium)
+    volatile long* oldSrc = (volatile long*)arr->aimController;  // src: GUESS (medium)
     if (oldSrc != (volatile long*)newSrc) {
         if (newSrc)
-            _InterlockedIncrement((volatile long*)((Struct_140876fc0_newSrc*)newSrc)->unk08);
-        *(unsigned long long*)&arr->unk18 = newSrc;
+            _InterlockedIncrement((volatile long*)((Struct_140876fc0_newSrc*)newSrc)->refCount);
+        *(unsigned long long*)&arr->aimController = newSrc;
         if (oldSrc) {
             newSrc = (unsigned)_InterlockedExchangeAdd(oldSrc + 2, -1);
             if ((unsigned)newSrc == 1)

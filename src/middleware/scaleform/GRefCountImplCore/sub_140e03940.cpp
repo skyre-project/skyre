@@ -10,13 +10,13 @@ namespace {
 // Struct_140e03940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e03940_self {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short width;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2];
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    unsigned int color;                 // 0C  src: GUESS (medium)
+    void* complexFill;                        // 10  src: GUESS (medium)
+    unsigned short flags;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
-    unsigned int unk1C;  // 1C
+    unsigned int miterLimit;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e03940_self) == 0x20, "Struct_140e03940_self layout");
 }
@@ -25,13 +25,13 @@ namespace {
 // Struct_140e03940_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e03940_src {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short width;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2];
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    unsigned int color;                 // 0C  src: GUESS (medium)
+    void* complexFill;                        // 10  src: GUESS (medium)
+    unsigned short flags;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
-    unsigned int unk1C;  // 1C
+    unsigned int miterLimit;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e03940_src) == 0x20, "Struct_140e03940_src layout");
 }
@@ -51,14 +51,14 @@ extern "C" void* sub_140e03940(Struct_140e03940_self* elem /* src: GUESS (low) *
     Struct_140e03940_self* self = elem;
     Struct_140e03940_src* src = sourceStyle;
     char* unk10 = nullptr;
-    self->unk10 = nullptr;
+    self->complexFill = nullptr;
     self->unk00 = GFxLineStyle_vftable;
-    self->unk08 = src->unk08;
-    self->unk0C = src->unk0C;
+    self->width = src->width;
+    self->color = src->color;
     _ReadWriteBarrier();
-    Struct_140e03710* object = (Struct_140e03710*)self->unk10;
-    self->unk18 = src->unk18;
-    self->unk1C = src->unk1C;
+    Struct_140e03710* object = (Struct_140e03710*)self->complexFill;
+    self->flags = src->flags;
+    self->miterLimit = src->miterLimit;
     if (object) {
         if (((unsigned char)object->unk00 & 0x10) != 0) {
             RefObj* unk08 = (RefObj*)object->unk08;
@@ -72,14 +72,14 @@ extern "C" void* sub_140e03940(Struct_140e03940_self* elem /* src: GUESS (low) *
         }
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         mm->vtbl->Free(mm, object);
-        self->unk10 = nullptr;
+        self->complexFill = nullptr;
     }
-    if (src->unk10) {
+    if (src->complexFill) {
         GMemoryHeap* mm2 = GMemory_pGlobalHeap;
         char* memory = (char*)mm2->vtbl->Alloc_A(mm2, 0x38, 0);
         if (memory)
-            unk10 = GFxFillStyle_ctor_03710(memory, (char*)src->unk10);
-        self->unk10 = unk10;
+            unk10 = GFxFillStyle_ctor_03710(memory, (char*)src->complexFill);
+        self->complexFill = unk10;
     }
     return elem;
 }

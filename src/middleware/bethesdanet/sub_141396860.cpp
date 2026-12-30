@@ -26,7 +26,7 @@ struct Struct_141396860_self {
     void* unk80;                        // 80
     void* unk88;                        // 88
     void* unk90;                        // 90
-    char unk98[0x428];                  // 98  sub-object copied by sub_1412eea70
+    char downloadParams[0x428];                  // 98  sub-object copied by sub_1412eea70  src: GUESS (medium)
     void* unk4C0;                       // 4C0
     unsigned char unk4C8;               // 4C8
     unsigned char _pad_4C9[0x7];
@@ -34,7 +34,7 @@ struct Struct_141396860_self {
 static_assert(sizeof(Struct_141396860_self) == 0x4D0, "Struct_141396860_self layout");
 static_assert(offsetof(Struct_141396860_self, callback) == 0x08, "callback offset");
 static_assert(offsetof(Struct_141396860_self, inlineStore) == 0x18, "inlineStore offset");
-static_assert(offsetof(Struct_141396860_self, unk98) == 0x98, "unk98 offset");
+static_assert(offsetof(Struct_141396860_self, downloadParams) == 0x98, "unk98 offset");
 static_assert(offsetof(Struct_141396860_self, unk4C8) == 0x4C8, "unk4C8 offset");
 
 // The virtual move of the callback object into a destination buffer; src: GUESS (confidence: medium) (vtable slot 3 of the callback object, takes the out pair, the destination, its size and a flags value of -2)
@@ -93,7 +93,7 @@ extern "C" Struct_141396860_owned* sub_141396860(Struct_141396860_self* self /* 
     self->unk80 = nullptr;
     self->unk88 = nullptr;
     copy->unk90 = self->unk90;
-    bnet_DownloadParams_DownloadParams_Move(copy->unk98, self->unk98);
+    bnet_DownloadParams_DownloadParams_Move(copy->downloadParams, self->downloadParams);
     copy->unk4C0 = self->unk4C0;
     copy->unk4C8 = self->unk4C8;
 

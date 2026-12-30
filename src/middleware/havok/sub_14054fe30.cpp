@@ -7,8 +7,8 @@ namespace {
 // Struct_14054fe30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054fe30_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054fe30_a1) == 0x28, "Struct_14054fe30_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14054fe30_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054fe30_elem {
     unsigned char _pad_0[0x90];
-    unsigned int unk90;  // 90
+    unsigned int activeCount;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054fe30_elem) == 0x94, "Struct_14054fe30_elem layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14054fe30_elem) == 0x94, "Struct_14054fe30_elem layo
 namespace {
 // Struct_14054fe30_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054fe30_arr {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -38,17 +38,17 @@ namespace {
 struct Struct_14054fe30_e {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int lock;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    int unk20;  // 20
+    int entryCapacity;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x40];
     unsigned int scount;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x1C];
-    unsigned int unk90;  // 90
+    unsigned int activeCount;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
-    unsigned int unk98;  // 98
+    unsigned int lastMarkTime;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_14054fe30_e) == 0xA0, "Struct_14054fe30_e layout");
@@ -99,23 +99,23 @@ struct SubEntry {
 }
 
 extern "C" void sub_14054fe30(Struct_14054fe30_a1* manager /* src: GUESS (medium) */) {
-    Struct_14054fe30_arr* arr = (Struct_14054fe30_arr*)&manager->unk08;
-    WriteLockGuard wlock((char*)&manager->unk20);
+    Struct_14054fe30_arr* arr = (Struct_14054fe30_arr*)&manager->entries;
+    WriteLockGuard wlock((char*)&manager->lock);
 
     char** it = nullptr;
     if (arr->count)
-        it = (char**)arr->unk00;
+        it = (char**)arr->elements;
 
     unsigned int threshold = appTimer - 1000 * (int)(long long)fMaxTimeToMarkSec_Animation;
 
     while (true) {
         unsigned int count = arr->count;
-        char** end = count ? ((char**)arr->unk00 + count) : nullptr;
+        char** end = count ? ((char**)arr->elements + count) : nullptr;
         if (it == end)
             break;
 
         Struct_14054fe30_elem* elem = (Struct_14054fe30_elem*)*it;
-        if (elem->unk90 == 0) {
+        if (elem->activeCount == 0) {
             if (elem)
                 hkReferencedObject_RemoveReference((RefObj*)elem);
             *it = nullptr;
@@ -125,13 +125,13 @@ extern "C" void sub_14054fe30(Struct_14054fe30_a1* manager /* src: GUESS (medium
         } else {
             if (!(*(bool (**)(char*))(*(char**)elem + 0x20))((char*)elem)) {
                 Struct_14054fe30_e* e = (Struct_14054fe30_e*)*it;
-                if (threshold > e->unk98) {
-                    ReadLockGuard rlock((unsigned*)&e->unk10);
+                if (threshold > e->lastMarkTime) {
+                    ReadLockGuard rlock((unsigned*)&e->lock);
                     SubEntry* sit;
                     if (e->scount) {
-                        sit = (SubEntry*)&e->unk28;
-                        if (e->unk20 >= 0)
-                            sit = (SubEntry*)e->unk28;
+                        sit = (SubEntry*)&e->entries;
+                        if (e->entryCapacity >= 0)
+                            sit = (SubEntry*)e->entries;
                     } else {
                         sit = nullptr;
                     }
@@ -139,9 +139,9 @@ extern "C" void sub_14054fe30(Struct_14054fe30_a1* manager /* src: GUESS (medium
                         unsigned int scount = e->scount;
                         SubEntry* send;
                         if (scount) {
-                            SubEntry* sbase = (SubEntry*)&e->unk28;
-                            if (e->unk20 >= 0)
-                                sbase = (SubEntry*)e->unk28;
+                            SubEntry* sbase = (SubEntry*)&e->entries;
+                            if (e->entryCapacity >= 0)
+                                sbase = (SubEntry*)e->entries;
                             send = sbase + scount;
                         } else {
                             send = nullptr;

@@ -12,7 +12,7 @@ namespace {
 // Struct_1415fc560_name: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fc560_name {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fc560_name) == 0x20, "Struct_1415fc560_name layout");
 }
@@ -24,8 +24,8 @@ struct Struct_1415fc560_key;
 namespace {
 // Struct_1415fc560_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fc560_item {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long node;           // 00  src: GUESS (medium)
+    unsigned char isUsed;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415fc560_item) == 0x10, "Struct_1415fc560_item layout");
@@ -36,7 +36,7 @@ namespace {
 struct Struct_1415fc560_key {
     Struct_1415fc560_key* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fc560_key) == 0x20, "Struct_1415fc560_key layout");
 }
@@ -46,8 +46,8 @@ namespace {
 struct Struct_1415fc560_childA {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
     float itemHeight;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -110,8 +110,8 @@ extern "C" void sub_1415fc560(SideBar* self /* src: GUESS (high) */) {
     Struct_1415fc560_childA* childA = (Struct_1415fc560_childA*)self->unkA8;  // src: GUESS (medium)
     if (childA->unk00 == (void*)vtbl_141b59880) {
         childA->itemHeight = itemHeight;
-        (*(uint64_t*)&childA->unk0C) = 0;
-        childA->unk14 = 0x45728000;
+        (*(uint64_t*)&childA->topLeft) = 0;
+        childA->right = 0x45728000;
     } else {
         (*(void(__fastcall**)(void*, Vec4*))((uint64_t)childA->unk00 + 0x40))(childA, &pos);
     }
@@ -149,11 +149,11 @@ extern "C" void sub_1415fc560(SideBar* self /* src: GUESS (high) */) {
             uint64_t items = (uint64_t)self->unk68;  // src: GUESS (medium)
             for (uint64_t i = 0; i < (uint64_t)((int64_t)((uint64_t)self->unk70 - items) >> 3); ++i) {
                 Struct_1415fc560_key* key = (Struct_1415fc560_key*)(self->unkD0 + byteOff);  // src: GUESS (low)
-                if (key->unk18 >= 0x10)
+                if (key->capacity >= 0x10)
                     key = key->next;
                 Struct_1415fc560_item* item = (Struct_1415fc560_item*)*(uint8_t**)(items + 8 * i);  // src: GUESS (medium)
-                char* name = (char*)(item->unk00 + 0x58);  // src: GUESS (low)
-                if (((Struct_1415fc560_name*)name)->unk18 >= 0x10)
+                char* name = (char*)(item->node + 0x58);  // src: GUESS (low)
+                if (((Struct_1415fc560_name*)name)->capacity >= 0x10)
                     name = *(char**)name;
                 ptrdiff_t delta = (char*)key - name;  // src: GUESS (low)
                 int c, cmp;  // src: GUESS (low)
@@ -165,7 +165,7 @@ extern "C" void sub_1415fc560(SideBar* self /* src: GUESS (high) */) {
                     ++name;
                 } while (c != 0);
                 if (cmp == 0)
-                    item->unk08 = 0;
+                    item->isUsed = 0;
                 items = (uint64_t)self->unk68;
             }
             ++outer;

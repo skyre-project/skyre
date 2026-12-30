@@ -7,10 +7,10 @@ namespace {
 // Struct_140d4aca0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aca0_n {
     void* pFreeEntry;                        // 00  src: GUESS (medium)
-    int unk08;                          // 08
+    int actionType;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* character;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
     int unk28;                          // 28
     unsigned short unk2C;               // 2C
@@ -33,7 +33,7 @@ namespace {
 struct Struct_140d4aca0_bucket {
     void* pFreeEntry;                        // 00  src: GUESS (medium)
     void* bucketTail;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* lastEntry;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4aca0_bucket) == 0x18, "Struct_140d4aca0_bucket layout");
 }
@@ -54,7 +54,7 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS
         n = (Struct_140d4aca0_n*)alloc->vtbl->Alloc_A(alloc, 0x70, 0);
         if (!n) return n;
         n->unk10 = 0;
-        n->unk18 = 0;
+        n->character = 0;
         n->unk20 = 0;
         n->unk28 = 0xFF000000;
         n->unk2C = 0;
@@ -65,10 +65,10 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS
         n->unk58 = 0;
         n->unk60 = 0;
         n->pFreeEntry = 0;
-        n->unk08 = 0;
-        void* p = *(void* volatile*)&n->unk18;
+        n->actionType = 0;
+        void* p = *(void* volatile*)&n->character;
         if (p) GRefCountNTSImpl_Release(p);
-        n->unk18 = 0;
+        n->character = 0;
         n->currentSessionId = 0;
     }
     Struct_140d4aca0_bucket* bucket = &((Struct_140d4aca0_bucket*)heap)[idx];
@@ -82,7 +82,7 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS
     }
     bucket->bucketTail = n;
     if (!n->pFreeEntry)
-        bucket->unk10 = n;
+        bucket->lastEntry = n;
     n->currentSessionId = heap->CurrentSessionId;
     ++heap->ModId;
     return n;

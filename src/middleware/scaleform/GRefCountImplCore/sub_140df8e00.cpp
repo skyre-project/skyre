@@ -16,7 +16,7 @@ namespace {
 // Struct_140df8e00_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df8e00_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df8e00_a2) == 0x28, "Struct_140df8e00_a2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140df8e00_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df8e00_img {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df8e00_img) == 0xC, "Struct_140df8e00_img layout");
 }
@@ -48,9 +48,9 @@ struct Struct_140df8e00_v9 {
     unsigned char _pad_14[0x4];
     void* pExporterInfo;                        // 18
     unsigned char FileName[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
-    unsigned int unk2C;                 // 2C
+    unsigned short targetWidth;               // 28  src: GUESS (low)
+    unsigned short targetHeight;               // 2A  src: GUESS (low)
+    unsigned int use;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
@@ -61,11 +61,11 @@ namespace {
 // Struct_140df8e00_resObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df8e00_resObj {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* img;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char resourceKey[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int use;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
@@ -155,9 +155,9 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
         GFxResourceFileInfo_ctor_06840(exportInfo, src);
         exportInfo->__vftable = vtbl_141a3c280;
         GString_ctor_fc9d0(&exportInfo->unk38);
-        exportInfo->unk28 = src->unk28;
-        exportInfo->unk2A = src->unk2A;
-        exportInfo->unk2C = src->unk2C;
+        exportInfo->targetWidth = src->unk28;
+        exportInfo->targetHeight = src->unk2A;
+        exportInfo->use = src->unk2C;
     } else {
         exportInfo = nullptr;
     }
@@ -170,7 +170,7 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
 
     UrlBuilderInfo urlInfo;
     urlInfo.type = 2;
-    GString_ctor_fc640(&urlInfo.fileName, (unsigned long long*)((Struct_140df8e00_a2*)src)->unk20);
+    GString_ctor_fc640(&urlInfo.fileName, (unsigned long long*)((Struct_140df8e00_a2*)src)->fileName);
     GString_ctor_fc640(&urlInfo.path, (unsigned long long*)&loadStates->RelativePath);
 
     GFxMovieDefBindStates* state10 = loadStates->pBindStates;
@@ -225,16 +225,16 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
                     int savedUse = icInfo.use;
                     resObj->unk00 = vtbl_141a2b938;
                     resObj->unk00 = vtbl_141a3be78;
-                    resObj->unk08 = 1;
+                    resObj->refCount = 1;
                     resObj->unk10 = nullptr;
                     resObj->img = nullptr;
-                    GFxResourceKey_ctor_06980((char*)&resObj->unk20);
-                    (img->unk08)++;
+                    GFxResourceKey_ctor_06980((char*)&resObj->resourceKey);
+                    (img->refCount)++;
                     void* oldImg = resObj->img;
                     if (oldImg)
                         GRefCountNTSImpl_Release(oldImg);
                     resObj->img = img;
-                    GFxResourceKey_assign((void**)&resObj->unk20, (void**)key);
+                    GFxResourceKey_assign((void**)&resObj->resourceKey, (void**)key);
                     resolvedResource = (char*)resObj;
                     resObj->use = savedUse;
                 }

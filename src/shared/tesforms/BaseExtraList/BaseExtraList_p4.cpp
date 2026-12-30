@@ -45,7 +45,7 @@ namespace {
 // Struct_140167990_it: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140167990_it {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long linkedRef;  // 08  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140167cf0_dst_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140167cf0_dst_el {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int childHandle;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -250,7 +250,7 @@ namespace {
 // Struct_140167990_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140167990_refBase {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140167990_refBase) == 0x10, "Struct_140167990_refBase layout");
@@ -267,10 +267,10 @@ namespace {
 // Struct_140167990_pairs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167990_pairs {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];  // +18
-    unsigned int unk28;  // 28
+    unsigned char storage[0x10];  // +18  src: GUESS (medium)
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140167990_pairs) == 0x30, "Struct_140167990_pairs layout");
@@ -282,7 +282,7 @@ namespace {
 // Struct_140167cf0_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140167cf0_refBase {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140167cf0_refBase) == 0x10, "Struct_140167cf0_refBase layout");
@@ -299,9 +299,9 @@ namespace {
 // Struct_140167cf0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167cf0_holder {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long storage;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140167cf0_holder) == 0x30, "Struct_140167cf0_holder layout");
@@ -537,12 +537,12 @@ void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (
     SKD_FN(140167990);
     try {
         Struct_140167990_pairs* pairs = (Struct_140167990_pairs*)this->GetExtraByType(0x50);  // src: GUESS (medium)
-        if (pairs != 0 && pairs->unk28 != 0) {
-            long long* it = (long long*)&pairs->unk18[0];  // src: GUESS (medium)
-            if (pairs->unk10 >= 0) it = *(long long**)it;
-            long long* pairEnd = it + (unsigned long long)pairs->unk28 * 2;  // src: GUESS (medium)
+        if (pairs != 0 && pairs->count != 0) {
+            long long* it = (long long*)&pairs->storage[0];  // src: GUESS (medium)
+            if (pairs->capacity >= 0) it = *(long long**)it;
+            long long* pairEnd = it + (unsigned long long)pairs->count * 2;  // src: GUESS (medium)
             for (; it != pairEnd; it += 2) {
-                s64 target = ((Struct_140167990_it*)it)->unk08;  // src: GUESS (medium)
+                s64 target = ((Struct_140167990_it*)it)->linkedRef;  // src: GUESS (medium)
                 if (target != 0) {
                     char buf[16];
                     void* handle = ctx->GetHandle((unsigned*)buf);  // src: GUESS (low)
@@ -552,10 +552,10 @@ void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (
         }
         if ((char)notifyRefs != 0) {
             Struct_140167990_pairs* pairs2 = (Struct_140167990_pairs*)this->GetExtraByType(0x51);  // src: GUESS (medium)
-            if (pairs2 != 0 && pairs2->unk28 != 0) {
-                long long* entry = (long long*)&pairs2->unk18[0];  // src: GUESS (medium)
-                if (pairs2->unk10 >= 0) entry = *(long long**)entry;
-                long long* pairEnd2 = entry + (unsigned long long)pairs2->unk28 * 2;  // src: GUESS (medium)
+            if (pairs2 != 0 && pairs2->count != 0) {
+                long long* entry = (long long*)&pairs2->storage[0];  // src: GUESS (medium)
+                if (pairs2->capacity >= 0) entry = *(long long**)entry;
+                long long* pairEnd2 = entry + (unsigned long long)pairs2->count * 2;  // src: GUESS (medium)
                 for (; entry != pairEnd2; entry += 2) {
                     long long refObj = 0;  // src: GUESS (medium)
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(entry + 1, &refObj);
@@ -563,7 +563,7 @@ void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (
                         ExtraDataList_SetLinkedRef(refObj + 0x70, 0, *entry);
                         Struct_140167990_refBase* refBase = (Struct_140167990_refBase*)(refObj + 0x20);  // src: GUESS (medium)
                         // release the smart-pointer ref held on the target
-                        long oldRefCount = _InterlockedExchangeAdd((long*)&refBase->unk08, -1);  // src: GUESS (medium)
+                        long oldRefCount = _InterlockedExchangeAdd((long*)&refBase->refCount, -1);  // src: GUESS (medium)
                         if (((oldRefCount - 1) & 0x3ff) == 0) {
                             void** vtbl = (void**)refBase->unk00;  // src: GUESS (medium)
                             ((NiRefObject*)refBase)->DeleteThis();
@@ -587,7 +587,7 @@ void BaseExtraList::AddChildPair(unsigned* refHandle /* src: GUESS (medium) */, 
     BSPointerHandleManagerInterface_GetSmartPointer(refHandle, &resolvedRef);
     if (resolvedRef != 0) {
         Struct_140167cf0_refBase* refBase = (Struct_140167cf0_refBase*)(resolvedRef + 0x20);  // src: GUESS (medium) (refcount sits at +8)
-        long oldCount = _InterlockedExchangeAdd((long*)&refBase->unk08, -1);  // src: GUESS (medium)
+        long oldCount = _InterlockedExchangeAdd((long*)&refBase->refCount, -1);  // src: GUESS (medium)
         if (((oldCount - 1) & 0x3ff) == 0) {
             void** vt = (void**)refBase->unk00;  // src: GUESS (low)
             ((NiRefObject*)refBase)->DeleteThis();
@@ -604,29 +604,29 @@ void BaseExtraList::AddChildPair(unsigned* refHandle /* src: GUESS (medium) */, 
         valbuf[0] = *refHandle;
         unsigned* sizeField = (unsigned*)((long long*)holder + 2);  // src: GUESS (medium) (count/flags at +0x10)
         int idx = -1;  // src: GUESS (medium) (index of matching pair, -1 = none)
-        if (holder->unk28 != 0) {
+        if (holder->count != 0) {
             u64 i = 0;  // src: GUESS (high)
             do {
                 if (idx != -1) return;
-                long long* arr = &holder->unk18;  // src: GUESS (medium) (pair storage)
-                if ((int)*sizeField >= 0) arr = (long long*)holder->unk18;
+                long long* arr = &holder->storage;  // src: GUESS (medium) (pair storage)
+                if ((int)*sizeField >= 0) arr = (long long*)holder->storage;
                 bool hit = (arr[i * 2] == childKey &&
                             arr[i * 2 + 1] == *(long long*)valbuf);  // src: GUESS (medium) (pair match test)
                 idx = hit ? (int)i : -1;
                 unsigned ni = (unsigned)i + 1;  // src: GUESS (high)
                 i = ni;
-            } while ((unsigned)i < holder->unk28);
+            } while ((unsigned)i < holder->count);
             if (idx != -1) return;
         }
         AllocFunctor fn;  // src: GUESS (medium) (array allocator functor)
         fn.vtbl = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
         fn.sizeField = sizeField;
-        unsigned slot = BSTArrayBase_AddUninitialized(&holder->unk28, &fn, *sizeField & 0x7fffffff, 0x10);  // src: GUESS (medium) (new slot index)
+        unsigned slot = BSTArrayBase_AddUninitialized(&holder->count, &fn, *sizeField & 0x7fffffff, 0x10);  // src: GUESS (medium) (new slot index)
         if (slot != 0xffffffff) {
-            long long* dst = &holder->unk18;  // src: GUESS (medium) (pair storage)
-            if ((int)*sizeField >= 0) dst = (long long*)holder->unk18;
+            long long* dst = &holder->storage;  // src: GUESS (medium) (pair storage)
+            if ((int)*sizeField >= 0) dst = (long long*)holder->storage;
             dst[(unsigned long long)slot * 2] = childKey;
-            *(unsigned*)&((Struct_140167cf0_dst_el*)dst)[(unsigned long long)slot].unk08 = valbuf[0];
+            *(unsigned*)&((Struct_140167cf0_dst_el*)dst)[(unsigned long long)slot].childHandle = valbuf[0];
         }
     }
 }

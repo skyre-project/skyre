@@ -7,13 +7,13 @@ struct MemoryManager;
 namespace {
 // Struct_1415cf770_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf770_record {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long nameCapacity;           // 18  src: GUESS (medium)
+    unsigned long long itemsBegin;           // 20  src: GUESS (medium)
+    unsigned long long itemsEnd;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    unsigned int unk50;  // 50
+    unsigned int categoryID;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
     unsigned long long threshold;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x4];
@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_1415cf770_record) == 0x68, "Struct_1415cf770_record 
 namespace {
 // Struct_1415cf770_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cf770_container {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long begin;                    // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cf770_container) == 0x10, "Struct_1415cf770_container layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_1415cf770_entryKey {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cf770_entryKey) == 0x20, "Struct_1415cf770_entryKey layout");
 }
@@ -59,13 +59,13 @@ extern "C" void sub_1415cf770(void* unusedArg /* src: GUESS (low) */, long long*
     if (skipFlag) return;
     container = (Struct_1415cf770_container*)**ctxRef;
     if (!container) return;
-    if (((container->unk08 - container->unk00) >> 5) == 0) return;
+    if (((container->end - container->begin) >> 5) == 0) return;
     entryIndex = 0;
     byteOffset = 0;
     for (;;) {
-        entryKey = (Struct_1415cf770_entryKey*)((char*)container->unk00 + byteOffset);
+        entryKey = (Struct_1415cf770_entryKey*)((char*)container->begin + byteOffset);
         // long inline key at +0x18 means the real key is stored behind a pointer
-        if (entryKey->unk18 >= 0x10)
+        if (entryKey->capacity >= 0x10)
             entryKey = (Struct_1415cf770_entryKey*)entryKey->next;
         if (FindMarketplaceCategory((const char*)entryKey))
             goto next_entry;  // src: GUESS (low)
@@ -77,7 +77,7 @@ extern "C" void sub_1415cf770(void* unusedArg /* src: GUESS (low) */, long long*
         if (!threshold)
             goto dispatch;  // src: GUESS (low)
         // pending = (end - begin) / 8 entries still queued for this record
-        pendingCount = (record->unk28 - record->unk20) >> 3;
+        pendingCount = (record->itemsEnd - record->itemsBegin) >> 3;
         if (pendingCount < threshold) {
             retryDelay = threshold - pendingCount;
             if (retryDelay > 0x96)
@@ -88,11 +88,11 @@ extern "C" void sub_1415cf770(void* unusedArg /* src: GUESS (low) */, long long*
         goto next_entry;  // src: GUESS (low)
     dispatch:
         target = (MemoryManager*)record;
-        if (record->unk18 >= 0x10)
-            target = (MemoryManager*)record->unk00;
-        RequestMarketplaceCategoryItems(record->unk50, target, retryDelay, record->unk64);
+        if (record->nameCapacity >= 0x10)
+            target = (MemoryManager*)record->name;
+        RequestMarketplaceCategoryItems(record->categoryID, target, retryDelay, record->unk64);
     next_entry:
-        entryCount = (container->unk08 - container->unk00) >> 5;
+        entryCount = (container->end - container->begin) >> 5;
         if (++entryIndex >= entryCount)
             return;
         byteOffset += 0x20;

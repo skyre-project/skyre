@@ -8,10 +8,10 @@ namespace {
 // Struct_141485a10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485a10_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStore[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
-    unsigned char unk80[0x50];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char securityBuffers[0x50];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unkD0;                    // D0
     unsigned char unkD8[0x220];         // D8  src: SHAPE (embedded object: address only)
     long long unk2F8;                   // 2F8
@@ -25,10 +25,10 @@ namespace {
 // Struct_141485a10_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485a10_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStore[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
-    unsigned char unk80[0x50];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char securityBuffers[0x50];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unkD0;                    // D0
     unsigned char unkD8[0x220];         // D8  src: SHAPE (embedded object: address only)
     long long unk2F8;                   // 2F8
@@ -62,16 +62,16 @@ struct TempPtr {
 extern "C" long long* sub_141485a10(Struct_141485a10_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_141485a10_v4* newCallback = (Struct_141485a10_v4*)g_bnet_ModDetails_dtor_pItem(0x308);
     newCallback->unk00 = off_141B20C68;
-    long long* dstFn = (long long*)&newCallback->unk08;
+    long long* dstFn = (long long*)&newCallback->callback;
     dstFn[0] = 0;
     dstFn[1] = 0;
-    long long* srcFn = (long long*)&self->unk08;
+    long long* srcFn = (long long*)&self->callback;
     if (dstFn != srcFn) {
         long long sourceCallable = srcFn[0];
-        if (sourceCallable && (char*)sourceCallable == (char*)&self->unk18) {
+        if (sourceCallable && (char*)sourceCallable == (char*)&self->inlineStore) {
             TempPtr tmp;
             long long* movedCallable = (*(long long* (**)(long long, long long*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
-                sourceCallable, &tmp.ptr, (char*)&newCallback->unk18, 0x60);
+                sourceCallable, &tmp.ptr, (char*)&newCallback->inlineStore, 0x60);
             bnet_std_Functional_assign_82090(dstFn, movedCallable);
             if (tmp.del) {
                 tmp.del(tmp.ptr);
@@ -91,7 +91,7 @@ extern "C" long long* sub_141485a10(Struct_141485a10_a1* self /* src: GUESS (med
         }
     }
     newCallback->unk78 = self->unk78;
-    bnet_SecureSocket_SecurityBuffers_ctor(&newCallback->unk80, &self->unk80);
+    bnet_SecureSocket_SecurityBuffers_ctor(&newCallback->securityBuffers, &self->securityBuffers);
     newCallback->unkD0 = self->unkD0;
     FixedString_FixedString_Move_60320((long long*)&newCallback->unkD8, (long long*)&self->unkD8);
     newCallback->unk2F8 = self->unk2F8;

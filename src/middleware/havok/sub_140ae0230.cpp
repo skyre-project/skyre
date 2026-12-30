@@ -5,7 +5,7 @@ namespace {
 // Struct_140ae0230_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae0230_p {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char name;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x1F];
     void* unk58;  // 58
     unsigned char _pad_60[0x8];
@@ -42,6 +42,6 @@ extern "C" void sub_140ae0230(Obj* self, long long flags, long long a3, long lon
     v = p->unk58;
     if (v) hkReferencedObject_RemoveReference((RefObj*)v);
     p->unk58 = 0;
-    hkStringPtr_dtor(&p->unk38, flags, a3, a4);
+    hkStringPtr_dtor(&p->name, flags, a3, a4);
     hkbNode_dtor_d1a70(self);
 }

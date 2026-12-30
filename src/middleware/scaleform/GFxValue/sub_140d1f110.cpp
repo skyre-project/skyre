@@ -8,7 +8,7 @@ namespace {
 // Struct_140d1f110_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d1f110_unk00 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* stackTop;  // 10  src: GUESS (medium)
 };
 }
 
@@ -16,8 +16,8 @@ namespace {
 // Struct_140d1f110_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1f110_v4 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    char* stackTop;                        // 10  src: GUESS (medium)
+    unsigned long long pageStart;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1f110_v4) == 0x20, "Struct_140d1f110_v4 layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_140d1f110_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1f110_v5 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long stackTop;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long pageEnd;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1f110_v5) == 0x28, "Struct_140d1f110_v5 layout");
 }
@@ -65,20 +65,20 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUES
     long long enumeratedObject;
     long long unk00, environment;
 
-    GASValue_ctor_0b700(buffer, ((Struct_140d1f110_unk00*)self->environment)->unk10);
+    GASValue_ctor_0b700(buffer, ((Struct_140d1f110_unk00*)self->environment)->stackTop);
     unk00 = (long long)self->environment;
-    GASValue_dtor(((Struct_140d1f110_v4*)unk00)->unk10);
-    *(long long*)&((Struct_140d1f110_v4*)unk00)->unk10 -= 0x20;
-    if ((unsigned long long)((Struct_140d1f110_v4*)unk00)->unk10 < ((Struct_140d1f110_v4*)unk00)->unk18)
-        GASPagedStack_GASValue_32_PopPage((long long*)&((Struct_140d1f110_v4*)unk00)->unk10);
+    GASValue_dtor(((Struct_140d1f110_v4*)unk00)->stackTop);
+    *(long long*)&((Struct_140d1f110_v4*)unk00)->stackTop -= 0x20;
+    if ((unsigned long long)((Struct_140d1f110_v4*)unk00)->stackTop < ((Struct_140d1f110_v4*)unk00)->pageStart)
+        GASPagedStack_GASValue_32_PopPage((long long*)&((Struct_140d1f110_v4*)unk00)->stackTop);
     boolSlot[0] = 0;
     GASValue_DropRefs((unsigned char*)boolSlot);
     environment = (long long)self->environment;
     boolSlot[0] = 1;
-    ((Struct_140d1f110_v5*)environment)->unk10 += 0x20;
-    if (((Struct_140d1f110_v5*)environment)->unk10 >= ((Struct_140d1f110_v5*)environment)->unk20)
-        GASPagedStack_GASValue_32_PushPage((long long*)&((Struct_140d1f110_v5*)environment)->unk10);
-    GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->unk10, boolSlot);
+    ((Struct_140d1f110_v5*)environment)->stackTop += 0x20;
+    if (((Struct_140d1f110_v5*)environment)->stackTop >= ((Struct_140d1f110_v5*)environment)->pageEnd)
+        GASPagedStack_GASValue_32_PushPage((long long*)&((Struct_140d1f110_v5*)environment)->stackTop);
+    GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->stackTop, boolSlot);
     if (action == 0x55) {
         enumeratedObject = GASValue_ToObjectInterface(buffer, (long long)self->environment);
         if (enumeratedObject)

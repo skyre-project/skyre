@@ -14,7 +14,7 @@ namespace {
 // Struct_14120b9c0_navEdges_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14120b9c0_navEdges_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ struct Struct_BSNavmesh_triangles_data_el_2 {
 namespace {
 // Struct_14120b9c0_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14120b9c0_unk40_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char edgeType[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -37,9 +37,9 @@ namespace {
 // Struct_14120b9c0_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120b9c0_nav {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long extraEdgeInfos;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14120b9c0_nav) == 0x58, "Struct_14120b9c0_nav layout");
@@ -57,9 +57,9 @@ static_assert(sizeof(Struct_14120b9c0_triRec) == 0x10, "Struct_14120b9c0_triRec 
 namespace {
 // Struct_14120b9c0_flagsPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120b9c0_flagsPtr {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char avoidRestricted;                // 00  src: GUESS (low)
+    unsigned char allowWater;                // 01  src: GUESS (medium)
+    unsigned char allowLand;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_14120b9c0_flagsPtr) == 0x8, "Struct_14120b9c0_flagsPtr layout");
@@ -85,9 +85,9 @@ struct Struct_14120b9c0_startRec {
     unsigned char _pad_A[0x6];
     unsigned int cost;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float locationX;                        // 18  src: GUESS (medium)
+    float locationY;                        // 1C  src: GUESS (medium)
+    float locationZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14120b9c0_startRec) == 0x28, "Struct_14120b9c0_startRec layout");
@@ -98,11 +98,11 @@ namespace {
 struct Struct_14120b9c0_walkState {
     Struct_14120b9c0_flagsPtr* flagsPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float originX;                        // 10  src: GUESS (medium)
+    float originY;                        // 14  src: GUESS (medium)
+    float originZ;                        // 18  src: GUESS (medium)
+    float weightedDistance;                        // 1C  src: GUESS (medium)
+    float flaggedMultiplier;                        // 20  src: GUESS (low)
     char state;                         // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
@@ -167,9 +167,9 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
     float cur[3];  // src: GUESS (medium)
     float tgt[3];  // src: GUESS (medium)
     unsigned iterCount = 0;  // src: GUESS (medium)
-    cur[0] = startRec->unk18;
-    cur[1] = startRec->unk1C;
-    cur[2] = startRec->unk20;
+    cur[0] = startRec->locationX;
+    cur[1] = startRec->locationY;
+    cur[2] = startRec->locationZ;
     float* tgtSrc = (float*)pathIn->tgtSrc;  // src: GUESS (medium)
     tgt[0] = tgtSrc[0];
     tgt[1] = tgtSrc[1];
@@ -179,9 +179,9 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
     st.tri = startRec->tri;
     unsigned curCost = startRec->cost;  // src: GUESS (medium)
     st.c = curCost;
-    st.pos[0] = startRec->unk18;
-    st.pos[1] = startRec->unk1C;
-    st.pos[2] = startRec->unk20;
+    st.pos[0] = startRec->locationX;
+    st.pos[1] = startRec->locationY;
+    st.pos[2] = startRec->locationZ;
     Next nxt;  // src: GUESS (medium)
     char needNudge, nudgeTgt;  // src: GUESS (medium)
     float t;  // src: GUESS (medium)
@@ -206,9 +206,9 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
                 long long navEdges = (long long)((BSNavmesh*)st.nav)->triangles.data;  // src: GUESS (medium)
                 int edgeMask = ((Struct_BSNavmesh_triangles_data_el_2*)navEdges)[(unsigned long long)st.tri].unk0C;  // src: GUESS (medium)
                 if ((edgeMask >> curCost) & 1) {
-                    unsigned edgeIdx = ((unsigned short*)((Struct_14120b9c0_navEdges_h*)navEdges)->unk06)[((int)curCost + 8LL * st.tri)];  // src: GUESS (medium)
-                    if (edgeIdx < ((Struct_14120b9c0_nav*)st.nav)->unk50)
-                        edgeRec = (int*)&((Struct_14120b9c0_unk40_el*)(((Struct_14120b9c0_nav*)st.nav)->unk40))[(unsigned long long)edgeIdx];
+                    unsigned edgeIdx = ((unsigned short*)((Struct_14120b9c0_navEdges_h*)navEdges)->edgeLinks)[((int)curCost + 8LL * st.tri)];  // src: GUESS (medium)
+                    if (edgeIdx < ((Struct_14120b9c0_nav*)st.nav)->extraEdgeCount)
+                        edgeRec = (int*)&((Struct_14120b9c0_unk40_el*)(((Struct_14120b9c0_nav*)st.nav)->extraEdgeInfos))[(unsigned long long)edgeIdx];
                 }
             }
             if (!BSNavmesh_GetMatchingEdge_e0100(&st, &nxt))
@@ -217,24 +217,24 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
             if (!triRec || (edgeRec && *edgeRec == 1))
                 break;
             Struct_14120b9c0_flagsPtr* flagsPtr = walkState->flagsPtr;  // src: GUESS (medium)
-            if (flagsPtr->unk00) {
+            if (flagsPtr->avoidRestricted) {
                 if (triRec->triFlags & 0x10)
                     break;
             }
-            if ((!flagsPtr->unk01 && (triRec->triFlags & 0x200)) || (!flagsPtr->unk02 && !(triRec->triFlags & 0x200)))
+            if ((!flagsPtr->allowWater && (triRec->triFlags & 0x200)) || (!flagsPtr->allowLand && !(triRec->triFlags & 0x200)))
                 break;
             if (triRec) {
                 int triFlags = triRec->triFlags;  // src: GUESS (medium)
                 char prevState = walkState->state;  // src: GUESS (medium)
                 char newState = (triFlags & 0x40) != 0;  // src: GUESS (medium)
                 if (newState != prevState) {
-                    float dy = st.pos[1] - walkState->unk14;  // src: GUESS (medium)
-                    float dx = st.pos[0] - walkState->unk10;  // src: GUESS (medium)
-                    float dz = st.pos[2] - walkState->unk18;  // src: GUESS (medium)
+                    float dy = st.pos[1] - walkState->originY;  // src: GUESS (medium)
+                    float dx = st.pos[0] - walkState->originX;  // src: GUESS (medium)
+                    float dz = st.pos[2] - walkState->originZ;  // src: GUESS (medium)
                     float dist = sqrtf(((dy * dy) + (dx * dx)) + (dz * dz));  // src: GUESS (medium)
-                    float mult = prevState ? walkState->unk20 : 1.0f;  // src: GUESS (medium)
+                    float mult = prevState ? walkState->flaggedMultiplier : 1.0f;  // src: GUESS (medium)
                     walkState->state = newState;
-                    walkState->unk1C = (mult * dist) + walkState->unk1C;
+                    walkState->weightedDistance = (mult * dist) + walkState->weightedDistance;
                 }
             }
             ok = 1;

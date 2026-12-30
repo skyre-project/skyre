@@ -9,7 +9,7 @@ namespace {
 // Struct_140a57e90_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a57e90_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argumentCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a57e90_frame) == 0x3C, "Struct_140a57e90_frame layout");
 }
@@ -80,12 +80,12 @@ NativeFunction11* NativeFunction11::DeletingDtor(unsigned int flags /* src: GUES
 unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: GUESS (medium) object resolved to the bound self argument */, void* nativeCtx /* src: GUESS (low) first argument forwarded to the native fn */, unsigned callFlags /* src: GUESS (low) second argument forwarded to the native fn */, unsigned long long* outVar /* src: GUESS (medium) receives a copy of the default variant */, char** frame /* src: GUESS (high) stack frame passed to the script stack helpers */) {
     SKD_FN(140a57e90);
     unsigned argBaseIdx = BSScript_Stack_GetPageForFrame(*frame, frame);  // src: GUESS (low) base index of the call arguments
-    unsigned argCount = ((Struct_140a57e90_frame*)frame)->unk38;  // src: GUESS (high) argument count
+    unsigned argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;  // src: GUESS (high) argument count
     long long objArg;  // src: GUESS (medium) first argument, resolved to an object
     if (argCount) {
         unsigned* argPtr = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, argBaseIdx);  // src: GUESS (low)
         objArg = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(argPtr);  // src: GUESS (low)
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         objArg = 0;
     }
@@ -100,7 +100,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             firstFloat = argPtr->f;
         else
             firstFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         lastFloat = 0.0f;
         firstFloat = 0.0f;
@@ -113,7 +113,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             secondFloat = argPtr->f;
         else
             secondFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         secondFloat = 0.0f;
     }
@@ -125,7 +125,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             thirdFloat = argPtr->f;
         else
             thirdFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         thirdFloat = 0.0f;
     }
@@ -137,7 +137,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             fourthFloat = argPtr->f;
         else
             fourthFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         fourthFloat = 0.0f;
     }
@@ -149,7 +149,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             fifthFloat = argPtr->f;
         else
             fifthFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         fifthFloat = 0.0f;
     }
@@ -161,7 +161,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             sixthFloat = argPtr->f;
         else
             sixthFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         sixthFloat = 0.0f;
     }
@@ -173,7 +173,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             seventhFloat = argPtr->f;
         else
             seventhFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         seventhFloat = 0.0f;
     }
@@ -185,7 +185,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             eighthFloat = argPtr->f;
         else
             eighthFloat = 0.0f;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         eighthFloat = 0.0f;
     }
@@ -197,7 +197,7 @@ unsigned int NativeFunction11::MarshallAndDispatch(unsigned* targetRef /* src: G
             wholeNumber = argPtr->i;
         else
             wholeNumber = 0;
-        argCount = ((Struct_140a57e90_frame*)frame)->unk38;
+        argCount = ((Struct_140a57e90_frame*)frame)->argumentCount;
     } else {
         wholeNumber = 0;
     }

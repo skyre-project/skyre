@@ -8,9 +8,9 @@
 namespace {
 // Struct_1414c5dd0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c5dd0_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long ref;           // 08  src: GUESS (medium)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5dd0_bucket) == 0x18, "Struct_1414c5dd0_bucket layout");
 }
@@ -37,10 +37,10 @@ restart:
     int mask = self->capacity - 1;  // src: GUESS (medium)
     unsigned long long bucketIndex = hash & (unsigned)mask;  // src: GUESS (medium)
     Struct_1414c5dd0_bucket* bucket = (Struct_1414c5dd0_bucket*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium)
-    if (bucket->unk10) {
+    if (bucket->next) {
         Struct_1414c5dd0_bucket* node = bucket;  // src: GUESS (medium)
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 volatile int* newRef = *value;  // src: GUESS (medium)
                 volatile int* oldRef = (volatile int*)node->ref;  // src: GUESS (medium)
                 if (*value != oldRef) {
@@ -56,7 +56,7 @@ restart:
                 }
                 return 1;
             }
-            node = (Struct_1414c5dd0_bucket*)node->unk10;
+            node = (Struct_1414c5dd0_bucket*)node->next;
         } while ((unsigned long long*)node != (unsigned long long*)self->sentinel);
 
         Struct_1414c5dd0_bucket* freeNode = nullptr;  // src: GUESS (medium)
@@ -72,20 +72,20 @@ restart:
             freeIdx = mask & (freeIdx - 1);
             self->good = freeIdx;
             cand = (Struct_1414c5dd0_bucket*)(buckets + 0x18 * (unsigned long long)freeIdx);
-            if (cand->unk10) cand = freeNode;
+            if (cand->next) cand = freeNode;
             freeNode = cand;
         } while (!cand);
         self->free = freeCount - 1;
         unsigned hash2;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash2, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&hash2, bucket->key);
         unsigned long long* prev = (unsigned long long*)(buckets + 0x18 * (unsigned long long)(hash2 & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
         if ((unsigned long long*)bucket == prev) {
-            unsigned long long next = bucket->unk10;  // src: GUESS (medium)
-            freeNode->unk00 = *key;
+            unsigned long long next = bucket->next;  // src: GUESS (medium)
+            freeNode->key = *key;
             freeNode->ref = (unsigned long long)*value;
             if (*value) _InterlockedIncrement((volatile long*)*value);
-            freeNode->unk10 = next;
-            bucket->unk10 = (unsigned long long)freeNode;
+            freeNode->next = next;
+            bucket->next = (unsigned long long)freeNode;
         } else {
             unsigned long long* it = (unsigned long long*)prev[2];  // src: GUESS (medium)
             while (it != (unsigned long long*)bucket) {
@@ -93,20 +93,20 @@ restart:
                 it = (unsigned long long*)it[2];
             }
             *(__m128i*)freeNode = *(__m128i*)bucket;
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->next;
             prev[2] = (unsigned long long)freeNode;
             unsigned long long head = (unsigned long long)self->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = *key;
+            bucket->key = *key;
             bucket->ref = (unsigned long long)*value;
             if (*value) _InterlockedIncrement((volatile long*)*value);
-            bucket->unk10 = head;
+            bucket->next = head;
         }
     } else {
         unsigned long long head = (unsigned long long)self->sentinel;  // src: GUESS (medium)
-        bucket->unk00 = *key;
+        bucket->key = *key;
         bucket->ref = (unsigned long long)*value;
         if (*value) _InterlockedIncrement((volatile long*)*value);
-        bucket->unk10 = head;
+        bucket->next = head;
         --*(int*)&self->free;
     }
     return 1;

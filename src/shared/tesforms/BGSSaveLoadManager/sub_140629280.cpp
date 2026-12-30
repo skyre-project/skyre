@@ -20,12 +20,12 @@ namespace {
 // Struct_140629280_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140629280_buf {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* buffer;                        // 08  src: GUESS (medium)
+    void* scrapHeap;                        // 10  src: GUESS (medium)
+    unsigned int capacity;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int size;                 // 20  src: GUESS (medium)
+    unsigned int position;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140629280_buf) == 0x28, "Struct_140629280_buf layout");
 }
@@ -36,10 +36,10 @@ struct Opaque_140629280_blob;
 namespace {
 // Struct_140629280_entryArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140629280_entryArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140629280_entryArray) == 0x18, "Struct_140629280_entryArray layout");
@@ -114,28 +114,28 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
             unsigned blobSize = saveInfo->headerDataSize;  // src: GUESS (medium)
             const Opaque_140629280_blob* blob = (Opaque_140629280_blob*)*(const void**)&saveInfo->headerData;  // src: GUESS (medium)
             void* data;  // src: GUESS (medium)
-            if (((Struct_140629280_buf*)buf)->unk18 >= blobSize) {
-                data = ((Struct_140629280_buf*)buf)->unk08;
+            if (((Struct_140629280_buf*)buf)->capacity >= blobSize) {
+                data = ((Struct_140629280_buf*)buf)->buffer;
             } else {
-                if (((Struct_140629280_buf*)buf)->unk08) {
-                    ScrapHeap_Deallocate(((Struct_140629280_buf*)buf)->unk10, ((Struct_140629280_buf*)buf)->unk08);
-                    ((Struct_140629280_buf*)buf)->unk08 = 0;
-                    ((Struct_140629280_buf*)buf)->unk10 = 0;
+                if (((Struct_140629280_buf*)buf)->buffer) {
+                    ScrapHeap_Deallocate(((Struct_140629280_buf*)buf)->scrapHeap, ((Struct_140629280_buf*)buf)->buffer);
+                    ((Struct_140629280_buf*)buf)->buffer = 0;
+                    ((Struct_140629280_buf*)buf)->scrapHeap = 0;
                 }
-                ((Struct_140629280_buf*)buf)->unk18 = blobSize;
+                ((Struct_140629280_buf*)buf)->capacity = blobSize;
                 unsigned inner = core1_tlsAllocTag;  // src: GUESS (high)
                 core1_tlsAllocTag = 0x5B;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
-                ((Struct_140629280_buf*)buf)->unk10 = heap;
+                ((Struct_140629280_buf*)buf)->scrapHeap = heap;
                 data = heap->Allocate(blobSize, 8);
-                ((Struct_140629280_buf*)buf)->unk08 = data;
+                ((Struct_140629280_buf*)buf)->buffer = data;
                 core1_tlsAllocTag = inner;
             }
             crt_memcpy_s_0c240(data, blobSize, blob, blobSize);
-            ((Struct_140629280_buf*)buf)->unk20 = blobSize;
-            ((Struct_140629280_buf*)buf)->unk24 = 0;
+            ((Struct_140629280_buf*)buf)->size = blobSize;
+            ((Struct_140629280_buf*)buf)->position = 0;
             sub_14061efe0(buf, (char*)entry);
             entry->unk64 = 1;
             BGSLoadGameBuffer_dtor((void**)buf);
@@ -151,7 +151,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
         }
 
         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
-        int n = entryArray->unk10;  // src: GUESS (medium)
+        int n = entryArray->count;  // src: GUESS (medium)
         bool insert = true;  // src: GUESS (medium)
         if (n) {
             int lo = 0;  // src: GUESS (medium)
@@ -159,7 +159,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
             if (hi >= 0) {
                 while (idx == 0xFFFFFFFFu) {
                     unsigned mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-                    long c = SaveFileSort(entry, ((void**)entryArray->unk00)[mid]);  // src: GUESS (medium)
+                    long c = SaveFileSort(entry, ((void**)entryArray->entries)[mid]);  // src: GUESS (medium)
                     if (c <= 0) {
                         if (c >= 0)
                             idx = mid;
@@ -189,8 +189,8 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
             AllocFunctor f;  // src: GUESS (medium)
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.owner = entryArray;
-            if (BSTArrayBase_InsertUninitialized((unsigned*)&entryArray->unk10, &f, (char*)entryArray->unk00, entryArray->unk08, idx, 8))
-                ((char**)entryArray->unk00)[idx] = (char*)entry;
+            if (BSTArrayBase_InsertUninitialized((unsigned*)&entryArray->count, &f, (char*)entryArray->entries, entryArray->capacity, idx, 8))
+                ((char**)entryArray->entries)[idx] = (char*)entry;
         }
         ++*(int*)&mgr->saveCount;
     }

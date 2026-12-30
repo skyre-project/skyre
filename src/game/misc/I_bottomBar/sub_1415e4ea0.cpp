@@ -18,10 +18,10 @@ namespace {
 struct Struct_1415e4ea0_child {
     Struct_1415e4ea0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 0C  src: GUESS (medium)
+    unsigned int y;                 // 10  src: GUESS (medium)
+    unsigned int width;                 // 14  src: GUESS (medium)
+    unsigned int height;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e4ea0_child) == 0x20, "Struct_1415e4ea0_child layout");
@@ -61,10 +61,10 @@ extern "C" long long sub_1415e4ea0(Struct_1415e4ea0* self /* src: GUESS (high) *
     float ratio = (float)g_MenuManager_UpdateViewportLayout_int_3 / g_MenuManager_UpdateViewportLayout_float;  // src: GUESS (low)
     if ((char*)child->unk00 == UI_image3_vftable) {
         // known child type: write its rect directly
-        child->unk0C = 0;
-        child->unk10 = 0xC2C80000u;
-        child->unk14 = 0x45700000u;
-        child->unk18 = 0x43020000u;
+        child->x = 0;
+        child->y = 0xC2C80000u;
+        child->width = 0x45700000u;
+        child->height = 0x43020000u;
     } else {
         // otherwise let the child lay itself out via its vtable
         (*(void (**)(void*, void*))(child->unk00)->unk40)(child, &layout);

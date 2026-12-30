@@ -16,7 +16,7 @@ namespace {
 // Struct_140dc4f80_movieRoot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc4f80_movieRoot {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
 };
 }
 
@@ -31,9 +31,9 @@ namespace {
 // Struct_140dc4f80_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc4f80_v8 {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* elements;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
-    unsigned long long unk80;  // 80
+    unsigned long long elementCapacity;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc4f80_v8) == 0x88, "Struct_140dc4f80_v8 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140dc4f80_cf0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc4f80_cf0 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char arrayClassName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc4f80_cf0) == 0x28, "Struct_140dc4f80_cf0 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140dc4f80_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc4f80_v14 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc4f80_v14) == 0xC, "Struct_140dc4f80_v14 layout");
 }
@@ -68,9 +68,9 @@ static_assert(sizeof(Struct_140dc4f80_v14) == 0xC, "Struct_140dc4f80_v14 layout"
 namespace {
 // Struct_140dc4f80_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc4f80_v16 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc4f80_v16) == 0x10, "Struct_140dc4f80_v16 layout");
 }
@@ -115,19 +115,19 @@ extern "C" void sub_140dc4f80(GASFnCall* fnCall) {
 
     GASEnvironment* c30 = (GASEnvironment*)(*(void**)&fnCall->Env);
     GASGlobalContext* cf0 = c30->StringContext_pContext;
-    GASObject* object = GASEnvironment_OperatorNew_2c5e0(c30, (char*)(void*)cf0->pGlobal, ((Struct_140dc4f80_cf0*)cf0)->unk20, 0, 0xFFFFFFFF);
-    if ((((Struct_140dc4f80_v8*)object)->unk80) < 4) {
-        void* unk70 = (((Struct_140dc4f80_v8*)object)->unk70);
+    GASObject* object = GASEnvironment_OperatorNew_2c5e0(c30, (char*)(void*)cf0->pGlobal, ((Struct_140dc4f80_cf0*)cf0)->arrayClassName, 0, 0xFFFFFFFF);
+    if ((((Struct_140dc4f80_v8*)object)->elementCapacity) < 4) {
+        void* unk70 = (((Struct_140dc4f80_v8*)object)->elements);
         void* heap = GMemory_pGlobalHeap;
         void* newData;
         if (unk70) {
             newData = ((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, unk70, 0x20);
         } else {
             int allocationInfo = 2;
-            newData = ((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, (char*)&(((Struct_140dc4f80_v8*)object)->unk70), 0x20, &allocationInfo);
+            newData = ((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, (char*)&(((Struct_140dc4f80_v8*)object)->elements), 0x20, &allocationInfo);
         }
-        (((Struct_140dc4f80_v8*)object)->unk70) = newData;
-        ((Struct_140dc4f80_v8*)object)->unk80 = 4;
+        (((Struct_140dc4f80_v8*)object)->elements) = newData;
+        ((Struct_140dc4f80_v8*)object)->elementCapacity = 4;
     }
 
     unsigned int index = 0;
@@ -136,18 +136,18 @@ extern "C" void sub_140dc4f80(GASFnCall* fnCall) {
     do {
         char* movieRoot = getVM((char*)(*(void**)&fnCall->Env));
         Struct_140dc4f80_v14* focusedCharacter = nullptr;
-        uint64_t idx = ((Struct_140dc4f80_movieRoot*)((char*)movieRoot + innerIndex))->unk2B4C + 0x7B;
+        uint64_t idx = ((Struct_140dc4f80_movieRoot*)((char*)movieRoot + innerIndex))->focusGroupIndex + 0x7B;
         char** focusedSlot = (char**)&((Struct_140dc4f80_movieRoot_el*)movieRoot)[idx];
         Struct_140dc4f80_v16* focusedProxy = (Struct_140dc4f80_v16*)*focusedSlot;
         if (focusedProxy) {
-            char* unk08 = (char*)focusedProxy->unk08;
+            char* unk08 = (char*)focusedProxy->character;
             if (unk08) {
                 focusedCharacter = (Struct_140dc4f80_v14*)unk08;
-                ++focusedCharacter->unk08;
-                ++focusedCharacter->unk08;
+                ++focusedCharacter->refCount;
+                ++focusedCharacter->refCount;
                 GRefCountNTSImpl_Release(focusedCharacter);
             } else {
-                if (--focusedProxy->unk00 == 0) {
+                if (--focusedProxy->refCount == 0) {
                     void* heap = GMemory_pGlobalHeap;
                     ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, focusedProxy);
                 }

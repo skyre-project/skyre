@@ -10,7 +10,7 @@ struct CombatInventoryItem;
 namespace {
 // Struct_14082ac10_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082ac10_unk08_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char score[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14082ac10_unk08_el) == 0x10, "Struct_14082ac10_unk08_el layout");
@@ -28,10 +28,10 @@ namespace {
 // Struct_14082ac10_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082ac10_container {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082ac10_container) == 0x20, "Struct_14082ac10_container layout");
 }
@@ -41,7 +41,7 @@ namespace {
 struct Struct_14082ac10_dst {
     float score;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* item;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082ac10_dst) == 0x10, "Struct_14082ac10_dst layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_14082ac10_dst) == 0x10, "Struct_14082ac10_dst layout
 namespace {
 // Struct_14082ac10_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082ac10_list {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int reqCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -85,8 +85,8 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
     if (!reqCount)
         return;
 
-    unsigned int* countPtr = (unsigned int*)&container->unk18;
-    if (container->unk08 != nullptr) {
+    unsigned int* countPtr = (unsigned int*)&container->entryCount;
+    if (container->entries != nullptr) {
         *countPtr = 0;
         reqCount = list->reqCount;
     }
@@ -95,7 +95,7 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
     {
         functor[0] = vtbl_1417efb40;
         functor[1] = container;
-        BSTArrayBase_SetAllocSize(countPtr, functor, container->unk10, reqCount, 0x10);
+        BSTArrayBase_SetAllocSize(countPtr, functor, container->capacity, reqCount, 0x10);
     }
 
     unsigned int idx = 0;  // src: GUESS (medium)
@@ -104,7 +104,7 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
 
     float step = kFloat_0p0001;
     do {
-        void** srcData = (void**)list->unk00;
+        void** srcData = (void**)list->items;
         CombatInventoryItem* item = (CombatInventoryItem*)(srcData[idx]);
         CombatInventory* ctx = (CombatInventory*)ctxPtr->context;
         if (item->itemScore > 0.0f && CombatInventory_CheckMinimumRange(ctx, item)) {
@@ -130,7 +130,7 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
                     if (high >= 0) {
                         while (ins == 0xFFFFFFFF) {
                             unsigned int mid = low + ((high - low) >> 1);
-                            int cmp = CompareFloatsAscending(&entry, ((Struct_14082ac10_unk08_el*)container->unk08)[mid].unk00);
+                            int cmp = CompareFloatsAscending(&entry, ((Struct_14082ac10_unk08_el*)container->entries)[mid].score);
                             if (cmp > 0) {
                                 low = (int)mid + 1;
                             } else if (cmp < 0) {
@@ -150,12 +150,12 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
                     functor[0] = vtbl_1417efb40;
                     functor[1] = container;
                     FunctorReset reset{(void***)&functor[0]};
-                    bool ok = BSTArrayBase_InsertUninitialized(countPtr, functor, container->unk08, container->unk10, ins, 0x10);
+                    bool ok = BSTArrayBase_InsertUninitialized(countPtr, functor, container->entries, container->capacity, ins, 0x10);
                     *reset.p = vtbl_1417e1408;
                     if (ok) {
-                        Struct_14082ac10_dst* dst = &((Struct_14082ac10_dst*)container->unk08)[ins];
+                        Struct_14082ac10_dst* dst = &((Struct_14082ac10_dst*)container->entries)[ins];
                         dst->score = entry.score;
-                        dst->unk08 = entry.ptr;
+                        dst->item = entry.ptr;
                     }
                 }
             }

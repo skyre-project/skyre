@@ -13,7 +13,7 @@ namespace {
 // Struct_140d42f50_unk98_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d42f50_unk98_b {
     unsigned char _pad_0[0x308];
-    int unk308;  // 308
+    int depthIndex;  // 308  src: GUESS (low)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d42f50_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d42f50_c {
     unsigned char _pad_0[0x30];
-    Struct_140d42f50_c* unk30;  // 30
+    Struct_140d42f50_c* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42f50_c) == 0x38, "Struct_140d42f50_c layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140d42f50_ea: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42f50_ea {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42f50_ea) == 0x28, "Struct_140d42f50_ea layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140d42f50_eb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42f50_eb {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42f50_eb) == 0x28, "Struct_140d42f50_eb layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140d42f50_lastA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42f50_lastA {
     unsigned char _pad_0[0x308];
-    int unk308;  // 308
+    int levelNumber;  // 308  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42f50_lastA) == 0x30C, "Struct_140d42f50_lastA layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_140d42f50_lastB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42f50_lastB {
     unsigned char _pad_0[0x308];
-    int unk308;  // 308
+    int levelNumber;  // 308  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42f50_lastB) == 0x30C, "Struct_140d42f50_lastB layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140d42f50_ch: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d42f50_ch {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8C];
     Struct_140d42f50_unk98* unk98;  // 98
 };
@@ -136,7 +136,7 @@ inline void PushBack(GArr& a, char* v)  // inlined GArray::PushBack (resize(size
 
 extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* ch) {
     if ((*(int (**)(char*))(ch->unk98)->unk10)((char*)&ch->unk98) == 2 &&
-        ((Struct_140d42f50_unk98_b*)(GASObjectInterface_ToSprite_14810(&ch->unk98)))->unk308 >= 0)
+        ((Struct_140d42f50_unk98_b*)(GASObjectInterface_ToSprite_14810(&ch->unk98)))->depthIndex >= 0)
         return;
 
     unsigned long long idx = 0;
@@ -153,7 +153,7 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
         b.heap = (*(void* (**)(char*))(root->unk00)->unk1E8)((char*)root);
 
         Struct_140d42f50_lastA* lastA = nullptr;
-        for (Struct_140d42f50_c* c = (Struct_140d42f50_c*)ch; c; c = c->unk30) {
+        for (Struct_140d42f50_c* c = (Struct_140d42f50_c*)ch; c; c = c->parent) {
             PushBack(a, (char*)c);
             lastA = (Struct_140d42f50_lastA*)c;
         }
@@ -182,13 +182,13 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
                 b.size = 0;
 
                 Struct_140d42f50_lastB* lastB = nullptr;
-                for (Struct_140d42f50_c* c = (Struct_140d42f50_c*)entry; c; c = c->unk30) {
+                for (Struct_140d42f50_c* c = (Struct_140d42f50_c*)entry; c; c = c->parent) {
                     PushBack(b, (char*)c);
                     lastB = (Struct_140d42f50_lastB*)c;
                 }
 
                 if ((char*)lastB != (char*)lastA) {
-                    if (lastB->unk308 > lastA->unk308) break;
+                    if (lastB->levelNumber > lastA->levelNumber) break;
                 } else {
                     long long i = (long long)a.size - 1;
                     long long j = (long long)b.size - 1;
@@ -197,7 +197,7 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
                         Struct_140d42f50_ea* ea = (Struct_140d42f50_ea*)a.data[i];
                         Struct_140d42f50_eb* eb = (Struct_140d42f50_eb*)b.data[j];
                         if ((char*)ea != (char*)eb) {
-                            before = ea->unk24 < eb->unk24;
+                            before = ea->depth < eb->depth;
                             break;
                         }
                     }
@@ -212,7 +212,7 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
         if (!insert) return;
     }
 
-    if (ch) ++ch->unk08;
+    if (ch) ++ch->refCount;
     GArrayDataBase_GFxASCharacter_ResizeNoConstruct(&root->TopmostLevelCharacters, root->TopmostLevelCharacters_Size + 1);
     unsigned long long size = root->TopmostLevelCharacters_Size;
     if (idx < size - 1) {
@@ -220,7 +220,7 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
         memmove(d + idx + 1, d + idx, (size - idx) * 8 - 8);
     }
     char** slot = (char**)root->TopmostLevelCharacters + idx;
-    if (ch) ++ch->unk08;
+    if (ch) ++ch->refCount;
     *slot = (char*)ch;
     if (ch) GRefCountNTSImpl_Release(ch);
 }

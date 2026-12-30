@@ -14,7 +14,7 @@ namespace {
 // Struct_140ada140_ragdollDriver: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ada140_ragdollDriver {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140ada140_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ada140_x40 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140ada140_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ada140_result {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* skeleton;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada140_result) == 0x28, "Struct_140ada140_result layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140ada140_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ada140_v8 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada140_v8) == 0x34, "Struct_140ada140_v8 layout");
 }
@@ -48,8 +48,8 @@ namespace {
 // Struct_140ada140_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ada140_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xF4];
     void* unk130;                       // 130
     void* unk138;                       // 138
@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
     Struct_140ada140_result* result = (Struct_140ada140_result*)character->setup;
     hkbBehaviorGraph* behaviorGraph = character->behaviorGraph;
     char* ragdollDriver = (char*)character->ragdollDriver;
-    Struct_140ada140_v8* unk20 = (Struct_140ada140_v8*)result->unk20;
+    Struct_140ada140_v8* unk20 = (Struct_140ada140_v8*)result->skeleton;
     if (unk20 && behaviorGraph) {
         int index = 0;
         char buffer[80];
@@ -100,12 +100,12 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
         short currentLod = character->currentLod;
         int unk30;
         if (currentLod == -1)
-            unk30 = unk20->unk30;
+            unk30 = unk20->boneCount;
         else
             unk30 = ((int*)(*(char**)&character->setup->data->numBonesPerLod.data))[(long long)currentLod];
         int numPoses;
         if (character->ragdollDriver && hkbRagdollDriver_getRagdoll((char*)character->ragdollDriver)) {
-            numPoses = ((Struct_140ada140_x40*)(((Struct_140ada140_ragdollDriver*)(hkbRagdollDriver_getRagdoll((char*)character->ragdollDriver)))->unk40))->unk30;
+            numPoses = ((Struct_140ada140_x40*)(((Struct_140ada140_ragdollDriver*)(hkbRagdollDriver_getRagdoll((char*)character->ragdollDriver)))->skeleton))->boneCount;
         } else {
             numPoses = 0;
         }
@@ -126,14 +126,14 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
         }
         if (!isActive)
             hkbCharacter_deactivate(character);
-        if (self->unk38 > 0) {
+        if (self->listenerCount > 0) {
             long long listenerOffset = 0;
             do {
-                result = (Struct_140ada140_result*)(*(unsigned long long (**)(void*, void*, float))(*(char**)self->unk30 + 0x30))(0, 0, 0.0f);
+                result = (Struct_140ada140_result*)(*(unsigned long long (**)(void*, void*, float))(*(char**)self->listeners + 0x30))(0, 0, 0.0f);
                 (void)(unsigned long long)result;
                 ++index;
                 listenerOffset += 8;
-            } while (index < self->unk38);
+            } while (index < self->listenerCount);
         }
         if (self->unk15B == 2)
             self->unk15B = 1;

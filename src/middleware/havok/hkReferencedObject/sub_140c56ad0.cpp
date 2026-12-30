@@ -8,7 +8,7 @@ namespace {
 // Struct_140c56ad0_xform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c56ad0_xform {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c56ad0_xform) == 0x38, "Struct_140c56ad0_xform layout");
 }
@@ -23,10 +23,10 @@ struct Struct_140c56ad0_self {
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0xC];           // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk5C;                 // 5C
+    unsigned char children[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotation[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translation[0xC];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int transformFlags;                 // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c56ad0_self) == 0x60, "Struct_140c56ad0_self layout");
 }
@@ -58,14 +58,14 @@ extern "C" char* sub_140c56ad0(Struct_140c56ad0_self* self, RefObj** items, int 
     self->unk08 = 0;
     self->unk10 = 0x10000;
     self->unk18 = 0;
-    ArrData* arr = (ArrData*)&self->unk28;
+    ArrData* arr = (ArrData*)&self->children;
     arr->data = nullptr;
     arr->size = 0;
     arr->capAndFlags = 0x80000000;
 
     intptr_t n = count;
-    hkQuaternion_set((unsigned*)&self->unk40, (float*)xform);
-    _mm_storeu_ps((float*)&self->unk50, *(__m128*)&xform->unk30);
+    hkQuaternion_set((unsigned*)&self->rotation, (float*)xform);
+    _mm_storeu_ps((float*)&self->translation, *(__m128*)&xform->translation);
 
     intptr_t oldSize = arr->size;
     int32_t cap = arr->capAndFlags & 0x3FFFFFFF;
@@ -101,7 +101,7 @@ extern "C" char* sub_140c56ad0(Struct_140c56ad0_self* self, RefObj** items, int 
         }
     }
 
-    __m128 v = *(__m128*)&self->unk50;
+    __m128 v = *(__m128*)&self->translation;
     v = _mm_sub_ps(v, kVec4_Zero_copy2);
     v = _mm_and_ps(v, kMask_AllA_copy2);
     v = _mm_cmple_ps(v, kVec4_0p001);
@@ -111,7 +111,7 @@ extern "C" char* sub_140c56ad0(Struct_140c56ad0_self* self, RefObj** items, int 
 
     uint32_t flag1 = ((_mm_movemask_ps(v) & 7) != 7) ? 1u : 0u;
     uint32_t flag2 = (*res != 0) ? 0u : 2u;
-    self->unk5C = flag1 | flag2 | 0x3f000000u;
+    self->transformFlags = flag1 | flag2 | 0x3f000000u;
 
     return (char*)self;
 }

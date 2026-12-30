@@ -7,13 +7,13 @@
 namespace {
 // Struct_141218c40_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141218c40_request {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int requestType;                 // 00  src: GUESS (medium)
+    unsigned int startX;                 // 04  src: GUESS (low)
+    unsigned int startY;                 // 08  src: GUESS (low)
+    unsigned int startZ;                 // 0C  src: GUESS (low)
+    unsigned int goalX;                 // 10  src: GUESS (low)
+    unsigned int goalY;                 // 14  src: GUESS (low)
+    unsigned int goalZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x60];
     float unk7C;                        // 7C
     float unk80;                        // 80
@@ -23,16 +23,16 @@ static_assert(sizeof(Struct_141218c40_request) == 0x88, "Struct_141218c40_reques
 }
 extern "C" void sub_141218c40(Struct_141218c40_request* request /* src: GUESS (medium) */, const float* start /* src: GUESS (medium) */, const float* goal /* src: GUESS (medium) */, float value7c /* src: GUESS (low) */, float value80 /* src: GUESS (low) */, float value84 /* src: GUESS (low) */) {
     // copy start point (3 dwords) into record +0x4
-    request->unk04 = ((const unsigned*)start)[0];
-    request->unk08 = *(const unsigned*)&((clib::NiPoint3*)start)->y;
-    request->unk0C = *(const unsigned*)&((clib::NiPoint3*)start)->z;
+    request->startX = ((const unsigned*)start)[0];
+    request->startY = *(const unsigned*)&((clib::NiPoint3*)start)->y;
+    request->startZ = *(const unsigned*)&((clib::NiPoint3*)start)->z;
     // copy goal point (3 dwords) into record +0x10
-    request->unk10 = ((const unsigned*)goal)[0];
-    request->unk14 = *(const unsigned*)&((clib::NiPoint3*)goal)->y;
-    request->unk18 = *(const unsigned*)&((clib::NiPoint3*)goal)->z;
+    request->goalX = ((const unsigned*)goal)[0];
+    request->goalY = *(const unsigned*)&((clib::NiPoint3*)goal)->y;
+    request->goalZ = *(const unsigned*)&((clib::NiPoint3*)goal)->z;
     request->unk7C = value7c;
     request->unk80 = value80;
     request->unk84 = value84;
     // request kind 4
-    request->unk00 = 4;
+    request->requestType = 4;
 }

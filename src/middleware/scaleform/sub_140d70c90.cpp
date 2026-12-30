@@ -7,7 +7,7 @@ namespace {
 // Struct_140d70c90_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d70c90_a1_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char digitBuffer[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70c90_a1_2) == 0x48, "Struct_140d70c90_a1_2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d70c90_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d70c90_v4 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* locale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70c90_v4) == 0x28, "Struct_140d70c90_v4 layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_140d70c90_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d70c90_v6 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int positiveSign;                 // 20  src: GUESS (medium)
+    unsigned int negativeSign;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d70c90_v6) == 0x28, "Struct_140d70c90_v6 layout");
 }
@@ -47,13 +47,13 @@ extern "C" void* AppendCharLeft(void* self, void* cur, unsigned int v);  // 140d
 
 extern "C" void sub_140d70c90(GLongFormatter* self, bool negative) {
     Struct_140d70c90_v4* parentFmt = (Struct_140d70c90_v4*)self->pParentFmt;
-    if (parentFmt && parentFmt->unk20) {
-        char* unk20 = (char*)parentFmt->unk20;
+    if (parentFmt && parentFmt->locale) {
+        char* unk20 = (char*)parentFmt->locale;
         Struct_140d70c90_v6* localeData = (Struct_140d70c90_v6*)(*(void* (**)(void*))(*(char**)unk20 + 0x10))(unk20);
         if (negative) {
-            self->unk28 = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->unk40, self->unk28, localeData->unk24);
+            self->unk28 = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->digitBuffer, self->unk28, localeData->negativeSign);
         } else if ((signed char)self->unk25 < 0) {
-            self->unk28 = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->unk40, self->unk28, localeData->unk20);
+            self->unk28 = AppendCharLeft(((Struct_140d70c90_a1_2*)self)->digitBuffer, self->unk28, localeData->positiveSign);
         }
     } else if (negative) {
         --*(char**)&self->unk28;

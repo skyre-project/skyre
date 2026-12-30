@@ -21,8 +21,8 @@ namespace {
 struct Struct_1412a5760_rbp {
     unsigned char _pad_0[0x18];
     long long unk18;                    // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* callable;                        // 20  src: GUESS (medium)
+    void* destroyFn;                        // 28  src: GUESS (medium)
     long long unk30;                    // 30
     long long unk38;                    // 38
     unsigned char _pad_40[0x8];
@@ -43,7 +43,7 @@ namespace {
 // Struct_1412a5760_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a5760_v2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a5760_v2) == 0x40, "Struct_1412a5760_v2 layout");
 }
@@ -80,8 +80,8 @@ extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) *
         *(void**)((char*)rbp - 0x58) = (char*)rbp - 0x48;
         *(void**)((char*)rbp - 0x50) = (void*)DestroyObject_b11d0;
         rbp->unk18 = -1;
-        rbp->unk20 = 0;
-        rbp->unk28 = 0;
+        rbp->callable = 0;
+        rbp->destroyFn = 0;
         rbp->unk30 = 0;
         rbp->unk38 = -1;
         rbp->unk48 = 0;
@@ -100,9 +100,9 @@ extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) *
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)destination[0]);
             memset(destination, 0, 0x18);
         }
-        if (rbp->unk28)
-            ((void (*)(void*))rbp->unk28)(rbp->unk20);
-        rbp->unk20 = 0;
+        if (rbp->destroyFn)
+            ((void (*)(void*))rbp->destroyFn)(rbp->callable);
+        rbp->callable = 0;
         if (*(void**)((char*)rbp - 0x50))
             ((void (*)(void*)) * (void**)((char*)rbp - 0x50))(*(void**)((char*)rbp - 0x58));
         *(void**)((char*)rbp - 0x58) = 0;
@@ -123,10 +123,10 @@ extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) *
         std_shared_ptr_dtor_84e80((void**)&o[2]);
     }
 
-    char* unk38 = object->unk38;
+    char* unk38 = object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
-        object->unk38 = 0;
+        object->impl = 0;
     }
     return result;
 }

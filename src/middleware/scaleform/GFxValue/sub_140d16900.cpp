@@ -14,7 +14,7 @@ namespace {
 // Struct_140d16900_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d16900_v1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d16900_v1) == 0x28, "Struct_140d16900_v1 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d16900_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d16900_result {
     unsigned char _pad_0[0xCB];
-    unsigned char unkCB;  // CB
+    unsigned char registerCount;  // CB  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d16900_result) == 0xCC, "Struct_140d16900_result layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d16900_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d16900_v15 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d16900_v15) == 0x14, "Struct_140d16900_v15 layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_140d16900_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d16900_p {
     unsigned char _pad_0[0xC8];
-    unsigned char unkC8;  // C8
+    unsigned char functionFlags;  // C8  src: GUESS (medium)
     unsigned char _pad_C9[0x1];
-    unsigned char unkCA;  // CA
+    unsigned char execType;  // CA  src: GUESS (medium)
     unsigned char _pad_CB[0x5];
 };
 static_assert(sizeof(Struct_140d16900_p) == 0xD0, "Struct_140d16900_p layout");
@@ -71,12 +71,12 @@ static_assert(sizeof(Struct_140d16900_self_unk08) == 0xE0, "Struct_140d16900_sel
 namespace {
 // Struct_140d16900_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d16900_self {
-    Struct_140d16900_self_unk00* unk00;  // 00
+    Struct_140d16900_self_unk00* actionBuffer;  // 00  src: GUESS (low)
     Struct_140d16900_self_unk08* frame;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x30];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* thisObject;                        // 40  src: GUESS (medium)
+    void* funcRef;                        // 48  src: GUESS (low)
+    unsigned int savedFrameCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140d16900_self) == 0x58, "Struct_140d16900_self layout");
@@ -92,30 +92,30 @@ extern "C" void GArrayData_GPtr_Resize_177d0(char* a, char* b, unsigned long lon
 extern "C" void GArrayDataBase_GASValue_Resize_17710(char* a, unsigned long long n);  // 140d17710
 
 extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
-    Struct_140d16900_v1* unk40 = (Struct_140d16900_v1*)self->unk40;
-    char* thisInterface = unk40 ? (char*)&unk40->unk20 : 0;
+    Struct_140d16900_v1* unk40 = (Struct_140d16900_v1*)self->thisObject;
+    char* thisInterface = unk40 ? (char*)&unk40->objectInterface : 0;
     if (thisInterface && (*(unsigned char (**)(void*))(*(char**)thisInterface + 0x78))(thisInterface))
         GASSuperObject_ResetAltProto(thisInterface - 0x20);
 
-    Struct_140d16900_p* p = (Struct_140d16900_p*)self->unk00;
-    if (p->unkCA != 2 || (p->unkC8 & 2) == 0) {
+    Struct_140d16900_p* p = (Struct_140d16900_p*)self->actionBuffer;
+    if (p->execType != 2 || (p->functionFlags & 2) == 0) {
         Struct_140d0c870* unk08 = (Struct_140d0c870*)self->frame;
         unsigned char buf = 0;
         GASEnvironment_SetLocal(unk08, (unsigned long long)unk08->unkF0 + 0x1f8, &buf);
         GASValue_dtor((char*)&buf);
-        p = (Struct_140d16900_p*)self->unk00;
+        p = (Struct_140d16900_p*)self->actionBuffer;
     }
-    if (p->unkCA != 2 || (p->unkC8 & 0x20) == 0) {
+    if (p->execType != 2 || (p->functionFlags & 0x20) == 0) {
         Struct_140d0c870* unk08 = (Struct_140d0c870*)self->frame;
         unsigned char buf = 0;
         GASEnvironment_SetLocal(unk08, (unsigned long long)unk08->unkF0 + 0x200, &buf);
         GASValue_dtor((char*)&buf);
     }
-    if (self->unk48)
+    if (self->funcRef)
         EmptyFunction_2d5b0();
 
     Struct_140d0c870* object = (Struct_140d0c870*)self->frame;
-    unsigned long long unk50 = self->unk50;
+    unsigned long long unk50 = self->savedFrameCount;
     unsigned long long unk190 = object->unk190;
     GArrayData_GPtr_Resize_177d0((char*)&object->unk188, (char*)&object->unk188, (unsigned int)unk50);
     if (unk50 > unk190) {
@@ -125,19 +125,19 @@ extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
             memset(destination, 0, 8 * grownBy);
     }
 
-    Struct_140d16900_result* result = (Struct_140d16900_result*)self->unk00;
-    if (self->unk00->unkCA == 2)
+    Struct_140d16900_result* result = (Struct_140d16900_result*)self->actionBuffer;
+    if (self->actionBuffer->unkCA == 2)
         GArrayDataBase_GASValue_Resize_17710((char*)&self->frame->unkD0,
-                                             self->frame->unkD8 - result->unkCB);
+                                             self->frame->unkD8 - result->registerCount);
 
     Struct_140d0c870* localFrame = (Struct_140d0c870*)self->frame;
     if (localFrame) {
         char* unk100 = (char*)localFrame->unk100;
         Struct_140d16900_v15* scriptObject = (Struct_140d16900_v15*)*(char**)unk100;
         if (scriptObject) {
-            unsigned int unk10 = scriptObject->unk10;
+            unsigned int unk10 = scriptObject->refCount;
             if (unk10 & 0x3ffffff) {
-                scriptObject->unk10 = unk10 - 1;
+                scriptObject->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)scriptObject);
                 unk100 = (char*)localFrame->unk100;
             }

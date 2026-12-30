@@ -56,7 +56,7 @@ namespace {
 // Struct_14090ff70_v30_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090ff70_v30_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090ff70_v30_2) == 0x28, "Struct_14090ff70_v30_2 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_14090ff70_v38p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090ff70_v38p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char itemCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090ff70_v38p) == 0x18, "Struct_14090ff70_v38p layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_14090ff70_v30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090ff70_v30 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090ff70_v30) == 0x1B, "Struct_14090ff70_v30 layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_14090ff70_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090ff70_v20 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090ff70_v20) == 0x20, "Struct_14090ff70_v20 layout");
 }
@@ -109,8 +109,8 @@ struct Opaque_14090ff70_v45;
 namespace {
 // Struct_14090ff70_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090ff70_v11 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* items;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int itemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -122,7 +122,7 @@ namespace {
 // Struct_14090ff70_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090ff70_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refHandle;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* form;  // 18  src: GUESS (low)
 };
@@ -133,11 +133,11 @@ namespace {
 // Struct_14090ff70_v41: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090ff70_v41 {
     void* mview;                        // 00  src: GUESS (low)
-    unsigned char unk08[0x18];          // 08
-    unsigned long long unk20;           // 20
+    unsigned char listRoot[0x18];          // 08  src: GUESS (medium)
+    unsigned long long entryList;           // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0xC];
-    unsigned char unk38[0x18];          // 38
+    unsigned char items[0x18];          // 38  src: GUESS (medium)
     unsigned char unk50;                // 50
     unsigned char _pad_51[0x7];
 };
@@ -931,15 +931,15 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 mview = (GRefCountImplCore*)this->uiMovie;
             }
             newItemList->mview = mview;
-            GFxVal* viewValue = (GFxVal*)&newItemList->unk08;
+            GFxVal* viewValue = (GFxVal*)&newItemList->listRoot;
             viewValue->obj = 0;
             viewValue->type = 0;
-            newItemList->unk20 = 0;
+            newItemList->entryList = 0;
             newItemList->unk28 = 0;
-            Struct_14090ff70_v38p* itemArray = (Struct_14090ff70_v38p*)&newItemList->unk38;
+            Struct_14090ff70_v38p* itemArray = (Struct_14090ff70_v38p*)&newItemList->items;
             arrayField = itemArray;
             BSTArrayHeapAllocator_ctor((char*)itemArray);
-            BSTArrayBase_ctor((char*)&itemArray->unk10);
+            BSTArrayBase_ctor((char*)&itemArray->itemCount);
             newItemList->unk50 = 0;
             GFxVal entryList;
             entryList.obj = 0;
@@ -954,7 +954,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                     GFxValue_ObjectInterface_ObjectAddRef(o, (char*)viewValue, (int*)listValue.val);
                 }
             }
-            GFxValue_ObjectInterface_GetMember((void**)listValue.obj, (VObj*)listValue.val, "entryList", (char*)&newItemList->unk20, (listValue.type & 0x8F) == 8);
+            GFxValue_ObjectInterface_GetMember((void**)listValue.obj, (VObj*)listValue.val, "entryList", (char*)&newItemList->entryList, (listValue.type & 0x8F) == 8);
             entryList.ReleaseDtor();
         } else {
             newItemList = 0;
@@ -997,12 +997,12 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             BSPointerHandleManagerInterface_GetSmartPointer(&(ContainerMenu_hContainerRef), &arrayField);
             Struct_14090ff70_v30* savedArrayField = (Struct_14090ff70_v30*)arrayField;
             char* targetRef = 0;
-            if (savedArrayField && savedArrayField->unk1A == 0x3E)
+            if (savedArrayField && savedArrayField->formType == 0x3E)
                 targetRef = (char*)savedArrayField;
             for (uint32_t i = 0; i < this->plantedPoisons.size; ++i) {
                 char** arr = (char**)this->plantedPoisons.data;
                 Struct_14090ff70_v30* poisonItem = (Struct_14090ff70_v30*)arr[i];
-                if (poisonItem && poisonItem->unk1A == 0x2E && targetRef &&
+                if (poisonItem && poisonItem->formType == 0x2E && targetRef &&
                     ((unsigned char (*)(char*))(*(const AlchemyItem_vtbl**)((char*)poisonItem))->IsPoison)((char*)poisonItem)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;
                     Opaque_14090ff70_v35* magicCaster = (Opaque_14090ff70_v35*)((long long* (*)(char*, uint32_t))(*(const PlayerCharacter_vtbl**)(player))->GetMagicCaster)((char*)player, 3);
@@ -1013,7 +1013,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 }
             }
             if (savedArrayField) {
-                NiRefObject* ref = (NiRefObject*)((Struct_14090ff70_v30_2*)savedArrayField)->unk20;
+                NiRefObject* ref = (NiRefObject*)((Struct_14090ff70_v30_2*)savedArrayField)->handleRefObject;
                 if (((_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ref->DeleteThis();
                 }
@@ -1058,7 +1058,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
     case 7: {
         Struct_14090ff70_v20* eventInfo = (Struct_14090ff70_v20*)*(char**)&msg->data;
         if (eventInfo) {
-            uint64_t eventId = eventInfo->unk18;
+            uint64_t eventId = eventInfo->userEvent;
             Inventory3DManager* mgr = g_pInventory3DManager;
             UserEvents* idata = (UserEvents*)g_pUserEvents;
             if (eventId == (uint64_t)idata->itemZoom.data ||
@@ -1074,7 +1074,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 }
                 idata = (UserEvents*)g_pUserEvents;
             }
-            uint64_t eventKey = eventInfo->unk18;
+            uint64_t eventKey = eventInfo->userEvent;
             if (eventKey == (uint64_t)idata->leftEquip.data) {
                 FxArgs1 args;
                 args.vtbl = vtbl_14196f5d8;
@@ -1136,14 +1136,14 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         Struct_14090ff70_v8* updateInfo = (Struct_14090ff70_v8*)*(char**)&msg->data;
         if (!updateInfo)
             break;
-        uint32_t unk10 = updateInfo->unk10;
+        uint32_t unk10 = updateInfo->refHandle;
         if (unk10 != hPlayer && unk10 != (ContainerMenu_hContainerRef))
             break;
         uint64_t unk18 = (uint64_t)updateInfo->form;
         if (!unk18) {
             ContainerMenu_RefreshItemList_12a80(this);
             this->UpdatePlayerInfo();
-            if (updateInfo->unk10 == hPlayer) {
+            if (updateInfo->refHandle == hPlayer) {
                 if (AIProcess_GetUpdate3DModelFlag((long long)((PlayerCharacter*)g_pPlayer)->currentProcess)) {
                     AIProcess_Update3DModel_Impl((long long)((PlayerCharacter*)g_pPlayer)->currentProcess, (long long*)(*(PlayerCharacter**)&g_pPlayer));
                     if (strTakeAllTheThings)
@@ -1167,7 +1167,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             if (high >= 0) {
                 while (innerIndex == 0xFFFFFFFF) {
                     int mid = low + ((high - low) >> 1);
-                    uint64_t elem = ((uint64_t*)unk60->unk00)[mid];
+                    uint64_t elem = ((uint64_t*)unk60->items)[mid];
                     if (unk18 > elem) {
                         low = mid + 1;
                     } else if (unk18 >= elem) {
@@ -1190,12 +1190,12 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 void* allocFunctor[2];
                 allocFunctor[0] = vtbl_1417e16e8;
                 allocFunctor[1] = unk60;
-                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->itemCount, allocFunctor, (char*)unk60->unk00, unk60->unk08, innerIndex, 8)) {
-                    ((uint64_t*)unk60->unk00)[innerIndex] = unk18;
+                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->itemCount, allocFunctor, (char*)unk60->items, unk60->capacity, innerIndex, 8)) {
+                    ((uint64_t*)unk60->items)[innerIndex] = unk18;
                 }
             }
         }
-        if (updateInfo->unk10 == hPlayer) {
+        if (updateInfo->refHandle == hPlayer) {
             TESForm* form = (TESForm*)updateInfo->form;
             if (form->formType == FormType::kArmor) {
                 unsigned int shieldSlot = TESObjectREFR_GetRaceShieldBipedObject((char*)(*(PlayerCharacter**)&g_pPlayer));

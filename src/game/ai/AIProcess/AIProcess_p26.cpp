@@ -55,8 +55,8 @@ namespace {
 // Struct_14072a2c0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072a2c0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long handle;                    // 08  src: GUESS (low)
+    unsigned int useCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int recordField;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -191,12 +191,12 @@ long long AIProcess::SwapMiddleHighEntry(unsigned int idx, Struct_14072a2c0* rec
         record->unk10 = entry->recordField;
         entry->recordField = savedRecordField;
         unsigned int savedField8 = record->unk08;  // src: GUESS (low)
-        record->unk08 = entry->unk10;
-        entry->unk10 = savedField8;
-        long long firstValue = entry->unk08;  // src: GUESS (low)
+        record->unk08 = entry->useCount;
+        entry->useCount = savedField8;
+        long long firstValue = entry->handle;  // src: GUESS (low)
         s64 savedQword = record->unk00;  // src: GUESS (low)
         record->unk00 = firstValue;
-        entry->unk08 = savedQword;
+        entry->handle = savedQword;
         return firstValue;  // src: GUESS (low)
     }
     return ReturnObjectArrayToPool((char*)record, 1);

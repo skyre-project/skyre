@@ -14,8 +14,8 @@ namespace {
 // Struct_140b7e370_copy_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7e370_copy_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // +10
-    unsigned char unk20[0x8];  // 20
+    unsigned char friction[0x10];  // +10  src: GUESS (medium)
+    unsigned char userDatas[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140b7e370_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e370_a2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e370_a2) == 0x20, "Struct_140b7e370_a2 layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_140b7e370_a3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e370_a3_2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int shapeKey;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e370_a3_2) == 0x20, "Struct_140b7e370_a3_2 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140b7e370_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e370_i {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e370_i) == 0x20, "Struct_140b7e370_i layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140b7e370_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e370_v13 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e370_v13) == 0x21, "Struct_140b7e370_v13 layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_140b7e370_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7e370_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int shapeKey;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e370_a3) == 0x20, "Struct_140b7e370_a3 layout");
 }
@@ -136,15 +136,15 @@ long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collida
     hkpEntity* otherEntity = this->constraint.entities[0];
     char* copy = propsOut;
     float combinedFriction = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(entity->material.friction * otherEntity->material.friction)));
-    QuantizeFloatToByte((char*)&((Struct_140b7e370_copy_h*)copy)->unk10[0], (int*)&combinedFriction);
+    QuantizeFloatToByte((char*)&((Struct_140b7e370_copy_h*)copy)->friction[0], (int*)&combinedFriction);
     float restitutionProduct = entity->material.restitution * otherEntity->material.restitution;
     Struct_140b7e370_v13* topCollidable = (Struct_140b7e370_v13*)collidableA;
     copy[0x12] = 0;
     copy[0x11] = (char)(int)(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(restitutionProduct))) * 128.0f);
-    for (Struct_140b7e370_i* i = (Struct_140b7e370_i*)((Struct_140b7e370_a2*)collidableA)->unk18; i; i = (Struct_140b7e370_i*)i->unk18)
+    for (Struct_140b7e370_i* i = (Struct_140b7e370_i*)((Struct_140b7e370_a2*)collidableA)->parent; i; i = (Struct_140b7e370_i*)i->parent)
         topCollidable = (Struct_140b7e370_v13*)i;
     hkpSimpleContactConstraintAtom* atom = this->contactConstraintData.atom;
-    long long result = (long long)topCollidable + topCollidable->unk20;
+    long long result = (long long)topCollidable + topCollidable->ownerOffset;
     int numUserDatasForBodyA = atom->numUserDatasForBodyA;
     int numUserDatasForBodyB = atom->numUserDatasForBodyB;
     if (numUserDatasForBodyB + numUserDatasForBodyA) {
@@ -162,25 +162,25 @@ long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collida
         int curNumUserDatasForBodyB = maxDatas - userDataCount;
         if (numUserDatasForBodyB < curNumUserDatasForBodyB)
             curNumUserDatasForBodyB = numUserDatasForBodyB;
-        if (hierarchyCollidable->unk08 == -1 && hierarchyCollidable->unk18)
-            hierarchyCollidable = (Struct_140b7e370_a3*)hierarchyCollidable->unk18;
+        if (hierarchyCollidable->shapeKey == -1 && hierarchyCollidable->parent)
+            hierarchyCollidable = (Struct_140b7e370_a3*)hierarchyCollidable->parent;
         int index = 0;
         if (hierarchyCollidable) {
             int k = 0;
             do {
                 if (k >= userDataCount)
                     break;
-                ((int*)((Struct_140b7e370_copy_h*)copy)->unk20)[k] = hierarchyCollidable->unk08;
+                ((int*)((Struct_140b7e370_copy_h*)copy)->userDatas)[k] = hierarchyCollidable->shapeKey;
                 k++;
-                hierarchyCollidable = (Struct_140b7e370_a3*)hierarchyCollidable->unk18;
+                hierarchyCollidable = (Struct_140b7e370_a3*)hierarchyCollidable->parent;
             } while (hierarchyCollidable);
         }
-        if (((Struct_140b7e370_a3_2*)object)->unk08 == -1 && ((Struct_140b7e370_a3_2*)object)->unk18)
-            object = ((Struct_140b7e370_a3_2*)object)->unk18;
-        for (; object; object = ((Struct_140b7e370_a3_2*)object)->unk18) {
+        if (((Struct_140b7e370_a3_2*)object)->shapeKey == -1 && ((Struct_140b7e370_a3_2*)object)->parent)
+            object = ((Struct_140b7e370_a3_2*)object)->parent;
+        for (; object; object = ((Struct_140b7e370_a3_2*)object)->parent) {
             if (index >= curNumUserDatasForBodyB)
                 break;
-            *(int*)(copy + 0x20 + 4 * userDataCount + 4 * index) = ((Struct_140b7e370_a3_2*)object)->unk08;
+            *(int*)(copy + 0x20 + 4 * userDataCount + 4 * index) = ((Struct_140b7e370_a3_2*)object)->shapeKey;
             index++;
         }
     }

@@ -12,7 +12,7 @@ namespace {
 // Struct_14061a590_ref_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a590_ref_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a590_ref_2) == 0x30, "Struct_14061a590_ref_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14061a590_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a590_slotTable {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char firstObject[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a590_slotTable) == 0x10, "Struct_14061a590_slotTable layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_14061a590_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a590_form {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0xE0];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a590_form) == 0x100, "Struct_14061a590_form layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14061a590_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a590_ref {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a590_ref) == 0x28, "Struct_14061a590_ref layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_14061a590_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061a590_self {
     unsigned char _pad_0[0xA4];
-    int unkA4;                          // A4
-    int unkA8;                          // A8
-    int unkAC;                          // AC
+    int capacity;                          // A4  src: GUESS (medium)
+    int freeCount;                          // A8  src: GUESS (low)
+    int lastFreeIndex;                          // AC  src: GUESS (low)
     unsigned char _pad_B0[0x10];
     void* slotTable;  // C0  src: GUESS (low)
 };
@@ -67,9 +67,9 @@ void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
     Struct_14061a590_self* self /* src: GUESS (high) */ = (Struct_14061a590_self*)this;
     Struct_14061a590_slotTable* slotTable = (Struct_14061a590_slotTable*)self->slotTable;  // src: GUESS (medium) (slot table base at +0xC0)
     if (slotTable) {
-        int remaining = self->unkA4;  // src: GUESS (medium) (entry count at +0xA4)
+        int remaining = self->capacity;  // src: GUESS (medium) (entry count at +0xA4)
         if (remaining) {
-            char* entry = (char*)&slotTable->unk08;  // src: GUESS (medium) (16-byte entries, handle at -4, ptr at +0)
+            char* entry = (char*)&slotTable->firstObject;  // src: GUESS (medium) (16-byte entries, handle at -4, ptr at +0)
             do {
                 --remaining;
                 if (*(char**)entry) {
@@ -78,9 +78,9 @@ void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
                     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &form);
                     Struct_14061a590_ref* ref = (Struct_14061a590_ref*)form;  // src: GUESS (low) (copy of resolved object)
                     if (form) {
-                        if (form->unkF8) {
+                        if (form->currentProcess) {
                             unsigned flags;  // src: GUESS (low) (out param of sub_140613330)
-                            BGSSaveLoadChangesMap_GetChangeFlags(*(char**)(*(char**)pSaveLoadGame + 0x330), &flags, form->unk14);
+                            BGSSaveLoadChangesMap_GetChangeFlags(*(char**)(*(char**)pSaveLoadGame + 0x330), &flags, form->formId);
                             if (!BGSSaveLoadInitialData_GetInitialDataType_204c0((TESForm*)ref, flags)) {
                                 Actor_InitPackageLocations_867d0((Actor*)ref, (char*)(unsigned char)1);
                             }
@@ -88,20 +88,20 @@ void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
                     }
                     if (ref) {
                         // Refcount decrement on the object's counter at +0x28; release when the low bits hit zero.
-                        unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_14061a590_ref_2*)ref)->unk28, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
+                        unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_14061a590_ref_2*)ref)->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
                         if ((refCount & 0x3ff) == 0)
-                            ((NiRefObject*)&ref->unk20)->DeleteThis();
+                            ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
                     }
                     *(char**)entry = 0;
                 }
                 entry += 0x10;
             } while (remaining);
-            remaining = self->unkA4;
+            remaining = self->capacity;
         }
-        self->unkA8 = remaining;
-        self->unkAC = remaining;
+        self->freeCount = remaining;
+        self->lastFreeIndex = remaining;
     } else {
-        *(char**)&self->unkA4 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14061a590_self)
-        self->unkAC = 0;
+        *(char**)&self->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14061a590_self)
+        self->lastFreeIndex = 0;
     }
 }

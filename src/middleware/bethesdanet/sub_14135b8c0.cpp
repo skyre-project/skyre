@@ -10,7 +10,7 @@ namespace {
 // Struct_14135b8c0_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14135b8c0_target_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char destroyFn[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135b8c0_target_2) == 0x90, "Struct_14135b8c0_target_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14135b8c0_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14135b8c0_unk23028 {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;  // 90
+    unsigned long long error;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135b8c0_unk23028) == 0x98, "Struct_14135b8c0_unk23028 layout");
 }
@@ -37,9 +37,9 @@ namespace {
 // Struct_14135b8c0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135b8c0_target {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* response;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    char unk4C8;  // 4C8
+    char hasResponse;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14135b8c0_target) == 0x4D0, "Struct_14135b8c0_target layout");
@@ -137,12 +137,12 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
                 (*(void (**)(void*, void**, unsigned long long))(*(char**)client + 0x20))(client, out, parseErr);
             } else {
                 Struct_14135b8c0_target* target = (Struct_14135b8c0_target*)client->unk23028;
-                void* (*oldDeleter)(void*) = *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->unk88;
-                *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->unk88 = guard.deleter;
+                void* (*oldDeleter)(void*) = *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->destroyFn;
+                *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->destroyFn = guard.deleter;
                 guard.deleter = oldDeleter;
 
-                void* oldPtr = target->unk80;
-                target->unk80 = guard.ptr;
+                void* oldPtr = target->response;
+                target->response = guard.ptr;
                 guard.ptr = oldPtr;
 
                 if (oldDeleter) {
@@ -150,8 +150,8 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
                 }
                 guard.ptr = nullptr;
 
-                target->unk4C8 = 1;
-                ((Struct_14135b8c0_unk23028*)client->unk23028)->unk90 = 0;
+                target->hasResponse = 1;
+                ((Struct_14135b8c0_unk23028*)client->unk23028)->error = 0;
                 void* res = client->unk23028;
                 client->unk23028 = nullptr;
                 out[0] = res;

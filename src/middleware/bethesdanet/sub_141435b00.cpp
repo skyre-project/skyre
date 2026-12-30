@@ -10,12 +10,12 @@ namespace {
 struct Struct_141435b00_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
-    void* unk48;  // 48
+    void* controlBlock;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    void* unk58;                        // 58
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    void* callback;                        // 58  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141435b00_a1) == 0x68, "Struct_141435b00_a1 layout");
 }
@@ -25,8 +25,8 @@ namespace {
 struct Struct_141435b00_v3 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141435b00_v3) == 0x10, "Struct_141435b00_v3 layout");
 }
@@ -39,22 +39,22 @@ extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_141435b00(Struct_141435b00_a1* self) {
     *(void**)self = bnet_TerminateNotificationsOperation_vftable;
-    self->unk18 = bnet_TerminateNotificationsOperation_vftable_for_Observable;
-    bnet_Subscription_Detach((char*)&self->unk18);
-    void (*f)(void*) = *(void (**)(void*))(&self->unk60);
+    self->observable = bnet_TerminateNotificationsOperation_vftable_for_Observable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (f)
-        f(self->unk58);
-    self->unk58 = nullptr;
-    volatile Struct_141435b00_v3* controlBlock = (Struct_141435b00_v3*)*(volatile long**)&self->unk48;
+        f(self->callback);
+    self->callback = nullptr;
+    volatile Struct_141435b00_v3* controlBlock = (Struct_141435b00_v3*)*(volatile long**)&self->controlBlock;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
         }
     }
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk18);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     *(void**)self = bnet_Job_vftable;
     return bnet_Job_vftable;
 }

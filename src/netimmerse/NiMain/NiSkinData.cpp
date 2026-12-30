@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140f0db80_weight) == 0x8, "Struct_140f0db80_weight l
 namespace {
 // Struct_140f0d710_boneData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0d710_boneData_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char skinToBone[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x50];
 };
 static_assert(sizeof(Struct_140f0d710_boneData_el) == 0x58, "Struct_140f0d710_boneData_el layout");
@@ -54,15 +54,15 @@ namespace {
 // Struct_140f0d710_bone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0d710_bone {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    unsigned int unk40;                 // 40
+    unsigned int rotZz;                 // 20  src: GUESS (medium)
+    float translateX;                        // 24  src: GUESS (medium)
+    float translateY;                        // 28  src: GUESS (medium)
+    unsigned int translateZ;                 // 2C  src: GUESS (low)
+    unsigned int scale;                 // 30  src: GUESS (medium)
+    float boundX;                        // 34  src: GUESS (medium)
+    float boundY;                        // 38  src: GUESS (medium)
+    float boundZ;                        // 3C  src: GUESS (medium)
+    unsigned int boundRadius;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned long long weights;           // 48  src: GUESS (low)
     unsigned short numVerts;               // 50  src: GUESS (low)
@@ -76,7 +76,7 @@ namespace {
 struct Struct_140f0d710_DAT_14331c480 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];  // +10
-    unsigned int unk20;  // 20
+    unsigned int rotZz;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f0d710_DAT_14331c480) == 0x24, "Struct_140f0d710_DAT_14331c480 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140f0d710_vw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0d710_vw {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int weight;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0d710_vw) == 0x8, "Struct_140f0d710_vw layout");
 }
@@ -121,12 +121,12 @@ namespace {
 // Struct_140f0dd70_selfBone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0dd70_selfBone {
     unsigned char _pad_0[0x34];
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
+    float boundX;                        // 34  src: GUESS (medium)
+    float boundY;                        // 38  src: GUESS (medium)
+    float boundZ;                        // 3C  src: GUESS (medium)
+    float boundRadius;                        // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* vertexWeights;                        // 48  src: GUESS (medium)
     unsigned short keyCount;               // 50  src: GUESS (low)
     unsigned char _pad_52[0x6];
 };
@@ -293,21 +293,21 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
     info = (unsigned long long)boneArray;
     if (boneArray) {
         for (Struct_140f0d710_bone* bone = (Struct_140f0d710_bone*)boneArray; numBones; --numBones, ++bone) {
-            *(unsigned long long*)&bone->unk24 = 0;
-            bone->unk2C = 0;
-            bone->unk34 = NiPoint3_ZERO;
-            bone->unk38 = g_HighProcessData_ctor_float;
-            bone->unk3C = g_HighProcessData_ctor_float_2;
-            bone->unk40 = 0;
+            *(unsigned long long*)&bone->translateX = 0;
+            bone->translateZ = 0;
+            bone->boundX = NiPoint3_ZERO;
+            bone->boundY = g_HighProcessData_ctor_float;
+            bone->boundZ = g_HighProcessData_ctor_float_2;
+            bone->boundRadius = 0;
             bone->weights = 0;
             bone->numVerts = 0;
-            bone->unk30 = 0;
+            bone->scale = 0;
             memcpy(bone, g_TESObjectBOOK_Activate_vector, 16);
             memcpy(((Struct_140f0d710_bone_2*)bone)->unk10, (char*)&((Struct_140f0d710_DAT_14331c480*)g_TESObjectBOOK_Activate_vector)->unk10[0], 16);
-            bone->unk20 = ((Struct_140f0d710_DAT_14331c480*)g_TESObjectBOOK_Activate_vector)->unk20;
-            bone->unk24 = NiPoint3_ZERO;
-            bone->unk28 = g_HighProcessData_ctor_float;
-            *(float*)&bone->unk2C = g_HighProcessData_ctor_float_2;
+            bone->rotZz = ((Struct_140f0d710_DAT_14331c480*)g_TESObjectBOOK_Activate_vector)->rotZz;
+            bone->translateX = NiPoint3_ZERO;
+            bone->translateY = g_HighProcessData_ctor_float;
+            *(float*)&bone->translateZ = g_HighProcessData_ctor_float_2;
         }
     }
     this->boneData = (BoneData*)boneArray;
@@ -326,9 +326,9 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
     }
 
     for (unsigned boneIdx = 0; boneIdx < this->bones; ++boneIdx) {
-        Struct_140f0d710_bone* bone = (Struct_140f0d710_bone*)((Struct_140f0d710_boneData_el*)this->boneData)[(unsigned long long)boneIdx].unk00;  // src: GUESS (low)
+        Struct_140f0d710_bone* bone = (Struct_140f0d710_bone*)((Struct_140f0d710_boneData_el*)this->boneData)[(unsigned long long)boneIdx].skinToBone;  // src: GUESS (low)
         NiTransform_LoadBinary_f5d50(bone, strm);  // src: GUESS (low)
-        NiBound_LoadBinary(&bone->unk34, strm);  // src: GUESS (low)
+        NiBound_LoadBinary(&bone->boundX, strm);  // src: GUESS (low)
         ReadN((char*)strm, &bone->numVerts, 2, &info);
         if (hasVertexWeights) {
             unsigned long long numVerts = bone->numVerts;  // src: GUESS (high) numVertices at E+0x50
@@ -338,14 +338,14 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
             if (weights) {
                 for (Struct_140f0d710_vw* vw = (Struct_140f0d710_vw*)weights; numVerts; --numVerts, ++vw) {
                     *(unsigned short*)vw = 0;
-                    vw->unk04 = 0;
+                    vw->weight = 0;
                 }
             }
             *(char**)&bone->weights = weights;
             for (unsigned wIdx = 0; wIdx < bone->numVerts; ++wIdx) {
                 Struct_140f0d710_vw* vw = &((Struct_140f0d710_vw*)bone->weights)[(unsigned long long)wIdx];  // src: GUESS (low)
                 ReadN((char*)strm, vw, 2, &info);
-                ReadN((char*)strm, &vw->unk04, 4, &info);
+                ReadN((char*)strm, &vw->weight, 4, &info);
             }
         } else {
             bone->weights = 0;
@@ -432,21 +432,21 @@ bool NiSkinData::IsEqual(NiObject* object) {
                 Struct_140f0dd70_selfBone* selfBone = (Struct_140f0dd70_selfBone*)((char*)this->boneData + byteOffset);  // src: GUESS (medium) element of this
                 if (NiTransform_IsDifferent(selfBone, objBone))
                     break;
-                if (objBone->unk34 != selfBone->unk34)
+                if (objBone->boundX != selfBone->boundX)
                     break;
-                if (objBone->unk38 != selfBone->unk38)
+                if (objBone->boundY != selfBone->boundY)
                     break;
-                if (objBone->unk3C != selfBone->unk3C)
+                if (objBone->boundZ != selfBone->boundZ)
                     break;
-                if (objBone->unk40 != selfBone->unk40)
+                if (objBone->boundRadius != selfBone->boundRadius)
                     break;
                 unsigned short keyCount = selfBone->keyCount;  // src: GUESS (low) sub-array count
                 if (keyCount != objBone->keyCount)
                     break;
                 unsigned int keyIndex = 0;  // src: GUESS (medium) loop index over sub-array
                 if (keyCount) {
-                    char* selfKeys = (char*)selfBone->unk48;  // src: GUESS (low) sub-array of this
-                    char* objKeys = (char*)objBone->unk48;  // src: GUESS (low) sub-array of object
+                    char* selfKeys = (char*)selfBone->vertexWeights;  // src: GUESS (low) sub-array of this
+                    char* objKeys = (char*)objBone->vertexWeights;  // src: GUESS (low) sub-array of object
                     while (*(unsigned short*)(selfKeys + 8 * keyIndex) == *(unsigned short*)(objKeys + 8 * keyIndex) &&
                            *(float*)(objKeys + 8 * keyIndex + 4) == *(float*)(selfKeys + 8 * keyIndex + 4)) {
                         keyIndex = keyIndex + 1;

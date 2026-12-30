@@ -16,7 +16,7 @@ namespace {
 // Struct_140c8b090_shape_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8b090_shape_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char enabledChildren[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8b090_shape_2) == 0x78, "Struct_140c8b090_shape_2 layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_140c8b090_mA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8b090_mA {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0xC];           // 50  src: SHAPE (embedded object: address only)
-    float unk5C;                        // 5C
+    unsigned char centerStart[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char centerEnd[0xC];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float inverseDeltaTime;                        // 5C  src: GUESS (low)
     unsigned char _pad_60[0x3C];
     float unk9C;                        // 9C
     float unkA0;                        // A0
@@ -39,9 +39,9 @@ namespace {
 // Struct_140c8b090_mB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8b090_mB {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0xC];           // 50  src: SHAPE (embedded object: address only)
-    float unk5C;                        // 5C
+    unsigned char centerStart[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char centerEnd[0xC];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float inverseDeltaTime;                        // 5C  src: GUESS (low)
     unsigned char _pad_60[0x3C];
     float unk9C;                        // 9C
     float unkA0;                        // A0
@@ -53,7 +53,7 @@ namespace {
 // Struct_140c8b090_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8b090_shape {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char container[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int numChildren;                          // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8b090_shape) == 0x3C, "Struct_140c8b090_shape layout");
@@ -107,10 +107,10 @@ extern "C" void sub_140c8b090(hkpListAgent* self, hkpCdBody* bodyA, hkpCdBody* b
     in.contactMgr = self->contactMgr;
     in.input = input;
 
-    float sB = dt * mB->unk5C;
-    float sA = dt * mA->unk5C;
-    __m128 dA = _mm_sub_ps((*(const __m128*)&mA->unk40), *(const __m128*)&mA->unk50[0]);
-    __m128 dB = _mm_sub_ps(*(const __m128*)&mB->unk50[0], (*(const __m128*)&mB->unk40));
+    float sB = dt * mB->inverseDeltaTime;
+    float sA = dt * mA->inverseDeltaTime;
+    __m128 dA = _mm_sub_ps((*(const __m128*)&mA->centerStart), *(const __m128*)&mA->centerEnd[0]);
+    __m128 dB = _mm_sub_ps(*(const __m128*)&mB->centerEnd[0], (*(const __m128*)&mB->centerStart));
     __m128 vA = _mm_set_ss(sA);
     __m128 vB = _mm_set_ss(sB);
     in.linearTimInfo = _mm_add_ps(_mm_mul_ps(dA, _mm_shuffle_ps(vA, vA, 0x00)),
@@ -139,7 +139,7 @@ extern "C" void sub_140c8b090(hkpListAgent* self, hkpCdBody* bodyA, hkpCdBody* b
         unsigned mask = 1;
         unsigned* out = keys;
         do {
-            if (i >= 0x100 || (((unsigned*)(((Struct_140c8b090_shape_2*)shape)->unk70))[(unsigned long long)(i >> 5)] & mask) != 0) {
+            if (i >= 0x100 || (((unsigned*)(((Struct_140c8b090_shape_2*)shape)->enabledChildren))[(unsigned long long)(i >> 5)] & mask) != 0) {
                 ++count;
                 *out++ = i;
             }
@@ -149,7 +149,7 @@ extern "C" void sub_140c8b090(hkpListAgent* self, hkpCdBody* bodyA, hkpCdBody* b
     }
     keys[count] = 0xffffffff;
 
-    hkAgent1nMachine_Process(&self->agentTrack, &in, &shape->unk20, keys, output);
+    hkAgent1nMachine_Process(&self->agentTrack, &in, &shape->container, keys, output);
 
     lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size16 = (unsigned)(size + 0xf) & 0xfffffff0u;

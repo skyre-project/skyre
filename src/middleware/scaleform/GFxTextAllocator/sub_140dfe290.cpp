@@ -11,7 +11,7 @@ namespace {
 // Struct_140dfe290_tableData_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfe290_tableData_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char entries[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -19,14 +19,14 @@ namespace {
 // Struct_140dfe290_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfe290_data {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140dfe290_data_el_2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140dfe290_data_el_2 {
-    long long unk00;  // 00
+    long long nextInChain;  // 00  src: GUESS (medium)
 };
 }
 
@@ -41,11 +41,11 @@ struct Struct_140dfe290_data_el {
 namespace {
 // Struct_140dfe290_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfe290_res {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x2C];
     void* fontHandle;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xA];
-    unsigned short unk42;  // 42
+    unsigned short presentMask;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140dfe290_res) == 0x48, "Struct_140dfe290_res layout");
@@ -55,8 +55,8 @@ namespace {
 // Struct_140dfe290_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dfe290_entry {
     unsigned long long probe;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long hashIndex;           // 08  src: GUESS (medium)
+    unsigned long long textFormat;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfe290_entry) == 0x18, "Struct_140dfe290_entry layout");
 }
@@ -82,7 +82,7 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
         if (table->data != nullptr) {
             *(int*)key = *(int*)key + 1;
             unsigned long long hash = BSScaleformTextFormat_ComputeHash(&hashOut, (Format*)key);  // src: GUESS (low)
-            bucket = ((Struct_140dfe290_data*)table->data)->unk08 & hash;
+            bucket = ((Struct_140dfe290_data*)table->data)->sizeMask & hash;
             *(int*)key = *(int*)key + -1;
             if (*(int*)key == 0) {
                 GFxTextFormat_dtor((char*)key);
@@ -91,16 +91,16 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
             long long lVar3 = bucket * 3 + 2;
             Struct_140dfe290_entry* entry = (Struct_140dfe290_entry*)&((Struct_140dfe290_data_el_2*)table->data)[lVar3];  // src: GUESS (low)
             unsigned long long* tableData;  // src: GUESS (low)
-            if (((Struct_140dfe290_data_el_2*)table->data)[lVar3].unk00 != -2 && entry->unk08 == bucket) {
+            if (((Struct_140dfe290_data_el_2*)table->data)[lVar3].nextInChain != -2 && entry->hashIndex == bucket) {
                 unsigned long long probe = bucket;  // src: GUESS (low)
-                while (entry->unk08 != bucket || !GFxTextFormat_equals((char*)entry->unk10, (char*)key)) {
+                while (entry->hashIndex != bucket || !GFxTextFormat_equals((char*)entry->textFormat, (char*)key)) {
                     probe = entry->probe;
                     if (probe == 0xffffffffffffffffULL) goto miss;
                     entry = (Struct_140dfe290_entry*)&((Struct_140dfe290_data_el*)table->data)[probe].unk10[0];
                 }
                 if ((long long)probe >= 0) {
                     tableData = (unsigned long long*)table->data;
-                    entry = &((Struct_140dfe290_entry*)((Struct_140dfe290_tableData_h*)tableData)->unk20)[probe];
+                    entry = &((Struct_140dfe290_entry*)((Struct_140dfe290_tableData_h*)tableData)->entries)[probe];
                     if (entry != 0) {
                         *(int*)entry->probe = *(int*)entry->probe + 1;
                         return (unsigned*)entry->probe;
@@ -123,18 +123,18 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
         res = 0;
     else
         res = (Struct_140dfe290_res*)sub_140dfd540(lVar3, (char*)key, (long long)table->owner);
-    hashOut = &res->unk00;
+    hashOut = &res->refCount;
 
     // flag bit 0 of table+0x80 set and new entry has bit 11 set: release the attached object
     if ((table->purgePending & 1) != 0 &&
-        (res->unk42 >> 0xb & 1) != 0) {
+        (res->presentMask >> 0xb & 1) != 0) {
         int* fontHandle /* src: GUESS (medium) */ = (int*)res->fontHandle;
         if (fontHandle != 0) GFxFontHandle_Release(fontHandle);
         res->fontHandle = 0;
-        res->unk42 = res->unk42 & 0xf7ff;
+        res->presentMask = res->presentMask & 0xf7ff;
     }
     if ((key->PresentMask >> 9 & 1) == 0) {
         BSTScatterTable_ReplaceValue((u64**)&table->data, &table->data, &hashOut);
     }
-    return &res->unk00;
+    return &res->refCount;
 }

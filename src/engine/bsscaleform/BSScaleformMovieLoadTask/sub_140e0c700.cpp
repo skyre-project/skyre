@@ -23,7 +23,7 @@ namespace {
 // Struct_140e0c700_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e0c700_unk38 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xC8];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char dataAllocator[0xC8];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unkD8;                 // D8
 };
 static_assert(sizeof(Struct_140e0c700_unk38) == 0xDC, "Struct_140e0c700_unk38 layout");
@@ -34,7 +34,7 @@ namespace {
 struct Struct_140e0c700_importRec {
     unsigned char _pad_0[0x20];
     unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int importIndex;                 // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0c700_importRec) == 0x28, "Struct_140e0c700_importRec layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140e0c700_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0c700_slot {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int importId;                          // 08  src: GUESS (medium)
     int aux;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0c700_slot) == 0x10, "Struct_140e0c700_slot layout");
@@ -53,7 +53,7 @@ namespace {
 // Struct_140e0c700_importNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0c700_importNode {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int importIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e0c700_importNode) == 0x10, "Struct_140e0c700_importNode layout");
@@ -140,7 +140,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     if (*tagPtr == 0x47)
         GFxLoadProcess_ReadU16(loader);
 
-    GFxDataAllocator* recPool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->unk38)->unk10;  // src: GUESS (medium) allocator for import records
+    GFxDataAllocator* recPool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->unk38)->dataAllocator;  // src: GUESS (medium) allocator for import records
     unsigned long long recPoolLeft = recPool->BytesLeft;  // src: GUESS (medium) free bytes in pool
     unsigned long long* importRec;  // src: GUESS (medium) new import record
     if (recPoolLeft < 0x30) {
@@ -202,7 +202,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
             ((Struct_140e0c700*)importRec)->unk08 = newCount;
             Struct_140e0c700_slot* slot = (Struct_140e0c700_slot*)&((u64(*)[2])recData)[newCount - 1];  // src: GUESS (medium) new entry slot
             GString_ctor_fc640(slot, &nameStr);
-            slot->unk08 = pending.id;
+            slot->importId = pending.id;
             slot->aux = pending.aux;
             ReleaseStr(nameStr);
             if (lookup.flag == 0 && lookup.ptr)
@@ -212,7 +212,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     }
     GFxLoadProcess_AddImportData(loader, importRec);
 
-    GFxDataAllocator* nodePool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->unk38)->unk10;  // src: GUESS (medium) allocator for import nodes
+    GFxDataAllocator* nodePool = (GFxDataAllocator*)((Struct_140e0c700_unk38*)loader->unk38)->dataAllocator;  // src: GUESS (medium) allocator for import nodes
     unsigned long long nodePoolLeft = nodePool->BytesLeft;  // src: GUESS (medium) free bytes in node pool
     Struct_140e0c700_importNode* importNode;  // src: GUESS (medium) new import-node
     if (nodePoolLeft < 0x10) {
@@ -222,9 +222,9 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
         *(char**)&nodePool->pCurrent += 0x10;
         nodePool->BytesLeft = nodePoolLeft - 0x10;
     }
-    importNode->unk08 = 0;
+    importNode->importIndex = 0;
     importNode->unk00 = vtbl_141a3cdd8;
-    importNode->unk08 = ((Struct_140e0c700_importRec*)importRec)->unk24;
+    importNode->importIndex = ((Struct_140e0c700_importRec*)importRec)->importIndex;
 
     Struct_140e0c700_imports* imports = (Struct_140e0c700_imports*)&loader->unk3D0;  // src: GUESS (medium) loader's import-node array
     unsigned long long impCount = imports->impCount;  // src: GUESS (medium) nodes before append

@@ -13,7 +13,7 @@ namespace {
 // Struct_140a34130_playParams: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a34130_playParams {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a34130_playParams) == 0x10, "Struct_140a34130_playParams layout");
 }
@@ -34,12 +34,12 @@ struct MemoryManager;
 namespace {
 // Struct_140a34130_stopNative: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a34130_stopNative {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSScript__NF_util__NativeFunctionBase)
     unsigned char _pad_8[0x20];
-    void* unk28;                               // 28
-    Struct_140a34130_stopNative_unk30* unk30;  // 30
+    void* returnType;                               // 28  src: GUESS (medium)
+    Struct_140a34130_stopNative_unk30* paramTable;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a34130_stopNative) == 0x58, "Struct_140a34130_stopNative layout");
 }
@@ -75,15 +75,15 @@ extern "C" long long sub_140a34130(void** argsObj /* src: GUESS (low) */) {
     Struct_140a34130_stopNative* playNative = (Struct_140a34130_stopNative*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
     if (playNative) {
         BSScript_NF_util_NativeFunctionBase_ctor(playNative, str_Play, str_EffectShader, 0, 2);
-        playNative->unk00 = BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_Ptr_float_vftable;
-        playNative->unk50 = (void*)Papyrus_EffectShader_Play;
+        playNative->_refCount = BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_Ptr_float_vftable;
+        playNative->callback = (void*)Papyrus_EffectShader_Play;
         int savedTag = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;
-        playNative->unk28 = 0;
-        Struct_140a34130_playParams* playParams = (Struct_140a34130_playParams*)playNative->unk30;  // src: GUESS (medium)
+        playNative->returnType = 0;
+        Struct_140a34130_playParams* playParams = (Struct_140a34130_playParams*)playNative->paramTable;  // src: GUESS (medium)
         s64 tmpSlot;  // src: GUESS (low)
-        playParams->unk08 = *(void**)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmpSlot, (BSScript__IVirtualMachine*)*argsObj);
-        playNative->unk30->unk18 = (void*)4;
+        playParams->paramType = *(void**)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmpSlot, (BSScript__IVirtualMachine*)*argsObj);
+        playNative->paramTable->unk18 = (void*)4;
         *tagSlot = savedTag;
     } else {
         playNative = nullptr;
@@ -94,14 +94,14 @@ extern "C" long long sub_140a34130(void** argsObj /* src: GUESS (low) */) {
     Struct_140a34130_stopNative* stopNative = (Struct_140a34130_stopNative*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
     if (stopNative) {
         BSScript_NF_util_NativeFunctionBase_ctor(stopNative, str_Stop, str_EffectShader, 0, 1);
-        stopNative->unk00 = BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_Ptr_vftable;
-        stopNative->unk50 = (void*)Papyrus_EffectShader_Stop;
+        stopNative->_refCount = BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_Ptr_vftable;
+        stopNative->callback = (void*)Papyrus_EffectShader_Stop;
         int savedTag2 = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;
-        stopNative->unk28 = 0;
-        Struct_140a34130_playParams* stopParams = (Struct_140a34130_playParams*)stopNative->unk30;  // src: GUESS (medium)
+        stopNative->returnType = 0;
+        Struct_140a34130_playParams* stopParams = (Struct_140a34130_playParams*)stopNative->paramTable;  // src: GUESS (medium)
         s64 tmpSlot2;  // src: GUESS (low)
-        stopParams->unk08 = *(void**)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmpSlot2, (BSScript__IVirtualMachine*)*argsObj);
+        stopParams->paramType = *(void**)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmpSlot2, (BSScript__IVirtualMachine*)*argsObj);
         *tagSlot = savedTag2;
     } else {
         stopNative = nullptr;

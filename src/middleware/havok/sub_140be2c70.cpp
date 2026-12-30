@@ -6,9 +6,9 @@ namespace {
 // Struct_140be2c70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be2c70_self {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    long long elements;                    // 10  src: GUESS (low)
+    unsigned int elementCount;                 // 18  src: GUESS (low)
+    unsigned int elementCapacity;                 // 1C  src: GUESS (low)
     unsigned char _pad_20[0x58];
     void* unk78;  // 78
 };
@@ -19,13 +19,13 @@ namespace {
 // Struct_140be2c70_m: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be2c70_m {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    unsigned int unk38;                 // 38
+    long long listHead;                    // 08  src: GUESS (low)
+    void* tailLink;                        // 10  src: GUESS (low)
+    long long currentBlock;                    // 18  src: GUESS (low)
+    long long freeBlocks;                    // 20  src: GUESS (low)
+    long long cursor;                    // 28  src: GUESS (low)
+    long long frontEntry;                    // 30  src: GUESS (low)
+    unsigned int entryCount;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140be2c70_m) == 0x40, "Struct_140be2c70_m layout");
@@ -42,13 +42,13 @@ extern "C" _A0x3d37f7d5__BSResourceAssetLoader* sub_140be2c70(_A0x3d37f7d5__BSRe
     *(void**)self = vtbl_141a08e28;
     Struct_140be2c70_m* m = (Struct_140be2c70_m*)&self->unk20;
     MemoryManager_GetThreadScrapHeap_e3f00(m);
-    m->unk08 = 0;
-    m->unk10 = &m->unk08;
-    m->unk18 = 0;
-    m->unk20 = 0;
-    m->unk28 = 0;
-    m->unk30 = 0;
-    m->unk38 = 0;
+    m->listHead = 0;
+    m->tailLink = &m->listHead;
+    m->currentBlock = 0;
+    m->freeBlocks = 0;
+    m->cursor = 0;
+    m->frontEntry = 0;
+    m->entryCount = 0;
     MemoryManager_AutoScrapBuffer_ctor(&self->unk60, 0x1000, 8);
     self->lastLoadedAsset = 0;
     *(long long*)&self->unk70 = 0;

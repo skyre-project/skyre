@@ -13,7 +13,7 @@ namespace {
 struct Struct_140ac3a40_a1 {
     unsigned char _pad_0[0x20];
     unsigned char reportedType[0xC];           // 20  src: SHAPE (embedded object: address only)
-    int unk2C;                          // 2C
+    int reportedHashMask;                          // 2C  src: GUESS (medium)
     char* typeCache;                        // 30
 };
 static_assert(sizeof(Struct_140ac3a40_a1) == 0x38, "Struct_140ac3a40_a1 layout");
@@ -25,13 +25,13 @@ struct Struct_140ac3a40_cls {
     unsigned char _pad_0[0x10];
     unsigned short classSize;               // 10  src: GUESS (low)
     unsigned char align;                // 12  src: GUESS (low)
-    unsigned char unk13;                // 13
+    unsigned char typeKind;                // 13  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* members;                        // 18  src: GUESS (medium)
     void* parentName;                        // 20  src: GUESS (low)
-    unsigned short unk28;               // 28
-    unsigned char unk2A;                // 2A
-    unsigned char unk2B;                // 2B
+    unsigned short memberCount;               // 28  src: GUESS (medium)
+    unsigned char isVirtual;                // 2A  src: GUESS (medium)
+    unsigned char parentOffset;                // 2B  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140ac3a40_cls) == 0x30, "Struct_140ac3a40_cls layout");
@@ -44,7 +44,7 @@ struct Struct_140ac3a40_dst {
     unsigned short memOff;               // 08  src: GUESS (low)
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* name;                        // 10  src: GUESS (low)
     int flags;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -54,12 +54,12 @@ static_assert(sizeof(Struct_140ac3a40_dst) == 0x20, "Struct_140ac3a40_dst layout
 namespace {
 // Struct_140ac3a40_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac3a40_mem {
-    unsigned short unk00;               // 00
+    unsigned short offset;               // 00  src: GUESS (medium)
     unsigned short unk02;               // 02
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    void* typeName;                        // 08  src: GUESS (medium)
+    void* name;                        // 10  src: GUESS (low)
+    unsigned char memberFlags;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140ac3a40_mem) == 0x20, "Struct_140ac3a40_mem layout");
@@ -100,7 +100,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* calc /* src: 
     void* reg = hkMemoryTracker_getInstance();
     Struct_140ac3a40_cls* cls = (Struct_140ac3a40_cls*)hkMemoryTracker_findTypeDefinition(reg, key + 2);
     if (!cls) {
-        if (hkMapBase_findKey(&calc->reportedType, key) > calc->unk2C) {
+        if (hkMapBase_findKey(&calc->reportedType, key) > calc->reportedHashMask) {
             char streamBuf[0x20];
             char strBuf[0x100];
             hkOstream_hkOstream_FromMemory(streamBuf, strBuf, 0x100u, 1u);
@@ -111,7 +111,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* calc /* src: 
         return nullptr;
     }
 
-    if (!cls->unk13)
+    if (!cls->typeKind)
         return nullptr;
 
     void*** tls = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -138,42 +138,42 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* calc /* src: 
     *(uint16_t*)&layout->isVirtual = 0;
     *(uint8_t*)&layout->hasReferenceInfo = 0;
 
-    if (cls->unk13 == 2) {
+    if (cls->typeKind == 2) {
         *(uint16_t*)&layout->fullScan = 0x101;
         return layout;
     }
 
     int baseOffset = 0;
-    *(uint8_t*)&layout->isVirtual = cls->unk2A != 0;
+    *(uint8_t*)&layout->isVirtual = cls->isVirtual != 0;
 
     do {
         int i = 0;
-        if (cls->unk28 != 0) {
+        if (cls->memberCount != 0) {
             long long off = 0;
             do {
-                Struct_140ac3a40_mem* mem = (Struct_140ac3a40_mem*)((char*)cls->unk18 + off);
-                uint16_t memOff = baseOffset + mem->unk00;
-                long long memType = hkTrackerTypeTreeParser_parseType_b9aa0((char*)mem->unk08, calc->typeCache);
+                Struct_140ac3a40_mem* mem = (Struct_140ac3a40_mem*)((char*)cls->members + off);
+                uint16_t memOff = baseOffset + mem->offset;
+                long long memType = hkTrackerTypeTreeParser_parseType_b9aa0((char*)mem->typeName, calc->typeCache);
                 if (memType) {
                     if (members->size == (members->capacityAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, members, 0x20);
                     Struct_140ac3a40_dst* dst = &((Struct_140ac3a40_dst*)members->data)[(long long)members->size];
                     members->size++;
-                    int flags = (mem->unk18 & 1) ? 1 : 0;
+                    int flags = (mem->memberFlags & 1) ? 1 : 0;
                     dst->memType = memType;
-                    dst->unk10 = mem->unk10;
+                    dst->name = mem->name;
                     dst->memOff = memOff;
                     dst->unk0A = mem->unk02;
                     dst->flags = flags;
                 }
                 ++i;
                 off += 0x20;
-            } while (i < cls->unk28);
+            } while (i < cls->memberCount);
         }
         void* parentName = cls->parentName;
         if (!parentName)
             break;
-        baseOffset += (int8_t)cls->unk2B;
+        baseOffset += (int8_t)cls->parentOffset;
         cls = (Struct_140ac3a40_cls*)hkMemoryTracker_findClassDefinition_c2210(reg, parentName);
     } while (cls);
 

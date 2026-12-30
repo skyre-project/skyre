@@ -889,16 +889,16 @@ namespace {
 // Struct_1403a0210_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0210_node {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* mappedList;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1403a0210_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a0210_listA {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 }
@@ -1392,16 +1392,16 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
             BSCRC32_CRC_8Bytes(&hashA, (unsigned long long)self);
             if (g_BGSRefAlias_ptr_3) {
                 Struct_1403a0210_node* node = &((Struct_1403a0210_node*)(*(void**)&g_BGSRefAlias_ptr_3))[(hashA & (g_BGSRefAlias_int_3 - 1))];  // src: GUESS (medium)
-                if (node->unk10) {
+                if (node->next) {
                     while (*(long long*)node != (long long)self) {
-                        node = (Struct_1403a0210_node*)*(char**)&node->unk10;
+                        node = (Struct_1403a0210_node*)*(char**)&node->next;
                         if ((void*)node == g_BGSRefAlias_pScatterEntry_3)
                             goto L13;
                     }
-                    Struct_1403a0210_listA* listA = (Struct_1403a0210_listA*)node->unk08;  // src: GUESS (low)
+                    Struct_1403a0210_listA* listA = (Struct_1403a0210_listA*)node->mappedList;  // src: GUESS (low)
                     if (listA) {
-                        for (unsigned int i = 0; i < listA->unk10; ++i)
-                            ((void (*)(void* a, void* b, unsigned char c))Actor_SetFactionRank)(actor, ((void**)listA->unk00)[i], 0xFF);
+                        for (unsigned int i = 0; i < listA->count; ++i)
+                            ((void (*)(void* a, void* b, unsigned char c))Actor_SetFactionRank)(actor, ((void**)listA->entries)[i], 0xFF);
                     }
                 }
             }
@@ -1409,16 +1409,16 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
             BSCRC32_CRC_8Bytes(&hashB, (unsigned long long)self);
             if (g_BGSRefAlias_ptr_2) {
                 Struct_1403a0210_node* node = &((Struct_1403a0210_node*)(*(void**)&g_BGSRefAlias_ptr_2))[(hashB & (g_BGSRefAlias_int_2 - 1))];  // src: GUESS (medium)
-                if (node->unk10) {
+                if (node->next) {
                     while (*(long long*)node != (long long)self) {
-                        node = (Struct_1403a0210_node*)*(char**)&node->unk10;
+                        node = (Struct_1403a0210_node*)*(char**)&node->next;
                         if ((void*)node == g_BGSRefAlias_pScatterEntry_2)
                             goto L21;
                     }
-                    Struct_1403a0210_listA* listB = (Struct_1403a0210_listA*)node->unk08;  // src: GUESS (low)
+                    Struct_1403a0210_listA* listB = (Struct_1403a0210_listA*)node->mappedList;  // src: GUESS (low)
                     if (listB) {
-                        for (unsigned int j = 0; j < listB->unk10; ++j)
-                            Actor_RemoveSpell(actor, ((void**)listB->unk00)[j]);
+                        for (unsigned int j = 0; j < listB->count; ++j)
+                            Actor_RemoveSpell(actor, ((void**)listB->entries)[j]);
                     }
                 }
             }
@@ -1427,13 +1427,13 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
         BSCRC32_CRC_8Bytes(&hashC, (unsigned long long)self);
         if (g_BGSRefAlias_ptr_6) {
             Struct_1403a0210_node* node = &((Struct_1403a0210_node*)(*(void**)&g_BGSRefAlias_ptr_6))[(hashC & ((*(unsigned int*)&g_BGSRefAlias_int_6) - 1))];  // src: GUESS (medium)
-            if (node->unk10) {
+            if (node->next) {
                 while (*(long long*)node != (long long)self) {
-                    node = (Struct_1403a0210_node*)*(char**)&node->unk10;
+                    node = (Struct_1403a0210_node*)*(char**)&node->next;
                     if ((void*)node == (*(void**)&g_BGSRefAlias_ptr_5))
                         goto L27;
                 }
-                extraPtr = (long long)node->unk08;
+                extraPtr = (long long)node->mappedList;
             }
         }
     L27:

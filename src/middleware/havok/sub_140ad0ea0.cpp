@@ -17,10 +17,10 @@ namespace {
 // Struct_140ad0ea0_par: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad0ea0_par {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
+    float frequency;                        // 40  src: GUESS (medium)
     float lim;                        // 44  src: GUESS (low)
     unsigned char _pad_48[0x20];
-    int unk68;  // 68
+    int leaderIndex;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad0ea0_par) == 0x6C, "Struct_140ad0ea0_par layout");
 }
@@ -29,15 +29,15 @@ namespace {
 // Struct_140ad0ea0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad0ea0_node {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int leaderIndex;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0xC];
-    int unk78;  // 78
+    int parentIndex;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x9];
-    char unk85;                         // 85
-    char unk86;                         // 86
-    char unk87;                         // 87
+    char isStopResetting;                         // 85  src: GUESS (low)
+    char isSynchronized;                         // 86  src: GUESS (medium)
+    char isInactive;                         // 87  src: GUESS (low)
     unsigned char _pad_88[0x1];
-    char unk89;  // 89
+    char hasLeader;  // 89  src: GUESS (medium)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140ad0ea0_node) == 0x90, "Struct_140ad0ea0_node layout");
@@ -47,9 +47,9 @@ namespace {
 // Struct_140ad0ea0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad0ea0_src {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
+    float frequency;                        // 40  src: GUESS (medium)
     float offset;                        // 44  src: GUESS (low)
-    float unk48;                        // 48
+    float playbackSpeed;                        // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140ad0ea0_src) == 0x50, "Struct_140ad0ea0_src layout");
@@ -78,22 +78,22 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, fl
             continue;
         }
         Struct_140ad0ea0_node* node = (Struct_140ad0ea0_node*)((char*)arr->unk00 + off);
-        if (node->unk87) {
+        if (node->isInactive) {
             outTimes[i] = 0.0f;
             continue;
         }
-        long long p = node->unk78;
+        long long p = node->parentIndex;
         Struct_140ad0ea0_par* par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)arr->unk00)[p];
         if (((char*)par)[0x89])
-            par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[par->unk68];
+            par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[par->leaderIndex];
         Struct_140ad0ea0_src* src;
-        if (node->unk89)
-            src = (Struct_140ad0ea0_src*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[node->unk68];
+        if (node->hasLeader)
+            src = (Struct_140ad0ea0_src*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[node->leaderIndex];
         else
             src = (Struct_140ad0ea0_src*)node;
         float pf;
-        if (!node->unk86 || src->unk40 == 0.0f || (pf = par->unk40) == 0.0f) {
-            if (src->unk48 == 0.0f && node->unk85)
+        if (!node->isSynchronized || src->frequency == 0.0f || (pf = par->frequency) == 0.0f) {
+            if (src->playbackSpeed == 0.0f && node->isStopResetting)
                 outTimes[i] = 0.0f;
             else
                 outTimes[i] = outTimes[p];
@@ -120,7 +120,7 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, fl
             for (long long k = 0; k < 2; ++k)
                 req[k] = hkbBehaviorGraph_getMirroredExternalEventId(graph, req[k]);
         }
-        float invLen = 1.0f / src->unk40;
+        float invLen = 1.0f / src->frequency;
         float syncTime;
         if (hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition((char*)src, req, &syncTime)) {
             outTimes[i] = phase;

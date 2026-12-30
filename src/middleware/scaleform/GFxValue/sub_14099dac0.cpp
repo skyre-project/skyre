@@ -22,7 +22,7 @@ namespace {
 // Struct_14099dac0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099dac0_p {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* cameraNode;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099dac0_p) == 0x120, "Struct_14099dac0_p layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14099dac0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099dac0_DAT_143230778 {
     unsigned char _pad_0[0x638];
-    void* unk638;  // 638
+    void* worldSpace;  // 638  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099dac0_DAT_143230778) == 0x640, "Struct_14099dac0_DAT_143230778 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14099dac0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099dac0_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refCounted[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099dac0_ref) == 0x28, "Struct_14099dac0_ref layout");
 }
@@ -61,10 +61,10 @@ namespace {
 // Struct_14099dac0_player: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099dac0_player {
     unsigned char _pad_0[0x50];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float zRotation;                        // 50  src: GUESS (medium)
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x5D8];
     char* pCell;  // 638  src: GUESS (low)
 };
@@ -177,7 +177,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
     RefGuard camGuard;
     char* camHolder = (char*)&menu->camera;
     TESCamera_GetCameraRoot(camHolder, (void**)&camGuard.p);
-    long long camNode = *(long long*)((Struct_14099dac0_p*)camGuard.p)->unk118;
+    long long camNode = *(long long*)((Struct_14099dac0_p*)camGuard.p)->cameraNode;
 
     Struct_140994c20* cursor = (Struct_140994c20*)g_UIManager_ctor_pMenuCursorState;
     float normY = cursor->unk08 / (float)g_BSGraphics_Renderer_Init_07b70_int_34;
@@ -236,7 +236,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
                     }
 
                     if (MapMenuMarker_GetFrame((char*)entry) == 0x42) {
-                        void* testCell = cell ? cell : ((Struct_14099dac0_DAT_143230778*)g_pPlayer)->unk638;
+                        void* testCell = cell ? cell : ((Struct_14099dac0_DAT_143230778*)g_pPlayer)->worldSpace;
                         if (testCell)
                             ((Struct_14099dac0_a1*)menu)->unk3058F = !TESWorldSpace_GetHideMapMarkers(testCell);
                         else
@@ -340,7 +340,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
                 }
 
                 if (ref) {
-                    volatile long* rc = (volatile long*)((Struct_14099dac0_ref*)ref)->unk20;
+                    volatile long* rc = (volatile long*)((Struct_14099dac0_ref*)ref)->refCounted;
                     if (((_InterlockedExchangeAdd(rc + 2, -1) - 1) & 0x3ff) == 0) {
                         (*(void (**)(volatile long*))(*(uint64_t*)rc + 8))(rc);
                     }
@@ -443,19 +443,19 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
                     dinfo.rot = kDouble_180;
                 } else {
                     Struct_14099dac0_player* player = (Struct_14099dac0_player*)g_pPlayer;
-                    __m128 sc = sincosf_a8050(DAT_141987518 - player->unk50);
+                    __m128 sc = sincosf_a8050(DAT_141987518 - player->zRotation);
                     float scale = kFloat_10000;
                     float pt[3];
-                    pt[0] = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1)) * scale + player->unk54;
-                    pt[1] = _mm_cvtss_f32(sc) * scale + player->unk58;
-                    pt[2] = player->unk5C;
+                    pt[0] = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1)) * scale + player->x;
+                    pt[1] = _mm_cvtss_f32(sc) * scale + player->y;
+                    pt[2] = player->z;
 
                     float sx = 0.0f;
                     float sy = 0.0f;
                     float sz = 0.0f;
                     RefGuard camGuard2;
                     TESCamera_GetCameraRoot(camHolder, (void**)&camGuard2.p);
-                    long long camNode2 = *(long long*)((Struct_14099dac0_p*)camGuard2.p)->unk118;
+                    long long camNode2 = *(long long*)((Struct_14099dac0_p*)camGuard2.p)->cameraNode;
                     NiCamera_WorldPtToScreenPtNoClip(camNode2, pt, &sx, &sy, &sz, eps);
 
                     pt[0] = sx;

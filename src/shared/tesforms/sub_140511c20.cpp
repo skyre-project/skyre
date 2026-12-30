@@ -22,7 +22,7 @@ namespace {
 // Struct_140511c20_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140511c20_unk00 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* worldSpace;  // 08  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140511c20_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140511c20_p {
     unsigned char _pad_0[0x28];
-    Struct_140511c20_sub* unk28;  // 28
+    Struct_140511c20_sub* terrainNode;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511c20_p) == 0x30, "Struct_140511c20_p layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140511c20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511c20_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511c20_entry) == 0x10, "Struct_140511c20_entry layout");
 }
@@ -63,7 +63,7 @@ struct Struct_140511c20_flagPtr;
 namespace {
 // Struct_140511c20_flagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511c20_flagPtr {
-    unsigned char unk00;  // 00
+    unsigned char showWater;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140511c20_flagPtr) == 0x8, "Struct_140511c20_flagPtr layout");
@@ -81,9 +81,9 @@ namespace {
 // Struct_140511c20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140511c20_obj {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_140511c20_obj) == 0x128, "Struct_140511c20_obj layout");
@@ -94,10 +94,10 @@ namespace {
 struct Struct_140511c20_sub {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140511c20_obj* unk10;  // 10
+    Struct_140511c20_obj* multiBoundNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x9];
-    unsigned char unk21;                // 21
-    unsigned char unk22;                // 22
+    unsigned char hasWater;                // 21  src: GUESS (medium)
+    unsigned char isWaterAdded;                // 22  src: GUESS (medium)
     unsigned char _pad_23[0x5];
 };
 static_assert(sizeof(Struct_140511c20_sub) == 0x28, "Struct_140511c20_sub layout");
@@ -107,7 +107,7 @@ namespace {
 // Struct_140511c20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140511c20_table {
     void* entryArr;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
     int lockVal;  // 1C  src: GUESS (low)
 };
@@ -160,29 +160,29 @@ extern "C" void sub_140511c20(Struct_140511c20_table* table /* src: GUESS (low) 
     } while (lockVal != expected);
 
     unsigned int idx = 0;  // src: GUESS (high)
-    if (table->unk08 > 0) {
+    if (table->capacity > 0) {
         do {
             char** entryArr = (char**)table->entryArr;  // src: GUESS (medium)
             Struct_140511c20_entry* entry = (Struct_140511c20_entry*)entryArr[idx];  // src: GUESS (medium)
             if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry) {
-                unsigned int state = (entry->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
+                unsigned int state = (entry->stateFlags & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
                 if ((state & 0xEFFFFFFFu) == 0) {
                     EntryRef ref(((char**)table->entryArr)[idx]);  // src: GUESS (medium)
                     Struct_140511c20_flagPtr* flagPtr = flags->flagPtr;  // src: GUESS (medium)
-                    Struct_140511c20_sub* sub = ((Struct_140511c20_p*)ref.p)->unk28;  // src: GUESS (medium)
+                    Struct_140511c20_sub* sub = ((Struct_140511c20_p*)ref.p)->terrainNode;  // src: GUESS (medium)
                     if (sub) {
-                        Struct_140511c20_obj* obj = sub->unk10;  // src: GUESS (medium)
-                        if (obj && sub->unk22 != flagPtr->unk00 && sub->unk21 != 0) {
-                            for (unsigned int i = 0; i < obj->unk124; ++i) {  // src: GUESS (medium)
-                                NiObject* item = (NiObject*)((void**)obj->unk118)[i];  // src: GUESS (medium)
+                        Struct_140511c20_obj* obj = sub->multiBoundNode;  // src: GUESS (medium)
+                        if (obj && sub->isWaterAdded != flagPtr->showWater && sub->hasWater != 0) {
+                            for (unsigned int i = 0; i < obj->childCount; ++i) {  // src: GUESS (medium)
+                                NiObject* item = (NiObject*)((void**)obj->children)[i];  // src: GUESS (medium)
                                 BSTriShape* res = item->AsTriShape();  // src: GUESS (low)
-                                if (flagPtr->unk00) {
-                                    TESWorldSpace* worldSpace = (TESWorldSpace*)((Struct_140511c20_unk00*)(*(char**)sub->unk00))->unk08;  // src: GUESS (low)
+                                if (flagPtr->showWater) {
+                                    TESWorldSpace* worldSpace = (TESWorldSpace*)((Struct_140511c20_unk00*)(*(char**)sub->unk00))->worldSpace;  // src: GUESS (low)
                                     TESWaterSystem_pInstance->AddLODWater(res, worldSpace, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode, (BSMultiBoundNode*)obj, true);
-                                    sub->unk22 = 1;
+                                    sub->isWaterAdded = 1;
                                 } else {
                                     TESWaterSystem_pInstance->RemoveLODWater(res, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode);
-                                    sub->unk22 = 0;
+                                    sub->isWaterAdded = 0;
                                 }
                             }
                         }
@@ -190,7 +190,7 @@ extern "C" void sub_140511c20(Struct_140511c20_table* table /* src: GUESS (low) 
                 }
             }
             ++idx;
-        } while (idx < table->unk08);
+        } while (idx < table->capacity);
     }
 
     // release the lock and fence before returning

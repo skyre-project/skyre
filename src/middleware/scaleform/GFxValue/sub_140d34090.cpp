@@ -8,8 +8,8 @@ namespace {
 // Struct_140d34090_root2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d34090_root2 {
     unsigned char _pad_0[0x100];
-    void* unk100;                       // 100
-    void* unk108;                       // 108
+    void* projectionMatrix;                       // 100  src: GUESS (medium)
+    void* viewMatrix;                       // 108  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 struct Struct_140d34090_self {
     Struct_140d34090_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x40];
     void* projMat;                        // 78  src: GUESS (low)
     void* viewMat;                        // 80  src: GUESS (low)
@@ -86,7 +86,7 @@ extern "C" float* sub_140d34090(void* character /* src: GUESS (medium) */, float
 
     const void* viewMat = self->viewMat;
     if (!viewMat) {
-        char* parent = (char*)self->unk30;
+        char* parent = (char*)self->parent;
         if (parent) {
             viewMat = GFxCharacter_GetView3D(parent, 1);
         } else {
@@ -94,7 +94,7 @@ extern "C" float* sub_140d34090(void* character /* src: GUESS (medium) */, float
             char* root = (*reinterpret_cast<GetRootFn*>((char*)(self->unk00)->unkA8))(self);
             if (root) {
                 char* root2 = (*reinterpret_cast<GetRootFn*>((char*)(self->unk00)->unkA8))(self);
-                viewMat = ((Struct_140d34090_root2*)root2)->unk108;
+                viewMat = ((Struct_140d34090_root2*)root2)->viewMatrix;
             } else {
                 viewMat = nullptr;
             }
@@ -106,7 +106,7 @@ extern "C" float* sub_140d34090(void* character /* src: GUESS (medium) */, float
 
     const void* projMat = self->projMat;
     if (!projMat) {
-        char* parent = (char*)self->unk30;
+        char* parent = (char*)self->parent;
         if (parent) {
             projMat = GFxCharacter_GetPerspective3D(parent, 1);
         } else {
@@ -114,7 +114,7 @@ extern "C" float* sub_140d34090(void* character /* src: GUESS (medium) */, float
             char* root = (*reinterpret_cast<GetRootFn*>((char*)(self->unk00)->unkA8))(self);
             if (root) {
                 char* root2 = (*reinterpret_cast<GetRootFn*>((char*)(self->unk00)->unkA8))(self);
-                projMat = ((Struct_140d34090_root2*)root2)->unk100;
+                projMat = ((Struct_140d34090_root2*)root2)->projectionMatrix;
             } else {
                 projMat = nullptr;
             }

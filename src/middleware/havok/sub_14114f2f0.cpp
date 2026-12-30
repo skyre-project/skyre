@@ -9,7 +9,7 @@ namespace {
 // Struct_14114f2f0_curFace_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114f2f0_curFace_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_14114f2f0_face_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114f2f0_face_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_14114f2f0_f_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114f2f0_f_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_14114f2f0_face: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114f2f0_face {
     unsigned char _pad_0[0x54];
-    int unk54;  // 54
+    int planeIndex;  // 54  src: GUESS (medium)
 };
 }
 
@@ -49,10 +49,10 @@ static_assert(sizeof(Struct_14114f2f0_DAT_1420bce08) == 0x28, "Struct_14114f2f0_
 namespace {
 // Struct_14114f2f0_curFace: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14114f2f0_curFace {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x44];
-    int unk54;  // 54
+    int planeIndex;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14114f2f0_curFace) == 0x58, "Struct_14114f2f0_curFace layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_14114f2f0_oppFace: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14114f2f0_oppFace {
     unsigned char _pad_0[0x54];
-    int unk54;  // 54
+    int planeIndex;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14114f2f0_oppFace) == 0x58, "Struct_14114f2f0_oppFace layout");
 }
@@ -152,16 +152,16 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
             Edge nextEdge = curCopy;
             if (curFace) {
                 if (curIdx == 2) {
-                    nextEdge = make_edge(curFace->unk00, 0);
+                    nextEdge = make_edge(curFace->next, 0);
                 } else {
                     nextEdge = make_edge(curFace, (9 >> (2 * curIdx)) & 3);
                 }
             }
             Edge nextCopy = nextEdge;
 
-            uint64_t oppRaw = ((uint64_t*)((Struct_14114f2f0_curFace_h*)curFace)->unk28)[curIdx];
+            uint64_t oppRaw = ((uint64_t*)((Struct_14114f2f0_curFace_h*)curFace)->links)[curIdx];
             Struct_14114f2f0_oppFace* oppFace = (Struct_14114f2f0_oppFace*)(oppRaw & ~3ULL);
-            if (!oppFace || curFace->unk54 == oppFace->unk54) {
+            if (!oppFace || curFace->planeIndex == oppFace->planeIndex) {
                 goto next_iter;
             }
 
@@ -188,7 +188,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                     arr.size = ++sz;
 
                     int prevIdx = (0x12 >> (2 * cur.idx)) & 3;
-                    uint64_t link = ((uint64_t*)((Struct_14114f2f0_face_h*)cur.face)->unk28)[prevIdx];
+                    uint64_t link = ((uint64_t*)((Struct_14114f2f0_face_h*)cur.face)->links)[prevIdx];
                     int linkIdx = link & 3;
                     void* linkFace = (void*)(link & ~3ULL);
                     step = make_edge(linkFace, linkIdx);
@@ -199,7 +199,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                         goto build_map;
                 }
 
-                uint64_t startOpp = ((uint64_t*)((Struct_14114f2f0_curFace_h*)curFace)->unk28)[curIdx];
+                uint64_t startOpp = ((uint64_t*)((Struct_14114f2f0_curFace_h*)curFace)->links)[curIdx];
                 step = make_edge((void*)(startOpp & ~3ULL), (9 >> (2 * (int)(startOpp & 3))) & 3);
                 cur = step;
                 if (step.face != nullptr) {
@@ -215,7 +215,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                         }
                         arr.size = ++sz;
 
-                        uint64_t nlink = ((uint64_t*)((Struct_14114f2f0_face_h*)cur.face)->unk28)[cur.idx];
+                        uint64_t nlink = ((uint64_t*)((Struct_14114f2f0_face_h*)cur.face)->links)[cur.idx];
                         int nlinkIdx = nlink & 3;
                         void* nlinkFace = (void*)(nlink & ~3ULL);
                         step = make_edge(nlinkFace, (9 >> (2 * nlinkIdx)) & 3);
@@ -230,7 +230,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                 map.hashMod = -1;
                 hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, &hkContainerHeapAllocator_s_alloc, 0x10);
                 for (int i = 0; i < arr.size; ++i) {
-                    int key = ((Struct_14114f2f0_face*)arr.data[i].face)->unk54;
+                    int key = ((Struct_14114f2f0_face*)arr.data[i].face)->planeIndex;
                     if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, (unsigned long long)(long long)key, 0)) {
                         hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)key, 1);
                     }
@@ -244,10 +244,10 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                     for (; k < arr.size; ++k) {
                         Struct_14114f2f0_f* f = (Struct_14114f2f0_f*)arr.data[k].face;
                         int e = arr.data[k].idx;
-                        if ((((uint64_t*)((Struct_14114f2f0_f_h*)f)->unk28)[e] & ~3ULL) == 0)
+                        if ((((uint64_t*)((Struct_14114f2f0_f_h*)f)->links)[e] & ~3ULL) == 0)
                             break;
                         int ne = (9 >> (2 * e)) & 3;
-                        if ((((uint64_t*)((Struct_14114f2f0_f_h*)f)->unk28)[ne] & ~3ULL) == 0)
+                        if ((((uint64_t*)((Struct_14114f2f0_f_h*)f)->links)[ne] & ~3ULL) == 0)
                             break;
                     }
                     if (k >= arr.size) {
@@ -260,7 +260,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                                 while (pNext) {
                                     void* nf = pNext->face;
                                     if (nf != curFace &&
-                                        nf != (void*)(((uint64_t*)((Struct_14114f2f0_curFace_h*)curFace)->unk28)[curIdx] & ~3ULL)) {
+                                        nf != (void*)(((uint64_t*)((Struct_14114f2f0_curFace_h*)curFace)->links)[curIdx] & ~3ULL)) {
                                         break;
                                     }
                                     pNext = advance_edge(&nextCopy);

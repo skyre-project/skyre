@@ -198,26 +198,26 @@ namespace {
 // Struct_140ef4af0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef4af0_record {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float localRotateMiddle;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    int localRotateLast;                          // 20  src: GUESS (low)
+    int localX;                          // 24  src: GUESS (low)
+    int localY;                          // 28  src: GUESS (low)
+    int localZ;                          // 2C  src: GUESS (low)
+    float localScale;                        // 30  src: GUESS (medium)
+    float worldRotate;                        // 34  src: GUESS (medium)
     unsigned char _pad_38[0xC];
-    float unk44;  // 44
+    float worldRotateMiddle;  // 44  src: GUESS (low)
     unsigned char _pad_48[0xC];
-    int unk54;                          // 54
-    int unk58;                          // 58
-    int unk5C;                          // 5C
-    int unk60;                          // 60
+    int worldRotateLast;                          // 54  src: GUESS (low)
+    int worldX;                          // 58  src: GUESS (low)
+    int worldY;                          // 5C  src: GUESS (low)
+    int worldZ;                          // 60  src: GUESS (low)
     int scale;                          // 64  src: GUESS (medium)
-    short unk68;                        // 68
+    short parentIndex;                        // 68  src: GUESS (medium)
     unsigned char _pad_6A[0x6];
-    void* unk70;                        // 70
-    unsigned char unk78[0x1];           // 78 only its address is used: extent unknown
+    void* boneNode;                        // 70  src: GUESS (medium)
+    unsigned char boneName[0x1];           // 78 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef4af0_record) == 0x80, "Struct_140ef4af0_record layout");
 }
@@ -496,9 +496,9 @@ NiNode* BSFlattenedBoneTree::GetOrCreateBoneNode(int recordIndex /* src: GUESS (
     SKD_FN(140ef4af0);
     if (recordIndex < 0) return (NiNode*)this;
     Struct_140ef4af0_record* record = &((Struct_140ef4af0_record*)this->boneEntries)[(long long)recordIndex];  // src: GUESS (medium)
-    NiNode* existingObj = (NiNode*)record->unk70;  // src: GUESS (medium) (cached bone object, if already created)
+    NiNode* existingObj = (NiNode*)record->boneNode;  // src: GUESS (medium) (cached bone object, if already created)
     if (existingObj || !createIfMissing) return (NiNode*)existingObj;
-    NiNode* parentNode = (NiNode*)this->GetOrCreateBoneNode((int)record->unk68, true);  // src: GUESS (medium)
+    NiNode* parentNode = (NiNode*)this->GetOrCreateBoneNode((int)record->parentIndex, true);  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiNode* memory = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium)
@@ -508,22 +508,22 @@ NiNode* BSFlattenedBoneTree::GetOrCreateBoneNode(int recordIndex /* src: GUESS (
     else
         boneObj = 0;
     parentNode->AttachChild((NiAVObject*)boneObj, true);
-    record->unk70 = boneObj;
+    record->boneNode = boneObj;
     ++this->numPopulatedBones;
-    ((void (*)(char*, char*))NiObjectNET_SetName)((char*)boneObj, (char*)&record->unk78);
+    ((void (*)(char*, char*))NiObjectNET_SetName)((char*)boneObj, (char*)&record->boneName);
     *(__m128*)&boneObj->local.rotate.entry[0][0] = _mm_loadu_ps((const float*)record);  // src: GUESS (confidence: medium) (read off the code: member NiNode)
-    _mm_storeu_ps((float*)&boneObj->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&record->unk10));
-    *(int*)&boneObj->local.rotate.entry[2][2] = record->unk20;
-    *(int*)&boneObj->local.translate.x = record->unk24;
-    *(int*)&boneObj->local.translate.y = record->unk28;
-    *(int*)&boneObj->local.translate.z = record->unk2C;
-    boneObj->local.scale = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(record->unk30), *(const __m128*)kMask_AllA));
-    _mm_storeu_ps((float*)&boneObj->world, _mm_loadu_ps((const float*)&record->unk34));
-    _mm_storeu_ps((float*)&boneObj->world.rotate.entry[1][1], _mm_loadu_ps((const float*)&record->unk44));
-    *(int*)&boneObj->world.rotate.entry[2][2] = record->unk54;
-    *(int*)&boneObj->world.translate.x = record->unk58;
-    *(int*)&boneObj->world.translate.y = record->unk5C;
-    *(int*)&boneObj->world.translate.z = record->unk60;
+    _mm_storeu_ps((float*)&boneObj->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&record->localRotateMiddle));
+    *(int*)&boneObj->local.rotate.entry[2][2] = record->localRotateLast;
+    *(int*)&boneObj->local.translate.x = record->localX;
+    *(int*)&boneObj->local.translate.y = record->localY;
+    *(int*)&boneObj->local.translate.z = record->localZ;
+    boneObj->local.scale = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(record->localScale), *(const __m128*)kMask_AllA));
+    _mm_storeu_ps((float*)&boneObj->world, _mm_loadu_ps((const float*)&record->worldRotate));
+    _mm_storeu_ps((float*)&boneObj->world.rotate.entry[1][1], _mm_loadu_ps((const float*)&record->worldRotateMiddle));
+    *(int*)&boneObj->world.rotate.entry[2][2] = record->worldRotateLast;
+    *(int*)&boneObj->world.translate.x = record->worldX;
+    *(int*)&boneObj->world.translate.y = record->worldY;
+    *(int*)&boneObj->world.translate.z = record->worldZ;
     *(int*)&boneObj->world.scale = record->scale;
     return (NiNode*)boneObj;  // src: GUESS (low)
 }

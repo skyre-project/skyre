@@ -26,7 +26,7 @@ namespace {
 // Struct_1405eec80_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405eec80_rec {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char responses[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405eec80_rec) == 0x20, "Struct_1405eec80_rec layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1405eec80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405eec80_item {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405eec80_item) == 0x20, "Struct_1405eec80_item layout");
 }
@@ -63,8 +63,8 @@ struct PlayerCharacter;
 namespace {
 // Struct_1405eec80_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405eec80_in {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long item;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405eec80_in) == 0x10, "Struct_1405eec80_in layout");
 }
@@ -164,29 +164,29 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
             Struct_1405eec80* rec = l->unk00;  // src: GUESS (medium) owner record at head of list
             if (rec) {
                 if (!rec->unk48) {
-                    Struct_1405eec80_in* in = (Struct_1405eec80_in*)&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->unk18);  // src: GUESS (medium) inner item list
+                    Struct_1405eec80_in* in = (Struct_1405eec80_in*)&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->responses);  // src: GUESS (medium) inner item list
                     if (in) {
                         while (!sub_1405ecf20(in)) {
-                            Struct_1405eec80_item* item = (Struct_1405eec80_item*)in->unk00;  // src: GUESS (medium) inner item (0x40 bytes)
+                            Struct_1405eec80_item* item = (Struct_1405eec80_item*)in->item;  // src: GUESS (medium) inner item (0x40 bytes)
                             if (item) {
-                                BSFixedString_Release(&item->unk18);
+                                BSFixedString_Release(&item->text);
                                 FreeBlockAndNull(item);
                                 operator_delete_sized(item, 0x40);
                             }
-                            long long* nx = (long long*)in->unk08;  // src: GUESS (medium) next inner node
+                            long long* nx = (long long*)in->next;  // src: GUESS (medium) next inner node
                             if (nx) {
-                                in->unk08 = *(long long*)&((SpeechQueueNode*)nx)->next;
-                                in->unk00 = *nx;
+                                in->next = *(long long*)&((SpeechQueueNode*)nx)->next;
+                                in->item = *nx;
                                 *(long long*)&((SpeechQueueNode*)nx)->next = 0;
                                 BSSimpleList_Clear_ece80(nx);
                                 operator_delete_sized(nx, 0x10);
                             } else {
-                                in->unk00 = 0;
+                                in->item = 0;
                             }
                         }
                     }
                 }
-                BSSimpleList_Clear_ece80(&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->unk18));
+                BSSimpleList_Clear_ece80(&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->responses));
                 FreeBlockAndNull(rec);
                 operator_delete_sized(rec, 0x58);
             }

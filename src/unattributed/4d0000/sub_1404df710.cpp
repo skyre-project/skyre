@@ -10,7 +10,7 @@ namespace {
 // Struct_1404df710_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404df710_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404df710_elem) == 0x10, "Struct_1404df710_elem layout");
 }
@@ -19,16 +19,16 @@ namespace {
 // Struct_1404df710_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404df710_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned char location[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int leftVertexX;                 // 38  src: GUESS (low)
+    unsigned int leftVertexY;                 // 3C  src: GUESS (low)
+    unsigned int leftVertexZ;                 // 40  src: GUESS (low)
+    unsigned int rightVertexX;                 // 44  src: GUESS (low)
+    unsigned int rightVertexY;                 // 48  src: GUESS (low)
+    unsigned int rightVertexZ;                 // 4C  src: GUESS (low)
+    unsigned int edgeDirX;                 // 50  src: GUESS (low)
+    unsigned int edgeDirY;                 // 54  src: GUESS (low)
+    unsigned int edgeDirZ;                 // 58  src: GUESS (low)
     unsigned char coverHeight;                // 5C  src: GUESS (medium)
     unsigned char standCover;                // 5D  src: GUESS (medium)
     unsigned char higherThanCrouch;                // 5E  src: GUESS (medium)
@@ -63,17 +63,17 @@ extern "C" bool sub_1404df710(clib::BSScrapArray<void>* scrapArray /* src: GUESS
     if (ok) {
         PathingCoverLocation* elem = &((PathingCoverLocation*)scrapArray->data)[index64];  // src: GUESS (medium)
         // copy the embedded sub-object first, then install the element vtable
-        BSPathingLocation_ctor_b6600(((Struct_1404df710_elem*)elem)->unk08, &src->unk08);
+        BSPathingLocation_ctor_b6600(((Struct_1404df710_elem*)elem)->location, &src->location);
         *(void**)elem = PathingCoverLocation_vftable;
-        *(unsigned int*)&elem->leftVertex.x = src->unk38;
-        *(unsigned int*)&elem->leftVertex.y = src->unk3C;
-        *(unsigned int*)&elem->leftVertex.z = src->unk40;
-        *(unsigned int*)&elem->rightVertex.x = src->unk44;
-        *(unsigned int*)&elem->rightVertex.y = src->unk48;
-        *(unsigned int*)&elem->rightVertex.z = src->unk4C;
-        *(unsigned int*)&elem->edgeDirection.x = src->unk50;
-        *(unsigned int*)&elem->edgeDirection.y = src->unk54;
-        *(unsigned int*)&elem->edgeDirection.z = src->unk58;
+        *(unsigned int*)&elem->leftVertex.x = src->leftVertexX;
+        *(unsigned int*)&elem->leftVertex.y = src->leftVertexY;
+        *(unsigned int*)&elem->leftVertex.z = src->leftVertexZ;
+        *(unsigned int*)&elem->rightVertex.x = src->rightVertexX;
+        *(unsigned int*)&elem->rightVertex.y = src->rightVertexY;
+        *(unsigned int*)&elem->rightVertex.z = src->rightVertexZ;
+        *(unsigned int*)&elem->edgeDirection.x = src->edgeDirX;
+        *(unsigned int*)&elem->edgeDirection.y = src->edgeDirY;
+        *(unsigned int*)&elem->edgeDirection.z = src->edgeDirZ;
         elem->coverHeight = src->coverHeight;
         elem->standCover = src->standCover;
         elem->higherThanCrouch = src->higherThanCrouch;

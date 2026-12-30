@@ -7,8 +7,8 @@ namespace {
 // Struct_1409ca290_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ca290_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* item;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca290_entry) == 0x18, "Struct_1409ca290_entry layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_1409ca290_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca290_buffer {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* item;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca290_buffer) == 0x18, "Struct_1409ca290_buffer layout");
 }
@@ -27,9 +27,9 @@ namespace {
 // Struct_1409ca290_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ca290_container {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int goodIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* buffer;  // 20  src: GUESS (low)
 };
@@ -45,14 +45,14 @@ extern "C" long long sub_1409ca290(Struct_1409ca290_container* container /* src:
     Struct_1409ca290_entry* entry = (Struct_1409ca290_entry*)container->buffer;  // src: GUESS (medium) array base at +0x20
     long long ret;  // src: GUESS (low)
     if (entry) {
-        int count = container->unk04;  // src: GUESS (medium) element count at +4
+        int count = container->capacity;  // src: GUESS (medium) element count at +4
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
-                    ret = releaseFn(entry, &entry->unk08);
-                    volatile int* ctrlBlock = *(volatile int**)&entry->unk08;  // src: GUESS (medium) refcount block
-                    entry->unk10 = 0;
+                if (entry->next) {
+                    ret = releaseFn(entry, &entry->item);
+                    volatile int* ctrlBlock = *(volatile int**)&entry->item;  // src: GUESS (medium) refcount block
+                    entry->next = 0;
                     if (ctrlBlock) {
                         // refcount drop; last reference frees the block
                         ret = (unsigned)_InterlockedExchangeAdd((volatile long*)ctrlBlock, -1);
@@ -64,22 +64,22 @@ extern "C" long long sub_1409ca290(Struct_1409ca290_container* container /* src:
                 }
                 ++entry;
             } while (count);
-            count = container->unk04;
+            count = container->capacity;
         }
         if (freeBuffer) {
             Struct_1409ca290_buffer* buffer = (Struct_1409ca290_buffer*)container->buffer;  // src: GUESS (medium) array to free
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
-            container->unk04 = 0;
+            container->capacity = 0;
             count = 0;
             container->buffer = 0;
         }
-        container->unk08 = count;
-        container->unk0C = count;
+        container->freeCount = count;
+        container->goodIndex = count;
     } else {
-        *(long long*)&container->unk04 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1409ca290_container)
-        container->unk0C = 0;
+        *(long long*)&container->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1409ca290_container)
+        container->goodIndex = 0;
     }
     return ret;  // src: GUESS (low)
 }

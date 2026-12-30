@@ -8,16 +8,16 @@ struct Struct_1413a8fc0_a1 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
-    void* unk120;  // 120
+    void* observable;  // 120  src: GUESS (medium)
     unsigned char _pad_128[0x18];
     void* unk140;  // 140
     unsigned char _pad_148[0x50];
-    void* unk198;                       // 198
-    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
-    void* unk1A8;                       // 1A8
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    void* callback;                       // 198  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* result;                       // 1A8  src: GUESS (low)
+    unsigned char resultDeleter[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a8fc0_a1) == 0x1B8, "Struct_1413a8fc0_a1 layout");
 }
@@ -30,18 +30,18 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_1413a8fc0(Struct_1413a8fc0_a1* self, char flags) {
     self->unk00 = bnet_Legal_AcceptDocumentRequest_vftable;
-    self->unk18 = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
-    self->unk120 = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;
+    self->jobCollectionVtable = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
+    self->observable = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
-    bnet_Subscription_Detach((char*)&self->unk120);
-    void (*f1)(void*) = *(void (**)(void*))(&self->unk1B0);
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*f1)(void*) = *(void (**)(void*))(&self->resultDeleter);
     if (f1)
-        f1(self->unk1A8);
-    self->unk1A8 = nullptr;
-    void (*f0)(void*) = *(void (**)(void*))(&self->unk1A0);
+        f1(self->result);
+    self->result = nullptr;
+    void (*f0)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (f0)
-        f0(self->unk198);
-    self->unk198 = nullptr;
+        f0(self->callback);
+    self->callback = nullptr;
     bnet_TokenUpgradeTask_dtor_a86b0((char*)self);
     if ((flags & 1) != 0)
         ((void (*)(char*, int))operator_delete_sized)((char*)self, 0x1d0);

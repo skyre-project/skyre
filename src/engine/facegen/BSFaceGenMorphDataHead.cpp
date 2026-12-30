@@ -28,9 +28,9 @@ namespace {
 // Struct_140437ed0_morphSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140437ed0_morphSrc {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int diffMorphCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
-    unsigned int unk28;  // 28
+    unsigned int statMorphCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140437ed0_morphSrc) == 0x2C, "Struct_140437ed0_morphSrc layout");
 }
@@ -39,8 +39,8 @@ namespace {
 // Struct_140437ed0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140437ed0_entry {
     unsigned char _pad_0[0x28];
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int statStoreFlag;                          // 28  src: GUESS (low)
+    int diffStoreFlag;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140437ed0_entry) == 0x30, "Struct_140437ed0_entry layout");
 }
@@ -58,10 +58,10 @@ static_assert(sizeof(Struct_140437ed0_self) == 0x58, "Struct_140437ed0_self layo
 namespace {
 // Struct_140437ed0_smallArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140437ed0_smallArr {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140437ed0_smallArr) == 0x18, "Struct_140437ed0_smallArr layout");
 }
@@ -168,8 +168,8 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
     *(char**)&this->tri = morphSrc;
     self->unk00 = BSFaceGenMorphDataHead_vftable;
     Struct_140437ed0_smallArr* smallArr = (Struct_140437ed0_smallArr*)&self->dynamicMorphs;  // src: GUESS (medium) unmatched-index list
-    smallArr->unk00 = 0x80000000u;
-    BSTArrayBase_ctor((char*)&smallArr->unk10);
+    smallArr->capacityFlags = 0x80000000u;
+    BSTArrayBase_ctor((char*)&smallArr->count);
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) restored at end
     core1_tlsAllocTag = 0x54;
     this->morphMapping = -1;
@@ -182,13 +182,13 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
     *(long long*)((Struct_140437ed0_self_2*)self)->unk42 = -1;
     this->unk4A = 0xff;
 
-    unsigned count1 = ((Struct_140437ed0_morphSrc*)morphSrc)->unk10;  // src: GUESS (medium) pass 1 entry count
+    unsigned count1 = ((Struct_140437ed0_morphSrc*)morphSrc)->diffMorphCount;  // src: GUESS (medium) pass 1 entry count
     if (count1 > 0xb0) count1 = 0xb0;
     for (unsigned i = 0; i < count1; ++i) {
         char nameBuf[16];  // src: GUESS (low) temp string
         CompactingStore_Accessor_ctor_e4800(nameBuf);
         Struct_140437ed0_entry* entry = (Struct_140437ed0_entry*)FffTriFileDataS_GetDiffMorph((Struct_140437ed0*)morphSrc, nameBuf, i);  // src: GUESS (medium)
-        int storeFlag = entry->unk2C;  // src: GUESS (low) nonzero = slot is wanted
+        int storeFlag = entry->diffStoreFlag;  // src: GUESS (low) nonzero = slot is wanted
         if (!Scan((char*)self, (char*)entry, storeFlag, i)) {
             if (storeFlag)
                 PushByte((char*)smallArr, i);
@@ -196,18 +196,18 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
         CompactingStore_Accessor_dtor((void**)nameBuf);
     }
 
-    unsigned count2 = ((Struct_140437ed0_morphSrc*)morphSrc)->unk28;  // src: GUESS (medium) pass 2 entry count
+    unsigned count2 = ((Struct_140437ed0_morphSrc*)morphSrc)->statMorphCount;  // src: GUESS (medium) pass 2 entry count
     if (count2 > 0x4f) count2 = 0x4f;
     for (unsigned i = 0; i < count2; ++i) {
         char nameBuf[16];  // src: GUESS (low) temp string
         CompactingStore_Accessor_ctor_e4800(nameBuf);
         Struct_140437ed0_entry* entry = (Struct_140437ed0_entry*)FffTriFileDataS_GetStatMorph((Struct_140437ed0*)morphSrc, nameBuf, i);  // src: GUESS (medium)
-        int storeFlag = entry->unk28;  // src: GUESS (low) nonzero = slot is wanted
+        int storeFlag = entry->statStoreFlag;  // src: GUESS (low) nonzero = slot is wanted
         unsigned char slotByte = i - 0x50;  // src: GUESS (medium) index offset by 0x50
         if (!Scan((char*)self, (char*)entry, storeFlag, slotByte)) {
             if (storeFlag) {
                 if ((int)this->dynamicMorphs.size != 0) {
-                    Opaque_140437ed0_data* data = (Opaque_140437ed0_data*)(((int)smallArr->unk00 >= 0) ? smallArr->unk08 : (char*)&smallArr->unk08);  // src: GUESS (medium)
+                    Opaque_140437ed0_data* data = (Opaque_140437ed0_data*)(((int)smallArr->capacityFlags >= 0) ? smallArr->entries : (char*)&smallArr->entries);  // src: GUESS (medium)
                     if (data) {
                         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)smallArr);
                         this->dynamicMorphs.size = 0;

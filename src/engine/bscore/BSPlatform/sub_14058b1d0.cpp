@@ -12,8 +12,8 @@ namespace {
 // Struct_14058b1d0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058b1d0_self_2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x38];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0xC0];          // D0  src: SHAPE (embedded object: address only)
+    unsigned char version[0x38];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPlatform__BSUserContent)
+    unsigned char contentId[0xC0];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPlatform__BSUserContent)
     unsigned char unk190[0x10];         // 190  src: SHAPE (embedded object: address only)
     unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
 };
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14058b1d0_self_2) == 0x1A8, "Struct_14058b1d0_self_2
 namespace {
 // Struct_14058b1d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058b1d0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char tagStrings[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_14058b1d0_data_el) == 0x20, "Struct_14058b1d0_data_el layout");
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14058b1d0_data_el) == 0x20, "Struct_14058b1d0_data_e
 namespace {
 // Struct_14058b1d0_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058b1d0_data_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char platformEntry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14058b1d0_data_el_2) == 0x28, "Struct_14058b1d0_data_el_2 layout");
@@ -229,7 +229,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     sub_1415bd8c0((char*)out, self->unk10C);
 
     char buf_100[24];  // src: GUESS (low)
-    Rec_ctor_e7ac0((Rec*)buf_100, (const Rec*)((Struct_14058b1d0_self_2*)self)->unk98);
+    Rec_ctor_e7ac0((Rec*)buf_100, (const Rec*)((Struct_14058b1d0_self_2*)self)->version);
     MarketplaceContent_SetFileRecord((char*)out, buf_100);
 
     sub_1415bd8b0((char*)out, self->unk10F);
@@ -241,7 +241,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     sub_14125d8d0((char*)self, &arr_m80);
 
     for (uint32_t i = 0; i < arr_m80.size; ++i) {  // src: GUESS (low)
-        PairStr* item = (PairStr*)((Struct_14058b1d0_data_el*)arr_m80.data)[(uint64_t)i].unk00;  // src: GUESS (low)
+        PairStr* item = (PairStr*)((Struct_14058b1d0_data_el*)arr_m80.data)[(uint64_t)i].tagStrings;  // src: GUESS (low)
         const char* pairSecond = item->s2.data ? item->s2.data : empty_s;  // src: GUESS (low)
         AddUniqueStringToVector(out, pairSecond);
         const char* pairFirst = item->s1.data ? item->s1.data : empty_s;  // src: GUESS (low)
@@ -260,7 +260,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         sub_1415bd950((char*)out, *(uint32_t*)&self->unk298);
     }
 
-    Rec* fileRecord = (Rec*)((Struct_14058b1d0_self_2*)self)->unkD0;  // src: GUESS (medium)
+    Rec* fileRecord = (Rec*)((Struct_14058b1d0_self_2*)self)->contentId;  // src: GUESS (medium)
     Rec base_rec;  // src: GUESS (medium)
     base_rec.f0 = fileRecord->f0;
     base_rec.f4 = fileRecord->f4;
@@ -347,7 +347,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
             char buf_130[24];  // src: GUESS (low)
             GetInstalledContentVersion(g_Main_Init_ptr, (int*)buf_130, &tmp2);
             char buf_118[24];  // src: GUESS (low)
-            Rec_ctor_e7ac0((Rec*)buf_118, (const Rec*)((Struct_14058b1d0_self_2*)self)->unk98);
+            Rec_ctor_e7ac0((Rec*)buf_118, (const Rec*)((Struct_14058b1d0_self_2*)self)->version);
             bool eq = IsVersionNewer(buf_118, buf_130);  // src: GUESS (low)
             sub_1415bd870((char*)out, eq ? 1 : 0);
             FreeBlockAndNull_Member08(buf_118);
@@ -364,7 +364,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
 
         Rec* cur = arr1.size ? (Rec*)arr1.data : nullptr;  // src: GUESS (low)
         while (true) {
-            Rec* end = arr1.size ? (Rec*)((Struct_14058b1d0_data_el_2*)arr1.data)[(uint64_t)arr1.size].unk00 : nullptr;  // src: GUESS (low)
+            Rec* end = arr1.size ? (Rec*)((Struct_14058b1d0_data_el_2*)arr1.data)[(uint64_t)arr1.size].platformEntry : nullptr;  // src: GUESS (low)
             if (cur == end) break;
             Rec tmp;  // src: GUESS (low)
             tmp.f0 = cur->f0;

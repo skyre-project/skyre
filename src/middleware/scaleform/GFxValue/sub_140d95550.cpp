@@ -8,7 +8,7 @@ namespace {
 // Struct_140d95550_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95550_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95550_v15) == 0x14, "Struct_140d95550_v15 layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140d95550_v15) == 0x14, "Struct_140d95550_v15 layout
 namespace {
 // Struct_140d95550_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95550_v6 {
-    char unk00;  // 00
+    char valueType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95550_v6) == 0xC, "Struct_140d95550_v6 layout");
 }
@@ -40,12 +40,12 @@ namespace {
 struct Struct_140d95550_v4 {
     unsigned char _pad_0[0x10];
     void* stackPosition;                        // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long stackPageStart;           // 18  src: GUESS (medium)
+    unsigned long long stackPageEnd;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38
+    int stackPageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xB4];
-    Struct_140d95550_v4_unkF0* unkF0;  // F0
+    Struct_140d95550_v4_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95550_v4) == 0xF8, "Struct_140d95550_v4 layout");
 }
@@ -65,42 +65,42 @@ extern "C" char* sub_140d95550(GFxEditTextCharacter* self) {
     int count = 1;
     char buffer[56];
     Struct_140d95550_v6* unk10;
-    if (environment->unkF0->unk558 == 1) {
+    if (environment->globalContext->unk558 == 1) {
         int unk1B0 = self->unk1B0;
         if (unk1B0 != -1) {
             *(unsigned long long*)&environment->stackPosition += 0x20;
             unk10 = (Struct_140d95550_v6*)environment->stackPosition;
-            if ((unsigned long long)unk10 >= environment->unk20) {
+            if ((unsigned long long)unk10 >= environment->stackPageEnd) {
                 GASPagedStack_GASValue_32_PushPage((long long*)&environment->stackPosition);
                 unk10 = (Struct_140d95550_v6*)environment->stackPosition;
             }
-            unk10->unk00 = 4;
+            unk10->valueType = 4;
             count = 2;
-            unk10->unk08 = unk1B0;
+            unk10->intValue = unk1B0;
         }
     }
     GFxTaggedValueSlot* value = GASValue_ctor_0bc90(buffer, (char*)self);
     *(unsigned long long*)&environment->stackPosition += 0x20;
     char* valueSlot = (char*)value;
     unsigned long long stackPosition = (unsigned long long)environment->stackPosition;
-    if (stackPosition >= environment->unk20) {
+    if (stackPosition >= environment->stackPageEnd) {
         GASPagedStack_GASValue_32_PushPage((long long*)&environment->stackPosition);
         stackPosition = (unsigned long long)environment->stackPosition;
     }
     GASValue_ctor_0b700((char*)stackPosition, valueSlot);
     GASValue_dtor(buffer);
-    int firstArgBottomIndex = (int)((long long)((unsigned long long)environment->stackPosition - environment->unk18) >> 5) - 0x20 + (environment->unk38 << 5);
-    Struct_140d95550_v15* constStringNode = (Struct_140d95550_v15*)GASStringManager_CreateConstStringNode(environment->unkF0->unk4F8, "onChanged", 9, 0);
-    ++constStringNode->unk10;
+    int firstArgBottomIndex = (int)((long long)((unsigned long long)environment->stackPosition - environment->stackPageStart) >> 5) - 0x20 + (environment->stackPageCount << 5);
+    Struct_140d95550_v15* constStringNode = (Struct_140d95550_v15*)GASStringManager_CreateConstStringNode(environment->globalContext->unk4F8, "onChanged", 9, 0);
+    ++constStringNode->refCount;
     GASAsBroadcaster_BroadcastMessage((char*)environment, (char*)&self->unk98, (unsigned long long**)&constStringNode, count, firstArgBottomIndex);
-    if ((constStringNode->unk10)-- == 1)
+    if ((constStringNode->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     char* result;
     do {
         GASValue_dtor((char*)environment->stackPosition);
         *(unsigned long long*)&environment->stackPosition -= 0x20;
         result = (char*)environment->stackPosition;
-        if ((unsigned long long)result < environment->unk18)
+        if ((unsigned long long)result < environment->stackPageStart)
             GASPagedStack_GASValue_32_PopPage((long long*)&environment->stackPosition);
         --count;
     } while (count);

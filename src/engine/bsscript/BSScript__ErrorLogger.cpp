@@ -140,7 +140,7 @@ namespace {
 // Struct_14149a790_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149a790_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a790_entry) == 0x18, "Struct_14149a790_entry layout");
 }
@@ -155,22 +155,22 @@ static_assert(sizeof(Struct_14149a790_unk00) == 0x18, "Struct_14149a790_unk00 la
 namespace {
 // Struct_14149a790_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149a790_guard {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a790_guard) == 0x8, "Struct_14149a790_guard layout");
 }
 namespace {
 // Struct_14149a790_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149a790_self {
-    Struct_14149a790_unk00* unk00;  // 00
+    Struct_14149a790_unk00* sinks;  // 00  src: GUESS (low) (field of BSScript__ErrorLogger)
     unsigned char _pad_8[0x58];
-    unsigned long unk60;  // 60
+    unsigned long lock;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x10];
     int count;                          // 74  src: GUESS (low)
     void* unk78;                        // 78
     unsigned char _pad_80[0x10];
-    Struct_14149a790_entry* unk90;  // 90
+    Struct_14149a790_entry* entries;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a790_self) == 0x98, "Struct_14149a790_self layout");
 }
@@ -340,26 +340,26 @@ unsigned int BSScript__ErrorLogger::Reset() {
     SKD_FN(14149a790);
     Struct_14149a790_self* self /* src: GUESS (medium) */ = (Struct_14149a790_self*)this;
     Struct_14149a790_guard* guard;  // src: GUESS (high) passed as out-param to the lock ctor
-    BSAutoLock_BSSpinLock_ctor(&guard, &self->unk60);
-    Struct_14149a790_entry* entry = self->unk90;  // src: GUESS (medium) entry array base
+    BSAutoLock_BSSpinLock_ctor(&guard, &self->lock);
+    Struct_14149a790_entry* entry = self->entries;  // src: GUESS (medium) entry array base
     unsigned int ret;  // src: GUESS (medium) vfunc return value, later reused for lock release
     if (entry) {
         int count = self->count;  // src: GUESS (medium) entry count
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
+                if (entry->next) {
                     EmptyFunction_9b760(entry, ((Struct_14149a790_entry_2*)entry)->unk04);
-                    entry->unk10 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);
-            entry = self->unk90;
+            entry = self->entries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        self->unk90 = 0;
+        self->entries = 0;
     }
     self->count = 0;
     self->unk78 = 0;
@@ -369,13 +369,13 @@ unsigned int BSScript__ErrorLogger::Reset() {
         // recursive lock: only the owning thread decrements/releases it
         _mm_lfence();
         ret = GetCurrentThreadId();
-        if (recursiveLock->unk00 == ret) {
-            if (recursiveLock->unk04 == 1) {
-                recursiveLock->unk00 = 0;
+        if (recursiveLock->ownerThread == ret) {
+            if (recursiveLock->lockCount == 1) {
+                recursiveLock->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&recursiveLock->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&recursiveLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&recursiveLock->unk04);
+                _InterlockedDecrement((volatile long*)&recursiveLock->lockCount);
             }
         }
     }

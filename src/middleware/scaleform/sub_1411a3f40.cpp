@@ -7,7 +7,7 @@ namespace {
 // Struct_1411a3f40_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a3f40_c {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a3f40_c) == 0x10, "Struct_1411a3f40_c layout");
 }
@@ -17,10 +17,10 @@ namespace {
 struct Struct_1411a3f40_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* prev;                        // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char unk28;  // 28
+    char ownsRows;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
     void* ownedRows;  // 30  src: GUESS (low)
 };
@@ -37,19 +37,19 @@ extern "C" void* sub_1411a3f40(Struct_1411a3f40_a1* self /* src: GUESS (medium) 
     Struct_1411a3f40_a1* a1 = self;
     char* ownedRows = (char*)a1->ownedRows;
     a1->unk00 = DAT_141ab9528;
-    if (ownedRows && a1->unk28) {
+    if (ownedRows && a1->ownsRows) {
         void* mgr = GMemory_pGlobalHeap;
         (*(MgrFn*)(*(char**)mgr + 0x60))(mgr, *(void**)ownedRows);
         mgr = GMemory_pGlobalHeap;
         (*(MgrFn*)(*(char**)mgr + 0x60))(mgr, ownedRows);
     }
-    if (a1->unk18) {
-        Struct_1411a3f40_c* c = (Struct_1411a3f40_c*)a1->unk10;
-        c->unk08 = a1->unk18;
-        char* d = (char*)a1->unk18;
-        *(void**)d = a1->unk10;
-        a1->unk10 = 0;
-        a1->unk18 = 0;
+    if (a1->next) {
+        Struct_1411a3f40_c* c = (Struct_1411a3f40_c*)a1->prev;
+        c->next = a1->next;
+        char* d = (char*)a1->next;
+        *(void**)d = a1->prev;
+        a1->prev = 0;
+        a1->next = 0;
     }
     a1->unk00 = GRenderTarget_vftable;
     if ((flags & 1) != 0) {

@@ -5,7 +5,7 @@ namespace {
 // Struct_140c71320_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c71320_unk00_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char mappedIndices[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ struct Struct_140c71320_unk00_el_2 {
 namespace {
 // Struct_140c71320_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c71320_unk00_el {
-    int unk00;                          // 00
+    int mappedIndex;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -27,8 +27,8 @@ struct Struct_140c71320_unk00_el {
 namespace {
 // Struct_140c71320_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c71320_dst {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long keyLow;           // 00  src: GUESS (medium)
+    unsigned long long keyHigh;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c71320_dst) == 0x10, "Struct_140c71320_dst layout");
 }
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_140c71320_dst) == 0x10, "Struct_140c71320_dst layout
 namespace {
 // Struct_140c71320_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c71320_key {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long keyLow;           // 00  src: GUESS (medium)
+    unsigned long long keyHigh;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c71320_key) == 0x10, "Struct_140c71320_key layout");
 }
@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_140c71320_key) == 0x10, "Struct_140c71320_key layout
 namespace {
 // Struct_140c71320_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c71320_s {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     int hashMask;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c71320_s) == 0x10, "Struct_140c71320_s layout");
@@ -57,15 +57,15 @@ struct Opaque_140c71320_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" int sub_140c71320(Struct_140c71320_s* self, Opaque_140c71320_a2* alloc, Struct_140c71320_key* key, int val) {
     Struct_140c71320_s* s = self;
     int unk0C = s->hashMask;
-    if ((int)((s->unk08 & 0x7fffffffu) * 2) > unk0C)
+    if ((int)((s->count & 0x7fffffffu) * 2) > unk0C)
         hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(self, alloc, 2 * unk0C + 2);
     int result = 1;
     int hashMask = s->hashMask;
-    char* unk00 = (char*)s->unk00;
-    unsigned int slotIndex = (unsigned int)hashMask & (0x9E3779B1u * (unsigned int)(key->unk00 >> 4));
+    char* unk00 = (char*)s->entries;
+    unsigned int slotIndex = (unsigned int)hashMask & (0x9E3779B1u * (unsigned int)(key->keyLow >> 4));
     unsigned long long* slot = (unsigned long long*)&((Struct_140c71320_unk00_el_2*)unk00)[(unsigned long long)slotIndex];
     if (slot[0] != 0xFFFFFFFFFFFFFFFFull) {
-        while (slot[0] != key->unk00 || slot[1] != key->unk08) {
+        while (slot[0] != key->keyLow || slot[1] != key->keyHigh) {
             slotIndex = (unsigned int)hashMask & (slotIndex + 1);
             slot = (unsigned long long*)&((Struct_140c71320_unk00_el_2*)unk00)[(unsigned long long)slotIndex];
             if (slot[0] == 0xFFFFFFFFFFFFFFFFull)
@@ -74,11 +74,11 @@ extern "C" int sub_140c71320(Struct_140c71320_s* self, Opaque_140c71320_a2* allo
         result = 0;
     }
 LABEL_9:
-    *(int*)&s->unk08 += result;
+    *(int*)&s->count += result;
     unsigned long long wordIndex = 3ull * slotIndex;
-    Struct_140c71320_dst* dst = (Struct_140c71320_dst*)(&((unsigned long long*)s->unk00)[wordIndex]);
-    dst->unk00 = key->unk00;
-    dst->unk08 = key->unk08;
-    ((Struct_140c71320_unk00_el*)((Struct_140c71320_unk00_h*)s->unk00)->unk10)[wordIndex].unk00 = val;
+    Struct_140c71320_dst* dst = (Struct_140c71320_dst*)(&((unsigned long long*)s->entries)[wordIndex]);
+    dst->keyLow = key->keyLow;
+    dst->keyHigh = key->keyHigh;
+    ((Struct_140c71320_unk00_el*)((Struct_140c71320_unk00_h*)s->entries)->mappedIndices)[wordIndex].mappedIndex = val;
     return result;
 }

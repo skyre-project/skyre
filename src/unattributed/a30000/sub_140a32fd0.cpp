@@ -8,7 +8,7 @@ namespace {
 // Struct_140a32fd0_140a32fd0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a32fd0_140a32fd0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140a32fd0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a32fd0_a0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct SkyrimVM;
@@ -25,14 +25,14 @@ namespace {
 // Struct_140a32fd0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a32fd0_functor {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     int castFlags;                          // 0C  src: GUESS (low)
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    void* spell;                        // 10  src: GUESS (low)
+    unsigned int sourceHandle;                 // 18  src: GUESS (low)
+    unsigned int targetHandle;                 // 1C  src: GUESS (low)
+    unsigned int casterHandle;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* owner;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a32fd0_functor) == 0x30, "Struct_140a32fd0_functor layout");
 }
@@ -62,7 +62,7 @@ extern "C" bool sub_140a32fd0(char* owner /* src: GUESS (low) */,
     struct Rel {
         char* p;  // src: GUESS (medium)
         ~Rel() {
-            if (p && _InterlockedExchangeAdd((volatile long*)&((Struct_140a32fd0_140a32fd0*)p)->unk08[0], 0xFFFFFFFF) == 1)
+            if (p && _InterlockedExchangeAdd((volatile long*)&((Struct_140a32fd0_140a32fd0*)p)->refCount[0], 0xFFFFFFFF) == 1)
                 ((PolymorphicObject*)p)->DeletingDtor(1);
         }
     } guard;
@@ -75,22 +75,22 @@ extern "C" bool sub_140a32fd0(char* owner /* src: GUESS (low) */,
         unsigned* valA = Actor_GetActorHandle((Actor*)srcB, &tmpA);  // src: GUESS (low)
         unsigned* valC = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)srcC, &tmpC);  // src: GUESS (low)
         unsigned* valB = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)srcA, &tmpB);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->castFlags = castFlags;
         functor->unk00 = SkyrimScript_CastFunctor_vftable;
-        functor->unk10 = target;
-        functor->unk18 = *valB;
-        functor->unk1C = *valC;
-        functor->unk20 = *valA;
-        functor->unk28 = owner;
+        functor->spell = target;
+        functor->sourceHandle = *valB;
+        functor->targetHandle = *valC;
+        functor->casterHandle = *valA;
+        functor->owner = owner;
         if (owner)
-            _InterlockedIncrement((volatile long*)&((Struct_140a32fd0_a0*)owner)->unk08[0]);  // owner is held by the functor
+            _InterlockedIncrement((volatile long*)&((Struct_140a32fd0_a0*)owner)->refCount[0]);  // owner is held by the functor
     } else {
         functor = 0;
     }
     guard.p = (char*)functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);  // extra ref for the call
+        _InterlockedIncrement((volatile long*)&functor->refCount);  // extra ref for the call
     bool result = SkyrimVM_QueueRenderSafeCall(GameVM_pInstance, &guard.p);  // src: GUESS (medium)
     return result;
 }

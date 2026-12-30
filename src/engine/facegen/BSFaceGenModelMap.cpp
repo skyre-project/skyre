@@ -14,9 +14,9 @@ struct Struct_140436700_next;
 namespace {
 // Struct_140436700_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140436700_next {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    Struct_140436700_next* unk10;       // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* mappedRef;                        // 08  src: GUESS (low)
+    Struct_140436700_next* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140436700_next) == 0x18, "Struct_140436700_next layout");
 }
@@ -173,42 +173,42 @@ bool BSFaceGenModelMap::Erase(unsigned long long* key /* src: GUESS (high) */) {
     if (buckets) {
         size_t idx = (size_t)(unsigned)((int)this->map.capacity - 1) & (size_t)hash;  // src: GUESS (medium)
         Struct_140436700_next* node = (Struct_140436700_next*)(buckets + idx * 0x18);  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             Struct_140436700_next* prev = nullptr;  // src: GUESS (medium)
             bool keyFound = false;  // src: GUESS (medium)
             for (;;) {
-                if (node->unk00 == *key) {
+                if (node->key == *key) {
                     keyFound = true;
                     break;
                 }
                 prev = node;
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)this->map.sentinel) break;  // stop at the list sentinel
             }
             if (keyFound) {
                 result = true;
-                Struct_140436700_next* next = node->unk10;  // src: GUESS (medium)
+                Struct_140436700_next* next = node->next;  // src: GUESS (medium)
                 char* sentinel = (char*)this->map.sentinel;  // src: GUESS (medium)
                 if ((char*)next == sentinel) {
-                    if (prev) *(char**)&prev->unk10 = sentinel;
-                    node->unk10 = nullptr;
-                    release_obj((char*)node->unk08);
+                    if (prev) *(char**)&prev->next = sentinel;
+                    node->next = nullptr;
+                    release_obj((char*)node->mappedRef);
                     BSFixedString_Release ? BSFixedString_Release((clib::BSFixedString*)node) : (void)0;
                 } else {
-                    node->unk10 = nullptr;
-                    release_obj((char*)node->unk08);
+                    node->next = nullptr;
+                    release_obj((char*)node->mappedRef);
                     BSFixedString_Release((clib::BSFixedString*)node);
                     if (next) {
                         _mm_storeu_ps((float*)node, _mm_loadu_ps((float*)next));
-                        node->unk10 = next->unk10;
+                        node->next = next->next;
                     } else {
-                        node->unk00 = 0;
-                        node->unk08 = 0;
-                        node->unk10 = 0;
+                        node->key = 0;
+                        node->mappedRef = 0;
+                        node->next = 0;
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
                     }
-                    next->unk10 = 0;
+                    next->next = 0;
                 }
                 ++*(int*)&this->map.free;  // element count
             }

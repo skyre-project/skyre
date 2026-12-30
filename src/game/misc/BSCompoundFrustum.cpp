@@ -334,22 +334,22 @@ extern "C" char BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(char* s, 
 namespace {
 // Struct_140ff7720_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff7720_a1 {
-    unsigned long long unk00;  // 00
+    unsigned long long planes;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int planeCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long operations;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int operationCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x74];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float originX;                        // A0  src: GUESS (low)
+    float originY;                        // A4  src: GUESS (low)
+    float originZ;                        // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
-    unsigned long long unkB0;           // B0
-    unsigned long long unkB8;           // B8
-    unsigned int unkC0;                 // C0
-    unsigned short unkC4;               // C4
+    unsigned long long camera;           // B0  src: GUESS (low) (field of BSCompoundFrustum)
+    unsigned long long freePlane;           // B8  src: GUESS (low) (field of BSCompoundFrustum)
+    unsigned int firstOp;                 // C0  src: GUESS (low) (field of BSCompoundFrustum)
+    unsigned short skipViewFrustum;               // C4  src: GUESS (low) (field of BSCompoundFrustum)
     unsigned char _pad_C6[0x2];
 };
 static_assert(sizeof(Struct_140ff7720_a1) == 0xC8, "Struct_140ff7720_a1 layout");
@@ -814,18 +814,18 @@ void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
 void BSCompoundFrustum::Reset() {
     SKD_FN(140ff7720);
     Struct_140ff7720_a1* frustum = (Struct_140ff7720_a1*)this;
-    frustum->unkB8 = 0;
-    frustum->unkA0 = (*(float*)&NiPoint3_ZERO);
-    frustum->unkA4 = g_HighProcessData_ctor_float;
-    frustum->unkA8 = g_HighProcessData_ctor_float_2;
-    if (frustum->unk00 != 0)
-        frustum->unk10 = 0;
-    if (frustum->unk18 != 0)
-        frustum->unk28 = 0;
-    frustum->unkC4 = 0;
+    frustum->freePlane = 0;
+    frustum->originX = (*(float*)&NiPoint3_ZERO);
+    frustum->originY = g_HighProcessData_ctor_float;
+    frustum->originZ = g_HighProcessData_ctor_float_2;
+    if (frustum->planes != 0)
+        frustum->planeCount = 0;
+    if (frustum->operations != 0)
+        frustum->operationCount = 0;
+    frustum->skipViewFrustum = 0;
     _ReadWriteBarrier();
-    frustum->unkC0 = 0;
-    frustum->unkB0 = 0;
+    frustum->firstOp = 0;
+    frustum->camera = 0;
 }
 
 // sub_140ff79c0  name: BSCompoundFrustum::ProcessPlane  // src: FO4_PDB (BSCompoundFrustum::ProcessPlane, callerprop (fixpoint) sim 1.00)

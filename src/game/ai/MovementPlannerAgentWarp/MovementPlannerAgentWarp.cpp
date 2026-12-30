@@ -320,20 +320,20 @@ namespace {
 // Struct_1407a9a10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a9a10_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x68];          // 08  src: SHAPE (embedded object: address only)
-    Struct_1407a9a10_unk70* unk70;      // 70
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char lastFailureLocation[0x68];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_1407a9a10_unk70* actor;      // 70  src: GUESS (medium)
+    unsigned char backwardSolution[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char forwardSolution[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int state;                          // 90  src: GUESS (low)
-    unsigned int unk94;                 // 94
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned int pathFailureCount;                 // 94  src: GUESS (medium)
+    unsigned char lock[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a9a10_self) == 0xA0, "Struct_1407a9a10_self layout");
 }
 namespace {
 // Struct_1407a9a10_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a9a10_targetRef {
-    void* unk00;  // 00
+    void* pathingRequest;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a9a10_targetRef) == 0x8, "Struct_1407a9a10_targetRef layout");
 }
@@ -1015,10 +1015,10 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
     SKD_FN(1407a9a10);
     Struct_1407a9a10_self* self /* src: GUESS (high) */ = (Struct_1407a9a10_self*)this;
     Struct_1407a9a10_targetRef* targetRef /* src: GUESS (medium) */ = (Struct_1407a9a10_targetRef*)targetRef__p;
-    SpinLockGuard guard((volatile unsigned long*)&self->unk98);  // spinlock lives at +0x98
+    SpinLockGuard guard((volatile unsigned long*)&self->lock);  // spinlock lives at +0x98
 
-    if (self->unk70 && bWarpOnConsecutiveFailures_Pathfinding) {
-        BSPathingRequest* refObj = (BSPathingRequest*)targetRef->unk00;  // src: GUESS (medium)
+    if (self->actor && bWarpOnConsecutiveFailures_Pathfinding) {
+        BSPathingRequest* refObj = (BSPathingRequest*)targetRef->pathingRequest;  // src: GUESS (medium)
         unsigned int flags = refObj->actorAttributes.data;  // src: GUESS (medium)
         if (((unsigned char)(flags >> 10) & 1) == 0) {
             ((void (*)(char* a1))MovementPlannerAgentWarp_ResetStateToIdle)((char*)self - 0x20);
@@ -1043,18 +1043,18 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
         }
 
         Rec rec;  // src: GUESS (medium) (scratch record filled by owner vfunc)
-        ActorState* ownerIface = (ActorState*)(self->unk70)->unkC0;  // src: GUESS (medium) [retyped ownerIface -> ActorState: GUESS (confidence: medium), read off the code]
+        ActorState* ownerIface = (ActorState*)(self->actor)->unkC0;  // src: GUESS (medium) [retyped ownerIface -> ActorState: GUESS (confidence: medium), read off the code]
         ((void (*)(char*, Rec*))(*(const IMovementState_vtbl**)ownerIface)->DoGetPathingLocation)((char*)ownerIface, &rec);
 
-        if (self->unk94 > 0) {
-            if (!(unsigned char)BSPathingLocation_IsCloseTo(&rec, &self->unk08, fMinFailureDistance_Pathfinding)) {
-                self->unk94 = 0;
+        if (self->pathFailureCount > 0) {
+            if (!(unsigned char)BSPathingLocation_IsCloseTo(&rec, &self->lastFailureLocation, fMinFailureDistance_Pathfinding)) {
+                self->pathFailureCount = 0;
             }
         }
 
-        ((Rec * (*)(Rec * self, const Rec* src)) BSPathingLocation_assign)((Rec*)&self->unk08, &rec);
+        ((Rec * (*)(Rec * self, const Rec* src)) BSPathingLocation_assign)((Rec*)&self->lastFailureLocation, &rec);
 
-        if (++(self->unk94) >= iWarpMaxPathFailureCount_Pathfinding) {
+        if (++(self->pathFailureCount) >= iWarpMaxPathFailureCount_Pathfinding) {
             NiPointer navPtrA;  // src: GUESS (medium)
             NiPointer navPtrB;  // src: GUESS (medium)
 
@@ -1064,12 +1064,12 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
                 _InterlockedIncrement(navCur);
             }
 
-            if (MovementPlannerAgentWarp_BuildBackwardRequest((char*)self - 0x20, &navPtrA.p, targetRef->unk00, &navRef) &&
-                MovementPlannerAgentWarp_BuildForwardRequest((char*)self - 0x20, &navPtrB.p, targetRef->unk00)) {
+            if (MovementPlannerAgentWarp_BuildBackwardRequest((char*)self - 0x20, &navPtrA.p, targetRef->pathingRequest, &navRef) &&
+                MovementPlannerAgentWarp_BuildForwardRequest((char*)self - 0x20, &navPtrB.p, targetRef->pathingRequest)) {
                 Struct_1411f2e50* pathManager = (Struct_1411f2e50*)BSPathManager_GetSingleton();
-                BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->unk78, true);
+                BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->backwardSolution, true);
                 Struct_1411f2e50* secondManager = (Struct_1411f2e50*)BSPathManager_GetSingleton();
-                BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->unk80, true);
+                BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->forwardSolution, true);
                 self->state = 2;
             }
         }

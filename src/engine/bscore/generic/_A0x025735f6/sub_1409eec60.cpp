@@ -12,8 +12,8 @@ namespace {
 // Struct_1409eec60_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409eec60_unk08 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    float unk08;                        // 08
+    unsigned int ammoFormID;                 // 04  src: GUESS (low)
+    float shotPower;                        // 08  src: GUESS (low)
     unsigned char unk0C;                // 0C
     unsigned char _pad_D[0x3];
 };
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1409eec60_unk08) == 0x10, "Struct_1409eec60_unk08 la
 namespace {
 // Struct_1409eec60_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eec60_s {
-    unsigned int unk00;  // 00
+    unsigned int weaponFormID;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1409eec60_s) == 0x8, "Struct_1409eec60_s layout");
@@ -46,7 +46,7 @@ namespace {
 // Struct_1409eec60_dstContainer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eec60_dstContainer {
     unsigned char _pad_0[0x8];
-    Struct_1409eec60_dstContainer_unk08* unk08;  // 08
+    Struct_1409eec60_dstContainer_unk08* elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eec60_dstContainer) == 0x10, "Struct_1409eec60_dstContainer layout");
 }
@@ -79,7 +79,7 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
 
     TESForm* firstForm = 0;  // src: GUESS (medium)
     Struct_1409eec60_s* s = (Struct_1409eec60_s*)self->shotData;  // src: GUESS (low)
-    unsigned k = s->unk00;  // src: GUESS (low)
+    unsigned k = s->weaponFormID;  // src: GUESS (low)
     if (k) {
         TESForm* form = TESForm_GetFormByNumericID(k);  // src: GUESS (medium)
         if (form->formType == 0x29)
@@ -87,7 +87,7 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
     }
 
     TESForm* secondForm = 0;  // src: GUESS (medium)
-    unsigned secondFormId = ((Struct_1409eec60_unk08*)self->shotData)->unk04;  // src: GUESS (low)
+    unsigned secondFormId = ((Struct_1409eec60_unk08*)self->shotData)->ammoFormID;  // src: GUESS (low)
     if (secondFormId) {
         TESForm* form = TESForm_GetFormByNumericID(secondFormId);  // src: GUESS (medium)
         if (form->formType == 0x2A)
@@ -98,27 +98,27 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
 
     unsigned long long variant[2];  // src: GUESS (medium)
     sub_1409ea100(variant, firstForm, self->virtualMachine);
-    BSScript_Variable_Assign(dstContainer->unk08, variant);
+    BSScript_Variable_Assign(dstContainer->elements, variant);
     BSScript_Variable_Cleanup(variant);
 
     sub_1409e98f0(variant, secondForm, self->virtualMachine);
-    BSScript_Variable_Assign(&dstContainer->unk08->unk10, variant);
+    BSScript_Variable_Assign(&dstContainer->elements->unk10, variant);
     BSScript_Variable_Cleanup(variant);
 
     union {
         float f;
         unsigned u;
     } c;  // src: GUESS (medium)
-    c.f = ((Struct_1409eec60_unk08*)self->shotData)->unk08;
+    c.f = ((Struct_1409eec60_unk08*)self->shotData)->shotPower;
     variant[0] = 4;
     variant[1] = c.u;
-    BSScript_Variable_Assign(&dstContainer->unk08->unk20, variant);
+    BSScript_Variable_Assign(&dstContainer->elements->unk20, variant);
     BSScript_Variable_Cleanup(variant);
 
     unsigned char flag = ((Struct_1409eec60_unk08*)self->shotData)->unk0C;  // src: GUESS (low)
     variant[0] = 5;
     variant[1] = (flag != 0);
-    BSScript_Variable_Assign(&dstContainer->unk08->unk30, variant);
+    BSScript_Variable_Assign(&dstContainer->elements->unk30, variant);
     BSScript_Variable_Cleanup(variant);
 
     return 1;

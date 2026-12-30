@@ -21,7 +21,7 @@ namespace {
 struct Struct_140fca5c0_ownerPtr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fca5c0_ownerPtr) == 0x18, "Struct_140fca5c0_ownerPtr layout");
@@ -31,11 +31,11 @@ namespace {
 // Struct_140fca5c0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fca5c0_base {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
+    int freeCursor;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca5c0_base) == 0x30, "Struct_140fca5c0_base layout");
 }
@@ -57,11 +57,11 @@ struct TailGuard {
 extern "C" void sub_140fca5c0(Struct_140fca5c0_base* self /* src: GUESS (medium) */) {
     TailGuard guard{(char*)self};  // src: GUESS (medium)
     Struct_140fca5c0_base* base = self;  // src: GUESS (medium)
-    Struct_140fca5c0* entries = (Struct_140fca5c0*)base->unk28;  // src: GUESS (medium) [retyped entries -> Struct_140fca5c0: GUESS (confidence: low), read off the code]
+    Struct_140fca5c0* entries = (Struct_140fca5c0*)base->entries;  // src: GUESS (medium) [retyped entries -> Struct_140fca5c0: GUESS (confidence: low), read off the code]
     int count;  // src: GUESS (medium)
     Struct_140fca5c0* arrayPtr;  // src: GUESS (medium)
     if (entries) {
-        count = base->unk0C;
+        count = base->capacity;
         arrayPtr = entries;
         if (!count)
             goto LABEL_19;
@@ -76,13 +76,13 @@ extern "C" void sub_140fca5c0(Struct_140fca5c0_base* self /* src: GUESS (medium)
                         refHandle->DeleteThis();
                     Struct_140fca5c0_ownerPtr* ownerPtr = (Struct_140fca5c0_ownerPtr*)entryObj->ownerPtr;  // src: GUESS (medium)
                     if (ownerPtr) {
-                        long cur = ownerPtr->unk10;  // src: GUESS (low)
+                        long cur = ownerPtr->refCount;  // src: GUESS (low)
                         long prev;  // src: GUESS (low)
                         long next;  // src: GUESS (low)
                         do {
                             prev = cur;
                             next = cur - 0x1000;
-                            cur = _InterlockedCompareExchange((volatile long*)&ownerPtr->unk10, cur - 0x1000, cur);
+                            cur = _InterlockedCompareExchange((volatile long*)&ownerPtr->refCount, cur - 0x1000, cur);
                         } while (cur != prev);
                         if ((next & 0xFFFFF000) == 0)
                             ((PolymorphicObject*)ownerPtr)->DeletingDtor(1);
@@ -93,16 +93,16 @@ extern "C" void sub_140fca5c0(Struct_140fca5c0_base* self /* src: GUESS (medium)
             }
             entries += 1;
         } while (count);
-        entries = (Struct_140fca5c0*)base->unk28;
-        count = base->unk0C;
+        entries = (Struct_140fca5c0*)base->entries;
+        count = base->capacity;
     } else {
-        base->unk0C = 0;
+        base->capacity = 0;
         count = 0;
     }
     arrayPtr = entries;
 LABEL_19:
-    base->unk10 = count;
-    base->unk14 = count;
+    base->freeCount = count;
+    base->freeCursor = count;
     if (entries) {
         if (count) {
             long long* pair = (long long*)entries + 1;  // src: GUESS (medium)
@@ -115,9 +115,9 @@ LABEL_19:
                 }
                 pair += 2;
             } while (count);
-            arrayPtr = (Struct_140fca5c0*)base->unk28;
+            arrayPtr = (Struct_140fca5c0*)base->entries;
         }
         BSResource_Deallocate_cae50(arrayPtr);
-        base->unk28 = 0;
+        base->entries = 0;
     }
 }

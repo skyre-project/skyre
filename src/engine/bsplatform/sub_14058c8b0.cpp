@@ -9,16 +9,16 @@
 namespace {
 // Struct_14058c8b0_allocRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058c8b0_allocRaw {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned short unk18;               // 18
+    long long left;                    // 00  src: GUESS (medium)
+    long long parent;                    // 08  src: GUESS (medium)
+    long long right;                    // 10  src: GUESS (medium)
+    unsigned short nodeFlags;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
-    unsigned char unk20;  // 20
+    unsigned char name;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0xF];
-    long long unk30;                    // 30
-    unsigned long long unk38;           // 38
-    void* unk40;                        // 40
+    long long nameLength;                    // 30  src: GUESS (medium)
+    unsigned long long nameCapacity;           // 38  src: GUESS (medium)
+    void* content;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058c8b0_allocRaw) == 0x48, "Struct_14058c8b0_allocRaw layout");
 }
@@ -115,20 +115,20 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
         if (Src) insertText = (char*)Src;
         Struct_14058c8b0_allocRaw* allocRaw = (Struct_14058c8b0_allocRaw*)MemoryManager_AllocAligned_0ec50(0x48);  // src: GUESS (medium) (0x48-byte record allocation)
         Struct_14058c8b0_allocRaw* newObj = allocRaw;  // src: GUESS (medium) (new registered record)
-        newObj->unk00 = g_pNode;
-        newObj->unk08 = g_pNode;
-        newObj->unk10 = g_pNode;
-        newObj->unk18 = 0;
-        newObj->unk30 = 0;
-        newObj->unk38 = 0xF;
-        newObj->unk20 = 0;
+        newObj->left = g_pNode;
+        newObj->parent = g_pNode;
+        newObj->right = g_pNode;
+        newObj->nodeFlags = 0;
+        newObj->nameLength = 0;
+        newObj->nameCapacity = 0xF;
+        newObj->name = 0;
         u64 n = 0xFFFFFFFFFFFFFFFFull;
         do
             ++n;
         while (insertText[n]);
-        std_string_assign_0d1b0(&newObj->unk20, insertText, n);
-        newObj->unk40 = found;
-        crt_Tree_Insert_nohint(&g_pNode, &outSlot, 0, &newObj->unk20, newObj);
+        std_string_assign_0d1b0(&newObj->name, insertText, n);
+        newObj->content = found;
+        crt_Tree_Insert_nohint(&g_pNode, &outSlot, 0, &newObj->name, newObj);
         BSPlatform_ContentId_dtor(&keyRec);
     }
     return (long long)found;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1401f8e80_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f8e80_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char tableBody[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8e80_table) == 0x10, "Struct_1401f8e80_table layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_1401f8e80_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f8e80_form {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_18[0x28];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_1401f8e80_form) == 0x48, "Struct_1401f8e80_form layout");
@@ -28,11 +28,11 @@ namespace {
 // Struct_1401f8e80_nodeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f8e80_nodeRef {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long entries;           // 28  src: GUESS (medium)
+    unsigned int flags;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1401f8e80_nodeRef) == 0x38, "Struct_1401f8e80_nodeRef layout");
@@ -41,9 +41,9 @@ static_assert(sizeof(Struct_1401f8e80_nodeRef) == 0x38, "Struct_1401f8e80_nodeRe
 namespace {
 // Struct_1401f8e80_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f8e80_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* storedValue;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8e80_bucket) == 0x18, "Struct_1401f8e80_bucket layout");
@@ -53,12 +53,12 @@ namespace {
 // Struct_1401f8e80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f8e80_node {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacityAndFree[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long entries;           // 28  src: GUESS (medium)
+    unsigned int flags;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1401f8e80_node) == 0x38, "Struct_1401f8e80_node layout");
@@ -84,8 +84,8 @@ extern "C" long long sub_1401f8e80(clib::BSTScatterTable* table /* src: GUESS (m
     Struct_1401f8e80_nodeRef* nodeRef;  // src: GUESS (medium)
     Struct_1401f8e80_node* node;  // src: GUESS (medium)
     Struct_1401f8e80_bucket* bucket;  // src: GUESS (medium)
-    if ((form->unk40 & 1) != 0) {
-        id = form->unk14;
+    if ((form->cellFlags & 1) != 0) {
+        id = form->formID;
     } else {
         TESObjectCELL_GetDataXandY((TESObjectCELL*)form, &hashKey, &idCopy);
         id = ((unsigned)(int)(short)hashKey << 16) | (unsigned short)idCopy;
@@ -103,11 +103,11 @@ extern "C" long long sub_1401f8e80(clib::BSTScatterTable* table /* src: GUESS (m
         } else {
             goto LABEL_8;
         }
-        while (bucket->unk00 != id) {
+        while (bucket->key != id) {
             bucket = (Struct_1401f8e80_bucket*)bucket->next;
             if ((char*)bucket == (char*)table->sentinel) goto LABEL_8;
         }
-        node = (Struct_1401f8e80_node*)bucket->unk08;
+        node = (Struct_1401f8e80_node*)bucket->storedValue;
         goto AFTER;
     }
 LABEL_8:
@@ -117,23 +117,23 @@ LABEL_8:
     hashKey = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
     node = (Struct_1401f8e80_node*)hashKey;
     if (node) {
-        (*(unsigned long long*)&node->unk0C) = 0;
-        node->unk14 = 0;
-        node->unk18 = g_TESFormMap_FindOrInsertForwarding_data;
-        node->unk28 = 0;
-        node->unk30 = 0;
+        (*(unsigned long long*)&node->capacityAndFree) = 0;
+        node->lastFreeIndex = 0;
+        node->sentinel = g_TESFormMap_FindOrInsertForwarding_data;
+        node->entries = 0;
+        node->flags = 0;
     } else {
         node = 0;
     }
     nodeRef = (Struct_1401f8e80_nodeRef*)node;
-    BSTScatterTable_Insert_fcf80(((Struct_1401f8e80_table*)table)->unk08, &idCopy, &nodeRef, &hashKey);
+    BSTScatterTable_Insert_fcf80(((Struct_1401f8e80_table*)table)->tableBody, &idCopy, &nodeRef, &hashKey);
 AFTER:
     if ((char*)form != (char*)target)
         return BGSConstructFormsMap_AddForm(node, target, forwardA, forwardB);
     {
         // Same form: set the flag bit on the node and return the flags.
         unsigned result = forwardB | 1u;
-        node->unk30 |= result;
+        node->flags |= result;
         return result;
     }
 }

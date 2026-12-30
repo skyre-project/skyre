@@ -7,12 +7,12 @@ namespace {
 // Struct_140d358e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d358e0_a1 {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
+    unsigned int scaleX;                 // 58  src: GUESS (low)
+    unsigned int shearX;                 // 5C  src: GUESS (low)
+    unsigned int translateX;                 // 60  src: GUESS (low)
+    unsigned int shearY;                 // 64  src: GUESS (low)
+    unsigned int scaleY;                 // 68  src: GUESS (low)
+    unsigned int translateY;                 // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d358e0_a1) == 0x70, "Struct_140d358e0_a1 layout");
 }
@@ -20,12 +20,12 @@ static_assert(sizeof(Struct_140d358e0_a1) == 0x70, "Struct_140d358e0_a1 layout")
 namespace {
 // Struct_140d358e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d358e0_a2 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int scaleX;                 // 00  src: GUESS (low)
+    unsigned int shearX;                 // 04  src: GUESS (low)
+    unsigned int translateX;                 // 08  src: GUESS (low)
+    unsigned int shearY;                 // 0C  src: GUESS (low)
+    unsigned int scaleY;                 // 10  src: GUESS (low)
+    unsigned int translateY;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d358e0_a2) == 0x18, "Struct_140d358e0_a2 layout");
 }
@@ -40,12 +40,12 @@ extern "C" void* sub_140d358e0(GFxASCharacter* self, Struct_140d358e0_a2* out /*
         GFxCharacter_GetWorldMatrix_35960(parent, (unsigned*)out);
         GMatrix2D_Prepend((float*)out, (const float*)&*(unsigned int*)&self->Matrix_1_M_);
     } else {
-        out->unk00 = *(unsigned int*)&self->Matrix_1_M_;
-        out->unk04 = ((Struct_140d358e0_a1*)self)->unk5C;
-        out->unk08 = self->unk60;
-        out->unk0C = self->unk64;
-        out->unk10 = self->unk68;
-        out->unk14 = self->unk6C;
+        out->scaleX = *(unsigned int*)&self->Matrix_1_M_;
+        out->shearX = ((Struct_140d358e0_a1*)self)->shearX;
+        out->translateX = self->unk60;
+        out->shearY = self->unk64;
+        out->scaleY = self->unk68;
+        out->translateY = self->unk6C;
     }
     return out;
 }

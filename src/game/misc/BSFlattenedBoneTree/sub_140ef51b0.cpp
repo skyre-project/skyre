@@ -17,7 +17,7 @@ namespace {
 // Struct_140ef51b0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef51b0_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef51b0_candidate) == 0x18, "Struct_140ef51b0_candidate layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140ef51b0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef51b0_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int mappedIndex;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* nextOfHead;  // 10  src: GUESS (low)
 };
@@ -36,10 +36,10 @@ static_assert(sizeof(Struct_140ef51b0_freeSlot) == 0x18, "Struct_140ef51b0_freeS
 namespace {
 // Struct_140ef51b0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef51b0_head {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef51b0_head) == 0x18, "Struct_140ef51b0_head layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140ef51b0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef51b0_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef51b0_walk) == 0x18, "Struct_140ef51b0_walk layout");
 }
@@ -69,8 +69,8 @@ struct Struct_140ef51b0_node;
 namespace {
 // Struct_140ef51b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef51b0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_140ef51b0_node* next;  // 10  src: GUESS (medium)
 };
@@ -111,11 +111,11 @@ extern "C" char sub_140ef51b0(clib::BSTScatterTableBody* self /* src: GUESS (med
     }
     mask = self->capacity - 1;
     head = (Struct_140ef51b0_head*)&((Struct_140ef51b0_freeSlot_el*)buckets)[(h & (unsigned)mask)];
-    if (head->unk10) {
+    if (head->next) {
         node = (Struct_140ef51b0_node*)&((Struct_140ef51b0_freeSlot_el*)buckets)[(h & (unsigned)(self->capacity - 1))];
         do {
-            if (node->unk00 == (unsigned long long)key->data) {
-                node->unk08 = *value;
+            if (node->key == (unsigned long long)key->data) {
+                node->mappedIndex = *value;
                 return 1;
             }
             node = node->next;
@@ -129,35 +129,35 @@ extern "C" char sub_140ef51b0(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeIdx = (unsigned)mask & (freeIdx - 1);
             *(uint32_t*)&obj->unk0C = freeIdx;
             candidate = (Struct_140ef51b0_candidate*)&((Struct_140ef51b0_freeSlot_el*)buckets)[freeIdx];
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_140ef51b0_candidate*)freeSlot;
             freeSlot = (Struct_140ef51b0_freeSlot*)candidate;
         } while (!candidate);
         obj->_refCount = refCount - 1;
-        BSCRC32_CRC_8Bytes(newHash, head->unk00);
+        BSCRC32_CRC_8Bytes(newHash, head->key);
         prevNode = (Struct_140ef51b0_prevNode*)&((Struct_140ef51b0_freeSlot_el*)buckets)[(newHash[0] & (unsigned)(self->capacity - 1))];
         if ((char*)head == (char*)prevNode) {
-            nextOfHead = head->unk10;
+            nextOfHead = head->next;
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->unk08 = *value;
+            freeSlot->mappedIndex = *value;
             freeSlot->nextOfHead = nextOfHead;
-            head->unk10 = (char*)freeSlot;
+            head->next = (char*)freeSlot;
         } else {
-            for (walk = (Struct_140ef51b0_walk*)prevNode->freeSlot; (char*)walk != (char*)head; walk = (Struct_140ef51b0_walk*)walk->unk10)
+            for (walk = (Struct_140ef51b0_walk*)prevNode->freeSlot; (char*)walk != (char*)head; walk = (Struct_140ef51b0_walk*)walk->next)
                 prevNode = (Struct_140ef51b0_prevNode*)walk;
             *(__m128i*)freeSlot = *(__m128i*)head;
-            freeSlot->nextOfHead = head->unk10;
+            freeSlot->nextOfHead = head->next;
             prevNode->freeSlot = (char*)freeSlot;
             sentinel = obj->name.data;
             BSFixedString_ctor_b1040(head, key);
-            head->unk08 = *value;
-            head->unk10 = sentinel;
+            head->mappedIndex = *value;
+            head->next = sentinel;
         }
     } else {
         nameData = obj->name.data;
         BSFixedString_ctor_b1040(head, key);
-        head->unk08 = *value;
-        head->unk10 = nameData;
+        head->mappedIndex = *value;
+        head->next = nameData;
         --obj->_refCount;
     }
     return 1;

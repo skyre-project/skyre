@@ -180,30 +180,30 @@ namespace {
 // Struct_1402e87e0_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e87e0_srcBytes {
     unsigned char _pad_0[0x48];
-    unsigned int unk48;                 // 48
-    int unk4C;                          // 4C
-    unsigned int unk50;                 // 50
-    int unk54;                          // 54
-    unsigned int unk58;                 // 58
-    int unk5C;                          // 5C
-    unsigned int unk60;                 // 60
-    int unk64;                          // 64
-    unsigned int unk68;                 // 68
-    int unk6C;                          // 6C
-    unsigned int unk70;                 // 70
-    int unk74;                          // 74
+    unsigned int localRotXX;                 // 48  src: GUESS (medium)
+    int localRotXY;                          // 4C  src: GUESS (medium)
+    unsigned int localRotXZ;                 // 50  src: GUESS (medium)
+    int localRotYX;                          // 54  src: GUESS (medium)
+    unsigned int localRotYY;                 // 58  src: GUESS (medium)
+    int localRotYZ;                          // 5C  src: GUESS (medium)
+    unsigned int localRotZX;                 // 60  src: GUESS (medium)
+    int localRotZY;                          // 64  src: GUESS (medium)
+    unsigned int localRotZZ;                 // 68  src: GUESS (medium)
+    int localPosX;                          // 6C  src: GUESS (low)
+    unsigned int localPosY;                 // 70  src: GUESS (low)
+    int localPosZ;                          // 74  src: GUESS (low)
     unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
+    unsigned int worldRotXX;                 // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x4];
-    unsigned int unk84;  // 84
+    unsigned int worldRotXZ;  // 84  src: GUESS (medium)
     unsigned char _pad_88[0x4];
-    unsigned int unk8C;  // 8C
+    unsigned int worldRotYY;  // 8C  src: GUESS (medium)
     unsigned char _pad_90[0x4];
-    unsigned int unk94;  // 94
+    unsigned int worldRotZX;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x4];
-    unsigned int unk9C;  // 9C
+    unsigned int worldRotZZ;  // 9C  src: GUESS (medium)
     unsigned char _pad_A0[0x4];
-    unsigned int unkA4;  // A4
+    unsigned int worldPosY;  // A4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e87e0_srcBytes) == 0xA8, "Struct_1402e87e0_srcBytes layout");
 }
@@ -366,7 +366,7 @@ namespace {
 // Struct_1402f0380_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f0380_self_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402f0380_self_2) == 0x78, "Struct_1402f0380_self_2 layout");
 }
@@ -374,7 +374,7 @@ namespace {
 // Struct_1402f0380_primBox: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f0380_primBox {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int primitiveType;  // 08  src: GUESS (low) (field of BGSPrimitiveBox)
 };
 static_assert(sizeof(Struct_1402f0380_primBox) == 0xC, "Struct_1402f0380_primBox layout");
 }
@@ -382,10 +382,10 @@ namespace {
 // Struct_1402f0380_xform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f0380_xform {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk60;                 // 60
+    unsigned char refCount[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationFirst[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationSecond[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int rotationLast;                 // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f0380_xform) == 0x64, "Struct_1402f0380_xform layout");
 }
@@ -394,13 +394,13 @@ namespace {
 struct Struct_1402f0380_tail {
     unsigned char _pad_0[0x10];
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned char unk1C[0x10];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x10];          // 2C  src: SHAPE (embedded object: address only)
+    unsigned int posY;                 // 14  src: GUESS (low)
+    unsigned int posZ;                 // 18  src: GUESS (low)
+    unsigned char rotationFirst[0x10];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationSecond[0x10];          // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int tailDword;                 // 3C  src: GUESS (low)
     unsigned char _pad_40[0x4];
-    unsigned char unk44;  // 44
+    unsigned char isDirty;  // 44  src: GUESS (low)
     unsigned char _pad_45[0x3];
 };
 static_assert(sizeof(Struct_1402f0380_tail) == 0x48, "Struct_1402f0380_tail layout");
@@ -887,18 +887,18 @@ void TESObjectREFR::DropAddOn3DReplacement(long long* source /* src: GUESS (medi
 
     Struct_1402e87e0_srcBytes* srcBytes = (Struct_1402e87e0_srcBytes*)source;  // src: GUESS (medium)
     // copy the transform block from the source into the this layout
-    srcBytes->unk6C = source[0x14];
-    srcBytes->unk70 = srcBytes->unkA4;
-    srcBytes->unk74 = source[0x15];
-    srcBytes->unk48 = srcBytes->unk7C;
-    srcBytes->unk4C = source[0x10];
-    srcBytes->unk50 = srcBytes->unk84;
-    srcBytes->unk54 = source[0x11];
-    srcBytes->unk58 = srcBytes->unk8C;
-    srcBytes->unk5C = source[0x12];
-    srcBytes->unk60 = srcBytes->unk94;
-    srcBytes->unk64 = source[0x13];
-    srcBytes->unk68 = srcBytes->unk9C;
+    srcBytes->localPosX = source[0x14];
+    srcBytes->localPosY = srcBytes->worldPosY;
+    srcBytes->localPosZ = source[0x15];
+    srcBytes->localRotXX = srcBytes->worldRotXX;
+    srcBytes->localRotXY = source[0x10];
+    srcBytes->localRotXZ = srcBytes->worldRotXZ;
+    srcBytes->localRotYX = source[0x11];
+    srcBytes->localRotYY = srcBytes->worldRotYY;
+    srcBytes->localRotYZ = source[0x12];
+    srcBytes->localRotZX = srcBytes->worldRotZX;
+    srcBytes->localRotZY = source[0x13];
+    srcBytes->localRotZZ = srcBytes->worldRotZZ;
 
     TESObjectREFR_TrySet3D(this, 0, 1);
     TESObjectREFR_Set3DSimple(this, (NiAVObject*)source);
@@ -1012,9 +1012,9 @@ float* TESObjectREFR::GetBoundMax_1402ef0c0(float* out /* src: GUESS (high) */, 
 unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
     SKD_FN(1402f0380);
     TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
-    Struct_1402f0380_primBox* primBox = (Struct_1402f0380_primBox*)ExtraDataList_GetPrimitive(((Struct_1402f0380_self_2*)self)->unk70);  // src: GUESS (medium)
-    if (primBox && ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->unk70) && primBox->unk08 != 2) {
-        ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->unk70, nullptr);
+    Struct_1402f0380_primBox* primBox = (Struct_1402f0380_primBox*)ExtraDataList_GetPrimitive(((Struct_1402f0380_self_2*)self)->extraList);  // src: GUESS (medium)
+    if (primBox && ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->extraList) && primBox->primitiveType != 2) {
+        ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->extraList, nullptr);
         Struct_1402f0380_xform* xform = (Struct_1402f0380_xform*)(*(void* (**)(void*, void*))(*(char**)primBox + 0x20))(primBox, &self->data.angle.x);  // src: GUESS (low)
         (*(void (**)(void*, void*))(*(char**)xform + 0x168))(xform, &(*(unsigned int*)&self->data.location.x));
         if ((*(unsigned int (**)(void*))(*(char**)xform + 0x128))(xform) == 2) {
@@ -1034,11 +1034,11 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
                 rotX = self->data.angle.x;
             }
             NiMatrix3_FromEulerAnglesXYZ(&matrixBuf1, rotX, rotY, posZ);
-            (*(Vec4*)&xform->unk40) = mat0;
-            (*(Vec4*)&xform->unk50) = mat1;
-            xform->unk60 = mat2;
+            (*(Vec4*)&xform->rotationFirst) = mat0;
+            (*(Vec4*)&xform->rotationSecond) = mat1;
+            xform->rotationLast = mat2;
         }
-        BSMultiBound* cachedBound = (BSMultiBound*)ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->unk70);  // src: GUESS (medium)
+        BSMultiBound* cachedBound = (BSMultiBound*)ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->extraList);  // src: GUESS (medium)
         BSMultiBound* boundObj = cachedBound;  // src: GUESS (medium)
         BSMultiBound* boundRef = cachedBound;  // src: GUESS (medium)
         if (cachedBound) {
@@ -1056,11 +1056,11 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
                 boundObj = newBound;
                 boundRef = newBound;
             }
-            ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->unk70, (long long*)boundObj);
+            ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->extraList, (long long*)boundObj);
         }
         BSMultiBoundShape* oldXform = boundObj->data;  // src: GUESS (medium)
         if (((char*)oldXform) != (char*)xform) {
-            _InterlockedIncrement((volatile long*)&xform->unk08);
+            _InterlockedIncrement((volatile long*)&xform->refCount);
             *(char**)&boundObj->data = (char*)xform;
             if (oldXform && _InterlockedExchangeAdd((volatile long*)&oldXform->_refCount, -1) == 1)
                 ((NiRefObject*)oldXform)->DeleteThis();
@@ -1070,14 +1070,14 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
             boundRef->DeleteThis();
     }
     // cached tail record fetched from +0x70; kept raw for the null check
-    Struct_1402f0380_tail* tailRaw = (Struct_1402f0380_tail*)ExtraDataList_GetOcclusionShape(((Struct_1402f0380_self_2*)self)->unk70);  // src: GUESS (medium)
+    Struct_1402f0380_tail* tailRaw = (Struct_1402f0380_tail*)ExtraDataList_GetOcclusionShape(((Struct_1402f0380_self_2*)self)->extraList);  // src: GUESS (medium)
     Struct_1402f0380_tail* tail = tailRaw;  // src: GUESS (medium)
     unsigned long long retVal = (unsigned long long)tailRaw;  // src: GUESS (medium)
     if (tailRaw) {
         tail->unk10 = (*(unsigned int*)&self->data.location.x);
-        tail->unk14 = (*(unsigned int*)&self->data.location.y);
-        tail->unk18 = (*(unsigned int*)&self->data.location.z);
-        tail->unk44 = 1;
+        tail->posY = (*(unsigned int*)&self->data.location.y);
+        tail->posZ = (*(unsigned int*)&self->data.location.z);
+        tail->isDirty = 1;
         char* flagSrc = (self->formType == 0x3e) ? (char*)self : 0;  // src: GUESS (low)
         float rotX = 0.0f, rotY = 0.0f;  // src: GUESS (medium)
         float posZ = self->data.angle.z;  // src: GUESS (medium)
@@ -1094,11 +1094,11 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
         Vec4& tailMat1 = tailMatBuf.b;  // src: GUESS (medium)
         unsigned int& tailMat2 = tailMatBuf.c;  // src: GUESS (medium)
         NiMatrix3_FromEulerAnglesXYZ(&tailMatBuf, rotX, rotY, posZ);
-        (*(Vec4*)&tail->unk1C) = tailMat0;
-        (*(Vec4*)&tail->unk2C) = tailMat1;
+        (*(Vec4*)&tail->rotationFirst) = tailMat0;
+        (*(Vec4*)&tail->rotationSecond) = tailMat1;
         unsigned int tailDword = tailMat2;  // src: GUESS (medium)
         tail->tailDword = tailDword;
-        tail->unk44 = 1;
+        tail->isDirty = 1;
         retVal = tailDword;
     }
     return retVal;  // src: GUESS (low)

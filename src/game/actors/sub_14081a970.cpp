@@ -7,7 +7,7 @@ namespace {
 // Struct_14081a970_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a970_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int entryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14081a970_outInfo) == 0x18, "Struct_14081a970_outInf
 namespace {
 // Struct_14081a970_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14081a970_entry {
-    unsigned int unk00;  // 00
+    unsigned int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
@@ -52,8 +52,8 @@ extern "C" char sub_14081a970(Struct_14081a970_self* self /* src: GUESS (medium)
         return 0;
     for (;;) {
         // Records are 0xA8 bytes each, starting at the array pointer at +0x8.
-        entry = (Struct_14081a970_entry*)((char*)self->unk08 + 0xA8 * index);
-        if (entry->unk00 == *keyIdPtr)
+        entry = (Struct_14081a970_entry*)((char*)self->entries + 0xA8 * index);
+        if (entry->actorHandle == *keyIdPtr)
             break;
         if (++index >= entryCount)
             return 0;

@@ -19,7 +19,7 @@ namespace {
 // Struct_1402cfbb0_cursor: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402cfbb0_cursor {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (low)
 };
 }
 
@@ -37,9 +37,9 @@ namespace {
 // Struct_1402cfbb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402cfbb0_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x6];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_1402cfbb0_p) == 0x1C, "Struct_1402cfbb0_p layout");
@@ -49,8 +49,8 @@ namespace {
 // Struct_1402cfbb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cfbb0_entry {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long baseObject;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cfbb0_entry) == 0x48, "Struct_1402cfbb0_entry layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1402cfbb0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cfbb0_container {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     long long table;  // 20  src: GUESS (low)
 };
@@ -70,8 +70,8 @@ namespace {
 // Struct_1402cfbb0_ctxData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cfbb0_ctxData {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* highPriorityOnly;                        // 08  src: GUESS (medium)
+    void* lodLevel;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cfbb0_ctxData) == 0x18, "Struct_1402cfbb0_ctxData layout");
 }
@@ -107,17 +107,17 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
     long long table = container->table;  // src: GUESS (medium)
     long long* tableEnd;  // src: GUESS (medium)
     if (table) {
-        end = table + 0x10ull * container->unk04;
+        end = table + 0x10ull * container->capacity;
         unsigned char found = 0;  // src: GUESS (medium)
         cursor = (long long*)table;
         do {
             if ((unsigned long long)cursor >= end) break;
-            if (((Struct_1402cfbb0_cursor*)cursor)->unk08)
+            if (((Struct_1402cfbb0_cursor*)cursor)->next)
                 found = 1;
             else
                 cursor += 2;
         } while (!found);
-        tableEnd = (long long*)&((Struct_1402cfbb0_table_el*)table)[container->unk04];
+        tableEnd = (long long*)&((Struct_1402cfbb0_table_el*)table)[container->capacity];
     } else {
         tableEnd = 0;
     }
@@ -127,10 +127,10 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
                 Struct_1402cfbb0_entry* entry = (Struct_1402cfbb0_entry*)*cursor;  // src: GUESS (medium)
                 Hold hold(((long long)entry));  // src: GUESS (medium)
                 if (entry)
-                    _InterlockedIncrement((volatile long*)&entry->unk28);
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
                 Struct_1402cfbb0_ctxData* ctxData = (Struct_1402cfbb0_ctxData*)(*ctxPtr);  // src: GUESS (low)
                 if (!entry) goto LABEL_35;
-                long long kind = entry->unk40;  // src: GUESS (low)
+                long long kind = entry->baseObject;  // src: GUESS (low)
                 // Skip entries whose type matches one of the fixed globals.
                 if (kind == pRoomMarker || kind == pBoundMarker || kind == pPortalMarker)
                     goto LABEL_35;
@@ -141,11 +141,11 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
                     goto LABEL_34;
                 }
                 entry = (Struct_1402cfbb0_entry*)hold.p;
-                if (!hold.p || (((Struct_1402cfbb0_p*)hold.p)->unk10 & 0x820) != 0)
+                if (!hold.p || (((Struct_1402cfbb0_p*)hold.p)->formFlags & 0x820) != 0)
                     goto LABEL_35;
                 if (*(char*)ctxData->unk00) {
                     Actor* target = 0;  // src: GUESS (low) [retyped target -> Actor: GUESS (confidence: low), read off the code]
-                    if (((Struct_1402cfbb0_p*)hold.p)->unk1A == 0x3E)
+                    if (((Struct_1402cfbb0_p*)hold.p)->formType == 0x3E)
                         target = (Actor*)hold.p;
                     if (target) {
                         if (Actor_OutsideSkyCellRange(target))
@@ -153,12 +153,12 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
                         entry = (Struct_1402cfbb0_entry*)hold.p;
                     }
                 }
-                if (!*(char*)ctxData->unk08)
+                if (!*(char*)ctxData->highPriorityOnly)
                     goto LABEL_33;
                 if (TESObjectREFR_Is3DHighPriority(entry)) {
                     entry = (Struct_1402cfbb0_entry*)hold.p;
                 LABEL_33:
-                    ModelLoader_QueueReference((void*)ModelLoader_pInstance, (TESObjectREFR*)entry, *(unsigned int*)ctxData->unk10, 1);
+                    ModelLoader_QueueReference((void*)ModelLoader_pInstance, (TESObjectREFR*)entry, *(unsigned int*)ctxData->lodLevel, 1);
                 }
             LABEL_34:
                 entry = (Struct_1402cfbb0_entry*)hold.p;
@@ -166,7 +166,7 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
             }
             do
                 cursor += 2;
-            while ((unsigned long long)cursor < end && !((Struct_1402cfbb0_cursor*)cursor)->unk08);
+            while ((unsigned long long)cursor < end && !((Struct_1402cfbb0_cursor*)cursor)->next);
         } while (cursor != tableEnd);
     }
     return 1;

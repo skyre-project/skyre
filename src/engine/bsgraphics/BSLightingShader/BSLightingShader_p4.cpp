@@ -9,9 +9,9 @@ namespace {
 // Struct_14154ad10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154ad10_base {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x4C];          // 58  src: SHAPE (embedded object: address only)
-    int unkA4;                          // A4
-    int unkA8;                          // A8
+    unsigned char pixelShaders[0x4C];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSLightingShader)
+    int capacity;                          // A4  src: GUESS (medium)
+    int freeCount;                          // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
     long long chainEnd;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x8];
@@ -22,16 +22,16 @@ static_assert(sizeof(Struct_14154ad10_base) == 0xC8, "Struct_14154ad10_base layo
 namespace {
 // Struct_14154ad10_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154ad10_chainNode {
-    unsigned long long unk00;           // 00
-    long long unk08;                    // 08
+    unsigned long long keyAndCount;           // 00  src: GUESS (low)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ad10_chainNode) == 0x10, "Struct_14154ad10_chainNode layout");
 }
 namespace {
 // Struct_14154ad10_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154ad10_nextNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long keyAndCount;           // 00  src: GUESS (low)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ad10_nextNode) == 0x10, "Struct_14154ad10_nextNode layout");
 }
@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_14154ad10_prevNode) == 0x10, "Struct_14154ad10_prevN
 namespace {
 // Struct_14154ad10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14154ad10_entry {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    int refCount;                          // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ad10_entry) == 0x10, "Struct_14154ad10_entry layout");
@@ -95,47 +95,47 @@ unsigned long BSLightingShader::ReleasePixelShader(int key /* src: GUESS (medium
     Struct_14154ad10_base* base = (Struct_14154ad10_base*)this;  // src: GUESS (medium)
     long long bucketArray = base->bucketArray;  // src: GUESS (medium)
     if (bucketArray) {
-        Struct_14154ad10_entry* entry = &((Struct_14154ad10_entry*)bucketArray)[(bucketHash & (unsigned)(base->unkA4 - 1))];  // src: GUESS (medium)
+        Struct_14154ad10_entry* entry = &((Struct_14154ad10_entry*)bucketArray)[(bucketHash & (unsigned)(base->capacity - 1))];  // src: GUESS (medium)
         while (entry->next != nullptr) {
-            if (entry->unk00 == hashKey) {
-                int remainingRefs = entry->unk04 - 1;  // src: GUESS (medium)
+            if (entry->key == hashKey) {
+                int remainingRefs = entry->refCount - 1;  // src: GUESS (medium)
                 if (remainingRefs) {
                     BSTScatterTable_int_int_InsertOrAssign((unsigned long long)&this->techniqueRefCounts, &key, (unsigned*)&remainingRefs);
                 } else {
-                    sub_141562af0(*(void**)g_BSShaderManager_Free_ptr, hashKey, &base->unk58);
+                    sub_141562af0(*(void**)g_BSShaderManager_Free_ptr, hashKey, &base->pixelShaders);
                     unsigned bucketHash2;  // src: GUESS (medium)
                     BSCRC32_CRC_4Bytes(&bucketHash2, hashKey);
                     long long bucketArray2 = base->bucketArray;  // src: GUESS (medium)
                     if (bucketArray2) {
-                        Struct_14154ad10_chainNode* chainNode = &((Struct_14154ad10_chainNode*)bucketArray2)[(bucketHash2 & (unsigned)(base->unkA4 - 1))];  // src: GUESS (medium)
-                        if (chainNode->unk08) {
+                        Struct_14154ad10_chainNode* chainNode = &((Struct_14154ad10_chainNode*)bucketArray2)[(bucketHash2 & (unsigned)(base->capacity - 1))];  // src: GUESS (medium)
+                        if (chainNode->next) {
                             Struct_14154ad10_prevNode* prevNode = 0;  // src: GUESS (medium)
                             while (*(unsigned*)chainNode != hashKey) {
                                 prevNode = (Struct_14154ad10_prevNode*)chainNode;
-                                chainNode = (Struct_14154ad10_chainNode*)chainNode->unk08;
+                                chainNode = (Struct_14154ad10_chainNode*)chainNode->next;
                                 if ((long long)chainNode == base->chainEnd)
                                     goto LABEL_32;
                             }
-                            Struct_14154ad10_nextNode* nextNode = (Struct_14154ad10_nextNode*)chainNode->unk08;  // src: GUESS (medium)
+                            Struct_14154ad10_nextNode* nextNode = (Struct_14154ad10_nextNode*)chainNode->next;  // src: GUESS (medium)
                             long long chainEnd = base->chainEnd;  // src: GUESS (medium)
                             if ((long long)nextNode == chainEnd) {
                                 if (prevNode)
                                     prevNode->chainEnd = chainEnd;
-                                chainNode->unk08 = 0;
-                                ++base->unkA8;
+                                chainNode->next = 0;
+                                ++base->freeCount;
                             } else {
-                                chainNode->unk08 = 0;
+                                chainNode->next = 0;
                                 if (nextNode) {
-                                    chainNode->unk00 = nextNode->unk00;
-                                    nextNode->unk08 = 0;
-                                    nextNode->unk08 = 0;
+                                    chainNode->keyAndCount = nextNode->keyAndCount;
+                                    nextNode->next = 0;
+                                    nextNode->next = 0;
                                 } else {
-                                    chainNode->unk00 = 0;
-                                    chainNode->unk08 = 0;
+                                    chainNode->keyAndCount = 0;
+                                    chainNode->next = 0;
                                     *_errno() = 0x16;
                                     _invalid_parameter_noinfo();
                                 }
-                                ++base->unkA8;
+                                ++base->freeCount;
                             }
                         }
                     }

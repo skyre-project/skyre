@@ -61,9 +61,9 @@ namespace {
 // Struct_1404989d0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404989d0_d {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* target;                        // 08  src: GUESS (medium)
+    void* location;                        // 10  src: GUESS (medium)
+    void* followLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404989d0_d) == 0x20, "Struct_1404989d0_d layout");
 }
@@ -72,8 +72,8 @@ namespace {
 // Struct_1404989d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404989d0_p {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short behaviorFlags;               // 08  src: GUESS (medium)
+    unsigned short specificFlags;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404989d0_p) == 0xC, "Struct_1404989d0_p layout");
 }
@@ -305,7 +305,7 @@ namespace {
 // Struct_14049aa90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049aa90_a1 {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;  // E4
+    unsigned int targetHandle;  // E4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049aa90_a1) == 0xE8, "Struct_14049aa90_a1 layout");
 }
@@ -313,7 +313,7 @@ namespace {
 // Struct_14049aa90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049aa90_p {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049aa90_p) == 0x68, "Struct_14049aa90_p layout");
 }
@@ -321,9 +321,9 @@ namespace {
 // Struct_14049aa90_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049aa90_v5 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* location;                        // 08  src: GUESS (medium)
+    void* alternateLocation;                        // 10  src: GUESS (low)
+    void* otherLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049aa90_v5) == 0x20, "Struct_14049aa90_v5 layout");
 }
@@ -430,13 +430,13 @@ bool TESPackage::Load(TESFile* mod) {
                 if (isBE((char*)mod)) ByteSwapWordPair(&v);
                 if (this->packData.packType == 0x10) {
                     Struct_1404989d0_d* d = (Struct_1404989d0_d*)this->data;
-                    void* old = d->unk08;
+                    void* old = d->target;
                     if (old) {
                         PackageTarget_dtor(old);
                         operator_delete_sized(old, 0x18);
                     }
                     void* m = MemoryManager_Allocate_0b9f0(0x18);
-                    d->unk08 = m ? PackageTarget_ctor_a5930(m, &v) : 0;
+                    d->target = m ? PackageTarget_ctor_a5930(m, &v) : 0;
                 }
                 goto next;
             }
@@ -464,11 +464,11 @@ bool TESPackage::Load(TESFile* mod) {
                 if (type == 0xF || type == 0x1C) {
                     Struct_1404989d0_d* d = (Struct_1404989d0_d*)this->data;
                     void* m = MemoryManager_Allocate_0b9f0(0x18);
-                    d->unk18 = m ? PackageLocation_ctor_a33a0(m, &v) : 0;
+                    d->followLocation = m ? PackageLocation_ctor_a33a0(m, &v) : 0;
                 } else if (type == 0x10) {
                     Struct_1404989d0_d* d = (Struct_1404989d0_d*)this->data;
                     void* m = MemoryManager_Allocate_0b9f0(0x18);
-                    d->unk10 = m ? PackageLocation_ctor_a33a0(m, &v) : 0;
+                    d->location = m ? PackageLocation_ctor_a33a0(m, &v) : 0;
                 } else {
                     Tmp t;
                     PackageLocation_ctor_a33a0(&t, &v);
@@ -486,13 +486,13 @@ bool TESPackage::Load(TESFile* mod) {
                 if (isBE((char*)mod)) PACK_TARG_FILE_Endian(&v);
                 if (this->packData.packType == 0x10) {
                     Struct_1404989d0_d* d = (Struct_1404989d0_d*)this->data;
-                    void* old = d->unk08;
+                    void* old = d->target;
                     if (old) {
                         PackageTarget_dtor(old);
                         operator_delete_sized(old, 0x18);
                     }
                     void* m = MemoryManager_Allocate_0b9f0(0x18);
-                    d->unk08 = m ? TESPackage_CopyPackageTarget(m, &v) : 0;
+                    d->target = m ? TESPackage_CopyPackageTarget(m, &v) : 0;
                 }
                 goto next;
             }
@@ -581,7 +581,7 @@ bool TESPackage::Load(TESFile* mod) {
                 if (mod->currentform.formVersion >= 0x15) {
                     p = (Struct_1404989d0_p*)&this->packData;
                     *(unsigned long long*)p = 0;
-                    *(unsigned*)&p->unk08 = 0;
+                    *(unsigned*)&p->behaviorFlags = 0;
                     mod->ReadData(p, 0xc);
                 } else {
                     struct {
@@ -604,8 +604,8 @@ bool TESPackage::Load(TESFile* mod) {
                 }
                 if (isBE((char*)mod)) {
                     *(unsigned*)p = _byteswap_ulong(*(unsigned*)p);
-                    p->unk08 = _rotr16(p->unk08, 8);
-                    p->unk0A = _rotr16(p->unk0A, 8);
+                    p->behaviorFlags = _rotr16(p->behaviorFlags, 8);
+                    p->specificFlags = _rotr16(p->specificFlags, 8);
                 }
                 this->SetPackType((int)(signed char)this->packData.packType);
                 goto next;
@@ -1052,25 +1052,25 @@ void* TESPackage::GetSecondLocationCell(Actor* queryPerson /* src: GUESS (medium
         switch (self_->packData.packType) {
         case 0x0F:
         case 0x1C:
-            loc = (char*)packageData->unk18;
+            loc = (char*)packageData->otherLocation;
             break;
         case 0x03:
-            loc = (char*)packageData->unk08;
+            loc = (char*)packageData->location;
             break;
         case 0x02:
-            loc = (char*)packageData->unk08;
+            loc = (char*)packageData->location;
             break;
         case 0x09:
-            loc = (char*)packageData->unk08;
+            loc = (char*)packageData->location;
             break;
         case 0x08:
-            loc = (char*)packageData->unk08;
+            loc = (char*)packageData->location;
             break;
         case 0x01:
-            loc = (char*)packageData->unk08;
+            loc = (char*)packageData->location;
             break;
         case 0x10:
-            loc = (char*)packageData->unk10;
+            loc = (char*)packageData->alternateLocation;
             break;
         default:
             if (queryPerson)
@@ -1098,14 +1098,14 @@ void* TESPackage::GetSecondLocationCell(Actor* queryPerson /* src: GUESS (medium
                     RefHandleGuard guardHolder;
                     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(hPtr, &guardHolder.p);
                     if (guardHolder.p)
-                        res = ((Struct_14049aa90_p*)guardHolder.p)->unk60;
+                        res = ((Struct_14049aa90_p*)guardHolder.p)->parentCell;
                     else
                         res = queryPerson->parentCell;
                 } else if ((char*)queryPerson == g_pPlayer && self_->packData.packType == 0x1C) {
                     RefHandleGuard guardTarget;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&ownerRec->unkE4, &guardTarget.p);
+                    BSPointerHandleManagerInterface_GetSmartPointer(&ownerRec->targetHandle, &guardTarget.p);
                     if (guardTarget.p)
-                        res = ((Struct_14049aa90_p*)guardTarget.p)->unk60;
+                        res = ((Struct_14049aa90_p*)guardTarget.p)->parentCell;
                 }
                 break;
             case 6:

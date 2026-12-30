@@ -14,9 +14,9 @@ namespace {
 // Struct_140bc8d50_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc8d50_mgr_2 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x6108];        // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk6168[0x2000];      // 6168  src: SHAPE (embedded object: address only)
-    unsigned char unk8168[0x8];         // 8168  src: SHAPE (embedded object: address only)
+    unsigned char queues[0x6108];        // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char freeEntries[0x2000];      // 6168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char freeCount[0x8];         // 8168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc8d50_mgr_2) == 0x8170, "Struct_140bc8d50_mgr_2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140bc8d50_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc8d50_mgr {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int queueIndex;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc8d50_mgr) == 0x124, "Struct_140bc8d50_mgr layout");
 }
@@ -43,8 +43,8 @@ namespace {
 // Struct_140bc8d50_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc8d50_req {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* entry;                        // 10  src: GUESS (medium)
+    unsigned char queueNext[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc8d50_req) == 0x20, "Struct_140bc8d50_req layout");
 }
@@ -117,7 +117,7 @@ extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (mediu
         {
             FixedString s(name);  // src: GUESS (medium) (request name copy)
             unsigned spins = 0;  // src: GUESS (medium) (CAS retry counter)
-            volatile long* cntp = (volatile long*)((Struct_140bc8d50_mgr_2*)mgr)->unk8168;  // src: GUESS (high) (free slot count)
+            volatile long* cntp = (volatile long*)((Struct_140bc8d50_mgr_2*)mgr)->freeCount;  // src: GUESS (high) (free slot count)
             unsigned cnt = *cntp;  // src: GUESS (medium) (observed count)
             unsigned nv;  // src: GUESS (medium) (new count after pop)
             for (;;) {
@@ -135,7 +135,7 @@ extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (mediu
             }
             if (cnt) {
                 unsigned spins2 = 0;  // src: GUESS (medium) (CAS retry counter for slot)
-                volatile long long* slot = (volatile long long*)((Struct_140bc8d50_mgr_2*)mgr)->unk6168 + nv;  // src: GUESS (medium) (slot entry)
+                volatile long long* slot = (volatile long long*)((Struct_140bc8d50_mgr_2*)mgr)->freeEntries + nv;  // src: GUESS (medium) (slot entry)
                 long long p = *slot;  // src: GUESS (medium) (popped payload pointer)
                 for (;;) {
                     long long cur = p;  // src: GUESS (medium) (expected payload)
@@ -151,19 +151,19 @@ extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (mediu
                 got = true;
                 _mm_mfence();
                 Struct_140546ee0* payload = (Struct_140546ee0*)p;  // src: GUESS (medium) (payload buffer)
-                req->unk10 = (char*)payload;
+                req->entry = (char*)payload;
                 payload->unk00 = data->unk00;
                 payload->unk08 = data->unk08;
                 BSFixedString_ctor_b1040(&payload->unk10, &s);
             }
         }
         if (got) break;
-        volatile long* rr = (volatile long*)&mgr->unk120;  // src: GUESS (high) (round-robin cursor)
+        volatile long* rr = (volatile long*)&mgr->queueIndex;  // src: GUESS (high) (round-robin cursor)
         unsigned qi;  // src: GUESS (medium) (queue index)
         do {
             qi = *rr;
         } while ((unsigned)_InterlockedCompareExchange(rr, (qi + 1) & 7, qi) != qi);
-        Queue* q = &((Queue*)(((Struct_140bc8d50_mgr_2*)mgr)->unk60))[(unsigned long long)qi];  // src: GUESS (medium) (priority queue)
+        Queue* q = &((Queue*)(((Struct_140bc8d50_mgr_2*)mgr)->queues))[(unsigned long long)qi];  // src: GUESS (medium) (priority queue)
         char* taken = 0;  // src: GUESS (medium) (stolen list head)
         char** tail = 0;  // src: GUESS (medium) (stolen list tail)
         if (takeAll(q, taken, tail)) {
@@ -183,11 +183,11 @@ extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (mediu
             }
         }
     }
-    Queue* q = &((Queue*)(((Struct_140bc8d50_mgr_2*)mgr)->unk60))[(unsigned long long)((mgr->unk120 + prio) & 7)];  // src: GUESS (medium) (target queue)
+    Queue* q = &((Queue*)(((Struct_140bc8d50_mgr_2*)mgr)->queues))[(unsigned long long)((mgr->queueIndex + prio) & 7)];  // src: GUESS (medium) (target queue)
     if (req) {
         lockQ(q);
         *q->tail = (char*)req;
-        q->tail = (char**)&req->unk18;
+        q->tail = (char**)&req->queueNext;
         unlockQ(q);
     }
     return r;

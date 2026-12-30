@@ -6,9 +6,9 @@ namespace {
 // Struct_14057fb80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057fb80_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char functionHandler[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057fb80_a1) == 0x38, "Struct_14057fb80_a1 layout");
 }
@@ -40,7 +40,7 @@ struct GFxMovieView {
 }
 
 extern "C" void sub_14057fb80(Struct_14057fb80_a1* menu /* src: GUESS (medium) */) {
-    GFxMovieView* view = (GFxMovieView*)menu->unk10;
+    GFxMovieView* view = (GFxMovieView*)menu->movieView;
     if (view) {
         typedef bool (*IsAvailableFn)(GFxMovieView*, const char*);
         typedef void (*GetVariableFn)(GFxMovieView*, GFxVal*, const char*);
@@ -49,20 +49,20 @@ extern "C" void sub_14057fb80(Struct_14057fb80_a1* menu /* src: GUESS (medium) *
 
         if (((IsAvailableFn)view->vtbl[0x50 / 8])(view, "_root.CodeObj")) {
             GFxVal codeObj;
-            ((GetVariableFn)view->vtbl[0x88 / 8])((GFxMovieView*)menu->unk10, &codeObj, "_root.CodeObj");
+            ((GetVariableFn)view->vtbl[0x88 / 8])((GFxMovieView*)menu->movieView, &codeObj, "_root.CodeObj");
             {
                 GFxVal funcVal;
-                ((CreateFunctionFn)((GFxMovieView*)menu->unk10)->vtbl[0x78 / 8])((GFxMovieView*)menu->unk10, &funcVal, &menu->unk30, 0);
+                ((CreateFunctionFn)((GFxMovieView*)menu->movieView)->vtbl[0x78 / 8])((GFxMovieView*)menu->movieView, &funcVal, &menu->functionHandler, 0);
                 codeObj.SetMember("requestCredits", &funcVal);
 
-                ((CreateFunctionFn)((GFxMovieView*)menu->unk10)->vtbl[0x78 / 8])((GFxMovieView*)menu->unk10, &funcVal, &menu->unk30, 1);
+                ((CreateFunctionFn)((GFxMovieView*)menu->movieView)->vtbl[0x78 / 8])((GFxMovieView*)menu->movieView, &funcVal, &menu->functionHandler, 1);
                 codeObj.SetMember("getScrollSpeed", &funcVal);
 
-                ((CreateFunctionFn)((GFxMovieView*)menu->unk10)->vtbl[0x78 / 8])((GFxMovieView*)menu->unk10, &funcVal, &menu->unk30, 2);
+                ((CreateFunctionFn)((GFxMovieView*)menu->movieView)->vtbl[0x78 / 8])((GFxMovieView*)menu->movieView, &funcVal, &menu->functionHandler, 2);
                 codeObj.SetMember("closeMenu", &funcVal);
             }
-            if (((IsAvailableFn)((GFxMovieView*)menu->unk10)->vtbl[0x50 / 8])((GFxMovieView*)menu->unk10, "_root.onCodeObjectInit")) {
-                ((InvokeFn)((GFxMovieView*)menu->unk10)->vtbl[0xB8 / 8])((GFxMovieView*)menu->unk10, "_root.onCodeObjectInit", nullptr, nullptr, 0);
+            if (((IsAvailableFn)((GFxMovieView*)menu->movieView)->vtbl[0x50 / 8])((GFxMovieView*)menu->movieView, "_root.onCodeObjectInit")) {
+                ((InvokeFn)((GFxMovieView*)menu->movieView)->vtbl[0xB8 / 8])((GFxMovieView*)menu->movieView, "_root.onCodeObjectInit", nullptr, nullptr, 0);
             }
         }
     }

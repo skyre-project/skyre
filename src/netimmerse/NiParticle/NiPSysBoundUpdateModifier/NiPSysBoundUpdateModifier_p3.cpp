@@ -22,7 +22,7 @@ namespace {
 // Struct_140fa8580_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa8580_elem {
     unsigned char _pad_0[0xE4];
-    float unkE4;  // E4
+    float worldBound;  // E4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa8580_elem) == 0xE8, "Struct_140fa8580_elem layout");
 }
@@ -30,10 +30,10 @@ namespace {
 // Struct_140fa8580_first: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa8580_first {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    float unkF0;                        // F0
+    float boundX;                        // E4  src: GUESS (medium)
+    float boundY;                        // E8  src: GUESS (medium)
+    float boundZ;                        // EC  src: GUESS (medium)
+    float boundRadius;                        // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140fa8580_first) == 0xF8, "Struct_140fa8580_first layout");
@@ -42,12 +42,12 @@ namespace {
 // Struct_140fa8580_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa8580_node {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    float unkF0;                        // F0
+    float boundX;                        // E4  src: GUESS (medium)
+    float boundY;                        // E8  src: GUESS (medium)
+    float boundZ;                        // EC  src: GUESS (medium)
+    float boundRadius;                        // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x24];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa8580_node) == 0x120, "Struct_140fa8580_node layout");
 }
@@ -197,17 +197,17 @@ void NiPSysBoundUpdateModifier::UpdateMeshBounds(void* unused /* src: GUESS (hig
     if (sampleStep <= 1)
         sampleStep = 1;
 
-    Struct_140fa8580_first* first = (Struct_140fa8580_first*)*(char**)node->unk118;  // src: GUESS (low) first particle element
+    Struct_140fa8580_first* first = (Struct_140fa8580_first*)*(char**)node->children;  // src: GUESS (low) first particle element
     Vec4 bound;  // src: GUESS (medium) running bound sphere
-    bound.x = first->unkE4;
-    bound.y = first->unkE8;
-    bound.z = first->unkEC;
-    bound.w = first->unkF0;
+    bound.x = first->boundX;
+    bound.y = first->boundY;
+    bound.z = first->boundZ;
+    bound.w = first->boundRadius;
 
     // merge each sampled element's bounds into the running sphere
     for (; sampleIdx < count; sampleIdx += (uint16_t)sampleStep) {
-        Struct_140fa8580_elem* elem = (Struct_140fa8580_elem*)((char**)node->unk118)[sampleIdx];  // src: GUESS (low) sampled element
-        NiBound_Merge(&bound.x, &elem->unkE4);
+        Struct_140fa8580_elem* elem = (Struct_140fa8580_elem*)((char**)node->children)[sampleIdx];  // src: GUESS (low) sampled element
+        NiBound_Merge(&bound.x, &elem->worldBound);
     }
 
     Vec4* slot = &slices->arr[slices->idx];  // src: GUESS (medium) current slice slot
@@ -236,10 +236,10 @@ void NiPSysBoundUpdateModifier::UpdateMeshBounds(void* unused /* src: GUESS (hig
         w = *(float*)ctx->unk48 * *(float*)ctx->unk40;
     }
 
-    node->unkE4 = bound.x;
-    node->unkE8 = bound.y;
-    node->unkEC = bound.z;
-    node->unkF0 = w;
+    node->boundX = bound.x;
+    node->boundY = bound.y;
+    node->boundZ = bound.z;
+    node->boundRadius = w;
 
     // advance the ring index, wrapping at sampleStep
     ++slices->idx;

@@ -9,9 +9,9 @@ namespace {
 // Struct_140602200_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140602200_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140602200_arr) == 0x20, "Struct_140602200_arr layout");
@@ -52,31 +52,31 @@ extern "C" DWORD sub_140602200(Struct_140602200_arr* self /* src: GUESS (high) *
 
     unsigned int matchIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
-    if (arr->unk18) {
+    if (arr->count) {
         // Scan the 0x70-byte entries for the one whose first field equals key.
         while (matchIdx == 0xFFFFFFFF) {
             matchIdx = idx;
-            if (*(void**)(0x70ULL * idx + (char*)arr->unk08) != key)
+            if (*(void**)(0x70ULL * idx + (char*)arr->entries) != key)
                 matchIdx = 0xFFFFFFFF;
-            if (++idx >= arr->unk18) {
+            if (++idx >= arr->count) {
                 if (matchIdx == 0xFFFFFFFF)
                     goto LABEL_21;
                 break;
             }
         }
-        if (arr->unk18 == 1) {
-            if (arr->unk08) {
+        if (arr->count == 1) {
+            if (arr->entries) {
                 // sub_1406039d0 = ReleaseEntryRange
-                BSTArray_DestroyItems(&arr->unk08, 0, 1);
-                arr->unk18 = 0;
+                BSTArray_DestroyItems(&arr->entries, 0, 1);
+                arr->count = 0;
             }
         } else {
             // sub_1406039d0 = ReleaseEntryRange
-            BSTArray_DestroyItems(&arr->unk08, matchIdx, 1);
+            BSTArray_DestroyItems(&arr->entries, matchIdx, 1);
             // sub_140ce0980 = ArrayBase::MoveElements (close the gap left by the removed entry)
-            BSTArrayBase_MoveItems(&arr->unk18, arr->unk08, matchIdx, matchIdx + 1,
-                                   arr->unk18 - matchIdx - 1, 0x70);
-            --arr->unk18;
+            BSTArrayBase_MoveItems(&arr->count, arr->entries, matchIdx, matchIdx + 1,
+                                   arr->count - matchIdx - 1, 0x70);
+            --arr->count;
         }
     }
 LABEL_21:

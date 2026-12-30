@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1404d1540_payload_unk00) == 0x10, "Struct_1404d1540_
 namespace {
 // Struct_1404d1540_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d1540_payload {
-    Struct_1404d1540_payload_unk00* unk00;  // 00
+    Struct_1404d1540_payload_unk00* refObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d1540_payload) == 0x8, "Struct_1404d1540_payload layout");
 }
@@ -40,7 +40,7 @@ struct Struct_1404d1540_slot {
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* refObject;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d1540_slot) == 0x20, "Struct_1404d1540_slot layout");
 }
@@ -67,10 +67,10 @@ extern "C" unsigned sub_1404d1540(clib::BSScrapArray<void>* self /* src: GUESS (
         slot->unk00 = srcRecord->unk00;
         slot->unk08 = srcRecord->unk08;
         slot->unk10 = srcRecord->unk10;
-        slot->unk18 = payload->unk00;
+        slot->refObject = payload->refObject;
         // Slot now holds a reference to the payload object, so bump its refcount.
-        if (payload->unk00)
-            _InterlockedIncrement((volatile long*)&payload->unk00->unk08);
+        if (payload->refObject)
+            _InterlockedIncrement((volatile long*)&payload->refObject->unk08);
     }
     return slotIndex;  // src: GUESS (low)
 }

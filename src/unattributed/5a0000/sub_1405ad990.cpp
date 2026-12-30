@@ -11,10 +11,10 @@ namespace {
 struct Struct_1405ad990_entry {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* primaryText;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* secondaryText;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -61,18 +61,18 @@ extern "C" unsigned sub_1405ad990(clib::BSScrapArray<void>* self /* src: GUESS (
         Struct_1405ad990_entry* entry = &((Struct_1405ad990_entry*)self->data)[(size_t)slot];  // src: GUESS (medium)
         entry->unk00 = src->unk00;
         entry->unk04 = src->unk04;
-        entry->unk08 = 0;
+        entry->primaryText = 0;
         entry->unk10 = 0;
         const char* defaultStr2 = str_Empty_19;  // src: GUESS (low)
         const char* defaultStr1 = str_Empty_19;  // src: GUESS (low)
         if (src->unk08)
             defaultStr1 = (char*)src->unk08;
-        BSString_Set_0d710(&entry->unk08, defaultStr1, 0);
-        entry->unk18 = 0;
+        BSString_Set_0d710(&entry->primaryText, defaultStr1, 0);
+        entry->secondaryText = 0;
         entry->unk20 = 0;
         if (src->unk18)
             defaultStr2 = (char*)src->unk18;
-        BSString_Set_0d710(&entry->unk18, defaultStr2, 0);
+        BSString_Set_0d710(&entry->secondaryText, defaultStr2, 0);
     }
     return result;
 }

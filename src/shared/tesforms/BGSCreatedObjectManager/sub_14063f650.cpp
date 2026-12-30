@@ -12,9 +12,9 @@ namespace {
 // Struct_14063f650_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063f650_node {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    void* unk18;                        // 18
+    long long createdForm;                    // 08  src: GUESS (medium)
+    long long useCount;                    // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f650_node) == 0x20, "Struct_14063f650_node layout");
 }
@@ -32,11 +32,11 @@ namespace {
 // Struct_14063f650_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063f650_table {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f650_table) == 0x28, "Struct_14063f650_table layout");
 }
@@ -44,10 +44,10 @@ static_assert(sizeof(Struct_14063f650_table) == 0x28, "Struct_14063f650_table la
 namespace {
 // Struct_14063f650_nextNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063f650_nextNode {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long key;                    // 00  src: GUESS (medium)
+    long long createdForm;                    // 08  src: GUESS (medium)
+    long long useCount;                    // 10  src: GUESS (medium)
+    long long next;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f650_nextNode) == 0x20, "Struct_14063f650_nextNode layout");
 }
@@ -88,9 +88,9 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
     BSCRC32_CRC_4Bytes(hashOut, formKey);
 
     bool removed = false;
-    if (table->unk20 != 0) {
-        cursor = (int*)((unsigned long long)(table->unk04 - 1U & hashOut[0]) * 0x20 +
-                        table->unk20);
+    if (table->entries != 0) {
+        cursor = (int*)((unsigned long long)(table->capacity - 1U & hashOut[0]) * 0x20 +
+                        table->entries);
         bool atEnd = *(long long*)(cursor + 6) == 0;  // src: GUESS (low)
         while (!atEnd) {
             if (*cursor == formKey) {
@@ -113,19 +113,19 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
                 break;
             }
             cursor = *(int**)(cursor + 6);
-            atEnd = cursor == (int*)table->unk10;
+            atEnd = cursor == (int*)table->sentinel;
         }
     }
     goto LAB_816;
 
-    while (cursor = (int*)((Struct_14063f650_node*)node)->unk18, prevNode = node,
-           (int*)((Struct_14063f650_node*)node)->unk18 != *(int**)(tableOffset + 0x10 + owner)) {
+    while (cursor = (int*)((Struct_14063f650_node*)node)->next, prevNode = node,
+           (int*)((Struct_14063f650_node*)node)->next != *(int**)(tableOffset + 0x10 + owner)) {
     LAB_762:
         node = cursor;
         if (*node == formKey) {
-            entry.value = ((Struct_14063f650_node*)node)->unk08;
-            entry.uses = ((Struct_14063f650_node*)node)->unk10;
-            Struct_14063f650_nextNode* nextNode = (Struct_14063f650_nextNode*)*(long long**)&((Struct_14063f650_node*)node)->unk18;
+            entry.value = ((Struct_14063f650_node*)node)->createdForm;
+            entry.uses = ((Struct_14063f650_node*)node)->useCount;
+            Struct_14063f650_nextNode* nextNode = (Struct_14063f650_nextNode*)*(long long**)&((Struct_14063f650_node*)node)->next;
             long long* tail = *(long long**)(tableOffset + 0x10 + owner);
             if ((long long*)nextNode == tail) {
                 if (prevNode != 0)
@@ -147,14 +147,14 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 } else {
-                    long long tmp = nextNode->unk08;
-                    *(long long*)node = nextNode->unk00;
-                    ((Struct_14063f650_node*)node)->unk08 = tmp;
-                    tmp = nextNode->unk18;
-                    ((Struct_14063f650_node*)node)->unk10 = nextNode->unk10;
-                    *(long long*)&((Struct_14063f650_node*)node)->unk18 = tmp;
+                    long long tmp = nextNode->createdForm;
+                    *(long long*)node = nextNode->key;
+                    ((Struct_14063f650_node*)node)->createdForm = tmp;
+                    tmp = nextNode->next;
+                    ((Struct_14063f650_node*)node)->useCount = nextNode->useCount;
+                    *(long long*)&((Struct_14063f650_node*)node)->next = tmp;
                 }
-                nextNode->unk18 = 0;
+                nextNode->next = 0;
             }
             cursor = (int*)(tableOffset + 8 + owner);
             *cursor = *cursor + 1;

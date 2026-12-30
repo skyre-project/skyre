@@ -8,8 +8,8 @@ namespace {
 // Struct_1405095b0_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405095b0_pool {
     unsigned char _pad_0[0x5000];
-    unsigned char unk5000[0x1000];      // 5000  src: SHAPE (embedded object: address only)
-    int unk6000;                        // 6000
+    unsigned char freeRing[0x1000];      // 5000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int freeCursor;                        // 6000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405095b0_pool) == 0x6004, "Struct_1405095b0_pool layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1405095b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405095b0_slot {
     unsigned char _pad_0[0x5000];
-    long long unk5000;  // 5000
+    long long freeNode;  // 5000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405095b0_slot) == 0x5008, "Struct_1405095b0_slot layout");
 }
@@ -28,7 +28,7 @@ namespace {
 struct Struct_1405095b0_entry {
     unsigned char _pad_0[0xC];
     int stateWord;                          // 0C  src: GUESS (low)
-    char* unk10;                        // 10
+    char* loadRequest;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405095b0_entry) == 0x18, "Struct_1405095b0_entry layout");
 }
@@ -37,9 +37,9 @@ namespace {
 // Struct_1405095b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405095b0_node {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    char* firstRef;                        // 10  src: GUESS (low)
+    char* secondRef;                        // 18  src: GUESS (low)
+    unsigned char name[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405095b0_node) == 0x28, "Struct_1405095b0_node layout");
 }
@@ -48,10 +48,10 @@ namespace {
 // Struct_1405095b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405095b0_owner {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
+    unsigned char pendingQueue[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk158;                // 158
     unsigned char _pad_15C[0xC];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char requestPool[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405095b0_owner) == 0x170, "Struct_1405095b0_owner layout");
 }
@@ -87,7 +87,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
                 stateWord = _InterlockedCompareExchange((volatile long*)&entry->stateWord, newState, stateWord);
                 if (stateWord == oldState) {
                     if (!refCount)
-                        BSResource_EntryQueue_Push(&owner->unk128, entry, owner->unk158 + 1);
+                        BSResource_EntryQueue_Push(&owner->pendingQueue, entry, owner->unk158 + 1);
                     return (unsigned)stateWord;
                 }
                 continue;
@@ -96,17 +96,17 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
                 break;
             stateWord = _InterlockedCompareExchange((volatile long*)&entry->stateWord, 0xF0000000u, stateWord);
             if (stateWord == oldState) {
-                Struct_1405095b0_node* node = (Struct_1405095b0_node*)entry->unk10;  // src: GUESS (medium) (payload node)
-                Struct_1405095b0_pool* pool = (Struct_1405095b0_pool*)&owner->unk168;  // src: GUESS (medium) (lock-free node pool)
+                Struct_1405095b0_node* node = (Struct_1405095b0_node*)entry->loadRequest;  // src: GUESS (medium) (payload node)
+                Struct_1405095b0_pool* pool = (Struct_1405095b0_pool*)&owner->requestPool;  // src: GUESS (medium) (lock-free node pool)
                 unsigned spins = 0;  // src: GUESS (medium)
-                entry->unk10 = nullptr;
-                if (node && (char*)node >= (char*)pool && (char*)node < (char*)&pool->unk5000) {
-                    BSFixedString_Release(&node->unk20);
-                    ReleasePooledNodeRef((NiRefObject*)node->unk18);
-                    ReleasePooledNodeRef((NiRefObject*)node->unk10);
-                    unsigned idx = _InterlockedExchangeAdd((volatile long*)&pool->unk6000, 1);  // src: GUESS (medium) (pool slot index)
+                entry->loadRequest = nullptr;
+                if (node && (char*)node >= (char*)pool && (char*)node < (char*)&pool->freeRing) {
+                    BSFixedString_Release(&node->name);
+                    ReleasePooledNodeRef((NiRefObject*)node->secondRef);
+                    ReleasePooledNodeRef((NiRefObject*)node->firstRef);
+                    unsigned idx = _InterlockedExchangeAdd((volatile long*)&pool->freeCursor, 1);  // src: GUESS (medium) (pool slot index)
                     Struct_1405095b0_slot* slot = (Struct_1405095b0_slot*)(&((unsigned long long*)pool)[idx]);  // src: GUESS (medium)
-                    while (_InterlockedCompareExchange64(&slot->unk5000, (long long)node, 0)) {
+                    while (_InterlockedCompareExchange64(&slot->freeNode, (long long)node, 0)) {
                         unsigned ms;  // src: GUESS (medium) (Sleep back-off interval)
                         if (spins >= 0x2710) {
                             ms = 1;
@@ -136,10 +136,10 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
         }
     }
 
-    BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->unk10;  // src: GUESS (medium) (payload node)
-    entry->unk10 = nullptr;
+    BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->loadRequest;  // src: GUESS (medium) (payload node)
+    entry->loadRequest = nullptr;
     int done = sub_140509420(owner, entry, payload->name, payload, busyBits);
-    BSResource_ClaimCacheSlot(&owner->unk168, payload);
+    BSResource_ClaimCacheSlot(&owner->requestPool, payload);
     if (done) {
         long cur = entry->stateWord;  // src: GUESS (medium)
         for (;;) {
@@ -156,7 +156,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
                 break;
             pendingState = _InterlockedCompareExchange((volatile long*)&entry->stateWord, 0x40000000, pendingState);
             if (pendingState == startState) {
-                BSResource_EntryQueue_Push(&owner->unk128, entry, owner->unk158 + 1);
+                BSResource_EntryQueue_Push(&owner->pendingQueue, entry, owner->unk158 + 1);
                 return ret;  // src: GUESS (low)
             }
         }

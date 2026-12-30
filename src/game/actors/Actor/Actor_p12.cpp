@@ -132,7 +132,7 @@ namespace {
 // Struct_1406a4840_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4840_heldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406a4840_heldRef) == 0x10, "Struct_1406a4840_heldRef layout");
@@ -141,7 +141,7 @@ namespace {
 // Struct_1406a4840_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4840_src {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a4840_src) == 0x58, "Struct_1406a4840_src layout");
 }
@@ -149,7 +149,7 @@ namespace {
 // Struct_1406a4840_unk148: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a4840_unk148 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a4840_unk148) == 0x28, "Struct_1406a4840_unk148 layout");
 }
@@ -165,8 +165,8 @@ namespace {
 // Struct_1406a4840_ptr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4840_ptr1 {
     unsigned char _pad_0[0x20];
-    Struct_1406a4840_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1406a4840_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a4840_ptr1) == 0x30, "Struct_1406a4840_ptr1 layout");
 }
@@ -175,13 +175,13 @@ namespace {
 struct Struct_1406a4840_data {
     void* unk00;  // 00
     unsigned char _pad_8[0xF8];
-    unsigned unk100;  // 100
+    unsigned subjectHandle;  // 100  src: GUESS (low)
     unsigned char _pad_104[0x24];
     int index;                         // 128  src: GUESS (low)
-    unsigned unk12C;                    // 12C
+    unsigned targetHandle;                    // 12C  src: GUESS (medium)
     unsigned char _pad_130[0x18];
-    void* unk148;                       // 148
-    Struct_1406a4840_src* unk150;       // 150
+    void* conditionalAction;                       // 148  src: GUESS (low)
+    Struct_1406a4840_src* fallbackAction;       // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a4840_data) == 0x158, "Struct_1406a4840_data layout");
 }
@@ -823,9 +823,9 @@ long long Actor::StartFlightAction() {
         if (typeId == PathingRequestFlyAction_GetClassType()) {
             Struct_1406a4840_data* data = (Struct_1406a4840_data*)target;  // src: GUESS (medium)
             Struct_1406a4840_ptr1* smart1 = 0;  // src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->unk100, (char**)&smart1);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->subjectHandle, (char**)&smart1);
             Struct_1406a4840_ptr1* smart2 = 0;  // src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->unk12C, (char**)&smart2);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->targetHandle, (char**)&smart2);
             long long idx = data->index;  // src: GUESS (low)
             TESForm* defaultObjs = BGSDefaultObjectManager_func();  // src: GUESS (low)
             BGSKeyword* extra;  // src: GUESS (low)
@@ -854,32 +854,32 @@ long long Actor::StartFlightAction() {
             reqBase[0] = (unsigned long long)TESActionData_vftable;
             Struct_1406a4840_ptr1* ptr1 = smart1;  // src: GUESS (low)
             Struct_1406a4840_src* src;  // src: GUESS (medium)
-            if (TESCondition_IsTrue_a6e20(((Struct_1406a4840_unk148*)data->unk148)->unk20, smart1, smart2))
-                src = (Struct_1406a4840_src*)data->unk148;
+            if (TESCondition_IsTrue_a6e20(((Struct_1406a4840_unk148*)data->conditionalAction)->conditions, smart1, smart2))
+                src = (Struct_1406a4840_src*)data->conditionalAction;
             else
-                src = data->unk150;
-            ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)reqName, (char**)&src->unk50);
+                src = data->fallbackAction;
+            ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)reqName, (char**)&src->eventName);
             ((unsigned long long (*)(unsigned long long param_1, long long* param_2, unsigned long long param_3, unsigned long long param_4))ActorMediator_DoAction)((unsigned long long)(*(void**)&ActorMediator_pInstance), (long long*)&req, 0, 0);
             reqBase[0] = (unsigned long long)BGSActionData_vftable;
             BSFixedString_Release(reqDesc);
             BSFixedString_Release(reqName);
             ActionInput_dtor_f3900(&req);
             if (ptr2) {
-                long refs = _InterlockedExchangeAdd((volatile long*)&ptr2->unk28, -1) - 1;  // src: GUESS (low)
+                long refs = _InterlockedExchangeAdd((volatile long*)&ptr2->refCount, -1) - 1;  // src: GUESS (low)
                 if ((refs & 0x3ff) == 0)
-                    ((NiRefObject*)&ptr2->unk20)->DeleteThis();
+                    ((NiRefObject*)&ptr2->handleRefObject)->DeleteThis();
                 ptr1 = smart1;
             }
             if (ptr1) {
-                long refs = _InterlockedExchangeAdd((volatile long*)&ptr1->unk28, -1) - 1;  // src: GUESS (low)
+                long refs = _InterlockedExchangeAdd((volatile long*)&ptr1->refCount, -1) - 1;  // src: GUESS (low)
                 if ((refs & 0x3ff) == 0)
-                    ((NiRefObject*)&ptr1->unk20)->DeleteThis();
+                    ((NiRefObject*)&ptr1->handleRefObject)->DeleteThis();
             }
         }
         heldRef = (Struct_1406a4840_heldRef*)target;
     }
     if (heldRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&heldRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
             ((PolymorphicObject*)heldRef)->DeletingDtor(1);
     }
     return 0;

@@ -6,9 +6,9 @@ namespace {
 // Struct_1415e3b50_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3b50_parent {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* root;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned long long unk20;  // 20
+    unsigned long long key;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e3b50_parent) == 0x28, "Struct_1415e3b50_parent layout");
 }
@@ -19,8 +19,8 @@ struct Opaque_1415bd4e0_src;
 namespace {
 // Struct_1415e3b50_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e3b50_newNode {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* name;                        // 00  src: GUESS (medium)
+    int intValue;                          // 08  src: GUESS (low)
     char unk0C;                         // 0C
     unsigned char _pad_D[0x3];
     unsigned long long unk10;           // 10
@@ -34,13 +34,13 @@ static_assert(sizeof(Struct_1415e3b50_newNode) == 0x28, "Struct_1415e3b50_newNod
 namespace {
 // Struct_1415e3b50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e3b50_node {
-    void* unk00;  // 00
+    void* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* right;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    unsigned long long unk20;  // 20
+    unsigned long long key;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e3b50_node) == 0x28, "Struct_1415e3b50_node layout");
 }
@@ -60,19 +60,19 @@ extern "C" char* sub_1415e3b50(Opaque_1415bd4e0_src* owner /* src: GUESS (low) *
     char* searchKey = key;  // src: GUESS (medium)
     Struct_1415e3d60* treeHead = (Struct_1415e3d60*)g_pTreeNode;  // src: GUESS (medium)
     Struct_1415e3b50_parent* parent = (Struct_1415e3b50_parent*)*(char**)g_pTreeNode;  // src: GUESS (medium)
-    Struct_1415e3b50_node* node = (Struct_1415e3b50_node*)parent->unk08;  // src: GUESS (medium)
+    Struct_1415e3b50_node* node = (Struct_1415e3b50_node*)parent->root;  // src: GUESS (medium)
     char* result;  // src: GUESS (medium)
-    if (node->unk19)
+    if (node->isNil)
         goto LABEL_8;
     do {
-        if (node->unk20 >= (unsigned long long)searchKey) {
+        if (node->key >= (unsigned long long)searchKey) {
             parent = (Struct_1415e3b50_parent*)node;
-            node = (Struct_1415e3b50_node*)node->unk00;
+            node = (Struct_1415e3b50_node*)node->left;
         } else {
-            node = (Struct_1415e3b50_node*)node->unk10;
+            node = (Struct_1415e3b50_node*)node->right;
         }
-    } while (!node->unk19);
-    if ((char*)parent == *(char**)g_pTreeNode || (unsigned long long)searchKey < parent->unk20) {
+    } while (!node->isNil);
+    if ((char*)parent == *(char**)g_pTreeNode || (unsigned long long)searchKey < parent->key) {
     LABEL_8:
         // Global allocator lock: one-time init before allocating the node.
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -80,8 +80,8 @@ extern "C" char* sub_1415e3b50(Opaque_1415bd4e0_src* owner /* src: GUESS (low) *
         Struct_1415e3b50_newNode* newNode = (Struct_1415e3b50_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ull, 0u, false);  // src: GUESS (medium)
         result = (char*)newNode;
         if (newNode) {
-            newNode->unk00 = key;
-            newNode->unk08 = value;
+            newNode->name = key;
+            newNode->intValue = value;
             newNode->unk0C = 0;
             newNode->unk10 = 0;
             newNode->unk18 = 0;

@@ -15,8 +15,8 @@ namespace {
 // Struct_140972b20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140972b20_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char description[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140972b20_entry) == 0x38, "Struct_140972b20_entry layout");
 }
@@ -25,10 +25,10 @@ namespace {
 // Struct_140972b20_strList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140972b20_strList {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* strings;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140972b20_strList) == 0x20, "Struct_140972b20_strList layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140972b20_itemList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140972b20_itemList {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140972b20_itemList) == 0x18, "Struct_140972b20_itemList layout");
@@ -47,13 +47,13 @@ namespace {
 // Struct_140972b20_menuData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140972b20_menuData {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned char entryArray[0x18];          // 08  src: GUESS (low)
+    void* selectedIndex;                        // 20  src: GUESS (low)
+    unsigned int isSecondList;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     void* strList;                        // 30  src: GUESS (low)
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* firstList;                        // 38  src: GUESS (low)
+    void* secondList;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140972b20_menuData) == 0x48, "Struct_140972b20_menuData layout");
 }
@@ -173,7 +173,7 @@ extern "C" int sub_140972b20(Struct_140972b20_menuData* menuData /* src: GUESS (
     // entry vtable slot 0xC8 gates the whole population
     if (((TESForm*)entry)->GetPlayable()) {
         BSStr source;
-        TESDescription_GetDescription((char*)&entry->unk30, &source, nullptr, 0x43534544);
+        TESDescription_GetDescription((char*)&entry->description, &source, nullptr, 0x43534544);
         const char* name = str_Empty_19;  // src: GUESS (medium) (fallback when no description)
         if (source.data)
             name = source.data;
@@ -192,33 +192,33 @@ extern "C" int sub_140972b20(Struct_140972b20_menuData* menuData /* src: GUESS (
             unsigned slot;  // src: GUESS (low) (index into string list)
             {
                 IAllocatorFunctor func(((char*)strList));
-                slot = BSTArrayBase_AddUninitialized((unsigned*)&strList->unk18, &func, strList->unk10, 8);
+                slot = BSTArrayBase_AddUninitialized((unsigned*)&strList->count, &func, strList->capacity, 8);
             }
             if (slot != 0xFFFFFFFF)
-                *(char**)(strList->unk08 + 8ULL * slot) = nameCopy;
+                *(char**)(strList->strings + 8ULL * slot) = nameCopy;
         }
         {
-            const char* label = ((TESFullName*)&entry->unk20)->GetFullName();  // src: GUESS (medium)
+            const char* label = ((TESFullName*)&entry->fullName)->GetFullName();  // src: GUESS (medium)
             GFxVal gfxLabel(label);  // src: GUESS (medium)
-            GFxValueArray_PushBack((char*)&menuData->unk08, (char*)&gfxLabel);
+            GFxValueArray_PushBack((char*)&menuData->entryArray, (char*)&gfxLabel);
         }
         {
             GFxVal gfxName(nameCopy);  // src: GUESS (medium)
-            GFxValueArray_PushBack((char*)&menuData->unk08, (char*)&gfxName);
+            GFxValueArray_PushBack((char*)&menuData->entryArray, (char*)&gfxName);
         }
         {
             TESNPC* playerBase = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (medium)
             char* playerRace = (char*)playerBase->race;  // src: GUESS (medium)
             GFxVal gfxIsPlayerRace((double)((char*)entry == playerRace));  // src: GUESS (medium)
-            GFxValueArray_PushBack((char*)&menuData->unk08, (char*)&gfxIsPlayerRace);
+            GFxValueArray_PushBack((char*)&menuData->entryArray, (char*)&gfxIsPlayerRace);
         }
         {
             ItemData entryItems(((char*)entry));  // src: GUESS (low)
-            sub_1409732f0(menuData->unk38, &entryItems);
-            sub_1409732f0(menuData->unk40, &entryItems);
+            sub_1409732f0(menuData->firstList, &entryItems);
+            sub_1409732f0(menuData->secondList, &entryItems);
             if (entryItems.arr.data == (void*)g_pPlayer->race) {
-                Struct_140972b20_itemList* itemList = (Struct_140972b20_itemList*)((menuData->unk28 != 0) ? *(char**)&menuData->unk40 : *(char**)&menuData->unk38);  // src: GUESS (low)
-                *(unsigned int*)menuData->unk20 = itemList->unk10 - 1;
+                Struct_140972b20_itemList* itemList = (Struct_140972b20_itemList*)((menuData->isSecondList != 0) ? *(char**)&menuData->secondList : *(char**)&menuData->firstList);  // src: GUESS (low)
+                *(unsigned int*)menuData->selectedIndex = itemList->count - 1;
             }
         }
     }

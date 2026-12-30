@@ -12,7 +12,7 @@ namespace {
 // Struct_140434470_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140434470_owner {
     unsigned char _pad_0[0x5C];
-    unsigned char unk5C[0x8];  // 5C
+    unsigned char lock[0x8];  // 5C  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140434470_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140434470_helper {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140434470_helper) == 0x14, "Struct_140434470_helper layout");
 }
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140434470_helper) == 0x14, "Struct_140434470_helper 
 namespace {
 // Struct_140434470_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140434470_bucket {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char head[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* bucketList;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140434470_bucket) == 0x18, "Struct_140434470_bucket layout");
@@ -40,7 +40,7 @@ namespace {
 // Struct_140434470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140434470_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int cursor;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140434470_self) == 0x38, "Struct_140434470_self layout");
@@ -49,9 +49,9 @@ static_assert(sizeof(Struct_140434470_self) == 0x38, "Struct_140434470_self layo
 namespace {
 // Struct_140434470_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140434470_entry {
-    unsigned int unk00;  // 00
+    unsigned int keyHash;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
-    long unk0C;  // 0C
+    long state;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     long long bucketList;                    // 18  src: GUESS (low)
     long long helper;                    // 20  src: GUESS (low)
@@ -66,10 +66,10 @@ struct Struct_140434470_obj {
     unsigned char _pad_0[0x40];
     long long table;                    // 40  src: GUESS (low)
     unsigned int tableSize;                 // 48  src: GUESS (low)
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int freeCount;                 // 4C  src: GUESS (medium)
+    unsigned int entryCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x8];
-    int unk5C;  // 5C
+    int lock;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140434470_obj) == 0x60, "Struct_140434470_obj layout");
 }
@@ -103,14 +103,14 @@ extern "C" char sub_140434470(Struct_140434470_self* self /* src: GUESS (medium)
     long newVal;  // src: GUESS (low)
 
     // Take the bucket index from the head word with a CAS loop.
-    _m_prefetchw(&self->unk30);
+    _m_prefetchw(&self->cursor);
     do {
-        slotIndex = self->unk30;
-        headOld = self->unk30;
-    } while (headOld != _InterlockedCompareExchange((long*)&self->unk30, ((unsigned char)slotIndex - 1) & 1, headOld));
+        slotIndex = self->cursor;
+        headOld = self->cursor;
+    } while (headOld != _InterlockedCompareExchange((long*)&self->cursor, ((unsigned char)slotIndex - 1) & 1, headOld));
 
     bucket = &((Struct_140434470_bucket*)self)[(unsigned long long)slotIndex];
-    bucketList = (long long*)&bucket->unk08;
+    bucketList = (long long*)&bucket->head;
     entry = 0;
     while (1) {
         // Spin-lock the bucket, then pop its head entry.
@@ -128,35 +128,35 @@ extern "C" char sub_140434470(Struct_140434470_self* self /* src: GUESS (medium)
         } else {
             popped = 0;
         }
-        bucket->unk00 = 0;
+        bucket->lock = 0;
         _mm_mfence();
         if (!popped)
             return popped;  // src: GUESS (low)
         obj = (Struct_140434470_obj*)(*owner);
-        if (_InterlockedCompareExchange((long*)&((Struct_140434470_owner*)(*owner))->unk5C[0], 0x80000000, 0))
+        if (_InterlockedCompareExchange((long*)&((Struct_140434470_owner*)(*owner))->lock[0], 0x80000000, 0))
             goto LABEL_34;
         removeState = 2;
-        if (BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->sharedRef) && _InterlockedCompareExchange(&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+        if (BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->sharedRef) && _InterlockedCompareExchange(&entry->state, 0x70000000, 0x40000000) == 0x40000000) {
             // Remove the entry from the owner's hash table if it is present.
             tableSize = obj->tableSize;
             removeState = 3;
             table = obj->table;
             tableMask = (int)tableSize - 1;
-            probeIdx = (unsigned int)(tableSize - 1) & entry->unk00;
+            probeIdx = (unsigned int)(tableSize - 1) & entry->keyHash;
             while (*ARRAY_ELEMENT(long long, table, probeIdx) != (long long)entry) {
                 probeIdx = tableMask & (unsigned int)(5 * probeIdx + 1);
                 if (!--tableSize)
                     goto LABEL_19;
             }
             *ARRAY_ELEMENT(char*, table, (unsigned int)probeIdx) = g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry;
-            ++obj->unk4C;
-            --obj->unk50;
+            ++obj->freeCount;
+            --obj->entryCount;
             removeState = 0;
         LABEL_19:
             _mm_mfence();
         }
-        obj->unk5C = 0;
-        if (!removeState || (removeState == 3 && BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->sharedRef) && _InterlockedCompareExchange(&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000)) {
+        obj->lock = 0;
+        if (!removeState || (removeState == 3 && BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->sharedRef) && _InterlockedCompareExchange(&entry->state, 0x70000000, 0x40000000) == 0x40000000)) {
             // Drop the entry's reference and free it when the last one goes.
             sub_140427c60(&entry->sharedRef);
             if (entry) {
@@ -168,11 +168,11 @@ extern "C" char sub_140434470(Struct_140434470_self* self /* src: GUESS (medium)
                 helper = (Struct_140434470_helper*)entry->helper;
                 if (!helper)
                     goto LABEL_33;
-                curVal = helper->unk10;
+                curVal = helper->refCount;
                 do {
                     prevVal = curVal;
                     newVal = curVal - 0x1000;
-                    curVal = _InterlockedCompareExchange((long*)&helper->unk10, curVal - 0x1000, curVal);
+                    curVal = _InterlockedCompareExchange((long*)&helper->refCount, curVal - 0x1000, curVal);
                 } while (curVal != prevVal);
                 if ((newVal & 0xFFFFF000) != 0) {
                 LABEL_33:

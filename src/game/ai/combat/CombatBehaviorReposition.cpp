@@ -11,7 +11,7 @@ namespace {
 // Struct_140883400_tmpB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140883400_tmpB {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -19,15 +19,15 @@ namespace {
 // Struct_140883400_tmpA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140883400_tmpA {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140883400_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883400_unk00 {
     unsigned char _pad_0[0x128];
-    char* unk128;                       // 128
-    char* unk130;                       // 130
+    char* currentContext;                       // 128  src: GUESS (medium)
+    char* contextOffset;                       // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140883400_unk00) == 0x138, "Struct_140883400_unk00 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140883400_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883400_ctx {
     unsigned char _pad_0[0x158];
-    Struct_140883400_ctx_unk158* unk158;  // 158
+    Struct_140883400_ctx_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883400_ctx) == 0x160, "Struct_140883400_ctx layout");
 }
@@ -76,7 +76,7 @@ struct Struct_140883400_ctxInfo {
     unsigned int idA;                 // 28  src: GUESS (low)
     unsigned int idB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* handleA;                        // D0  src: GUESS (low)
     void* handleB;                        // D8  src: GUESS (low)
@@ -96,7 +96,7 @@ long long CombatBehaviorReposition::Enter() {
     Opaque_140883400_owner* owner /* src: GUESS (low) */ = (Opaque_140883400_owner*)this;
     Struct_140883400_ctxSlot* ctxSlot = (Struct_140883400_ctxSlot*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x6A0);  // src: GUESS (low)
     Struct_140883400_ctx* ctx = (Struct_140883400_ctx*)ctxSlot->context;  // src: GUESS (low)
-    Struct_140883400_ctxInfo* ctxInfo = ctx->unk158->unk20;  // src: GUESS (low)
+    Struct_140883400_ctxInfo* ctxInfo = ctx->behaviorController->unk20;  // src: GUESS (low)
     Struct_140883400_target* target = 0;  // src: GUESS (low)
     char* handleA;  // src: GUESS (low)
     // splitlocal_fix: retail stack record rsp+0x48..0x58 {keyA +0x0, ptrA +0x8} as ONE object (were separate locals)
@@ -109,7 +109,7 @@ long long CombatBehaviorReposition::Enter() {
     static_assert(sizeof(slf_v20_t1) <= 0x8, "splitlocal_fix: v21 overruns its retail slot");
     char* tmpA[2];  // src: GUESS (low)
     unsigned idA;  // src: GUESS (low)
-    if (ctxInfo->unkC8) {
+    if (ctxInfo->cacheCount) {
         handleA = (char*)ctxInfo->handleA;
         idA = 0;
     } else {
@@ -125,10 +125,10 @@ long long CombatBehaviorReposition::Enter() {
         ctx = (Struct_140883400_ctx*)ctxSlot->context;
     }
     tmpA[1] = handleA;
-    Struct_140883400_ctxInfo* info2 = ctx->unk158->unk20;  // src: GUESS (low)
+    Struct_140883400_ctxInfo* info2 = ctx->behaviorController->unk20;  // src: GUESS (low)
     char* handleB;  // src: GUESS (low)
     unsigned idB;  // src: GUESS (low)
-    if (info2->unkC8) {
+    if (info2->cacheCount) {
         handleB = (char*)info2->handleB;
         idB = 0;
     } else {
@@ -149,8 +149,8 @@ long long CombatBehaviorReposition::Enter() {
     if (CombatTargetMapUtilities_ReserveCurrentLocation(handleA /* src: GUESS (low) */, handleB /* src: GUESS (low) */, &refSlot)) {
         volatile long* newRef = refSlot;  // src: GUESS (low)
         char* pair[2];  // src: GUESS (low)
-        pair[0] = ((Struct_140883400_unk00*)ctxSlot->context)->unk128;
-        pair[1] = ((Struct_140883400_unk00*)ctxSlot->context)->unk130;
+        pair[0] = ((Struct_140883400_unk00*)ctxSlot->context)->currentContext;
+        pair[1] = ((Struct_140883400_unk00*)ctxSlot->context)->contextOffset;
         if (pair[0])
             target = (Struct_140883400_target*)(*(char**)pair[0] + (unsigned)(unsigned long long)pair[1]);
         NiRefObject* oldRef = (NiRefObject*)target->ref;  // src: GUESS (low)
@@ -173,13 +173,13 @@ long long CombatBehaviorReposition::Enter() {
     }
     if (tmpB[0]) {
         CombatTargetLocation* innerB = (CombatTargetLocation*)(tmpB[0] + 0x20);  // src: GUESS (low) [retyped innerB -> CombatTargetLocation: GUESS (confidence: medium), read off the code]
-        long r = _InterlockedExchangeAdd((volatile long*)&((Struct_140883400_tmpB*)tmpB[0])->unk28[0], -1) - 1;
+        long r = _InterlockedExchangeAdd((volatile long*)&((Struct_140883400_tmpB*)tmpB[0])->refCount[0], -1) - 1;
         if ((r & 0x3FF) == 0)
             innerB->DeleteThis();
     }
     if (tmpA[0]) {
         CombatTargetLocation* innerA = (CombatTargetLocation*)(tmpA[0] + 0x20);  // src: GUESS (low) [retyped innerA -> CombatTargetLocation: GUESS (confidence: medium), read off the code]
-        long r = _InterlockedExchangeAdd((volatile long*)&((Struct_140883400_tmpA*)tmpA[0])->unk28[0], -1) - 1;
+        long r = _InterlockedExchangeAdd((volatile long*)&((Struct_140883400_tmpA*)tmpA[0])->refCount[0], -1) - 1;
         if ((r & 0x3FF) == 0)
             innerA->DeleteThis();
     }

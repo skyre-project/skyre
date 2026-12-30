@@ -139,7 +139,7 @@ static_assert(sizeof(Struct_140fd42f0_node) == 0x408, "Struct_140fd42f0_node lay
 namespace {
 // Struct_140fd42f0_limit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd42f0_limit {
-    void* unk00;  // 00
+    void* nextBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd42f0_limit) == 0x8, "Struct_140fd42f0_limit layout");
 }
@@ -147,13 +147,13 @@ namespace {
 // Struct_140fd42f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd42f0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char headBlock[0x8];           // 08  src: GUESS (medium)
     void* listHead;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* tailBlock;                        // 18  src: GUESS (medium)
     void* tailNode;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     void* nextNode;                        // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int popCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140fd42f0_self) == 0x40, "Struct_140fd42f0_self layout");
@@ -684,42 +684,42 @@ bool BSTextureDB::GetCached(char* base_dir /* src: GUESS (low) */, s64* out_hand
 long long BSTextureDB::SetTexture(void* self__p) {
     SKD_FN(140fd42f0);
     Struct_140fd42f0_self* self /* src: GUESS (medium) */ = (Struct_140fd42f0_self*)self__p;
-    void** listHead = (void**)&self->unk08;  // src: GUESS (medium) list head slot at +0x8
+    void** listHead = (void**)&self->headBlock;  // src: GUESS (medium) list head slot at +0x8
     Struct_140fd42f0_node* node;  // src: GUESS (low) current node
     char* nextNode;  // src: GUESS (low) next node read from +0x400
     char* tailNode;  // src: GUESS (low) next node in the third list
     RelFn releaseNode = (RelFn)DeallocateFromScrapHeap;  // src: GUESS (medium) per-node release callback
-    if (self->unk38) {
+    if (self->popCount) {
         do {
             *(unsigned long long*)&self->nextNode += 8;
             Struct_140fd42f0_limit* limit = (Struct_140fd42f0_limit*)((char*)*listHead + 0x400);  // src: GUESS (low) bound for the cursor
             if ((unsigned long long)self->nextNode < (unsigned long long)limit) {
                 node = (Struct_140fd42f0_node*)*listHead;
             } else {
-                node = (Struct_140fd42f0_node*)limit->unk00;
-                if ((char*)*listHead == (char*)self->unk18) {
+                node = (Struct_140fd42f0_node*)limit->nextBlock;
+                if ((char*)*listHead == (char*)self->tailBlock) {
                     self->unk28 = 0;
                     *(unsigned long long*)&self->nextNode = 0;
                     self->listHead = listHead;
-                    self->unk18 = nullptr;
+                    self->tailBlock = nullptr;
                 } else {
                     self->nextNode = node;
                 }
                 releaseNode((char*)self, (char*)*listHead);
                 *listHead = node;
             }
-        } while (--self->unk38 != 0);
+        } while (--self->popCount != 0);
     } else {
         node = (Struct_140fd42f0_node*)*listHead;
     }
     if (node) {
         do {
             nextNode = node->nextNode;
-            if ((char*)node == (char*)self->unk18) {
+            if ((char*)node == (char*)self->tailBlock) {
                 self->unk28 = 0;
                 *(unsigned long long*)&self->nextNode = 0;
                 self->listHead = listHead;
-                self->unk18 = nullptr;
+                self->tailBlock = nullptr;
             } else {
                 self->nextNode = nextNode;
             }
@@ -729,7 +729,7 @@ long long BSTextureDB::SetTexture(void* self__p) {
         } while (nextNode);
     }
     self->listHead = listHead;
-    self->unk18 = nullptr;
+    self->tailBlock = nullptr;
     self->unk28 = 0;
     self->nextNode = nullptr;
     if (self->tailNode) {

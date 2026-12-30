@@ -19,7 +19,7 @@ namespace {
 // Struct_140d1ef90_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1ef90_s {
     unsigned char _pad_0[0x28];
-    Struct_140d1ef90_unk28* unk28;  // 28
+    Struct_140d1ef90_unk28* definition;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1ef90_s) == 0x30, "Struct_140d1ef90_s layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140d1ef90_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1ef90_v2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* owner;                        // 08  src: GUESS (low)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -58,11 +58,11 @@ extern "C" void* sub_140d1ef90(GASEnvironment* environment /* src: GUESS (high) 
         GFxASCharacter* c = environment->Target;
         if (c) {
             Struct_140d1ef90_s* s = (Struct_140d1ef90_s*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)c)->vf15)(c);
-            t = s->unk28->unk18;
+            t = s->definition->unk18;
         }
-        frameObj->unk08 = t;
+        frameObj->owner = t;
         frameObj->unk00 = DAT_141a28cd0;
-        frameObj->unk10 = 1;
+        frameObj->refCount = 1;
         frameObj->unk20 = 0;
         frameObj->unk28 = 0;
         frameObj->unk30 = 0;
@@ -76,12 +76,12 @@ extern "C" void* sub_140d1ef90(GASEnvironment* environment /* src: GUESS (high) 
     GArrayData_GPtr_Resize_177d0(&environment->LocalFrames, &environment->LocalFrames, (long long)environment->LocalFrames_Size + 1);
     char* end = (char*)&((unsigned long long*)environment->LocalFrames)[(long long)environment->LocalFrames_Size];
     if (frameObj)
-        frameObj->unk10 = (frameObj->unk10 + 1) & 0x8fffffffu;
+        frameObj->refCount = (frameObj->refCount + 1) & 0x8fffffffu;
     *(void**)(end - 8) = frameObj;
     if (frameObj) {
-        unsigned int ecx = frameObj->unk10;
+        unsigned int ecx = frameObj->refCount;
         if ((ecx & 0x3ffffffu) != 0) {
-            frameObj->unk10 = ecx - 1;
+            frameObj->refCount = ecx - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)frameObj);
         }
     }

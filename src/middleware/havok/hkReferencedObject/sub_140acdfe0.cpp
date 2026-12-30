@@ -55,17 +55,17 @@ namespace {
 // Struct_140acdfe0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acdfe0_v14 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* node;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    int unk68;  // 68
+    int delegateIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
-    int unk70;                          // 70
-    int unk74;                          // 74
-    int unk78;                          // 78
+    int childCount;                          // 70  src: GUESS (medium)
+    int firstChild;                          // 74  src: GUESS (medium)
+    int syncPartnerIndex;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x9];
-    unsigned char unk85;  // 85
+    unsigned char isActive;  // 85  src: GUESS (low)
     unsigned char _pad_86[0x3];
-    unsigned char unk89;  // 89
+    unsigned char isDelegated;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140acdfe0_v14) == 0x90, "Struct_140acdfe0_v14 layout");
@@ -75,8 +75,8 @@ namespace {
 // Struct_140acdfe0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acdfe0_v15 {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float duration;                        // 40  src: GUESS (low)
+    float localTime;                        // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acdfe0_v15) == 0x48, "Struct_140acdfe0_v15 layout");
 }
@@ -85,12 +85,12 @@ namespace {
 // Struct_140acdfe0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acdfe0_v16 {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float duration;                        // 40  src: GUESS (low)
+    float localTime;                        // 44  src: GUESS (medium)
     unsigned char _pad_48[0x20];
-    int unk68;  // 68
+    int delegateIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    unsigned char unk89;  // 89
+    unsigned char isDelegated;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140acdfe0_v16) == 0x90, "Struct_140acdfe0_v16 layout");
@@ -131,35 +131,35 @@ extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long key /
                 Struct_140acbb50* activeNodes = self->activeNodes;
                 __int64 unk00 = (long long)activeNodes->unk00;
                 Struct_140acdfe0_v14* nodeInfo = (Struct_140acdfe0_v14*)(position + (long long)activeNodes->unk00);
-                if (nodeInfo->unk85) {
+                if (nodeInfo->isActive) {
                     Struct_140acdfe0_v15* object;
-                    if (nodeInfo->unk89)
-                        object = (Struct_140acdfe0_v15*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->unk68];
+                    if (nodeInfo->isDelegated)
+                        object = (Struct_140acdfe0_v15*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->delegateIndex];
                     else
                         object = (Struct_140acdfe0_v15*)(position + (long long)activeNodes->unk00);
                     if (remaining == startIndex) {
-                        object->unk44 = value;
+                        object->localTime = value;
                     } else {
-                        Struct_140acdfe0_v16* syncPartner = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->unk78];
-                        if (syncPartner->unk89)
-                            syncPartner = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[syncPartner->unk68];
-                        if (object->unk40 == 0.0f || syncPartner->unk40 == 0.0f) {
-                            *(unsigned int*)&object->unk44 = *(unsigned int*)&syncPartner->unk44;
+                        Struct_140acdfe0_v16* syncPartner = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->syncPartnerIndex];
+                        if (syncPartner->isDelegated)
+                            syncPartner = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[syncPartner->delegateIndex];
+                        if (object->duration == 0.0f || syncPartner->duration == 0.0f) {
+                            *(unsigned int*)&object->localTime = *(unsigned int*)&syncPartner->localTime;
                         } else {
                             char buffer[16];
-                            hkbGeneratorSyncInfo_findActiveInterval(syncPartner, syncPartner->unk44, buffer);
-                            hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(object, buffer, &object->unk44);
+                            hkbGeneratorSyncInfo_findActiveInterval(syncPartner, syncPartner->localTime, buffer);
+                            hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(object, buffer, &object->localTime);
                         }
                     }
                     typedef void (*VFn)(void*, float);
                     // hkfix: the object is the POINTER stored at +0x58 (retail: mov rcx,[rdi+0x58]; mov rax,[rcx]).
-                    char* obj = (char*)nodeInfo->unk58;
-                    (*(VFn*)(*(char**)obj + 0xD0))(obj, object->unk44);
-                    int unk70 = nodeInfo->unk70;
+                    char* obj = (char*)nodeInfo->node;
+                    (*(VFn*)(*(char**)obj + 0xD0))(obj, object->localTime);
+                    int unk70 = nodeInfo->childCount;
                     int i = 0;
                     int childSlot;
                     while (i < unk70) {
-                        childSlot = i + nodeInfo->unk74;
+                        childSlot = i + nodeInfo->firstChild;
                         ++i;
                         current[((int*)(*(long long*)self->activeNodesChildrenIndices.unk00))[childSlot]] = 1;
                     }

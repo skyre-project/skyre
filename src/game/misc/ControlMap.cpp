@@ -394,7 +394,7 @@ static_assert(sizeof(Struct_140cf1150_out) == 0x18, "Struct_140cf1150_out layout
 namespace {
 // Struct_140cf1150_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf1150_list {
-    Struct_140cf1150_unk00_el* unk00;                        // 00
+    Struct_140cf1150_unk00_el* mappings;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -877,9 +877,9 @@ char ControlMap::GetMappingFromEventName(u64* key /* src: GUESS (medium) */, int
         return 0;
     Struct_140cf1150_list* list = (Struct_140cf1150_list*)(bucket + (long long)recordIndex * 0x18);  // src: GUESS (medium)
     unsigned int count = list->count;  // src: GUESS (medium)
-    Struct_140cf1150_cur* cur = (Struct_140cf1150_cur*)(count ? (char*)list->unk00 : 0);  // src: GUESS (medium)
+    Struct_140cf1150_cur* cur = (Struct_140cf1150_cur*)(count ? (char*)list->mappings : 0);  // src: GUESS (medium)
     for (;;) {
-        char* end = count ? (char*)(list->unk00)[count].unk00 : 0;  // src: GUESS (medium)
+        char* end = count ? (char*)(list->mappings)[count].unk00 : 0;  // src: GUESS (medium)
         if ((char*)cur == end)
             break;
         if (*(unsigned long long*)cur == *key) {

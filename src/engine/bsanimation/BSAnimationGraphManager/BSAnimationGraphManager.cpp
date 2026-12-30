@@ -49,7 +49,7 @@ struct Struct_14054bcd0_unk08_el {
 namespace {
 // Struct_140bc2df0_subMgrSlot_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bc2df0_subMgrSlot_el {
-    unsigned long long unk00;  // 00
+    unsigned long long taggedManager;  // 00  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_14054baf0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054baf0_entry {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char characterInstance[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
 };
 static_assert(sizeof(Struct_14054baf0_entry) == 0xC8, "Struct_14054baf0_entry layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140550ec0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550ec0_node {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char syncAnimEvents[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbHkxDB__ProjectDBData)
 };
 static_assert(sizeof(Struct_140550ec0_node) == 0x108, "Struct_140550ec0_node layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_14054baf0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054baf0_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char lookupTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054baf0_unk00) == 0x10, "Struct_14054baf0_unk00 layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_140550ec0_guardOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140550ec0_guardOwner {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140550ec0_guardOwner) == 0x8, "Struct_140550ec0_guardOwner layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_140a0b040_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0b040_ctx {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float variableValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0b040_ctx) == 0xC, "Struct_140a0b040_ctx layout");
 }
@@ -178,8 +178,8 @@ static_assert(sizeof(Struct_140bc1230_unk00) == 0x2A0C, "Struct_140bc1230_unk00 
 namespace {
 // Struct_14054baf0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054baf0_result {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int handle;                 // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
     Struct_14054baf0_result* next;     // 10  src: GUESS (medium)
 };
@@ -190,9 +190,9 @@ namespace {
 // Struct_140550ec0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550ec0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     char* buckets;  // 28  src: GUESS (low)
 };
@@ -255,8 +255,8 @@ struct Opaque_140bc1d80_otherLock;
 namespace {
 // Struct_14054baf0_guardOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054baf0_guardOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054baf0_guardOwner) == 0x8, "Struct_14054baf0_guardOwner layout");
 }
@@ -282,7 +282,7 @@ static_assert(sizeof(Struct_14054bcd0_table) == 0x10, "Struct_14054bcd0_table la
 namespace {
 // Struct_140550ec0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550ec0_bucket {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     Struct_140550ec0_bucket* next;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140550ec0_bucket) == 0x10, "Struct_140550ec0_bucket layout");
@@ -292,7 +292,7 @@ namespace {
 // Struct_140550ec0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550ec0_outObj {
     Struct_14054bcd0_slot* keyPtr;       // 00  src: GUESS (low)
-    char unk08;                         // 08
+    char isFound;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140550ec0_outObj) == 0x10, "Struct_140550ec0_outObj layout");
@@ -302,7 +302,7 @@ namespace {
 // Struct_140a0b040_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0b040_tls {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int allocTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140a0b040_tls) == 0x770, "Struct_140a0b040_tls layout");
@@ -321,7 +321,7 @@ namespace {
 // Struct_14054baf0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054baf0_owner {
     Struct_14054baf0_owner_unk00* table;  // 00  src: GUESS (low)
-    void* unk08;                          // 08
+    void* reference;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054baf0_owner) == 0x10, "Struct_14054baf0_owner layout");
 }
@@ -330,9 +330,9 @@ namespace {
 // Struct_14054baf0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054baf0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long buckets;  // 28  src: GUESS (low)
 };
@@ -343,10 +343,10 @@ namespace {
 // Struct_140a0b040_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a0b040_node {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140a0b040_node) == 0x58, "Struct_140a0b040_node layout");
@@ -889,7 +889,7 @@ namespace {
 // Struct_140bc2df0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc2df0_v17 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc2df0_v17) == 0xC, "Struct_140bc2df0_v17 layout");
 }
@@ -905,8 +905,8 @@ static_assert(sizeof(Struct_140bc2df0_a3) == 0x18, "Struct_140bc2df0_a3 layout")
 namespace {
 // Struct_140bc2df0_innerGuardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc2df0_innerGuardPtr {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc2df0_innerGuardPtr) == 0x8, "Struct_140bc2df0_innerGuardPtr layout");
 }
@@ -1075,22 +1075,22 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
             Struct_14054bcd0_slot* entrySlot = &((Struct_14054bcd0_slot*)entries)[(unsigned long long)index];  // src: GUESS (medium)
             if (entrySlot->graph) {
                 result = (Struct_14054baf0_result*)BShkbAnimationGraph_GetClassID(entrySlot->graph);
-                if (result->unk00 == *(unsigned long long*)BShkbAnimationGraph_GraphTypeName) {
+                if (result->key == *(unsigned long long*)BShkbAnimationGraph_GraphTypeName) {
                     Struct_14054baf0_entry* entry = (Struct_14054baf0_entry*)entrySlot->graph;  // src: GUESS (medium) matching entry object
                     Struct_14054baf0_owner* owner = (Struct_14054baf0_owner*)*ownerSlot;  // src: GUESS (medium) table owner
                     unsigned val[2];  // src: GUESS (medium) one 8-byte record at rsp+0x28
                     val[0] = 0;
-                    unsigned long long key = (unsigned long long)&entry->unkC0;  // src: GUESS (medium) lookup key
+                    unsigned long long key = (unsigned long long)&entry->characterInstance;  // src: GUESS (medium) lookup key
                     Struct_14054baf0_table* table = (Struct_14054baf0_table*)owner->table;  // src: GUESS (medium) hash table object
                     unsigned hashOut;  // src: GUESS (low) hash output of sub_140ce25f0
                     BSCRC32_CRC_8Bytes(&hashOut, key);
                     unsigned long long buckets = table->buckets;  // src: GUESS (low) bucket array
                     if (buckets) {
-                        result = &((Struct_14054baf0_result*)buckets)[(hashOut & (unsigned)(table->unk0C - 1))];
+                        result = &((Struct_14054baf0_result*)buckets)[(hashOut & (unsigned)(table->capacity - 1))];
                         for (bool done = result->next == 0; !done;
-                             done = (unsigned long long)result == table->unk18) {
-                            if (result->unk00 == key) {
-                                val[0] = result->unk08;
+                             done = (unsigned long long)result == table->sentinel) {
+                            if (result->key == key) {
+                                val[0] = result->handle;
                                 val[1] = result->unk0C;
                                 goto LABEL_13;
                             }
@@ -1099,11 +1099,11 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
                     }
                     {
                         unsigned scratchIn[2];  // src: GUESS (low) scratch for sub_1402f60c0
-                        val[0] = *TESObjectREFR_GetHandle_f60c0((char*)owner->unk08, scratchIn);
+                        val[0] = *TESObjectREFR_GetHandle_f60c0((char*)owner->reference, scratchIn);
                     }
                     val[1] = 0xFFFFFFFF;
                     char scratch[16];  // src: GUESS (low) scratch for sub_14054bf10
-                    result = (Struct_14054baf0_result*)BSScatterTable_Insert_4bf10((char*)((Struct_14054baf0_unk00*)owner->table)->unk08, &key, val, scratch);
+                    result = (Struct_14054baf0_result*)BSScatterTable_Insert_4bf10((char*)((Struct_14054baf0_unk00*)owner->table)->lookupTable, &key, val, scratch);
                 }
             }
         LABEL_13:
@@ -1111,13 +1111,13 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
         } while (index < this->graphs.size);
     }
     Struct_14054baf0_guardOwner* guardOwner = (Struct_14054baf0_guardOwner*)guard[0];  // src: GUESS (medium) lock owner record
-    if (guardOwner && (_mm_lfence(), result = (Struct_14054baf0_result*)GetCurrentThreadId(), guardOwner->unk00 == (unsigned)(unsigned long long)result)) {
-        if (guardOwner->unk04 == 1) {
-            guardOwner->unk00 = 0;
+    if (guardOwner && (_mm_lfence(), result = (Struct_14054baf0_result*)GetCurrentThreadId(), guardOwner->owningThread == (unsigned)(unsigned long long)result)) {
+        if (guardOwner->lockCount == 1) {
+            guardOwner->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&guardOwner->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&guardOwner->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&guardOwner->unk04);
+            _InterlockedDecrement((volatile long*)&guardOwner->lockCount);
         }
         result = (Struct_14054baf0_result*)(unsigned)origTagCopy;
         *tagSlot = origTagCopy;
@@ -1272,7 +1272,7 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                     result = (long long)*slot;
                     Struct_140550ec0_outObj* outObj = (Struct_140550ec0_outObj*)*outKey;  // src: GUESS (medium)
                     Struct_140550ec0_node* node = (Struct_140550ec0_node*)*(char**)&((BShkbAnimationGraph*)(*slot))->projectDBData;  // src: GUESS (medium)
-                    Struct_140550ec0_table* table = (Struct_140550ec0_table*)&node->unk100;  // src: GUESS (medium)
+                    Struct_140550ec0_table* table = (Struct_140550ec0_table*)&node->syncAnimEvents;  // src: GUESS (medium)
                     if (!node)
                         table = 0;
                     if (table) {
@@ -1283,11 +1283,11 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                         char* buckets = table->buckets;  // src: GUESS (medium)
                         char found = 0;  // src: GUESS (medium)
                         if (buckets) {
-                            Struct_140550ec0_bucket* bucket = ARRAY_ELEMENT(Struct_140550ec0_bucket, buckets, (unsigned long long)((table->unk0C - 1) & crcHash));  // src: GUESS (medium)
+                            Struct_140550ec0_bucket* bucket = ARRAY_ELEMENT(Struct_140550ec0_bucket, buckets, (unsigned long long)((table->capacity - 1) & crcHash));  // src: GUESS (medium)
                             if (bucket->next) {
-                                while (bucket->unk00 != keyPtr->graph) {
+                                while (bucket->key != keyPtr->graph) {
                                     bucket = bucket->next;
-                                    if ((void**)bucket == (void**)table->unk18)
+                                    if ((void**)bucket == (void**)table->sentinel)
                                         goto L16;
                                 }
                                 BSFixedString_assign_b11e0((char**)&tmpList, (char**)bucket);
@@ -1296,10 +1296,10 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                         }
                     L16:
                         BSFixedString_Release((clib::BSFixedString*)&tmpList);
-                        outObj->unk08 = found;
+                        outObj->isFound = found;
                         keepGoing = 0;
                     } else {
-                        outObj->unk08 = 0;
+                        outObj->isFound = 0;
                         keepGoing = 0;
                     }
                 }
@@ -1309,12 +1309,12 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
         Struct_140550ec0_guardOwner* guardOwner = (Struct_140550ec0_guardOwner*)guard[0];  // src: GUESS (medium)
         unsigned tid;  // src: GUESS (high)
         if (guardOwner && (_mm_lfence(), tid = GetCurrentThreadId(), *(unsigned*)guardOwner == tid)) {
-            if (*(unsigned int*)&guardOwner->unk04 == 1) {
+            if (*(unsigned int*)&guardOwner->lockCount == 1) {
                 *(unsigned*)guardOwner = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)guardOwner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)guardOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)guardOwner->unk04);
+                _InterlockedDecrement((volatile long*)guardOwner->lockCount);
             }
             *tlsTag = prevTag;
             result = prevTag;
@@ -1457,8 +1457,8 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
     lockGuard.p = nullptr;
     // per-thread data block; flag at +0x768 is saved and set around the walk
     Struct_140a0b040_tls* tls = (Struct_140a0b040_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int savedFlag = tls->unk768;  // src: GUESS (medium)
-    tls->unk768 = 0x3A;
+    int savedFlag = tls->allocTag;  // src: GUESS (medium)
+    tls->allocTag = 0x3A;
     BSAutoLock_BSSpinLock_ctor(&lockGuard.p, &this->dependentManagerLock);
 
     u64 entryCount = this->subManagers.size;  // src: GUESS (medium)
@@ -1473,17 +1473,17 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
             // low bit of the stored pointer is a tag; mask it off
             Struct_140a0b040_node* node = (Struct_140a0b040_node*)(*entry & 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (medium)
             if (node) {
-                int savedInner = tls->unk768;  // src: GUESS (medium)
-                tls->unk768 = 0x3A;
+                int savedInner = tls->allocTag;  // src: GUESS (medium)
+                tls->allocTag = 0x3A;
                 Opaque_140a0b040_innerGuard* innerGuard = nullptr;  // src: GUESS (medium)
                 BSAutoLock_BSSpinLock_ctor(&innerGuard, (void*)((unsigned long long)node + 0xA0));
-                for (unsigned int i = 0; i < node->unk50; ++i) {  // src: GUESS (medium)
-                    char* base = (char*)&node->unk48;  // src: GUESS (medium)
-                    if (node->unk40 >= 0)
-                        base = (char*)node->unk48;
+                for (unsigned int i = 0; i < node->graphCount; ++i) {  // src: GUESS (medium)
+                    char* base = (char*)&node->graphs;  // src: GUESS (medium)
+                    if (node->graphCapacity >= 0)
+                        base = (char*)node->graphs;
                     BShkbAnimationGraph* elem = (BShkbAnimationGraph*)(((char**)base)[i]);  // src: GUESS (medium)
                     if (elem) {
-                        bool changed = elem->SetGraphVariableFloat((long long*)ctx, ((Struct_140a0b040_ctx*)ctx)->unk08);  // src: GUESS (low)
+                        bool changed = elem->SetGraphVariableFloat((long long*)ctx, ((Struct_140a0b040_ctx*)ctx)->variableValue);  // src: GUESS (low)
                         if (changed || ctx[0xC])
                             changed = true;
                         ctx[0xC] = changed;
@@ -1491,13 +1491,13 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
                 }
                 if (innerGuard)
                     ReleaseLock((Lock*)innerGuard);
-                tls->unk768 = savedInner;
+                tls->allocTag = savedInner;
             }
             ++entry;
         } while (entry != entryEnd);
     }
 
-    tls->unk768 = savedFlag;
+    tls->allocTag = savedFlag;
     return savedFlag;  // src: GUESS (low)
 }
 
@@ -2193,12 +2193,12 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
         if (matchIdx != 0xFFFFFFFFu)
             break;
         matchIdx = i;
-        if (*managerRef != (((Struct_140bc2df0_subMgrSlot_el*)(*(char**)subMgrSlot))[(size_t)i].unk00 & 0xFFFFFFFFFFFFFFFEull))
+        if (*managerRef != (((Struct_140bc2df0_subMgrSlot_el*)(*(char**)subMgrSlot))[(size_t)i].taggedManager & 0xFFFFFFFFFFFFFFFEull))
             matchIdx = 0xFFFFFFFFu;
     }
     result = 0;
     if (matchIdx != 0xFFFFFFFFu) {
-        matchFlags = *(char*)&((Struct_140bc2df0_subMgrSlot_el*)(*(char**)subMgrSlot))[(size_t)matchIdx].unk00;
+        matchFlags = *(char*)&((Struct_140bc2df0_subMgrSlot_el*)(*(char**)subMgrSlot))[(size_t)matchIdx].taggedManager;
         BSTArray_Remove_c40b0(subMgrSlot, matchIdx, 1);
         if ((matchFlags & 1) != 0) {
             ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&innerGuard, (volatile unsigned long*)&((BSAnimationGraphManager*)(*managerRef))->updateLock.owningThread);
@@ -2230,7 +2230,7 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
                     remaining = resultCount;
                     do {
                         element = (Struct_140bc2df0_v17*)*cursor;
-                        if (*cursor && _InterlockedDecrement((volatile long*)&element->unk08) == 0)
+                        if (*cursor && _InterlockedDecrement((volatile long*)&element->refCount) == 0)
                             ((PolymorphicObject*)element)->DeletingDtor(1);
                         ++cursor;
                         --remaining;
@@ -2243,13 +2243,13 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
             innerGuardPtr = innerGuard;
             if (innerGuardPtr) {
                 _mm_lfence();
-                if (innerGuardPtr->unk00 == GetCurrentThreadId()) {
-                    if (innerGuardPtr->unk04 == 1) {
-                        innerGuardPtr->unk00 = 0;
+                if (innerGuardPtr->owningThread == GetCurrentThreadId()) {
+                    if (innerGuardPtr->lockCount == 1) {
+                        innerGuardPtr->owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&innerGuardPtr->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&innerGuardPtr->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&innerGuardPtr->unk04);
+                        _InterlockedDecrement((volatile long*)&innerGuardPtr->lockCount);
                     }
                 }
             }
@@ -2259,13 +2259,13 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
     outerGuardPtr = outerGuard;
     if (outerGuardPtr) {
         _mm_lfence();
-        if (outerGuardPtr->unk00 == GetCurrentThreadId()) {
-            if (outerGuardPtr->unk04 == 1) {
-                outerGuardPtr->unk00 = 0;
+        if (outerGuardPtr->owningThread == GetCurrentThreadId()) {
+            if (outerGuardPtr->lockCount == 1) {
+                outerGuardPtr->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&outerGuardPtr->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&outerGuardPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&outerGuardPtr->unk04);
+                _InterlockedDecrement((volatile long*)&outerGuardPtr->lockCount);
             }
         }
     }

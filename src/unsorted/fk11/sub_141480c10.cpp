@@ -19,7 +19,7 @@ struct Struct_141480c10_a1 {
     unsigned long long unk38;           // 38
     unsigned int unk40;                 // 40
     unsigned int unk44;                 // 44
-    void* unk48;                        // 48
+    void* self;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141480c10_a1) == 0x50, "Struct_141480c10_a1 layout");
 }
@@ -50,6 +50,6 @@ extern "C" void* sub_141480c10(Struct_141480c10_a1* object /* src: GUESS (low) *
     }
     object->unk40 = 0;
     object->unk44 = 4;
-    object->unk48 = object;
+    object->self = object;
     return object;
 }

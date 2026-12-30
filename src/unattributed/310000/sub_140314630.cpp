@@ -13,9 +13,9 @@ struct TESObjectREFR;
 namespace {
 // Struct_140314630_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140314630_DAT_14331c458 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140314630_DAT_14331c458) == 0xC, "Struct_140314630_DAT_14331c458 layout");
 }
@@ -24,15 +24,15 @@ struct TESObjectCELL;
 namespace {
 // Struct_140314630_best: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140314630_best {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    void* unk10;                        // 10
-    float unk18;                        // 18
+    float posX;                        // 00  src: GUESS (medium)
+    float posY;                        // 04  src: GUESS (medium)
+    float posZ;                        // 08  src: GUESS (medium)
+    float nearestDistSq;                        // 0C  src: GUESS (medium)
+    void* nearestRef;                        // 10  src: GUESS (medium)
+    float markerDistSq;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    char unk28;                         // 28
+    void* markerRef;                        // 20  src: GUESS (medium)
+    char checkLanding;                         // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140314630_best) == 0x30, "Struct_140314630_best layout");
@@ -66,23 +66,23 @@ struct RefHold {
 
 // best: caller's best-hit record; ref: entry under test (src: GUESS (medium))
 extern "C" char sub_140314630(Struct_140314630_best* best /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) {
-    float dx = ref->data.location.x - best->unk00;  // src: GUESS (medium)
-    float dy = ref->data.location.y - best->unk04;  // src: GUESS (medium)
-    float dz = ref->data.location.z - best->unk08;  // src: GUESS (medium)
+    float dx = ref->data.location.x - best->posX;  // src: GUESS (medium)
+    float dy = ref->data.location.y - best->posY;  // src: GUESS (medium)
+    float dz = ref->data.location.z - best->posZ;  // src: GUESS (medium)
     float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
     unsigned char flag = TESObjectREFR_IsDragonCrashMarker(ref);  // src: GUESS (low)
     float radiusSq;  // src: GUESS (medium)
     if (flag)
-        radiusSq = best->unk18;
+        radiusSq = best->markerDistSq;
     else
-        radiusSq = best->unk0C;
+        radiusSq = best->nearestDistSq;
     if (distSq >= radiusSq)
         return 1;
-    if (best->unk28) {
+    if (best->checkLanding) {
         float pos[3];  // src: GUESS (medium)
-        pos[0] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->unk00;
-        pos[1] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-        pos[2] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+        pos[0] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->x;
+        pos[1] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->y;
+        pos[2] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->z;
         if (!PlayerCharacter_IsValidMountLandingSpot((TESForm*)g_pPlayer, ref, pos))
             return 1;
     }
@@ -110,14 +110,14 @@ extern "C" char sub_140314630(Struct_140314630_best* best /* src: GUESS (medium)
         }
     }
     if (!flag) {
-        best->unk0C = distSq;
-        best->unk10 = ref;
+        best->nearestDistSq = distSq;
+        best->nearestRef = ref;
         return 1;
     }
     char result = 1;  // src: GUESS (low)
     if (!((((unsigned char)*(char*)&ref->inGameFormFlags) >> 4) & 1)) {
-        best->unk18 = distSq;
-        best->unk20 = ref;
+        best->markerDistSq = distSq;
+        best->markerRef = ref;
     }
     return result;
 }

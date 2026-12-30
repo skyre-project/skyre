@@ -23,20 +23,20 @@ namespace {
 // Struct_140248dc0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140248dc0_v3 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float panX;                        // 10  src: GUESS (medium)
+    float panY;                        // 14  src: GUESS (medium)
+    float panZ;                        // 18  src: GUESS (medium)
+    float zoomInput;                        // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x18];
     float minX;                        // 38  src: GUESS (low)
     float minY;                        // 3C  src: GUESS (low)
-    float unk40;                        // 40
+    float topZ;                        // 40  src: GUESS (low)
     float maxX;                        // 44  src: GUESS (low)
     float maxY;                        // 48  src: GUESS (low)
-    float unk4C;                        // 4C
+    float bottomZ;                        // 4C  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    void* unk58;                        // 58
-    float unk60;                        // 60
+    void* niCamera;                        // 58  src: GUESS (medium)
+    float rotationAngle;                        // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140248dc0_v3) == 0x68, "Struct_140248dc0_v3 layout");
@@ -120,7 +120,7 @@ void LocalMapCamera__DefaultState::Update_140248dc0() {
     NiPtrGuard camGuard;
     if (this->camera->GetCameraRoot((NiNode**)&camGuard.p)) {
         Struct_140248dc0_v3* mapCamera = (Struct_140248dc0_v3*)this->camera;  // src: GUESS (confidence: medium)
-        __m128 sc = sincosf_a8050(mapCamera->unk60);
+        __m128 sc = sincosf_a8050(mapCamera->rotationAngle);
         float sinA = _mm_cvtss_f32(sc);
         float cosA = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         float negSinA = -sinA;
@@ -166,7 +166,7 @@ void LocalMapCamera__DefaultState::Update_140248dc0() {
             minRY = minf_ss(ry, minRY);
         }
 
-        float zoom = mapCamera->unk1C + this->zoom;
+        float zoom = mapCamera->zoomInput + this->zoom;
         zoom = maxf_ss(zoom, 0.0f);
         zoom = minf_ss(zoom, 1.0f);
         this->zoom = zoom;
@@ -186,13 +186,13 @@ void LocalMapCamera__DefaultState::Update_140248dc0() {
             aspect = baseH / baseW;
         }
 
-        float dx = mapCamera->unk10;
-        float dy = mapCamera->unk14;
-        float dz = mapCamera->unk18;
+        float dx = mapCamera->panX;
+        float dy = mapCamera->panY;
+        float dz = mapCamera->panZ;
         if (baseW != 0.0f) {
             float scale = frustW / baseW;
             dx = scale * dx;
-            dy = scale * mapCamera->unk14;
+            dy = scale * mapCamera->panY;
             dz = scale * dz;
         }
 
@@ -208,9 +208,9 @@ void LocalMapCamera__DefaultState::Update_140248dc0() {
         frustum.t = frustH;
         frustum.b = -frustH;
         frustum.n = 100.0f;
-        frustum.f = (mapCamera->unk40 - mapCamera->unk4C) + 100.0f;
+        frustum.f = (mapCamera->topZ - mapCamera->bottomZ) + 100.0f;
         frustum.ortho = 1;
-        NiCamera_SetViewFrustum((char*)mapCamera->unk58, (const char*)&frustum);
+        NiCamera_SetViewFrustum((char*)mapCamera->niCamera, (const char*)&frustum);
 
         float extX = maxf_ss(halfW - frustum.r, 0.0f);
         float extY = maxf_ss(halfH - frustum.t, 0.0f);
@@ -255,7 +255,7 @@ void LocalMapCamera__DefaultState::Update_140248dc0() {
 
         float worldY = finalY + this->initialPosition.y;
         float worldX = finalX + this->initialPosition.x;
-        float worldZ = mapCamera->unk40 + 100.0f;
+        float worldZ = mapCamera->topZ + 100.0f;
 
         Struct_140248dc0_cam* cam = (Struct_140248dc0_cam*)camGuard.p;
         cam->worldX = worldX;

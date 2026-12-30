@@ -17,12 +17,12 @@
 namespace {
 // Struct_1408c9d50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9d50_entry {
-    void* unk00;                        // 00
+    void* navmesh;                        // 00  src: GUESS (medium)
     unsigned short flags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float locationX;                        // 10  src: GUESS (medium)
+    float locationY;                        // 14  src: GUESS (medium)
+    float locationZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9d50_entry) == 0x20, "Struct_1408c9d50_entry layout");
 }
@@ -40,15 +40,15 @@ namespace {
 struct Struct_1408c9d50_self {
     unsigned char _pad_0[0x20];
     void* losMap;                         // 20
-    Struct_1408c9d50_self_unk28* unk28;  // 28
+    Struct_1408c9d50_self_unk28* search;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9d50_self) == 0x30, "Struct_1408c9d50_self layout");
 }
 namespace {
 // Struct_1408c9d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9d50_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int triangleOffset;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9d50_node) == 0x10, "Struct_1408c9d50_node layout");
@@ -57,14 +57,14 @@ namespace {
 // Struct_1408c9d50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9d50_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* triangleValues;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    unsigned int unk50;  // 50
+    unsigned int triangleCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1408c9d50_table) == 0x58, "Struct_1408c9d50_table layout");
@@ -76,7 +76,7 @@ namespace {
 // Struct_1408c9eb0_hostNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c9eb0_hostNode {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char losGridMap[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9eb0_hostNode) == 0xE8, "Struct_1408c9eb0_hostNode layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_1408c9eb0_smartPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c9eb0_smartPtr {
     unsigned char _pad_0[0x160];
-    char* unk160;  // 160
+    char* combatController;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9eb0_smartPtr) == 0x168, "Struct_1408c9eb0_smartPtr layout");
 }
@@ -92,9 +92,9 @@ namespace {
 // Struct_1408c9eb0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c9eb0_rec {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float targetX;                        // 10  src: GUESS (medium)
+    float targetY;                        // 14  src: GUESS (medium)
+    float targetZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408c9eb0_rec) == 0x20, "Struct_1408c9eb0_rec layout");
@@ -105,12 +105,12 @@ namespace {
 struct Struct_1408c9eb0_self {
     unsigned char _pad_0[0x8];
     void* searchVolume;                        // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float wanderX;                        // 10  src: GUESS (medium)
+    float wanderY;                        // 14  src: GUESS (medium)
+    float wanderZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* losMap;                        // 20
-    void* unk28;                        // 28
+    void* search;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9eb0_self) == 0x30, "Struct_1408c9eb0_self layout");
 }
@@ -118,11 +118,11 @@ namespace {
 // Struct_1408c9eb0_xform: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9eb0_xform {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float originX;                        // 40  src: GUESS (medium)
+    float originY;                        // 44  src: GUESS (medium)
+    float originZ;                        // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x24];
-    float unk70;  // 70
+    float radius;  // 70  src: GUESS (low) (field of BSPathingLOSGridMap)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_1408c9eb0_xform) == 0x78, "Struct_1408c9eb0_xform layout");
@@ -193,10 +193,10 @@ int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     SKD_FN(1408c9d50);
     Struct_1408c9d50_self* self /* src: GUESS (high) */ = (Struct_1408c9d50_self*)this;
     Struct_1408c9d50_entry* entry /* src: GUESS (medium) */ = (Struct_1408c9d50_entry*)entry__p;
-    float* target = (float*)self->unk28->unk168;  // src: GUESS (medium)
-    float dy = entry->unk14 - target[5];
-    float dx = entry->unk10 - target[4];
-    float dz = entry->unk18 - target[6];
+    float* target = (float*)self->search->unk168;  // src: GUESS (medium)
+    float dy = entry->locationY - target[5];
+    float dx = entry->locationX - target[4];
+    float dz = entry->locationZ - target[6];
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (high)
     // Outside the gate radius: nothing to do.
     if (distSq <= fCombatSearchWanderDistance * fCombatSearchWanderDistance)
@@ -205,24 +205,24 @@ int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     if (!table)
         return 1;
     unsigned short flags = entry->flags;  // src: GUESS (low)
-    unsigned key = (*(unsigned (**)(void*))(*(char**)entry->unk00 + 8))(entry->unk00);  // src: GUESS (medium)
+    unsigned key = (*(unsigned (**)(void*))(*(char**)entry->navmesh + 8))(entry->navmesh);  // src: GUESS (medium)
     int hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 2;
-    unsigned long long bucketIndex = (unsigned long long)(table->unk0C - 1) & (unsigned long long)(unsigned)hash;  // src: GUESS (medium)
+    unsigned long long bucketIndex = (unsigned long long)(table->mapCapacity - 1) & (unsigned long long)(unsigned)hash;  // src: GUESS (medium)
     Struct_1408c9d50_node* node = (Struct_1408c9d50_node*)(buckets + 0x10 * bucketIndex);  // src: GUESS (medium)
     if (!node->next)
         return 2;
     // Walk the collision chain until the key matches or we wrap to the sentinel.
-    while (node->unk00 != key) {
+    while (node->key != key) {
         node = (Struct_1408c9d50_node*)node->next;
-        if ((char*)node == (char*)table->unk18)
+        if ((char*)node == (char*)table->sentinel)
             return 2;
     }
-    unsigned index = node->unk04 + (unsigned)flags;  // src: GUESS (low)
-    if (index < table->unk50 && *(unsigned char*)((char*)table->unk30 + index) != 0x7f)
+    unsigned index = node->triangleOffset + (unsigned)flags;  // src: GUESS (low)
+    if (index < table->triangleCount && *(unsigned char*)((char*)table->triangleValues + index) != 0x7f)
         return 1;
     return 2;
 }
@@ -238,11 +238,11 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(self, &handleOut);
         TESObjectREFR* smartPtr = handleOut;  // src: GUESS (medium)
         if (smartPtr) {
-            void** hostRec = (void**)((Struct_1408c9eb0_smartPtr*)smartPtr)->unk160;  // src: GUESS (low)
+            void** hostRec = (void**)((Struct_1408c9eb0_smartPtr*)smartPtr)->combatController;  // src: GUESS (low)
             if (hostRec) {
                 Struct_1408c9eb0_hostNode* hostNode = (Struct_1408c9eb0_hostNode*)*hostRec;  // src: GUESS (low)
                 if (hostNode)
-                    BSTSmartPointer_CombatSearchVolume_assign(&self->searchVolume, &hostNode->unkE0);
+                    BSTSmartPointer_CombatSearchVolume_assign(&self->searchVolume, &hostNode->losGridMap);
             }
         }
         if (smartPtr) {
@@ -259,10 +259,10 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
         if (obj) {
             Struct_1408c9eb0_xform* xform = (Struct_1408c9eb0_xform*)self->searchVolume;  // src: GUESS (medium)
             float tri[3];  // src: GUESS (medium)
-            tri[0] = xform->unk40;
-            tri[1] = xform->unk44;
-            tri[2] = xform->unk48;
-            newObj = BSPathingLOSMap_ctor(obj, tri, xform->unk70);  // retail xmm2 = [xform+0x70]
+            tri[0] = xform->originX;
+            tri[1] = xform->originY;
+            tri[2] = xform->originZ;
+            newObj = BSPathingLOSMap_ctor(obj, tri, xform->radius);  // retail xmm2 = [xform+0x70]
         }
         char* oldObj = (char*)self->losMap;  // src: GUESS (medium)
         if (newObj != oldObj) {
@@ -282,10 +282,10 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
     float dy = BSRandom_Float(negEps, epsilon);  // src: GUESS (low)
     float dx = BSRandom_Float(negEps, epsilon);  // src: GUESS (low)
     Struct_1408c9eb0_rec* rec = (Struct_1408c9eb0_rec*)node->request;  // src: GUESS (medium)
-    self->unk10 = dx + rec->unk10;
-    self->unk14 = dy + rec->unk14;
-    self->unk18 = rec->unk18;
-    self->unk28 = node;
+    self->wanderX = dx + rec->targetX;
+    self->wanderY = dy + rec->targetY;
+    self->wanderZ = rec->targetZ;
+    self->search = node;
     return rec;  // src: GUESS (low)
 }
 

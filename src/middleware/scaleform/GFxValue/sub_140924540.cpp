@@ -16,7 +16,7 @@ namespace {
 // Struct_140924540_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140924540_ptr {
     unsigned char _pad_0[0x40];
-    Struct_140924540_obj* unk40;  // 40
+    Struct_140924540_obj* createdItem;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140924540_ptr) == 0x48, "Struct_140924540_ptr layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140924540_ptr) == 0x48, "Struct_140924540_ptr layout
 namespace {
 // Struct_140924540_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140924540_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -37,7 +37,7 @@ namespace {
 // Struct_140924540_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140924540_entry {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140924540_entry) == 0x18, "Struct_140924540_entry layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140924540_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140924540_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140924540_obj) == 0x1B, "Struct_140924540_obj layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140924540_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140924540_v17 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* keywords;                        // 08  src: GUESS (medium)
     unsigned int subCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -154,7 +154,7 @@ struct Elem {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /* src: GUESS (medium) */) {
     Struct_140924540_arr* arr = (Struct_140924540_arr*)&menu->recipes;
-    if (arr->unk00) {
+    if (arr->entries) {
         BSTArrayHeapAllocator_Deallocate((void**)arr);
         arr->count = 0;
     }
@@ -173,10 +173,10 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
             unsigned idx;
             {
                 AllocFunctorScope functor(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized(&arr->count, &functor.f, arr->unk08, 0x10);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &functor.f, arr->capacity, 0x10);
             }
             if (idx != 0xFFFFFFFF) {
-                Elem* e = &((Elem*)arr->unk00)[(uint64_t)idx];
+                Elem* e = &((Elem*)arr->entries)[(uint64_t)idx];
                 e->ptr = (char*)item;
                 e->flag = 0;
             }
@@ -190,20 +190,20 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
         count = menu->recipes.size;
     }
 
-    Elem* cur = count ? (Elem*)arr->unk00 : nullptr;
+    Elem* cur = count ? (Elem*)arr->entries : nullptr;
     for (;;) {
         unsigned n = arr->count;
-        Elem* end = n ? &((Elem*)arr->unk00)[(uint64_t)n] : nullptr;
+        Elem* end = n ? &((Elem*)arr->entries)[(uint64_t)n] : nullptr;
         if (cur == end)
             break;
         if (cur->ptr) {
-            Struct_140924540_obj* obj = ((Struct_140924540_ptr*)cur->ptr)->unk40;
-            if (obj->unk1A == 0x2e && ((MagicItem*)obj)->IsFood()) {
+            Struct_140924540_obj* obj = ((Struct_140924540_ptr*)cur->ptr)->createdItem;
+            if (obj->formType == 0x2e && ((MagicItem*)obj)->IsFood()) {
                 cur->flag = 0x20000;
                 ++cur;
                 continue;
             }
-            Struct_140924540_v17* description = (Struct_140924540_v17*)TESForm_GetDescription(((Struct_140924540_ptr*)cur->ptr)->unk40);
+            Struct_140924540_v17* description = (Struct_140924540_v17*)TESForm_GetDescription(((Struct_140924540_ptr*)cur->ptr)->createdItem);
             if (description) {
                 TempMap map;
                 BSTHashMap_CopyFrom_18f50((long long)&map, (long long)&menu->materialFilterFlags);
@@ -211,8 +211,8 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
                 map.foundVal = 0xFFFFFFFF;
                 unsigned subCount = description->subCount;
                 for (unsigned i = 0; i < subCount; ++i) {
-                    Struct_140924540_entry* entry = (Struct_140924540_entry*)((char**)description->unk08)[i];
-                    unsigned key = entry->unk14;
+                    Struct_140924540_entry* entry = (Struct_140924540_entry*)((char**)description->keywords)[i];
+                    unsigned key = entry->formId;
                     unsigned hash;
                     BSCRC32_CRC_4Bytes(&hash, key);
                     if (map.buckets) {

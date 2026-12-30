@@ -10,7 +10,7 @@ namespace {
 // Struct_140dcdd30_f0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dcdd30_f0_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char objectClassName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcdd30_f0_2) == 0x20, "Struct_140dcdd30_f0_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140dcdd30_f0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcdd30_f0 {
     unsigned char _pad_0[0x550];
-    char* unk550;  // 550
+    char* globalObject;  // 550  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcdd30_f0) == 0x558, "Struct_140dcdd30_f0 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140dcdd30_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcdd30_v12 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dcdd30_v12) == 0x18, "Struct_140dcdd30_v12 layout");
@@ -58,7 +58,7 @@ namespace {
 // Struct_140dcdd30_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcdd30_v8 {
     unsigned char _pad_0[0xF0];
-    Struct_140dcdd30_v8_unkF0* unkF0;  // F0
+    Struct_140dcdd30_v8_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140dcdd30_v8) == 0xF8, "Struct_140dcdd30_v8 layout");
 }
@@ -87,7 +87,7 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
     Struct_140dcdd30_v4* parentObject = (Struct_140dcdd30_v4*)*(char**)((char*)object->unk20 + 8 * (object->unk28) - 8);
     GASEnvironment* ctx = (GASEnvironment*)object->unk10;  // src: GUESS (confidence: low) (read off the code: ctx -> GASEnvironment)
     Struct_140dcdd30_f0* stringContext = (Struct_140dcdd30_f0*)(*(int64_t*)&ctx->StringContext_pContext);
-    GASObject* newObject = GASEnvironment_OperatorNew_2c5e0(ctx, stringContext->unk550, ((Struct_140dcdd30_f0_2*)stringContext)->unk18, 0, 0xFFFFFFFFu);  // src: GUESS (confidence: low) (read off the code: newObject -> GASObject)
+    GASObject* newObject = GASEnvironment_OperatorNew_2c5e0(ctx, stringContext->globalObject, ((Struct_140dcdd30_f0_2*)stringContext)->objectClassName, 0, 0xFFFFFFFFu);  // src: GUESS (confidence: low) (read off the code: newObject -> GASObject)
 
     if (object->unk38 != 0) {
         Opaque_140dcdd30_v7* arrayValue = (Opaque_140dcdd30_v7*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
@@ -98,10 +98,10 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
         propertyFlags = 0;
         uint64_t base = nameNode & ~3ULL;
         stringNode = (Struct_140dcdd30_v12*)GASStringManager_CreateStringNode_0a130(
-            unk10->unkF0->unk4F8,
+            unk10->StringContext_pContext->unk4F8,
             (char*)(base + 0xC),
             *(uint64_t*)base & 0x7FFFFFFFFFFFFFFFULL);
-        ++stringNode->unk10;
+        ++stringNode->refCount;
         char* unk20 = (char*)parentObject->unk20;
         Opaque_140dcdd30_v11* memberValue = (Opaque_140dcdd30_v11*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
         (*(void(__fastcall**)(char*, char*, void***, unsigned char*, char*))(unk20 + 0x18))(
@@ -111,7 +111,7 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
             (unsigned char*)memberValue,
             &propertyFlags);
         Struct_140dcdd30_v12* keyNode = stringNode;
-        if (--keyNode->unk10 == 0) {
+        if (--keyNode->refCount == 0) {
             GASStringNode_ReleaseNode((Obj*)keyNode);
         }
     }

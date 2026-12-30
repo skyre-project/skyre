@@ -9,15 +9,15 @@
 namespace {
 // Struct_140fca770_unk60_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fca770_unk60_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char lock[0x8];  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140fca770_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fca770_self_2 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char heads[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char tails[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca770_self_2) == 0x78, "Struct_140fca770_self_2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140fca770_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fca770_cur {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca770_cur) == 0x20, "Struct_140fca770_cur layout");
 }
@@ -33,8 +33,8 @@ namespace {
 // Struct_140fca770_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fca770_node {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned long long unk10;           // 10
+    unsigned char state[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long request;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca770_node) == 0x18, "Struct_140fca770_node layout");
 }
@@ -44,8 +44,8 @@ namespace {
 // Struct_140fca770_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fca770_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char head[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca770_slot) == 0x18, "Struct_140fca770_slot layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140fca770_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fca770_slotBase {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char cursor[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca770_slotBase) == 0x38, "Struct_140fca770_slotBase layout");
 }
@@ -92,7 +92,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
 
         uint64_t bucketOff = (uint64_t)ringIdx * 3;  // src: GUESS (medium) 3 qwords per bucket
         Struct_140fca770_node* node = nullptr;  // src: GUESS (medium) popped task item
-        char** head = &((char**)(((Struct_140fca770_self_2*)self)->unk68))[bucketOff];  // src: GUESS (medium) list head
+        char** head = &((char**)(((Struct_140fca770_self_2*)self)->heads))[bucketOff];  // src: GUESS (medium) list head
         volatile long* lock = (volatile long*)&((Struct_140fca770_unk60_el*)(&self->unk60))[bucketOff];  // src: GUESS (medium) spin lock
 
         for (;;) {
@@ -104,11 +104,11 @@ __int64 BSTaskPool::Destruct_140fca770() {
             bool popped;  // src: GUESS (high) pop succeeded flag
             if (cur) {
                 node = (Struct_140fca770_node*)cur;
-                *head = cur->unk18;
-                cur->unk18 = nullptr;
+                *head = cur->next;
+                cur->next = nullptr;
                 popped = true;
                 if (*head == nullptr) {
-                    ((char***)(((Struct_140fca770_self_2*)self)->unk70))[bucketOff] = head;
+                    ((char***)(((Struct_140fca770_self_2*)self)->tails))[bucketOff] = head;
                 }
             } else {
                 popped = false;
@@ -119,16 +119,16 @@ __int64 BSTaskPool::Destruct_140fca770() {
             if (!popped)
                 break;
 
-            unsigned long long payload = node->unk10;  // src: GUESS (medium) payload pointer
-            node->unk10 = 0;
+            unsigned long long payload = node->request;  // src: GUESS (medium) payload pointer
+            node->request = 0;
             BSResource_EntryDB_FreeLoadRequest(&self->unk168, payload);
 
-            long refState = *(volatile long*)node->unk0C;  // src: GUESS (medium) refcount/state word
+            long refState = *(volatile long*)node->state;  // src: GUESS (medium) refcount/state word
             long prev;
             do {
                 prev = refState;
                 refState = _InterlockedCompareExchange(
-                    (volatile long*)&node->unk0C,
+                    (volatile long*)&node->state,
                     (refState & 0x7FFFFFF) | 0x50000000,
                     refState);
             } while (refState != prev);
@@ -138,18 +138,18 @@ __int64 BSTaskPool::Destruct_140fca770() {
     Struct_140fca770_slotBase* slotBase = (Struct_140fca770_slotBase*)&self->unk128;  // src: GUESS (medium) second queue array
     u64 slotPasses = 2;  // src: GUESS (medium) two slots
     do {
-        _m_prefetchw(&slotBase->unk30);
+        _m_prefetchw(&slotBase->cursor);
         uint32_t slotIdx;  // src: GUESS (medium) slot index read from the cursor
         do {
-            slotIdx = *(volatile uint32_t*)&slotBase->unk30;
+            slotIdx = *(volatile uint32_t*)&slotBase->cursor;
         } while (slotIdx != (uint32_t)_InterlockedCompareExchange(
-                                (volatile long*)&slotBase->unk30,
+                                (volatile long*)&slotBase->cursor,
                                 (slotIdx - 1) & 1,
                                 slotIdx));
 
         Struct_140fca770_slot* slot = &((Struct_140fca770_slot*)slotBase)[(uint64_t)slotIdx];  // src: GUESS (medium) 24-byte slot
         Struct_140fca770_node* node = nullptr;  // src: GUESS (medium) popped task item
-        char** head = (char**)&slot->unk08;  // src: GUESS (medium) list head
+        char** head = (char**)&slot->head;  // src: GUESS (medium) list head
         volatile long* lock = (volatile long*)slot;  // src: GUESS (medium) spin lock
 
         for (;;) {
@@ -161,11 +161,11 @@ __int64 BSTaskPool::Destruct_140fca770() {
             bool popped;  // src: GUESS (high) pop succeeded flag
             if (cur) {
                 node = (Struct_140fca770_node*)cur;
-                *head = cur->unk18;
-                cur->unk18 = nullptr;
+                *head = cur->next;
+                cur->next = nullptr;
                 popped = true;
                 if (*head == nullptr) {
-                    slot->unk10 = head;
+                    slot->tail = head;
                 }
             } else {
                 popped = false;
@@ -176,16 +176,16 @@ __int64 BSTaskPool::Destruct_140fca770() {
             if (!popped)
                 break;
 
-            unsigned long long payload = node->unk10;  // src: GUESS (medium) payload pointer
-            node->unk10 = 0;
+            unsigned long long payload = node->request;  // src: GUESS (medium) payload pointer
+            node->request = 0;
             BSResource_EntryDB_FreeLoadRequest(&self->unk168, payload);
 
-            long refState = *(volatile long*)node->unk0C;  // src: GUESS (medium) refcount/state word
+            long refState = *(volatile long*)node->state;  // src: GUESS (medium) refcount/state word
             long prev;
             do {
                 prev = refState;
                 refState = _InterlockedCompareExchange(
-                    (volatile long*)&node->unk0C,
+                    (volatile long*)&node->state,
                     (refState & 0x7FFFFFF) | 0x50000000,
                     refState);
             } while (refState != prev);

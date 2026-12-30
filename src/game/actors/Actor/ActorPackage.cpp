@@ -153,11 +153,11 @@ extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);  // 
 namespace {
 // Struct_1406e0db0_mask: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e0db0_mask {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-    unsigned char unk0C;                // 0C
+    unsigned int setFlags;                 // 00  src: GUESS (medium)
+    unsigned int clearFlags;                 // 04  src: GUESS (medium)
+    unsigned short setWordFlags;               // 08  src: GUESS (medium)
+    unsigned short clearWordFlags;               // 0A  src: GUESS (medium)
+    unsigned char maxSpeed;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_1406e0db0_mask) == 0x10, "Struct_1406e0db0_mask layout");
@@ -166,9 +166,9 @@ namespace {
 // Struct_1406e0db0_source: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e0db0_source {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int packageFlags;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned short unk28;  // 28
+    unsigned short packageWordFlags;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1406e0db0_source) == 0x30, "Struct_1406e0db0_source layout");
@@ -343,19 +343,19 @@ unsigned int ActorPackage::ApplyFlagOverrides(void* mask__p) {
     Struct_1406e0db0* self /* src: GUESS (medium) */ = (Struct_1406e0db0*)this;
     Struct_1406e0db0_mask* mask /* src: GUESS (medium) */ = (Struct_1406e0db0_mask*)mask__p;
     Struct_1406e0db0_source* source = (Struct_1406e0db0_source*)self->unk08;  // src: GUESS (medium) (record pointer at +8)
-    self->unk24 = source->unk20;
-    self->unk28 = source->unk28;
+    self->unk24 = source->packageFlags;
+    self->unk28 = source->packageWordFlags;
     unsigned int result = TESPackage_QMaxSpeed(source);  // src: GUESS (low) (return value reused as flag byte)
     self->unk2B = result;
     if (mask) {
         // mask clears then sets flag bits in the copied fields
-        self->unk24 &= ~mask->unk04;
-        self->unk28 &= (unsigned short)~mask->unk0A;
-        self->unk24 |= mask->unk00;
-        result = mask->unk08;
+        self->unk24 &= ~mask->clearFlags;
+        self->unk28 &= (unsigned short)~mask->clearWordFlags;
+        self->unk24 |= mask->setFlags;
+        result = mask->setWordFlags;
         self->unk28 |= (unsigned short)result;
-        if ((mask->unk00 & 0x2000) != 0) {
-            result = mask->unk0C;
+        if ((mask->setFlags & 0x2000) != 0) {
+            result = mask->maxSpeed;
             self->unk2B = result;
         }
     }

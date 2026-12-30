@@ -7,8 +7,8 @@ namespace {
 // Struct_1414c4d30_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c4d30_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* stack;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c4d30_slot) == 0x18, "Struct_1414c4d30_slot layout");
 }
@@ -17,12 +17,12 @@ namespace {
 // Struct_1414c4d30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c4d30_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int lastFree;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* scrapHeap;                        // 18  src: GUESS (medium)
+    void* entries;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c4d30_self) == 0x28, "Struct_1414c4d30_self layout");
 }
@@ -36,17 +36,17 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void sub_1414c4d30(Struct_1414c4d30_self* self /* src: GUESS (medium) */,
                               void (*callback)(char*, char*) /* src: GUESS (medium) */,
                               bool freeStorage /* src: GUESS (medium) */) {
-    Struct_1414c4d30_slot* slot = (Struct_1414c4d30_slot*)self->unk20;  // src: GUESS (medium) array cursor
+    Struct_1414c4d30_slot* slot = (Struct_1414c4d30_slot*)self->entries;  // src: GUESS (medium) array cursor
     if (slot) {
-        int remaining = self->unk04;  // src: GUESS (medium) slot count
+        int remaining = self->capacity;  // src: GUESS (medium) slot count
         if (remaining) {
             do {
                 --remaining;
-                if (slot->unk10) {
-                    callback((char*)slot, (char*)&slot->unk08);
+                if (slot->next) {
+                    callback((char*)slot, (char*)&slot->stack);
                     // Drop the slot's reference; the last release destroys the Stack object (size 0xa0).
-                    volatile long* refCount = *(volatile long**)&slot->unk08;  // src: GUESS (medium) refcount object
-                    slot->unk10 = 0;
+                    volatile long* refCount = *(volatile long**)&slot->stack;  // src: GUESS (medium) refcount object
+                    slot->next = 0;
                     if (refCount) {
                         if (_InterlockedExchangeAdd(refCount, -1) == 1) {
                             BSScript_Stack_Dtor((BSScript__Stack*)refCount);
@@ -56,19 +56,19 @@ extern "C" void sub_1414c4d30(Struct_1414c4d30_self* self /* src: GUESS (medium)
                 }
                 ++slot;
             } while (remaining);
-            remaining = self->unk04;
+            remaining = self->capacity;
         }
         if (freeStorage) {
             // Release the backing array allocation.
-            ScrapHeap_Deallocate((ScrapHeap*)self->unk18, self->unk20);
-            self->unk04 = 0;
+            ScrapHeap_Deallocate((ScrapHeap*)self->scrapHeap, self->entries);
+            self->capacity = 0;
             remaining = 0;
-            self->unk20 = 0;
+            self->entries = 0;
         }
-        self->unk08 = remaining;
-        self->unk0C = remaining;
+        self->freeCount = remaining;
+        self->lastFree = remaining;
     } else {
-        *(u64*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(u64*)&self->capacity = 0;
+        self->lastFree = 0;
     }
 }

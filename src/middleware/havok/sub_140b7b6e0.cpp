@@ -7,7 +7,7 @@
 namespace {
 // Struct_140b7b6e0_unk100_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7b6e0_unk100_el_b {
-    char* unk00;                        // 00
+    char* constraint;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];         // 08
 };
 }
@@ -15,7 +15,7 @@ struct Struct_140b7b6e0_unk100_el_b {
 namespace {
 // Struct_140b7b6e0_unk100_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b7b6e0_unk100_el {
-    char* unk00;                        // 00
+    char* constraint;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];         // 08
 };
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140b7b6e0_unk100: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7b6e0_unk100 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* constraintData;  // 18  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140b7b6e0_conData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7b6e0_conData {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7b6e0_conData) == 0xA, "Struct_140b7b6e0_conData layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140b7b6e0_conInst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7b6e0_conInst {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7b6e0_conInst) == 0xA, "Struct_140b7b6e0_conInst layout");
 }
@@ -50,8 +50,8 @@ namespace {
 // Struct_140b7b6e0_entity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7b6e0_entity {
     unsigned char _pad_0[0x100];
-    char* unk100;                       // 100
-    unsigned short unk108;              // 108
+    char* constraints;                       // 100  src: GUESS (medium)
+    unsigned short constraintCount;              // 108  src: GUESS (medium)
     unsigned short conCapFlags;              // 10A  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
@@ -103,18 +103,18 @@ extern "C" void sub_140b7b6e0(hkpSimulationIsland* self, hkStatisticsCollector* 
                 collector,
                 3,
                 "ConMstPtr",
-                (void*)entity->unk100,
-                (int)entity->unk108 << 6,
+                (void*)entity->constraints,
+                (int)entity->constraintCount << 6,
                 (conCapFlags & 0x3FFF) << 6);
         }
 
-        for (int j = 0; j < (int)entity->unk108; ++j) {
-            Struct_140b7b6e0_conInst* conInst = (Struct_140b7b6e0_conInst*)((Struct_140b7b6e0_unk100_el*)entity->unk100)[(int64_t)j].unk00;
-            if ((conInst->unk08 & 0x7FFF) != 0) {
+        for (int j = 0; j < (int)entity->constraintCount; ++j) {
+            Struct_140b7b6e0_conInst* conInst = (Struct_140b7b6e0_conInst*)((Struct_140b7b6e0_unk100_el*)entity->constraints)[(int64_t)j].constraint;
+            if ((conInst->memSizeAndFlags & 0x7FFF) != 0) {
                 collector->vfptr->addObject(collector, "ConInstance", conInst, 0);
             }
-            Struct_140b7b6e0_conData* conData = (Struct_140b7b6e0_conData*)((Struct_140b7b6e0_unk100*)(((Struct_140b7b6e0_unk100_el_b*)entity->unk100)[(int64_t)j].unk00))->unk18;
-            if ((conData->unk08 & 0x7FFF) != 0) {
+            Struct_140b7b6e0_conData* conData = (Struct_140b7b6e0_conData*)((Struct_140b7b6e0_unk100*)(((Struct_140b7b6e0_unk100_el_b*)entity->constraints)[(int64_t)j].constraint))->constraintData;
+            if ((conData->memSizeAndFlags & 0x7FFF) != 0) {
                 collector->vfptr->addObject(collector, "ConData", conData, 0);
             }
         }

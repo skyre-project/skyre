@@ -29,7 +29,7 @@ namespace {
 // Struct_140b2cea0_otherVarInfos: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b2cea0_otherVarInfos {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char type;  // 04  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140b2cea0_selfData2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2cea0_selfData2 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char minValues[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2cea0_selfData2) == 0x58, "Struct_140b2cea0_selfData2 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140b2cea0_selfData3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2cea0_selfData3 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char maxValues[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2cea0_selfData3) == 0x68, "Struct_140b2cea0_selfData3 layout");
 }
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140b2cea0_selfData3) == 0x68, "Struct_140b2cea0_self
 namespace {
 // Struct_140b2cea0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cea0_data_el {
-    unsigned char unk00[0x6];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char info[0x6];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2cea0_data_el) == 0x6, "Struct_140b2cea0_data_el layout");
 }
@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140b2cea0_data_el) == 0x6, "Struct_140b2cea0_data_el
 namespace {
 // Struct_140b2cea0_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cea0_data_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char quad[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140b2cea0_data_el_2) == 0x10, "Struct_140b2cea0_data_el_2 layout");
@@ -83,9 +83,9 @@ namespace {
 // Struct_140b2cea0_otherStringData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cea0_otherStringData {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* attributeNames;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    char* unk30;  // 30
+    char* variableNames;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2cea0_otherStringData) == 0x38, "Struct_140b2cea0_otherStringData layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_140b2cea0_map2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cea0_map2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char externalToInternal[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2cea0_map2) == 0x28, "Struct_140b2cea0_map2 layout");
 }
@@ -222,7 +222,7 @@ extern "C" void sub_140b2cea0(
                     *((int*)selfEventInfos->data + selfEventInfos->size++) = *(int*)(otherEventInfos + byteOff);
 
                     Struct_140b2cea0_otherStringData* otherStringData = (Struct_140b2cea0_otherStringData*)*(char**)&other->data->stringData;
-                    unsigned long long* srcName = &((unsigned long long*)otherStringData->unk20)[i];
+                    unsigned long long* srcName = &((unsigned long long*)otherStringData->attributeNames)[i];
                     char* selfStringData = *(char**)&self->data->stringData;
                     ArrDataImpl* selfEventNames = (ArrDataImpl*)(selfStringData + 0x20);
                     if (selfEventNames->size == (selfEventNames->capAndFlags & 0x3FFFFFFF))
@@ -245,7 +245,7 @@ extern "C" void sub_140b2cea0(
 
                     SymbolIdMap* map2 = ((SymbolIdMap*)self->attributeIDMap.unk00);
                     hkMapBase_insert_a6a60(
-                        (Map*)((Struct_140b2cea0_map2*)map2)->unk20,
+                        (Map*)((Struct_140b2cea0_map2*)map2)->externalToInternal,
                         &hkContainerHeapAllocator_s_alloc,
                         (unsigned long long)(int64_t)(extId + 1),
                         (unsigned long long)(int64_t)(map2->internalToExternal.size - 1));
@@ -280,7 +280,7 @@ extern "C" void sub_140b2cea0(
                     ArrDataImpl* selfVarInfos = (ArrDataImpl*)&((hkbBehaviorGraphData*)selfData)->variableInfos.data;
                     if (selfVarInfos->size == (selfVarInfos->capAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfVarInfos, 6);
-                    VarInfo* dstInfo = (VarInfo*)((Struct_140b2cea0_data_el*)selfVarInfos->data)[selfVarInfos->size].unk00;
+                    VarInfo* dstInfo = (VarInfo*)((Struct_140b2cea0_data_el*)selfVarInfos->data)[selfVarInfos->size].info;
                     if (dstInfo) {
                         const VarInfo* srcInfo = (const VarInfo*)(otherVarInfos + byteOff6);
                         dstInfo->d0 = srcInfo->d0;
@@ -289,7 +289,7 @@ extern "C" void sub_140b2cea0(
                     ++selfVarInfos->size;
 
                     Struct_140b2cea0_otherStringData* otherStringData = (Struct_140b2cea0_otherStringData*)*(char**)&other->data->stringData;
-                    unsigned long long* srcName = &((unsigned long long*)otherStringData->unk30)[i];
+                    unsigned long long* srcName = &((unsigned long long*)otherStringData->variableNames)[i];
                     char* selfStringData = *(char**)&self->data->stringData;
                     ArrDataImpl* selfVarNames = (ArrDataImpl*)(selfStringData + 0x30);
                     if (selfVarNames->size == (selfVarNames->capAndFlags & 0x3FFFFFFF))
@@ -301,7 +301,7 @@ extern "C" void sub_140b2cea0(
 
                     hkbVariableValueSet* otherValSet = (hkbVariableValueSet*)*(char**)&other->data->variableInitialValues;
                     hkbVariableValueSet* selfValSet = (hkbVariableValueSet*)*(char**)&self->data->variableInitialValues;
-                    int8_t varType = ((Struct_140b2cea0_otherVarInfos*)((char*)otherVarInfos + byteOff6))->unk04;
+                    int8_t varType = ((Struct_140b2cea0_otherVarInfos*)((char*)otherVarInfos + byteOff6))->type;
                     char* otherWordVals = (char*)otherValSet->wordVariableValues.data;
                     if (varType < 5) {
                         int val = *(int*)(otherWordVals + byteOff4);
@@ -333,14 +333,14 @@ extern "C" void sub_140b2cea0(
                         }
                         selfQuadVals->size = newQuadSize;
                         __m128 qv = ((__m128*)otherQuadVals)[quadIdx];
-                        *(__m128*)((Struct_140b2cea0_data_el_2*)selfQuadVals->data)[curQuadSize].unk00 = qv;
+                        *(__m128*)((Struct_140b2cea0_data_el_2*)selfQuadVals->data)[curQuadSize].quad = qv;
                     }
 
                     hkbBehaviorGraphData* otherData2 = (hkbBehaviorGraphData*)(*(char**)&other->data);
                     if (otherData2->wordMinVariableValues.size > 0) {
                         Struct_140b2cea0_selfData2* selfData2 = (Struct_140b2cea0_selfData2*)(*(char**)&self->data);
                         char* otherMin = (char*)otherData2->wordMinVariableValues.data;
-                        ArrDataImpl* selfMin = (ArrDataImpl*)&selfData2->unk50;
+                        ArrDataImpl* selfMin = (ArrDataImpl*)&selfData2->minValues;
                         if (selfMin->size == (selfMin->capAndFlags & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfMin, 4);
                         *((int*)selfMin->data + selfMin->size++) = *(int*)(otherMin + byteOff4);
@@ -350,7 +350,7 @@ extern "C" void sub_140b2cea0(
                     if ((int)otherData3->wordMaxVariableValues.size > 0) {
                         Struct_140b2cea0_selfData3* selfData3 = (Struct_140b2cea0_selfData3*)(*(char**)&self->data);
                         char* otherMax = (char*)otherData3->wordMaxVariableValues.data;
-                        ArrDataImpl* selfMax = (ArrDataImpl*)&selfData3->unk60;
+                        ArrDataImpl* selfMax = (ArrDataImpl*)&selfData3->maxValues;
                         if (selfMax->size == (selfMax->capAndFlags & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfMax, 4);
                         *((int*)selfMax->data + selfMax->size++) = *(int*)(otherMax + byteOff4);
@@ -369,7 +369,7 @@ extern "C" void sub_140b2cea0(
 
                     SymbolIdMap* map2 = ((SymbolIdMap*)self->variableIDMap.unk00);
                     hkMapBase_insert_a6a60(
-                        (Map*)((Struct_140b2cea0_map2*)map2)->unk20,
+                        (Map*)((Struct_140b2cea0_map2*)map2)->externalToInternal,
                         &hkContainerHeapAllocator_s_alloc,
                         (unsigned long long)(int64_t)(extId + 1),
                         (unsigned long long)(int64_t)(map2->internalToExternal.size - 1));

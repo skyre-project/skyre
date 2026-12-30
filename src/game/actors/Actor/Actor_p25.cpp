@@ -338,7 +338,7 @@ namespace {
 // Struct_14067c380_animGraphRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067c380_animGraphRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067c380_animGraphRef) == 0xC, "Struct_14067c380_animGraphRef layout");
 }
@@ -346,7 +346,7 @@ namespace {
 // Struct_14067c380_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067c380_r {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218  src: GUESS (low) (field of bhkCharacterController)
 };
 static_assert(sizeof(Struct_14067c380_r) == 0x21C, "Struct_14067c380_r layout");
 }
@@ -354,7 +354,7 @@ namespace {
 // Struct_14067c380_r14: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067c380_r14 {
     unsigned char _pad_0[0x110];
-    float unk110;  // 110
+    float tweenSpeed;  // 110  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067c380_r14) == 0x114, "Struct_14067c380_r14 layout");
 }
@@ -362,7 +362,7 @@ namespace {
 // Struct_14067c380_rsi: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067c380_rsi {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14067c380_rsi) == 0x200, "Struct_14067c380_rsi layout");
 }
@@ -370,8 +370,8 @@ namespace {
 // Struct_14067c380_mountedBy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067c380_mountedBy {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0xAC];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unkCC;                 // CC
+    unsigned char handleRefObject[0xAC];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int moveFlags;                 // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14067c380_mountedBy) == 0xD0, "Struct_14067c380_mountedBy layout");
 }
@@ -379,12 +379,12 @@ namespace {
 // Struct_14067c380_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067c380_rbx {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x5];
-    unsigned char unk20[0x34];          // 20  src: SHAPE (embedded object: address only)
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    unsigned char handleRefObject[0x34];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067c380_rbx) == 0x60, "Struct_14067c380_rbx layout");
 }
@@ -392,10 +392,10 @@ namespace {
 // Struct_14067c380_riderRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067c380_riderRec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF0];          // 08  src: SHAPE (embedded object: address only)
-    char* unkF8;                        // F8
+    unsigned char refCount[0xF0];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* defaultParameters;                        // F8  src: GUESS (low) (field of BSPathingRequest)
     unsigned char _pad_100[0x2C];
-    unsigned char unk12C[0x4];  // 12C  src: SHAPE (embedded object: address only)
+    unsigned char targetHandle[0x4];  // 12C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067c380_riderRec) == 0x130, "Struct_14067c380_riderRec layout");
 }
@@ -405,9 +405,9 @@ namespace {
 // Struct_14067c380_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14067c380_t {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_14067c380_t) == 0xB0, "Struct_14067c380_t layout");
@@ -1152,7 +1152,7 @@ namespace {
 // Struct_14069c330_elem1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c330_elem1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char reactions[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c330_elem1) == 0x38, "Struct_14069c330_elem1 layout");
 }
@@ -1160,7 +1160,7 @@ namespace {
 // Struct_14069c330_refData1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c330_refData1 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c330_refData1) == 0x78, "Struct_14069c330_refData1 layout");
 }
@@ -1168,7 +1168,7 @@ namespace {
 // Struct_14069c330_refData2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c330_refData2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c330_refData2) == 0x78, "Struct_14069c330_refData2 layout");
 }
@@ -1176,9 +1176,9 @@ namespace {
 // Struct_14069c330_actor1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c330_actor1 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14069c330_actor1) == 0x78, "Struct_14069c330_actor1 layout");
 }
@@ -1186,16 +1186,16 @@ namespace {
 // Struct_14069c330_actor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c330_actor2 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14069c330_actor2) == 0x78, "Struct_14069c330_actor2 layout");
 }
 namespace {
 // Struct_14069c330_outBest1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c330_outBest1 {
-    void* unk00;  // 00
+    void* faction;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14069c330_outBest1) == 0x8, "Struct_14069c330_outBest1 layout");
 }
@@ -2360,7 +2360,7 @@ L149:
     processRec = this->currentProcess;
     if (processRec) {
         Struct_14067c380_r* r = (Struct_14067c380_r*)AIProcess_GetCharController(processRec);
-        if (r) r->unk218 |= 0x1000;
+        if (r) r->flags |= 0x1000;
     }
     sc = sincosf_a8050(this->data.angle.z);
     sinAngle = _mm_cvtss_f32(sc);
@@ -2475,7 +2475,7 @@ L637:
     ActorMover_GetCurrentRequest(this->GetCurrentActorMover(), (void**)&riderRec);
     if (!riderRec) goto L9e8;
     {
-        Opaque_14067c380_h* h = (Opaque_14067c380_h*)riderRec->unkF8;
+        Opaque_14067c380_h* h = (Opaque_14067c380_h*)riderRec->defaultParameters;
         if (h) {
             float r = ((float (*)(char*))vf(h, SlotOf(IMovementParameters, GetMaxSpeed)))((char*)h);  // class: GUESS (confidence: medium) (read, not recorded)
             xmm6 = IMovementState_DenormalizeSpeed(&static_cast<ActorState&>(*this), r);
@@ -2499,7 +2499,7 @@ L744: {
     ((void (*)(char*, int*))(*(const IMovementQueryPathFollowing_vtbl**)rbx)->GetDistanceToCurrentGoal)((char*)rbx, &goalDistance);  // class: RECORDED (receiver seen in the original game)
     animGraph->SetGraphVariable(&((FixedStrings * (*)()) FixedStrings_GetSingleton)()->distToGoal, *(float*)&goalDistance);
     animGraph->SetGraphVariableBool(&((FixedStrings * (*)()) FixedStrings_GetSingleton)()->hasTweenSpeed, 1);
-    xmm6 = pathRecord->unk110;
+    xmm6 = pathRecord->tweenSpeed;
     animGraph->SetGraphVariable(&((FixedStrings * (*)()) FixedStrings_GetSingleton)()->tweenSpeed, xmm6);
 }
     goto L800;
@@ -2512,14 +2512,14 @@ L800:
     if (((int (*)(char*))vf(riderRec, SlotOf(BSPathingRequest, GetType)))((char*)riderRec) != PathingRequestFlyAction_GetClassType()) goto L9e3;  // class: GUESS (confidence: medium) (read, not recorded)
     {
         char* hnd = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&riderRec->unk12C, &hnd);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&riderRec->targetHandle, &hnd);
         rbx = (Struct_14067c380_rbx*)hnd;
         if (!rbx) goto L9c2;
-        E[0] = rbx->unk54;
-        E[1] = rbx->unk58;
-        E[2] = rbx->unk5C;
+        E[0] = rbx->positionX;
+        E[1] = rbx->positionY;
+        E[2] = rbx->positionZ;
         rsi = 0;
-        if (rbx->unk1A == 0x3e) rsi = (Struct_14067c380_rsi*)rbx;
+        if (rbx->formType == 0x3e) rsi = (Struct_14067c380_rsi*)rbx;
         if (!rsi) goto L959;
         {
             BGSBodyPartData* rax = 0;
@@ -2527,7 +2527,7 @@ L800:
             if (rcx) {
                 if ((char*)rsi == (*(char**)&TESObjectREFR_pPlayerRefr)) rax = (BGSBodyPartData*)rcx;
             }
-            rcx = rsi->unk1F8;
+            rcx = rsi->race;
             if (!rax) {
                 if (rcx) {
                     rax = (BGSBodyPartData*)TESRace_GetBodyPartData(rcx);
@@ -2544,9 +2544,9 @@ L800:
             if (!k) goto L959;
             Struct_14067c380_t* t = (Struct_14067c380_t*)((char* (*)(void*))vf((void*)k, SlotOf(NiObject, AsNode)))((void*)k);  // class: GUESS (confidence: medium) (read, not recorded)
             if (!t) goto L959;
-            E[0] = t->unkA0;
-            E[1] = t->unkA4;
-            E[2] = t->unkA8;
+            E[0] = t->worldX;
+            E[1] = t->worldY;
+            E[2] = t->worldZ;
         }
     L959:
         xmm6 = this->data.angle.z;
@@ -2563,7 +2563,7 @@ L800:
         }
     L9c2:
         if (rbx) {
-            char* o = (char*)&rbx->unk20;
+            char* o = (char*)&rbx->handleRefObject;
             int old = _InterlockedExchangeAdd((volatile long*)&((BSHandleRefObject*)o)->_refCount, -1);
             if (((old - 1) & 0x3ff) == 0) ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)o)->DeleteThis)(o);  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -2572,12 +2572,12 @@ L9e3:
     // (fallthrough to the release of the riding record)
 L9e8:
     if (riderRec) {
-        if (_InterlockedExchangeAdd((volatile long*)&riderRec->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&riderRec->refCount, -1) == 1)
             ((PolymorphicObject*)((char*)riderRec))->DeletingDtor(1);
     }
 La05:
     if (animGraphRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&animGraphRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&animGraphRef->refCount, -1) == 1)
             ((PolymorphicObject*)((char*)animGraphRef))->DeletingDtor(1);
     }
 La25: {
@@ -2616,7 +2616,7 @@ La8c:
     if (fl == 0) goto Lb4e;
     if (fl != 0x140000) goto Lb88;
 Lb4e:
-    if ((unsigned)((mountedBy->unkCC & 0xe0) - 0x60) <= 0x5f) xmm6 = fMountedMaxLookingDown * kFloat_0p01745329;
+    if ((unsigned)((mountedBy->moveFlags & 0xe0) - 0x60) <= 0x5f) xmm6 = fMountedMaxLookingDown * kFloat_0p01745329;
     xmm7 = fHorseMaxUpwardPitch * kFloat_Neg0p01745329;
     goto Lbd7;
 Lb88:
@@ -2653,7 +2653,7 @@ Lc2a: {
 }
 Lc43:
     if (mountedBy) {
-        char* o = (char*)&mountedBy->unk20;
+        char* o = (char*)&mountedBy->handleRefObject;
         int old = _InterlockedExchangeAdd((volatile long*)&((BSHandleRefObject*)o)->_refCount, -1);
         if (((old - 1) & 0x3ff) == 0) ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)o)->DeleteThis)(o);  // class: GUESS (confidence: medium) (read, not recorded)
     }
@@ -3328,18 +3328,18 @@ unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUE
     unsigned int bestScore = 0;  // src: GUESS (low)
 
     InlineArray list1;  // src: GUESS (low)
-    Struct_14069c330_refData1* refData1 = (Struct_14069c330_refData1*)actor1->unk40;  // src: GUESS (low)
-    char* extra1 = (char*)((Fn171100)(void*)&ExtraDataList_GetFactionChangesExtra)((char*)&actor1->unk70);  // src: GUESS (low)
-    char* entries1 = (char*)&refData1->unk70;  // src: GUESS (low)
+    Struct_14069c330_refData1* refData1 = (Struct_14069c330_refData1*)actor1->baseForm;  // src: GUESS (low)
+    char* extra1 = (char*)((Fn171100)(void*)&ExtraDataList_GetFactionChangesExtra)((char*)&actor1->extraList);  // src: GUESS (low)
+    char* entries1 = (char*)&refData1->factions;  // src: GUESS (low)
     if (extra1)
         FactionUtil_IntegrateFactionArrays((unsigned*)&list1.cap, (long long*)entries1, (long long*)(extra1 + 0x10));  // src: GUESS (low)
     else
         FactionUtil_CopyFactionArray((unsigned*)&list1.cap, entries1);  // src: GUESS (low)
 
     InlineArray list2;  // src: GUESS (low)
-    Struct_14069c330_refData2* refData2 = (Struct_14069c330_refData2*)actor2->unk40;  // src: GUESS (low)
-    char* extra2 = (char*)((Fn171100)(void*)&ExtraDataList_GetFactionChangesExtra)((char*)&actor2->unk70);  // src: GUESS (low)
-    char* entries2 = (char*)&refData2->unk70;  // src: GUESS (low)
+    Struct_14069c330_refData2* refData2 = (Struct_14069c330_refData2*)actor2->baseForm;  // src: GUESS (low)
+    char* extra2 = (char*)((Fn171100)(void*)&ExtraDataList_GetFactionChangesExtra)((char*)&actor2->extraList);  // src: GUESS (low)
+    char* entries2 = (char*)&refData2->factions;  // src: GUESS (low)
     if (extra2)
         FactionUtil_IntegrateFactionArrays((unsigned*)&list2.cap, (long long*)entries2, (long long*)(extra2 + 0x10));  // src: GUESS (low)
     else
@@ -3354,23 +3354,23 @@ unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUE
                 continue;
             Struct_14069c330_elem1* elem1 = (Struct_14069c330_elem1*)*firstEntry;  // src: GUESS (low)
             if ((char*)elem1 == elem2) {
-                int val = TESReactionForm_GetReaction((char*)&elem1->unk30, (char*)elem1);  // src: GUESS (low)
+                int val = TESReactionForm_GetReaction((char*)&elem1->reactions, (char*)elem1);  // src: GUESS (low)
                 if (val > bestSameScore) {
                     bestSameScore = val;
                     *outFlag = 1;
-                    outBest1->unk00 = *firstEntry;
+                    outBest1->faction = *firstEntry;
                     bestScore = val;
-                    outBest2->unk00 = *firstEntry;
+                    outBest2->faction = *firstEntry;
                 }
             } else if (bestSameScore == (int)0xFFFE7960) {
                 // no same-entry match found yet, so track the closest differing pair
-                int val = TESReactionForm_GetReaction((char*)&elem1->unk30, elem2);  // src: GUESS (low)
+                int val = TESReactionForm_GetReaction((char*)&elem1->reactions, elem2);  // src: GUESS (low)
                 if (val < bestDiffScore) {
                     bestDiffScore = val;
                     *outFlag = 1;
-                    outBest1->unk00 = *firstEntry;
+                    outBest1->faction = *firstEntry;
                     bestScore = val;
-                    outBest2->unk00 = *secondEntry;
+                    outBest2->faction = *secondEntry;
                 }
             }
         }

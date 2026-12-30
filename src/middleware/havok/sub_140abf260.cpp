@@ -7,7 +7,7 @@ namespace {
 // Struct_140abf260_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140abf260_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* key;  // 08  src: GUESS (medium)
 };
 }
 
@@ -15,15 +15,15 @@ namespace {
 // Struct_140abf260_unk00_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140abf260_unk00_b {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* key;                        // 08  src: GUESS (medium)
+    long long payload;                    // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140abf260_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abf260_a2 {
-    signed char unk00;  // 00
+    signed char firstChar;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140abf260_a2) == 0x8, "Struct_140abf260_a2 layout");
@@ -37,9 +37,9 @@ extern "C" unsigned long long sub_140abf260(Struct_140abf260* table /* src: GUES
     if (2 * table->unk08 > cap)
         hkCachedHashMap_resizeTable_bf970(table, 2 * cap + 2);
 
-    signed char c = a2->unk00;
+    signed char c = a2->firstChar;
     long long h = 0;
-    if (a2->unk00) {
+    if (a2->firstChar) {
         signed char* p = (signed char*)a2;
         do {
             ++p;
@@ -53,13 +53,13 @@ extern "C" unsigned long long sub_140abf260(Struct_140abf260* table /* src: GUES
     for (;; i = (unsigned long long)(long long)table->unk0C & (i + 1)) {
         unsigned long long off = 0x18 * i;
         if (*(unsigned long long*)((char*)table->unk00 + off) == key &&
-            !hkString_strCmp(a2, ((Struct_140abf260_unk00*)((char*)table->unk00 + off))->unk08))
+            !hkString_strCmp(a2, ((Struct_140abf260_unk00*)((char*)table->unk00 + off))->key))
             break;
         if (*(unsigned long long*)((char*)table->unk00 + off) == 0xFFFFFFFFFFFFFFFFULL) {
             unsigned long long o2 = 0x18 * i;
             *(unsigned long long*)((char*)table->unk00 + o2) = key;
-            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->unk08 = a2;
-            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->unk10 = payload;
+            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->key = a2;
+            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->payload = payload;
             ++table->unk08;
             return i;
         }

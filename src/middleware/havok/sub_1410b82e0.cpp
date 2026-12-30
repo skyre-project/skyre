@@ -5,7 +5,7 @@ namespace {
 // Struct_1410b82e0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b82e0_r {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b82e0_r) == 0x178, "Struct_1410b82e0_r layout");
 }
@@ -32,13 +32,13 @@ namespace {
 // Struct_1410b82e0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b82e0_t {
     Struct_1410b82e0_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    void* constraint;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    Struct_1410b82e0_t_unk18* unk18;    // 18
-    Struct_1410b82e0_r* unk20;          // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    char unk30;                         // 30
+    Struct_1410b82e0_t_unk18* bodyA;    // 18  src: GUESS (medium)
+    Struct_1410b82e0_r* bodyB;          // 20  src: GUESS (medium)
+    int pivotIndexB;                          // 28  src: GUESS (low)
+    int basisIndexB;                          // 2C  src: GUESS (low)
+    char constrainAngular;                         // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_1410b82e0_t) == 0x38, "Struct_1410b82e0_t layout");
@@ -62,16 +62,16 @@ extern "C" void sub_1410b82e0(Struct_1410b82e0_t* t, Opaque_1410b82e0_a* a) {
     char L3[0x10];
     char L4[0x10];
     (*(void (**)(void*))(t->unk00)->unk20)(t);
-    hkpConstraintConstructionKit_begin(L0, t->unk08);
-    Struct_1410b82e0_r* r = t->unk20;
-    hkTransform_setMulInverseMul_a4460(L1, &t->unk18->unk170, a);
-    hkTransform_setMulInverseMul_a4460(L2, &r->unk170, a);
+    hkpConstraintConstructionKit_begin(L0, t->constraint);
+    Struct_1410b82e0_r* r = t->bodyB;
+    hkTransform_setMulInverseMul_a4460(L1, &t->bodyA->unk170, a);
+    hkTransform_setMulInverseMul_a4460(L2, &r->transform, a);
     hkpConstraintConstructionKit_setPivotA(L0, L3);
     hkpConstraintConstructionKit_setAngularBasisA(L0, L1);
-    t->unk28 = hkpConstraintConstructionKit_setPivotB(L0, L4);
-    t->unk2C = hkpConstraintConstructionKit_setAngularBasisB(L0, L2);
+    t->pivotIndexB = hkpConstraintConstructionKit_setPivotB(L0, L4);
+    t->basisIndexB = hkpConstraintConstructionKit_setAngularBasisB(L0, L2);
     hkpConstraintConstructionKit_constrainAllLinearDof(L0);
-    if (t->unk30) hkpConstraintConstructionKit_constrainAllAngularDof(L0);
+    if (t->constrainAngular) hkpConstraintConstructionKit_constrainAllAngularDof(L0);
     hkpConstraintConstructionKit_setStrength(L0, 0.1f);
     hkpConstraintConstructionKit_restoreStrength(L0);
     hkpConstraintConstructionKit_end(L0);

@@ -9,7 +9,7 @@ namespace {
 // Struct_141361ca0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361ca0_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141361ca0_v8) == 0x28, "Struct_141361ca0_v8 layout");
 }
@@ -30,13 +30,13 @@ namespace {
 // Struct_141361ca0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361ca0_a3 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158;  // 158
+    unsigned char hasLanguage;  // 158  src: GUESS (low)
     unsigned char _pad_159[0x207];
-    char* unk360;                       // 360
-    char* unk368;                       // 368
+    char* categories;                       // 360  src: GUESS (medium)
+    char* categoriesEnd;                       // 368  src: GUESS (low)
     unsigned char _pad_370[0x8];
-    unsigned long long unk378;          // 378
-    unsigned char unk380[0x8];          // 380  src: SHAPE (embedded object: address only)
+    unsigned long long categoryCount;          // 378  src: GUESS (medium)
+    unsigned char inlineCategories[0x8];          // 380  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141361ca0_a3) == 0x388, "Struct_141361ca0_a3 layout");
 }
@@ -108,7 +108,7 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* self /* src: GUESS (medium) 
     UrlBuilder url;
     Struct_141361ca0_v8* searchUrl = (Struct_141361ca0_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/subscribe", (char*)query);
 
-    if (query->unk378 != 0) {
+    if (query->categoryCount != 0) {
         JsonBuilder jb;
         jb.p0 = nullptr;
         jb.xmm0 = _mm_setzero_si128();
@@ -118,13 +118,13 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* self /* src: GUESS (medium) 
         jb.w220 = 1;
         bnet_QueryArray_Open(&jb);
 
-        char* cur = query->unk360;
+        char* cur = query->categories;
         char* end;
-        if (cur == query->unk368) {
-            cur = (char*)&query->unk380;
-            end = (char*)&query->unk380 + query->unk378 * 0x60;
+        if (cur == query->categoriesEnd) {
+            cur = (char*)&query->inlineCategories;
+            end = (char*)&query->inlineCategories + query->categoryCount * 0x60;
         } else {
-            end = cur + query->unk378 * 0x60;
+            end = cur + query->categoryCount * 0x60;
         }
 
         for (; cur != end; cur += 0x60) {
@@ -141,7 +141,7 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* self /* src: GUESS (medium) 
 
     void* arg = (void*)((uint64_t*)searchUrl)[0];
     if ((void*)((uint64_t*)searchUrl)[2] == arg) {
-        arg = &searchUrl->unk20;
+        arg = &searchUrl->inlineBuffer;
     }
 
     bnet_Request_ctor_d39a0(self, 10, arg, 0, 0, 0);
@@ -180,7 +180,7 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* self /* src: GUESS (medium) 
     sp1.ctrl = (void*)c1;
     bnet_Request_AddSessionToken((Client*)self, &sp1, false);
 
-    if (query->unk158 != 0) {
+    if (query->hasLanguage != 0) {
         SP sp2{nullptr, nullptr};
         volatile long* c2 = (volatile long*)session[1];
         if (c2) {

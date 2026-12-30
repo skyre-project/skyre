@@ -6,7 +6,7 @@
 namespace {
 // Struct_14050a660_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050a660_info {
-    long long unk00;  // 00
+    long long terrainManager;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     short coordX;                        // 48  src: GUESS (low)
     short coordY;                        // 4A  src: GUESS (low)
@@ -20,7 +20,7 @@ namespace {
 struct Struct_14050a660_published {
     unsigned char _pad_0[0x78];
     void* info;                        // 78  src: GUESS (low)
-    unsigned char unk80;                // 80
+    unsigned char isLoaded;                // 80  src: GUESS (medium)
     unsigned char _pad_81[0x7];
 };
 static_assert(sizeof(Struct_14050a660_published) == 0x88, "Struct_14050a660_published layout");
@@ -53,7 +53,7 @@ struct Struct_14050a660_obj {
     unsigned char _pad_68[0x8];
     long long unk70;                    // 70
     long long ownerHandle;                    // 78  src: GUESS (low)
-    unsigned short unk80;               // 80
+    unsigned short isLoaded;               // 80  src: GUESS (medium)
     unsigned char unk82;                // 82
     unsigned char _pad_83[0x5];
 };
@@ -120,7 +120,7 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
         obj->unk60 = g_BGSBttDB_DBTraits_Create_data;
         obj->unk70 = 0;
         obj->ownerHandle = ownerHandle;
-        obj->unk80 = 0;
+        obj->isLoaded = 0;
         obj->unk82 = 1;
         g_BGSBttDB_DBTraits_Create_int = savedValue;
         result = obj;
@@ -132,11 +132,11 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
     Struct_14050a660_published* published = (Struct_14050a660_published*)outPtr->published;  // src: GUESS (medium) reloaded after post-init call
     unsigned savedTag = *t;  // src: GUESS (low) saved TLS tag for restore
     *t = 0x57;
-    published->unk80 = 1;
+    published->isLoaded = 1;
     Struct_14050a660_info* info = (Struct_14050a660_info*)published->info;  // src: GUESS (low) nested record
     int coordY = info->coordY;  // src: GUESS (low)
     int coordX = info->coordX;  // src: GUESS (low)
-    BGSTerrainManager_SetNeedsImmediateUpdate((BGSTerrainManager*)info->unk00, &coordX, &coordY);
+    BGSTerrainManager_SetNeedsImmediateUpdate((BGSTerrainManager*)info->terrainManager, &coordX, &coordY);
     *t = savedTag;
     BSResourceNiBinaryStream_dtor_014c0(niStream);
 }

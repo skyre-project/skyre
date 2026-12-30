@@ -8,16 +8,16 @@ namespace {
 // Struct_1415c6dc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6dc0_self {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* buttons;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x10];
-    unsigned int unk88;  // 88
+    unsigned int state;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x44];
     int index;                          // D0  src: GUESS (low)
-    int unkD4;                          // D4
+    int itemCount;                          // D4  src: GUESS (medium)
     unsigned char _pad_D8[0x28];
     void* timers;  // 100  src: GUESS (low)
     unsigned char _pad_108[0x88];
-    void* unk190;  // 190
+    void* pageSlot;  // 190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6dc0_self) == 0x198, "Struct_1415c6dc0_self layout");
 }
@@ -26,12 +26,12 @@ namespace {
 // Struct_1415c6dc0_timers: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6dc0_timers {
     unsigned char _pad_0[0xD0];
-    float unkD0;                        // D0
-    float unkD4;                        // D4
-    unsigned int unkD8;                 // D8
-    unsigned char unkDC[0x4];           // DC
+    float currentAlpha;                        // D0  src: GUESS (low)
+    float startAlpha;                        // D4  src: GUESS (low)
+    unsigned int targetAlpha;                 // D8  src: GUESS (low)
+    unsigned char easingType[0x4];           // DC  src: GUESS (low)
     unsigned char _pad_E0[0x4];
-    unsigned char unkE4[0x8];  // E4
+    unsigned char elapsedTime[0x8];  // E4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c6dc0_timers) == 0xEC, "Struct_1415c6dc0_timers layout");
 }
@@ -45,28 +45,28 @@ extern "C" void sub_1415c6dc0(Struct_1415c6dc0_self* self /* src: GUESS (high) *
     unsigned newIndex = 0;  // src: GUESS (medium)
     DetailsPageSlot* parent;  // src: GUESS (medium)
     int childCount;  // src: GUESS (medium)
-    if (self->unk88 == 2) {
-        parent = (DetailsPageSlot*)self->unk190;
+    if (self->state == 2) {
+        parent = (DetailsPageSlot*)self->pageSlot;
         childCount = parent->slotIndex;
         if (childCount - 1 > 0)
             newIndex = childCount - 1;
     } else {
         int index = self->index;  // src: GUESS (medium)
-        if (index < self->unkD4) {
-            self->unk88 = 0;
-            char** arr = (char**)self->unk70;  // src: GUESS (medium)
+        if (index < self->itemCount) {
+            self->state = 0;
+            char** arr = (char**)self->buttons;  // src: GUESS (medium)
             UI_Button3_SetHighlighted((UI_Button3*)arr[index], 1);
             // reset the child's animation timers to their default values
             Struct_1415c6dc0_timers* timers = (Struct_1415c6dc0_timers*)self->timers;  // src: GUESS (low)
-            float timerValue = timers->unkD0;  // src: GUESS (low)
-            timers->unkD0 = 0.6f;
-            timers->unkD4 = timerValue;
-            timers->unkD8 = 0x3F19999A;
-            *(uint64_t*)&timers->unkDC = 3;
-            (*(uint64_t*)&timers->unkE4) = 0;
+            float timerValue = timers->currentAlpha;  // src: GUESS (low)
+            timers->currentAlpha = 0.6f;
+            timers->startAlpha = timerValue;
+            timers->targetAlpha = 0x3F19999A;
+            *(uint64_t*)&timers->easingType = 3;
+            (*(uint64_t*)&timers->elapsedTime) = 0;
             return;
         }
-        parent = (DetailsPageSlot*)self->unk190;
+        parent = (DetailsPageSlot*)self->pageSlot;
         childCount = parent->slotIndex;
         if (childCount - 1 > 0)
             newIndex = childCount - 1;

@@ -14,15 +14,15 @@
 namespace {
 // Struct_1411f0b00_unk10_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1411f0b00_unk10_el {
-    unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    unsigned char keyValue[0x10];          // 00  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411f06c0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f06c0_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pathIndex[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f06c0_entries_2) == 0x10, "Struct_1411f06c0_entries_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1411f06c0_itemI: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f06c0_itemI {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int navmeshId;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f06c0_itemI) == 0x8, "Struct_1411f06c0_itemI layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1411f06c0_itemJ: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f06c0_itemJ {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int navmeshId;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f06c0_itemJ) == 0x8, "Struct_1411f06c0_itemJ layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1411f06c0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f06c0_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f06c0_entries) == 0x18, "Struct_1411f06c0_entries layout");
 }
@@ -54,9 +54,9 @@ namespace {
 // Struct_1411f06c0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f06c0_cell {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f06c0_cell) == 0x14, "Struct_1411f06c0_cell layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_1411f06c0_sectors: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f06c0_sectors {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* navmeshInfos;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int navmeshInfoCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411f06c0_sectors) == 0x20, "Struct_1411f06c0_sectors layout");
@@ -203,7 +203,7 @@ extern "C" __int64 ClearPointerArray_DeleteElements(void*, bool);
 namespace {
 // Struct_1411f0b00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f0b00_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long stride;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -212,13 +212,13 @@ static_assert(sizeof(Struct_1411f0b00_node) == 0x18, "Struct_1411f0b00_node layo
 namespace {
 // Struct_1411f0b00_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f0b00_map {
-    long long unk00;  // 00
+    long long paths;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int pathCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x10];
-    int unk24;                          // 24
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    int capacity;                          // 24  src: GUESS (medium)
+    long long freeCount;                    // 28  src: GUESS (medium)
+    long long sentinel;                    // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     long long buckets;  // 40  src: GUESS (low)
 };
@@ -241,7 +241,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
         curSize = *sizePtr;
     }
 
-    unsigned count = sectors->unk18;  // src: GUESS (medium)
+    unsigned count = sectors->navmeshInfoCount;  // src: GUESS (medium)
     unsigned total = count * count;  // src: GUESS (medium)
 
     void* allocFunctor[2];  // src: GUESS (medium)
@@ -263,9 +263,9 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
         if (cap) {
             do {
                 --cap;
-                if (entries->unk10) {
-                    EmptyFunction_f1fd0(entries, ((Struct_1411f06c0_entries_2*)entries)->unk08);
-                    entries->unk10 = nullptr;
+                if (entries->next) {
+                    EmptyFunction_f1fd0(entries, ((Struct_1411f06c0_entries_2*)entries)->pathIndex);
+                    entries->next = nullptr;
                 }
                 ++entries;
             } while (cap);
@@ -281,12 +281,12 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     unsigned idx = 0;  // src: GUESS (medium)
     unsigned outCount = 0;  // src: GUESS (low)
     char scratch;  // src: GUESS (low)
-    unsigned nodeCount = sectors->unk18;  // src: GUESS (medium)
+    unsigned nodeCount = sectors->navmeshInfoCount;  // src: GUESS (medium)
     if (nodeCount) {
         do {
-            BSTHashMap_Insert_f1c00(&matrix->infoToIndexMap.pad08, &((unsigned long long*)sectors->unk08)[(uint64_t)(idx++)], &outCount, &scratch);
+            BSTHashMap_Insert_f1c00(&matrix->infoToIndexMap.pad08, &((unsigned long long*)sectors->navmeshInfos)[(uint64_t)(idx++)], &outCount, &scratch);
             outCount = idx;
-            nodeCount = sectors->unk18;
+            nodeCount = sectors->navmeshInfoCount;
         } while (idx < nodeCount);
     }
 
@@ -294,13 +294,13 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     if (nodeCount) {
         unsigned curN;  // src: GUESS (medium)
         do {
-            Struct_1411f06c0_itemI* itemI = (Struct_1411f06c0_itemI*)((char**)sectors->unk08)[i];  // src: GUESS (medium)
+            Struct_1411f06c0_itemI* itemI = (Struct_1411f06c0_itemI*)((char**)sectors->navmeshInfos)[i];  // src: GUESS (medium)
             curN = nodeCount;
             if (itemI) {
                 unsigned j = 0;  // src: GUESS (medium)
                 if (nodeCount) {
                     do {
-                        Struct_1411f06c0_itemJ* itemJ = (Struct_1411f06c0_itemJ*)((char**)sectors->unk08)[j];  // src: GUESS (medium)
+                        Struct_1411f06c0_itemJ* itemJ = (Struct_1411f06c0_itemJ*)((char**)sectors->navmeshInfos)[j];  // src: GUESS (medium)
                         if (itemJ) {
                             if (i == j) {
                                 CellArray* cell = new CellArray();  // src: GUESS (medium)
@@ -308,9 +308,9 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                                 functor2.vtbl = vtbl_1417e16e8;
                                 functor2.alloc = cell;
                                 unsigned elemIdx = BSTArrayBase_AddUninitialized(  // src: GUESS (medium)
-                                    &((Struct_1411f06c0_cell*)cell)->unk10,
+                                    &((Struct_1411f06c0_cell*)cell)->count,
                                     &functor2,
-                                    ((Struct_1411f06c0_cell*)cell)->unk08,
+                                    ((Struct_1411f06c0_cell*)cell)->capacity,
                                     8);
                                 functor2.vtbl = vtbl_1417e1408;
                                 if (elemIdx != 0xFFFFFFFFu) {
@@ -324,9 +324,9 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                                 if (BSNavmeshInfoSearch_Pathfind(
                                         (char*)ctx.buf,
                                         0,
-                                        &itemI->unk04,
+                                        &itemI->navmeshId,
                                         (long long)itemI,
-                                        &itemJ->unk04,
+                                        &itemJ->navmeshId,
                                         (long long)itemJ,
                                         (char*)&res,
                                         0,
@@ -339,7 +339,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                             }
                         }
                         ++j;
-                        curN = sectors->unk18;
+                        curN = sectors->navmeshInfoCount;
                     } while (j < curN);
                 }
             }
@@ -391,28 +391,28 @@ long long BSPrecomputedNavmeshInfoPathMap::GetPrecomputedPath(long long key1 /* 
     BSCRC32_CRC_8Bytes(hash, key1);
     long long buckets = map->buckets;  // src: GUESS (medium)
     if (buckets != 0) {
-        unsigned long long bucket = map->unk24 - 1U & hash[0];  // src: GUESS (medium)
+        unsigned long long bucket = map->capacity - 1U & hash[0];  // src: GUESS (medium)
         Struct_1411f0b00_node* node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];  // src: GUESS (medium)
-        if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].unk10 != 0) {
+        if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].next != 0) {
             do {
-                if (node->unk00 == key1) {
+                if (node->key == key1) {
                     int stride = node->stride;  // src: GUESS (medium)
                     BSCRC32_CRC_8Bytes(hash, key2);
                     buckets = map->buckets;
                     if (buckets == 0) return 0;
-                    bucket = map->unk24 - 1U & hash[0];
+                    bucket = map->capacity - 1U & hash[0];
                     node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];
-                    if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].unk10 == 0) return 0;
-                    while (node->unk00 != key2) {
+                    if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].next == 0) return 0;
+                    while (node->key != key2) {
                         node = (Struct_1411f0b00_node*)node->next;
-                        if ((long long*)node == (long long*)map->unk30) return 0;
+                        if ((long long*)node == (long long*)map->sentinel) return 0;
                     }
-                    unsigned elemIndex = (map->unk24 - (int)map->unk28) * stride + (int)node->stride;  // src: GUESS (medium)
-                    if (elemIndex >= map->unk10) return 0;
-                    return ((long long*)map->unk00)[(unsigned long long)elemIndex];
+                    unsigned elemIndex = (map->capacity - (int)map->freeCount) * stride + (int)node->stride;  // src: GUESS (medium)
+                    if (elemIndex >= map->pathCount) return 0;
+                    return ((long long*)map->paths)[(unsigned long long)elemIndex];
                 }
                 node = (Struct_1411f0b00_node*)node->next;
-            } while ((long long*)node != (long long*)map->unk30);
+            } while ((long long*)node != (long long*)map->sentinel);
         }
     }
     return 0;

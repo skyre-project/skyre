@@ -14,7 +14,7 @@
 namespace {
 // Struct_14018a070_ring_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14018a070_ring_el {
-    long long unk00;                    // 00
+    long long arrowNode;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14018a070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018a070_entry {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018a070_entry) == 0x38, "Struct_14018a070_entry layout");
 }
@@ -116,10 +116,10 @@ void ExtraAttachedArrows3D::Update(char forceRetire /* src: GUESS (low) */) {
             {
                 TagScope tagScope(0x61);  // src: GUESS (medium) -- TLS alloc-tag scope for release
                 Struct_14018a070_entry* entry /* src: GUESS (medium) */ = (Struct_14018a070_entry*)*(long long*)&((Struct_ExtraAttachedArrows3D_data_data_el*)ring)[slot].unk00;
-                if (entry != 0 && entry->unk30 != 0) {
+                if (entry != 0 && entry->parent != 0) {
                     char useQueue /* src: GUESS (medium) */ = TaskQueueInterface_ShouldUseTaskQueue();
                     if (useQueue == 0) {
-                        NiNode* owner /* src: GUESS (medium) */ = (NiNode*)*(long long*)&((NiAVObject*)(((Struct_14018a070_ring_el*)ring)[slot].unk00))->parent;
+                        NiNode* owner /* src: GUESS (medium) */ = (NiNode*)*(long long*)&((NiAVObject*)(((Struct_14018a070_ring_el*)ring)[slot].arrowNode))->parent;
                         owner->DetachChild2((NiAVObject*)(*(long long*)&((Struct_ExtraAttachedArrows3D_data_data_el*)ring)[slot].unk00));
                     } else {
                         TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, *(char**)&((Struct_ExtraAttachedArrows3D_data_data_el*)ring)[slot].unk00);

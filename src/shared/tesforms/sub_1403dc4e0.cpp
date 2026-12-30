@@ -28,10 +28,10 @@ namespace {
 // Struct_1403dc4e0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dc4e0_bucket {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long entries;                    // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dc4e0_bucket) == 0x20, "Struct_1403dc4e0_bucket layout");
 }
@@ -40,9 +40,9 @@ namespace {
 // Struct_1403dc4e0_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dc4e0_smartPtr {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int posX;                 // 54  src: GUESS (low)
+    unsigned int posY;                 // 58  src: GUESS (low)
+    unsigned int posZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403dc4e0_smartPtr) == 0x60, "Struct_1403dc4e0_smartPtr layout");
 }
@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_1403dc4e0_smartPtr) == 0x60, "Struct_1403dc4e0_smart
 namespace {
 // Struct_1403dc4e0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc4e0_ctx {
-    Struct_1403dc4e0_unk00* unk00;      // 00
-    Struct_1403dc4e0_unk08* unk08;      // 08
-    Struct_1403dc4e0_bucket* unk10;     // 10
-    Struct_1403dc4e0_bucket* unk18;     // 18
+    Struct_1403dc4e0_unk00* alias;      // 00  src: GUESS (low)
+    Struct_1403dc4e0_unk08* conditionRef;      // 08  src: GUESS (low)
+    Struct_1403dc4e0_bucket* clearedLocations;     // 10  src: GUESS (medium)
+    Struct_1403dc4e0_bucket* unclearedLocations;     // 18  src: GUESS (medium)
     long long unk20;                    // 20
 };
 static_assert(sizeof(Struct_1403dc4e0_ctx) == 0x28, "Struct_1403dc4e0_ctx layout");
@@ -102,47 +102,47 @@ extern "C" long long sub_1403dc4e0(char* bucketBase /* src: GUESS (low) */,
             break;
         BGSLocation* node = (BGSLocation*)(*cursor);  // src: GUESS (high) entry is a BGSLocation
         if ((node->formFlags & 0x20) == 0) {
-            unsigned flags = *(unsigned*)((char*)ctx->unk00 + 0x1C);
+            unsigned flags = *(unsigned*)((char*)ctx->alias + 0x1C);
             unsigned char flag16 = (flags >> 16) & 1;  // src: GUESS (low) bit 16 of flags
             if ((flags & 0x200) != 0 || !TESQuest_IsFormReserved(node->formID)) {
                 unsigned seed = 0;  // src: GUESS (low) hash seed passed to sub_14029a9c0
                 if (flag16 || (seed = Calendar_GetHoursPassed(Calendar_pInstance), !node->CheckLocationCleared(seed, 0))) {
-                    ExtraDataList_SetLocation((char*)(ctx->unk08)->unk70, node);
+                    ExtraDataList_SetLocation((char*)(ctx->conditionRef)->unk70, node);
                     unsigned handle = node->worldLocMarker;  // src: GUESS (high) ObjectRefHandle
                     Struct_1403dc4e0_smartPtr* smartPtr = 0;  // src: GUESS (medium) resolved smart pointer
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);
                     Struct_1403dc4e0_smartPtr* ref = smartPtr;  // src: GUESS (medium) resolved reference
-                    unsigned* dst = (unsigned*)ctx->unk08;  // src: GUESS (medium) output block
+                    unsigned* dst = (unsigned*)ctx->conditionRef;  // src: GUESS (medium) output block
                     if (ref) {
-                        dst[0x15] = ref->unk54;
-                        dst[0x16] = ref->unk58;
-                        dst[0x17] = ref->unk5C;
+                        dst[0x15] = ref->posX;
+                        dst[0x16] = ref->posY;
+                        dst[0x17] = ref->posZ;
                     }
                     RcHold hold(((char*)ref));
                     char buf[112];  // src: GUESS (low) scratch buffer filled by sub_1404a6660
                     ConditionCheckParams_ctor_a6660(buf, dst, 0, (char*)ctx->unk20);
-                    if (TESCondition_IsTrue_a6e70(ctx->unk00->unk58, buf)) {
+                    if (TESCondition_IsTrue_a6e70(ctx->alias->unk58, buf)) {
                         unsigned bucketSlot;  // src: GUESS (medium) index returned by the allocator
                         Struct_1403dc4e0_bucket* bucket;  // src: GUESS (medium) target scrap-array bucket
                         if (*(char*)&node->cleared) {
-                            bucket = ctx->unk10;
+                            bucket = ctx->clearedLocations;
                             void* allocState[2];  // src: GUESS (low)
                             allocState[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                             allocState[1] = bucket;
-                            bucketSlot = BSTArrayBase_AddUninitialized((unsigned*)&bucket->unk18, (IAllocatorFunctor*)allocState,  // src: GUESS (low)
-                                                                       bucket->unk10, 8);
+                            bucketSlot = BSTArrayBase_AddUninitialized((unsigned*)&bucket->count, (IAllocatorFunctor*)allocState,  // src: GUESS (low)
+                                                                       bucket->capacity, 8);
                             allocState[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                         } else {
-                            bucket = ctx->unk18;
+                            bucket = ctx->unclearedLocations;
                             void* allocState[2];  // src: GUESS (low)
                             allocState[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                             allocState[1] = bucket;
-                            bucketSlot = BSTArrayBase_AddUninitialized((unsigned*)&bucket->unk18, (IAllocatorFunctor*)allocState,  // src: GUESS (low)
-                                                                       bucket->unk10, 8);
+                            bucketSlot = BSTArrayBase_AddUninitialized((unsigned*)&bucket->count, (IAllocatorFunctor*)allocState,  // src: GUESS (low)
+                                                                       bucket->capacity, 8);
                             allocState[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                         }
                         if (bucketSlot != 0xFFFFFFFF)
-                            *(long long*)(bucket->unk08 + 8LL * bucketSlot) = (long long)node;
+                            *(long long*)(bucket->entries + 8LL * bucketSlot) = (long long)node;
                     }
                 }
             }

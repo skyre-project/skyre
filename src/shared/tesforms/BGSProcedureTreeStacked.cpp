@@ -11,7 +11,7 @@ namespace {
 // Struct_14048b6a0_14048b6a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14048b6a0_14048b6a0 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long owningQuest;  // 18  src: GUESS (low)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_14048b6a0_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14048b6a0_arContext {
     unsigned char _pad_0[0xF8];
-    unsigned long long unkF8;  // F8
+    unsigned long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_14048b6a0_arContext_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14048b6a0_arContext_b {
     unsigned char _pad_0[0x21];
-    signed char unk21;  // 21
+    signed char isReevaluating;  // 21  src: GUESS (low)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_14048b6a0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14048b6a0_p {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* questForm;  // 08  src: GUESS (low)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_14048b6a0_p2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14048b6a0_p2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long package;  // 10  src: GUESS (medium)
 };
 }
 struct AIProcess;
@@ -58,7 +58,7 @@ namespace {
 struct Struct_14048b6a0_state {
     unsigned long long unk00;           // 00
     unsigned long long subData;           // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int childIndex;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14048b6a0_state) == 0x18, "Struct_14048b6a0_state layout");
@@ -112,10 +112,10 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
     Struct_14048b6a0_state* state = (Struct_14048b6a0_state*)arContext[1];  // src: GUESS (low)
     BGSProcedureTreeProcedure* item = nullptr;  // src: GUESS (medium)
 
-    PackageProcedureNodeState* targetObj = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
+    PackageProcedureNodeState* targetObj = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->currentProcess);  // src: GUESS (low)
     u64 targetVal = targetObj ? (u64)targetObj->package : 0;  // src: GUESS (low)
 
-    if ((u64)state->subData != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21 == 0) {
+    if ((u64)state->subData != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->isReevaluating == 0) {
         uint32_t idx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // class: GUESS (confidence: low) (placeholder: class not known)
         item = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];
     } else {
@@ -124,10 +124,10 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         u64* p = *arContext;
         condParam.f0 = *p;
         // SetPackageContextFromForm
-        ConditionCheckParams_InitFromForm((ConditionEvalContext*)&condParam, (const TESForm*)((Struct_14048b6a0_p*)((Struct_14048b6a0_14048b6a0*)p)->unk18)->unk08);
+        ConditionCheckParams_InitFromForm((ConditionEvalContext*)&condParam, (const TESForm*)((Struct_14048b6a0_p*)((Struct_14048b6a0_14048b6a0*)p)->owningQuest)->questForm);
         u64* targetContext = *arContext;
         condParam.f20 = *targetContext;
-        condParam.f30 = ((Struct_14048b6a0_p2*)targetContext)->unk10;
+        condParam.f30 = ((Struct_14048b6a0_p2*)targetContext)->package;
 
         uint32_t oldIdx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // src: GUESS (medium); class: GUESS (confidence: low) (placeholder: class not known)
         uint32_t i = 0;
@@ -140,7 +140,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
                 if (((bool(__fastcall*)(char*, u64**))(*(const BGSProcedureTreeProcedure_vtbl**)cand)->Validate)((char*)cand, arContext) &&  // class: GUESS (confidence: medium) (read, not recorded)
                     TESCondition_IsTrue_a6e70((TESCondition*)&cand->conditions[0], (ConditionEvalContext*)&condParam)) {
                     item = cand;
-                    state->unk10 = i;
+                    state->childIndex = i;
                 }
                 ++i;
                 offset += 8;
@@ -158,7 +158,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
 
     if (item != nullptr) {
         bool hasSub = ((u64)state->subData != 0);
-        char flag = ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21;  // src: GUESS (low)
+        char flag = ((Struct_14048b6a0_arContext_b*)(*arContext))->isReevaluating;  // src: GUESS (low)
         if (!hasSub) {
             u64 v = ((u64(__fastcall*)(char*))(*(const IProcedureTreeItem_vtbl**)item)->CreateExecState)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
             BGSProcedureTreeOneChildExecState_SetChildState(state, (IProcedureTreeExecState*)v, arContext);
@@ -179,13 +179,13 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         actionParam.f10 = 0;
         ((void(__fastcall*)(char*, ActionParam*))(*(const IProcedureTreeItem_vtbl**)item)->Process)((char*)item, &actionParam);  // class: GUESS (confidence: medium) (read, not recorded)
 
-        PackageProcedureNodeState* obj2 = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
+        PackageProcedureNodeState* obj2 = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->currentProcess);  // src: GUESS (low)
         u64 val2 = obj2 ? (u64)obj2->package : 0;  // src: GUESS (low)
 
         if (obj2 == targetObj && val2 == targetVal && (char)actionParam.f10 != 0) {
             if ((this->isRepeating & 1) != 0) {
                 BGSProcedureTreeOneChildExecState_SetChildState(state, 0, arContext);
-                state->unk10 = 0;
+                state->childIndex = 0;
             } else {
                 BGSProcessContext_SetNodeSucceeded(arContext);
             }

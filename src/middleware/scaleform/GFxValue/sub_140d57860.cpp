@@ -10,7 +10,7 @@ namespace {
 // Struct_140d57860_strNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d57860_strNode {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d57860_strNode) == 0x14, "Struct_140d57860_strNode layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d57860_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d57860_v3 {
     unsigned char _pad_0[0x96];
-    unsigned char unk96;  // 96
+    unsigned char characterFlags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d57860_v3) == 0x97, "Struct_140d57860_v3 layout");
 }
@@ -28,20 +28,20 @@ namespace {
 // Struct_140d57860_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d57860_root {
     unsigned char _pad_0[0xB8];
-    float unkB8;                        // B8
-    float unkBC;                        // BC
+    float visibleLeft;                        // B8  src: GUESS (medium)
+    float visibleTop;                        // BC  src: GUESS (medium)
     unsigned char _pad_C0[0x8];
-    float unkC8;                        // C8
-    float unkCC;                        // CC
-    float unkD0;                        // D0
-    float unkD4;                        // D4
+    float viewportLeft;                        // C8  src: GUESS (low)
+    float viewportTop;                        // CC  src: GUESS (low)
+    float viewportRight;                        // D0  src: GUESS (low)
+    float viewportBottom;                        // D4  src: GUESS (low)
     unsigned char _pad_D8[0x38];
-    float unk110;                       // 110
-    float unk114;                       // 114
+    float normalizedX;                       // 110  src: GUESS (medium)
+    float normalizedY;                       // 114  src: GUESS (medium)
     unsigned char _pad_118[0x8];
-    long long unk120;                   // 120
-    long long unk128;                   // 128
-    void* unk130;                       // 130
+    long long perspectiveMatrix;                   // 120  src: GUESS (medium)
+    long long viewMatrix;                   // 128  src: GUESS (medium)
+    void* worldMatrix;                       // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d57860_root) == 0x138, "Struct_140d57860_root layout");
 }
@@ -128,26 +128,26 @@ extern "C" void sub_140d57860(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
         Struct_140d57860_root* root = (Struct_140d57860_root*)(*(char*(__fastcall**)(char*))(*(uint64_t*)ownSprite + 0xA8))((char*)ownSprite);
         if (GFxASCharacter_IsUsedAsMask((char*)ownSprite, 1) && root) {
-            float ny = (pt[1] - root->unkBC * 20.0f) / (root->unkD4 - root->unkCC);
-            float dx = root->unkD0 - root->unkC8;
-            float nx = ((pt[0] - root->unkB8 * 20.0f) / dx - 0.5f) * 2.0f;
-            root->unk114 = -((ny - 0.5f) * 2.0f);
-            root->unk110 = nx;
+            float ny = (pt[1] - root->visibleTop * 20.0f) / (root->viewportBottom - root->viewportTop);
+            float dx = root->viewportRight - root->viewportLeft;
+            float nx = ((pt[0] - root->visibleLeft * 20.0f) / dx - 0.5f) * 2.0f;
+            root->normalizedY = -((ny - 0.5f) * 2.0f);
+            root->normalizedX = nx;
 
             long long m3fa0 = GFxCharacter_GetPerspective3D((char*)ownSprite, 1);
             long long m5730 = GFxCharacter_GetView3D((char*)ownSprite, 1);
             if (m3fa0)
-                root->unk120 = m3fa0;
+                root->perspectiveMatrix = m3fa0;
             if (m5730)
-                root->unk128 = m5730;
+                root->viewMatrix = m5730;
 
             float mat3d[16];
             NiMatrix4_SetIdentity((char*)mat3d);
             GFxCharacter_GetWorldMatrix3D(ownSprite, mat3d);
-            root->unk130 = mat3d;
+            root->worldMatrix = mat3d;
 
             float outPt[8];
-            GScreenToWorld_GetWorldPoint(&root->unk110, outPt);
+            GScreenToWorld_GetWorldPoint(&root->normalizedX, outPt);
             unsigned char hit = (*(unsigned char(__fastcall**)(char*, float*, unsigned int))(*(uint64_t*)ownSprite + 0x88))(
                 (char*)ownSprite, outPt, flags);
             unsigned char* r = (unsigned char*)fnCall->Result;
@@ -162,7 +162,7 @@ extern "C" void sub_140d57860(GASFnCall* fnCall /* src: GUESS (medium) */) {
             float localPt[2];
             GMatrix2D_TransformByInverse(invMat, localPt, pt);
 
-            if ((ownSprite->unk96 & 1) == 0) {
+            if ((ownSprite->characterFlags & 1) == 0) {
                 if (bounds1.x2 < localPt[0] || localPt[0] < bounds1.x1 ||
                     bounds1.y2 < localPt[1] || localPt[1] < bounds1.y1) {
                     unsigned char* r = (unsigned char*)fnCall->Result;
@@ -206,7 +206,7 @@ extern "C" void sub_140d57860(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     target = (char*)GASObjectInterface_ToSprite_14810((void**)(ch + 0x98));
             }
             GASValue_dtor((char*)valBuf);
-            if ((strNode->unk10)-- == 1)
+            if ((strNode->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)strNode);
         }
 

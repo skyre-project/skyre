@@ -701,7 +701,7 @@ namespace {
 // Struct_140782900_handleObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140782900_handleObj {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long handleRefObject;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140782900_handleObj) == 0x28, "Struct_140782900_handleObj layout");
 }
@@ -709,15 +709,15 @@ namespace {
 // Struct_140782900_entryTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140782900_entryTarget {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long fullName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782900_entryTarget) == 0x28, "Struct_140782900_entryTarget layout");
 }
 namespace {
 // Struct_140782900_bucketHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140782900_bucketHead {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long crime;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782900_bucketHead) == 0x10, "Struct_140782900_bucketHead layout");
 }
@@ -1844,8 +1844,8 @@ char* ProcessLists::UpdateTheCrimeList() {
         Struct_140782900_bucketHead* cursor = (Struct_140782900_bucketHead*)*bucketSlot;  // src: GUESS (medium) // walks the bucket list
         if (*bucketSlot) {
             do {
-                ActorAlarmRecord* entry = (ActorAlarmRecord*)cursor->unk00;  // src: GUESS (medium) // current list entry
-                if (!cursor->unk00)
+                ActorAlarmRecord* entry = (ActorAlarmRecord*)cursor->crime;  // src: GUESS (medium) // current list entry
+                if (!cursor->crime)
                     break;
                 if (Crime_ShouldCrimeBeRemoved(entry)) {
                     unsigned entryKey = entry->criminalHandle;  // src: GUESS (medium) // handle id
@@ -1865,29 +1865,29 @@ char* ProcessLists::UpdateTheCrimeList() {
                         }
                     }
                     Crime_ClearActorKnowList((char*)entry);
-                    Struct_140782900_bucketHead* nextAfterHead = (Struct_140782900_bucketHead*)bucketHead->unk08;  // src: GUESS (medium) // successor of the sentinel
-                    if (nextAfterHead || bucketHead->unk00) {
+                    Struct_140782900_bucketHead* nextAfterHead = (Struct_140782900_bucketHead*)bucketHead->next;  // src: GUESS (medium) // successor of the sentinel
+                    if (nextAfterHead || bucketHead->crime) {
                         Struct_140782900_bucketHead* walker = bucketHead;  // src: GUESS (medium) // search for entry in the list
                         Struct_140782900_bucketHead* prevWalker = bucketHead;  // src: GUESS (medium) // node before walker
-                        while (walker->unk00 != (long long)entry) {
+                        while (walker->crime != (long long)entry) {
                             prevWalker = walker;
-                            walker = (Struct_140782900_bucketHead*)walker->unk08;
+                            walker = (Struct_140782900_bucketHead*)walker->next;
                             if (!walker)
                                 goto LABEL_21;
                         }
                         if (walker == bucketHead) {
                             if (nextAfterHead) {
-                                bucketHead->unk08 = nextAfterHead->unk08;
-                                bucketHead->unk00 = nextAfterHead->unk00;
-                                nextAfterHead->unk08 = 0;
+                                bucketHead->next = nextAfterHead->next;
+                                bucketHead->crime = nextAfterHead->crime;
+                                nextAfterHead->next = 0;
                                 ((void* (*)(char* self, unsigned flags))BSSimpleList_delete_7bfd0)((char*)nextAfterHead, 1);
                             } else {
-                                bucketHead->unk00 = 0;
+                                bucketHead->crime = 0;
                             }
                         } else {
-                            prevWalker->unk08 = walker->unk08;
-                            walker->unk08 = 0;
-                            walker->unk00 = 0;
+                            prevWalker->next = walker->next;
+                            walker->next = 0;
+                            walker->crime = 0;
                             ((void (*)(void* p, unsigned long long sz))operator_delete_sized)(walker, 0x10);
                         }
                     }
@@ -1896,9 +1896,9 @@ char* ProcessLists::UpdateTheCrimeList() {
                     ((void (*)(void* p, unsigned long long sz))operator_delete_sized)(entry, 0x78);
                     cursor = bucketHead;
                     if (handleObj && (_InterlockedDecrement((volatile long*)handleObj + 0xA) & 0x3FF) == 0)
-                        ((NiRefObject*)&handleObj->unk20)->DeleteThis();
+                        ((NiRefObject*)&handleObj->handleRefObject)->DeleteThis();
                 } else {
-                    cursor = (Struct_140782900_bucketHead*)cursor->unk08;
+                    cursor = (Struct_140782900_bucketHead*)cursor->next;
                 }
             } while (cursor);
             bucketsLeft = bucketsLeftSaved;
@@ -1910,7 +1910,7 @@ char* ProcessLists::UpdateTheCrimeList() {
     if (releasedSum) {
         const char* summaryLabel;  // src: GUESS (medium) // name of the last target, or fallback
         if (lastTarget)
-            summaryLabel = (const char*)(long long)((TESFullName*)&lastTarget->unk20)->GetFullName();  // class: GUESS (confidence: medium) (read, not recorded)
+            summaryLabel = (const char*)(long long)((TESFullName*)&lastTarget->fullName)->GetFullName();  // class: GUESS (confidence: medium) (read, not recorded)
         else
             summaryLabel = str_None;
         char logBuffer[344];  // src: GUESS (medium) // HUD message buffer

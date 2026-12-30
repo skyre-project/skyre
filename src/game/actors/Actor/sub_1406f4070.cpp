@@ -28,15 +28,15 @@ namespace {
 // Struct_1406f4070_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f4070_rec {
     int posX;                          // 00  src: GUESS (low)
-    int unk04;                          // 04
+    int posY;                          // 04  src: GUESS (low)
     int posZ;                          // 08  src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
     float valueA;                        // 18  src: GUESS (low)
     unsigned char unk1C[0x8];           // 1C
     float maxDist;                        // 24  src: GUESS (low)
-    void* unk28;                        // 28
-    long long unk30;                    // 30
+    void* target;                        // 28  src: GUESS (medium)
+    long long next;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f4070_rec) == 0x38, "Struct_1406f4070_rec layout");
 }
@@ -74,7 +74,7 @@ extern "C" void sub_1406f4070(AIProcess* holder /* src: GUESS (low) */, Actor* a
         }
         int posZ = pos[2];  // src: GUESS (low)
         int posX = *pos;  // src: GUESS (low)
-        rec->unk04 = pos[1];
+        rec->posY = pos[1];
         rec->posZ = posZ;
         rec->posX = posX;
         rec->unk14 = 0;
@@ -83,10 +83,10 @@ extern "C" void sub_1406f4070(AIProcess* holder /* src: GUESS (low) */, Actor* a
         // 0x42480000 is the bit pattern of 50.0f
         *(long long*)&rec->unk1C = 0x42480000LL;  // src: GUESS (confidence: medium) (read off the code: member none)
         rec->maxDist = maxDist;
-        rec->unk28 = target;
+        rec->target = target;
         TESObjectREFR_SetTargeted(target, true);
         // link the new record at the head of holder->0x10->0x208 list
-        rec->unk30 = (long long)holder->high->avoidAreas;
+        rec->next = (long long)holder->high->avoidAreas;
         *(char**)&holder->high->avoidAreas = (char*)rec;
         unsigned fltMaxBits = 0x7F7FFFFF;  // src: GUESS (medium)
         float fltMax = *(float*)&fltMaxBits;  // src: GUESS (medium)

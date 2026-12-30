@@ -27,11 +27,11 @@ namespace {
 // field names: those of Json::StyledWriter at the same offsets
 struct Struct_140a87520_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* childStringsBegin;                        // 08  src: GUESS (medium)
+    void* childStringsEnd;                        // 10  src: GUESS (medium)
+    void* childStringsCapacity;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x40];
-    int unk60;  // 60
+    int rightMargin;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     unsigned char addChildValues_;  // 68
     unsigned char _pad_69[0x7];
@@ -49,10 +49,10 @@ extern "C" void Json_StyledWriter_writeValue(char* self, char* node);  // 140a94
 extern "C" bool sub_140a87520(Struct_140a87520_a1* self /* src: GUESS (medium) */, long long container /* src: GUESS (high) */) {
     int size = Json_Value_size((void*)container);
     intptr_t count = size;
-    bool isMultiLine = (size * 3 >= self->unk60);
+    bool isMultiLine = (size * 3 >= self->rightMargin);
 
-    DestroyStringRange((long long*)self->unk08, (long long*)self->unk10);
-    self->unk10 = self->unk08;
+    DestroyStringRange((long long*)self->childStringsBegin, (long long*)self->childStringsEnd);
+    self->childStringsEnd = self->childStringsBegin;
 
     int index = 0;
     for (int i = 0; i < size; ++i) {
@@ -67,11 +67,11 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* self /* src: GUESS (medium) *
     }
 
     if (!isMultiLine) {
-        intptr_t cap = ((char*)self->unk18 - (char*)self->unk08) >> 5;
+        intptr_t cap = ((char*)self->childStringsCapacity - (char*)self->childStringsBegin) >> 5;
         if ((uintptr_t)count > (uintptr_t)cap) {
             if ((uintptr_t)count > 0x7FFFFFFFFFFFFFFULL)
                 std_vector_Xlength_0ef10();
-            std_vector_std_string_Reallocate((long long*)&self->unk08, count);
+            std_vector_std_string_Reallocate((long long*)&self->childStringsBegin, count);
         }
 
         self->addChildValues_ = 1;
@@ -91,14 +91,14 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* self /* src: GUESS (medium) *
                 long long child2 = Json_Value_at_7d920(container, index);
                 Json_StyledWriter_writeValue((char*)self, (char*)child2);
                 ++index;
-                lineLength += *(int*)((char*)self->unk08 + offset + 0x10);
+                lineLength += *(int*)((char*)self->childStringsBegin + offset + 0x10);
                 offset += 0x20;
                 --rem;
             } while (rem != 0);
         }
 
         self->addChildValues_ = 0;
-        if (isMultiLine || lineLength >= self->unk60)
+        if (isMultiLine || lineLength >= self->rightMargin)
             return true;
     }
 

@@ -132,12 +132,12 @@ namespace {
 // Struct_140607df0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140607df0_this {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    void* unk28;                        // 28
+    char* dataFolderContent;                        // 20  src: GUESS (low) (field of InstalledContent)
+    void* pluginEntries;                        // 28  src: GUESS (low) (field of InstalledContent)
     unsigned char _pad_30[0x8];
     int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* registeredPluginEntries;  // 40  src: GUESS (low) (field of InstalledContent)
     unsigned char _pad_48[0x8];
     int unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -1055,7 +1055,7 @@ void** BSTEventSink::Destruct_TESLoadGameEvent() {
         (*(void**)this) = InstalledContent_vftable;
         InstalledContent_Reset(this);
         FileStreamRequests_Shutdown();
-        Opaque_140607df0_child* child = (Opaque_140607df0_child*)((Struct_140607df0_this*)this)->unk20;  // src: GUESS (low)
+        Opaque_140607df0_child* child = (Opaque_140607df0_child*)((Struct_140607df0_this*)this)->dataFolderContent;  // src: GUESS (low)
         if (child) {
             sub_14060b680(child);
             operator_delete_sized(child, 0x60);
@@ -1063,18 +1063,18 @@ void** BSTEventSink::Destruct_TESLoadGameEvent() {
         // Singleton lookup; the subobject at +0x688 is unregistered from it.
         Struct_140607df0_holder* holder = (Struct_140607df0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
         BSTEventSource_RemoveSink_0b2e0(&holder->unk688, this);
-        if (((Struct_140607df0_this*)this)->unk40) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->unk40));
+        if (((Struct_140607df0_this*)this)->registeredPluginEntries) {
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->registeredPluginEntries));
             ((Struct_140607df0_this*)this)->unk50 = 0;
         }
         BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk50);
-        BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->unk40);
-        if (((Struct_140607df0_this*)this)->unk28) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->unk28));
+        BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->registeredPluginEntries);
+        if (((Struct_140607df0_this*)this)->pluginEntries) {
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->pluginEntries));
             ((Struct_140607df0_this*)this)->unk38 = 0;
         }
         BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk38);
-        BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->unk28);
+        BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->pluginEntries);
         (*(void**)this) = BSTEventSink_TESLoadGameEvent_vftable;
         g_pInstalledContent = 0;
         return (void**)BSTEventSink_TESLoadGameEvent_vftable;

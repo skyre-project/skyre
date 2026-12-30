@@ -12,7 +12,7 @@ namespace {
 // Struct_140fd6180_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd6180_tlsBase_2 {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6180_tlsBase_2) == 0x76C, "Struct_140fd6180_tlsBase_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140fd6180_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6180_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int state;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6180_entry) == 0x10, "Struct_140fd6180_entry layout");
 }
@@ -39,8 +39,8 @@ namespace {
 // Struct_140fd6180_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6180_obj {
     unsigned char _pad_0[0x110];
-    char* unk110;                       // 110
-    unsigned int unk118;                // 118
+    char* entries;                       // 110  src: GUESS (medium)
+    unsigned int capacity;                // 118  src: GUESS (medium)
     unsigned char _pad_11C[0x10];
     int expected;  // 12C  src: GUESS (low)
 };
@@ -51,11 +51,11 @@ namespace {
 // Struct_140fd6180_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd6180_mgr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int thirdExtension;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int secondExtension;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int firstExtension;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6180_mgr) == 0x20, "Struct_140fd6180_mgr layout");
 }
@@ -82,15 +82,15 @@ struct TagScope {
 
 extern "C" void sub_140fd6180() {
     Struct_140fd6180_tlsBase* tlsBase = (Struct_140fd6180_tlsBase*)*(void**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)&((Struct_140fd6180_tlsBase_2*)tlsBase)->unk768, 0xE);  // src: GUESS (medium)
+    TagScope tagGuard((unsigned*)&((Struct_140fd6180_tlsBase_2*)tlsBase)->allocTag, 0xE);  // src: GUESS (medium)
     s64 outVal;  // src: GUESS (low)
 
     Struct_140fd6180_mgr* mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();  // src: GUESS (low)
-    BSResource_RemoveEntryByKey(mgr->unk1C, &outVal);
+    BSResource_RemoveEntryByKey(mgr->firstExtension, &outVal);
     mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();
-    BSResource_RemoveEntryByKey(mgr->unk10, &outVal);
+    BSResource_RemoveEntryByKey(mgr->secondExtension, &outVal);
     mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();
-    BSResource_RemoveEntryByKey(mgr->unk04, &outVal);
+    BSResource_RemoveEntryByKey(mgr->thirdExtension, &outVal);
 
     {
         char* globalObj = (char*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (low)
@@ -108,11 +108,11 @@ extern "C" void sub_140fd6180() {
         expected = _InterlockedCompareExchange((volatile long*)&obj->expected, masked + 1, masked);
     } while (masked != expected);
 
-    for (unsigned int index = 0; index < obj->unk118; index = index + 1) {  // src: GUESS (medium)
-        Struct_140fd6180_entry* entry = (Struct_140fd6180_entry*)((char**)obj->unk110)[index];  // src: GUESS (medium)
+    for (unsigned int index = 0; index < obj->capacity; index = index + 1) {  // src: GUESS (medium)
+        Struct_140fd6180_entry* entry = (Struct_140fd6180_entry*)((char**)obj->entries)[index];  // src: GUESS (medium)
         if (entry && (char*)entry != BSResource_QTombstone_deadbeef &&
-            (((entry->unk0C & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
-            NiRefObject* entryRef = (NiRefObject*)(((char**)obj->unk110)[index]);  // src: GUESS (medium)
+            (((entry->state & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
+            NiRefObject* entryRef = (NiRefObject*)(((char**)obj->entries)[index]);  // src: GUESS (medium)
             _InterlockedIncrement((volatile long*)&entryRef->unk0C);
             ReleasePooledNodeRef(entryRef);
         }

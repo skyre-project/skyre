@@ -8,7 +8,7 @@ namespace {
 // Struct_140cffee0_v11_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cffee0_v11_3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char names[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cffee0_v11_3) == 0x18, "Struct_140cffee0_v11_3 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140cffee0_v11_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cffee0_v11_2 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     unsigned int variableCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -29,7 +29,7 @@ namespace {
 // Struct_140cffee0_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cffee0_v22 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cffee0_v22) == 0x14, "Struct_140cffee0_v22 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140cffee0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cffee0_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cffee0_v7) == 0x14, "Struct_140cffee0_v7 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140cffee0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cffee0_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cffee0_v16) == 0x14, "Struct_140cffee0_v16 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140cffee0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cffee0_v21 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cffee0_v21) == 0x14, "Struct_140cffee0_v21 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140cffee0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cffee0_a1 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* levelMovie;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x2448];
     Struct_140cffee0_a1_unk24A8* variableNames;  // 24A8  src: GUESS (low)
 };
@@ -88,9 +88,9 @@ namespace {
 // Struct_140cffee0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cffee0_v11 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned int unk30;  // 30
+    unsigned int nameCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140cffee0_v11) == 0x38, "Struct_140cffee0_v11 layout");
@@ -105,46 +105,46 @@ extern "C" void GArrayDataBase_GASString_Resize(void* p, unsigned int n);  // 14
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medium) */, long long str /* src: GUESS (medium) */) {
-    char* unk58 = (char*)self->unk58;
+    char* unk58 = (char*)self->levelMovie;
     if (!unk58)
         return 0;
     GASEnvironment* environment = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
     Struct_140cffee0_v7* stringNode = (Struct_140cffee0_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)environment->StringContext_pContext))->StringManager, str);
     long long result = 0;
     Struct_140cffee0_v22* varname = (Struct_140cffee0_v22*)stringNode;
-    ++stringNode->unk10;
+    ++stringNode->refCount;
     char presult[0x20];
     presult[0] = 0;
     if (GASEnvironment_GetVariable(environment, (long long*)&varname, presult, 0, 0, 0, 0)) {
         self->variableNames->unk30 = 0;
         GArrayDataBase_GASString_Resize(&self->variableNames->unk10, 1);
         Struct_140cffee0_v11* unk24A8 = (Struct_140cffee0_v11*)self->variableNames;
-        unsigned int unk30 = unk24A8->unk30;
-        unk24A8->unk30 = unk30 + 1;
+        unsigned int unk30 = unk24A8->nameCount;
+        unk24A8->nameCount = unk30 + 1;
         Struct_140cffee0_v11_2* variableNames = (Struct_140cffee0_v11_2*)self->variableNames;
         unsigned int variableCount = variableNames->variableCount;
-        if (variableNames->unk18 < variableCount) {
+        if (variableNames->capacity < variableCount) {
             if (!variableCount)
                 variableCount = 1;
-            GArrayDataBase_GASString_Resize(((Struct_140cffee0_v11_3*)variableNames)->unk10, variableCount);
+            GArrayDataBase_GASString_Resize(((Struct_140cffee0_v11_3*)variableNames)->names, variableCount);
         }
         Struct_140cffee0_v21* object;
         GASValue_ToStringImpl(presult, (long long*)&object, (long long)environment, -1, 0);
         unsigned long long slotOffset = 8ULL * unk30;
         long long savedObject = (long long)object;
         char* unk10 = self->variableNames->unk10;
-        ++object->unk10;
+        ++object->refCount;
         Struct_140cffee0_v16* previousNode = (Struct_140cffee0_v16*)*(char**)(unk10 + slotOffset);
-        if (--previousNode->unk10 == 0)
+        if (--previousNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)previousNode);
         *(long long*)(unk10 + slotOffset) = savedObject;
-        if (--object->unk10 == 0)
+        if (--object->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)object);
         result = **(long long**)(self->variableNames->unk10 + slotOffset);
     }
     GASValue_dtor(presult);
     long long nameNode = (long long)varname;
-    if (--varname->unk10 == 0)
+    if (--varname->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     return result;
 }

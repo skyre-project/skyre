@@ -187,11 +187,11 @@ namespace {
 struct Struct_140ee0fb0_previousWorld {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    int unk30;                          // 30
+    int rotZz;                          // 20  src: GUESS (medium)
+    int translateX;                          // 24  src: GUESS (low)
+    int translateY;                          // 28  src: GUESS (low)
+    int translateZ;                          // 2C  src: GUESS (low)
+    int scale;                          // 30  src: GUESS (medium)
 };
 }
 namespace {
@@ -199,11 +199,11 @@ namespace {
 struct Struct_140ee0fb0_world {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    int unk30;                          // 30
+    int rotZz;                          // 20  src: GUESS (medium)
+    int translateX;                          // 24  src: GUESS (low)
+    int translateY;                          // 28  src: GUESS (low)
+    int translateZ;                          // 2C  src: GUESS (low)
+    int scale;                          // 30  src: GUESS (medium)
 };
 }
 namespace {
@@ -559,11 +559,11 @@ __int64 NiAVObject::SavePreviousWorldRecursive() {
     // Copy the current world transform (0x34 bytes) into previousWorld.
     _mm_storeu_ps((float*)&this->previousWorld, _mm_loadu_ps((float*)&this->world));
     _mm_storeu_ps((float*)&((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->unk10[0], _mm_loadu_ps((float*)&((Struct_140ee0fb0_world*)(&this->world))->unk10[0]));
-    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->unk20 = ((Struct_140ee0fb0_world*)(&this->world))->unk20;
-    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->unk24 = ((Struct_140ee0fb0_world*)(&this->world))->unk24;
-    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->unk28 = ((Struct_140ee0fb0_world*)(&this->world))->unk28;
-    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->unk2C = ((Struct_140ee0fb0_world*)(&this->world))->unk2C;
-    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->unk30 = ((Struct_140ee0fb0_world*)(&this->world))->unk30;
+    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->rotZz = ((Struct_140ee0fb0_world*)(&this->world))->rotZz;
+    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->translateX = ((Struct_140ee0fb0_world*)(&this->world))->translateX;
+    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->translateY = ((Struct_140ee0fb0_world*)(&this->world))->translateY;
+    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->translateZ = ((Struct_140ee0fb0_world*)(&this->world))->translateZ;
+    ((Struct_140ee0fb0_previousWorld*)(&this->previousWorld))->scale = ((Struct_140ee0fb0_world*)(&this->world))->scale;
     __int64 ret = (__int64)this->AsNode();  // src: GUESS (low)
     NiNode* node = (NiNode*)ret;  // src: GUESS (medium)
     if (ret) {

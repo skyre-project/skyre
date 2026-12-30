@@ -29,7 +29,7 @@ struct Struct_1404e5300_head {
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0xC];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e5300_head) == 0x48, "Struct_1404e5300_head layout");
 }
@@ -73,7 +73,7 @@ void TeleportDoorSearch::FlattenResultList(void* head__p, clib::BSTArray<void>* 
         RetailHeapFn f((char*)outB);  // src: GUESS (medium)
         BSTArrayBase_SetAllocSize(&outB->size, &f, outB->capacity, want, 0x18);
     }
-    void** link = (void**)&head->unk40;  // next-record link  // src: GUESS (high)
+    void** link = (void**)&head->next;  // next-record link  // src: GUESS (high)
     if ((*link)) {
         do {
             unsigned idx;  // src: GUESS (medium)
@@ -98,7 +98,7 @@ void TeleportDoorSearch::FlattenResultList(void* head__p, clib::BSTArray<void>* 
                 *(unsigned*)&e->unk10 = head->unk30;
             }
             head = (Struct_1404e5300_head*)*link;
-            link = (void**)&head->unk40;
+            link = (void**)&head->next;
         } while ((char*)*link);
         writeIndexB = 0;
     }

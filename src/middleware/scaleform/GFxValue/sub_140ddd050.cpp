@@ -8,8 +8,8 @@ namespace {
 // Struct_140ddd050_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140ddd050_a2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x468];         // 98  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char builtinNames[0x468];         // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char classRegistry[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pHeap;                       // 520
     unsigned char _pad_528[0x8];
     char* SystemPackage;  // 530
@@ -21,7 +21,7 @@ namespace {
 // Struct_140ddd050_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd050_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd050_v11) == 0x14, "Struct_140ddd050_v11 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140ddd050_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd050_v13 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd050_v13) == 0x28, "Struct_140ddd050_v13 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140ddd050_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd050_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd050_v6) == 0x14, "Struct_140ddd050_v6 layout");
 }
@@ -93,7 +93,7 @@ extern "C" GASFunctionRef* sub_140ddd050(GASFunctionRef* functionRef, Struct_140
         unsigned long long prototype = GASGlobalContext_GetPrototype((char*)object, 1);
         objectProto = (Struct_140ddd050_v6*)GASObjectProto_ctor_113e0(prototypeMemory, &ctx, prototype, functionRef);
         if (objectProto)
-            objectProto->unk10 = (objectProto->unk10 + 1u) & 0x8fffffffu;
+            objectProto->refCount = (objectProto->refCount + 1u) & 0x8fffffffu;
     }
     void* savedObjectProto = objectProto;
     int propertyFlags = 0x11;
@@ -107,26 +107,26 @@ extern "C" GASFunctionRef* sub_140ddd050(GASFunctionRef* functionRef, Struct_140
     h = h * K + b->unk01;
     h = h * K + b->unk00;
     h = h + 0xB8908FFCB768F005ull;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->unk500, &object->unk500, kv, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->classRegistry, &object->classRegistry, kv, h);
     Struct_140ddd050_v11* releasedProto = (Struct_140ddd050_v11*)savedObjectProto;
     if (releasedProto) {
-        unsigned unk10 = releasedProto->unk10;
+        unsigned unk10 = releasedProto->refCount;
         if (unk10 & 0x3ffffff) {
-            releasedProto->unk10 = unk10 - 1;
+            releasedProto->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)releasedProto);
         }
     }
     Struct_140ddd050_v13* unk530 = (Struct_140ddd050_v13*)object->SystemPackage;
     *(unsigned char*)&propertyFlags = 0;
-    char* unk20 = unk530->unk20;
+    char* unk20 = unk530->objectInterface;
     unsigned char* value = GASValue_ctor_0baa0((unsigned char*)kv, functionRef);
     (*(void (**)(void*, void*, void*, unsigned char*, int*))(unk20 + 0x50))(
-        object->SystemPackage + 0x20, &ctx, &object->unk98, value, &propertyFlags);
+        object->SystemPackage + 0x20, &ctx, &object->builtinNames, value, &propertyFlags);
     GASValue_dtor((char*)kv);
     if (objectProto) {
-        unsigned unk10 = objectProto->unk10;
+        unsigned unk10 = objectProto->refCount;
         if (unk10 & 0x3ffffff) {
-            objectProto->unk10 = unk10 - 1;
+            objectProto->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)objectProto);
         }
     }

@@ -9,8 +9,8 @@ struct Struct_141378360_d {
     long long unk08;                    // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
-    unsigned char unk18[0xFC8];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unkFE0[0x20420];      // FE0  src: SHAPE (embedded object: address only)
+    unsigned char url[0xFC8];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char headerPairs[0x20420];      // FE0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk21400[0x1E8];      // 21400  src: SHAPE (embedded object: address only)
     unsigned char unk215E8[0x1E8];      // 215E8  src: SHAPE (embedded object: address only)
     unsigned char unk217D0[0x1E8];      // 217D0  src: SHAPE (embedded object: address only)
@@ -27,8 +27,8 @@ struct Struct_141378360_s {
     long long unk08;                    // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
-    unsigned char unk18[0xFC8];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unkFE0[0x20420];      // FE0  src: SHAPE (embedded object: address only)
+    unsigned char url[0xFC8];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char headerPairs[0x20420];      // FE0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk21400[0x1E8];      // 21400  src: SHAPE (embedded object: address only)
     unsigned char unk215E8[0x1E8];      // 215E8  src: SHAPE (embedded object: address only)
     unsigned char unk217D0[0x1E8];      // 217D0  src: SHAPE (embedded object: address only)
@@ -45,8 +45,8 @@ extern "C" void* sub_141378360(void* self, Struct_141378360_s* s) {
     d->unk00 = s->unk00;
     d->unk08 = s->unk08;
     d->unk10 = s->unk10;
-    bnet_Url_Url_Copy(&d->unk18, &s->unk18);
-    bnet_FixedVector_bnet_HeaderPair_FixedVector_Copy(&d->unkFE0, &s->unkFE0);
+    bnet_Url_Url_Copy(&d->url, &s->url);
+    bnet_FixedVector_bnet_HeaderPair_FixedVector_Copy(&d->headerPairs, &s->headerPairs);
     bnet_HeaderList_HeaderList_FromPairs(&d->unk21400, &s->unk21400);
     bnet_HeaderList_HeaderList_FromPairs(&d->unk215E8, &s->unk215E8);
     bnet_HeaderList_HeaderList_FromPairs(&d->unk217D0, &s->unk217D0);

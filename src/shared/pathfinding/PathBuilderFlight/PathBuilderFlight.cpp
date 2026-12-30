@@ -26,21 +26,21 @@ struct TESObjectREFR;
 namespace {
 // Struct_140500240_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140500240_a2 {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140500240_a2) == 0x8, "Struct_140500240_a2 layout");
 }
 namespace {
 // Struct_140500240_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140500240_dst {
-    void* unk00;                        // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    void* idle;                        // 00  src: GUESS (medium)
+    float endX;                        // 08  src: GUESS (medium)
+    float endY;                        // 0C  src: GUESS (medium)
+    float endZ;                        // 10  src: GUESS (medium)
+    float rotation;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0xC];
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float duration;                        // 24  src: GUESS (medium)
+    float speed;                        // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140500240_dst) == 0x30, "Struct_140500240_dst layout");
@@ -225,7 +225,7 @@ namespace {
 // Struct_1404fb4c0_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fb4c0_ownerRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fb4c0_ownerRef) == 0xC, "Struct_1404fb4c0_ownerRef layout");
 }
@@ -233,7 +233,7 @@ namespace {
 // Struct_1404fb4c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fb4c0_p1 {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int actorHandle;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fb4c0_p1) == 0x104, "Struct_1404fb4c0_p1 layout");
 }
@@ -241,7 +241,7 @@ namespace {
 // Struct_1404fb4c0_resolvedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fb4c0_resolvedObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fb4c0_resolvedObj) == 0xC, "Struct_1404fb4c0_resolvedObj layout");
 }
@@ -249,9 +249,9 @@ namespace {
 // Struct_1404fb4c0_guardObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404fb4c0_guardObj {
     unsigned char _pad_0[0x48];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
+    float angleX;                        // 48  src: GUESS (medium)
+    float angleY;                        // 4C  src: GUESS (medium)
+    float angleZ;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fb4c0_guardObj) == 0x54, "Struct_1404fb4c0_guardObj layout");
 }
@@ -259,18 +259,18 @@ namespace {
 // Struct_1404fb4c0_ctxB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fb4c0_ctxB {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fb4c0_ctxB) == 0x18, "Struct_1404fb4c0_ctxB layout");
 }
 namespace {
 // Struct_1404fb4c0_listHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fb4c0_listHdr {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x74];
-    unsigned int unk78;  // 78
+    unsigned int count;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fb4c0_listHdr) == 0x7C, "Struct_1404fb4c0_listHdr layout");
 }
@@ -376,7 +376,7 @@ void PathBuilderFlight::CollectActionInfo(int defaultIndex /* src: GUESS (low) *
     SKD_FN(140500240);
     Struct_140500240_a2* actorHolder = (Struct_140500240_a2*)a2__p;
     ScrapArray* outputList = (ScrapArray*)a3__p;
-    if (!actorHolder->unk00)
+    if (!actorHolder->ref)
         return;
 
     AutoScrapArray arr;
@@ -387,7 +387,7 @@ void PathBuilderFlight::CollectActionInfo(int defaultIndex /* src: GUESS (low) *
 
     TESForm* defaultObj = BGSDefaultObjectManager_GetDefaultObject(defaultIndex);  // src: GUESS (confidence: medium)
     if (defaultObj) {
-        TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (Actor*)actorHolder->unk00, (BGSAction*)defaultObj, &arr, a4);
+        TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (Actor*)actorHolder->ref, (BGSAction*)defaultObj, &arr, a4);
     }
 
     for (unsigned int i = 0; i < arr.size; ++i) {
@@ -400,7 +400,7 @@ void PathBuilderFlight::CollectActionInfo(int defaultIndex /* src: GUESS (low) *
 
         TESIdleForm* rec = (TESIdleForm*)(arr.data[i]);
         e.rec = (char*)rec;
-        TESIdleManager_GetIdleEndpoint((TESObjectREFR*)actorHolder->unk00, rec, &e.x, &e.rot, &e.val0, 0xFFFFFFFF);
+        TESIdleManager_GetIdleEndpoint((TESObjectREFR*)actorHolder->ref, rec, &e.x, &e.rot, &e.val0, 0xFFFFFFFF);
 
         float idleDuration = e.val0;
         if (idleDuration > 0.0f) {
@@ -415,13 +415,13 @@ void PathBuilderFlight::CollectActionInfo(int defaultIndex /* src: GUESS (low) *
         }
         if (idx != 0xFFFFFFFF) {
             Struct_140500240_dst* dst = &((Struct_140500240_dst*)outputList->data)[idx];
-            dst->unk00 = e.rec;
-            dst->unk08 = e.x;
-            dst->unk0C = e.y;
-            dst->unk10 = e.z;
-            _mm_storeu_ps(&dst->unk14, e.rot);
-            dst->unk24 = e.val0;
-            dst->unk28 = e.val1;
+            dst->idle = e.rec;
+            dst->endX = e.x;
+            dst->endY = e.y;
+            dst->endZ = e.z;
+            _mm_storeu_ps(&dst->rotation, e.rot);
+            dst->duration = e.val0;
+            dst->speed = e.val1;
         }
     }
 }
@@ -563,7 +563,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
     RefGuard guard;
     Struct_1404fb4c0_p1* stateView = (Struct_1404fb4c0_p1*)*pathState;
     char* obj = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&stateView->unk100, &obj);
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&stateView->actorHandle, &obj);
     guard.p = obj;
 
     unsigned int pathMode = 3;  // src: GUESS (low)
@@ -588,7 +588,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
     Struct_1404fb4c0_ownerRef* ownerRef = (Struct_1404fb4c0_ownerRef*)*(char**)BSPathingLocation_GetCell((char*)&state->unk10);  // src: GUESS (low)
     char* ownerRefSaved = (char*)ownerRef;  // src: GUESS (low)
     if (ownerRef) {
-        _InterlockedIncrement((volatile long*)&ownerRef->unk08);
+        _InterlockedIncrement((volatile long*)&ownerRef->refCount);
         ownerRef = (Struct_1404fb4c0_ownerRef*)ownerRefSaved;
     }
 
@@ -597,12 +597,12 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
     ((BSPathingSpace*)resolvedObj)->GetMaximumHeightAtPosition((NiPoint3*)point, stepHeight, &zLimit);
 
     if (resolvedObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&resolvedObj->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&resolvedObj->refCount, -1) == 1) {
             (*(void (**)(char*, int))(*(void***)resolvedObj + 3))((char*)resolvedObj, 1);
         }
         ownerRef = (Struct_1404fb4c0_ownerRef*)ownerRefSaved;
     }
-    if (_InterlockedExchangeAdd((volatile long*)&ownerRef->unk08, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&ownerRef->refCount, -1) == 1) {
         ((PolymorphicObject*)ownerRefSaved)->DeletingDtor(1);
     }
 
@@ -625,7 +625,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
     void* functorBuf[2];  // src: GUESS (low)
     functorBuf[0] = vtbl_1418defb8;
     functorBuf[1] = listHdr;
-    BSTArrayBase_SetAllocSize(&listHdr->unk78, (void***)functorBuf, listHdr->unk00 & 0x7FFFFFFF, 2, 0x38);
+    BSTArrayBase_SetAllocSize(&listHdr->count, (void***)functorBuf, listHdr->capacity & 0x7FFFFFFF, 2, 0x38);
     PathBuilderFlight_AppendWaypoint((char*)*ctx, (char*)*pathState + 0x10);
     PathBuilderFlight_AppendWaypoint((char*)*ctx, (char*)*pathState + 0x58);
 
@@ -637,9 +637,9 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
             if (furnObj) {
                 IMovementState_GetDirectionAngles((void**)(furnObj + 0xC0), outPos);
             } else {
-                outPos[0] = guardObj->unk48;
-                outPos[1] = guardObj->unk4C;
-                outPos[2] = guardObj->unk50;
+                outPos[0] = guardObj->angleX;
+                outPos[1] = guardObj->angleY;
+                outPos[2] = guardObj->angleZ;
             }
         }
 
@@ -662,7 +662,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
         void* functor2[2];  // src: GUESS (low)
         functor2[0] = vtbl_1417e16e8;
         functor2[1] = ctxB;
-        BSTArrayBase_SetAllocSize((unsigned*)&ctxB->unk10, (void***)functor2, ctxB->unk08, flightPoints.size + 3, 0x48);
+        BSTArrayBase_SetAllocSize((unsigned*)&ctxB->count, (void***)functor2, ctxB->capacity, flightPoints.size + 3, 0x48);
 
         BSTArray_Add_f9830(*ctx, (char*)*pathState + 0x10, &NiPoint3_ZERO);
 

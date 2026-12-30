@@ -65,9 +65,9 @@ static_assert(sizeof(Struct_140485e60_actor) == 0x100, "Struct_140485e60_actor l
 namespace {
 // Struct_140485a50_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140485a50_ent {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140485a50_ent) == 0x10, "Struct_140485a50_ent layout");
 }
@@ -98,9 +98,9 @@ namespace {
 // Struct_140485a50_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140485a50_st {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* furnitureTarget;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20;  // 20
+    unsigned char isAlternateMode;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140485a50_st) == 0x28, "Struct_140485a50_st layout");
@@ -192,10 +192,10 @@ bool BGSProcedureSit::ValidateExecState(BGSProcedureSitSleepExecState* obj /* sr
 void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
     SKD_FN(140485a50);
     Struct_140485a50_st* st = (Struct_140485a50_st*)args[1];  // state object, a2[1]
-    IAITarget* it = (IAITarget*)st->unk08;
+    IAITarget* it = (IAITarget*)st->furnitureTarget;
     if (!it) {
         this->InitExecState();
-        it = (IAITarget*)st->unk08;
+        it = (IAITarget*)st->furnitureTarget;
         if (!it) return;
     }
     Actor* owner = (Actor*)(**(char***)args);  // src: GUESS (low)
@@ -214,7 +214,7 @@ void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
             unsigned idx = i & 0xfffff;
             unsigned gen = i & 0x3f00000;
             Struct_140485a50_ent* ent = (Struct_140485a50_ent*)(BSPointerHandleManager_5_HandleEntries + (unsigned long long)idx * 0x10);
-            char* ep = ent->unk08;
+            char* ep = ent->refObject;
             TESObjectREFR* np = (TESObjectREFR*)(ep ? ep - 0x20 : 0);
             if (ref != np) {
                 TESObjectREFR* old = ref;
@@ -222,7 +222,7 @@ void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
                 ref = np;
                 if (old) ReleaseRef((char*)old);
             }
-            if ((ent->unk00 & 0x4000000) == 0 || (ent->unk00 & 0x3f00000) != gen || (ref->_refCount >> 0xb) != idx) {
+            if ((ent->handleBits & 0x4000000) == 0 || (ent->handleBits & 0x3f00000) != gen || (ref->_refCount >> 0xb) != idx) {
                 h = 0;
                 if (ref) {
                     ReleaseRef((char*)ref);
@@ -233,7 +233,7 @@ void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
             ReleaseRef((char*)ref);
             ref = 0;
         }
-        bool more = ((IAITarget*)st->unk08)->GetHasFurtherTargets() != 0;
+        bool more = ((IAITarget*)st->furnitureTarget)->GetHasFurtherTargets() != 0;
         if (!ref || !TESObjectREFR_IsFurniture_ffa40((char*)ref) || !ref->IsSameBaseObject((long long*)owner, 0)) goto not_usable;
         {
             TESObjectCELL* target = ref->parentCell;  // src: GUESS (low)
@@ -245,7 +245,7 @@ void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
                 slot->SetTarget(owner, &ownerHandle);
                 unsigned inv = BSUntypedPointerHandle_16_10_hNull;
                 int mode = 3;
-                if (st->unk20) mode = 7;
+                if (st->isAlternateMode) mode = 7;
                 SitSleepIdleHandlerHelper_SetActorSitSleepState((char*)owner->currentProcess, (char*)owner, mode, &inv, -1);
                 goto done;
             }
@@ -280,10 +280,10 @@ void BGSProcedureSit::InitActorAnimPose(char*** args /* src: GUESS (low) */) {
             BGSProcessContext_SetNodeFailed((char*)args);
             goto done;
         }
-        (*(void (**)(char*))(*(char**)st->unk08 + 0x48))((char*)st->unk08);
+        (*(void (**)(char*))(*(char**)st->furnitureTarget + 0x48))((char*)st->furnitureTarget);
         {
             unsigned tmp;
-            i = *(unsigned*)(*(char* (**)(char*, unsigned*, char**))(*(char**)st->unk08 + 0x20))((char*)st->unk08, &tmp, ctx);
+            i = *(unsigned*)(*(char* (**)(char*, unsigned*, char**))(*(char**)st->furnitureTarget + 0x20))((char*)st->furnitureTarget, &tmp, ctx);
         }
     }
 done:
@@ -295,14 +295,14 @@ done:
 void BGSProcedureSit::InitExecState(Struct_140485e10* arContext /* name src: FO4_PDB */) {
     SKD_FN(140485e10);
     Struct_140485a50_st* slot = (Struct_140485a50_st*)arContext->execState;  // src: GUESS (medium) (second element of the pair, holds a link at +8)
-    if (!slot->unk08) {
+    if (!slot->furnitureTarget) {
         char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_140485e10_unk00*)arContext->unk00)->unk10);  // src: GUESS (medium) (lookup result, offset back by 8 when stored)
         if (found) {
-            slot->unk20 = 0;
-            slot->unk08 = found - 8;
+            slot->isAlternateMode = 0;
+            slot->furnitureTarget = found - 8;
         } else {
-            slot->unk08 = 0;
-            slot->unk20 = 0;
+            slot->furnitureTarget = 0;
+            slot->isAlternateMode = 0;
         }
     }
 }

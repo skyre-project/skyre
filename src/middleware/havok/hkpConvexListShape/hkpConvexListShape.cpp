@@ -31,7 +31,7 @@ namespace {
 // Struct_140b45890_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b45890_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b45890_a1) == 0x30, "Struct_140b45890_a1 layout");
 }
@@ -39,8 +39,8 @@ static_assert(sizeof(Struct_140b45890_a1) == 0x30, "Struct_140b45890_a1 layout")
 namespace {
 // Struct_140b45890_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b45890_v17 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140b45890_v17) == 0x18, "Struct_140b45890_v17 layout
 namespace {
 // Struct_140b45890_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b45890_v9 {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -84,9 +84,9 @@ namespace {
 // Struct_140b45890_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b45890_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b45890_Value) == 0x20, "Struct_140b45890_Value layout");
 }
@@ -97,7 +97,7 @@ struct Struct_140b45890_v16 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b45890_v16) == 0x20, "Struct_140b45890_v16 layout");
 }
@@ -250,14 +250,14 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* collector /* 
     SKD_FN(140b45890);
     Struct_140b45890_a1* self = (Struct_140b45890_a1*)this;
     Struct_140b45890_Value* Value = (Struct_140b45890_Value*)TlsGetValue((hkMonitorStream_m_instance));
-    Struct_140b45890_v9* unk08 = (Struct_140b45890_v9*)Value->unk08;
-    if ((char*)unk08 < (char*)Value->unk18) {
-        unk08->unk00 = str_TtrcShpCollect;
+    Struct_140b45890_v9* unk08 = (Struct_140b45890_v9*)Value->timerCursor;
+    if ((char*)unk08 < (char*)Value->timerEnd) {
+        unk08->label = str_TtrcShpCollect;
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->timerCursor = (unsigned long long)&unk08->unk10;
     }
-    char* b = (char*)&self->unk28;
+    char* b = (char*)&self->shapeContainer;
     unsigned int i = (*(unsigned int (**)(void*))(*(char**)b + 0x10))(b);
     while (i != 0xFFFFFFFFu) {
         alignas(16) char buf[512];
@@ -273,10 +273,10 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* collector /* 
     void* result = TlsGetValue((hkMonitorStream_m_instance));
     Struct_140b45890_v16* monitorStream = (Struct_140b45890_v16*)result;
     Struct_140b45890_v17* monitorEntry = (Struct_140b45890_v17*)monitorStream->monitorEntry;
-    if ((char*)monitorEntry < (char*)monitorStream->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((char*)monitorEntry < (char*)monitorStream->timerEnd) {
+        monitorEntry->label = str_Et;
         result = (void*)__rdtsc();
-        monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
+        monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
         monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;

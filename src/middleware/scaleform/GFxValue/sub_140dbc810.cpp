@@ -8,7 +8,7 @@ namespace {
 // Struct_140dbc810_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dbc810_unk18 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbc810_unk18) == 0x10, "Struct_140dbc810_unk18 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dbc810_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dbc810_unk08 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbc810_unk08) == 0x20, "Struct_140dbc810_unk08 layout");
 }
@@ -31,7 +31,7 @@ struct Struct_140dbc810_self {
     unsigned char _pad_0[0xA0];
     unsigned char unkA0[0x18];          // A0  src: SHAPE (embedded object: address only)
     unsigned char unkB8[0x18];          // B8  src: SHAPE (embedded object: address only)
-    Struct_140dbc810_v4* unkD0;         // D0
+    Struct_140dbc810_v4* listeners;         // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbc810_self) == 0xD8, "Struct_140dbc810_self layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140dbc810_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbc810_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long listenerCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbc810_v4) == 0x10, "Struct_140dbc810_v4 layout");
 }
@@ -49,10 +49,10 @@ namespace {
 // Struct_140dbc810_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dbc810_v7 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* next;                        // 08  src: GUESS (medium)
+    int refCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbc810_v7) == 0x20, "Struct_140dbc810_v7 layout");
 }
@@ -64,21 +64,21 @@ extern "C" void sub_140dbc810(void* object /* src: GUESS (low) */, GRefCountColl
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unkA0, (long long)prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unkB8, (long long)prcc);
-    Struct_140dbc810_v4* unkD0 = self->unkD0;
+    Struct_140dbc810_v4* unkD0 = self->listeners;
     if (unkD0) {
-        unsigned long long n = unkD0->unk08;
+        unsigned long long n = unkD0->listenerCount;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140dbc810_v7* listener = (Struct_140dbc810_v7*)((char**)(*(char**)(self->unkD0)))[i];
+            Struct_140dbc810_v7* listener = (Struct_140dbc810_v7*)((char**)(*(char**)(self->listeners)))[i];
             if (listener) {
-                int newRefCount = ++listener->unk10;
+                int newRefCount = ++listener->refCount;
                 if ((newRefCount & 0x70000000) != 0) {
                     unsigned int unk10 = (unsigned int)newRefCount & 0x8fffffffu;
-                    listener->unk10 = unk10;
+                    listener->refCount = unk10;
                     if ((unk10 & 0x8000000u) != 0) {
-                        ((Struct_140dbc810_unk18*)listener->unk18)->unk08 = listener->unk08;
-                        ((Struct_140dbc810_unk08*)listener->unk08)->unk18 = listener->unk18;
-                        listener->unk18 = (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        listener->unk08 = (char*)prcc->pLastPtr->pNext;
+                        ((Struct_140dbc810_unk18*)listener->prev)->next = listener->next;
+                        ((Struct_140dbc810_unk08*)listener->next)->prev = listener->prev;
+                        listener->prev = (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        listener->next = (char*)prcc->pLastPtr->pNext;
                         *(void**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = listener;
                         *(void**)(char**)&prcc->pLastPtr->pNext = listener;
                     }

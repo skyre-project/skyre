@@ -17,7 +17,7 @@ namespace {
 // Struct_1411845a0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411845a0_record {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411845a0_record) == 0xC, "Struct_1411845a0_record layout");
 }
@@ -26,13 +26,13 @@ namespace {
 // Struct_1411845a0_newRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411845a0_newRecord {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int floatData;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x44];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned int unk68;                 // 68
-    unsigned char unk6C;                // 6C
+    unsigned long long stringPointer;           // 50  src: GUESS (medium)
+    unsigned long long floatPointer;           // 58  src: GUESS (medium)
+    unsigned long long vectorPointer;           // 60  src: GUESS (medium)
+    unsigned int vectorCount;                 // 68  src: GUESS (medium)
+    unsigned char validFlags;                // 6C  src: GUESS (medium)
     unsigned char _pad_6D[0x3];
 };
 static_assert(sizeof(Struct_1411845a0_newRecord) == 0x70, "Struct_1411845a0_newRecord layout");
@@ -50,12 +50,12 @@ extern "C" long long sub_1411845a0(GFxDrawTextImpl* self, float value /* src: GU
         Struct_1411845a0_newRecord* newRecord = allocResult;  // src: GUESS (low)
         if (allocResult) {
             ((void (*)(void* p))GString_ctor_fc9d0)(allocResult);
-            newRecord->unk08 = 0;
-            newRecord->unk50 = 0;
-            newRecord->unk58 = 0;
-            newRecord->unk60 = 0;
-            newRecord->unk68 = 0;
-            newRecord->unk6C = 0;
+            newRecord->floatData = 0;
+            newRecord->stringPointer = 0;
+            newRecord->floatPointer = 0;
+            newRecord->vectorPointer = 0;
+            newRecord->vectorCount = 0;
+            newRecord->validFlags = 0;
         } else {
             newRecord = 0;
         }
@@ -63,7 +63,7 @@ extern "C" long long sub_1411845a0(GFxDrawTextImpl* self, float value /* src: GU
         GAutoPtr_GFxDrawTextImpl_UserRendererData_assign(recordSlot, newRecord);
         record = (Struct_1411845a0_record*)*recordSlot;
     }
-    record->unk08 = value;
+    record->floatData = value;
     ((Struct_GFxDrawTextImpl_unk68*)(*recordSlot))->unk6C |= 2;  // flag bit 1 marks record as dirty
     long long result = (long long)((char*)*recordSlot + 0x8);  // src: GUESS (medium)
     ((Struct_GFxDrawTextImpl_unk68*)(*recordSlot))->unk58 = result;

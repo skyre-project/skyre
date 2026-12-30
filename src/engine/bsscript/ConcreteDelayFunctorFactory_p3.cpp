@@ -13,7 +13,7 @@ namespace {
 // Struct_140a35f40_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a35f40_functor {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     int unk10;                          // 10
     char unk14;                         // 14
     unsigned char _pad_15[0x3];
@@ -40,12 +40,12 @@ long long ConcreteDelayFunctorFactory::Create_SendPlayerToJailFunctor(char** slo
     if (functor) {
         // Refcount lives at +8; vtable pointer at +0 is set below.
         ret = 0;
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = SkyrimScript_SendPlayerToJailFunctor_vftable;
         functor->unk10 = 0;
         functor->unk14 = 0;
         functor->unk18 = 0;
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
@@ -53,17 +53,17 @@ long long ConcreteDelayFunctorFactory::Create_SendPlayerToJailFunctor(char** slo
     if (functor != oldObj) {
         // Take a ref for the slot, then drop the slot's ref on the old object.
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         *slot = (char*)functor;
         if (oldObj) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)ret == 1)
                 ret = (*(long long (**)(void*, long long))(oldObj->unk00))(oldObj, 1);
         }
     }
     // Drop the temporary ref taken on the new object; destroy it if that was the last one.
     if (functor) {
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
             return (*(long long (**)(void*, long long))(functor->unk00))(functor, 1);
     }
     return ret;  // src: GUESS (low)

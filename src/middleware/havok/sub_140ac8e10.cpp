@@ -24,14 +24,14 @@ struct Struct_140ac8e10_a1 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x48];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotation[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x48];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* ragdoll;                        // 88
     unsigned char _pad_90[0x10];
     void* ragdollPoseHiResLocal;                        // A0
     void* lastPoseLocal;                        // A8
-    unsigned int unkB0;                 // B0
+    unsigned int lastPoseCount;                 // B0  src: GUESS (medium)
     unsigned char _pad_B4[0x8];
     unsigned int unkBC;                 // BC
     unsigned int unkC0;                 // C0
@@ -54,12 +54,12 @@ extern "C" long long sub_140ac8e10(Struct_140ac8e10_a1* self) {
     hkbRagdollDriver_setRagdoll((char*)self, (char*)self->ragdoll);
     char* unkA8 = (char*)self->lastPoseLocal;
     if (unkA8) {
-        unsigned unkB0 = self->unkB0;
+        unsigned unkB0 = self->lastPoseCount;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = Value->heap;
         obj->blockFree(unkA8, 0x30 * unkB0);
         self->lastPoseLocal = 0;
-        self->unkB0 = 0;
+        self->lastPoseCount = 0;
     }
     hkbRagdollDriver_discardRagdollPoseWS((char*)self);
     char* unkA0 = (char*)self->ragdollPoseHiResLocal;
@@ -71,9 +71,9 @@ extern "C" long long sub_140ac8e10(Struct_140ac8e10_a1* self) {
     unsigned long long result = self->unk10;
     self->unkBC = 0;
     self->unkC0 = result;
-    (*(__m128*)&self->unk20) = *(const __m128*)hkQsTransformIdentity;
-    (*(__m128*)&self->unk30) = *(const __m128*)hkQsTransformIdentity_rotation;
-    *(__m128*)&self->unk40 = *(const __m128*)hkQsTransformIdentity_scale;
+    (*(__m128*)&self->translation) = *(const __m128*)hkQsTransformIdentity;
+    (*(__m128*)&self->rotation) = *(const __m128*)hkQsTransformIdentity_rotation;
+    *(__m128*)&self->scale = *(const __m128*)hkQsTransformIdentity_scale;
     *(long long*)((Struct_140ac8e10_a1_2*)self)->unkB4 = 0;
     self->unkC4 = 1;
     *(unsigned*)((Struct_140ac8e10_a1_2*)self)->unkC7 = 0;

@@ -17,7 +17,7 @@ namespace {
 // Struct_14011e180_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011e180_arr1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011e180_arr1) == 0x18, "Struct_14011e180_arr1 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14011e180_arr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011e180_arr2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011e180_arr2) == 0x18, "Struct_14011e180_arr2 layout");
 }
@@ -110,17 +110,17 @@ extern "C" char* sub_14011e180(Struct_14011e180_self* self, const char* src)
         // BSTArray<u64> at +0xb0
         Struct_14011e180_arr1* arr1 = (Struct_14011e180_arr1*)&self->unkB0;
         BSTArrayHeapAllocator_ctor(arr1);
-        BSTArrayBase_ctor((char*)&arr1->unk10);
+        BSTArrayBase_ctor((char*)&arr1->count);
         {
             AllocFunctor f(((char*)arr1));
-            BSTArrayBase_InitialReserve((char*)&arr1->unk10, &f, FLD<unsigned>((void*)src, 0xc0), 8);
+            BSTArrayBase_InitialReserve((char*)&arr1->count, &f, FLD<unsigned>((void*)src, 0xc0), 8);
         }
         if (FLD<unsigned>((void*)src, 0xc0) != 0) {
             unsigned long long* p = FLD<unsigned long long*>((void*)src, 0xb0);
             unsigned long long* e = p + FLD<unsigned>((void*)src, 0xc0);
             for (; p != e; ++p) {
                 AllocFunctor f(((char*)arr1));
-                unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr1->unk10, &f, FLD<unsigned>(arr1, 8), 8);
+                unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr1->count, &f, FLD<unsigned>(arr1, 8), 8);
                 if (idx != 0xffffffff)
                     FLD<unsigned long long*>(arr1, 0)[idx] = *p;
             }
@@ -131,17 +131,17 @@ extern "C" char* sub_14011e180(Struct_14011e180_self* self, const char* src)
         // BSTArray<Entry> at +0xe0
         Struct_14011e180_arr2* arr2 = (Struct_14011e180_arr2*)&self->unkE0;
         BSTArrayHeapAllocator_ctor(arr2);
-        BSTArrayBase_ctor((char*)&arr2->unk10);
+        BSTArrayBase_ctor((char*)&arr2->count);
         {
             AllocFunctor f(((char*)arr2));
-            BSTArrayBase_InitialReserve((char*)&arr2->unk10, &f, FLD<unsigned>((void*)src, 0xf0), 0x28);
+            BSTArrayBase_InitialReserve((char*)&arr2->count, &f, FLD<unsigned>((void*)src, 0xf0), 0x28);
         }
         if (FLD<unsigned>((void*)src, 0xf0) != 0) {
             char* p = FLD<char*>((void*)src, 0xe0);
             char* e = p + (unsigned long long)FLD<unsigned>((void*)src, 0xf0) * 0x28;
             for (; p != e; p += 0x28) {
                 AllocFunctor f(((char*)arr2));
-                unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr2->unk10, &f, FLD<unsigned>(arr2, 8), 0x28);
+                unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr2->count, &f, FLD<unsigned>(arr2, 8), 0x28);
                 if (idx != 0xffffffff) {
                     Struct_14011e180_d* d = (Struct_14011e180_d*)(FLD<char*>(arr2, 0) + (unsigned long long)idx * 0x28);
                     ((BSStr*)d)->data = 0;

@@ -10,8 +10,8 @@ namespace {
 // Struct_14136ae20_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136ae20_v11 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136ae20_v11) == 0x10, "Struct_14136ae20_v11 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14136ae20_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136ae20_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136ae20_v10) == 0xC, "Struct_14136ae20_v10 layout");
 }
@@ -83,7 +83,7 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** session /* src: GU
     copy[1] = 0;
     sessionBlock = (Struct_14136ae20_v10*)session[1];
     if (sessionBlock) {
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
         sessionBlock = (Struct_14136ae20_v10*)session[1];
     }
     copy[0] = session[0];
@@ -94,9 +94,9 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** session /* src: GU
 
     releasedBlock = (Struct_14136ae20_v11*)session[1];
     if (releasedBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->refCount, -1) == 1) {
             (*(void (**)(void*))(releasedBlock->unk00))(releasedBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(releasedBlock->unk00 + 8))(releasedBlock);
         }
     }

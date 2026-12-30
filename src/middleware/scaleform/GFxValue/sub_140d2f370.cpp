@@ -12,7 +12,7 @@ namespace {
 // Struct_140d2f370_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d2f370_unk00_b {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* keyNode;  // 18  src: GUESS (medium)
 };
 }
 
@@ -20,10 +20,10 @@ namespace {
 // Struct_140d2f370_unk00: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140d2f370_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    char* unk18;                        // 18
+    unsigned long long nextInChain;           // 10  src: GUESS (medium)
+    char* keyNode;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* heldObject;  // 28  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d2f370_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d2f370_x18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d2f370_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2f370_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2f370_p) == 0x14, "Struct_140d2f370_p layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140d2f370_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2f370_v14 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2f370_v14) == 0x14, "Struct_140d2f370_v14 layout");
 }
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_140d2f370_v14) == 0x14, "Struct_140d2f370_v14 layout
 namespace {
 // Struct_140d2f370_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2f370_v17 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2f370_v17) == 0x10, "Struct_140d2f370_v17 layout");
 }
@@ -88,8 +88,8 @@ extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium)
     }
     unsigned int allocTag = 0x143;
     Struct_140d2f370_v17* object = (Struct_140d2f370_v17*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, 0x20 * remaining + 0x10, (int*)&allocTag);
-    object->unk00 = 0;
-    object->unk08 = remaining - 1;
+    object->entryCount = 0;
+    object->sizeMask = remaining - 1;
     if (remaining) {
         unsigned long long off = 0;
         do {
@@ -103,21 +103,21 @@ extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium)
         unsigned long long slotCount = *(unsigned long long*)&self->unk00->unk08 + 1;
         do {
             char* unk00 = (char*)self->unk00;
-            if (((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+            if (((Struct_140d2f370_unk00*)((char*)unk00 + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
                 GHashSetBase_GHashNode_GASString_GPtr_GASObject_add((void**)&object, heapOwner, unk00 + offset + 0x18,
-                                                                    ((Struct_140d2f370_x18*)(((Struct_140d2f370_unk00_b*)((char*)unk00 + offset))->unk18))->unk14);
-                Struct_140d2f370_p* p = (Struct_140d2f370_p*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk28;
+                                                                    ((Struct_140d2f370_x18*)(((Struct_140d2f370_unk00_b*)((char*)unk00 + offset))->keyNode))->hashFlags);
+                Struct_140d2f370_p* p = (Struct_140d2f370_p*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->heldObject;
                 if (p) {
-                    unsigned int unk10 = p->unk10;
+                    unsigned int unk10 = p->refCount;
                     if (unk10 & 0x3FFFFFF) {
-                        p->unk10 = unk10 - 1;
+                        p->refCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)p);
                     }
                 }
-                Struct_140d2f370_v14* keyNode = (Struct_140d2f370_v14*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk18;
-                if (--keyNode->unk10 == 0)
+                Struct_140d2f370_v14* keyNode = (Struct_140d2f370_v14*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->keyNode;
+                if (--keyNode->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)keyNode);
-                ((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                ((Struct_140d2f370_unk00*)((char*)unk00 + offset))->nextInChain = 0xFFFFFFFFFFFFFFFEULL;
             }
             offset += 0x20;
             --slotCount;

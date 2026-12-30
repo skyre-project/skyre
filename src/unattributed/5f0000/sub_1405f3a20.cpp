@@ -7,9 +7,9 @@ namespace {
 // Struct_1405f3a20_items: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f3a20_items {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f3a20_items) == 0x18, "Struct_1405f3a20_items layout");
 }
@@ -17,15 +17,15 @@ static_assert(sizeof(Struct_1405f3a20_items) == 0x18, "Struct_1405f3a20_items la
 namespace {
 // Struct_1405f3a20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f3a20_self {
-    int unk00;  // 00
+    int kind;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08
+    unsigned char name[0x10];          // 08  src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0xC];
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x1];  // 38 only its address is used: extent unknown
+    unsigned char names[0x1];  // 38 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f3a20_self) == 0x40, "Struct_1405f3a20_self layout");
 }
@@ -77,8 +77,8 @@ extern "C" char* sub_1405f3a20(Struct_1405f3a20_self* self /* src: GUESS (high) 
                                const char* srcName /* src: GUESS (medium) */,
                                int extra /* src: GUESS (low) */,
                                const ArrSource* arrSrc /* src: GUESS (medium) */) {
-    self->unk00 = kind;
-    BSStr* name = (BSStr*)&self->unk08;  // src: GUESS (medium)
+    self->kind = kind;
+    BSStr* name = (BSStr*)&self->name;  // src: GUESS (medium)
     name->data = nullptr;
     name->cap = 0;
     BSString_Set_0d710(name, srcName, 0);
@@ -87,13 +87,13 @@ extern "C" char* sub_1405f3a20(Struct_1405f3a20_self* self /* src: GUESS (high) 
     self->unk28 = 0;
     self->unk30 = 0;
 
-    Struct_1405f3a20_items* items = (Struct_1405f3a20_items*)&self->unk38;  // src: GUESS (medium)
+    Struct_1405f3a20_items* items = (Struct_1405f3a20_items*)&self->names;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(items);
-    BSTArrayBase_ctor(&items->unk10);
+    BSTArrayBase_ctor(&items->count);
 
     {
         FunctorGuard guard(((char*)items));  // src: GUESS (medium)
-        BSTArrayBase_InitialReserve(&items->unk10, &guard.f, arrSrc->size, 8);
+        BSTArrayBase_InitialReserve(&items->count, &guard.f, arrSrc->size, 8);
     }
 
     uint32_t count = arrSrc->size;  // src: GUESS (medium)
@@ -105,7 +105,7 @@ extern "C" char* sub_1405f3a20(Struct_1405f3a20_self* self /* src: GUESS (high) 
                 unsigned idx;  // src: GUESS (medium)
                 {
                     FunctorGuard guard2(((char*)items));  // src: GUESS (medium)
-                    idx = BSTArrayBase_AddUninitialized(&items->unk10, &guard2.f, items->unk08, 8);
+                    idx = BSTArrayBase_AddUninitialized(&items->count, &guard2.f, items->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFFu) {
                     BSFixedString_ctor_b1040(*(void***)items + idx, cur);

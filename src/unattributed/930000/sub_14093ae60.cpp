@@ -13,7 +13,7 @@ struct Struct_14093ae60_fld_b {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x14];
-    unsigned int unk28;                 // 28
+    unsigned int pairCapacity;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];         // 2C
 };
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_14093ae60_fld) == 0x60, "Struct_14093ae60_fld layout
 namespace {
 // Struct_14093ae60_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093ae60_records {
-    Struct_14093ae60_unk00_el* unk00;  // 00
+    Struct_14093ae60_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093ae60_records) == 0x8, "Struct_14093ae60_records layout");
 }
@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_14093ae60_records) == 0x8, "Struct_14093ae60_records
 namespace {
 // Struct_14093ae60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14093ae60_entry {
-    void* unk00;                        // 00
+    void* firstText;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* secondText;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -83,7 +83,7 @@ struct Functor {
 extern "C" void sub_14093ae60(Struct_14093ae60_records* records /* src: GUESS (medium) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, Struct_14093ae60* src /* src: GUESS (medium) */) {
     if (!count)
         return;
-    char* rec = (char*)(records->unk00)[(unsigned long long)startIndex].unk00;  // src: GUESS (medium)
+    char* rec = (char*)(records->entries)[(unsigned long long)startIndex].unk00;  // src: GUESS (medium)
     char* srcPairs = (char*)&src->unk20;  // src: GUESS (medium)
     Struct_14093ae60_fld* fld = (Struct_14093ae60_fld*)(rec + 0x38);  // src: GUESS (medium)
     u64 remaining = count;  // src: GUESS (high)
@@ -118,22 +118,22 @@ extern "C" void sub_14093ae60(Struct_14093ae60_records* records /* src: GUESS (m
                     Functor g;  // src: GUESS (medium)
                     g.vtbl = vtbl_1417e16e8;
                     g.arr = strArr;
-                    unsigned idx = BSTArrayBase_AddUninitialized(fld, &g, *(unsigned*)&((Struct_14093ae60_fld_b*)fld)[-1].unk28, 0x20);  // src: GUESS (medium)
+                    unsigned idx = BSTArrayBase_AddUninitialized(fld, &g, *(unsigned*)&((Struct_14093ae60_fld_b*)fld)[-1].pairCapacity, 0x20);  // src: GUESS (medium)
                     g.vtbl = vtbl_1417e1408;
                     if (idx != 0xFFFFFFFF) {
                         Struct_14093ae60_entry* entry = &((Struct_14093ae60_entry*)(*(char**)strArr))[idx];  // src: GUESS (medium)
-                        entry->unk00 = 0;
+                        entry->firstText = 0;
                         entry->unk08 = 0;
                         const char* pairStrA = str_Empty_19;  // src: GUESS (medium)
                         if (*pairIt)
                             pairStrA = *pairIt;
                         BSString_Set_0d710(entry, pairStrA, 0);
-                        entry->unk10 = 0;
+                        entry->secondText = 0;
                         entry->unk18 = 0;
                         const char* pairStrB = str_Empty_19;  // src: GUESS (medium)
                         if (pairIt[2])
                             pairStrB = pairIt[2];
-                        BSString_Set_0d710(&entry->unk10, pairStrB, 0);
+                        BSString_Set_0d710(&entry->secondText, pairStrB, 0);
                     }
                     pairIt += 4;
                 } while (pairIt != pairEnd);

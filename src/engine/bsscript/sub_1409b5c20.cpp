@@ -12,7 +12,7 @@ namespace {
 // Struct_1409b5c20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5c20_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char hashMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b5c20_a1) == 0x10, "Struct_1409b5c20_a1 layout");
 }
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_1409b5c20_obj_2) == 0x20, "Struct_1409b5c20_obj_2 la
 namespace {
 // Struct_1409b5c20_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5c20_prevRef {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b5c20_prevRef) == 0x18, "Struct_1409b5c20_prevRef layout");
 }
@@ -40,11 +40,11 @@ static_assert(sizeof(Struct_1409b5c20_prevRef) == 0x18, "Struct_1409b5c20_prevRe
 namespace {
 // Struct_1409b5c20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b5c20_obj {
-    long long unk00;                    // 00
+    long long refCount;                    // 00  src: GUESS (medium)
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entries;                    // 10  src: GUESS (medium)
     long long unk18;                    // 18
-    void* unk20;                        // 20
+    void* sentinel;                        // 20  src: GUESS (medium)
     long long unk28;                    // 28
     long long unk30;                    // 30
 };
@@ -86,15 +86,15 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* table /* src: GUESS (low) 
         Struct_1409b5c20_obj* obj = (Struct_1409b5c20_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (0x38-byte refcounted object)
         outObj = (__int64)obj;
         if (obj) {
-            obj->unk00 = 0;
+            obj->refCount = 0;
             obj->unk08 = 0;
-            obj->unk10 = 0;
+            obj->entries = 0;
             obj->unk18 = 0;
             obj->unk28 = 0;
             *(int*)obj = 0;
             *(long long*)((Struct_1409b5c20_obj_2*)obj)->unk14 = 0;
             ((Struct_1409b5c20_obj_2*)obj)->unk1C = 0;
-            obj->unk20 = g_InsertNestedMapEntry_data;
+            obj->sentinel = g_InsertNestedMapEntry_data;
             obj->unk30 = 0;
             _InterlockedIncrement((volatile long*)obj);
         } else {
@@ -106,19 +106,19 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* table /* src: GUESS (low) 
                 _InterlockedIncrement((volatile long*)obj);
             *slotRef = (volatile long*)obj;
             // Release the previous reference; free it when this was the last one.
-            if (prevRef && _InterlockedExchangeAdd(&prevRef->unk00, 0xFFFFFFFF) == 1) {
-                ReleaseEntryArray_b7200((char*)&prevRef->unk10);
+            if (prevRef && _InterlockedExchangeAdd(&prevRef->refCount, 0xFFFFFFFF) == 1) {
+                ReleaseEntryArray_b7200((char*)&prevRef->entries);
                 ((void (*)(void*))operator_delete_sized)((void*)prevRef);
             }
         }
         // Drop the local reference taken above.
         if (obj) {
             if (_InterlockedExchangeAdd((volatile long*)obj, 0xFFFFFFFF) == 1) {
-                ReleaseEntryArray_b7200(&obj->unk10);
+                ReleaseEntryArray_b7200(&obj->entries);
                 ((void (*)(void*))operator_delete_sized)(obj);
             }
         }
-        BSTHashMap_Insert_b6a90(&table->unk08, &key, slotRef, &outObj);
+        BSTHashMap_Insert_b6a90(&table->hashMap, &key, slotRef, &outObj);
     }
     return ok;  // src: GUESS (low)
 }

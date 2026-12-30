@@ -11,7 +11,7 @@ struct Struct_140a7da10_ss {
     void* unk18;  // 18
     unsigned char _pad_20[0x60];
     void* unk80;                        // 80
-    int unk88;                          // 88
+    int streamMode;                          // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_140a7da10_ss) == 0x90, "Struct_140a7da10_ss layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_140a7da10_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7da10_v5 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int index;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7da10_v5) == 0x2C, "Struct_140a7da10_v5 layout");
 }
@@ -39,14 +39,14 @@ static_assert(sizeof(Struct_140a7da10_a1) == 0x10, "Struct_140a7da10_a1 layout")
 namespace {
 // Struct_140a7da10_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7da10_v6 {
-    long long unk00;  // 00
+    long long left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long right;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    unsigned char unk19;  // 19
+    unsigned char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    long long unk20;                    // 20
-    unsigned int unk28;                 // 28
+    long long keyString;                    // 20  src: GUESS (medium)
+    unsigned int index;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a7da10_v6) == 0x30, "Struct_140a7da10_v6 layout");
@@ -84,7 +84,7 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* arrNode /* src: GUESS (l
         ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(ss + 0x18);
         ((Struct_140a7da10_ss*)ss)->unk18 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
         ((Struct_140a7da10_ss*)ss)->unk80 = nullptr;
-        ((Struct_140a7da10_ss*)ss)->unk88 = 4;
+        ((Struct_140a7da10_ss*)ss)->streamMode = 4;
         std_write_82b80((long long*)ostr, str_inJsonValueOperatorArrayIndexConst);
         ((void (*)(const wchar_t*, const wchar_t*, unsigned))(*(void**)DAT_1417c8ee8))(
             (const wchar_t*)wstr_falseOssStrCStr, (const wchar_t*)wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0xd04u);
@@ -95,33 +95,33 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* arrNode /* src: GUESS (l
     Struct_140a7da10_v5* bestNode = (Struct_140a7da10_v5*)*(long long*)arrNode->mapRoot;
     long long* headNode = (long long*)bestNode;
     Struct_140a7da10_v6* cursorNode = (Struct_140a7da10_v6*)((long long*)bestNode)[1];
-    if (!cursorNode->unk19) {
+    if (!cursorNode->isNil) {
         do {
-            const void* key = (const void*)cursorNode->unk20;
+            const void* key = (const void*)cursorNode->keyString;
             if (!key) {
-                if (cursorNode->unk28 < idx) {
-                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk10;
+                if (cursorNode->index < idx) {
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->right;
                 } else {
                     bestNode = (Struct_140a7da10_v5*)cursorNode;
-                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk00;
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->left;
                 }
             } else {
-                unsigned keyLen = cursorNode->unk28 >> 2;
+                unsigned keyLen = cursorNode->index >> 2;
                 size_t n = idx >> 2;
                 if ((idx >> 2) >= keyLen)
                     n = keyLen;
                 int c = crt_memcmp(key, nullptr, n);
                 if (c < 0 || (c == 0 && keyLen < (idx >> 2))) {
-                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk10;
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->right;
                 } else {
                     bestNode = (Struct_140a7da10_v5*)cursorNode;
-                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk00;
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->left;
                 }
             }
-        } while (!cursorNode->unk19);
+        } while (!cursorNode->isNil);
     }
 
-    if ((long long*)bestNode == headNode || idx < bestNode->unk28)
+    if ((long long*)bestNode == headNode || idx < bestNode->index)
         bestNode = (Struct_140a7da10_v5*)headNode;
     if ((long long*)bestNode == *mapRoot)
         return Json_Value_nullRef;

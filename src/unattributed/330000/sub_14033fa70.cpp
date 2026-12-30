@@ -14,7 +14,7 @@
 namespace {
 // Struct_14033fa70_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14033fa70_unk08_el {
-    unsigned int unk00;                 // 00
+    unsigned int handle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA4];         // 04
 };
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14033fa70_obj: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14033fa70_obj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -43,9 +43,9 @@ namespace {
 // Struct_14033fa70_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033fa70_container {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14033fa70_container) == 0x20, "Struct_14033fa70_container layout");
@@ -56,7 +56,7 @@ namespace {
 struct Struct_14033fa70_lastObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    Struct_14033fa70_unk20* unk20;  // 20
+    Struct_14033fa70_unk20* handleVtable;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14033fa70_lastObj) == 0x28, "Struct_14033fa70_lastObj layout");
 }
@@ -88,9 +88,9 @@ extern "C" char sub_14033fa70(TESObjectREFR* self, BGSKeyword* keyword /* src: G
                 if (container) {
                     index = 0;
                     // Walk the entry array; stop at the first entry whose keyword matches.
-                    if (container->unk18) {
+                    if (container->count) {
                         while (1) {
-                            handle = ((Struct_14033fa70_unk08_el*)entries->unk08)[index].unk00;
+                            handle = ((Struct_14033fa70_unk08_el*)entries->entries)[index].handle;
                             obj = 0;
                             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);
                             lastObj = (Struct_14033fa70_lastObj*)obj;
@@ -99,14 +99,14 @@ extern "C" char sub_14033fa70(TESObjectREFR* self, BGSKeyword* keyword /* src: G
                                     break;
                             }
                             // Release the reference taken by the handle lookup.
-                            if (lastObj && (((unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14033fa70_obj*)lastObj)->unk28[0], -1) - 1) & 0x3FF) == 0)
-                                ((void(__fastcall*)(long long))((const NiRefObject_vtbl*)lastObj->unk20)->DeleteThis)((long long)&lastObj->unk20);  // class: GUESS (confidence: high) (read, not recorded)
-                            if (++index >= entries->unk18)
+                            if (lastObj && (((unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14033fa70_obj*)lastObj)->refCount[0], -1) - 1) & 0x3FF) == 0)
+                                ((void(__fastcall*)(long long))((const NiRefObject_vtbl*)lastObj->handleVtable)->DeleteThis)((long long)&lastObj->handleVtable);  // class: GUESS (confidence: high) (read, not recorded)
+                            if (++index >= entries->count)
                                 goto LABEL_17;
                         }
                         *((unsigned long long*)result) = 0x3FF0000000000000ULL;
-                        if ((((unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14033fa70_obj*)lastObj)->unk28[0], -1) - 1) & 0x3FF) == 0)
-                            ((void(__fastcall*)(long long))((const NiRefObject_vtbl*)lastObj->unk20)->DeleteThis)((long long)&lastObj->unk20);  // class: GUESS (confidence: high) (read, not recorded)
+                        if ((((unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14033fa70_obj*)lastObj)->refCount[0], -1) - 1) & 0x3FF) == 0)
+                            ((void(__fastcall*)(long long))((const NiRefObject_vtbl*)lastObj->handleVtable)->DeleteThis)((long long)&lastObj->handleVtable);  // class: GUESS (confidence: high) (read, not recorded)
                     }
                 }
             }

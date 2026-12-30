@@ -15,8 +15,8 @@ struct Struct_140ad17c0_a1 {
     unsigned int unk24;                 // 24
     unsigned char unk28;                // 28
     unsigned char _pad_29[0xF];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned short unk40;               // 40
+    unsigned char name[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short nodeId;               // 40  src: GUESS (medium)
     unsigned char _pad_42[0xE];
     unsigned long long unk50;           // 50
     unsigned int unk58;                 // 58
@@ -46,8 +46,8 @@ extern "C" char* sub_140ad17c0(Struct_140ad17c0_a1* self /* src: GUESS (high) */
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk00 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&self->unk38);
-    self->unk40 = 0xFFFF;
+    hkStringPtr_ctor_a77c0((char*)&self->name);
+    self->nodeId = 0xFFFF;
     self->unk00 = hkbBehaviorGraph_vftable;
     self->unk50 = 0;
     self->unk58 = 0;

@@ -7,7 +7,7 @@ namespace {
 // Struct_141441bd0_v4_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141441bd0_v4_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineItems[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141441bd0_v4_2) == 0x28, "Struct_141441bd0_v4_2 layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_141441bd0_v4: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141441bd0_v4 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
+    unsigned char inlineCount[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_20[0x1918];
 };
 static_assert(sizeof(Struct_141441bd0_v4) == 0x1938, "Struct_141441bd0_v4 layout");
@@ -28,8 +28,8 @@ namespace {
 // Struct_141441bd0_v6: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141441bd0_v6 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x58];
 };
 static_assert(sizeof(Struct_141441bd0_v6) == 0x70, "Struct_141441bd0_v6 layout");
@@ -49,35 +49,35 @@ extern "C" void sub_141441bd0(void** self) {
         do {
             if (cursor) {
                 void* b = *(void**)dstCursor;
-                void* e = dstCursor->unk08;
+                void* e = dstCursor->end;
                 if (b == e) {
                     size_t i = 0;
-                    if (*(size_t*)dstCursor->unk18) {
-                        Struct_141441bd0_v6* unk20 = (Struct_141441bd0_v6*)((Struct_141441bd0_v4_2*)dstCursor)->unk20;
+                    if (*(size_t*)dstCursor->inlineCount) {
+                        Struct_141441bd0_v6* unk20 = (Struct_141441bd0_v6*)((Struct_141441bd0_v4_2*)dstCursor)->inlineItems;
                         do {
                             if (*(void**)unk20) {
                                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                                     g_bnet_ModDetails_dtor_ptr(*(void**)unk20);
                                 *(void**)unk20 = 0;
-                                unk20->unk08 = 0;
-                                unk20->unk10 = 0;
+                                unk20->end = 0;
+                                unk20->capacityEnd = 0;
                             }
                             ++i;
                             ++unk20;
-                        } while (i < *(size_t*)dstCursor->unk18);
+                        } while (i < *(size_t*)dstCursor->inlineCount);
                     }
                 } else {
                     std_Destroy_range_0x70_42b90(dstCursor, b, e);
-                    dstCursor->unk08 = *(void**)dstCursor;
+                    dstCursor->end = *(void**)dstCursor;
                 }
-                *(size_t*)dstCursor->unk18 = 0;
+                *(size_t*)dstCursor->inlineCount = 0;
                 if (*(void**)dstCursor) {
-                    std_Destroy_range_0x70_42b90(dstCursor, *(void**)dstCursor, dstCursor->unk08);
+                    std_Destroy_range_0x70_42b90(dstCursor, *(void**)dstCursor, dstCursor->end);
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                         g_bnet_ModDetails_dtor_ptr(*(void**)dstCursor);
                     *(void**)dstCursor = 0;
-                    dstCursor->unk08 = 0;
-                    dstCursor->unk10 = 0;
+                    dstCursor->end = 0;
+                    dstCursor->capacityEnd = 0;
                 }
                 bnet_Catalog_ItemDetails_dtor(cursor);
             }

@@ -36,7 +36,7 @@ namespace {
 // Struct_140b5ac50_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5ac50_j {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* shape;  // 20  src: GUESS (low)
 };
 }
 
@@ -44,11 +44,11 @@ namespace {
 // Struct_140b5ac50_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5ac50_c {
     unsigned char _pad_0[0xF0];
-    float unkF0;  // F0
+    float aabbMin;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0xC];
-    float unk100;  // 100
+    float aabbMax;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x1C];
-    float unk120;  // 120
+    float position;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5ac50_c) == 0x124, "Struct_140b5ac50_c layout");
 }
@@ -57,8 +57,8 @@ namespace {
 // Struct_140b5ac50_c8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5ac50_c8 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char worldMin[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char worldMax[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5ac50_c8) == 0x48, "Struct_140b5ac50_c8 layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140b5ac50_d0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5ac50_d0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pairFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5ac50_d0) == 0x18, "Struct_140b5ac50_d0 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 struct Struct_140b5ac50_island {
     unsigned char _pad_0[0x60];
     void* ent;                        // 60  src: GUESS (low)
-    int unk68;                          // 68
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140b5ac50_island) == 0x70, "Struct_140b5ac50_island layout");
@@ -128,7 +128,7 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* shiftVec /* src
     (*(VShift*)(*(char**)bp + 0xB8))(bp, (unsigned long long)shiftVec, extentDelta, &pairs);
     Struct_140b5ac50_c8* c8 = (Struct_140b5ac50_c8*)*(char**)&self->collisionInput;
     bp = self->broadPhase;
-    (*(VOffs*)(*(char**)bp + 0xC0))(bp, (char*)&c8->unk30, (char*)&c8->unk40);
+    (*(VOffs*)(*(char**)bp + 0xC0))(bp, (char*)&c8->worldMin, (char*)&c8->worldMax);
 
     __m128 s = _mm_load_ps(extentDelta);
     _mm_store_ps((float*)&self->broadPhaseExtents[0], _mm_add_ps(s, _mm_load_ps((float*)&self->broadPhaseExtents[0])));
@@ -138,7 +138,7 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* shiftVec /* src
     Struct_140b5ac50_d0* d0 = (Struct_140b5ac50_d0*)*(char**)&self->collisionFilter;
     char* d0b;
     if (d0)
-        d0b = (char*)&d0->unk10;
+        d0b = (char*)&d0->pairFilter;
     else
         d0b = 0;
     hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, pairs.data, pairs.size, d0b);
@@ -150,10 +150,10 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* shiftVec /* src
             int t = (*(VType*)(*(char**)c + 0x30))(c);
             if (t != 0) {
                 if ((unsigned)(t - 1) <= 1)
-                    _mm_store_ps(&c->unk120, _mm_add_ps(_mm_load_ps(extentDelta), _mm_load_ps(&c->unk120)));
+                    _mm_store_ps(&c->position, _mm_add_ps(_mm_load_ps(extentDelta), _mm_load_ps(&c->position)));
             } else {
-                _mm_store_ps(&c->unkF0, _mm_add_ps(_mm_load_ps(&c->unkF0), _mm_load_ps(extentDelta)));
-                _mm_store_ps(&c->unk100, _mm_add_ps(_mm_load_ps(&c->unk100), _mm_load_ps(extentDelta)));
+                _mm_store_ps(&c->aabbMin, _mm_add_ps(_mm_load_ps(&c->aabbMin), _mm_load_ps(extentDelta)));
+                _mm_store_ps(&c->aabbMax, _mm_add_ps(_mm_load_ps(&c->aabbMax), _mm_load_ps(extentDelta)));
             }
         }
     }
@@ -189,9 +189,9 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* shiftVec /* src
 
         for (int i = 0; i < n; ++i) {
             Struct_140b5ac50_island* island = (Struct_140b5ac50_island*)isl[i];
-            for (int j = 0; j < island->unk68; ++j) {
+            for (int j = 0; j < island->entityCount; ++j) {
                 char** ent = (char**)island->ent;
-                if (((Struct_140b5ac50_j*)ent[j])->unk20 != 0) {
+                if (((Struct_140b5ac50_j*)ent[j])->shape != 0) {
                     if (ents.size == (ents.capFlags & 0x3FFFFFFF)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &ents, 8);
                     ((char**)ents.data)[ents.size] = ent[j];
                     ++ents.size;

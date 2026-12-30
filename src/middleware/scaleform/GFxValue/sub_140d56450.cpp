@@ -35,7 +35,7 @@ namespace {
 // Struct_140d56450_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_refObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d56450_refObj) == 0x14, "Struct_140d56450_refObj layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140d56450_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v16 {
     unsigned char _pad_0[0x38];
-    Struct_140d56450_v18* unk38;  // 38
+    Struct_140d56450_v18* bindData;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v16) == 0x40, "Struct_140d56450_v16 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140d56450_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v18 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* spriteDef;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v18) == 0x20, "Struct_140d56450_v18 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140d56450_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v22 {
     unsigned char _pad_0[0xF0];
-    Struct_140d56450_unkF0* unkF0;  // F0
+    Struct_140d56450_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d56450_v22) == 0xF8, "Struct_140d56450_v22 layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140d56450_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v23 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d56450_v23) == 0x14, "Struct_140d56450_v23 layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140d56450_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v25 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* targetPathNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v25) == 0x20, "Struct_140d56450_v25 layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_140d56450_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v26 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* targetPathNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v26) == 0x20, "Struct_140d56450_v26 layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_140d56450_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0xB8];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char logInterface[0xB8];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long characterHandle;                    // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v4) == 0xD8, "Struct_140d56450_v4 layout");
@@ -111,7 +111,7 @@ namespace {
 // Struct_140d56450_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_v9 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* characterName;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v9) == 0x18, "Struct_140d56450_v9 layout");
 }
@@ -120,9 +120,9 @@ namespace {
 // Struct_140d56450_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d56450_v7 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned long long unk20;  // 20
+    unsigned long long objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
     unsigned long long pimageResource;  // 68  src: GUESS (low)
 };
@@ -239,8 +239,8 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
     char* bitmapArgument = GASFnCall_Arg(object, 0);
     Struct_140d56450_v7* bitmapObject = (Struct_140d56450_v7*)GASValue_ToObject(bitmapArgument, (long long*)(Struct_140d56450_v22*)object->Env);
     if (bitmapObject &&
-        (bitmapObject->unk10 = (bitmapObject->unk10 + 1) & 0x8FFFFFFF,
-         (*(unsigned int(__fastcall**)(char*))(bitmapObject->unk20 + 0x10))((char*)&bitmapObject->unk20) == 0x1A)) {
+        (bitmapObject->refCount = (bitmapObject->refCount + 1) & 0x8FFFFFFF,
+         (*(unsigned int(__fastcall**)(char*))(bitmapObject->objectInterface + 0x10))((char*)&bitmapObject->objectInterface) == 0x1A)) {
         int64_t pimageResource = bitmapObject->pimageResource;
         if (pimageResource) {
             Val* depthArgument = (Val*)GASFnCall_Arg(object, 1);
@@ -269,9 +269,9 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                     childDepth = desc1.f54;
                 }
                 GFxLogBase_GFxCharacter_LogScriptWarning(
-                    &parent->unk18,
+                    &parent->logInterface,
                     "Error: %s.attachBitmap() failed - depth (%d) must be >= 0\n",
-                    *(const char**)characterHandle->unk18,
+                    *(const char**)characterHandle->targetPathNode,
                     childDepth);
             } else {
                 unsigned char bilinear;
@@ -288,10 +288,10 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                     GMemoryHeap* heap = (GMemoryHeap*)proot->pHeap;
                     char* spriteMemory = (char*)heap->vtbl->Alloc_A(heap, 0x350, 0);
                     if (spriteMemory) {
-                        Struct_140d56450_v18* unk38 = imageMovieDef->unk38;
+                        Struct_140d56450_v18* unk38 = imageMovieDef->bindData;
                         void* id;
                         *(int*)&id = 0x10001;
-                        char* sprite = GFxSprite_ctor(spriteMemory, unk38->unk18, (int64_t)imageMovieDef, proot, (char*)parent, (int*)&id, true);
+                        char* sprite = GFxSprite_ctor(spriteMemory, unk38->spriteDef, (int64_t)imageMovieDef, proot, (char*)parent, (int*)&id, true);
                         if (sprite) {
                             Matrix24 mat;
                             GFxMatrix2D_SetIdentity((unsigned long long*)&mat);
@@ -313,9 +313,9 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                             desc2.f4c = mat.m11;
                             desc2.f58 = 1;
 
-                            Struct_140d56450_refObj* refObj = (unk30->unkF0)->unk10;
+                            Struct_140d56450_refObj* refObj = (unk30->globalContext)->unk10;
                             id = refObj;
-                            ++refObj->unk10;
+                            ++refObj->refCount;
 
                             GFxASCharacter_AddToPlayList(sprite, proot);
                             GFxASCharacter_ModifyOptimizedPlayList_635f0(sprite, proot);
@@ -324,7 +324,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                             (*(void(__fastcall**)(char*, uint64_t))(*(uint64_t*)parent + 0x40))((char*)parent, 0);
 
                             Struct_140d56450_v23* nameNode = (Struct_140d56450_v23*)id;
-                            if ((--nameNode->unk10) == 0)
+                            if ((--nameNode->refCount) == 0)
                                 GASStringNode_ReleaseNode((Obj*)nameNode);
 
                             void* gHeap = GMemory_pGlobalHeap;
@@ -348,24 +348,24 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                 }
             }
             GFxLogBase_GFxCharacter_LogScriptWarning(
-                &parent->unk18,
+                &parent->logInterface,
                 "Error: %s.attachBitmap() failed - no image set in BitmapData.\n",
-                (const char*)characterHandle->unk10);
+                (const char*)characterHandle->characterName);
         }
     } else {
         Struct_140d56450_v26* characterHandle = (Struct_140d56450_v26*)parent->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140d56450_v26*)GFxASCharacter_CreateCharacterHandle((long long*)parent);
         GFxLogBase_GFxCharacter_LogScriptWarning(
-            &parent->unk18,
+            &parent->logInterface,
             "Error: %s.attachBitmap() failed - the argument is not a BitmapData.\n",
-            *(const char**)characterHandle->unk18);
+            *(const char**)characterHandle->targetPathNode);
     }
 
     if (bitmapObject) {
-        uint32_t rc = bitmapObject->unk10;
+        uint32_t rc = bitmapObject->refCount;
         if ((rc & 0x3FFFFFF) != 0) {
-            bitmapObject->unk10 = rc - 1;
+            bitmapObject->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)bitmapObject);
         }
     }

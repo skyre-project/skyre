@@ -19,7 +19,7 @@ namespace {
 // Struct_140d0d810_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0d810_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0d810_p) == 0x14, "Struct_140d0d810_p layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d0d810_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0d810_v10 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0d810_v10) == 0x14, "Struct_140d0d810_v10 layout");
 }
@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_140d0d810_v5) == 0xD8, "Struct_140d0d810_v5 layout")
 namespace {
 // Struct_140d0d810_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0d810_v9 {
-    long long unk00;                    // 00
+    long long function;                    // 00  src: GUESS (medium)
     long long frame;                    // 08  src: GUESS (low)
-    unsigned char unk10;                // 10
+    unsigned char functionFlags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140d0d810_v9) == 0x18, "Struct_140d0d810_v9 layout");
@@ -71,26 +71,26 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
         Struct_140d0cbf0* unk08 = (Struct_140d0cbf0*)(objectInterface - 0x20);
         if (unk08 && (unk10 = (*(unsigned int (**)(char*))((Struct_140d0d810_unk20*)unk08->unk20)->unk10)((char*)&unk08->unk20), unk10 == 0x17)) {
             Struct_140d0d810_v9* foundFunction = (Struct_140d0d810_v9*)(*(long long* (**)(char*, Tmp*))((Struct_140d0d810_unk20*)unk08->unk20)->unk60)((char*)&unk08->unk20, &t);
-            if (self->T != 8 || (long long)self->unk08 != foundFunction->unk00) {
+            if (self->T != 8 || (long long)self->unk08 != foundFunction->function) {
                 GASValue_DropRefs(self);
                 self->T = 8;
                 self->unk18 = 0;
-                Struct_140d0d810_v10* unk00 = (Struct_140d0d810_v10*)foundFunction->unk00;
+                Struct_140d0d810_v10* unk00 = (Struct_140d0d810_v10*)foundFunction->function;
                 self->unk08 = unk00;
                 if (unk00)
-                    unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffffu;
+                    unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
                 self->unk10 = 0;
                 long long localFrame = foundFunction->frame;
                 if (localFrame)
-                    GASFunctionRefBase_SetLocalFrame((char*)&self->unk08, (char*)localFrame, foundFunction->unk10 & 1);
+                    GASFunctionRefBase_SetLocalFrame((char*)&self->unk08, (char*)localFrame, foundFunction->functionFlags & 1);
             }
             unk10 = t.f;
             if ((t.f & 2) == 0) {
                 long long heldFunction = t.p;
                 if (t.p) {
-                    unsigned int refCountBits = ((Struct_140d0d810_p*)t.p)->unk10;
+                    unsigned int refCountBits = ((Struct_140d0d810_p*)t.p)->refCount;
                     if ((refCountBits & 0x3ffffff) != 0) {
-                        ((Struct_140d0d810_p*)t.p)->unk10 = refCountBits - 1;
+                        ((Struct_140d0d810_p*)t.p)->refCount = refCountBits - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)heldFunction);
                         unk10 = t.f;
                     }
@@ -100,9 +100,9 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
             if ((unk10 & 1) == 0) {
                 long long boundFrame = t.q;
                 if (boundFrame) {
-                    unk10 = ((Struct_140d0d810_p*)t.q)->unk10;
+                    unk10 = ((Struct_140d0d810_p*)t.q)->refCount;
                     if ((unk10 & 0x3ffffff) != 0) {
-                        ((Struct_140d0d810_p*)t.q)->unk10 = unk10 - 1;
+                        ((Struct_140d0d810_p*)t.q)->refCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)boundFrame);
                     }
                 }

@@ -40,7 +40,7 @@ namespace {
 // Struct_140e8e650_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e8e650_unk18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int edgeCount;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8e650_unk18) == 0x18, "Struct_140e8e650_unk18 layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140e8e650_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8e650_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* monotone;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -60,7 +60,7 @@ namespace {
 // Struct_140e8e650_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8e650_elem {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long firstEnd;           // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -71,8 +71,8 @@ namespace {
 // Struct_140e8e650_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8e650_v5 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int style;                 // 14  src: GUESS (medium)
+    void* baseLine;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8e650_v5) == 0x20, "Struct_140e8e650_v5 layout");
 }
@@ -92,12 +92,12 @@ struct Vec {
 extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* object /* src: GUESS (low) */, GTessellator__ScanChainType* below /* src: GUESS (low) */, float intersectionY /* src: GUESS (medium) */) {
     if (!object)
         return;
-    Struct_140e8e650_v5* unk08 = (Struct_140e8e650_v5*)object->unk08;
+    Struct_140e8e650_v5* unk08 = (Struct_140e8e650_v5*)object->monotone;
     if (!unk08)
         return;
-    if (!*(unsigned char*)(unk08->unk14 + (unsigned long long)tessellator->VisibleStyles))
+    if (!*(unsigned char*)(unk08->style + (unsigned long long)tessellator->VisibleStyles))
         return;
-    if (!unk08->unk18) {
+    if (!unk08->baseLine) {
         Vec* V1 = (Vec*)&tessellator->BaseLines;
         union {
             __m128i x;
@@ -114,10 +114,10 @@ extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* ob
         unsigned long long cnt = V1->count;
         Struct_140e8e650_elem* elem = (Struct_140e8e650_elem*)&((Struct_140e8e650_chunks_el_2*)V1->chunks[pageIndex])[(cnt & 0xF)];
         *(__m128i*)elem = newVertex.x;
-        elem->unk10 = unk258;
+        elem->firstEnd = unk258;
         elem->unk18 = 0xFFFFFFFFu;
         unsigned long long o = V1->count++;
-        unk08->unk18 = (char*)&((Struct_140e8e650_o_el*)(V1->chunks[o >> 4]))[(o & 0xF)];
+        unk08->baseLine = (char*)&((Struct_140e8e650_o_el*)(V1->chunks[o >> 4]))[(o & 0xF)];
     }
     Vec* V2 = (Vec*)&*(uint32_t*)&tessellator->PendingEnds;
     union {
@@ -132,5 +132,5 @@ extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* ob
     unsigned long long c2 = V2->count;
     ((__m128i*)V2->chunks[edgePageIndex])[(c2 & 0xF)] = w.x;
     V2->count++;
-    ++((Struct_140e8e650_unk18*)unk08->unk18)->unk14;
+    ++((Struct_140e8e650_unk18*)unk08->baseLine)->edgeCount;
 }

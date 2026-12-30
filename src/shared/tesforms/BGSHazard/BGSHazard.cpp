@@ -21,7 +21,7 @@ namespace {
 // Struct_140262530_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140262530_child {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char modelComponent[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140262530_child) == 0x28, "Struct_140262530_child layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140262530_oldCache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140262530_oldCache {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140262530_oldCache) == 0x10, "Struct_140262530_oldCache layout");
@@ -49,12 +49,12 @@ namespace {
 // Struct_140262530_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140262530_cache {
     void* unk00;                        // 00
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk38;                        // 38
     unsigned char _pad_40[0x18];
-    unsigned int unk58;  // 58
+    unsigned int queuedCapacity;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x24];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char queuedArray[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140262530_cache) == 0x88, "Struct_140262530_cache layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140262530_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140262530_self {
     unsigned char _pad_0[0x40];
-    Struct_140262530_child* unk40;  // 40
+    Struct_140262530_child* lightForm;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140262530_self) == 0x48, "Struct_140262530_self layout");
 }
@@ -314,9 +314,9 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
                 ((void* (*)(char*, unsigned, void*))BSQueuedResourceCollectionBase_ctor_c8380)((char*)cache, ctx->unk18, ctx->unk10);
                 cache->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
                 cache->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
-                cacheRef = (char*)&cache->unk58;
-                cache->unk58 = 0x80000000;
-                BSTArrayBase_ctor((char*)&cache->unk80);
+                cacheRef = (char*)&cache->queuedCapacity;
+                cache->queuedCapacity = 0x80000000;
+                BSTArrayBase_ctor((char*)&cache->queuedArray);
                 cache->unk00 = TESModelDB_TESQueuedHandles_vftable;
                 cache->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
             } else {
@@ -325,17 +325,17 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
             Struct_140262530_oldCache* oldCache = (Struct_140262530_oldCache*)ctx->unk08;  // src: GUESS (medium)
             if ((char*)cache != (char*)oldCache) {
                 if (cache)
-                    _InterlockedIncrement((volatile long*)&cache->unk08);
+                    _InterlockedIncrement((volatile long*)&cache->refCount);
                 ctx->unk08 = cache;
-                if (oldCache && _InterlockedExchangeAdd((volatile long*)&oldCache->unk08, -1) == 1)
+                if (oldCache && _InterlockedExchangeAdd((volatile long*)&oldCache->refCount, -1) == 1)
                     ((PolymorphicObject*)oldCache)->DeletingDtor(1);
             }
         }
         TESModelDB_TESQueuedHandles_AddRequest(ctx->unk08, sub, &rec);
     }
-    Struct_140262530_child* child = self->unk40;  // src: GUESS (medium)
+    Struct_140262530_child* child = self->lightForm;  // src: GUESS (medium)
     if (child) {
-        char* childObj = (char*)&child->unk20;  // src: GUESS (medium)
+        char* childObj = (char*)&child->modelComponent;  // src: GUESS (medium)
         typedef long long (*Fn)(char*, char*, unsigned, void*, unsigned long long, char*, unsigned long long, int);
         Fn fn = (Fn)(*(void**)(*(char**)childObj + 0x20));  // src: GUESS (medium)
         return fn(childObj, (char*)ctx, flags, extra, 0xFFFFFFFFFFFFFFFEull, cacheRef, *(unsigned long long*)&rec, rec.c);

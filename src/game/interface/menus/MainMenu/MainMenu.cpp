@@ -49,7 +49,7 @@ namespace {
 // Struct_140959f90_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140959f90_payload {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char isStartPressed;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140959f90_payload) == 0x21, "Struct_140959f90_payload layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140959f90_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140959f90_DAT_143230530 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char resetFlags[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140959f90_DAT_143230530) == 0x18, "Struct_140959f90_DAT_143230530 layout");
 }
@@ -68,11 +68,11 @@ namespace {
 struct Struct_140957e10_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    unsigned char uiMovie[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MainMenu)
+    void* systemEventSink;                        // 30  src: GUESS (medium)
+    void* saveDataEventSink;                        // 38  src: GUESS (medium)
     void* __vftable_GFxFunctionHandler_;                        // 40
-    unsigned int unk48;                 // 48
+    unsigned int refCount;                 // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
     unsigned char gamerIconTexture[0x1C];          // 50  src: SHAPE (embedded object: address only)
     unsigned short unk6C;               // 6C
@@ -85,15 +85,15 @@ namespace {
 // Struct_140959f90_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140959f90_v10 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* bodyText;                        // 10  src: GUESS (medium)
     unsigned short length;               // 18  src: GUESS (low)
     unsigned short capacity;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    unsigned char buttonTexts[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int messageType;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    int unk48;                          // 48
+    unsigned char callback[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int priority;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140959f90_v10) == 0x50, "Struct_140959f90_v10 layout");
@@ -889,13 +889,13 @@ MainMenu* MainMenu::StartMenu() {
     SKD_FN(140957e10);
     Struct_140957e10_self* self /* src: GUESS (medium) */ = (Struct_140957e10_self*)this;
     IMenu_ctor((char*)self);
-    self->unk30 = BSTEventSink_BSSystemEvent_vftable;
-    self->unk38 = BSTEventSink_BSSaveDataEvent_vftable;
+    self->systemEventSink = BSTEventSink_BSSystemEvent_vftable;
+    self->saveDataEventSink = BSTEventSink_BSSaveDataEvent_vftable;
     self->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
-    self->unk48 = 1;
+    self->refCount = 1;
     self->unk00 = MainMenu_vftable;
-    self->unk30 = MainMenu_vftable_BSTEventSink;
-    self->unk38 = MainMenu_vftable_BSTEventSink_2;
+    self->systemEventSink = MainMenu_vftable_BSTEventSink;
+    self->saveDataEventSink = MainMenu_vftable_BSTEventSink_2;
     self->__vftable_GFxFunctionHandler_ = MainMenu_vftable_GFxFunctionHandler;
     sub_14116f410((char*)&self->gamerIconTexture);
     this->dlcLoadState = 0;
@@ -905,7 +905,7 @@ MainMenu* MainMenu::StartMenu() {
     BSString_Assign_9ebc0(g_nsMainMenu_TriggerMainMenuMusic_data, (const char*)sMainMenuMusic_General, 0);
     nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_General;
     this->menuFlags = 0x20581;
-    if (BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->unk10, "StartMenu", 1, 0.0f))
+    if (BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, "StartMenu", 1, 0.0f))
         StartMenu_BindLoginCodeObject((char*)self);
     this->depthPriority = 9;
     this->inputContext = 1;
@@ -913,9 +913,9 @@ MainMenu* MainMenu::StartMenu() {
     g_MainMenu_flag = 0;
     g_TES_ShowLoadingMenu_flag = 0;
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) (singleton fetched for sink registration)
-    BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtil->sinks, &self->unk38);
+    BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtil->sinks, &self->saveDataEventSink);
     BSWin32SystemUtility* systemUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) (singleton fetched for event source registration)
-    BSTEventSource_AddEventSink((EventSource*)&systemUtil->sinks, &self->unk30);
+    BSTEventSource_AddEventSink((EventSource*)&systemUtil->sinks, &self->systemEventSink);
     ((BSScaleformExternalTexture*)&self->gamerIconTexture)->SetTexture(0);
     GRefCountImplCore* movie = (GRefCountImplCore*)this->uiMovie;  // src: GUESS (low) (object stored at +0x10 by LoadMovie)
     if (movie)
@@ -1134,7 +1134,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 else
                     messageBox = 0;
                 unsigned copyLen = 0x16;
-                char* oldText = messageBox->unk10;
+                char* oldText = messageBox->bodyText;
                 unsigned capNow = messageBox->capacity;
                 char* textPtr = oldText;
                 char* newText = oldText;
@@ -1142,11 +1142,11 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 if ((unsigned short)allocLen > (unsigned short)capNow) {
                     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     char* allocBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x17, 0, false);
-                    messageBox->unk10 = allocBuf;
+                    messageBox->bodyText = allocBuf;
                     capNow = allocBuf ? 0x17u : 0u;
                     messageBox->capacity = capNow;
                     if (capNow < allocLen) allocLen = capNow;
-                    textPtr = messageBox->unk10;
+                    textPtr = messageBox->bodyText;
                     newText = textPtr;
                     if (allocLen <= copyLen) copyLen = allocLen - 1;
                 }
@@ -1162,20 +1162,20 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                         } else {
                             crt_memmove_s_0c1d0(textPtr, (unsigned short)capNow, src, copyLen);
                         }
-                        *(char*)(copyLen + messageBox->unk10) = 0;
+                        *(char*)(copyLen + messageBox->bodyText) = 0;
                         unsigned short clampedLen = 0xFFFF;
                         if (copyLen <= 0xFFFF) clampedLen = copyLen;
                         messageBox->length = clampedLen;
-                        newText = messageBox->unk10;
+                        newText = messageBox->bodyText;
                     }
                     if (oldText != newText && oldText) {
                         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         MemoryManager_Instance_cbuffer.Deallocate(oldText, false);
                     }
                 }
-                BSTArray_AppendStringSlot((long long*)&messageBox->unk20, "$CONTINUE");
-                messageBox->unk38 = 0x19;
-                messageBox->unk48 = 0xA;
+                BSTArray_AppendStringSlot((long long*)&messageBox->buttonTexts, "$CONTINUE");
+                messageBox->messageType = 0x19;
+                messageBox->priority = 0xA;
                 IMessageBoxCallback* callback = (IMessageBoxCallback*)MemoryManager_Allocate_0b9f0(0x10);  // src: GUESS (confidence: medium) (read off the code: callback -> IMessageBoxCallback)
                 if (callback) {
                     callback->_refCount = 0;
@@ -1183,7 +1183,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 } else {
                     callback = 0;
                 }
-                BSTSmartPointer_IMessageBoxCallback_assign((void**)&messageBox->unk40, callback);
+                BSTSmartPointer_IMessageBoxCallback_assign((void**)&messageBox->callback, callback);
                 MessageBoxMenu_QueueMessage((long long)messageBox);
             }
             if (Upsell_IsAvailable((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) {
@@ -1214,7 +1214,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
     case 9: {
         Struct_140959f90_payload* payload = (Struct_140959f90_payload*)*(char**)&msg->data;  // src: GUESS (low) message payload
         if (payload) {
-            if (payload->unk20) {
+            if (payload->isStartPressed) {
                 this->ProcessStartButtonPress();
             } else {
                 if (this->isPressStartStateShown) {
@@ -1253,7 +1253,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 }
             }
             WritePluginsFile((long long*)&B, 0, 0, 0);
-            *(unsigned short*)((Struct_140959f90_DAT_143230530*)appMain)->unk11 = 0x101;
+            *(unsigned short*)((Struct_140959f90_DAT_143230530*)appMain)->resetFlags = 0x101;
         }
         return 0;
     }

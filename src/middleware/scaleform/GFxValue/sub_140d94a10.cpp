@@ -6,7 +6,7 @@ namespace {
 // Struct_140d94a10_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d94a10_v9 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d94a10_v9) == 0x10, "Struct_140d94a10_v9 layout");
@@ -41,7 +41,7 @@ extern "C" unsigned long long sub_140d94a10(Struct_140d99140* self, unsigned lon
     copyDest->length = copiedLength;
     Struct_140d94a10_v9* sourceRef = (Struct_140d94a10_v9*)src->ref;
     if (sourceRef) {
-        ++sourceRef->unk08;
+        ++sourceRef->refCount;
         sourceRef = (Struct_140d94a10_v9*)src->ref;
     }
     copyDest->ref = sourceRef;

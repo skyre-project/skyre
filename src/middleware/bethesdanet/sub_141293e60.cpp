@@ -7,8 +7,8 @@ namespace {
 struct Struct_141293e60_self {
     void* unk00;                        // 00
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentVersion[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ extern "C" void sub_141293e60(Struct_141293e60_self* self) {
     BSPlatform_BSBNETFile_download_Clear((char*)self);
     FreeBlockAndNull((void**)&self->unk70);
     FreeBlockAndNull((void**)&self->unk58);
-    FreeBlockAndNull_Member08((char*)&self->unk40);
-    BSPlatform_ContentId_dtor((char*)&self->unk18);
+    FreeBlockAndNull_Member08((char*)&self->contentVersion);
+    BSPlatform_ContentId_dtor((char*)&self->contentId);
     FreeBlockAndNull((void**)&self->unk08);
 }

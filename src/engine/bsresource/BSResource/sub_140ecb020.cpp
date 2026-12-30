@@ -14,14 +14,14 @@
 namespace {
 // Struct_140ecb020_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ecb020_a1_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char key[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ecb020_inner_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ecb020_inner_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char childSlot[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140ecb020_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb020_e {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int directoryHash;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ecb020_e) == 0x10, "Struct_140ecb020_e layout");
@@ -48,7 +48,7 @@ namespace {
 // Struct_140ecb020_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb020_node {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb020_node) == 0x400, "Struct_140ecb020_node layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140ecb020_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb020_slot {
     unsigned char _pad_0[0x258];
-    long long unk258;  // 258
+    long long child;  // 258  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb020_slot) == 0x260, "Struct_140ecb020_slot layout");
 }
@@ -67,9 +67,9 @@ namespace {
 struct Struct_140ecb020_tree {
     unsigned char _pad_0[0x8];
     long long rootNode;                    // 08  src: GUESS (medium)
-    long long unk10;                    // 10
+    long long rootPage;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;  // 1C
+    unsigned int depth;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb020_tree) == 0x20, "Struct_140ecb020_tree layout");
 }
@@ -91,14 +91,14 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
     u64 nextLevel;  // src: GUESS (medium) (level + 1, the child level)
     if ((long long)cur->rootNode != tree->rootNode) {
         cur->rootNode = tree->rootNode;
-        cur->unk08 = tree->unk10;
+        cur->unk08 = tree->rootPage;
         level = 0;
     }
     do {
         lo = 0;
         Struct_140ecb020_node* node = (Struct_140ecb020_node*)(F_(char*, cur, level * 16));  // src: GUESS (medium) (node at this level)
         Struct_140ecb020_inner* inner = (Struct_140ecb020_inner*)node;  // src: GUESS (medium) (internal-node view of node, null for leaves)
-        if ((int)node->unk3FC < 0) inner = (Struct_140ecb020_inner*)(char*)lo;
+        if ((int)node->entryCount < 0) inner = (Struct_140ecb020_inner*)(char*)lo;
         if (inner != 0) {
             unsigned count = inner->count;  // src: GUESS (high) (key count of internal node)
             unsigned hi = count;  // src: GUESS (medium) (binary search upper bound)
@@ -107,7 +107,7 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
                 do {
                     mid = (unsigned)(hi + (unsigned)lo) >> 1;
                     Struct_140ecb020_e* entry = (Struct_140ecb020_e*)&((Struct_140ecb020_a1_el*)inner)[(unsigned long long)mid];  // src: GUESS (medium) (12-byte key at mid)
-                    if (key->unk08 == entry->unk08 && Pack((Struct_140ec9c20*)entry) == Pack((Struct_140ec9c20*)key)) break;
+                    if (key->unk08 == entry->directoryHash && Pack((Struct_140ec9c20*)entry) == Pack((Struct_140ec9c20*)key)) break;
                     if (BSResource_BPlusTree_KeyLessThan(key, entry) == 0) {
                         lo = mid + 1;
                         mid = hi;
@@ -119,13 +119,13 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
             nextLevel = (unsigned)((int)level + 1);
             F_(unsigned, cur, level * 4 + 0x80) = mid;
             Struct_140ecb020_slot* slot = (Struct_140ecb020_slot*)&((Struct_140ecb020_inner_el*)inner)[(unsigned long long)mid];  // src: GUESS (medium) (child slot at mid)
-            long long child = slot->unk258;  // src: GUESS (medium) (child node pointer)
+            long long child = slot->child;  // src: GUESS (medium) (child node pointer)
             if (F_(long long, cur, nextLevel * 16 + 8) != child) {
                 F_(long long, cur, nextLevel * 16) = child;
-                F_(long long, cur, nextLevel * 16 + 8) = slot->unk258;
+                F_(long long, cur, nextLevel * 16 + 8) = slot->child;
             }
         } else {
-            unsigned count = node->unk3FC & 0x7fffffff;  // src: GUESS (high) (leaf entry count, sign bit is the leaf flag)
+            unsigned count = node->entryCount & 0x7fffffff;  // src: GUESS (high) (leaf entry count, sign bit is the leaf flag)
             unsigned hi = count;  // src: GUESS (medium) (binary search upper bound)
             unsigned mid = count;  // src: GUESS (medium) (lower_bound result slot)
             if (count != 0) {
@@ -141,13 +141,13 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
             F_(unsigned, cur, level * 4 + 0x80) = mid;
             Struct_140ecb020_e* e;  // src: GUESS (low) (leaf entry at the final slot)
             if (count <= mid ||
-                (e = (Struct_140ecb020_e*)(F_(char*, node, (unsigned long long)mid * 8)), e->unk08 != key->unk08) ||
+                (e = (Struct_140ecb020_e*)(F_(char*, node, (unsigned long long)mid * 8)), e->directoryHash != key->unk08) ||
                 (found = 1, Pack((Struct_140ec9c20*)e) != Pack((Struct_140ec9c20*)key)))
                 found = 0;
             nextLevel = (unsigned)((int)level + 1);
         }
         level = nextLevel;
-    } while ((unsigned)level < tree->unk1C);
+    } while ((unsigned)level < tree->depth);
     cur->entryIndex = (unsigned)level;
     return found;
 }

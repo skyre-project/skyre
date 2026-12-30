@@ -8,7 +8,7 @@ namespace {
 // Struct_1409e8110_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e8110_cursor {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8110_cursor) == 0x10, "Struct_1409e8110_cursor layout");
 }
@@ -21,7 +21,7 @@ struct Struct_1409e8110_entry2;
 namespace {
 // Struct_1409e8110_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e8110_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_1409e8110_entry* next;  // 08  src: GUESS (medium)
 };
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1409e8110_entry) == 0x10, "Struct_1409e8110_entry la
 namespace {
 // Struct_1409e8110_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e8110_entry2 {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_1409e8110_entry2* next;  // 08  src: GUESS (medium)
 };
@@ -42,13 +42,13 @@ namespace {
 // Struct_1409e8110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409e8110_self {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int capacity;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* sentinel;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* bucket;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xC];
-    unsigned int unk44;  // 44
+    unsigned int entryCapacity;  // 44  src: GUESS (medium)
     unsigned char _pad_48[0x18];
     void* entryBegin;  // 60  src: GUESS (low)
 };
@@ -84,11 +84,11 @@ extern "C" char sub_1409e8110(Struct_1409e8110_self* self /* src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, formID1);
     bucket = (char*)self->bucket;
     if (bucket) {
-        entry = &((Struct_1409e8110_entry*)bucket)[(unsigned long long)(hash & (self->unk14 - 1))];
+        entry = &((Struct_1409e8110_entry*)bucket)[(unsigned long long)(hash & (self->capacity - 1))];
         if (entry->next) {
-            while (entry->unk00 != formID1) {
+            while (entry->key != formID1) {
                 entry = entry->next;
-                if ((char*)entry == (char*)self->unk20)
+                if ((char*)entry == (char*)self->sentinel)
                     goto LABEL_8;
             }
             return 1;
@@ -103,11 +103,11 @@ LABEL_9:
     BSCRC32_CRC_4Bytes(&hash, formID2);
     bucket2 = (char*)self->bucket;
     if (bucket2) {
-        entry2 = &((Struct_1409e8110_entry2*)bucket2)[(unsigned long long)(hash & (self->unk14 - 1))];
+        entry2 = &((Struct_1409e8110_entry2*)bucket2)[(unsigned long long)(hash & (self->capacity - 1))];
         if (entry2->next) {
-            while (entry2->unk00 != formID2) {
+            while (entry2->key != formID2) {
                 entry2 = entry2->next;
-                if ((char*)entry2 == (char*)self->unk20)
+                if ((char*)entry2 == (char*)self->sentinel)
                     goto LABEL_13;
             }
             return 1;
@@ -121,17 +121,17 @@ LABEL_13:
     keepScanning = 1;
     if (entryBegin) {
         cursor = (Struct_1409e8110_cursor*)entryBegin;
-        entryEnd = entryBegin + 0x10ULL * self->unk44;
+        entryEnd = entryBegin + 0x10ULL * self->entryCapacity;
         done = 0;
         do {
             if ((char*)cursor >= entryEnd)
                 break;
-            if (cursor->unk08)
+            if (cursor->next)
                 done = 1;
             else
                 ++cursor;
         } while (!done);
-        scanEnd = entryBegin + 0x10ULL * self->unk44;
+        scanEnd = entryBegin + 0x10ULL * self->entryCapacity;
     } else {
         scanEnd = 0;
     }
@@ -148,7 +148,7 @@ LABEL_13:
         keepScanning = !found2;
         do
             ++cursor;
-        while ((char*)cursor < entryEnd && !cursor->unk08);
+        while ((char*)cursor < entryEnd && !cursor->next);
     }
     return found;  // src: GUESS (low)
 }

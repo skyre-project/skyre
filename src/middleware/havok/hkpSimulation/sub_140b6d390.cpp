@@ -24,7 +24,7 @@ namespace {
 // Struct_140b6d390_d0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6d390_d0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pairFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6d390_d0) == 0x18, "Struct_140b6d390_d0 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140b6d390_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6d390_item {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6d390_item) == 0x28, "Struct_140b6d390_item layout");
 }
@@ -42,8 +42,8 @@ namespace {
 // Struct_140b6d390_p20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6d390_p20 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned char broadPhaseHandle[0xC];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int cachedAabb;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6d390_p20) == 0x34, "Struct_140b6d390_p20 layout");
 }
@@ -60,10 +60,10 @@ static_assert(sizeof(Struct_140b6d390_DAT_1420bce08) == 0x28, "Struct_140b6d390_
 namespace {
 // Struct_140b6d390_c0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6d390_c0 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
+    char* splitName;                        // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b6d390_c0) == 0x20, "Struct_140b6d390_c0 layout");
@@ -126,9 +126,9 @@ extern "C" void sub_140b6d390(char** entities /* src: GUESS (high) */, unsigned 
     TraceBuf* tb0 = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b6d390_c0* c0 = (Struct_140b6d390_c0*)tb0->cur;
     if ((char*)c0 < tb0->end) {
-        c0->unk00 = "LtBroadPhase";
-        c0->unk10 = "StInitMem";
-        c0->unk08 = __rdtsc();
+        c0->label = "LtBroadPhase";
+        c0->splitName = "StInitMem";
+        c0->timeStamp = __rdtsc();
         tb0->cur = (char*)&c0->unk18;
     }
 
@@ -206,9 +206,9 @@ extern "C" void sub_140b6d390(char** entities /* src: GUESS (high) */, unsigned 
         intptr_t diff = ptrBuf - (char*)entities;
         do {
             Struct_140b6d390_item* item = (Struct_140b6d390_item*)*entities;
-            Struct_140b6d390_p20* p20 = (Struct_140b6d390_p20*)&item->unk20;
-            uint32_t* cursor = &p20->unk30;
-            *(char**)((char*)entities + diff) = (char*)&p20->unk24;
+            Struct_140b6d390_p20* p20 = (Struct_140b6d390_p20*)&item->collidable;
+            uint32_t* cursor = &p20->cachedAabb;
+            *(char**)((char*)entities + diff) = (char*)&p20->broadPhaseHandle;
             if (cursor[0] > cursor[4]) {
                 hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, &item, 1);
             }
@@ -272,7 +272,7 @@ extern "C" void sub_140b6d390(char** entities /* src: GUESS (high) */, unsigned 
 
         TraceStep(hkMonitorStream_m_instance, "StAddAgt");
         Struct_140b6d390_d0* d0 = (Struct_140b6d390_d0*)*(char**)&world->collisionFilter;
-        char** cmp = d0 ? (char**)&d0->unk10 : nullptr;
+        char** cmp = d0 ? (char**)&d0->pairFilter : nullptr;
         hkpTypedBroadPhaseDispatcher_addPairs((char*)world->broadPhaseDispatcher, added.data, added.size, cmp);
     }
 

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d2e740_path: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d2e740_path {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d2e740_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d2e740_off {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int scopeFlags;  // 08  src: GUESS (low)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d2e740_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e740_e {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int extensionFlags;  // 25E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2e740_e) == 0x25E4, "Struct_140d2e740_e layout");
 }
@@ -41,9 +41,9 @@ static_assert(sizeof(Struct_140d2e740_e) == 0x25E4, "Struct_140d2e740_e layout")
 namespace {
 // Struct_140d2e740_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e740_ref {
-    char* unk00;  // 00
+    char* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d2e740_ref) == 0x18, "Struct_140d2e740_ref layout");
@@ -53,7 +53,7 @@ namespace {
 // Struct_140d2e740_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e740_v32 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2e740_v32) == 0x14, "Struct_140d2e740_v32 layout");
 }
@@ -71,8 +71,8 @@ static_assert(sizeof(Struct_140d2e740_a1) == 0xF8, "Struct_140d2e740_a1 layout")
 namespace {
 // Struct_140d2e740_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2e740_a4 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    int entryCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d2e740_a4) == 0x10, "Struct_140d2e740_a4 layout");
@@ -114,24 +114,24 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
     long long valueAddr = (long long)value;
     void* envObj = self->Target;
     Struct_140d2e740_e* e = (Struct_140d2e740_e*)vcall<long long>(envObj, 0xA8);
-    if ((unsigned char)(e->unk25E0 >> 2) & 1) {
+    if ((unsigned char)(e->extensionFlags >> 2) & 1) {
         Struct_140d2e740_ref* ref;
         char* tmp = (char*)GASValue_ctor_0b700(buffer, (char*)valueAddr);
         GASValue_ToDebugString(tmp, (long long*)&ref, (long long)self);
         GASValue_dtor(buffer);
-        GFxLogBase_LogAction((long long)self, "-------------- %s = %s\n", (const char*)**path, (const char*)ref->unk00);
-        if (--ref->unk10 == 0)
+        GFxLogBase_LogAction((long long)self, "-------------- %s = %s\n", (const char*)**path, (const char*)ref->text);
+        if (--ref->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)ref);
     }
-    unsigned f = *(unsigned*)&((Struct_140d2e740_path*)(*path))->unk14;
+    unsigned f = *(unsigned*)&((Struct_140d2e740_path*)(*path))->hashFlags;
     if (((unsigned char)(f >> 25) & 1) == 0) {
         if ((f & 0x4000000) == 0) {
             const char* name = (const char*)**path;
             if (!crt_strchr_a97e0(name, 0x3A) && !crt_strchr_a97e0(name, 0x2F) && !crt_strchr_a97e0(name, 0x2E)) {
-                *(unsigned*)&((Struct_140d2e740_path*)(*path))->unk14 |= 0x6000000u;
+                *(unsigned*)&((Struct_140d2e740_path*)(*path))->hashFlags |= 0x6000000u;
                 goto LABEL_10;
             }
-            *(unsigned*)&((Struct_140d2e740_path*)(*path))->unk14 |= 0x4000000u;
+            *(unsigned*)&((Struct_140d2e740_path*)(*path))->hashFlags |= 0x4000000u;
         }
         {
             Struct_140d2e740_v32* varName = (Struct_140d2e740_v32*)((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&self->StringContext_pContext))->unk10;
@@ -143,7 +143,7 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
             ctx.zero = 0;
             ctx.res = res;
             ctx.z = 0;
-            ++varName->unk10;
+            ++varName->refCount;
             buffer[0] = 0;
             GASEnvironment_FindVariable(self, &ctx, 0, (long long*)&varName);
             unsigned char r = res[0];
@@ -153,7 +153,7 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
                     char flag = 0;
                     ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)targetObject + 0x18)))(targetObject, self, &varName, valueAddr, &flag);
                     GASValue_dtor(buffer);
-                    if (--varName->unk10 == 0)
+                    if (--varName->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)varName);
                     GASValue_dtor(res);
                     return true;
@@ -162,7 +162,7 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
                 GASEnvironment_LogScriptError((char*)self, "Error: SetVariable failed: can't resolve the path \"%s\"\n", (const char*)**path);
             }
             GASValue_dtor(buffer);
-            if (--varName->unk10 == 0)
+            if (--varName->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)varName);
             GASValue_dtor(res);
             return false;
@@ -170,13 +170,13 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
     }
 LABEL_10:
     if (pwithStack) {
-        long long i = pwithStack->unk08 - 1;
+        long long i = pwithStack->entryCount - 1;
         if (i >= 0) {
             long long off = i << 4;
             long long* scopeObject;
             for (;;) {
-                long long scopeCharacter = *(long long*)(off + pwithStack->unk00);
-                if (((Struct_140d2e740_off*)((char*)off + pwithStack->unk00))->unk08 >= 0) {
+                long long scopeCharacter = *(long long*)(off + pwithStack->entries);
+                if (((Struct_140d2e740_off*)((char*)off + pwithStack->entries))->scopeFlags >= 0) {
                     scopeObject = (long long*)(scopeCharacter + 0x98);
                     if (!scopeCharacter) scopeObject = 0;
                 } else {

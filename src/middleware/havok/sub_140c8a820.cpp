@@ -10,8 +10,8 @@ namespace {
 // Struct_140c8a820_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a820_v17 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x400];        // 2B0  src: SHAPE (embedded object: address only)
-    unsigned char unk6B0[0x8];          // 6B0  src: SHAPE (embedded object: address only)
+    unsigned char agentTypes[0x400];        // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char alternateAgentTypes[0x8];          // 6B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8a820_v17) == 0x6B8, "Struct_140c8a820_v17 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c8a820_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a820_h {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* childShape;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a820_h) == 0x30, "Struct_140c8a820_h layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140c8a820_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a820_v13 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a820_v13) == 0x1C, "Struct_140c8a820_v13 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140c8a820_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a820_v18 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a820_v18) == 0x1C, "Struct_140c8a820_v18 layout");
 }
@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_140c8a820_v18) == 0x1C, "Struct_140c8a820_v18 layout
 namespace {
 // Struct_140c8a820_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8a820_a3 {
-    void* unk00;  // 00
+    void* dispatcher;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
-    int unk28;  // 28
+    int useAlternateTypes;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140c8a820_a3) == 0x30, "Struct_140c8a820_a3 layout");
@@ -74,10 +74,10 @@ namespace {
 // Struct_140c8a820_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8a820_v9 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int memSizeAndFlags;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* mgr;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* childAgent;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a820_v9) == 0x20, "Struct_140c8a820_v9 layout");
 }
@@ -108,14 +108,14 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140c8a820_v9* memory = (Struct_140c8a820_v9*)mm->blockAlloc(0x20);
-    memory->unk08 = 0x1FFFF;
+    memory->memSizeAndFlags = 0x1FFFF;
     memory->mgr = mgr;
     memory->unk00 = hkpTransformAgent_vftable;
 
     __m128* transform = bodyB[2];
     Struct_140c8a820_p10* transformRec = (Struct_140c8a820_p10*)transform;
     Struct_140c8a820_h* h = (Struct_140c8a820_h*)*bodyB;
-    Struct_140c8a820_v13* unk28 = (Struct_140c8a820_v13*)h->unk28;
+    Struct_140c8a820_v13* unk28 = (Struct_140c8a820_v13*)h->childShape;
     __m128* childTransform = *bodyB + 5;
 
     V25 childXf;
@@ -139,7 +139,7 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
 
     hkTransform_setMul(&childXf, transform, childTransform);
 
-    Struct_140c8a820_v17* unk00 = (Struct_140c8a820_v17*)input->unk00;
+    Struct_140c8a820_v17* unk00 = (Struct_140c8a820_v17*)input->dispatcher;
     Struct_140c8a820_v18* shapeA = (Struct_140c8a820_v18*)bodyA[0];
     Ctx ctx;
     ctx.v21 = (unsigned long long)unk28;
@@ -147,13 +147,13 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     ctx.v23 = &childXf;
     ctx.v24 = bodyB;
 
-    char* unk6B0 = (char*)&unk00->unk6B0;
-    if (input->unk28 == 0)
-        unk6B0 = (char*)&unk00->unk2B0;
+    char* unk6B0 = (char*)&unk00->alternateAgentTypes;
+    if (input->useAlternateTypes == 0)
+        unk6B0 = (char*)&unk00->agentTypes;
 
-    unsigned char idx = *(unsigned char*)(unk6B0 + shapeA->unk18 + 0x20LL * unk28->unk18);
+    unsigned char idx = *(unsigned char*)(unk6B0 + shapeA->shapeType + 0x20LL * unk28->shapeType);
     void* result = (*(void* (**)(void*, void*, void*, void*))((char*)unk00 + 0x28 * idx + 0xAB0))(&ctx, bodyA, input, mgr);
-    memory->unk18 = result;
+    memory->childAgent = result;
     memory->unk00 = hkpSymmetricAgent_hkpTransformAgent_vftable;
     return memory;
 }

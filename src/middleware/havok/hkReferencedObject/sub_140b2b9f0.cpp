@@ -11,8 +11,8 @@ namespace {
 // Struct_140b2b9f0_v7: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b2b9f0_v7 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    int unk10;                          // 10
+    char* annotations;                        // 08  src: GUESS (medium)
+    int annotationCount;                          // 10  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b2b9f0_v10: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b2b9f0_v10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long text;  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b2b9f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2b9f0_v2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char triggers[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2b9f0_v2) == 0x20, "Struct_140b2b9f0_v2 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140b2b9f0_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2b9f0_v17 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char payloadText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2b9f0_v17) == 0x18, "Struct_140b2b9f0_v17 layout");
 }
@@ -67,8 +67,8 @@ namespace {
 // Struct_140b2b9f0_bindingWithTriggers: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2b9f0_bindingWithTriggers {
     unsigned char _pad_0[0x10];
-    Struct_140b2b9f0_unk10* unk10;      // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    Struct_140b2b9f0_unk10* binding;      // 10  src: GUESS (medium)
+    unsigned char triggers[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2b9f0_bindingWithTriggers) == 0x20, "Struct_140b2b9f0_bindingWithTriggers layout");
 }
@@ -149,22 +149,22 @@ struct Opaque_140b2b9f0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b2b9f0(Struct_140b2b9f0_bindingWithTriggers* bindingWithTriggers /* name src: FO4_PDB */, Opaque_140b2b9f0_a2* annotationToEventIdMap /* name src: FO4_PDB */) {
     Struct_140b2b9f0_v2* trigBinding = (Struct_140b2b9f0_v2*)bindingWithTriggers;
-    Struct_140b2b9f0_result* result = (bindingWithTriggers->unk10)->unk18;
+    Struct_140b2b9f0_result* result = (bindingWithTriggers->binding)->unk18;
     int64_t outerCount = result->outerCount;
     if (outerCount > 0) {
         int64_t outerOff = 0;
         do {
             char* groupBase = (char*)result->groupBase;
-            int64_t innerCount = ((Struct_140b2b9f0_v7*)((char*)groupBase + outerOff))->unk10;
+            int64_t innerCount = ((Struct_140b2b9f0_v7*)((char*)groupBase + outerOff))->annotationCount;
             if (innerCount > 0) {
                 int64_t innerOff = 0;
                 do {
-                    char* pairBase = ((Struct_140b2b9f0_v7*)((char*)groupBase + outerOff))->unk08;
-                    void* strPtr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)pairBase + innerOff))->unk08 & ~(uintptr_t)1);
+                    char* pairBase = ((Struct_140b2b9f0_v7*)((char*)groupBase + outerOff))->annotations;
+                    void* strPtr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)pairBase + innerOff))->text & ~(uintptr_t)1);
                     int eventId = (int)(intptr_t)hkCachedHashMap_getWithDefault(annotationToEventIdMap, strPtr, (void*)(intptr_t)-1);
                     if (eventId != -1) {
                         float eventTime = *(float*)(innerOff + pairBase);
-                        ArrData* arr = (ArrData*)&trigBinding->unk18;
+                        ArrData* arr = (ArrData*)&trigBinding->triggers;
                         if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x18);
                         }
@@ -176,7 +176,7 @@ extern "C" void* sub_140b2b9f0(Struct_140b2b9f0_bindingWithTriggers* bindingWith
                         }
                         arr->size++;
                     } else {
-                        void* rawStr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)pairBase + innerOff))->unk08 & ~(uintptr_t)1);
+                        void* rawStr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)pairBase + innerOff))->text & ~(uintptr_t)1);
                         hkStringBuf128 sBuf;
                         hkStringBuf128 tBuf;
                         if (hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload(rawStr, (long long*)&sBuf, &tBuf)) {
@@ -187,13 +187,13 @@ extern "C" void* sub_140b2b9f0(Struct_140b2b9f0_bindingWithTriggers* bindingWith
                                 RefObj* payloadRef = (RefObj*)mem->blockAlloc(0x18);
                                 payloadRef->memSizeAndFlags = 0x1FFFF;
                                 payloadRef->vftable = vtbl_1419dd3d8;
-                                hkStringPtr_ctor_a76c0((char*)((Struct_140b2b9f0_v17*)payloadRef)->unk10);
-                                hkStringPtr_ctor_a77f0(((Struct_140b2b9f0_v17*)payloadRef)->unk10, tBuf.m_data);
+                                hkStringPtr_ctor_a76c0((char*)((Struct_140b2b9f0_v17*)payloadRef)->payloadText);
+                                hkStringPtr_ctor_a77f0(((Struct_140b2b9f0_v17*)payloadRef)->payloadText, tBuf.m_data);
                                 float splitTime = *(float*)(innerOff + pairBase);
                                 hkReferencedObject_AddReference((char*)payloadRef);
                                 hkReferencedObject_AddReference((char*)payloadRef);
                                 hkReferencedObject_RemoveReference(payloadRef);
-                                ArrData* arr = (ArrData*)&bindingWithTriggers->unk18;
+                                ArrData* arr = (ArrData*)&bindingWithTriggers->triggers;
                                 if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
                                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x18);
                                 }

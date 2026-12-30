@@ -59,9 +59,9 @@ namespace {
 // Struct_1402c36c0_cand: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1402c36c0_cand {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c36c0_cand) == 0x60, "Struct_1402c36c0_cand layout");
 }
@@ -87,12 +87,12 @@ namespace {
 // Struct_1402c36c0_primaryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c36c0_primaryRef {
     unsigned char _pad_0[0x48];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float angleX;                        // 48  src: GUESS (medium)
+    float angleY;                        // 4C  src: GUESS (medium)
+    float angleZ;                        // 50  src: GUESS (medium)
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c36c0_primaryRef) == 0x60, "Struct_1402c36c0_primaryRef layout");
 }
@@ -543,25 +543,25 @@ void TESObjectCELL::DetermineCOCPlacement(float* pos, float* rot) {
         }
     }
     if (primaryRef) {
-        pos[0] = primaryRef->unk54;
-        pos[1] = primaryRef->unk58;
-        pos[2] = primaryRef->unk5C;
-        rot[0] = primaryRef->unk48;
-        rot[1] = primaryRef->unk4C;
-        rot[2] = primaryRef->unk50;
+        pos[0] = primaryRef->posX;
+        pos[1] = primaryRef->posY;
+        pos[2] = primaryRef->posZ;
+        rot[0] = primaryRef->angleX;
+        rot[1] = primaryRef->angleY;
+        rot[2] = primaryRef->angleZ;
     } else if (secondaryRef) {
-        pos[0] = secondaryRef->unk54;
-        pos[1] = secondaryRef->unk58;
-        pos[2] = secondaryRef->unk5C;
-        rot[0] = secondaryRef->unk48;
-        rot[1] = secondaryRef->unk4C;
-        rot[2] = secondaryRef->unk50;
+        pos[0] = secondaryRef->posX;
+        pos[1] = secondaryRef->posY;
+        pos[2] = secondaryRef->posZ;
+        rot[0] = secondaryRef->angleX;
+        rot[1] = secondaryRef->angleY;
+        rot[2] = secondaryRef->angleZ;
     } else {
         Struct_1402c36c0_cand* cand = (Struct_1402c36c0_cand*)fallback98;  // src: GUESS (low)
         if ((char*)cand || (!blocked && ((cand = (Struct_1402c36c0_cand*)fallback90) != 0 || (cand = (Struct_1402c36c0_cand*)fallback88) != 0))) {
-            pos[0] = cand->unk54;
-            pos[1] = cand->unk58;
-            pos[2] = cand->unk5C;
+            pos[0] = cand->posX;
+            pos[1] = cand->posY;
+            pos[2] = cand->posZ;
         }
     }
     if (!(*(u8*)&this->cellFlags & 1)) {

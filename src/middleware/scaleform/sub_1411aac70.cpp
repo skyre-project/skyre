@@ -13,8 +13,8 @@ namespace {
 // Struct_1411aac70_png_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1411aac70_png_b {
     unsigned char _pad_0[0x470];
-    void* unk470;                       // 470
-    unsigned long long unk478;          // 478
+    void* chunkData;                       // 470  src: GUESS (medium)
+    unsigned long long chunkSize;          // 478  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_1411aac70_png: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411aac70_png {
     unsigned char _pad_0[0x468];
-    unsigned char unk468[0x8];  // 468  src: SHAPE (embedded object: address only)
+    unsigned char chunkName[0x8];  // 468  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411aac70_png) == 0x470, "Struct_1411aac70_png layout");
 }
@@ -66,27 +66,27 @@ extern "C" void sub_1411aac70(Struct_141196a30* png, PngInfoStruct* info, unsign
         unsigned char b;
         do {
             b = *p;
-            p[(long long)((Struct_1411aac70_png*)png)->unk468 - (long long)name] = b;
+            p[(long long)((Struct_1411aac70_png*)png)->chunkName - (long long)name] = b;
             p++;
         } while (b != 0);
         void* d = png_malloc(png, len);
-        ((Struct_1411aac70_png_b*)png)->unk470 = d;
-        ((Struct_1411aac70_png_b*)png)->unk478 = len;
+        ((Struct_1411aac70_png_b*)png)->chunkData = d;
+        ((Struct_1411aac70_png_b*)png)->chunkSize = len;
         png_read_data_a18c0(png, d, len);
         png_calculate_crc(png, d, len);
         if (*(void**)&png->unk3F0 != 0) {
             typedef int (*UserChunkFn)(void*, void*);
-            int r = F_(UserChunkFn, png, 0x3f0)(png, ((Struct_1411aac70_png*)png)->unk468);
+            int r = F_(UserChunkFn, png, 0x3f0)(png, ((Struct_1411aac70_png*)png)->chunkName);
             if (r < 0)
                 png_chunk_warning(png, "error in user chunk");
             if (r == 0) {
                 if ((name->unk00 & 0x20) == 0 && png_handle_as_unknown(png, name) != 3)
                     png_chunk_warning(png, "unknown critical chunk");
-                png_set_unknown_chunks(png, info, ((Struct_1411aac70_png*)png)->unk468, 1);
+                png_set_unknown_chunks(png, info, ((Struct_1411aac70_png*)png)->chunkName, 1);
             }
         }
-        png_free(png, ((Struct_1411aac70_png_b*)png)->unk470);
-        ((Struct_1411aac70_png_b*)png)->unk470 = 0;
+        png_free(png, ((Struct_1411aac70_png_b*)png)->chunkData);
+        ((Struct_1411aac70_png_b*)png)->chunkData = 0;
         len = 0;
     }
     png_crc_finish(png, len);

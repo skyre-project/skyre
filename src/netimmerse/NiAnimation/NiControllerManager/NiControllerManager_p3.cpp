@@ -41,7 +41,7 @@ namespace {
 // Struct_140f51570_chosen_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f51570_chosen_2 {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f51570_chosen_2) == 0x58, "Struct_140f51570_chosen_2 layout");
 }
@@ -77,15 +77,15 @@ namespace {
 // Struct_140f51570_chosen: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f51570_chosen {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char interpCount;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x2D];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
+    float translateX;                        // 48  src: GUESS (medium)
+    float translateY;                        // 4C  src: GUESS (medium)
+    float translateZ;                        // 50  src: GUESS (medium)
     unsigned char _pad_54[0x10];
-    float unk64;  // 64
+    float scale;  // 64  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    unsigned char unk70;  // 70
+    unsigned char isReset;  // 70  src: GUESS (medium)
     unsigned char _pad_71[0x3];
 };
 static_assert(sizeof(Struct_140f51570_chosen) == 0x74, "Struct_140f51570_chosen layout");
@@ -990,21 +990,21 @@ void NiControllerManager::ClearCumulativeAnimations() {
                         if (matched)
                             chosen = (Struct_140f51570_chosen*)candidate;
                         if (chosen) {
-                            if (chosen->unk1A == 1) {
+                            if (chosen->interpCount == 1) {
                                 __m128i vec = _mm_loadu_si128((__m128i*)g_NiQuaternion);  // src: GUESS (low)
-                                chosen->unk48 = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-                                chosen->unk4C = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-                                chosen->unk50 = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
-                                _mm_storeu_si128((__m128i*)((Struct_140f51570_chosen_2*)chosen)->unk54, vec);
-                                chosen->unk64 = kFloat_NegMax_copy4;
+                                chosen->translateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+                                chosen->translateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+                                chosen->translateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+                                _mm_storeu_si128((__m128i*)((Struct_140f51570_chosen_2*)chosen)->rotation, vec);
+                                chosen->scale = kFloat_NegMax_copy4;
                             } else {
-                                chosen->unk48 = NiPoint3_ZERO;
-                                chosen->unk4C = g_HighProcessData_ctor_float;
-                                chosen->unk50 = g_HighProcessData_ctor_float_2;
-                                _mm_storeu_si128((__m128i*)((Struct_140f51570_chosen_2*)chosen)->unk54, _mm_loadu_si128((__m128i*)NiQuaternion_IDENTITY));
-                                *(unsigned int*)&chosen->unk64 = 0x3F800000u;
+                                chosen->translateX = NiPoint3_ZERO;
+                                chosen->translateY = g_HighProcessData_ctor_float;
+                                chosen->translateZ = g_HighProcessData_ctor_float_2;
+                                _mm_storeu_si128((__m128i*)((Struct_140f51570_chosen_2*)chosen)->rotation, _mm_loadu_si128((__m128i*)NiQuaternion_IDENTITY));
+                                *(unsigned int*)&chosen->scale = 0x3F800000u;
                             }
-                            chosen->unk70 = 1;
+                            chosen->isReset = 1;
                         }
                     }
                 }

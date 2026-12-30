@@ -7,10 +7,10 @@
 namespace {
 // Struct_140e9eb10_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9eb10_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* prev;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned short unk40;  // 40
+    unsigned short textureFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140e9eb10_cur) == 0x48, "Struct_140e9eb10_cur layout");
@@ -29,10 +29,10 @@ extern "C" void sub_140e9eb10(GFxGlyphSlotQueue* self /* src: GUESS (medium) */,
                 GFxGlyphSlotQueue_releaseSlot((char*)self, cur);
                 cur->unk00->unk08 = cur->unk08;
                 *(char**)cur->unk08 = (char*)cur->unk00;
-                *(void**)&cur->unk08 = head->unk08;
+                *(void**)&cur->unk08 = head->next;
                 *(void**)&cur->unk00 = head;
-                *(char**)head->unk08 = (char*)cur;
-                head->unk08 = cur;
+                *(char**)head->next = (char*)cur;
+                head->next = cur;
             }
             cur = next;
         } while ((Struct_140e9eb10_cur*)cur != head);

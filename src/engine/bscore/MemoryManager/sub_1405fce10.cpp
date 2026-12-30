@@ -8,8 +8,8 @@ namespace {
 // Struct_1405fce10_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fce10_ctrl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fce10_ctrl) == 0x10, "Struct_1405fce10_ctrl layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_1405fce10_ctrl2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fce10_ctrl2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fce10_ctrl2) == 0x10, "Struct_1405fce10_ctrl2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1405fce10_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fce10_ret {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fce10_ret) == 0x18, "Struct_1405fce10_ret layout");
 }
@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_1405fce10_ret) == 0x18, "Struct_1405fce10_ret layout
 namespace {
 // Struct_1405fce10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fce10_cur {
-    long long unk00;                    // 00
+    long long payload;                    // 00  src: GUESS (low)
     long long ctrl;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fce10_cur) == 0x18, "Struct_1405fce10_cur layout");
 }
@@ -49,7 +49,7 @@ struct MemoryManager;
 namespace {
 // Struct_1405fce10_srcShared: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fce10_srcShared {
-    long long unk00;                    // 00
+    long long payload;                    // 00  src: GUESS (low)
     long long ctrl;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fce10_srcShared) == 0x10, "Struct_1405fce10_srcShared layout");
@@ -78,26 +78,26 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
         // copy shared pointer into the new node, addref control block
         ctrl = (Struct_1405fce10_ctrl*)srcShared->ctrl;
         if (ctrl)
-            _InterlockedIncrement((volatile long*)&ctrl->unk08);
+            _InterlockedIncrement((volatile long*)&ctrl->refCount);
         ctrl = (Struct_1405fce10_ctrl*)srcShared->ctrl;
-        obj = srcShared->unk00;
-        objSaved = srcShared->unk00;
+        obj = srcShared->payload;
+        objSaved = srcShared->payload;
         ret = 0;
-        node->unk00 = 0;
+        node->payload = 0;
         node->ctrl = 0;
         if (ctrl) {
-            _InterlockedIncrement((volatile long*)&ctrl->unk08);
+            _InterlockedIncrement((volatile long*)&ctrl->refCount);
             obj = objSaved;
         }
-        node->unk00 = obj;
+        node->payload = obj;
         node->ctrl = (__int64)ctrl;
-        node->unk10 = 0;
+        node->next = 0;
         // drop the temporary reference on the control block; destroy it when both counts reach zero
         if (ctrl) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl->unk08, 0xFFFFFFFF);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl->refCount, 0xFFFFFFFF);
             if ((int)ret == 1) {
                 (*(__int64 (**)(void*))(*(char**)ctrl + 0))(ctrl);
-                ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl->unk0C, 0xFFFFFFFF);
+                ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl->weakCount, 0xFFFFFFFF);
                 if ((int)ret == 1)
                     ret = (*(__int64 (**)(void*))(*(char**)ctrl + 8))(ctrl);
             }
@@ -108,19 +108,19 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
     // append node to the end of the list
     cur = (Struct_1405fce10_cur*)listHead[0];
     if (cur) {
-        for (ret = cur->unk10; ret; ret = ((Struct_1405fce10_ret*)ret)->unk10)
+        for (ret = cur->next; ret; ret = ((Struct_1405fce10_ret*)ret)->next)
             cur = (Struct_1405fce10_cur*)ret;
-        cur->unk10 = (__int64)node;
+        cur->next = (__int64)node;
     } else {
         listHead[0] = (__int64)node;
     }
     // release the temporary reference on the source control block
     ctrl2 = (Struct_1405fce10_ctrl2*)srcShared->ctrl;
     if (ctrl2) {
-        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl2->unk08, 0xFFFFFFFF);
+        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl2->refCount, 0xFFFFFFFF);
         if ((int)ret == 1) {
             ret = (*(__int64 (**)(void*))(*(char**)ctrl2 + 0))(ctrl2);
-            if (_InterlockedExchangeAdd((volatile long*)&ctrl2->unk0C, 0xFFFFFFFF) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&ctrl2->weakCount, 0xFFFFFFFF) == 1)
                 return (*(__int64 (**)(void*))(*(char**)ctrl2 + 8))(ctrl2);
         }
     }

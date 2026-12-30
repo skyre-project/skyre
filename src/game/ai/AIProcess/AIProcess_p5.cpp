@@ -104,7 +104,7 @@ namespace {
 // Struct_1406e67c0_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e67c0_cur_2 {
     unsigned char _pad_0[0x22];
-    unsigned char unk22;  // 22
+    unsigned char procedureBits;  // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e67c0_cur_2) == 0x23, "Struct_1406e67c0_cur_2 layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_1406e67c0_a8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e67c0_a8 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e67c0_a8) == 0x2C, "Struct_1406e67c0_a8 layout");
 }
@@ -128,8 +128,8 @@ namespace {
 // Struct_1406e67c0_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e67c0_a {
     unsigned char _pad_0[0x48];
-    float unk48;                        // 48
-    unsigned int unk4C;                 // 4C
+    float hourLastProcessed;                        // 48  src: GUESS (low) (field of AIProcess)
+    unsigned int dateLastProcessed;                 // 4C  src: GUESS (low) (field of AIProcess)
 };
 static_assert(sizeof(Struct_1406e67c0_a) == 0x50, "Struct_1406e67c0_a layout");
 }
@@ -138,9 +138,9 @@ namespace {
 // Struct_1406e67c0_b0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e67c0_b0 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    float unk50;  // 50
+    float angleZ;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1406e67c0_b0) == 0x58, "Struct_1406e67c0_b0 layout");
@@ -148,7 +148,7 @@ static_assert(sizeof(Struct_1406e67c0_b0) == 0x58, "Struct_1406e67c0_b0 layout")
 namespace {
 // Struct_1406e67c0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e67c0_head {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e67c0_head) == 0x10, "Struct_1406e67c0_head layout");
@@ -517,7 +517,7 @@ struct Struct_1406f2ed0_stateBlock2 {
     unsigned char _pad_0[0x40];
     void* lockedAction;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    int unk58;  // 58
+    int useCount;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1406f2ed0_stateBlock2) == 0x60, "Struct_1406f2ed0_stateBlock2 layout");
@@ -526,15 +526,15 @@ namespace {
 // Struct_1406f2ed0_stateBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f2ed0_stateBlock {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    int unk30;                          // 30
+    void* nextArray;                        // 28  src: GUESS (low)
+    int nextCapacity;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    int unk38;  // 38
+    int nextCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0xC];
-    void* unk48;                        // 48
-    int unk50;                          // 50
+    void* currentArray;                        // 48  src: GUESS (low)
+    int currentCapacity;                          // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    int unk58;  // 58
+    int currentCount;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1406f2ed0_stateBlock) == 0x60, "Struct_1406f2ed0_stateBlock layout");
@@ -958,7 +958,7 @@ void AIProcess::Update(Actor* actor) {
         }
     }
     flag6f = ((char)this->skippedTimeStampForPathing != 0) && Actor_DidPathingFail(actor);
-    if (!cur || (int)cur->procedureType == -1 || ((((Struct_1406e67c0_cur_2*)cur)->unk22) & 1)) goto tail;
+    if (!cur || (int)cur->procedureType == -1 || ((((Struct_1406e67c0_cur_2*)cur)->procedureBits) & 1)) goto tail;
 
     AIProcess_ResetTarget(this, actor);
     BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (char**)&arrestRef);
@@ -975,15 +975,15 @@ void AIProcess::Update(Actor* actor) {
             switch (sel) {
             case 0: {
                 if (arrestRef) {
-                    _InterlockedIncrement((volatile long*)&arrestRef->unk28);
+                    _InterlockedIncrement((volatile long*)&arrestRef->refCount);
                     arrestCopy = (Struct_1406e67c0_b0*)arrestRef;
                 }
                 if (((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) {
-                    if ((arrestCopy && (char*)arrestCopy->unk40 == pXMarkerHeading) ||
+                    if ((arrestCopy && (char*)arrestCopy->baseForm == pXMarkerHeading) ||
                         (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                         float v;
                         if (arrestCopy)
-                            v = arrestCopy->unk50;
+                            v = arrestCopy->angleZ;
                         else
                             v = ((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufC)[2];
                         actor->SetHeading(v);
@@ -999,10 +999,10 @@ void AIProcess::Update(Actor* actor) {
                 if ((int)actor->Actor::GetProcessLevel() != 3) break;
                 if (!((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) break;
                 this->AddToProcedureIndexRunning(actor, 1);
-                if ((arrestCopy && (char*)arrestCopy->unk40 == pXMarkerHeading) ||
+                if ((arrestCopy && (char*)arrestCopy->baseForm == pXMarkerHeading) ||
                     (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                     if (arrestCopy)
-                        actor->SetHeading(arrestCopy->unk50);
+                        actor->SetHeading(arrestCopy->angleZ);
                     else
                         actor->SetHeading(((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufB)[2]);
                 }
@@ -1026,7 +1026,7 @@ void AIProcess::Update(Actor* actor) {
             case 0xc:
                 if (!targetRef) goto doE9b70_1;
                 if ((targetRef->formFlags >> 5) & 1) goto doE9b70_1;
-                if ((((Struct_1406e67c0_cur_2*)cur)->unk22) & 1) {
+                if ((((Struct_1406e67c0_cur_2*)cur)->procedureBits) & 1) {
                     if (PlayerCharacter_IsPlayerFollower(g_pPlayer, actor)) break;
                     int lim = iNumberActorsAllowedToFollowPlayer;
                     if ((int)PlayerCharacter_GetNumberOfFollowers(g_pPlayer) >= lim) break;
@@ -1131,22 +1131,22 @@ postSwitch:
                 // singly-linked list at +0x60: {item, next-node}; free every item and unlink its node
                 Struct_1406e67c0_head* head = (Struct_1406e67c0_head*)&this->objects;
                 for (;;) {
-                    if (head->next == 0 && head->unk00 == 0) break;
-                    long long item = head->unk00;
+                    if (head->next == 0 && head->item == 0) break;
+                    long long item = head->item;
                     if (item == 0) continue;
                     operator_delete_sized((void*)item, 0x28);
                     AIPackageListNode* nxt = (AIPackageListNode*)this->objects.next;
-                    if (nxt == 0 && head->unk00 == 0) continue;
+                    if (nxt == 0 && head->item == 0) continue;
                     Struct_1406e67c0_head* prev = head;
                     Struct_1406e67c0_head* node = head;
                     while (node) {
-                        if (node->unk00 == item) {
+                        if (node->item == item) {
                             if (node == head) {
                                 if (nxt == 0) {
-                                    head->unk00 = 0;
+                                    head->item = 0;
                                 } else {
                                     *(long long*)&this->objects.next = (long long)nxt->next;
-                                    head->unk00 = (long long)nxt->item;
+                                    head->item = (long long)nxt->item;
                                     nxt->next = 0;
                                     ClearIntrusiveListNodes(nxt, 0, 0);
                                     operator_delete_sized(nxt, 0x10);
@@ -1194,8 +1194,8 @@ tail:
         this->skippedTimeStampForPathing = 1;
     } else {
         Struct_1406e67c0_a* a = (Struct_1406e67c0_a*)*(char**)&actor->currentProcess;
-        a->unk48 = AIProcess_fCurrentGameHour;
-        a->unk4C = (((unsigned)g_ProcessLists_UpdateProcessLists_int_2 << 4) | (unsigned)g_ProcessLists_UpdateProcessLists_int) << 9 | (unsigned)(int)g_ProcessLists_UpdateProcessLists_flag;
+        a->hourLastProcessed = AIProcess_fCurrentGameHour;
+        a->dateLastProcessed = (((unsigned)g_ProcessLists_UpdateProcessLists_int_2 << 4) | (unsigned)g_ProcessLists_UpdateProcessLists_int) << 9 | (unsigned)(int)g_ProcessLists_UpdateProcessLists_flag;
         this->skippedTimeStampForPathing = 0;
     }
     if (cur) _InterlockedDecrement((long*)&cur->refCount);
@@ -2000,20 +2000,20 @@ void AIProcess::ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (med
                                                                                               (unsigned long long)0 == 0 &&
                                                                                                   mhCur->requestedRightHandEquipType == (unsigned short)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedRightHand((char*)this)))) {
                 Struct_1406f2ed0_stateBlock* stateBlock = (Struct_1406f2ed0_stateBlock*)mhCur->subGraphHandles.data;  // src: GUESS (medium)
-                int swapA = stateBlock->unk58;  // src: GUESS (low)
-                stateBlock->unk58 = stateBlock->unk38;
-                stateBlock->unk38 = swapA;
-                int swapB = stateBlock->unk50;  // src: GUESS (low)
-                stateBlock->unk50 = stateBlock->unk30;
-                stateBlock->unk30 = swapB;
-                Opaque_1406f2ed0_swapP* swapP = (Opaque_1406f2ed0_swapP*)stateBlock->unk48;  // src: GUESS (low)
-                stateBlock->unk48 = stateBlock->unk28;
-                stateBlock->unk28 = swapP;
+                int swapA = stateBlock->currentCount;  // src: GUESS (low)
+                stateBlock->currentCount = stateBlock->nextCount;
+                stateBlock->nextCount = swapA;
+                int swapB = stateBlock->currentCapacity;  // src: GUESS (low)
+                stateBlock->currentCapacity = stateBlock->nextCapacity;
+                stateBlock->nextCapacity = swapB;
+                Opaque_1406f2ed0_swapP* swapP = (Opaque_1406f2ed0_swapP*)stateBlock->currentArray;  // src: GUESS (low)
+                stateBlock->currentArray = stateBlock->nextArray;
+                stateBlock->nextArray = swapP;
                 ((MiddleHighProcessData*)this->middleHigh)->loadedLeftHandEquipType = ((MiddleHighProcessData*)this->middleHigh)->requestedLeftHandEquipType;
                 ((MiddleHighProcessData*)this->middleHigh)->loadedRightHandEquipType = ((MiddleHighProcessData*)this->middleHigh)->requestedRightHandEquipType;
             } else {
                 Struct_1406f2ed0_stateBlock2* stateBlock2 = (Struct_1406f2ed0_stateBlock2*)mhCur->subGraphHandles.data;  // src: GUESS (medium)
-                if (stateBlock2->unk58 == 0) {
+                if (stateBlock2->useCount == 0) {
                     Opaque_1406f2ed0_lockedAction* lockedAction = (Opaque_1406f2ed0_lockedAction*)stateBlock2->lockedAction;  // src: GUESS (low)
                     if (lockedAction)
                         AnimationFileManagerSingleton_CancelRequest((char*)(*(void**)&g_pAnimationFileManagerSingleton), lockedAction);

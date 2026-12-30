@@ -13,11 +13,11 @@ namespace {
 // Struct_1405f6f50_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f6f50_block_2 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
     int requestCode;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    int unk20;  // 20
+    int nameLength;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     int req;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x14];
@@ -30,14 +30,14 @@ namespace {
 // Struct_1405f6f50_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f6f50_block {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestCode;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long name;                    // 18  src: GUESS (low)
+    int nameLength;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int requestParam;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xC];
     long long unk38;                    // 38
     int unk40;                          // 40
@@ -86,12 +86,12 @@ extern "C" void sub_1405f6f50(Struct_1405f3c30* queue /* src: GUESS (low) */, un
     // MemoryManager::GetThreadScrapHeap: pooled 0x48-byte allocation for the request block
     Struct_1405f6f50_block_2* block = (Struct_1405f6f50_block_2*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
     if (block != 0) {
-        block->unk08 = 1;
-        block->unk0C = 1;
+        block->refCount = 1;
+        block->weakCount = 1;
         ((long long*)block)[0] = (long long)vtbl_1418ffce0;
         block->requestCode = requestCode;
         ((long long*)block)[3] = 0;
-        block->unk20 = 0;
+        block->nameLength = 0;
         BSString_Set_0d710((long long*)block + 3, (const char*)nameStr, 0);
         block->req = reqParam;
         ((long long*)block)[7] = 0;
@@ -100,19 +100,19 @@ extern "C" void sub_1405f6f50(Struct_1405f3c30* queue /* src: GUESS (low) */, un
     }
 
     long long* refs[4];  // src: GUESS (medium)
-    refs[0] = (long long*)&requestObj->unk10;
+    refs[0] = (long long*)&requestObj->requestCode;
     if (requestObj != 0)
-        _InterlockedIncrement((long*)&requestObj->unk08);
+        _InterlockedIncrement((long*)&requestObj->refCount);
     refs[1] = (long long*)requestObj;
     refs[2] = refs[0];
     refs[3] = (long long*)requestObj;
     BNETRequester_QueueResponse(&queue->unk48, refs);
 
     if (requestObj != 0) {
-        int oldStrong = _InterlockedExchangeAdd((long*)&requestObj->unk08, -1);  // src: GUESS (medium)
+        int oldStrong = _InterlockedExchangeAdd((long*)&requestObj->refCount, -1);  // src: GUESS (medium)
         if (oldStrong == 1) {
             ((Vf)((void**)requestObj->unk00)[0])(requestObj);
-            int oldWeak = _InterlockedExchangeAdd((long*)&requestObj->unk0C, -1);  // src: GUESS (medium)
+            int oldWeak = _InterlockedExchangeAdd((long*)&requestObj->weakCount, -1);  // src: GUESS (medium)
             if (oldWeak == 1)
                 ((Vf)((void**)requestObj->unk00)[1])(requestObj);
         }

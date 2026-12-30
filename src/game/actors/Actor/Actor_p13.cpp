@@ -466,7 +466,7 @@ namespace {
 // Struct_1406af9d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406af9d0_entry {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char packSched[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
 };
 static_assert(sizeof(Struct_1406af9d0_entry) == 0x58, "Struct_1406af9d0_entry layout");
 }
@@ -474,7 +474,7 @@ namespace {
 // Struct_1406af9d0_refs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406af9d0_refs {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* packages;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int refCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -485,10 +485,10 @@ namespace {
 // Struct_1406af9d0_scrap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406af9d0_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406af9d0_scrap) == 0x20, "Struct_1406af9d0_scrap layout");
@@ -496,10 +496,10 @@ static_assert(sizeof(Struct_1406af9d0_scrap) == 0x20, "Struct_1406af9d0_scrap la
 namespace {
 // Struct_1406af9d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406af9d0_record {
-    unsigned char unk00;                // 00
+    unsigned char startMonth;                // 00  src: GUESS (medium)
     unsigned char scheduleLimit;                // 01  src: GUESS (low)
     unsigned char dayLimit;                // 02  src: GUESS (low)
-    unsigned char unk03;                // 03
+    unsigned char startHour;                // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1406af9d0_record) == 0x8, "Struct_1406af9d0_record layout");
@@ -1795,39 +1795,39 @@ unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /*
 
         unsigned refCount = refs->refCount;  // src: GUESS (medium) count field at +0x18
         if (refCount) {
-            char** it = (char**)refs->unk08;  // src: GUESS (medium) array base at +8
+            char** it = (char**)refs->packages;  // src: GUESS (medium) array base at +8
             char** itEnd = it + refCount;  // src: GUESS (medium) one past last entry
             for (; it != itEnd; ++it) {
                 Struct_1406af9d0_entry* entry = (Struct_1406af9d0_entry*)*it;  // src: GUESS (medium) record pointer
                 if (!((((TESPackage*)entry)->packData.packFlags >> 2) & 1)) continue;
                 if (!notFirstPass) ++flaggedCount;
-                Struct_1406af9d0_record* record = (Struct_1406af9d0_record*)&entry->unk50;  // src: GUESS (medium) limits block at +0x50
-                if (record->unk00 != 0xff && (signed char)record->unk00 > cursor[2]) continue;
+                Struct_1406af9d0_record* record = (Struct_1406af9d0_record*)&entry->packSched;  // src: GUESS (medium) limits block at +0x50
+                if (record->startMonth != 0xff && (signed char)record->startMonth > cursor[2]) continue;
                 unsigned char dayLimit = record->dayLimit;
                 if (dayLimit != 0 && (signed char)dayLimit > cursor[1]) continue;
                 unsigned char scheduleLimit = record->scheduleLimit;
                 if (scheduleLimit != 0xff && (signed char)scheduleLimit > maxByte) continue;
-                if (record->unk03 != 0xff) {
+                if (record->startHour != 0xff) {
                     if (PackageSchedule_GetPackageStartTime((char*)record) > (float)cursor[0]) continue;
                 }
-                unsigned scrapCount = scrap->unk18;  // src: GUESS (medium) scrap count at +0x18
+                unsigned scrapCount = scrap->count;  // src: GUESS (medium) scrap count at +0x18
                 int foundIdx = -1;  // src: GUESS (medium) index of entry already in scrap
                 for (unsigned i = 0; i < scrapCount && foundIdx == -1; ++i) {
-                    foundIdx = ((char**)scrap->unk08)[i] == (char*)entry ? (int)i : -1;
+                    foundIdx = ((char**)scrap->entries)[i] == (char*)entry ? (int)i : -1;
                 }
                 if (foundIdx != -1) continue;
                 TESPackage_RebuildProcedureTypeIfNecessary((char*)entry, extra);
                 IAllocatorFunctor alloc;  // src: GUESS (medium) allocator functor for the append
                 alloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 alloc.p = scrap;
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&scrap->unk18, &alloc, scrap->unk10, 8);  // src: GUESS (medium) append slot
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&scrap->count, &alloc, scrap->capacity, 8);  // src: GUESS (medium) append slot
                 alloc.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-                if (newIdx != 0xFFFFFFFFu) ((char**)scrap->unk08)[newIdx] = (char*)entry;
+                if (newIdx != 0xFFFFFFFFu) ((char**)scrap->entries)[newIdx] = (char*)entry;
             }
         }
 
         notFirstPass = true;
-        unsigned beforeCount = scrap->unk18;  // src: GUESS (medium) scrap count before this pass
+        unsigned beforeCount = scrap->count;  // src: GUESS (medium) scrap count before this pass
         cursor[1] = cursor[1] + 1;
         int cursor2 = cursor[2];  // src: GUESS (medium) step index into table
         unsigned tableLimit = (unsigned short)Date_GetDaysInMonth(cursor2);  // src: GUESS (medium) table value for step

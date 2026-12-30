@@ -42,10 +42,10 @@ static_assert(sizeof(Struct_140eab2f0_self) == 0x30, "Struct_140eab2f0_self layo
 namespace {
 // Struct_140eab2f0_pairList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eab2f0_pairList {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long pages;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eab2f0_pairList) == 0x20, "Struct_140eab2f0_pairList layout");
 }
@@ -123,17 +123,17 @@ unsigned int GFxGlyphFitter::MoveTo(short lo /* src: GUESS (low) */, short hi /*
     Struct_140eab2f0_pairList* points = (Struct_140eab2f0_pairList*)&this->Vertices;  // src: GUESS (medium)
     Span_140eab2f0 span;
     span.count = 1;
-    span.start = (unsigned int)points->unk00;
+    span.start = (unsigned int)points->count;
     Point_140eab2f0 point = {lo, hi};
     unsigned long long spanPage = spans->unk00 >> 4;  // src: GUESS (medium)
     if (spanPage >= spans->unk08)
         GArrayPagedBase_allocatePage_ab3a0(spans, spanPage);
     ((Span_140eab2f0**)spans->unk18)[spanPage][spans->unk00 & 0xF] = span;
     ++spans->unk00;
-    unsigned long long pointPage = points->unk00 >> 6;  // src: GUESS (medium)
-    if (pointPage >= points->unk08)
+    unsigned long long pointPage = points->count >> 6;  // src: GUESS (medium)
+    if (pointPage >= points->pageCount)
         GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage((char*)&this->Vertices, pointPage);
-    ((Point_140eab2f0**)points->unk18)[pointPage][points->unk00 & 0x3F] = point;
-    ++points->unk00;
+    ((Point_140eab2f0**)points->pages)[pointPage][points->count & 0x3F] = point;
+    ++points->count;
     return *(unsigned int*)&point;  // src: GUESS (low)
 }

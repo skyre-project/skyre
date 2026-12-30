@@ -48,9 +48,9 @@ namespace {
 // Struct_140d24550_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d24550_a1 {
     unsigned char _pad_0[0x180];
-    long long unk180;  // 180
+    long long unknownString;  // 180  src: GUESS (low)
     unsigned char _pad_188[0xF0];
-    unsigned char unk278[0x8];  // 278  src: SHAPE (embedded object: address only)
+    unsigned char prototypeName[0x8];  // 278  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d24550_a1) == 0x280, "Struct_140d24550_a1 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140d24550_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d24550_v {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d24550_v) == 0x14, "Struct_140d24550_v layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_140d24550_curTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d24550_curTable {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char firstValue[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d24550_curTable) == 0x28, "Struct_140d24550_curTable layout");
 }
@@ -79,8 +79,8 @@ namespace {
 // Struct_140d24550_t2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d24550_t2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    long long unk10;                    // 10
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
+    long long entries;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d24550_t2) == 0x18, "Struct_140d24550_t2 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140d24550_entryBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d24550_entryBase {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long memberName;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d24550_entryBase) == 0x20, "Struct_140d24550_entryBase layout");
 }
@@ -99,7 +99,7 @@ namespace {
 struct Struct_140d24550_table {
     unsigned char _pad_0[0x8];
     unsigned long long capacity;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d24550_table) == 0x18, "Struct_140d24550_table layout");
 }
@@ -149,9 +149,9 @@ __forceinline void ReleaseRefPair(RefPair& r) {
 extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medium) */, GASEnvironment* outRef /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, char* iface /* src: GUESS (medium) */) {
     int flags = 0;
     if (!iface) {
-        Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)global)->unk180;
+        Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)global)->unknownString;
         outRef->__vftable = v;
-        ++v->unk10;
+        ++v->refCount;
         return (long long*)outRef;
     }
 
@@ -170,7 +170,7 @@ extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medi
     if (table) {
         uint64_t cap = table->capacity;
         idx = 0;
-        long long* p = (long long*)&table->unk10;
+        long long* p = (long long*)&table->entries;
         do {
             if (*p != -2LL)
                 break;
@@ -187,14 +187,14 @@ extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medi
 
     while (true) {
         Struct_140d24550_curTable* curTable;
-        if (!tablePtr || (curTable = (Struct_140d24550_curTable*)*tablePtr) == 0 || idx > curTable->unk08) {
-            Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)global)->unk180;
+        if (!tablePtr || (curTable = (Struct_140d24550_curTable*)*tablePtr) == 0 || idx > curTable->sizeMask) {
+            Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)global)->unknownString;
             outRef->__vftable = v;
-            ++v->unk10;
+            ++v->refCount;
             return (long long*)outRef;
         }
 
-        char* entryVal = (char*)&((Struct_140d24550_unk20_el*)(&curTable->unk20))[idx];
+        char* entryVal = (char*)&((Struct_140d24550_unk20_el*)(&curTable->firstValue))[idx];
         Struct_140d24550_entryBase* entryBase = (Struct_140d24550_entryBase*)((Struct_140d24550_curTable_el*)curTable)[idx].unk00;
         char* targetSub = (char*)(target + 0x20);
         int kind = (*(int (**)(char*))(*(char**)targetSub + 0x10))(targetSub);
@@ -214,16 +214,16 @@ extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medi
                 ReleaseRefPair(ref);
             }
             if (matched) {
-                Struct_140d24550_v* v = (Struct_140d24550_v*)entryBase->unk18;
+                Struct_140d24550_v* v = (Struct_140d24550_v*)entryBase->memberName;
                 outRef->__vftable = v;
-                ++v->unk10;
+                ++v->refCount;
                 return (long long*)outRef;
             }
         } else {
             if (vt == 6 && GASValue_ToObject(entryVal, (long long*)environment) == target) {
-                Struct_140d24550_v* v = (Struct_140d24550_v*)entryBase->unk18;
+                Struct_140d24550_v* v = (Struct_140d24550_v*)entryBase->memberName;
                 outRef->__vftable = v;
-                ++v->unk10;
+                ++v->refCount;
                 return (long long*)outRef;
             }
             unsigned char vt2 = *(unsigned char*)entryVal;
@@ -232,9 +232,9 @@ extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medi
                 char* obj = ref.p0 + 0x20;
                 val[0] = 0;
                 if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)obj + 0x58))(
-                        obj, (char*)&(void*)environment->StringContext_pContext, (char*)((Struct_140d24550_a1*)global)->unk278, val) &&
+                        obj, (char*)&(void*)environment->StringContext_pContext, (char*)((Struct_140d24550_a1*)global)->prototypeName, val) &&
                     val[0] == 6 && GASValue_ToObject(val, (long long*)environment) == target) {
-                    GASString_plus_08f80(&entryBase->unk18, (long long*)outRef, ".prototype");
+                    GASString_plus_08f80(&entryBase->memberName, (long long*)outRef, ".prototype");
                     GASValue_dtor(val);
                     ReleaseRefPair(ref);
                     return (long long*)outRef;
@@ -245,9 +245,9 @@ extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medi
         }
 
         Struct_140d24550_t2* t2 = (Struct_140d24550_t2*)*tablePtr;
-        uint64_t cap2 = t2->unk08;
+        uint64_t cap2 = t2->sizeMask;
         if (idx <= (long long)cap2 && (uint64_t)++idx <= cap2) {
-            long long* p = (long long*)&((Struct_140d24550_unk10_el*)(&t2->unk10))[idx];
+            long long* p = (long long*)&((Struct_140d24550_unk10_el*)(&t2->entries))[idx];
             do {
                 if (*p != -2LL)
                     break;

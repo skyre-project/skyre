@@ -16,7 +16,7 @@ namespace {
 // Struct_1411f1c00_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1c00_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1c00_candidate) == 0x18, "Struct_1411f1c00_candidate layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1411f1c00_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1c00_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1c00_it) == 0x18, "Struct_1411f1c00_it layout");
 }
@@ -50,10 +50,10 @@ struct Opaque_1411f1c00_map;
 namespace {
 // Struct_1411f1c00_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1c00_bucket {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int index;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_1411f1c00_bucket* unk10;  // 10
+    Struct_1411f1c00_bucket* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1c00_bucket) == 0x18, "Struct_1411f1c00_bucket layout");
 }
@@ -61,8 +61,8 @@ static_assert(sizeof(Struct_1411f1c00_bucket) == 0x18, "Struct_1411f1c00_bucket 
 namespace {
 // Struct_1411f1c00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1c00_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int index;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     Struct_1411f1c00_node* next;  // 10  src: GUESS (medium)
 };
@@ -101,11 +101,11 @@ retry:
     }
     mask = (int)self->capacity - 1;
     bucket = (Struct_1411f1c00_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)mask)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_1411f1c00_node*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)((int)self->capacity - 1))];
         do {
-            if (node->unk00 == *key) {
-                node->unk08 = *value;
+            if (node->key == *key) {
+                node->index = *value;
                 return 1;
             }
             node = node->next;
@@ -121,35 +121,35 @@ retry:
             freeIndex = (unsigned)mask & (freeIndex - 1);
             self->good = freeIndex;
             candidate = (Struct_1411f1c00_candidate*)&((Struct_Holder_cap_el*)buckets)[freeIndex];
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1411f1c00_candidate*)freeSlot;
             freeSlot = (Struct_1411f1c00_bucket*)candidate;
         } while (!candidate);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(hashWords, bucket->unk00);
+        BSCRC32_CRC_8Bytes(hashWords, bucket->key);
         prev = (Struct_1411f1c00_prev*)&((Struct_Holder_cap_el*)buckets)[(hashWords[0] & (unsigned)((int)self->capacity - 1))];
         if ((char*)bucket == (char*)prev) {
-            tmpNext = (unsigned long long)bucket->unk10;
-            freeSlot->unk00 = *key;
-            freeSlot->unk08 = *value;
-            *(unsigned long long*)&freeSlot->unk10 = tmpNext;
-            bucket->unk10 = freeSlot;
+            tmpNext = (unsigned long long)bucket->next;
+            freeSlot->key = *key;
+            freeSlot->index = *value;
+            *(unsigned long long*)&freeSlot->next = tmpNext;
+            bucket->next = freeSlot;
         } else {
-            for (it = (Struct_1411f1c00_it*)prev->freeSlot; (char*)it != (char*)bucket; it = (Struct_1411f1c00_it*)it->unk10)
+            for (it = (Struct_1411f1c00_it*)prev->freeSlot; (char*)it != (char*)bucket; it = (Struct_1411f1c00_it*)it->next)
                 prev = (Struct_1411f1c00_prev*)it;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
-            freeSlot->unk10 = bucket->unk10;
+            freeSlot->next = bucket->next;
             prev->freeSlot = (char*)freeSlot;
             oldHead = (char*)self->sentinel;
-            bucket->unk00 = *key;
-            bucket->unk08 = *value;
-            *(char**)&bucket->unk10 = oldHead;
+            bucket->key = *key;
+            bucket->index = *value;
+            *(char**)&bucket->next = oldHead;
         }
     } else {
         head = (char*)self->sentinel;
-        bucket->unk00 = *key;
-        bucket->unk08 = *value;
-        *(char**)&bucket->unk10 = head;
+        bucket->key = *key;
+        bucket->index = *value;
+        *(char**)&bucket->next = head;
         --*(int*)&self->free;
     }
     return 1;

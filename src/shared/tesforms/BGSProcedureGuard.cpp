@@ -46,7 +46,7 @@ namespace {
 // Struct_140473620_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140473620_q {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float radius;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140473620_q) == 0x14, "Struct_140473620_q layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140473620_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140473620_r {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* target;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140473620_r) == 0x18, "Struct_140473620_r layout");
 }
@@ -91,8 +91,8 @@ namespace {
 // Struct_140473620_actorData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140473620_actorData {
     void* params;                       // 00  // src: FO4_PDB (confidence: high) (BGSProcessContext::rParams)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* owner;                        // 08  src: GUESS (low)
+    void* package;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140473620_actorData) == 0x18, "Struct_140473620_actorData layout");
 }
@@ -313,9 +313,9 @@ void BGSProcedureGuard::ProcessTargetMovement(char*** context /* src: GUESS (med
     AIProcess* const process = guard->currentProcess;
     if (!process || guard->GetProcessLevel() || !post->IsInSameSpaceAs(guard)) return;
 
-    const auto parameter = [&](unsigned index) { return BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, index, (long long)procedure->unk10); };
+    const auto parameter = [&](unsigned index) { return BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, index, (long long)procedure->package); };
     const Struct_140473620_r* const targetParameter = (Struct_140473620_r*)parameter(1);
-    state->unk10 = targetParameter ? targetParameter->unk10 : nullptr;
+    state->unk10 = targetParameter ? targetParameter->target : nullptr;
     if (state->unk10 && !Exists((char*)state->unk10, guard)) state->unk10 = nullptr;
 
     unsigned guardedHandle;
@@ -326,11 +326,11 @@ void BGSProcedureGuard::ProcessTargetMovement(char*** context /* src: GUESS (med
 
     const float postRadius = ((float (*)(IAIWorldLocation*))(*(const IAIWorldLocation_vtbl**)post)->GetRadius)(post);
     const Struct_140473620_q* const warnParameter = (Struct_140473620_q*)parameter(2);
-    const float warnRadius = warnParameter ? warnParameter->unk10 : postRadius;
+    const float warnRadius = warnParameter ? warnParameter->radius : postRadius;
     const Struct_140473620_q* const attackParameter = (Struct_140473620_q*)parameter(3);
-    const float attackRadius = attackParameter ? attackParameter->unk10 : 0.0f;
+    const float attackRadius = attackParameter ? attackParameter->radius : 0.0f;
     IntruderSearch search;
-    GuardUtils_FindActorToWarn_ctor((long long*)&search, guard, (long long)procedure->unk08, (long long)guarded.object, (long long)state->unk10,
+    GuardUtils_FindActorToWarn_ctor((long long*)&search, guard, (long long)procedure->owner, (long long)guarded.object, (long long)state->unk10,
                                     Larger(Larger(warnRadius, postRadius), attackRadius), (float*)state->unk08->GetLocationCoord(), 0);
     if (process->high) LookAtKnownActors(&search, process);
     if (!AIProcess_GetMiddleHigh_HostileGuard((char*)process) && GuardUtils_FindActorToWarn_CheckSuspicions(&search, (char*)g_pPlayer))

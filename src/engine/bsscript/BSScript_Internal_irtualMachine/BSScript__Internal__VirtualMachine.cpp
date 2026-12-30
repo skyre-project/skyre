@@ -66,7 +66,7 @@ struct Struct_1414b4460_inRef {
 namespace {
 // Struct_1414b4e00_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414b4e00_self {
-    unsigned char unk00[0x10];  // 00
+    unsigned char virtualMachine[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -99,7 +99,7 @@ namespace {
 // Struct_1414b4e00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b4e00_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b4e00_base) == 0x76C, "Struct_1414b4e00_base layout");
 }
@@ -352,7 +352,7 @@ namespace {
 struct Struct_1414b4e00_cur {
     long _refCount;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int typeName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b4e00_cur) == 0xC, "Struct_1414b4e00_cur layout");
 }
@@ -360,9 +360,9 @@ static_assert(sizeof(Struct_1414b4e00_cur) == 0xC, "Struct_1414b4e00_cur layout"
 namespace {
 // Struct_1414b4e00_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b4e00_head {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b4e00_head) == 0x18, "Struct_1414b4e00_head layout");
 }
@@ -3655,7 +3655,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* k
     BSScript__Internal__VirtualMachine* whole = (BSScript__Internal__VirtualMachine*)((char*)this - 0x10);  // `this` is the BSScript::IVMObjectBindInterface part
     char* self /* src: GUESS (high) */ = (char*)this;
     Struct_1414b4e00_base* base = (Struct_1414b4e00_base*)((char**)__readgsqword(0x58))[g_tls_index];
-    int* tlsDepth = &base->unk768;  // src: GUESS (medium)
+    int* tlsDepth = &base->allocTag;  // src: GUESS (medium)
     int saved = *tlsDepth;
     TlsRestore g = {tlsDepth, saved};
     *tlsDepth = 0x18;
@@ -3665,23 +3665,23 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* k
         result = true;
     } else {
         volatile Struct_1414b4e00_head* head = nullptr;  // src: GUESS (medium)
-        char found = ((BSScript__IVirtualMachine*)&((Struct_1414b4e00_self*)self)[-1].unk00[0])->GetScriptObjectType1(key, &head);  // src: GUESS (low)
-        volatile Struct_1414b4e00_cur* cur = (Struct_1414b4e00_cur*)&head->unk00;  // src: GUESS (medium)
+        char found = ((BSScript__IVirtualMachine*)&((Struct_1414b4e00_self*)self)[-1].virtualMachine[0])->GetScriptObjectType1(key, &head);  // src: GUESS (low)
+        volatile Struct_1414b4e00_cur* cur = (Struct_1414b4e00_cur*)&head->refCount;  // src: GUESS (medium)
         if (found && head) {
             char handled = 0;  // src: GUESS (low)
             do {
                 if (handled)
                     break;
                 unsigned id = 0;  // src: GUESS (low)
-                if (((BSScript__IVirtualMachine*)&((Struct_1414b4e00_self*)self)[-1].unk00[0])->GetTypeIDForScriptObject((void*)(&cur->unk08), &id)) {
+                if (((BSScript__IVirtualMachine*)&((Struct_1414b4e00_self*)self)[-1].virtualMachine[0])->GetTypeIDForScriptObject((void*)(&cur->typeName), &id)) {
                     handled = 1;
                     obj = ((char*)whole->handlePolicy);
                     result = ((unsigned char (*)(char*, unsigned int, char*))(*(const BSScript__IObjectHandlePolicy_vtbl**)obj)->HandleIsType)(obj, id, target);
                 }
-                cur = (Struct_1414b4e00_cur*)&head->unk00;
-                volatile long* next = *(volatile long**)&head->unk10;  // next link at +0x10 (retail mov rcx,[rbx+0x10])  // src: GUESS (medium)
-                if (next != &head->unk00) {
-                    volatile long* prev = &head->unk00;  // src: GUESS (medium)
+                cur = (Struct_1414b4e00_cur*)&head->refCount;
+                volatile long* next = *(volatile long**)&head->next;  // next link at +0x10 (retail mov rcx,[rbx+0x10])  // src: GUESS (medium)
+                if (next != &head->refCount) {
+                    volatile long* prev = &head->refCount;  // src: GUESS (medium)
                     cur = (Struct_1414b4e00_cur*)next;
                     if (next)
                         _InterlockedIncrement(next);
@@ -3691,7 +3691,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* k
                             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)prev);
                             ((void (*)(void*, unsigned))operator_delete_sized)((void*)prev, 0x38);
                         }
-                        cur = (Struct_1414b4e00_cur*)&head->unk00;
+                        cur = (Struct_1414b4e00_cur*)&head->refCount;
                     }
                 }
             } while (cur);

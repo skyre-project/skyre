@@ -21,7 +21,7 @@ namespace {
 // Struct_140db7eb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db7eb0_a2 {
     unsigned char _pad_0[0x280];
-    long long unk280;  // 280
+    long long protoName;  // 280  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db7eb0_a2) == 0x288, "Struct_140db7eb0_a2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140db7eb0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db7eb0_v13 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db7eb0_v13) == 0x28, "Struct_140db7eb0_v13 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140db7eb0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db7eb0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db7eb0_v8) == 0x14, "Struct_140db7eb0_v8 layout");
 }
@@ -144,12 +144,12 @@ extern "C" GASFunctionRef* sub_140db7eb0(GASFunctionRef* functionRef, Struct_140
         if (mathObject->pProto == 0) {
             unsigned char mode = 3;
             propertyBuffer.type = 0xA;
-            GASObject_SetMemberRaw((long long*)&mathObject->objectInterfaceVtable, (long long*)&stringContext, &object->unk280, (char*)&propertyBuffer,
+            GASObject_SetMemberRaw((long long*)&mathObject->objectInterfaceVtable, (long long*)&stringContext, &object->protoName, (char*)&propertyBuffer,
                                    &mode);
             GASValue_dtor((char*)&propertyBuffer);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
         release(mathObject->pProto);
         mathObject->pProto = (unsigned long long)prototype;
         mathObject->unk80 = 0;
@@ -180,9 +180,9 @@ extern "C" GASFunctionRef* sub_140db7eb0(GASFunctionRef* functionRef, Struct_140
 
     Struct_140db7eb0_v13* objectProto = (Struct_140db7eb0_v13*)((long long*)object)[0xAA];
     unsigned char mode2 = 0;
-    Struct_140db7eb0_vt* vt = (Struct_140db7eb0_vt*)objectProto->unk20;
+    Struct_140db7eb0_vt* vt = (Struct_140db7eb0_vt*)objectProto->objectInterface;
     unsigned char* var = GASValue_ctor_0baa0((unsigned char*)&propertyBuffer, functionRef);
-    (*(IfaceFn*)vt->unk50)(&objectProto->unk20, &stringContext, (long long*)object + 0x1B, var, &mode2);
+    (*(IfaceFn*)vt->unk50)(&objectProto->objectInterface, &stringContext, (long long*)object + 0x1B, var, &mode2);
     GASValue_dtor((char*)&propertyBuffer);
     release((long long)mathObject);
     return functionRef;

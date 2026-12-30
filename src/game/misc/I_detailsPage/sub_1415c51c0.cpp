@@ -12,10 +12,10 @@ struct Struct_1415c51c0_newSlotObj {
     unsigned int unk68;                 // 68
     unsigned int unk6C;                 // 6C
     float scale;                        // 70  src: GUESS (low)
-    unsigned int unk74;                 // 74
+    unsigned int isAnimating;                 // 74  src: GUESS (medium)
     unsigned int unk78;                 // 78
-    unsigned char unk7C[0x8];           // 7C
-    unsigned char unk84;                // 84
+    unsigned char elapsedTime[0x8];           // 7C  src: GUESS (low)
+    unsigned char isFocused;                // 84  src: GUESS (medium)
     unsigned char _pad_85[0x3];
 };
 static_assert(sizeof(Struct_1415c51c0_newSlotObj) == 0x88, "Struct_1415c51c0_newSlotObj layout");
@@ -28,10 +28,10 @@ struct Struct_1415c51c0_oldSlotObj {
     unsigned int unk68;                 // 68
     unsigned char unk6C[0x4];           // 6C
     float scale;                        // 70  src: GUESS (low)
-    unsigned int unk74;                 // 74
+    unsigned int isAnimating;                 // 74  src: GUESS (medium)
     unsigned int unk78;                 // 78
-    unsigned char unk7C[0x8];           // 7C
-    unsigned char unk84;                // 84
+    unsigned char elapsedTime[0x8];           // 7C  src: GUESS (low)
+    unsigned char isFocused;                // 84  src: GUESS (medium)
     unsigned char _pad_85[0x3];
 };
 static_assert(sizeof(Struct_1415c51c0_oldSlotObj) == 0x88, "Struct_1415c51c0_oldSlotObj layout");
@@ -70,25 +70,25 @@ extern "C" char sub_1415c51c0(DetailsPageSlot* self /* src: GUESS (medium) */, u
     if (newSlot != slotIndex && self->flags > 0) {
         Struct_1415c51c0_oldSlotObj* oldSlotObj = (Struct_1415c51c0_oldSlotObj*)((char**)self->owner)[(unsigned long long)slotIndex];  // src: GUESS (medium)
         float oldScale = oldSlotObj->scale;  // src: GUESS (medium)
-        oldSlotObj->unk84 = 0;
+        oldSlotObj->isFocused = 0;
         if (oldScale != 0.0f) {
             oldSlotObj->unk68 = 0x3E800000;
             *(unsigned long long*)&oldSlotObj->unk6C = 0x3E800000;
-            oldSlotObj->unk74 = 1;
-            (*(unsigned long long*)&oldSlotObj->unk7C) = 0;
+            oldSlotObj->isAnimating = 1;
+            (*(unsigned long long*)&oldSlotObj->elapsedTime) = 0;
             oldSlotObj->unk78 = 0x3E19999A;
         }
         char* slotArr = (char*)self->owner;  // src: GUESS (medium)
         self->slotIndex = newSlot;
         Struct_1415c51c0_newSlotObj* newSlotObj = (Struct_1415c51c0_newSlotObj*)*(char**)(slotArr + 8 * (unsigned long long)newSlot);  // src: GUESS (medium)
         float newScale = newSlotObj->scale;  // src: GUESS (medium)
-        newSlotObj->unk84 = 1;
+        newSlotObj->isFocused = 1;
         if (newScale != 1.0f) {
             newSlotObj->unk68 = 0x3E800000;
             newSlotObj->unk6C = 0x3E800000;
             newSlotObj->scale = 1.0f;
-            newSlotObj->unk74 = 1;
-            (*(unsigned long long*)&newSlotObj->unk7C) = 0;
+            newSlotObj->isAnimating = 1;
+            (*(unsigned long long*)&newSlotObj->elapsedTime) = 0;
             newSlotObj->unk78 = 0x3E19999A;
         }
         SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", nullptr, 0);

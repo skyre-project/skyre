@@ -13,7 +13,7 @@ namespace {
 // Struct_1406649c0_poolC_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406649c0_poolC_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char queues[0x8];  // 128  src: GUESS (medium)
 };
 }
 
@@ -28,23 +28,23 @@ struct Struct_PopLocked_node {
 namespace {
 // Struct_1406649c0_poolA_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406649c0_poolA_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char queueSlot[0x8];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1406649c0_poolB_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406649c0_poolB_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char queueSlot[0x8];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1406649c0_poolC_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1406649c0_poolC_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char lock[0x8];           // 00  src: GUESS (medium)
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -56,7 +56,7 @@ namespace {
 // Struct_1406649c0_poolC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406649c0_poolC {
     unsigned char _pad_0[0x428];
-    unsigned char unk428[0x8];  // 428  src: SHAPE (embedded object: address only)
+    unsigned char bucketIndex[0x8];  // 428  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406649c0_poolC) == 0x430, "Struct_1406649c0_poolC layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1406649c0_poolA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406649c0_poolA {
     unsigned char _pad_0[0x158];
-    unsigned int unk158;  // 158
+    unsigned int queueIndex;  // 158  src: GUESS (medium)
     unsigned char _pad_15C[0x4];
 };
 static_assert(sizeof(Struct_1406649c0_poolA) == 0x160, "Struct_1406649c0_poolA layout");
@@ -190,11 +190,11 @@ char MemoryLevelManager::FreeReleasedObjects() {
     Struct_1406649c0_poolA* poolA = (Struct_1406649c0_poolA*)(BSResource_EntryDB_LipSynchAnim_pInstance + 0xd0);  // src: GUESS (medium) pool A base
     s64 passes = 2;  // src: GUESS (medium) inner loop counter
     do {
-        _m_prefetchw(&poolA->unk158);
+        _m_prefetchw(&poolA->queueIndex);
         unsigned long long slotIndex;  // src: GUESS (medium) claimed slot index
         for (;;) {
-            slotIndex = *(volatile unsigned int*)&poolA->unk158;
-            if (_InterlockedCompareExchange((volatile long*)&poolA->unk158, (slotIndex - 1) & 1, slotIndex) == (long)slotIndex) break;
+            slotIndex = *(volatile unsigned int*)&poolA->queueIndex;
+            if (_InterlockedCompareExchange((volatile long*)&poolA->queueIndex, (slotIndex - 1) & 1, slotIndex) == (long)slotIndex) break;
         }
         long long entry = 0;  // src: GUESS (low) popped entry
         long long queue = (unsigned long long)&((Struct_1406649c0_poolA_el*)poolA)[(slotIndex + 2 * slotIndex + 0x25)];  // src: GUESS (low) queue record
@@ -208,11 +208,11 @@ char MemoryLevelManager::FreeReleasedObjects() {
     s64 poolBPasses = 2;  // src: GUESS (medium) pool B pass count
     Struct_1406649c0_poolA* poolB = (Struct_1406649c0_poolA*)(BSResource_EntryDB_BSModelDB_D_pInstance + 0xd0);  // src: GUESS (medium) pool B base
     do {
-        _m_prefetchw(&poolB->unk158);
+        _m_prefetchw(&poolB->queueIndex);
         unsigned long long slotIndexB;  // src: GUESS (medium) claimed slot index
         for (;;) {
-            slotIndexB = *(volatile unsigned int*)&poolB->unk158;
-            if (_InterlockedCompareExchange((volatile long*)&poolB->unk158, (slotIndexB - 1) & 1, slotIndexB) == (long)slotIndexB) break;
+            slotIndexB = *(volatile unsigned int*)&poolB->queueIndex;
+            if (_InterlockedCompareExchange((volatile long*)&poolB->queueIndex, (slotIndexB - 1) & 1, slotIndexB) == (long)slotIndexB) break;
         }
         long long entryB = 0;  // src: GUESS (low) popped entry
         long long queueB = (unsigned long long)&((Struct_1406649c0_poolB_el*)poolB)[(slotIndexB + 2 * slotIndexB + 0x25)];  // src: GUESS (low) queue record
@@ -226,17 +226,17 @@ char MemoryLevelManager::FreeReleasedObjects() {
     Struct_1406649c0_poolC* poolC = (Struct_1406649c0_poolC*)(g_BSTSingletonSDMBase_QInstancePtr_pinstanceS + 0xd0);  // src: GUESS (medium) pool C base
     char result;
     do {
-        _m_prefetchw(&poolC->unk428);
+        _m_prefetchw(&poolC->bucketIndex);
         unsigned long long bucket;  // src: GUESS (medium) claimed bucket index
         for (;;) {
-            bucket = *(volatile unsigned int*)&poolC->unk428;
-            if (_InterlockedCompareExchange((volatile long*)&poolC->unk428, (bucket + 1) & 0x1f, bucket) == (long)bucket) break;
+            bucket = *(volatile unsigned int*)&poolC->bucketIndex;
+            if (_InterlockedCompareExchange((volatile long*)&poolC->bucketIndex, (bucket + 1) & 0x1f, bucket) == (long)bucket) break;
         }
         long long entryC = 0;  // src: GUESS (low) popped entry
-        Opaque_1406649c0_headC* headC = (Opaque_1406649c0_headC*)&((Struct_1406649c0_poolC_el*)((Struct_1406649c0_poolC_h*)poolC)->unk128)[bucket].unk08[0];  // src: GUESS (low) bucket head slot
-        Opaque_1406649c0_lockp* lockp = (Opaque_1406649c0_lockp*)&((Struct_1406649c0_poolC_el*)((Struct_1406649c0_poolC_h*)poolC)->unk128)[bucket];
+        Opaque_1406649c0_headC* headC = (Opaque_1406649c0_headC*)&((Struct_1406649c0_poolC_el*)((Struct_1406649c0_poolC_h*)poolC)->queues)[bucket].head[0];  // src: GUESS (low) bucket head slot
+        Opaque_1406649c0_lockp* lockp = (Opaque_1406649c0_lockp*)&((Struct_1406649c0_poolC_el*)((Struct_1406649c0_poolC_h*)poolC)->queues)[bucket];
         for (;;) {
-            result = PopLocked((volatile long*)lockp, (long long*)headC, (long long*)&((Struct_1406649c0_poolC_el*)((Struct_1406649c0_poolC_h*)poolC)->unk128)[bucket].unk10[0], &entryC);
+            result = PopLocked((volatile long*)lockp, (long long*)headC, (long long*)&((Struct_1406649c0_poolC_el*)((Struct_1406649c0_poolC_h*)poolC)->queues)[bucket].tail[0], &entryC);
             if (!result) break;
             BSResource_EntryDB_RemoveEntry_64eb0((long long)poolC, entryC, bucket);
         }

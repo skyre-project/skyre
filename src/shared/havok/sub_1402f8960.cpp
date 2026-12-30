@@ -53,8 +53,8 @@ namespace {
 // Struct_1402f8960_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f8960_owner {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    float unk50;                        // 50
+    unsigned char rotation[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float translation;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f8960_owner) == 0x54, "Struct_1402f8960_owner layout");
 }
@@ -62,13 +62,13 @@ static_assert(sizeof(Struct_1402f8960_owner) == 0x54, "Struct_1402f8960_owner la
 namespace {
 // Struct_1402f8960_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f8960_query {
-    void* unk00;                        // 00
+    void* ray;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* hitBody;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x1C];          // 20
-    float unk3C;                        // 3C
+    unsigned char hitResult[0x1C];          // 20  src: GUESS (medium)
+    float hitFraction;                        // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f8960_query) == 0x40, "Struct_1402f8960_query layout");
 }
@@ -138,8 +138,8 @@ extern "C" unsigned long long sub_1402f8960(Struct_1402f8960_query* query /* src
             if (ChainHas((char*)owner, bhkRigidBodyT_ms_RTTI)) {
                 __m128 world[4] = {xf[0], xf[1], xf[2], xf[3]};  // rsp+0x80
                 __m128 local[4];  // rsp+0xc0
-                hkRotation_set(local, ((Struct_1402f8960_owner*)owner)->unk40);
-                local[3] = _mm_loadu_ps(&((Struct_1402f8960_owner*)owner)->unk50);
+                hkRotation_set(local, ((Struct_1402f8960_owner*)owner)->rotation);
+                local[3] = _mm_loadu_ps(&((Struct_1402f8960_owner*)owner)->translation);
                 hkTransform_setMul(xf, world, local);
             }
         }
@@ -148,10 +148,10 @@ extern "C" unsigned long long sub_1402f8960(Struct_1402f8960_query* query /* src
     }
 
     __m128 out[2];  // rsp+0x60
-    if (sub_141088ce0(table, query->unk00, xf, out)) {
-        if (!query->unk10 || !(((float*)out)[7] >= query->unk3C)) {
-            query->unk10 = owner;
-            memcpy(&query->unk20, out, 0x20);
+    if (sub_141088ce0(table, query->ray, xf, out)) {
+        if (!query->hitBody || !(((float*)out)[7] >= query->hitFraction)) {
+            query->hitBody = owner;
+            memcpy(&query->hitResult, out, 0x20);
         }
     }
     return 0;

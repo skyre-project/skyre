@@ -32,11 +32,11 @@ struct Struct_140f0a0c0_xformResult {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
     unsigned char _pad_14[0xC];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int rotZz;                 // 20  src: GUESS (medium)
+    unsigned int translateX;                 // 24  src: GUESS (low)
+    unsigned int translateY;                 // 28  src: GUESS (low)
+    unsigned int translateZ;                 // 2C  src: GUESS (low)
+    unsigned int scale;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0a0c0_xformResult) == 0x34, "Struct_140f0a0c0_xformResult layout");
 }
@@ -65,11 +65,11 @@ struct Struct_140f09fe0_record {
     long long unk08;                    // 08
     long long unk10;                    // 10
     long long unk18;                    // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int rotZz;                 // 20  src: GUESS (medium)
+    unsigned int translateX;                 // 24  src: GUESS (low)
+    unsigned int translateY;                 // 28  src: GUESS (low)
+    unsigned int translateZ;                 // 2C  src: GUESS (low)
+    unsigned int scale;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140f09fe0_record) == 0x38, "Struct_140f09fe0_record layout");
@@ -256,11 +256,11 @@ float NiSkinInstance::GetBoneWorldTransform(Struct_140f0a0c0* outTransform /* sr
     outTransform->unk08 = record->unk08;
     outTransform->unk10 = record->unk10;
     outTransform->unk18 = record->unk18;
-    outTransform->unk20 = record->unk20;
-    outTransform->unk24 = record->unk24;
-    outTransform->unk28 = record->unk28;
-    outTransform->unk2C = record->unk2C;
-    unsigned r = record->unk30;  // scale word, copied as raw bits (src: GUESS (low))
+    outTransform->unk20 = record->rotZz;
+    outTransform->unk24 = record->translateX;
+    outTransform->unk28 = record->translateY;
+    outTransform->unk2C = record->translateZ;
+    unsigned r = record->scale;  // scale word, copied as raw bits (src: GUESS (low))
     outTransform->unk30 = r;
     return *(float*)&r;
 }
@@ -280,11 +280,11 @@ unsigned int NiSkinInstance::GetBoneToRPHelper(NiNode* chainNode /* src: GUESS (
     Struct_140f0a0c0_xformResult* xformResult = (Struct_140f0a0c0_xformResult*)NiTransform_times((float*)outRecord, (float*)tmpTransform, (float*)&chainNode->local);  // src: GUESS (medium) transform result pointer
     _mm_storeu_ps((float*)outRecord, _mm_loadu_ps((float*)xformResult));
     _mm_storeu_ps((float*)&outRecord->unk10, _mm_loadu_ps(&xformResult->unk10));
-    outRecord->unk20 = xformResult->unk20;
-    outRecord->unk24 = xformResult->unk24;
-    outRecord->unk28 = xformResult->unk28;
-    outRecord->unk2C = xformResult->unk2C;
-    unsigned int value = xformResult->unk30;  // src: GUESS (low) trailing dword of the record
+    outRecord->unk20 = xformResult->rotZz;
+    outRecord->unk24 = xformResult->translateX;
+    outRecord->unk28 = xformResult->translateY;
+    outRecord->unk2C = xformResult->translateZ;
+    unsigned int value = xformResult->scale;  // src: GUESS (low) trailing dword of the record
     outRecord->unk30 = value;
     return value;  // src: GUESS (low)
 }

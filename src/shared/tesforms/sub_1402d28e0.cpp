@@ -11,7 +11,7 @@ namespace {
 // Struct_1402d28e0_CheckBit13_filter: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402d28e0_CheckBit13_filter {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d28e0_CheckBit13_filter) == 0x14, "Struct_1402d28e0_CheckBit13_filter layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1402d28e0_filter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d28e0_filter {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0x27];
     void* cellCoords;  // 68  src: GUESS (low)
 };
@@ -46,7 +46,7 @@ struct Opaque_1402d28e0_t;
 namespace {
 // Struct_1402d28e0_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d28e0_refSlot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d28e0_refSlot) == 0x8, "Struct_1402d28e0_refSlot layout");
 }
@@ -62,14 +62,14 @@ static_assert(sizeof(Struct_1402d28e0_slot0) == 0x8, "Struct_1402d28e0_slot0 lay
 namespace {
 // Struct_1402d28e0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d28e0_ctx {
-    void* unk00;                        // 00
+    void* staticRef;                        // 00  src: GUESS (medium)
     void* filter;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* xMarkerRef;                        // 10  src: GUESS (medium)
+    void* headingMarkerRef;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     void* outPos;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* fallbackRef;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d28e0_ctx) == 0x40, "Struct_1402d28e0_ctx layout");
 }
@@ -100,17 +100,17 @@ struct RefGuard {
 
 __forceinline bool CheckFilter(Struct_1402d28e0_CheckFilter_ctx* ctx /* src: GUESS (medium) */, char* ref /* src: GUESS (medium) */) {
     char* filter = ctx->filter;  // src: GUESS (medium)
-    if ((((Struct_1402d28e0_filter*)filter)->unk40 & 1) != 0)
+    if ((((Struct_1402d28e0_filter*)filter)->cellFlags & 1) != 0)
         return true;
     return TESObjectCELL_IsPointInCellExterior(filter, (char*)&((TESObjectREFR*)ref)->data.location.x);
 }
 
 __forceinline bool CheckBit5(Struct_1402d28e0_CheckBit13_filter* ref /* src: GUESS (medium) */) {
-    return ((ref->unk10 >> 5) & 1) != 0;
+    return ((ref->formFlags >> 5) & 1) != 0;
 }
 
 __forceinline bool CheckBit13(Struct_1402d28e0_CheckBit13_filter* filter /* src: GUESS (medium) */) {
-    return ((filter->unk10 >> 13) & 1) != 0;
+    return ((filter->formFlags >> 13) & 1) != 0;
 }
 
 }  // namespace
@@ -119,30 +119,30 @@ __forceinline bool CheckBit13(Struct_1402d28e0_CheckBit13_filter* filter /* src:
 // `RefGuard a2` by value, MSVC x64 passed the 8-byte dtor-only struct in rdx itself (a2.p = &caller_slot)
 extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */, Struct_1402d28e0_refSlot* refSlot /* src: GUESS (medium) */) {
     RefGuard guard;  // src: GUESS (medium) -- releases the caller's reference on exit
-    guard.p = (char*)refSlot->unk00;
+    guard.p = (char*)refSlot->ref;
     char* ref = guard.p;  // src: GUESS (medium)
     if (ref && !CheckBit5((Struct_1402d28e0_CheckBit13_filter*)ref)) {
-        Struct_1402d28e0_slot0* slot0 = (Struct_1402d28e0_slot0*)ctx->unk00;  // src: GUESS (low)
+        Struct_1402d28e0_slot0* slot0 = (Struct_1402d28e0_slot0*)ctx->staticRef;  // src: GUESS (low)
         if (!slot0->ref && (void*)((TESObjectREFR*)ref)->data.objectReference == g_pTESObjectSTAT) {
             if (CheckFilter((Struct_1402d28e0_CheckFilter_ctx*)ctx, ref))
                 *(char**)&slot0->ref = ref;
         }
 
-        Struct_1402d28e0_refSlot* slot1 = (Struct_1402d28e0_refSlot*)ctx->unk10;  // src: GUESS (low)
-        if (!slot1->unk00) {
+        Struct_1402d28e0_refSlot* slot1 = (Struct_1402d28e0_refSlot*)ctx->xMarkerRef;  // src: GUESS (low)
+        if (!slot1->ref) {
             char* r = guard.p;  // src: GUESS (low)
             if ((void*)((TESObjectREFR*)r)->data.objectReference == pXMarker) {
                 if (CheckFilter((Struct_1402d28e0_CheckFilter_ctx*)ctx, r))
-                    slot1->unk00 = r;
+                    slot1->ref = r;
             }
         }
 
-        Struct_1402d28e0_refSlot* slot2 = (Struct_1402d28e0_refSlot*)ctx->unk18;  // src: GUESS (low)
-        if (!slot2->unk00) {
+        Struct_1402d28e0_refSlot* slot2 = (Struct_1402d28e0_refSlot*)ctx->headingMarkerRef;  // src: GUESS (low)
+        if (!slot2->ref) {
             char* r = guard.p;  // src: GUESS (low)
             if ((void*)((TESObjectREFR*)r)->data.objectReference == pXMarkerHeading) {
                 if (CheckFilter((Struct_1402d28e0_CheckFilter_ctx*)ctx, r))
-                    slot2->unk00 = r;
+                    slot2->ref = r;
             }
         }
 
@@ -162,7 +162,7 @@ extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */
                         float z = pos[2];  // src: GUESS (medium)
                         Struct_1402d28e0_filter* filter = (Struct_1402d28e0_filter*)ctx->filter;  // src: GUESS (medium)
                         bool match = false;  // src: GUESS (medium)
-                        if ((filter->unk40 & 1) != 0 || CheckBit13((Struct_1402d28e0_CheckBit13_filter*)filter)) {
+                        if ((filter->cellFlags & 1) != 0 || CheckBit13((Struct_1402d28e0_CheckBit13_filter*)filter)) {
                             match = true;
                         } else {
                             int* cellCoords = (int*)filter->cellCoords;  // src: GUESS (low)
@@ -196,18 +196,18 @@ extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */
         }
 
         Struct_1402d28e0_refSlot* slot3 = (Struct_1402d28e0_refSlot*)ctx->unk30;  // src: GUESS (low)
-        if (!slot3->unk00) {
+        if (!slot3->ref) {
             char* r = guard.p;  // src: GUESS (low)
             char* base = (char*)((TESObjectREFR*)r)->data.objectReference;  // src: GUESS (low)
             if (((TESForm*)base)->formType == 0x22) {
                 if (CheckFilter((Struct_1402d28e0_CheckFilter_ctx*)ctx, r))
-                    slot3->unk00 = r;
+                    slot3->ref = r;
             }
         }
 
         Struct_1402d28e0_filter* filter = (Struct_1402d28e0_filter*)ctx->filter;  // src: GUESS (medium)
-        if ((filter->unk40 & 1) != 0 || TESObjectCELL_IsPointInCellExterior(filter, guard.p + 0x54)) {
-            *(char**)ctx->unk38 = guard.p;
+        if ((filter->cellFlags & 1) != 0 || TESObjectCELL_IsPointInCellExterior(filter, guard.p + 0x54)) {
+            *(char**)ctx->fallbackRef = guard.p;
         }
     }
     return 1;

@@ -130,8 +130,8 @@ namespace {
 struct Struct_1415e8db0_container {
     void* unk00;  // 00
     unsigned char _pad_8[0x50];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long begin;                    // 58  src: GUESS (medium)
+    long long end;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8db0_container) == 0x68, "Struct_1415e8db0_container layout");
 }
@@ -545,15 +545,15 @@ long long DescriptionBox::Reset() {
     Struct_1415e8db0_container* container = (Struct_1415e8db0_container*)this->unk58;  // src: GUESS (medium)
     if (container->unk00 == UI_MarkdownText_vftable) {
         // element count = (end - begin) / 0x58
-        unsigned long long count = (container->unk60 - container->unk58) / 0x58;  // src: GUESS (medium)
+        unsigned long long count = (container->end - container->begin) / 0x58;  // src: GUESS (medium)
         if (count) {
             u64 index = 0;  // src: GUESS (medium)
             unsigned long long byteOffset = 0;  // src: GUESS (medium)
             do {
-                sub_14160e5f0((char*)container->unk58 + byteOffset, count);
+                sub_14160e5f0((char*)container->begin + byteOffset, count);
                 ++index;
                 byteOffset += 0x58;
-                count = (container->unk60 - container->unk58) / 0x58;
+                count = (container->end - container->begin) / 0x58;
             } while (index < count);
         }
     } else {

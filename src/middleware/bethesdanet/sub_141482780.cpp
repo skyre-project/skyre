@@ -7,11 +7,11 @@ namespace {
 struct Struct_141482780_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x48];
-    void* unk68;                        // 68
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    void* callback;                        // 68  src: GUESS (medium)
+    unsigned char callbackDeleter[0x18];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sharedOwner[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141482780_a1) == 0x90, "Struct_141482780_a1 layout");
 }
@@ -26,15 +26,15 @@ extern "C" char DAT_141afd3e0[];
 // Scalar deleting destructor: resets vtables, runs member cleanups, optionally frees (size 0xA0).
 extern "C" char* sub_141482780(Struct_141482780_a1* self, int flags) {
     self->unk00 = DAT_141b20bd8;
-    self->unk18 = DAT_141b20c10;
-    bnet_Subscription_Detach((char*)&self->unk18);
-    std_shared_ptr_dtor_84e80((void**)&self->unk88);
-    void (*function)(void*) = *(void (**)(void*))(&self->unk70);
+    self->observable = DAT_141b20c10;
+    bnet_Subscription_Detach((char*)&self->observable);
+    std_shared_ptr_dtor_84e80((void**)&self->sharedOwner);
+    void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->unk68);
-    self->unk68 = 0;
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk18);
+        function(self->callback);
+    self->callback = 0;
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     self->unk00 = bnet_Job_vftable;
     if ((flags & 1) != 0)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0xa0);

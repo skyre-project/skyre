@@ -158,8 +158,8 @@ namespace {
 // Struct_14045dd80_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045dd80_refPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045dd80_refPtr) == 0x30, "Struct_14045dd80_refPtr layout");
 }
@@ -174,9 +174,9 @@ struct Opaque_14045dd80_srcField2;
 namespace {
 // Struct_14045dd80_srcPair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045dd80_srcPair {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* targetSource;                        // 00  src: GUESS (low)
+    void* secondParam;                        // 08  src: GUESS (low)
+    void* thirdParam;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045dd80_srcPair) == 0x18, "Struct_14045dd80_srcPair layout");
 }
@@ -455,13 +455,13 @@ void BGSProcedureAcquire::InitSDM() {
 void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUESS (medium) */) {
     SKD_FN(14045dd80);
     Struct_14045dd80_srcPair* srcPair = (Struct_14045dd80_srcPair*)args->params;  // src: GUESS (low)
-    void* srcHandle = srcPair->unk00;  // src: GUESS (low)
+    void* srcHandle = srcPair->targetSource;  // src: GUESS (low)
     Struct_14045dd80* state = args->execState;  // src: GUESS (medium)
     Opaque_14045dd80_cachedObj* cachedObj = (Opaque_14045dd80_cachedObj*)state->unk20;  // src: GUESS (low)
     if (!cachedObj) {
         void* keyCtx[2];  // src: GUESS (medium)
         keyCtx[0] = srcHandle;
-        keyCtx[1] = srcPair->unk08;
+        keyCtx[1] = srcPair->secondParam;
         unsigned handleOut;  // src: GUESS (medium)
         unsigned* handle = PackageTarget_GetRef((char*)state->unk40, &handleOut, keyCtx);  // src: GUESS (medium)
         RefGuard_14045dd80 handleRef;  // src: GUESS (medium)
@@ -470,8 +470,8 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         if (!refPtr)
             return;
         Struct_14045dd80_srcPair* reloaded = (Struct_14045dd80_srcPair*)args->params;  // src: GUESS (low)
-        Opaque_14045dd80_srcField1* srcField1 = (Opaque_14045dd80_srcField1*)reloaded->unk08;  // src: GUESS (low)
-        Opaque_14045dd80_srcField2* srcField2 = (Opaque_14045dd80_srcField2*)reloaded->unk10;  // src: GUESS (low)
+        Opaque_14045dd80_srcField1* srcField1 = (Opaque_14045dd80_srcField1*)reloaded->secondParam;  // src: GUESS (low)
+        Opaque_14045dd80_srcField2* srcField2 = (Opaque_14045dd80_srcField2*)reloaded->thirdParam;  // src: GUESS (low)
         void* keyArgs[3];  // src: GUESS (low)
         keyArgs[0] = srcHandle;
         keyArgs[1] = srcField2;
@@ -489,8 +489,8 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         char* obj = rawResult ? (rawResult - 8) : nullptr;  // src: GUESS (low)
         unsigned flagsRaw = (*reinterpret_cast<unsigned (**)(char*)>(*reinterpret_cast<char**>(obj) + 0x50))(obj);  // src: GUESS (low)
         BGSProcedureActivateExecState_Init((char*)state->unk20, (char*)&state->unk28, reinterpret_cast<char*>(static_cast<uintptr_t>(flagsRaw)), (char*)state->unk18, keyVal, 0);
-        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>((char*)&refPtr->unk28), -1) - 1 & 0x3FF) == 0) {
-            char* rcObj = (char*)&refPtr->unk20;  // src: GUESS (medium)
+        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>((char*)&refPtr->refCount), -1) - 1 & 0x3FF) == 0) {
+            char* rcObj = (char*)&refPtr->handleRefObject;  // src: GUESS (medium)
             ((NiRefObject*)rcObj)->DeleteThis();
         }
         handleRef.p = nullptr;

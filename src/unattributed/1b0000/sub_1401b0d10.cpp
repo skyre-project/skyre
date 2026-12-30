@@ -4,17 +4,17 @@
 namespace {
 // Struct_1401b0d10_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b0d10_base {
-    void* unk00;  // 00
+    void* primaryEntries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int primaryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* secondaryEntries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int secondaryCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* tertiaryEntries;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int tertiaryCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401b0d10_base) == 0x48, "Struct_1401b0d10_base layout");
@@ -27,26 +27,26 @@ extern "C" void sub_1401b0d10(Struct_1401b0d10_base* self /* src: GUESS (medium)
     try {
         Struct_1401b0d10_base* base = self;  // src: GUESS (medium) byte base for the three slots
         // slot at +0x30: release the handle if set, clear its tag at +0x40, then finalize
-        if (base->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk30);
-            base->unk40 = 0;
+        if (base->tertiaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&base->tertiaryEntries);
+            base->tertiaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk40);
-        BSTArrayHeapAllocator_dtor(&base->unk30);
+        BSTArrayBase_dtor_e0ca0(&base->tertiaryCount);
+        BSTArrayHeapAllocator_dtor(&base->tertiaryEntries);
         // slot at +0x18: same release-or-clear pattern, tag at +0x28
-        if (base->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk18);
-            base->unk28 = 0;
+        if (base->secondaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&base->secondaryEntries);
+            base->secondaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk28);
-        BSTArrayHeapAllocator_dtor(&base->unk18);
+        BSTArrayBase_dtor_e0ca0(&base->secondaryCount);
+        BSTArrayHeapAllocator_dtor(&base->secondaryEntries);
         // slot at +0x00: same release-or-clear pattern, tag at +0x10
-        if (base->unk00) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk00);
-            base->unk10 = 0;
+        if (base->primaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&base->primaryEntries);
+            base->primaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk10);
-        BSTArrayHeapAllocator_dtor(&base->unk00);
+        BSTArrayBase_dtor_e0ca0(&base->primaryCount);
+        BSTArrayHeapAllocator_dtor(&base->primaryEntries);
     } catch (...) {
         throw;
     }

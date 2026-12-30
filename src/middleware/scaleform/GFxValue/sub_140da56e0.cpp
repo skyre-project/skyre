@@ -8,16 +8,16 @@ namespace {
 // Struct_140da56e0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da56e0_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
-    float unk7C;                        // 7C
-    float unk80;                        // 80
-    float unk84;                        // 84
+    float redMultiplier;                        // 68  src: GUESS (medium)
+    float redOffset;                        // 6C  src: GUESS (medium)
+    float greenMultiplier;                        // 70  src: GUESS (medium)
+    float greenOffset;                        // 74  src: GUESS (medium)
+    float blueMultiplier;                        // 78  src: GUESS (medium)
+    float blueOffset;                        // 7C  src: GUESS (medium)
+    float alphaMultiplier;                        // 80  src: GUESS (medium)
+    float alphaOffset;                        // 84  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da56e0_v4) == 0x88, "Struct_140da56e0_v4 layout");
 }
@@ -35,38 +35,38 @@ extern "C" void sub_140da56e0(GASFnCall* fnCall) {
         if (!fnCall->ThisPtr)
             object = 0;
         if (object)
-            object->unk10 = (object->unk10 + 1) & 0x8FFFFFFF;
+            object->refCount = (object->refCount + 1) & 0x8FFFFFFF;
         GASValue_SetAsObject((char*)fnCall->Result, (char*)object);
         if (fnCall->NArgs > 7) {
             char* argValue = GASFnCall_Arg((char*)fnCall, 0);
             float unk68 = GASValue_ToNumber((Val*)argValue, (char*)fnCall->Env);
-            object->unk68 = unk68;
+            object->redMultiplier = unk68;
             char* greenMultiplier = GASFnCall_Arg((char*)fnCall, 1);
             float unk70 = GASValue_ToNumber((Val*)greenMultiplier, (char*)fnCall->Env);
-            object->unk70 = unk70;
+            object->greenMultiplier = unk70;
             char* blueMultiplier = GASFnCall_Arg((char*)fnCall, 2);
             float unk78 = GASValue_ToNumber((Val*)blueMultiplier, (char*)fnCall->Env);
-            object->unk78 = unk78;
+            object->blueMultiplier = unk78;
             char* alphaMultiplier = GASFnCall_Arg((char*)fnCall, 3);
             float unk80 = GASValue_ToNumber((Val*)alphaMultiplier, (char*)fnCall->Env);
-            object->unk80 = unk80;
+            object->alphaMultiplier = unk80;
             char* redOffset = GASFnCall_Arg((char*)fnCall, 4);
             float unk6C = GASValue_ToNumber((Val*)redOffset, (char*)fnCall->Env);
-            object->unk6C = unk6C;
+            object->redOffset = unk6C;
             char* greenOffset = GASFnCall_Arg((char*)fnCall, 5);
             float unk74 = GASValue_ToNumber((Val*)greenOffset, (char*)fnCall->Env);
-            object->unk74 = unk74;
+            object->greenOffset = unk74;
             char* blueOffset = GASFnCall_Arg((char*)fnCall, 6);
             float unk7C = GASValue_ToNumber((Val*)blueOffset, (char*)fnCall->Env);
-            object->unk7C = unk7C;
+            object->blueOffset = unk7C;
             char* alphaOffset = GASFnCall_Arg((char*)fnCall, 7);
             float unk84 = GASValue_ToNumber((Val*)alphaOffset, (char*)fnCall->Env);
-            object->unk84 = unk84;
+            object->alphaOffset = unk84;
         }
         if (object) {
-            unsigned unk10 = object->unk10;
+            unsigned unk10 = object->refCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                object->unk10 = unk10 - 1;
+                object->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
             }
         }

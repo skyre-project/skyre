@@ -11,7 +11,7 @@ namespace {
 // Struct_1413972d0_it_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413972d0_it_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char jobQueues[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413972d0_it_2) == 0x10, "Struct_1413972d0_it_2 layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_1413972d0_it_2) == 0x10, "Struct_1413972d0_it_2 layo
 namespace {
 // Struct_1413972d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413972d0_a1 {
-    void* unk00;  // 00
+    void* session;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1358];
-    unsigned char unk1360[0x8];  // 1360  src: SHAPE (embedded object: address only)
+    unsigned char handlerMap[0x8];  // 1360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413972d0_a1) == 0x1368, "Struct_1413972d0_a1 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1413972d0_it: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1413972d0_it {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* callable;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_1413972d0_it) == 0x20, "Struct_1413972d0_it layout");
@@ -40,7 +40,7 @@ namespace {
 // Struct_1413972d0_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413972d0_cb {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char errorNotification[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413972d0_cb) == 0x20, "Struct_1413972d0_cb layout");
 }
@@ -48,11 +48,11 @@ static_assert(sizeof(Struct_1413972d0_cb) == 0x20, "Struct_1413972d0_cb layout")
 namespace {
 // Struct_1413972d0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413972d0_tbl {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* begin;                        // 00  src: GUESS (medium)
+    char* end;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long inlineCount;           // 18  src: GUESS (medium)
+    unsigned char inlineItems[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413972d0_tbl) == 0x28, "Struct_1413972d0_tbl layout");
 }
@@ -106,31 +106,31 @@ extern "C" void sub_1413972d0(Struct_1413972d0_a1* self /* src: GUESS (medium) *
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
             const char* e = BNetErrorCodeToString(error);
-            const char* u = bnet_Session_GetText_Locked_08740(self->unk00);
+            const char* u = bnet_Session_GetText_Locked_08740(self->session);
             bnet_Log_BDK_Network_f8170(0, NOTIFY_FMT, u, str, messageId, e, message);
         }
         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
             const char* e = BNetErrorCodeToString(error);
-            const char* u = bnet_Session_GetText_Locked_08740(self->unk00);
+            const char* u = bnet_Session_GetText_Locked_08740(self->session);
             bnet_ReportLog_bdk_network_f81e0(0, NOTIFY_FMT, u, str, messageId, e, message);
         }
     }
     unsigned long long lock = (unsigned long long)self + 0x1358;
     if (lock)
         bnet_SharedMutex_lock_shared((void*)lock);
-    Struct_1413972d0_tbl* tbl = (Struct_1413972d0_tbl*)&self->unk1360;
-    Struct_1413972d0_it* it = (Struct_1413972d0_it*)tbl->unk00;
+    Struct_1413972d0_tbl* tbl = (Struct_1413972d0_tbl*)&self->handlerMap;
+    Struct_1413972d0_it* it = (Struct_1413972d0_it*)tbl->begin;
     char* end;
-    if ((char*)it == tbl->unk08) {
-        it = (Struct_1413972d0_it*)&tbl->unk20;
-        end = (char*)tbl + ((tbl->unk18 + 1) << 5);
+    if ((char*)it == tbl->end) {
+        it = (Struct_1413972d0_it*)&tbl->inlineItems;
+        end = (char*)tbl + ((tbl->inlineCount + 1) << 5);
     } else {
-        end = (char*)it + (tbl->unk18 << 5);
+        end = (char*)it + (tbl->inlineCount << 5);
     }
     if ((char*)it != end) {
         do {
             Holder tmp;
-            void* obj = it->unk10;
+            void* obj = it->callable;
             Holder* r = (*(Holder * (**)(void*, Holder*))(*(char**)obj + 0x18))(obj, &tmp);
             Struct_1413972d0_cb* cb = (Struct_1413972d0_cb*)r->p;
             r->p = 0;
@@ -160,7 +160,7 @@ extern "C" void sub_1413972d0(Struct_1413972d0_a1* self /* src: GUESS (medium) *
                     bnet_ReportLog_bdk_memory(3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                               "Appending FixedString with nullptr");
             }
-            bnet_ErrorNotification_assign(&cb->unk18, &m);
+            bnet_ErrorNotification_assign(&cb->errorNotification, &m);
             void (*rel)(void*) = g_bnet_ModDetails_dtor_ptr;
             if (m.info.begin) {
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -181,7 +181,7 @@ extern "C" void sub_1413972d0(Struct_1413972d0_a1* self /* src: GUESS (medium) *
             Holder none;
             none.p = 0;
             none.del = 0;
-            bnet_JobQueueSet_Push_dd9e0(((Struct_1413972d0_it_2*)it)->unk08, &mv);
+            bnet_JobQueueSet_Push_dd9e0(((Struct_1413972d0_it_2*)it)->jobQueues, &mv);
             if (mv.del)
                 mv.del(mv.p);
             mv.p = 0;

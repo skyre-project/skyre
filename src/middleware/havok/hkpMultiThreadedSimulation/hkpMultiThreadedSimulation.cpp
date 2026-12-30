@@ -113,7 +113,7 @@ namespace {
 // Struct_1410dcc30_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_p0 {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char collidableOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcc30_p0) == 0x6, "Struct_1410dcc30_p0 layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1410dcc30_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_p1 {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char collidableOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcc30_p1) == 0x6, "Struct_1410dcc30_p1 layout");
 }
@@ -131,10 +131,10 @@ namespace {
 // Struct_1410dcc30_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_v4 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x10F];
-    unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char island[0x30];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char motionType[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcc30_v4) == 0x168, "Struct_1410dcc30_v4 layout");
 }
@@ -145,8 +145,8 @@ struct Struct_1410dcc30_v6 {
     unsigned char _pad_0[0x20];
     signed char ownerOffsetB;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x10F];
-    unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char island[0x30];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char motionType[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcc30_v6) == 0x168, "Struct_1410dcc30_v6 layout");
 }
@@ -236,7 +236,7 @@ namespace {
 // Struct_1410dcc30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* world;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcc30_a1) == 0x10, "Struct_1410dcc30_a1 layout");
 }
@@ -245,9 +245,9 @@ namespace {
 // Struct_1410dcc30_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_v3 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0;  // A0
+    unsigned char isRemovalDeferred;  // A0  src: GUESS (low)
     unsigned char _pad_A1[0x3F];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char removedPairs[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcc30_v3) == 0xE8, "Struct_1410dcc30_v3 layout");
 }
@@ -1039,21 +1039,21 @@ long long hkpMultiThreadedSimulation::addCollisionPair(long long* newPair) {
 void* hkpMultiThreadedSimulation::removeCollisionPair(void** pair /* src: GUESS (medium) */) {
     SKD_FN(1410dcc30);
     Struct_1410dcc30_a1* self = (Struct_1410dcc30_a1*)this;
-    Struct_1410dcc30_v3* unk08 = (Struct_1410dcc30_v3*)self->unk08;
+    Struct_1410dcc30_v3* unk08 = (Struct_1410dcc30_v3*)self->world;
     Struct_1410dcc30_p0* ownerA = (Struct_1410dcc30_p0*)pair[0];
-    Struct_1410dcc30_v4* collidableA = (Struct_1410dcc30_v4*)((char*)ownerA + ownerA->unk05);
-    long long unk20 = collidableA->unk20;
+    Struct_1410dcc30_v4* collidableA = (Struct_1410dcc30_v4*)((char*)ownerA + ownerA->collidableOffset);
+    long long unk20 = collidableA->ownerOffset;
     Struct_1410dcc30_p1* ownerB = (Struct_1410dcc30_p1*)pair[1];
-    Struct_1410dcc30_v6* collidableB = (Struct_1410dcc30_v6*)((char*)ownerB + ownerB->unk05);
+    Struct_1410dcc30_v6* collidableB = (Struct_1410dcc30_v6*)((char*)ownerB + ownerB->collidableOffset);
     long long ownerOffsetB = collidableB->ownerOffsetB;
     void* result;
-    if (!unk08->unkA0 || *(char*)(unk20 + (char*)&collidableA->unk160) == 5 || *(char*)(ownerOffsetB + (char*)&collidableB->unk160) == 5 || *(unsigned long long*)(unk20 + (char*)&collidableA->unk130) == *(unsigned long long*)(ownerOffsetB + (char*)&collidableB->unk130)) {
+    if (!unk08->isRemovalDeferred || *(char*)(unk20 + (char*)&collidableA->motionType) == 5 || *(char*)(ownerOffsetB + (char*)&collidableB->motionType) == 5 || *(unsigned long long*)(unk20 + (char*)&collidableA->island) == *(unsigned long long*)(ownerOffsetB + (char*)&collidableB->island)) {
         void* r = hkAgentNnMachine_FindAgent(collidableA, collidableB);
         if (r)
             return hkpWorldAgentUtil_removeAgent(r);
         return r;
     } else {
-        char* unkE0 = (char*)&unk08->unkE0;
+        char* unkE0 = (char*)&unk08->removedPairs;
         ArrData_1410dcc30* d = (ArrData_1410dcc30*)unkE0;
         if (d->count == (int)(d->cap & 0x3FFFFFFF))
             ((void (*)(void*** alloc, ArrData_1410dcc30* d, int elemSize))hkArrayUtil_reserveMore)((void***)hkContainerHeapAllocator_s_alloc, d, 16);

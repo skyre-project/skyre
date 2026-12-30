@@ -9,7 +9,7 @@ namespace {
 // Struct_140db17e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db17e0_v8 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db17e0_v8) == 0x10, "Struct_140db17e0_v8 layout");
 }
@@ -46,8 +46,8 @@ namespace {
 // Struct_140db17e0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db17e0_v12 {
     unsigned char _pad_0[0x400];
-    Struct_140db17e0_v12_unk400* unk400;  // 400
-    Struct_140db17e0_v12_unk408* unk408;  // 408
+    Struct_140db17e0_v12_unk400* scaleModeName;  // 400  src: GUESS (medium)
+    Struct_140db17e0_v12_unk408* alignName;  // 408  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db17e0_v12) == 0x410, "Struct_140db17e0_v12 layout");
 }
@@ -59,26 +59,26 @@ extern "C" unsigned char sub_140db17e0(GASStageCtorFunction* self, GASStringCont
     Struct_140db17e0_v8* nameNode = (Struct_140db17e0_v8*)*name;
     bool isScaleMode;
     if (stringContext->SWFVersion <= 6) {
-        if (!nameNode->unk08) {
+        if (!nameNode->lowercaseNode) {
             GASString_ResolveLowercase_Impl((unsigned long long*)nameNode);
             nameNode = (Struct_140db17e0_v8*)*name;
         }
-        isScaleMode = context->unk400->unk08 == nameNode->unk08;
+        isScaleMode = context->scaleModeName->unk08 == nameNode->lowercaseNode;
     } else {
-        isScaleMode = (char*)context->unk400 == (char*)nameNode;
+        isScaleMode = (char*)context->scaleModeName == (char*)nameNode;
     }
     if (isScaleMode)
         return 1;
     Struct_140db17e0_v12* reloadedContext = (Struct_140db17e0_v12*)stringContext->pContext;
     bool isAlign;
     if (stringContext->SWFVersion <= 6) {
-        if (!nameNode->unk08) {
+        if (!nameNode->lowercaseNode) {
             GASString_ResolveLowercase_Impl((unsigned long long*)nameNode);
             nameNode = (Struct_140db17e0_v8*)*name;
         }
-        isAlign = reloadedContext->unk408->unk08 == nameNode->unk08;
+        isAlign = reloadedContext->alignName->unk08 == nameNode->lowercaseNode;
     } else {
-        isAlign = (char*)reloadedContext->unk408 == (char*)nameNode;
+        isAlign = (char*)reloadedContext->alignName == (char*)nameNode;
     }
     if (isAlign)
         return 1;

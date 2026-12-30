@@ -106,14 +106,14 @@ namespace {
 // Struct_1405e21c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e21c0_self_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char nodeSizes[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e21c0_self_2) == 0xA8, "Struct_1405e21c0_self_2 layout");
 }
 namespace {
 // Struct_1405e21c0_nodeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e21c0_nodeSlot {
-    void* unk00;  // 00
+    void* node;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e21c0_nodeSlot) == 0x8, "Struct_1405e21c0_nodeSlot layout");
 }
@@ -123,8 +123,8 @@ namespace {
 // Struct_1405e21c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e21c0_self {
     unsigned char _pad_0[0xF0];
-    int unkF0;                          // F0
-    unsigned int unkF4;                 // F4
+    int totalSize;                          // F0  src: GUESS (low)
+    unsigned int nodeCount;                 // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e21c0_self) == 0xF8, "Struct_1405e21c0_self layout");
 }
@@ -262,25 +262,25 @@ char ShaderReferenceEffect::AddTrackedNode(void* nodeSlot__p, int handle /* src:
     SKD_FN(1405e21c0);
     Struct_1405e21c0_self* self /* src: GUESS (medium) */ = (Struct_1405e21c0_self*)this;
     Struct_1405e21c0_nodeSlot* nodeSlot /* src: GUESS (medium) */ = (Struct_1405e21c0_nodeSlot*)nodeSlot__p;
-    unsigned int count = self->unkF4;  // src: GUESS (medium)
+    unsigned int count = self->nodeCount;  // src: GUESS (medium)
     if (count < 0x14) {
-        self->unkF0 += handle;
-        *(int*)((char*)((Struct_1405e21c0_self_2*)self)->unkA0 + count * 4) = handle;
-        unsigned int slotIndex = self->unkF4;  // src: GUESS (medium)
-        Opaque_1405e21c0_displacedNode* incomingNode = (Opaque_1405e21c0_displacedNode*)nodeSlot->unk00;  // src: GUESS (medium)
+        self->totalSize += handle;
+        *(int*)((char*)((Struct_1405e21c0_self_2*)self)->nodeSizes + count * 4) = handle;
+        unsigned int slotIndex = self->nodeCount;  // src: GUESS (medium)
+        Opaque_1405e21c0_displacedNode* incomingNode = (Opaque_1405e21c0_displacedNode*)nodeSlot->node;  // src: GUESS (medium)
         Struct_1405e21c0_nodeSlot* slot = &((Struct_1405e21c0_nodeSlot*)self)[(size_t)slotIndex];  // src: GUESS (medium)
-        Struct_140152b50* displacedNode = (Struct_140152b50*)slot->unk00;  // src: GUESS (medium) [retyped displacedNode -> Struct_140152b50: GUESS (confidence: low), read off the code]
-        if ((char*)nodeSlot->unk00 != (char*)displacedNode) {
+        Struct_140152b50* displacedNode = (Struct_140152b50*)slot->node;  // src: GUESS (medium) [retyped displacedNode -> Struct_140152b50: GUESS (confidence: low), read off the code]
+        if ((char*)nodeSlot->node != (char*)displacedNode) {
             // Displaced node is released; the incoming node takes its slot.
-            nodeSlot->unk00 = 0;
-            slot->unk00 = incomingNode;
+            nodeSlot->node = 0;
+            slot->node = incomingNode;
             BSModelDB_ReleaseEntry(displacedNode);
-            slotIndex = self->unkF4;
+            slotIndex = self->nodeCount;
         }
-        self->unkF4 = slotIndex + 1;
-        BSModelDB_ReleaseEntry(nodeSlot->unk00);
+        self->nodeCount = slotIndex + 1;
+        BSModelDB_ReleaseEntry(nodeSlot->node);
         return 1;
     }
-    BSModelDB_ReleaseEntry(nodeSlot->unk00);
+    BSModelDB_ReleaseEntry(nodeSlot->node);
     return 0;
 }

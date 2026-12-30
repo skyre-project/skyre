@@ -13,7 +13,7 @@ namespace {
 // Struct_140c84b20_shapeA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c84b20_shapeA {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84b20_shapeA) == 0x24, "Struct_140c84b20_shapeA layout");
 }
@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140c84b20_shapeA) == 0x24, "Struct_140c84b20_shapeA 
 namespace {
 // Struct_140c84b20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84b20_cur {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84b20_cur) == 0x18, "Struct_140c84b20_cur layout");
 }
@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140c84b20_cur) == 0x18, "Struct_140c84b20_cur layout
 namespace {
 // Struct_140c84b20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84b20_curEnd {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84b20_curEnd) == 0x18, "Struct_140c84b20_curEnd layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_140c84b20_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c84b20_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84b20_tls) == 0x20, "Struct_140c84b20_tls layout");
 }
@@ -55,9 +55,9 @@ namespace {
 // Struct_140c84b20_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c84b20_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84b20_tlsEnd) == 0x20, "Struct_140c84b20_tlsEnd layout");
 }
@@ -80,12 +80,12 @@ extern "C" void sub_140c84b20(
     hkpProcessCollisionInput* input /* src: GUESS (medium) */,
     hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c84b20_tls* tls = (Struct_140c84b20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c84b20_cur* cur = (Struct_140c84b20_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtCapsCaps";
+    Struct_140c84b20_cur* cur = (Struct_140c84b20_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = "TtCapsCaps";
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 
     __m128 ptsB[2];
@@ -134,9 +134,9 @@ extern "C" void sub_140c84b20(
 
     hkCollideCapsuleUtilManifoldCapsVsCaps(
         ptsA,
-        ((Struct_140c84b20_shapeA*)shapeA)->unk20,
+        ((Struct_140c84b20_shapeA*)shapeA)->radius,
         ptsB,
-        ((Struct_140c84b20_shapeA*)shapeB)->unk20,
+        ((Struct_140c84b20_shapeA*)shapeB)->radius,
         contacts);
 
     ContactPoint* cp = contacts;
@@ -177,11 +177,11 @@ extern "C" void sub_140c84b20(
     } while (count);
 
     Struct_140c84b20_tlsEnd* tlsEnd = (Struct_140c84b20_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c84b20_curEnd* curEnd = (Struct_140c84b20_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
+    Struct_140c84b20_curEnd* curEnd = (Struct_140c84b20_curEnd*)tlsEnd->streamCursor;
+    if ((uint64_t)curEnd < tlsEnd->streamEnd) {
+        curEnd->timerName = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+        tlsEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
     }
 }

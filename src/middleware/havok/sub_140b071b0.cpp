@@ -8,8 +8,8 @@
 namespace {
 // Struct_140b071b0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b071b0_c {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140b071b0_c) == 0x18, "Struct_140b071b0_c layout");
 namespace {
 // Struct_140b071b0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b071b0_d {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -31,9 +31,9 @@ namespace {
 // Struct_140b071b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b071b0_p {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b071b0_p) == 0x20, "Struct_140b071b0_p layout");
 }
@@ -42,9 +42,9 @@ namespace {
 // Struct_140b071b0_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b071b0_q {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b071b0_q) == 0x20, "Struct_140b071b0_q layout");
 }
@@ -56,20 +56,20 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" void sub_140b071b0(hkbDampingModifier* self /* src: GUESS (high) */) {
     Struct_140b071b0_p* p = (Struct_140b071b0_p*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b071b0_c* c = (Struct_140b071b0_c*)p->unk08;
-    if ((unsigned long long)c < p->unk18) {
-        c->unk00 = str_TthkbDampingModifierModify;
+    Struct_140b071b0_c* c = (Struct_140b071b0_c*)p->timerCursor;
+    if ((unsigned long long)c < p->timerEnd) {
+        c->label = str_TthkbDampingModifierModify;
         unsigned long long t = __rdtsc();
-        c->unk08 = t;
-        p->unk08 = (unsigned long long)&c->unk10;
+        c->timeStamp = t;
+        p->timerCursor = (unsigned long long)&c->unk10;
     }
     hkbDampingModifierUtils_modifyInternal(self);
     Struct_140b071b0_q* q = (Struct_140b071b0_q*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b071b0_d* d = (Struct_140b071b0_d*)q->unk08;
-    if ((unsigned long long)d < q->unk18) {
-        d->unk00 = str_Et;
+    Struct_140b071b0_d* d = (Struct_140b071b0_d*)q->timerCursor;
+    if ((unsigned long long)d < q->timerEnd) {
+        d->label = str_Et;
         unsigned long long t2 = __rdtsc();
-        d->unk08 = t2;
-        q->unk08 = (unsigned long long)&d->unk10;
+        d->timeStamp = t2;
+        q->timerCursor = (unsigned long long)&d->unk10;
     }
 }

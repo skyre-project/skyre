@@ -20,9 +20,9 @@ namespace {
 // Struct_140631970_innerNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140631970_innerNode {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631970_innerNode) == 0x18, "Struct_140631970_innerNode layout");
 }
@@ -34,10 +34,10 @@ namespace {
 // Struct_140631970_outerNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140631970_outerNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    int unk0C;                          // 0C
+    unsigned char innerMap[0x4];           // 08  src: GUESS (medium)
+    int capacity;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* innerBuckets;  // 28  src: GUESS (low)
 };
@@ -48,10 +48,10 @@ namespace {
 // Struct_140631970_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140631970_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x4];           // 68
-    int unk6C;                          // 6C
+    unsigned char outerMap[0x4];           // 68  src: GUESS (medium)
+    int capacity;                          // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x8];
-    void* unk78;  // 78
+    void* sentinel;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
     void* buckets;  // 88  src: GUESS (low)
 };
@@ -61,9 +61,9 @@ static_assert(sizeof(Struct_140631970_self) == 0x90, "Struct_140631970_self layo
 namespace {
 // Struct_140631970_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140631970_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* mappedNode;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631970_bucket) == 0x18, "Struct_140631970_bucket layout");
@@ -122,10 +122,10 @@ extern "C" void sub_140631970(Struct_140631970_self* self /* src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);  // CRC32Calculator::Hash32
     char* buckets = (char*)self->buckets;  // src: GUESS (medium)
     if (buckets) {
-        Struct_140631970_bucket* bucket = &((Struct_140631970_bucket*)buckets)[(hash & (unsigned)(self->unk6C - 1))];  // src: GUESS (medium)
-        for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)self->unk78) {  // src: GUESS (low)
-            if (bucket->unk00 == key) {
-                outerNode = (Struct_140631970_outerNode*)bucket->unk08;
+        Struct_140631970_bucket* bucket = &((Struct_140631970_bucket*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium)
+        for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)self->sentinel) {  // src: GUESS (low)
+            if (bucket->key == key) {
+                outerNode = (Struct_140631970_outerNode*)bucket->mappedNode;
                 goto LABEL_13;
             }
             bucket = (Struct_140631970_bucket*)bucket->next;
@@ -133,18 +133,18 @@ extern "C" void sub_140631970(Struct_140631970_self* self /* src: GUESS (medium)
     }
     outerNode = (Struct_140631970_outerNode*)new OuterNode();
     nodeSlot = (long long)outerNode;
-    BSTScatterTable_Insert_32300(&self->unk68, &keyCopy, &nodeSlot, &hash);  // BSTScatterTable::Insert
+    BSTScatterTable_Insert_32300(&self->outerMap, &keyCopy, &nodeSlot, &hash);  // BSTScatterTable::Insert
 LABEL_13:
     unsigned innerKey = TESWorldSpace_GetKeyForWorldCoord(keyObj);  // src: GUESS (medium)
     *(unsigned*)&nodeSlot = innerKey;
     BSCRC32_CRC_4Bytes(&hash, innerKey);  // CRC32Calculator::Hash32
     char* innerBuckets = (char*)outerNode->innerBuckets;  // src: GUESS (medium)
     if (innerBuckets) {
-        Struct_140631970_bucket* innerBucket = &((Struct_140631970_bucket*)innerBuckets)[(hash & (unsigned)(outerNode->unk0C - 1))];  // src: GUESS (medium)
+        Struct_140631970_bucket* innerBucket = &((Struct_140631970_bucket*)innerBuckets)[(hash & (unsigned)(outerNode->capacity - 1))];  // src: GUESS (medium)
         for (bool innerDone = innerBucket->next == nullptr; !innerDone;
-             innerDone = (char*)innerBucket == (char*)outerNode->unk18) {  // src: GUESS (low)
-            if (innerBucket->unk00 == innerKey) {
-                innerNode = (Struct_140631970_innerNode*)innerBucket->unk08;
+             innerDone = (char*)innerBucket == (char*)outerNode->sentinel) {  // src: GUESS (low)
+            if (innerBucket->key == innerKey) {
+                innerNode = (Struct_140631970_innerNode*)innerBucket->mappedNode;
                 goto LABEL_25;
             }
             innerBucket = (Struct_140631970_bucket*)innerBucket->next;
@@ -152,11 +152,11 @@ LABEL_13:
     }
     innerNode = (Struct_140631970_innerNode*)new InnerNode();
     valPair[0] = innerNode;
-    BSTScatterTable_unsigned_unsigned_long_long_Insert(&outerNode->unk08, &nodeSlot, valPair, &hash);  // BSTScatterTable::Insert (overload)
+    BSTScatterTable_unsigned_unsigned_long_long_Insert(&outerNode->innerMap, &nodeSlot, valPair, &hash);  // BSTScatterTable::Insert (overload)
 LABEL_25:
     valPair[0] = vtbl_1417e16e8;
     valPair[1] = innerNode;
-    unsigned idx = BSTArrayBase_AddUninitialized(&innerNode->unk10, valPair, innerNode->unk08, 4);  // src: GUESS (medium) (BSTArrayBase::ReserveSlot)
+    unsigned idx = BSTArrayBase_AddUninitialized(&innerNode->count, valPair, innerNode->capacity, 4);  // src: GUESS (medium) (BSTArrayBase::ReserveSlot)
     if (idx != 0xFFFFFFFFu)
         ((int*)(*(char**)innerNode))[idx] = value;
 }

@@ -17,7 +17,7 @@ namespace {
 // Struct_14087dcb0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087dcb0_unk20 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* combatState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087dcb0_unk20) == 0x10, "Struct_14087dcb0_unk20 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_14087dcb0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087dcb0_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* threatMap;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087dcb0_DAT_143254a78) == 0x30, "Struct_14087dcb0_DAT_143254a78 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_14087dcb0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087dcb0_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087dcb0_unk6A0) == 0x160, "Struct_14087dcb0_unk6A0 layout");
 }
@@ -49,10 +49,10 @@ namespace {
 // Struct_14087dcb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087dcb0_a1 {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    unsigned int unk24;                 // 24
-    float unk28;                        // 28
-    unsigned int unk2C;                 // 2C
+    float waitStartTime;                        // 20  src: GUESS (medium)
+    unsigned int waitDuration;                 // 24  src: GUESS (medium)
+    float threatCheckStartTime;                        // 28  src: GUESS (medium)
+    unsigned int threatCheckDuration;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087dcb0_a1) == 0x30, "Struct_14087dcb0_a1 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_14087dcb0_curTlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087dcb0_curTlsObj {
     unsigned char _pad_0[0x158];
-    Struct_14087dcb0_unk158* unk158;  // 158
+    Struct_14087dcb0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087dcb0_curTlsObj) == 0x160, "Struct_14087dcb0_curTlsObj layout");
 }
@@ -70,9 +70,9 @@ namespace {
 struct Struct_14087dcb0_combatSub {
     unsigned char _pad_0[0x4C];
     float maxScore;                        // 4C  src: GUESS (low)
-    void* unk50;                        // 50
+    void* threats;                        // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int threatCount;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14087dcb0_combatSub) == 0x68, "Struct_14087dcb0_combatSub layout");
@@ -241,7 +241,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     SKD_FN(14087dcb0);
     Struct_14087dcb0_tls* tls = (Struct_14087dcb0_tls*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_14087dcb0_curTlsObj* tlsObj = (Struct_14087dcb0_curTlsObj*)tls->tlsObj;
-    CombatController* mgr = (CombatController*)(tlsObj->unk158)->unk20;
+    CombatController* mgr = (CombatController*)(tlsObj->behaviorController)->unk20;
 
     HandlePair hp;
     char* actor;
@@ -262,17 +262,17 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     }
 
     bool success = false;
-    Struct_14087dcb0_combatSub* combatSub = (Struct_14087dcb0_combatSub*)((Struct_14087dcb0_unk20*)tlsObj->unk158->unk20)->unk08;
-    if (combatSub->unk60 != 0) {
+    Struct_14087dcb0_combatSub* combatSub = (Struct_14087dcb0_combatSub*)((Struct_14087dcb0_unk20*)tlsObj->behaviorController->unk20)->combatState;
+    if (combatSub->threatCount != 0) {
         float maxScore = combatSub->maxScore;
-        RefObj* newTarget = *(RefObj**)combatSub->unk50;
+        RefObj* newTarget = *(RefObj**)combatSub->threats;
         AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[3], newTarget);
 
         if (Actor_IsPathing(actor)) {
             Actor_GetCurrentPathingRequest(actor, &((uint64_t*)((Struct_14087dcb0_a1*)this))[1]);
             {
                 ScrapRefArray arr1;
-                char* pathMgr = ((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->unk28;
+                char* pathMgr = ((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap;
                 CombatThreatMap_FindThreats(pathMgr, actor, (float*)(actor + 0x54), fCombatDodgeAnticipateThreatTime, (char*)&arr1);
                 if (arr1.size == 0) {
                     ((Actor*)actor)->StopMoving(fCombatDodgeDecelerationMult, nullptr, nullptr);
@@ -285,7 +285,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
             ScrapRefArray arr2;
             float* actorPos = (float*)(actor + 0x54);
             float distThreshold = (((uint64_t*)((Struct_14087dcb0_a1*)this))[1] != 0) ? fCombatDodgeMovingReactionTime : fCombatDodgeReactionTime;
-            char* pathMgr = ((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->unk28;
+            char* pathMgr = ((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap;
             double dScore = CombatThreatMap_FindThreats(pathMgr, actor, actorPos, distThreshold, (char*)&arr2);
             float baseScore = *(float*)&dScore;
 
@@ -368,7 +368,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                     float checkRadius = kFloat_Neg1;
 
                     for (unsigned int iter = 0; iter < 2; ++iter) {
-                        CombatController* curMgr = (CombatController*)(*(char**)(((Struct_14087dcb0_unk6A0*)tls->tlsObj)->unk158 + 0x20));
+                        CombatController* curMgr = (CombatController*)(*(char**)(((Struct_14087dcb0_unk6A0*)tls->tlsObj)->behaviorController + 0x20));
                         float* curCand = &candPos[side * 3];
                         if (CombatController_CheckStraightPath(curMgr, curCand, dists[side], checkRadius)) {
                             Vec3 delta;
@@ -398,10 +398,10 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                             Actor_BuildCollisionCapsule(actor, &delta, &pcd);
 
                             ScrapRefArray arr3;
-                            float cost = CombatThreatMap_CheckLocationForThreats(((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->unk28, actor, &pcd, moveTime, (RefArray*)&arr3);
+                            float cost = CombatThreatMap_CheckLocationForThreats(((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap, actor, &pcd, moveTime, (RefArray*)&arr3);
                             if (cost < bestCost && cost <= fCombatDodgeAcceptableThreatScoreMult * maxScore) {
                                 if (moveTime < fCombatDodgeAnticipateThreatTime) {
-                                    double extra = CombatThreatMap_FindThreats(((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->unk28, actor, curCand, fCombatDodgeAnticipateThreatTime, (char*)&arr3);
+                                    double extra = CombatThreatMap_FindThreats(((Struct_14087dcb0_DAT_143254a78*)pCombatManager)->threatMap, actor, curCand, fCombatDodgeAnticipateThreatTime, (char*)&arr3);
                                     cost += *(float*)&extra;
                                 }
                                 if (cost < bestCost && cost <= fCombatDodgeAcceptableThreatScoreMult * maxScore) {
@@ -428,7 +428,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                         Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
                         RefObj* newGoal = nullptr;
                         if (mem) {
-                            CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->tlsObj)->unk158 + 0x20);
+                            CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->tlsObj)->behaviorController + 0x20);
                             newGoal = (RefObj*)CombatAimController_ctor_09ee0(mem, aimOwner, 1);
                         }
                         AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[2], newGoal);
@@ -439,10 +439,10 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
             }
         }
 
-        ((Struct_14087dcb0_a1*)this)->unk20 = AITimer_fTimer;
-        ((Struct_14087dcb0_a1*)this)->unk24 = 0x3F800000;
-        ((Struct_14087dcb0_a1*)this)->unk28 = AITimer_fTimer;
-        ((Struct_14087dcb0_a1*)this)->unk2C = 0x3DCCCCCD;
+        ((Struct_14087dcb0_a1*)this)->waitStartTime = AITimer_fTimer;
+        ((Struct_14087dcb0_a1*)this)->waitDuration = 0x3F800000;
+        ((Struct_14087dcb0_a1*)this)->threatCheckStartTime = AITimer_fTimer;
+        ((Struct_14087dcb0_a1*)this)->threatCheckDuration = 0x3DCCCCCD;
 
         if (success) {
             return;

@@ -10,8 +10,8 @@ namespace {
 // Struct_1409cae60_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cae60_block {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char records[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cae60_block) == 0x30, "Struct_1409cae60_block layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_1409cae60_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cae60_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* item;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cae60_entry) == 0x18, "Struct_1409cae60_entry layout");
 }
@@ -30,11 +30,11 @@ namespace {
 // Struct_1409cae60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cae60_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int goodIndex;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cae60_self) == 0x28, "Struct_1409cae60_self layout");
 }
@@ -48,22 +48,22 @@ extern "C" void ClearEntriesAndFree(void* p /* src: GUESS (low) */);  // 1401c66
 extern "C" void ReleaseAllEntries(void* p /* src: GUESS (low) */);  // 1409cad00
 
 extern "C" void sub_1409cae60(Struct_1409cae60_self* self /* src: GUESS (medium) */) {
-    Struct_1409cae60_entry* entry = (Struct_1409cae60_entry*)self->unk20;  // src: GUESS (medium) table base
+    Struct_1409cae60_entry* entry = (Struct_1409cae60_entry*)self->entries;  // src: GUESS (medium) table base
     if (entry) {
-        int remaining = self->unk04;  // src: GUESS (medium) entry count
+        int remaining = self->capacity;  // src: GUESS (medium) entry count
         if (remaining) {
             try {
                 do {
                     --remaining;
-                    if (entry->unk10) {
-                        EmptyFunction_cb900(entry, &entry->unk08);
-                        entry->unk10 = 0;
-                        Struct_1409cae60_block* block = (Struct_1409cae60_block*)entry->unk08;  // src: GUESS (medium) refcounted block
+                    if (entry->next) {
+                        EmptyFunction_cb900(entry, &entry->item);
+                        entry->next = 0;
+                        Struct_1409cae60_block* block = (Struct_1409cae60_block*)entry->item;  // src: GUESS (medium) refcounted block
                         if (block) {
                             // last reference: destroy and free the block
                             if (_InterlockedExchangeAdd((volatile long*)block, -1) == 1) {
-                                ClearEntriesAndFree(&block->unk28);
-                                ReleaseAllEntries(&block->unk08);
+                                ClearEntriesAndFree(&block->records);
+                                ReleaseAllEntries(&block->entries);
                                 operator_delete_sized(block, 0x58);
                             }
                         }
@@ -71,17 +71,17 @@ extern "C" void sub_1409cae60(Struct_1409cae60_self* self /* src: GUESS (medium)
                     ++entry;
                 } while (remaining);
             } catch (...) { throw; }
-            entry = (Struct_1409cae60_entry*)self->unk20;
+            entry = (Struct_1409cae60_entry*)self->entries;
         }
         // one-time MemoryManager init guard
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->goodIndex = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->goodIndex = 0;
     }
 }

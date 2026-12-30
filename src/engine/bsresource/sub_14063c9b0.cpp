@@ -7,7 +7,7 @@ namespace {
 // Struct_14063c9b0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063c9b0_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14063c9b0_refObj) == 0x10, "Struct_14063c9b0_refObj layout");
@@ -24,9 +24,9 @@ struct Struct_14063c9b0_self {
     unsigned char unk58[0x30];          // 58
     unsigned char unk88[0x28];          // 88
     unsigned char unkB0[0x60];          // B0
-    void* unk110;                       // 110
+    void* reference;                       // 110  src: GUESS (low)
     unsigned char _pad_118[0x15];
-    unsigned char unk12D;  // 12D
+    unsigned char isRegistered;  // 12D  src: GUESS (medium)
     unsigned char _pad_12E[0x2];
 };
 static_assert(sizeof(Struct_14063c9b0_self) == 0x130, "Struct_14063c9b0_self layout");
@@ -53,14 +53,14 @@ extern "C" void** sub_14063c9b0(Struct_14063c9b0_self* self /* src: GUESS (high)
     self->unk00 = AppResourceCaching_Manager_vftable;
     self->unk08 = AppResourceCaching_Manager_vftable_BSTEventSink;
     self->unk10 = AppResourceCaching_Manager_vftable_BSTEventSink_2;
-    if (self->unk12D != 0) {
+    if (self->isRegistered != 0) {
         sub_140ecf7b0(self);
         BSResource_UnregisterNameFoundEventSink(&self->unk08);
         BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, &self->unk10);
     }
     // Ref-counted member: release it and destroy when the count drops to zero.
-    Struct_14063c9b0_refObj* refObj = (Struct_14063c9b0_refObj*)self->unk110;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    Struct_14063c9b0_refObj* refObj = (Struct_14063c9b0_refObj*)self->reference;  // src: GUESS (medium)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     sub_14063c660(&self->unkB0);
     BSResourceEntryArray_Clear_3c8a0(&self->unk88);

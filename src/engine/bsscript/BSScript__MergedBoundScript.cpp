@@ -53,7 +53,7 @@ namespace {
 // Struct_141498c90_el: the fields this code uses; src: SHAPE (class not known)
 struct Struct_141498c90_el {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long propertyName;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141498c90_el) == 0x20, "Struct_141498c90_el layout");
 }
@@ -63,9 +63,9 @@ namespace {
 struct Struct_141498c90_n {
     unsigned char _pad_0[0x30];
     char* freeList;                        // 30  src: GUESS (medium)
-    unsigned long long unk38;           // 38
+    unsigned long long mappedEntry;           // 38  src: GUESS (low)
     unsigned char _pad_40[0x28];
-    unsigned int unk68;  // 68
+    unsigned int keyCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_141498c90_n) == 0x70, "Struct_141498c90_n layout");
@@ -74,7 +74,7 @@ namespace {
 // Struct_141498c90_arr0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141498c90_arr0 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int countAndFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141498c90_arr0) == 0x18, "Struct_141498c90_arr0 layout");
@@ -134,7 +134,7 @@ struct LocalTree : TreeAlloc {
         root = nullptr;
         freeList = nullptr;
         char* n = allocNode(this);
-        ((Struct_141498c90_n*)n)->unk68 = 0;
+        ((Struct_141498c90_n*)n)->keyCount = 0;
         ((Struct_141498c90_n*)n)->freeList = nullptr;
         root = n;
     }
@@ -189,9 +189,9 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
     Struct_141498c90_arr0* arr0 = (Struct_141498c90_arr0*)arrays->unk00;
     if (arr0) {
         uint32_t i = 0;
-        if ((arr0->unk10 & 0xFFFFFFF8u) != 0) {
+        if ((arr0->countAndFlags & 0xFFFFFFF8u) != 0) {
             do {
-                clib::BSFixedString* elem = (clib::BSFixedString*)&((Struct_141498c90_el*)arr0)[i].unk18;  // src: GUESS (confidence: medium) (read off the code: elem -> clib::BSFixedString)
+                clib::BSFixedString* elem = (clib::BSFixedString*)&((Struct_141498c90_el*)arr0)[i].propertyName;  // src: GUESS (confidence: medium) (read off the code: elem -> clib::BSFixedString)
                 if (!tree.root) {
                     Struct_141498c90_n* n = (Struct_141498c90_n*)tree.freeList;
                     if (n) {
@@ -200,7 +200,7 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                         n = (Struct_141498c90_n*)allocNode(&tree);
                         tree.capacity += 6;
                     }
-                    n->unk68 = 0;
+                    n->keyCount = 0;
                     tree.root = (char*)n;
                     n->freeList = nullptr;
                 }
@@ -220,26 +220,26 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                             n = (Struct_141498c90_n*)allocNode(&tree);
                             tree.capacity += 6;
                         }
-                        n->unk68 = 1;
+                        n->keyCount = 1;
                         n->freeList = oldRoot;
                         BSFixedString_ctor_b1040(n, &split.key);
-                        n->unk38 = split.val;
+                        n->mappedEntry = split.val;
                         tree.root = (char*)n;
                     }
                     tree.count += ctx.added;
                 }
                 ++i;
                 arr0 = (Struct_141498c90_arr0*)arrays->unk00;
-            } while (i < (arr0->unk10 >> 3));
+            } while (i < (arr0->countAndFlags >> 3));
         }
     }
 
     Struct_141498c90_arr0* arr1 = (Struct_141498c90_arr0*)arrays->unk08;
     if (arr1) {
         uint32_t i = 0;
-        if ((arr1->unk10 & 0xFFFFFFF8u) != 0) {
+        if ((arr1->countAndFlags & 0xFFFFFFF8u) != 0) {
             do {
-                clib::BSFixedString* elem = (clib::BSFixedString*)&((Struct_141498c90_el*)arr1)[i].unk18;
+                clib::BSFixedString* elem = (clib::BSFixedString*)&((Struct_141498c90_el*)arr1)[i].propertyName;
                 if (!tree.root) {
                     Struct_141498c90_n* n = (Struct_141498c90_n*)tree.freeList;
                     if (n) {
@@ -248,7 +248,7 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                         n = (Struct_141498c90_n*)allocNode(&tree);
                         tree.capacity += 6;
                     }
-                    n->unk68 = 0;
+                    n->keyCount = 0;
                     tree.root = (char*)n;
                     n->freeList = nullptr;
                 }
@@ -268,17 +268,17 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                             n = (Struct_141498c90_n*)allocNode(&tree);
                             tree.capacity += 6;
                         }
-                        n->unk68 = 1;
+                        n->keyCount = 1;
                         n->freeList = oldRoot;
                         BSFixedString_ctor_b1040(n, &split.key);
-                        n->unk38 = split.val;
+                        n->mappedEntry = split.val;
                         tree.root = (char*)n;
                     }
                     tree.count += ctx.added;
                 }
                 ++i;
                 arr1 = (Struct_141498c90_arr0*)arrays->unk08;
-            } while (i < (arr1->unk10 >> 3));
+            } while (i < (arr1->countAndFlags >> 3));
         }
     }
 

@@ -158,7 +158,7 @@ namespace {
 // Struct_140614f40_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140614f40_entry_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char mappedValue[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140614f40_entry_2) == 0x8, "Struct_140614f40_entry_2 layout");
 }
@@ -166,7 +166,7 @@ namespace {
 // Struct_140614f40_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140614f40_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614f40_entry) == 0x10, "Struct_140614f40_entry layout");
 }
@@ -174,8 +174,8 @@ namespace {
 // Struct_140614f40_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140614f40_self_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char formIdMap[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char indexMap[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614f40_self_2) == 0x40, "Struct_140614f40_self_2 layout");
 }
@@ -456,7 +456,7 @@ namespace {
 // Struct_14061aef0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061aef0_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061aef0_entry) == 0x28, "Struct_14061aef0_entry layout");
 }
@@ -464,7 +464,7 @@ namespace {
 // Struct_14061aef0_refCountObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061aef0_refCountObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061aef0_refCountObj) == 0x10, "Struct_14061aef0_refCountObj layout");
 }
@@ -472,7 +472,7 @@ namespace {
 // Struct_14061aef0_curHead: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061aef0_curHead {
     unsigned char _pad_0[0x200];
-    char* unk200;  // 200
+    char* next;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061aef0_curHead) == 0x208, "Struct_14061aef0_curHead layout");
 }
@@ -491,9 +491,9 @@ static_assert(sizeof(Struct_14061aef0_curFree) == 0x208, "Struct_14061aef0_curFr
 namespace {
 // Struct_14061aef0_curPage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061aef0_curPage {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x1F8];
-    Struct_14061aef0_curPage* unk200;  // 200
+    Struct_14061aef0_curPage* next;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061aef0_curPage) == 0x208, "Struct_14061aef0_curPage layout");
 }
@@ -502,13 +502,13 @@ namespace {
 // field names: those of BGSSaveLoadGame at the same offsets
 struct Struct_14061aef0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char headPage[0x8];           // 08  src: GUESS (medium)
     void* headSlot;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* tailPage;                        // 18  src: GUESS (medium)
     void* freePage;                        // 20  src: GUESS (low)
-    unsigned long long unk28;           // 28
+    unsigned long long writeCursor;           // 28  src: GUESS (low)
     void* worldspaceFormIDMap;                        // 30
-    unsigned int unk38;                 // 38
+    unsigned int queueCount;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14061aef0_self) == 0x40, "Struct_14061aef0_self layout");
@@ -647,9 +647,9 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
         if (count) {
             do {
                 --count;
-                if (entry->unk08) {
-                    BSTScatterTable_NoOpFunctor(entry, ((Struct_140614f40_entry_2*)entry)->unk04);
-                    entry->unk08 = 0;
+                if (entry->next) {
+                    BSTScatterTable_NoOpFunctor(entry, ((Struct_140614f40_entry_2*)entry)->mappedValue);
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);
@@ -668,9 +668,9 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
         if (count) {
             do {
                 --count;
-                if (entry->unk08) {
-                    BSTScatterTable_NoOpFunctor(entry, ((Struct_140614f40_entry_2*)entry)->unk04);
-                    entry->unk08 = 0;
+                if (entry->next) {
+                    BSTScatterTable_NoOpFunctor(entry, ((Struct_140614f40_entry_2*)entry)->mappedValue);
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);
@@ -700,8 +700,8 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
                 id = pSaveLoadGame->GetConvertedFormID(rawId);
             tmp[0] = id;
             if (id)
-                BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->unk08, (int*)tmp, (unsigned*)&self->nextIndex);
-            retval = BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->unk38, &self->nextIndex, tmp);  // src: GUESS (low)
+                BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->formIdMap, (int*)tmp, (unsigned*)&self->nextIndex);
+            retval = BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->indexMap, &self->nextIndex, tmp);  // src: GUESS (low)
             ++self->nextIndex;
         }
     }
@@ -1116,17 +1116,17 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
     SKD_FN(14061aef0);
     Struct_14061aef0_self* self = (Struct_14061aef0_self*)this;
     BaseGuard base;
-    void** headSlot = (void**)&self->unk08;  // src: GUESS (medium) pointer to the current page slot at self+0x08
+    void** headSlot = (void**)&self->headPage;  // src: GUESS (medium) pointer to the current page slot at self+0x08
     char* curHead;  // src: GUESS (medium) page that the walk resumes from
 
-    if (self->unk38 != 0) {
+    if (self->queueCount != 0) {
         do {
             Struct_14061aef0_curPage* readSlot = (Struct_14061aef0_curPage*)*(char***)&self->worldspaceFormIDMap;  // src: GUESS (medium) read cursor into the page
-            Struct_14061aef0_entry* entry = (Struct_14061aef0_entry*)readSlot->unk00;  // src: GUESS (medium) entry stored at the cursor
+            Struct_14061aef0_entry* entry = (Struct_14061aef0_entry*)readSlot->entry;  // src: GUESS (medium) entry stored at the cursor
             if (entry) {
-                Struct_14061aef0_refCountObj* refCountObj = (Struct_14061aef0_refCountObj*)&entry->unk20;  // src: GUESS (medium) embedded object with a refcount at +0x08
+                Struct_14061aef0_refCountObj* refCountObj = (Struct_14061aef0_refCountObj*)&entry->handleRefObject;  // src: GUESS (medium) embedded object with a refcount at +0x08
                 // Release the ref; when the masked count hits zero, call the object's release slot.
-                if (((_InterlockedExchangeAdd((volatile long*)&refCountObj->unk08, -1) - 1) & 0x3FF) == 0) {
+                if (((_InterlockedExchangeAdd((volatile long*)&refCountObj->refCount, -1) - 1) & 0x3FF) == 0) {
                     ((NiRefObject*)refCountObj)->DeleteThis();
                 }
             }
@@ -1137,19 +1137,19 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
                 curHead = curPage;
             } else {
                 curHead = *pageNextSlot;
-                if (curPage == (char*)self->unk18) {
+                if (curPage == (char*)self->tailPage) {
                     // Last page: reset the cursor state.
-                    self->unk28 = 0;
+                    self->writeCursor = 0;
                     *(uint64_t*)&self->worldspaceFormIDMap = 0;
                     self->headSlot = headSlot;
-                    self->unk18 = nullptr;
+                    self->tailPage = nullptr;
                 } else {
                     self->worldspaceFormIDMap = curHead;
                 }
                 DeallocateFromScrapHeap(self, curPage);
                 *headSlot = curHead;
             }
-        } while (--self->unk38 != 0);
+        } while (--self->queueCount != 0);
     } else {
         curHead = (char*)*headSlot;
     }
@@ -1157,13 +1157,13 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
     if (curHead) {
         char* next;  // src: GUESS (medium) next page in the chain
         do {
-            next = ((Struct_14061aef0_curHead*)curHead)->unk200;
-            if (curHead == (char*)self->unk18) {
+            next = ((Struct_14061aef0_curHead*)curHead)->next;
+            if (curHead == (char*)self->tailPage) {
                 // Last page: reset the cursor state.
-                self->unk28 = 0;
+                self->writeCursor = 0;
                 *(uint64_t*)&self->worldspaceFormIDMap = 0;
                 self->headSlot = headSlot;
-                self->unk18 = nullptr;
+                self->tailPage = nullptr;
             } else {
                 self->worldspaceFormIDMap = next;
             }
@@ -1174,8 +1174,8 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
     }
 
     self->headSlot = headSlot;
-    self->unk18 = nullptr;
-    self->unk28 = 0;
+    self->tailPage = nullptr;
+    self->writeCursor = 0;
     self->worldspaceFormIDMap = nullptr;
 
     if (self->freePage) {

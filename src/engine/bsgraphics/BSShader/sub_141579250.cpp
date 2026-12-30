@@ -14,7 +14,7 @@ namespace {
 // Struct_141579250_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_cand {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141579250_cand) == 0x10, "Struct_141579250_cand layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_141579250_cand) == 0x10, "Struct_141579250_cand layo
 namespace {
 // Struct_141579250_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_freeSlot {
-    void* unk00;                        // 00
+    void* entry;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141579250_freeSlot) == 0x10, "Struct_141579250_freeSlot layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_141579250_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_it {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141579250_it) == 0x10, "Struct_141579250_it layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_141579250_prevHome) == 0x10, "Struct_141579250_prevH
 namespace {
 // Struct_141579250_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_value {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141579250_value) == 0x8, "Struct_141579250_value layout");
 }
@@ -62,8 +62,8 @@ struct Struct_141579250_node;
 namespace {
 // Struct_141579250_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_bucket {
-    void* unk00;                        // 00
-    Struct_141579250_bucket* unk08;     // 08
+    void* entry;                        // 00  src: GUESS (medium)
+    Struct_141579250_bucket* next;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141579250_bucket) == 0x10, "Struct_141579250_bucket layout");
 }
@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_141579250_bucket) == 0x10, "Struct_141579250_bucket 
 namespace {
 // Struct_141579250_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_node {
-    void* unk00;                        // 00
+    void* entry;                        // 00  src: GUESS (medium)
     Struct_141579250_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141579250_node) == 0x10, "Struct_141579250_node layout");
@@ -105,11 +105,11 @@ extern "C" char sub_141579250(clib::BSTScatterTableBody* table /* src: GUESS (me
     }
     mask = table->capacity - 1;
     bucket = (Struct_141579250_bucket*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)hash & (unsigned long long)mask)];
-    if (bucket->unk08) {
+    if (bucket->next) {
         node = (Struct_141579250_node*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)hash & (unsigned long long)(table->capacity - 1))];
         do {
-            if (*(unsigned int*)node->unk00 == (unsigned)*key) {
-                node->unk00 = value->unk00;
+            if (*(unsigned int*)node->entry == (unsigned)*key) {
+                node->entry = value->entry;
                 return 1;
             }
             node = node->next;
@@ -123,30 +123,30 @@ extern "C" char sub_141579250(clib::BSTScatterTableBody* table /* src: GUESS (me
             cand = (Struct_141579250_cand*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)mask & (unsigned long long)(freeIdx - 1))];
             freeIdx = mask & (freeIdx - 1);
             table->good = freeIdx;
-            if (cand->unk08)
+            if (cand->next)
                 cand = (Struct_141579250_cand*)freeSlot;
             freeSlot = (Struct_141579250_freeSlot*)cand;
         } while (!cand);
         table->free = count - 1;
-        prevHome = (Struct_141579250_prevHome*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)mask & (unsigned long long)*(unsigned int*)bucket->unk00)];
+        prevHome = (Struct_141579250_prevHome*)&((Struct_TES_interiorCell_el_2*)entries)[((unsigned long long)mask & (unsigned long long)*(unsigned int*)bucket->entry)];
         if ((char*)bucket == (char*)prevHome) {
-            oldNext = bucket->unk08;
-            freeSlot->unk00 = value->unk00;
+            oldNext = bucket->next;
+            freeSlot->entry = value->entry;
             freeSlot->next = oldNext;
-            *(char**)&bucket->unk08 = (char*)freeSlot;
+            *(char**)&bucket->next = (char*)freeSlot;
         } else {
-            for (it = (Struct_141579250_it*)prevHome->freeSlot; (char*)it != (char*)bucket; it = (Struct_141579250_it*)it->unk08)
+            for (it = (Struct_141579250_it*)prevHome->freeSlot; (char*)it != (char*)bucket; it = (Struct_141579250_it*)it->next)
                 prevHome = (Struct_141579250_prevHome*)it;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
             prevHome->freeSlot = (char*)freeSlot;
             oldHead = (char*)table->sentinel;
-            bucket->unk00 = value->unk00;
-            *(char**)&bucket->unk08 = oldHead;
+            bucket->entry = value->entry;
+            *(char**)&bucket->next = oldHead;
         }
     } else {
         head = (Struct_141579250_bucket*)table->sentinel;
-        bucket->unk00 = value->unk00;
-        bucket->unk08 = head;
+        bucket->entry = value->entry;
+        bucket->next = head;
         --table->free;
     }
     return 1;

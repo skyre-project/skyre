@@ -75,7 +75,7 @@ namespace {
 // Struct_14121df60_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121df60_owner {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int flags;  // 18  src: GUESS (medium)
 };
 }
 
@@ -225,8 +225,8 @@ namespace {
 // Struct_14121df60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121df60_entry {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    int unk2C;                          // 2C
+    unsigned char priority[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int actorID;                          // 2C  src: GUESS (low)
     unsigned char _pad_30[0xC];
     unsigned char unk3C;  // 3C
     unsigned char _pad_3D[0x3];
@@ -259,8 +259,8 @@ struct Struct_14121e820_rec {
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk2C;                 // 2C
+    unsigned char priority[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int actorID;                 // 2C  src: GUESS (low)
     float unk30;                        // 30
     float unk34;                        // 34
     float unk38;                        // 38
@@ -580,7 +580,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(float* scale /* src: GUESS (lo
     if (bUseActorAvoidance_Pathfinding) {
         if (*(int*)&this->avoidActorsA.data == 0) {
             Opaque_14121df60_owner* owner = (Opaque_14121df60_owner*)((Struct_14121df60_a0*)this)->unk20;  // src: GUESS (medium)
-            if (!owner || (((Struct_14121df60_owner*)(BSPathingRequest_GetMovementActorAvoidanceParametersAddress((char*)owner)))->unk18 & 3) != 1) {
+            if (!owner || (((Struct_14121df60_owner*)(BSPathingRequest_GetMovementActorAvoidanceParametersAddress((char*)owner)))->flags & 3) != 1) {
                 // UpdateAvoidanceTargets
                 MovementAgentActorAvoider_UpdateAvoidActors(((char*)this) - 0x20, *scale);
                 IMovementControllerRegisterInterface* planner = *(IMovementControllerRegisterInterface**)&((Struct_14121df60_a0*)this)->unk18;  // src: GUESS (medium)
@@ -601,7 +601,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(float* scale /* src: GUESS (lo
                         Struct_14121df60_entry* entry = &((Struct_14121df60_entry*)(((Struct_14121df60_this_b*)this)->unk28))[(uint64_t)entryIndex];  // src: GUESS (medium)
                         MovementAgentActorAvoider* avoidTarget = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress(((Struct_14121df60_a0*)this)->unk20);  // src: GUESS (low)
                         // ShouldAvoidActor hit test
-                        if (MovementActorAvoidanceParameters_ShouldAvoidActor(avoidTarget, *(int*)&this->movementState, (char*)&this->request, entry->unk2C, &entry->unk24)) {
+                        if (MovementActorAvoidanceParameters_ShouldAvoidActor(avoidTarget, *(int*)&this->movementState, (char*)&this->request, entry->actorID, &entry->priority)) {
                             if (entry->unk3C) {
                                 *outResult = 3;
                             } else if (((unsigned char (*)(void*))(*(const IMovementState_vtbl**)(((Struct_14121df60_this*)this)[-1].unk00))->DoGetCollisionFilter)(((Struct_14121df60_this*)this)[-1].unk00)) {
@@ -851,7 +851,7 @@ long long MovementAgentActorAvoider::SaveGame(PathingStreamSaveGame* visitor /* 
         do {
             unsigned long long recordBase = *(unsigned long long*)&this->avoidActorsA;  // src: GUESS (medium)
             Struct_14121e820_rec* rec = (Struct_14121e820_rec*)(recordBase + byteOffset);  // src: GUESS (medium)
-            ((void (*)(void*, unsigned))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWriteNumericID)(visitor, rec->unk2C);
+            ((void (*)(void*, unsigned))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWriteNumericID)(visitor, rec->actorID);
             ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, rec->unk00);
             ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, rec->unk04);
             ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, rec->unk08);
@@ -864,7 +864,7 @@ long long MovementAgentActorAvoider::SaveGame(PathingStreamSaveGame* visitor /* 
             ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, rec->unk1C);
             ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, rec->unk20);
             ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, rec->unk38);
-            MovementAvoidancePriority_Write(&rec->unk24, visitor);
+            MovementAvoidancePriority_Write(&rec->priority, visitor);
             ((void (*)(void*, unsigned char))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_A)(visitor, rec->unk3C);
             byteOffset += 0x40;
         } while (--remaining);

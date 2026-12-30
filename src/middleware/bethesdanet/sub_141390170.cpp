@@ -8,7 +8,7 @@ struct Struct_141390170_a1 {
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x7F0];         // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x7F0];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk800;          // 800
     unsigned char unk808[0x220];        // 808  src: SHAPE (embedded object: address only)
     unsigned long long unkA28;          // A28
@@ -23,8 +23,8 @@ struct Struct_141390170_a2 {
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x7D0];         // 30  src: SHAPE (embedded object: address only)
+    unsigned char text[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char inlineText[0x7D0];         // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk800;          // 800
     unsigned char unk808[0x220];        // 808  src: SHAPE (embedded object: address only)
     unsigned long long unkA28;          // A28
@@ -47,8 +47,8 @@ extern "C" void* sub_141390170(Struct_141390170_a1* self, Struct_141390170_a2* o
     self->unk00 = object->unk00;
     self->unk08 = object->unk08;
     self->unk0A = object->unk0A;
-    Buf* d = (Buf*)&self->unk10;
-    Buf* s = (Buf*)&object->unk10;
+    Buf* d = (Buf*)&self->text;
+    Buf* s = (Buf*)&object->text;
     d->begin = 0;
     d->cur = 0;
     d->end = 0;
@@ -58,7 +58,7 @@ extern "C" void* sub_141390170(Struct_141390170_a1* self, Struct_141390170_a2* o
     d->cur = d->begin;
     if (s->end == s->begin) {
         try {
-            FixedString_Append_93440(d, &object->unk30, s->size);
+            FixedString_Append_93440(d, &object->inlineText, s->size);
         } catch (...) { throw; }
     } else {
         if (d != s) {

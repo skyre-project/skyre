@@ -34,9 +34,9 @@ namespace {
 // Struct_14011f410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011f410_self {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int capacity;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011f410_self) == 0x18, "Struct_14011f410_self layout");
 }
@@ -57,12 +57,12 @@ extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, S
     Struct_14011f410_self* self = (Struct_14011f410_self*)arrayRoot;
     try {
         BSTArrayHeapAllocator_ctor(arrayRoot);
-        BSTArrayBase_ctor((char*)&self->unk10);
+        BSTArrayBase_ctor((char*)&self->count);
 
         Functor f;
         f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.owner = arrayRoot;
-        BSTArrayBase_InitialReserve((char*)&self->unk10, &f, sourceList->count, 0x28);
+        BSTArrayBase_InitialReserve((char*)&self->count, &f, sourceList->count, 0x28);
 
         unsigned count = sourceList->count;
         if (count != 0) {
@@ -71,7 +71,7 @@ extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, S
             for (; src != end; src += 5) {
                 f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 f.owner = arrayRoot;
-                unsigned idx = BSTArrayBase_AddUninitialized((char*)&self->unk10, &f, self->unk08, 0x28);
+                unsigned idx = BSTArrayBase_AddUninitialized((char*)&self->count, &f, self->capacity, 0x28);
                 f.vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
                 if (idx != 0xffffffff) {
                     Struct_14011f410_dst* dst = (Struct_14011f410_dst*)((char*)*arrayRoot + (unsigned long long)idx * 0x28);

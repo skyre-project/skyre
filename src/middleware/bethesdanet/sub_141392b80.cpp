@@ -10,23 +10,23 @@ namespace {
 struct Struct_141392b80_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
     void* firstBuffer;                        // 48  src: GUESS (low)
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* firstBufferEnd;                        // 50  src: GUESS (low)
+    void* firstBufferCapacity;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x30];
     void* secondBuffer;                        // 90  src: GUESS (low)
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
+    void* secondBufferEnd;                        // 98  src: GUESS (low)
+    void* secondBufferCapacity;                        // A0  src: GUESS (low)
     unsigned char _pad_A8[0x40];
-    char unkE8;  // E8
+    char hasValue;  // E8  src: GUESS (low)
     unsigned char _pad_E9[0x7];
-    unsigned char unkF0[0x228];         // F0  src: SHAPE (embedded object: address only)
-    void* unk318;                       // 318
+    unsigned char socketBuffer[0x228];         // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* weakControl;                       // 318  src: GUESS (medium)
     unsigned char _pad_320[0x8];
-    void* unk328;                       // 328
-    unsigned char unk330[0x8];          // 330  src: SHAPE (embedded object: address only)
+    void* callback;                       // 328  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 330  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141392b80_self) == 0x338, "Struct_141392b80_self layout");
 }
@@ -44,36 +44,36 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_141392b80(Struct_141392b80_self* self, char flags) {
     *(void**)self = bnet_NotificationConnectJob_vftable;
-    self->unk18 = bnet_NotificationConnectJob_vftable_for_Observable;
-    bnet_Subscription_Detach((char*)&self->unk18);
-    void (*function)(void*) = *(void (**)(void*))(&self->unk330);
+    self->observable = bnet_NotificationConnectJob_vftable_for_Observable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->unk328);
-    self->unk328 = nullptr;
-    volatile long* weakBlock = *(volatile long**)&self->unk318;
+        function(self->callback);
+    self->callback = nullptr;
+    volatile long* weakBlock = *(volatile long**)&self->weakControl;
     if (weakBlock && _InterlockedExchangeAdd(weakBlock + 3, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)weakBlock + 8))(weakBlock);
-    bnet_Buffer_Close_90b30((char*)&self->unkF0);
-    if (self->unkE8)
-        self->unkE8 = 0;
+    bnet_Buffer_Close_90b30((char*)&self->socketBuffer);
+    if (self->hasValue)
+        self->hasValue = 0;
     void* secondBuffer = self->secondBuffer;
     if (secondBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(secondBuffer);
         self->secondBuffer = nullptr;
-        self->unk98 = nullptr;
-        self->unkA0 = nullptr;
+        self->secondBufferEnd = nullptr;
+        self->secondBufferCapacity = nullptr;
     }
     void* firstBuffer = self->firstBuffer;
     if (firstBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(firstBuffer);
         self->firstBuffer = nullptr;
-        self->unk50 = nullptr;
-        self->unk58 = nullptr;
+        self->firstBufferEnd = nullptr;
+        self->firstBufferCapacity = nullptr;
     }
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk18);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     *(void**)self = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x338);

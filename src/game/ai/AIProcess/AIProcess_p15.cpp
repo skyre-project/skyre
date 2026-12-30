@@ -741,11 +741,11 @@ namespace {
 // Struct_14072d370_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072d370_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x40];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
     void* targetCellRef;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072d370_v9) == 0x68, "Struct_14072d370_v9 layout");
@@ -2211,7 +2211,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
     Struct_14072d370_v9* targetRef = (Struct_14072d370_v9*)targetPtr;
     guard.p = (char*)targetRef;
 
-    if (!targetRef || ((targetRef->unk10 >> 5) & 1) != 0) {
+    if (!targetRef || ((targetRef->formFlags >> 5) & 1) != 0) {
         this->SetTargetForPackage(actor);
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &targetPtr);
         targetRef = (Struct_14072d370_v9*)targetPtr;
@@ -2222,9 +2222,9 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
             return false;
         }
         int* highSlots = (int*)this->middleHigh;
-        highSlots[0x38] = *(int*)&targetRef->unk54;
-        highSlots[0x39] = *(int*)&targetRef->unk58;
-        highSlots[0x3A] = *(int*)&targetRef->unk5C;
+        highSlots[0x38] = *(int*)&targetRef->positionX;
+        highSlots[0x39] = *(int*)&targetRef->positionY;
+        highSlots[0x3A] = *(int*)&targetRef->positionZ;
     }
 
     if ((char)followPackage->packData.packType == 1) {
@@ -2256,9 +2256,9 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
     float distToTarget = actor->GetDistanceSqFromReference((TESObjectREFR*)targetRef, false, false);
     float reachRadius = TESPackage_GetPackageRadiusActorToRefTarget(followPackage, actor, 0);
     float* pos = (float*)((char*)this->middleHigh + 0xE0);
-    float dz = pos[2] - targetRef->unk5C;
-    float dy = pos[1] - targetRef->unk58;
-    float dx = pos[0] - targetRef->unk54;
+    float dz = pos[2] - targetRef->positionZ;
+    float dy = pos[1] - targetRef->positionY;
+    float dx = pos[0] - targetRef->positionX;
     float distSq = dx * dx + dy * dy + dz * dz;
     float thresh = (*(float*)&fAIMoveDistanceToRecalcFollowPath);
     if (distSq <= thresh * thresh && (distToTarget <= reachRadius * reachRadius || !Actor_IsPathingComplete(actor))) {
@@ -2267,11 +2267,11 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
 
     TESObjectCELL* targetCellRef = (TESObjectCELL*)targetRef->targetCellRef;
     TESWorldSpace* targetWorld = ((TESObjectREFR*)targetRef)->GetWorldSpace();
-    if (AIProcess_SetupPathFinding(this, actor, &targetRef->unk54, targetCellRef, targetWorld)) {
+    if (AIProcess_SetupPathFinding(this, actor, &targetRef->positionX, targetCellRef, targetWorld)) {
         int* highCoords = (int*)this->middleHigh;
-        highCoords[0x38] = *(int*)&targetRef->unk54;
-        highCoords[0x39] = *(int*)&targetRef->unk58;
-        highCoords[0x3A] = *(int*)&targetRef->unk5C;
+        highCoords[0x38] = *(int*)&targetRef->positionX;
+        highCoords[0x39] = *(int*)&targetRef->positionY;
+        highCoords[0x3A] = *(int*)&targetRef->positionZ;
         return false;
     }
 

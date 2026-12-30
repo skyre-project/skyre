@@ -24,7 +24,7 @@ struct Struct_140a1dfe0_removeFn {
     long long unk28;                         // 28
     Struct_140a1dfe0_removeFn_unk30* unk30;  // 30
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* nativeCallback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1dfe0_removeFn) == 0x58, "Struct_140a1dfe0_removeFn layout");
 }
@@ -63,7 +63,7 @@ extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
     if (applyFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, str_Apply, str_ShaderParticleGeometry, 0, 1);
         applyFn->unk00 = vtbl_14199cdd8;
-        applyFn->unk50 = (void*)BGSShaderParticleGeometryData_Apply_Native;
+        applyFn->nativeCallback = (void*)BGSShaderParticleGeometryData_Apply_Native;
         int savedTag = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;
         applyFn->unk28 = 0;
@@ -81,7 +81,7 @@ extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
     if (removeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, str_Remove, str_ShaderParticleGeometry, 0, 1);
         removeFn->unk00 = vtbl_14199cdd8;
-        removeFn->unk50 = (void*)sub_140a1dfa0;
+        removeFn->nativeCallback = (void*)sub_140a1dfa0;
         int savedTag2 = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;
         removeFn->unk28 = 0;

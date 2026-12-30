@@ -17,7 +17,7 @@ namespace {
 // Struct_141577170_unk128: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141577170_unk128 {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* lightData;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141577170_unk128) == 0x78, "Struct_141577170_unk128 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_141577170_nx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141577170_nx {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141577170_nx) == 0x10, "Struct_141577170_nx layout");
 }
@@ -59,8 +59,8 @@ namespace {
 // Struct_141577170_np: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141577170_np {
     long long geomListFence;                    // 00  src: GUESS (medium)
-    long long unk08;                    // 08
-    Struct_141577170_unk10* unk10;      // 10
+    long long prev;                    // 08  src: GUESS (medium)
+    Struct_141577170_unk10* geometry;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141577170_np) == 0x18, "Struct_141577170_np layout");
 }
@@ -310,28 +310,28 @@ void BSLight::RemoveStaleGeometry_77170() {
         if (nx == 0)
             this->geomList.unk08 = 0;
         else
-            nx->unk08 = 0;
+            nx->prev = 0;
     } else if ((long long*)cur == (long long*)this->geomList.unk08) {
         this->geomListFence = nullptr;
-        long long* pv = (long long*)cur->unk08;  // src: GUESS (medium) previous node
+        long long* pv = (long long*)cur->prev;  // src: GUESS (medium) previous node
         this->geomList.unk08 = pv;
         if (pv == 0)
             *(long long*)&this->geomList = 0;
         else
             *pv = 0;
     } else {
-        long long* pv = (long long*)cur->unk08;  // src: GUESS (medium) previous node
+        long long* pv = (long long*)cur->prev;  // src: GUESS (medium) previous node
         Struct_141577170_nx* nx = (Struct_141577170_nx*)cur->geomListFence;  // src: GUESS (high) next node
         this->geomListFence = nx;
         if (pv != 0) *pv = (long long)nx;
-        if (nx != 0) *(long long**)&nx->unk08 = pv;
+        if (nx != 0) *(long long**)&nx->prev = pv;
     }
     this->geomList.unk10 = (int)this->geomList.unk10 - 1;
     Struct_141577170_np* n = (Struct_141577170_np*)this->geomListFence;  // src: GUESS (medium) drain cursor
     while (n != 0) {
         *(long long*)&this->geomListFence = n->geomListFence;
-        if (n->unk10 != 0) {
-            Opaque_141577170_h* h = (Opaque_141577170_h*)((Struct_141577170_unk128*)n->unk10->unk128)->unk70;  // src: GUESS (medium) owner handler
+        if (n->geometry != 0) {
+            Opaque_141577170_h* h = (Opaque_141577170_h*)((Struct_141577170_unk128*)n->geometry->unk128)->lightData;  // src: GUESS (medium) owner handler
             if (h != 0) BSShaderPropertyLightData_RemoveLight((char*)h, this);
             Struct_141577170_np* np = n;  // src: GUESS (low) node argument for removal
             Out out;  // src: GUESS (medium) holds returned reference

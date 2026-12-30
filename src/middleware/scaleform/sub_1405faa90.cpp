@@ -11,7 +11,7 @@ namespace {
 // Struct_1405faa90_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405faa90_v9 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405faa90_v9) == 0x50, "Struct_1405faa90_v9 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1405faa90_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405faa90_v14 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405faa90_v14) == 0xC, "Struct_1405faa90_v14 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1405faa90_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405faa90_v15 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405faa90_v15) == 0x10, "Struct_1405faa90_v15 layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_1405faa90_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405faa90_v16 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405faa90_v16) == 0x10, "Struct_1405faa90_v16 layout");
 }
@@ -59,8 +59,8 @@ namespace {
 // Struct_1405faa90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405faa90_v18 {
     char* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405faa90_v18) == 0x10, "Struct_1405faa90_v18 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1405faa90_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405faa90_v8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405faa90_v8) == 0xC, "Struct_1405faa90_v8 layout");
 }
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_1405faa90_v8) == 0xC, "Struct_1405faa90_v8 layout");
 namespace {
 // Struct_1405faa90_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405faa90_a3 {
-    void* unk00;                        // 00
+    void* bufferData;                        // 00  src: GUESS (low)
     void* callerBuffer;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405faa90_a3) == 0x10, "Struct_1405faa90_a3 layout");
@@ -138,10 +138,10 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
         bufferRef.b = 0;
         Struct_1405faa90_v8* unk08 = (Struct_1405faa90_v8*)bufferPtr->callerBuffer;
         if (unk08) {
-            _InterlockedIncrement((volatile long*)&unk08->unk08);
+            _InterlockedIncrement((volatile long*)&unk08->refCount);
             unk08 = (Struct_1405faa90_v8*)bufferPtr->callerBuffer;
         }
-        bufferRef.a = bufferPtr->unk00;
+        bufferRef.a = bufferPtr->bufferData;
         bufferRef.b = unk08;
         recordText[3] = &bufferRef;
         contextSlot = responseCtx;
@@ -160,24 +160,24 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
         queuedResponse.b = 0;
         Struct_1405faa90_v14* controlBlock = (Struct_1405faa90_v14*)imageResult.b;
         if (controlBlock) {
-            _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+            _InterlockedIncrement((volatile long*)&controlBlock->refCount);
             controlBlock = (Struct_1405faa90_v14*)imageResult.b;
         }
         queuedResponse = imageResult;
-        BNETRequester_QueueResponse((char*)&requester->unk48, &queuedResponse);
+        BNETRequester_QueueResponse((char*)&requester->responseQueue, &queuedResponse);
         if (controlBlock) {
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
                 Struct_1405faa90_v15* releasedResponse = (Struct_1405faa90_v15*)imageResult.b;
                 (**(void (***)(void*))releasedResponse)(releasedResponse);
-                if (_InterlockedExchangeAdd((volatile long*)&releasedResponse->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&releasedResponse->weakCount, -1) == 1)
                     (*(void (**)(void*))(*(char**)releasedResponse + 8))(releasedResponse);
             }
         }
         Struct_1405faa90_v16* releasedBuffer = (Struct_1405faa90_v16*)bufferRef.b;
         if (releasedBuffer) {
-            if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->refCount, -1) == 1) {
                 (**(void (***)(void*))releasedBuffer)(releasedBuffer);
-                if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->weakCount, -1) == 1)
                     ((NiRefObject*)releasedBuffer)->DeleteThis();
             }
         }
@@ -187,10 +187,10 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
     long long result = 0;
     Struct_1405faa90_v18* callerBuffer = (Struct_1405faa90_v18*)bufferPtr->callerBuffer;
     if (callerBuffer) {
-        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&callerBuffer->unk08, -1);
+        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&callerBuffer->refCount, -1);
         if ((unsigned)result == 1) {
             result = (*(long long (**)(void*))(callerBuffer->unk00))(callerBuffer);
-            if (_InterlockedExchangeAdd((volatile long*)&callerBuffer->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&callerBuffer->weakCount, -1) == 1)
                 return (*(long long (**)(void*))(callerBuffer->unk00 + 8))(callerBuffer);
         }
     }

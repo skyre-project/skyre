@@ -14,7 +14,7 @@ namespace {
 // Struct_14132e580_fn_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132e580_fn_dst {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132e580_fn_dst) == 0x40, "Struct_14132e580_fn_dst layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14132e580_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132e580_owner {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132e580_owner) == 0x40, "Struct_14132e580_owner layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14132e580_owner) == 0x40, "Struct_14132e580_owner la
 namespace {
 // Struct_14132e580_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132e580_query {
-    void* unk00;  // 00
+    void* contentIDs;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -181,7 +181,7 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
 
         unsigned int count = query->count;
         if (count != 0) {
-            char** it = (char**)query->unk00;
+            char** it = (char**)query->contentIDs;
             char** end = it + count;
             while (it != end) {
                 TempStr tmp_str;  // src: GUESS (medium)
@@ -316,19 +316,19 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
                 ((BSPlatform__BSAsyncRequestBase*)mem)->BSAsyncRequestBase((void**)&async_res);
                 *mem = vtbl_141ad1848;
                 Struct_14132e580_fn_dst* fn_dst = (Struct_14132e580_fn_dst*)(mem + 9);
-                fn_dst->unk38 = nullptr;
-                long long fn_impl = owner->unk38;
+                fn_dst->callback = nullptr;
+                long long fn_impl = owner->callback;
                 if (fn_impl) {
                     if (fn_impl == (long long)owner) {
-                        fn_dst->unk38 = (*(void* (**)(long long, void**))(*(long long*)fn_impl + 8))(fn_impl, (void**)fn_dst);
-                        long long fn_impl2 = owner->unk38;
+                        fn_dst->callback = (*(void* (**)(long long, void**))(*(long long*)fn_impl + 8))(fn_impl, (void**)fn_dst);
+                        long long fn_impl2 = owner->callback;
                         if (fn_impl2) {
                             (*(void (**)(long long, bool))(*(long long*)fn_impl2 + 0x20))(fn_impl2, fn_impl2 != (long long)owner);
-                            owner->unk38 = 0;
+                            owner->callback = 0;
                         }
                     } else {
-                        fn_dst->unk38 = (void*)fn_impl;
-                        owner->unk38 = 0;
+                        fn_dst->callback = (void*)fn_impl;
+                        owner->callback = 0;
                     }
                 }
             } else {
@@ -357,10 +357,10 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
         bnet_SearchParams_dtor(&req_buf);
     }
 
-    long long fn_rem = owner->unk38;
+    long long fn_rem = owner->callback;
     if (fn_rem) {
         (*(void (**)(long long, bool))(*(long long*)fn_rem + 0x20))(fn_rem, fn_rem != (long long)owner);
-        owner->unk38 = 0;
+        owner->callback = 0;
     }
 
     return result;

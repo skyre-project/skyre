@@ -8,7 +8,7 @@ namespace {
 // Struct_1411f05f0_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f05f0_slot_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f05f0_slot_2) == 0x10, "Struct_1411f05f0_slot_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1411f05f0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f05f0_slot {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f05f0_slot) == 0x18, "Struct_1411f05f0_slot layout");
 }
@@ -25,16 +25,16 @@ static_assert(sizeof(Struct_1411f05f0_slot) == 0x18, "Struct_1411f05f0_slot layo
 namespace {
 // Struct_1411f05f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f05f0_self {
-    void* unk00;  // 00
+    void* paths;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int pathCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned char indexMap[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 24  src: GUESS (medium)
+    unsigned int freeCount;                 // 28  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    char* unk40;  // 40
+    char* entries;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f05f0_self) == 0x48, "Struct_1411f05f0_self layout");
 }
@@ -49,33 +49,33 @@ extern "C" void* DAT_1433508f8;
 
 extern "C" void sub_1411f05f0(Struct_1411f05f0_self* self) {
     ClearPointerArray_DeleteElements(self, true);
-    Struct_1411f05f0_slot* slot = (Struct_1411f05f0_slot*)self->unk40;  // src: GUESS (medium) first entry of slot table
+    Struct_1411f05f0_slot* slot = (Struct_1411f05f0_slot*)self->entries;  // src: GUESS (medium) first entry of slot table
     unsigned count;  // src: GUESS (medium) slot count at +0x24
     if (slot) {
-        count = self->unk24;
+        count = self->capacity;
         if (count) {
             do {
                 --count;
-                if (slot->unk10) {
-                    EmptyFunction_f1fd0(slot, ((Struct_1411f05f0_slot_2*)slot)->unk08);
-                    slot->unk10 = 0;
+                if (slot->next) {
+                    EmptyFunction_f1fd0(slot, ((Struct_1411f05f0_slot_2*)slot)->payload);
+                    slot->next = 0;
                 }
                 ++slot;
             } while (count);
-            count = self->unk24;
+            count = self->capacity;
         }
     } else {
-        self->unk24 = 0;
+        self->capacity = 0;
         count = 0;
     }
-    self->unk28 = count;
-    self->unk2C = count;
-    FreeEntryArray(&self->unk20);
-    if (self->unk00) {
+    self->freeCount = count;
+    self->lastFreeIndex = count;
+    FreeEntryArray(&self->indexMap);
+    if (self->paths) {
         BSTArrayHeapAllocator_Deallocate(self);
-        self->unk10 = 0;
+        self->pathCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk10);
+    BSTArrayBase_dtor_e0ca0(&self->pathCount);
     BSTArrayHeapAllocator_dtor(self);
     BSPrecomputedNavmeshInfoPathMap_pInstance = 0;
 }

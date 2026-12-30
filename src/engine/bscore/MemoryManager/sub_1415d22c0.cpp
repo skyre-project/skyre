@@ -9,7 +9,7 @@ namespace {
 // Struct_1415d22c0_DAT_14369ad98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d22c0_DAT_14369ad98 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long controlBlock;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d22c0_DAT_14369ad98) == 0x10, "Struct_1415d22c0_DAT_14369ad98 layout");
 }
@@ -17,13 +17,13 @@ static_assert(sizeof(Struct_1415d22c0_DAT_14369ad98) == 0x10, "Struct_1415d22c0_
 namespace {
 // Struct_1415d22c0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415d22c0_entry {
-    long long unk00;  // 00
+    long long name;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
+    long long nameLength;                    // 10  src: GUESS (medium)
     long long capacity;                    // 18  src: GUESS (low)
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long itemsBegin;                    // 20  src: GUESS (low)
+    long long itemsEnd;                    // 28  src: GUESS (low)
+    long long itemsCapacity;                    // 30  src: GUESS (low)
     long long buffer;                    // 38  src: GUESS (low)
     long long unk40;                    // 40
     long long unk48;                    // 48
@@ -55,7 +55,7 @@ extern "C" void sub_1415d22c0() {
     // Stage 1: release handles in the first table, then free the table itself.
     if (g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator) {
         if (g_MemoryManager_Shutdown_bb9b0_BSTArrayBase_3) {
-            handleEntry = &((Struct_1415d22c0_DAT_14369ad98*)g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator)->unk08;
+            handleEntry = &((Struct_1415d22c0_DAT_14369ad98*)g_MarketplaceEvents_RegisterHandlers_BSTArrayHeapAllocator)->controlBlock;
             handlesLeft = g_MemoryManager_Shutdown_bb9b0_BSTArrayBase_3;
             do {
                 // sub_14010bd30 is SharedPtrControlBlock_Decref
@@ -88,21 +88,21 @@ extern "C" void sub_1415d22c0() {
                 entry->unk40 = 0;
                 entry->unk48 = 0;
             }
-            buffer2 = entry->unk20;
+            buffer2 = entry->itemsBegin;
             if (buffer2) {
-                if (((entry->unk30 - buffer2) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
+                if (((entry->itemsCapacity - buffer2) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
                     if ((unsigned __int64)(buffer2 - *(__int64*)(buffer2 - 8) - 8) > 0x1F)
                         goto LABEL_30;
                     buffer2 = *(__int64*)(buffer2 - 8);
                 }
                 ((void (*)(void*))operator_delete_sized)((void*)buffer2);
-                entry->unk20 = 0;
-                entry->unk28 = 0;
-                entry->unk30 = 0;
+                entry->itemsBegin = 0;
+                entry->itemsEnd = 0;
+                entry->itemsCapacity = 0;
             }
             capacity = entry->capacity;
             if (capacity >= 0x10) {
-                buffer3 = entry->unk00;
+                buffer3 = entry->name;
                 if (capacity + 1 >= 0x1000) {
                     if ((unsigned __int64)(buffer3 - *(__int64*)(buffer3 - 8) - 8) > 0x1F) {
                     LABEL_30:
@@ -112,7 +112,7 @@ extern "C" void sub_1415d22c0() {
                 }
                 ((void (*)(void*))operator_delete_sized)((void*)buffer3);
             }
-            entry->unk10 = 0;
+            entry->nameLength = 0;
             entry->capacity = 0xF;  // reset to small-buffer capacity
             *(char*)entry = 0;
             ((void (*)(void*))operator_delete_sized)(entry);

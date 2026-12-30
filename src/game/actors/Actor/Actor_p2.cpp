@@ -125,7 +125,7 @@ namespace {
 // Struct_14068d490_mgr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14068d490_mgr_h {
     unsigned char _pad_0[0x4B8];
-    unsigned char unk4B8[0x8];  // 4B8
+    unsigned char outputModels[0x8];  // 4B8  src: GUESS (medium)
 };
 }
 
@@ -149,9 +149,9 @@ namespace {
 // Struct_14067a7e0_o_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14067a7e0_o_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    unsigned char unk30[0x8];  // 30
+    unsigned char fullName[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -174,7 +174,7 @@ namespace {
 // Struct_14068d490_mgr_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14068d490_mgr_b {
     unsigned char _pad_0[0xC53];
-    unsigned char unkC53;  // C53
+    unsigned char hasOutputModel;  // C53  src: GUESS (medium)
 };
 }
 
@@ -197,12 +197,12 @@ struct Struct_14068e150_currentProcess {
 namespace {
 // Struct_1406b1ab0_self_b: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1406b1ab0_self_b {
-    unsigned char unk00[0x10];          // 00
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    unsigned char graphHolder[0x10];          // 00  src: GUESS (low)
+    float angleX;                        // 10  src: GUESS (medium)
+    float angleY;                        // 14  src: GUESS (medium)
+    float angleZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x74];
-    unsigned int unk90;                 // 90
+    unsigned int stateFlags;                 // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];         // 94
 };
 }
@@ -291,7 +291,7 @@ namespace {
 // Struct_14068d490_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068d490_subObj {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14068d490_subObj) == 0x38, "Struct_14068d490_subObj layout");
 }
@@ -319,7 +319,7 @@ namespace {
 // Struct_1406b1ab0_refNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b1ab0_refNode {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b1ab0_refNode) == 0xC, "Struct_1406b1ab0_refNode layout");
 }
@@ -347,7 +347,7 @@ namespace {
 // Struct_14067a7e0_attackLoopSound: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067a7e0_attackLoopSound {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067a7e0_attackLoopSound) == 0x28, "Struct_14067a7e0_attackLoopSound layout");
 }
@@ -356,13 +356,13 @@ namespace {
 // Struct_14067a7e0_sing: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067a7e0_sing {
     unsigned char _pad_0[0x1F8];
-    void* unk1F8;  // 1F8
+    void* stateAction;  // 1F8  src: GUESS (low)
     unsigned char _pad_200[0x198];
-    void* unk398;  // 398
+    void* swimAction;  // 398  src: GUESS (medium)
     unsigned char _pad_3A0[0x85B];
-    unsigned char unkBFB;  // BFB
+    unsigned char hasStateAction;  // BFB  src: GUESS (low)
     unsigned char _pad_BFC[0x33];
-    unsigned char unkC2F;  // C2F
+    unsigned char hasSwimAction;  // C2F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067a7e0_sing) == 0xC30, "Struct_14067a7e0_sing layout");
 }
@@ -371,7 +371,7 @@ namespace {
 // Struct_14067a7e0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067a7e0_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_14067a7e0_DAT_14219e5c0) == 0x164, "Struct_14067a7e0_DAT_14219e5c0 layout");
 }
@@ -380,7 +380,7 @@ namespace {
 // Struct_14067a7e0_r1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067a7e0_r1 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char packageType;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14067a7e0_r1) == 0x25, "Struct_14067a7e0_r1 layout");
 }
@@ -389,8 +389,8 @@ namespace {
 // Struct_14067a7e0_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067a7e0_rb {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067a7e0_rb) == 0xC, "Struct_14067a7e0_rb layout");
 }
@@ -532,8 +532,8 @@ namespace {
 // Struct_14068d490_soundOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068d490_soundOwner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];  // +20
-    void* unk30;  // 30
+    unsigned char outputModel[0x10];  // +20  src: GUESS (medium)
+    void* attenuation;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14068d490_soundOwner) == 0x38, "Struct_14068d490_soundOwner layout");
 }
@@ -542,7 +542,7 @@ namespace {
 // Struct_14068d490_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068d490_objectReference {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int baseFlags;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068d490_objectReference) == 0x3C, "Struct_14068d490_objectReference layout");
 }
@@ -551,7 +551,7 @@ namespace {
 // Struct_14068d490_targetRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068d490_targetRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14068d490_targetRef) == 0x1B, "Struct_14068d490_targetRef layout");
 }
@@ -560,9 +560,9 @@ namespace {
 // Struct_14068d490_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068d490_mgr {
     unsigned char _pad_0[0x460];
-    char* unk460;  // 460
+    char* voiceCategory;  // 460  src: GUESS (medium)
     unsigned char _pad_468[0x7E0];
-    unsigned char unkC48;  // C48
+    unsigned char hasVoiceCategory;  // C48  src: GUESS (medium)
     unsigned char _pad_C49[0x7];
 };
 static_assert(sizeof(Struct_14068d490_mgr) == 0xC50, "Struct_14068d490_mgr layout");
@@ -686,8 +686,8 @@ namespace {
 // Struct_14067a7e0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14067a7e0_rbx {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0xD8];          // 20  src: SHAPE (embedded object: address only)
-    char* unkF8;                        // F8
+    unsigned char handleRefObject[0xD8];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* currentProcess;                        // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067a7e0_rbx) == 0x100, "Struct_14067a7e0_rbx layout");
 }
@@ -793,7 +793,7 @@ namespace {
 // Struct_1406b1ab0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b1ab0_self {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* currentProcess;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b1ab0_self) == 0x30, "Struct_1406b1ab0_self layout");
 }
@@ -888,7 +888,7 @@ static_assert(sizeof(Struct_1406756b0_ownerSub) == 0x8, "Struct_1406756b0_ownerS
 namespace {
 // Struct_14068d490_c0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068d490_c0 {
-    Struct_14068d490_obj* unk00;  // 00
+    Struct_14068d490_obj* resourceEntry;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068d490_c0) == 0x8, "Struct_14068d490_c0 layout");
 }
@@ -897,7 +897,7 @@ namespace {
 // Struct_14068d490_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068d490_obj {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14068d490_obj) == 0x10, "Struct_14068d490_obj layout");
 }
@@ -940,7 +940,7 @@ namespace {
 // Struct_1406b1ab0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b1ab0_handle {
     unsigned char _pad_0[0x137];
-    unsigned char unk137;  // 137
+    unsigned char processLevel;  // 137  src: GUESS (low) (field of AIProcess)
 };
 static_assert(sizeof(Struct_1406b1ab0_handle) == 0x138, "Struct_1406b1ab0_handle layout");
 }
@@ -1021,12 +1021,12 @@ namespace {
 struct Struct_1406b1ab0_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int capacityFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0xC];
     unsigned int index;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
@@ -2332,7 +2332,7 @@ void Actor::Update_14067a7e0(float dt) {
         if (!rbx) {
             grp = 0;
         } else {
-            AIProcess* hr = (AIProcess*)rbx->unkF8;
+            AIProcess* hr = (AIProcess*)rbx->currentProcess;
             bhkCharacterController* x = (bhkCharacterController*)(hr ? (char*)AIProcess_GetCharController(hr) : 0);
             if (hr && x) {
                 unsigned tmp[2];
@@ -2346,8 +2346,8 @@ void Actor::Update_14067a7e0(float dt) {
         if (grp != charController->stickyCollisionGroup) charController->numCollisions = 0;
         charController->stickyCollisionGroup = grp;
         if (rbx) {
-            char* o = (char*)&rbx->unk20;
-            int old = _InterlockedExchangeAdd((volatile long*)&((Struct_14067a7e0_o_b*)o)->unk08[0], -1);
+            char* o = (char*)&rbx->handleRefObject;
+            int old = _InterlockedExchangeAdd((volatile long*)&((Struct_14067a7e0_o_b*)o)->refCount[0], -1);
             if (((old - 1) & 0x3ff) == 0) ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)o)->DeleteThis)(o);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -2386,7 +2386,7 @@ L358:
         if (!BSSoundHandle_IsValid((int*)&attackHandle)) {
             char* o = ((char* (*)(char*))vf(this, SlotOf(Actor, GetFireNode)))((char*)this);
             if (!o) o = ((char* (*)(char*))vf(this, SlotOf(Actor, Get3D2)))((char*)this);
-            BSISoundDescriptor* rbx2 = (BSISoundDescriptor*)((Struct_14067a7e0_attackLoopSound*)weapon->attackLoopSound)->unk20;
+            BSISoundDescriptor* rbx2 = (BSISoundDescriptor*)((Struct_14067a7e0_attackLoopSound*)weapon->attackLoopSound)->soundDescriptor;
             BSAudioManager_GetSoundHandle((char*)BSAudioManager_GetSingleton_ca610(), &attackHandle, (char*)rbx2, 0);
             attackHandle.b = 1;
             BSSoundHandle_SetObjectToFollow((int*)&attackHandle, (NiNode*)o);
@@ -2434,7 +2434,7 @@ L4af:
         if ((char)bll == this->IsTargetable()) goto L60c;
         this->ResetAIProcessFlags();
         Struct_14067a7e0_sing* sing = (Struct_14067a7e0_sing*)BGSDefaultObjectManager_func();
-        Opaque_14067a7e0_act2* act2 = (Opaque_14067a7e0_act2*)(sing->unkBFB ? sing->unk1F8 : 0);
+        Opaque_14067a7e0_act2* act2 = (Opaque_14067a7e0_act2*)(sing->hasStateAction ? sing->stateAction : 0);
         fireAction(act, 2, (char*)this, act2);
     }
 L60c:
@@ -2445,7 +2445,7 @@ L60c:
     }
     NiBlendTransformInterpolator_bsAlwaysBlend = 0;
     if (!charController) goto L10da;
-    if (((Struct_14067a7e0_DAT_14219e5c0*)UI_pInstance)->unk160 > 0) goto L10da;
+    if (((Struct_14067a7e0_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0) goto L10da;
     if (((unsigned char (*)(char*, int))vf(this, SlotOf(Actor, IsDead)))((char*)this, 0)) goto L10da;
     waterDepth = Actor_IsPointDeepUnderWater(this, this->data.location.z, process);
     r13b = waterDepth >= kFloat_0p01_copy3;
@@ -2583,7 +2583,7 @@ L7a8:
             AIProcess* processRec = this->currentProcess;
             if (processRec) {
                 Struct_14067a7e0_r1* animProcess = (Struct_14067a7e0_r1*)processRec->GetPackageThatIsRunning();
-                if (animProcess && animProcess->unk24 == 0x1d) {
+                if (animProcess && animProcess->packageType == 0x1d) {
                     fadj = v49;
                     goto L810;
                 }
@@ -2642,7 +2642,7 @@ L810:
                     BSAudioManager_GetSoundHandleByName((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), (uint32_t*)&h70, "CWaterHumanoid", 0x11);
                     if (BSSoundHandle_IsPlaying(&h70)) goto L106c;
                     Struct_14067a7e0_rb* rb = (Struct_14067a7e0_rb*)&this->data.location;
-                    BSSoundHandle_SetPosition_c99c0(&h70, *(float*)rb, rb->unk04, rb->unk08);
+                    BSSoundHandle_SetPosition_c99c0(&h70, *(float*)rb, rb->y, rb->z);
                     BSSoundHandle_SetVolume(&h70, volumeScale);
                     BSSoundHandle_Play((int*)&h70);
                     TESObjectCELL* pr = process;
@@ -2652,8 +2652,8 @@ L810:
                         if (((unsigned char (*)(char*))vf(o, SlotOf(TESForm, GetDangerous)))(o)) goto L106c;  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                     pos3[0] = *(float*)rb;
-                    pos3[1] = rb->unk04;
-                    pos3[2] = rb->unk08;
+                    pos3[1] = rb->y;
+                    pos3[2] = rb->z;
                     pos3[2] = this->GetRelevantWaterHeight();
                     {
                         float ang = GetRandomFloat01();
@@ -2757,7 +2757,7 @@ Ledc:
         charController->wantState = 5;
         {
             Struct_14067a7e0_sing* sing = (Struct_14067a7e0_sing*)BGSDefaultObjectManager_func();
-            Opaque_14067a7e0_act3* act3 = (Opaque_14067a7e0_act3*)(sing->unkC2F ? sing->unk398 : 0);
+            Opaque_14067a7e0_act3* act3 = (Opaque_14067a7e0_act3*)(sing->hasSwimAction ? sing->swimAction : 0);
             fireAction(act, 2, (char*)this, act3);
         }
     }
@@ -2769,7 +2769,7 @@ L1076: {
     if (!o) goto L10da;
     if (!((unsigned char (*)(char*))vf(o, SlotOf(TESForm, GetDangerous)))(o)) goto L10da;  // class: GUESS (confidence: medium) (read, not recorded)
     float k = appTimer_2;
-    char* fullName = (char*)&((Struct_14067a7e0_o_b*)o)->unk30[0];
+    char* fullName = (char*)&((Struct_14067a7e0_o_b*)o)->fullName[0];
     unsigned short cnt = ((unsigned short (*)(char*))vf(fullName, SlotOf(TESFullName, GetFullNameLength)))(fullName);  // class: GUESS (confidence: medium) (read, not recorded)
     float amt = (float)(int)(unsigned)cnt * k;
     if (!(amt > 0.0f)) goto L10da;
@@ -3619,8 +3619,8 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
 
     if (!soundOwner) {
         char* mgr = (char*)BGSDefaultObjectManager_func();
-        if (*(uint8_t*)&((Struct_14068d490_mgr_b*)((char*)mgr + (uintptr_t)isPlayer))->unkC53) {
-            soundOwner = ((char**)((Struct_14068d490_mgr_h*)mgr)->unk4B8)[(uintptr_t)isPlayer];
+        if (*(uint8_t*)&((Struct_14068d490_mgr_b*)((char*)mgr + (uintptr_t)isPlayer))->hasOutputModel) {
+            soundOwner = ((char**)((Struct_14068d490_mgr_h*)mgr)->outputModels)[(uintptr_t)isPlayer];
         } else {
             soundOwner = nullptr;
         }
@@ -3633,7 +3633,7 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
         } else if (flag99) {
             flag25 = false;
         } else {
-            BSISoundOutputModel__BSIAttenuationCharacteristics* distObj = (BSISoundOutputModel__BSIAttenuationCharacteristics*)((Struct_14068d490_soundOwner*)soundOwner)->unk30;
+            BSISoundOutputModel__BSIAttenuationCharacteristics* distObj = (BSISoundOutputModel__BSIAttenuationCharacteristics*)((Struct_14068d490_soundOwner*)soundOwner)->attenuation;
             float maxDist;
             if (distObj) {
                 maxDist = distObj->GetMaxDistance();
@@ -3666,7 +3666,7 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
         }
 
         if (!lipData && flag26 && !this->currentProcess->GetWaitingforLipFile() &&
-            ((((Struct_14068d490_objectReference*)this->data.objectReference)->unk38 >> 20) & 1) == 0) {
+            ((((Struct_14068d490_objectReference*)this->data.objectReference)->baseFlags >> 20) & 1) == 0) {
             bool skipAll = false;
             if (secondaryFlag && !AIProcess_GetLipFileFailed((char*)this->currentProcess)) {
                 if (soundPath) {
@@ -3705,7 +3705,7 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
         }
 
         if (targetRef && targetRef != (char*)self) {
-            Actor* target = (Actor*)((((Struct_14068d490_targetRef*)targetRef)->unk1A == 0x3E) ? targetRef : nullptr);
+            Actor* target = (Actor*)((((Struct_14068d490_targetRef*)targetRef)->formType == 0x3E) ? targetRef : nullptr);
             if (target) {
                 bool needAnim = true;
                 if (target->currentProcess) {
@@ -3729,9 +3729,9 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
         if (lipData && node318) {
             lipLen = (float)(unsigned int)lipData[0] * scale30;
             Struct_14068d490_c0* unk = (Struct_14068d490_c0*)AIProcess_GetLipAnimHandle((char*)this->currentProcess);
-            Struct_14068d490_obj* obj = unk->unk00;
-            if (obj && (((obj->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                char* p = (char*)unk->unk00;
+            Struct_14068d490_obj* obj = unk->resourceEntry;
+            if (obj && (((obj->stateFlags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+                char* p = (char*)unk->resourceEntry;
                 char* newPtr = nullptr;
                 long long tmp68 = 0;
                 long long tmp60 = 0;
@@ -3808,12 +3808,12 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
         char* audioMgr = (char*)BSAudioManager_GetSingleton_ca610();
         ((void (*)(char*, int*, void*, int, int, char*))BSAudioManager_GetSoundHandleByFile)(audioMgr, soundHandle, idObj, argB, argC, soundPath);
 
-        BSSoundHandle_SetOutputModel(soundHandle, soundOwner ? ((char*)&((Struct_14068d490_soundOwner*)soundOwner)->unk20[0]) : nullptr);
+        BSSoundHandle_SetOutputModel(soundHandle, soundOwner ? ((char*)&((Struct_14068d490_soundOwner*)soundOwner)->outputModel[0]) : nullptr);
 
         if (flag99 || isPlayer) {
             Struct_14068d490_mgr* mgr = (Struct_14068d490_mgr*)BGSDefaultObjectManager_func();
-            Struct_14068d490_subObj* subObj = (Struct_14068d490_subObj*)(mgr->unkC48 ? mgr->unk460 : nullptr);
-            BSSoundHandle_SetSoundCategory(soundHandle, subObj ? (long long)&subObj->unk30 : 0LL, 0x3E8u);
+            Struct_14068d490_subObj* subObj = (Struct_14068d490_subObj*)(mgr->hasVoiceCategory ? mgr->voiceCategory : nullptr);
+            BSSoundHandle_SetSoundCategory(soundHandle, subObj ? (long long)&subObj->soundCategory : 0LL, 0x3E8u);
         } else {
             TESAudio_CategorizeVoice(self, soundHandle);
         }
@@ -3940,7 +3940,7 @@ void Actor::UpdateSoundCallBack() {
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)headingTarget, (long long*)&headingRef.p);
                 Struct_14068d490_targetRef* headingRefObj = (Struct_14068d490_targetRef*)headingRef.p;
                 if (headingRefObj) {
-                    Struct_14068e150_v18* headingActor = (Struct_14068e150_v18*)((headingRefObj->unk1A == 0x3E) ? (char*)headingRefObj : nullptr);
+                    Struct_14068e150_v18* headingActor = (Struct_14068e150_v18*)((headingRefObj->formType == 0x3E) ? (char*)headingRefObj : nullptr);
                     if (headingActor) {
                         Opaque_14068e150_v19* headingProc = (Opaque_14068e150_v19*)headingActor->headingProc;
                         if (headingProc && (char*)headingActor != (char*)g_pPlayer) {
@@ -4876,7 +4876,7 @@ unsigned int Actor::MoveToMiddleHigh() {
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hPtr, (long long*)&refGuard.p);
                 Struct_14068d490_targetRef* targetRefView = (Struct_14068d490_targetRef*)refGuard.p;
                 if (targetRefView) {
-                    Struct_140696060_v41* actorView = (Struct_140696060_v41*)((targetRefView->unk1A == 0x3E) ? (char*)targetRefView : nullptr);
+                    Struct_140696060_v41* actorView = (Struct_140696060_v41*)((targetRefView->formType == 0x3E) ? (char*)targetRefView : nullptr);
                     if (actorView && ((actorView->unk204 >> 12) & 1) == 0) {
                         this->EndInterruptPackage(0);
                         float rad = kFloat_5000;
@@ -5533,17 +5533,17 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
     Struct_1406b1ab0_self* self /* src: GUESS (medium) */ = (Struct_1406b1ab0_self*)this;
     float euler[3] = {0.0f, 0.0f, 0.0f};  // [rsp+0x20], +0x24, +0x28 (src: GUESS (low))
     NiMatrix3_ToEulerAnglesZXY(transform, &euler[2], &euler[0], &euler[1]);  // src: GUESS (low)
-    Struct_1406b1ab0_handle* handle = (Struct_1406b1ab0_handle*)self->unk28;  // src: GUESS (medium)
+    Struct_1406b1ab0_handle* handle = (Struct_1406b1ab0_handle*)self->currentProcess;  // src: GUESS (medium)
     bhkCharacterController* proxy = 0;  // src: GUESS (medium) collision proxy record
     if (handle) {
         proxy = AIProcess_GetCharController((AIProcess*)handle);
-        handle = (Struct_1406b1ab0_handle*)self->unk28;
+        handle = (Struct_1406b1ab0_handle*)self->currentProcess;
     }
     Actor* actor = (Actor*)((char*)self - 0xd0);  // src: GUESS (medium) owning actor
-    if (handle && !handle->unk137) {
+    if (handle && !handle->processLevel) {
         float rot[9];  // src: GUESS (medium)
         float yawOut = 0.0f;  // src: GUESS (low)
-        unsigned flags = *(unsigned*)&((Struct_1406b1ab0_self_b*)self)[-1].unk90 & 0x1c0000;  // src: GUESS (low)
+        unsigned flags = *(unsigned*)&((Struct_1406b1ab0_self_b*)self)[-1].stateFlags & 0x1c0000;  // src: GUESS (low)
         if (flags == 0 || flags == 0x140000) {
             float yaw = ((float (*)(char*, int))(*(const Actor_vtbl**)(actor))->GetHeading)((char*)actor, 0);  // src: GUESS (medium)
             __m128 sincos = ((__m128(*)(float x, float unused1, float unused2))sincosf_a8050)(-yaw, 0.0f, 0.0f);  // src: GUESS (medium)
@@ -5557,7 +5557,7 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
             memcpy(&rot[5], kVec4_0_0_0_1, 16);
         } else {
             float rotMat[9];  // src: GUESS (medium)
-            MovementUtils_ComputeRotationFromEulerAngles(((Struct_1406b1ab0_self_b*)self)[-1].unk18, ((Struct_1406b1ab0_self_b*)self)[-1].unk10, ((Struct_1406b1ab0_self_b*)self)[-1].unk14, rotMat);
+            MovementUtils_ComputeRotationFromEulerAngles(((Struct_1406b1ab0_self_b*)self)[-1].angleZ, ((Struct_1406b1ab0_self_b*)self)[-1].angleX, ((Struct_1406b1ab0_self_b*)self)[-1].angleY, rotMat);
             rot[0] = rotMat[0];
             rot[1] = rotMat[3];
             rot[2] = rotMat[6];
@@ -5576,13 +5576,13 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
         worldPos[0] = (rot[0] * tx + rot[1] * ty) + rot[2] * tz;
         worldPos[1] = (rot[3] * tx + rot[4] * ty) + rot[5] * tz;
         worldPos[2] = (rot[6] * tx + rot[7] * ty) + rot[8] * tz;
-        sub_1407023e0(self->unk28, worldPos);
+        sub_1407023e0(self->currentProcess, worldPos);
         if (proxy && ((proxy->flags >> 0x11) & 1)) {
-            sub_1407024f0(self->unk28, &euler[0]);  // src: GUESS (low)
+            sub_1407024f0(self->currentProcess, &euler[0]);  // src: GUESS (low)
             proxy->flags |= 0x40u;
         } else {
-            sub_140702430(self->unk28, euler[2]);  // src: GUESS (low)
-            AIProcess_SetHigh_AnimationAngleMod(self->unk28, yawOut);
+            sub_140702430(self->currentProcess, euler[2]);  // src: GUESS (low)
+            AIProcess_SetHigh_AnimationAngleMod(self->currentProcess, yawOut);
         }
     }
 
@@ -5590,7 +5590,7 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
     Struct_1406b1ab0_refNode* refNode = 0;  // src: GUESS (medium) ref resolved via vcall +0x10
     IAnimationGraphManagerHolder_HasRagdoll((char*)self - 0x98, &hasRefNode);
     if (Actor_ShouldBeRagdolled(actor) && hasRefNode &&
-        ((IAnimationGraphManagerHolder*)&((Struct_1406b1ab0_self_b*)self)[-1].unk00[0])->GetAnimationGraphManagerImpl(&refNode)) {
+        ((IAnimationGraphManagerHolder*)&((Struct_1406b1ab0_self_b*)self)[-1].graphHolder[0])->GetAnimationGraphManagerImpl(&refNode)) {
         float xform[13];  // src: GUESS (medium) NiTransform: rot[9], pos[3], scale
         xform[9] = 0.0f;
         xform[10] = 0.0f;
@@ -5599,10 +5599,10 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
         unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (low)
         core1_tlsAllocTag = 0x3a;
         {
-            LockGuard_1406b1ab0 guard((volatile unsigned long*)&node->unkA0);
+            LockGuard_1406b1ab0 guard((volatile unsigned long*)&node->lock);
             unsigned idx = node->index;
-            if (idx < node->unk50) {
-                char* entries = (node->unk40 >= 0) ? (char*)node->unk48 : (char*)&node->unk48;  // src: GUESS (low)
+            if (idx < node->graphCount) {
+                char* entries = (node->capacityFlags >= 0) ? (char*)node->graphs : (char*)&node->graphs;  // src: GUESS (low)
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)((char**)entries)[(unsigned long long)idx];  // src: GUESS (low)
                 if (entry) {
                     BShkbAnimationGraph_GetRootTransformImpl(entry, xform);
@@ -5627,7 +5627,7 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
         TESObjectREFR_SetAngleOnReferenceZ(actor, angles[2]);
         TESObjectREFR_SetLocationOnReference(actor, &xform[9]);
     }
-    if (refNode && _InterlockedExchangeAdd((volatile long*)&refNode->unk08, -1) == 1)
+    if (refNode && _InterlockedExchangeAdd((volatile long*)&refNode->refCount, -1) == 1)
         ((PolymorphicObject*)refNode)->DeletingDtor(1);
     return 0;
 }
@@ -5843,7 +5843,7 @@ void Actor::ProcessTracking(float dt) {
                         goto LABEL_84;
                     }
                     if (candidateRef != TESObjectREFR_pPlayerRefr) {
-                        char* candidateActor = (((Struct_14068d490_targetRef*)candidateRef)->unk1A == 0x3E) ? candidateRef : nullptr;
+                        char* candidateActor = (((Struct_14068d490_targetRef*)candidateRef)->formType == 0x3E) ? candidateRef : nullptr;
                         if (candidateActor && !((TESObjectREFR*)candidateRef)->GetCurrentScene()) {
                             BGSLocation* f3b = this->GetCurrentLocation();
                             char buf52[16];
@@ -5896,7 +5896,7 @@ void Actor::ProcessTracking(float dt) {
         isDisabled = true;
     }
     Struct_14068d490_targetRef* targetOwner = (Struct_14068d490_targetRef*)(headTarget ? headTarget->unk40 : nullptr);
-    if (!isDisabled && headTarget && (char*)headTarget != (char*)this && (!targetOwner || targetOwner->unk1A != 0x1D)) {
+    if (!isDisabled && headTarget && (char*)headTarget != (char*)this && (!targetOwner || targetOwner->formType != 0x1D)) {
         if (trackedRef) {
             char buf53[72];
             float* lookAtPoint = trackedRef->GetLookingAtLocation((float*)buf53);

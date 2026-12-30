@@ -11,7 +11,7 @@ namespace {
 // Struct_140ace8e0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ace8e0_p {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -31,9 +31,9 @@ struct Struct_140ace8e0_b {
     void* unk40;                        // 40
     int unk48;                          // 48
     int unk4C;                          // 4C
-    void* unk50;                        // 50
-    int unk58;                          // 58
-    int unk5C;                          // 5C
+    void* stateMachines;                        // 50  src: GUESS (medium)
+    int stateMachineCount;                          // 58  src: GUESS (low)
+    int stateMachineHashMask;                          // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ace8e0_b) == 0x60, "Struct_140ace8e0_b layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140ace8e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ace8e0_unk00 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char stateMachines[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ace8e0_unk00) == 0x58, "Struct_140ace8e0_unk00 layout");
 }
@@ -97,9 +97,9 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph /* src: GUES
         ((Struct_140ace8e0_b*)b)->unk40 = 0;
         ((Struct_140ace8e0_b*)b)->unk48 = 0;
         ((Struct_140ace8e0_b*)b)->unk4C = 0xFFFFFFFF;
-        ((Struct_140ace8e0_b*)b)->unk50 = 0;
-        ((Struct_140ace8e0_b*)b)->unk58 = 0;
-        ((Struct_140ace8e0_b*)b)->unk5C = 0xFFFFFFFF;
+        ((Struct_140ace8e0_b*)b)->stateMachines = 0;
+        ((Struct_140ace8e0_b*)b)->stateMachineCount = 0;
+        ((Struct_140ace8e0_b*)b)->stateMachineHashMask = 0xFFFFFFFF;
         void* oldData = graph->globalTransitionData.unk00;
         if (oldData && oldData != (void*)b)
             hkReferencedObject_RemoveReference((RefObj*)oldData);
@@ -117,11 +117,11 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph /* src: GUES
     if (nodeCount > 0) {
         long long nodeOffset = 0;
         do {
-            Struct_140ace8e0_v9* entry = (Struct_140ace8e0_v9*)((Struct_140ace8e0_p*)((char*)out.p + nodeOffset))->unk50;
+            Struct_140ace8e0_v9* entry = (Struct_140ace8e0_v9*)((Struct_140ace8e0_p*)((char*)out.p + nodeOffset))->node;
             entry->nodeId = nodeId;
             char* typeInfo = (char*)(*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
             if ((char*)(*(void* (**)(void*, void*))(*(char**)typeInfo + 0x20))(typeInfo, entry) == hkbStateMachineClass)
-                hkMapBase_insert_a6a60((Map*)((Struct_140ace8e0_unk00*)graph->globalTransitionData.unk00)->unk50, hkContainerHeapAllocator_s_alloc,
+                hkMapBase_insert_a6a60((Map*)((Struct_140ace8e0_unk00*)graph->globalTransitionData.unk00)->stateMachines, hkContainerHeapAllocator_s_alloc,
                                        (unsigned long long)(long long)entry->nodeId, (unsigned long long)entry);
             ++nodeId;
             nodeOffset += 0x90;

@@ -8,7 +8,7 @@ namespace {
 // Struct_141483510_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141483510_v15 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineData[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141483510_v15) == 0x28, "Struct_141483510_v15 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141483510_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141483510_dst {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char bufferDesc[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141483510_dst) == 0x88, "Struct_141483510_dst layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141483510_fnTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141483510_fnTable {
     unsigned char _pad_0[0xD0];
-    unsigned long long unkD0;  // D0
+    unsigned long long decryptMessage;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141483510_fnTable) == 0xD8, "Struct_141483510_fnTable layout");
 }
@@ -48,12 +48,12 @@ namespace {
 struct Struct_141483510_a1 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x9];
-    unsigned char unk11[0x37];          // 11
+    unsigned char isCompleted[0x37];          // 11  src: GUESS (low)
     void* fnTable;                        // 48  src: GUESS (low)
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* securityContext;                        // 50  src: GUESS (medium)
+    void* inputBuffer;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    Struct_141483510_a1_unk68* unk68;  // 68
+    Struct_141483510_a1_unk68* operation;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141483510_a1) == 0x70, "Struct_141483510_a1 layout");
 }
@@ -67,7 +67,7 @@ struct Struct_141483510_v1 {
     long long tailOffset;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x1000];
     unsigned long long off;         // 1020  src: GUESS (low)
-    unsigned long long unk1028;         // 1028
+    unsigned long long pendingLength;         // 1028  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141483510_v1) == 0x1030, "Struct_141483510_v1 layout");
 }
@@ -103,7 +103,7 @@ struct SecBufferDescFrame {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low) */) {
     SecBufferDescFrame frame;
-    Struct_141483510_v1* inputBuf = (Struct_141483510_v1*)session->unk58;
+    Struct_141483510_v1* inputBuf = (Struct_141483510_v1*)session->inputBuffer;
     int64_t consumed = 0;
 
     frame.ulVersion = 0;
@@ -115,7 +115,7 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
         base = (char*)((uint64_t*)inputBuf + 4);
 
     Opaque_141483510_pv* pv = (Opaque_141483510_pv*)(base + inputBuf->off);
-    frame.bufs[0].cbBuffer = inputBuf->unk1028;
+    frame.bufs[0].cbBuffer = inputBuf->pendingLength;
 
     Struct_141483510_fnTable* fnTable = (Struct_141483510_fnTable*)session->fnTable;
     frame.bufs[0].pvBuffer = pv;
@@ -131,16 +131,16 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
     frame.bufs[3].pvBuffer = nullptr;
 
     typedef int(__fastcall * DecryptMessageFn)(void*, void*, unsigned int, unsigned int*);
-    DecryptMessageFn fn = (DecryptMessageFn)fnTable->unkD0;
+    DecryptMessageFn fn = (DecryptMessageFn)fnTable->decryptMessage;
     int status;
     if (!fn) {
         status = 0x80090304;
         goto err_out;
     }
 
-    status = fn(session->unk50, &frame.ulVersion, 0, nullptr);
+    status = fn(session->securityContext, &frame.ulVersion, 0, nullptr);
     if (status == (int)0x80090318) {
-        Struct_141483510_v1* retryBuf = (Struct_141483510_v1*)session->unk58;
+        Struct_141483510_v1* retryBuf = (Struct_141483510_v1*)session->inputBuffer;
         long long headPtr = retryBuf->headPtr;
         long long tailPtr = retryBuf->tailPtr;
         char* start = (char*)headPtr;
@@ -151,18 +151,18 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
         Struct_141483510_v15* tailNode = (Struct_141483510_v15*)((char*)retryBuf + tailOffset);
         char* end = (char*)extentEnd;
         if (headPtr == tailPtr)
-            end = (char*)&tailNode->unk20;
+            end = (char*)&tailNode->inlineData;
         if (start != end) {
             char* endAlt = (char*)extentEnd;
             char* startAlt = (char*)headPtr;
             if (headPtr == tailPtr) {
-                endAlt = (char*)&tailNode->unk20;
+                endAlt = (char*)&tailNode->inlineData;
                 startAlt = (char*)((long long*)retryBuf + 4);
             }
             consumed = endAlt - startAlt;
         }
         uint64_t off = retryBuf->off;
-        uint64_t len = retryBuf->unk1028;
+        uint64_t len = retryBuf->pendingLength;
         if ((uint64_t)consumed - off == len)
             FixedVector_resize_6e500((long long*)retryBuf, len + 0x1000 + off, extentEnd, tailPtr);
         return bnet_SecureSocket_ReceiveMore(session);
@@ -181,7 +181,7 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal((void*)1, "Context expired error in secure socket: %08X", 0x90317);
         }
-        session->unk68->unkD0 = 0x8000BAD0F00D0001ULL;
+        session->operation->unkD0 = 0x8000BAD0F00D0001ULL;
     } else if (status == 0x90321) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1)
@@ -189,13 +189,13 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal((void*)1, "The context data must be renegotiated with the peer in secure socket: %08X", 0x90321);
         }
-        session->unk68->unkD0 = 0x8000BAD0F00D0002ULL;
+        session->operation->unkD0 = 0x8000BAD0F00D0002ULL;
     }
 
-    Struct_141483510_dst* dst = (Struct_141483510_dst*)session->unk68;
-    *(SecBufferDescFrame*)dst->unk80 = frame;
+    Struct_141483510_dst* dst = (Struct_141483510_dst*)session->operation;
+    *(SecBufferDescFrame*)dst->bufferDesc = frame;
     ((char*)dst)[0x300] = 1;
-    if (_InterlockedExchange8((char*)&session->unk11, 1) == 0)
+    if (_InterlockedExchange8((char*)&session->isCompleted, 1) == 0)
         return (*(__int64(__fastcall**)(char*))(session->unk00 + 0x20))((char*)session);
     return (__int64)dst;
 }

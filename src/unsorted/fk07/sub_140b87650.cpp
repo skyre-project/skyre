@@ -19,14 +19,14 @@ namespace {
 // Struct_140b87650_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b87650_obj {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long userData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0xA0];          // 20  src: SHAPE (embedded object: address only)
-    void* unkC0;                        // C0
+    unsigned char atoms[0xA0];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* motor;                        // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x8];
-    void* unkD0;  // D0
+    void* hingeMotor;  // D0  src: GUESS (medium)
     unsigned char _pad_D8[0x28];
-    void* unk100;  // 100
+    void* motors;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87650_obj) == 0x108, "Struct_140b87650_obj layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_140b87650_self {
     Struct_140b87650_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long userData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87650_self) == 0x18, "Struct_140b87650_self layout");
 }
@@ -65,29 +65,29 @@ extern "C" void* sub_140b87650(Struct_140b87650_self* self) {
     switch (type) {
     case 2: {
         Struct_140b87650_obj* obj = (Struct_140b87650_obj*)hkpLimitedHingeConstraintData_ctor(hkAlloc(0x110));
-        hkpLimitedHingeConstraintData_Atoms_assign(obj->unk20, (const char*)self + 0x20);
-        obj->unk10 = self->unk10;
-        void* child = obj->unkD0;
+        hkpLimitedHingeConstraintData_Atoms_assign(obj->atoms, (const char*)self + 0x20);
+        obj->userData = self->userData;
+        void* child = obj->hingeMotor;
         if (child) {
-            obj->unkD0 = (*(void* (**)(void*))(*(char**)child + 0x18))(child);
+            obj->hingeMotor = (*(void* (**)(void*))(*(char**)child + 0x18))(child);
         }
         return obj;
     }
     case 6: {
         Struct_140b87650_obj* obj = (Struct_140b87650_obj*)hkpPrismaticConstraintData_ctor_4f760(hkAlloc(0xf0));
-        hkpPrismaticConstraintData_Atoms_assign(obj->unk20, (const char*)self + 0x20);
-        obj->unk10 = self->unk10;
-        void* child = obj->unkC0;
+        hkpPrismaticConstraintData_Atoms_assign(obj->atoms, (const char*)self + 0x20);
+        obj->userData = self->userData;
+        void* child = obj->motor;
         if (child) {
-            obj->unkC0 = (*(void* (**)(void*))(*(char**)child + 0x18))(child);
+            obj->motor = (*(void* (**)(void*))(*(char**)child + 0x18))(child);
         }
         return obj;
     }
     case 7: {
         Struct_140b87650_obj* obj = (Struct_140b87650_obj*)hkpRagdollConstraintData_ctor_64e80(hkAlloc(0x180));
-        sub_140b88120(obj->unk20, (const char*)self + 0x20);
-        obj->unk10 = self->unk10;
-        void** slot = &obj->unk100;
+        sub_140b88120(obj->atoms, (const char*)self + 0x20);
+        obj->userData = self->userData;
+        void** slot = &obj->motors;
         for (s64 count = 3; count != 0; --count, ++slot) {
             void* child = *slot;
             if (child) {

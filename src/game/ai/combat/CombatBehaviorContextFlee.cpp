@@ -57,7 +57,7 @@ namespace {
 // Struct_14089f020_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089f020_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -251,8 +251,8 @@ namespace {
 // Struct_14089f020_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089f020_heldRef {
     unsigned char _pad_0[0x20];
-    Struct_14089f020_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14089f020_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -268,7 +268,7 @@ struct Struct_14089f020_listMgr2 {
     unsigned char _pad_8[0x20];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* listHead;  // D0  src: GUESS (low)
 };
@@ -280,7 +280,7 @@ namespace {
 // Struct_14089f020_procCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089f020_procCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_14089f020_unk6A0* unk6A0;  // 6A0
+    Struct_14089f020_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
 };
 }
 namespace {
@@ -308,9 +308,9 @@ namespace {
 // Struct_14089f020_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089f020_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* targets;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int targetCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 }
@@ -561,10 +561,10 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
         if (radius > 0.0f) {
             Opaque_14089f020_tls* tls = (Opaque_14089f020_tls*)__readgsqword(0x58);
             Struct_14089f020_procCtx* procCtx = (Struct_14089f020_procCtx*)((char**)tls)[_tls_index];  // src: GUESS (low) (TLS slot holding the process context)
-            Struct_14089f020_listMgr2* listMgr = (Struct_14089f020_listMgr2*)((Struct_14089f020_unk158*)procCtx->unk6A0->unk158)->unk20;  // src: GUESS (low) (nearby-actor container manager)
+            Struct_14089f020_listMgr2* listMgr = (Struct_14089f020_listMgr2*)((Struct_14089f020_unk158*)procCtx->combatThread->unk158)->combatController;  // src: GUESS (low) (nearby-actor container manager)
             unsigned handleId;  // src: GUESS (low) (handle id or 0 when the list uses a pointer)
             TESObjectREFR* listHead;  // src: GUESS (low) (object pointer alternative to handleId) [retyped listHead -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-            if (listMgr->unkC8) {
+            if (listMgr->cacheCount) {
                 listHead = (TESObjectREFR*)listMgr->listHead;
                 handleId = 0;
             } else {
@@ -593,12 +593,12 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
             }
             char pos[24];  // src: GUESS (low) (position/location output of sub_1402f0b70)
             listHead->GetWorldLocation(pos);
-            Struct_14089f020_listMgr2* listMgr2 = (Struct_14089f020_listMgr2*)((Struct_14089f020_unk158*)procCtx->unk6A0->unk158)->unk20;  // src: GUESS (low)
+            Struct_14089f020_listMgr2* listMgr2 = (Struct_14089f020_listMgr2*)((Struct_14089f020_unk158*)procCtx->combatThread->unk158)->combatController;  // src: GUESS (low)
             Struct_14089f020_list* list = listMgr2->list;  // src: GUESS (low) (entry array container)
             unsigned idx = 0;  // src: GUESS (medium) (loop index over entries)
-            if (list->unk18) {
+            if (list->targetCount) {
                 do {
-                    unsigned entryHandle = *(unsigned*)(0xA8ULL * idx + (char*)list->unk08);  // src: GUESS (medium) (handle of entry idx)
+                    unsigned entryHandle = *(unsigned*)(0xA8ULL * idx + (char*)list->targets);  // src: GUESS (medium) (handle of entry idx)
                     TESObjectREFR* entryRef = 0;  // src: GUESS (medium) (reference resolved from entryHandle)
                     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&entryHandle, (char**)&entryRef);
                     TESObjectREFR* nearRef = entryRef;  // src: GUESS (medium) (handle resolved to a reference)
@@ -625,13 +625,13 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
                             static_cast<BSHandleRefObject&>(*nearRef).DeleteThis();
                     }
                     ++idx;
-                } while (idx < list->unk18);
+                } while (idx < list->targetCount);
                 heldRef = (Struct_14089f020_heldRef*)anchorRef;
             }
             if (heldRef) {
-                long old = _InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1);
+                long old = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);
                 if (((old - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+                    ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
             }
         }
     } catch (...) { throw; }

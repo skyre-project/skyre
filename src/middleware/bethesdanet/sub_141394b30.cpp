@@ -50,7 +50,7 @@ struct Struct_141394b30_captured {
     Struct_141394b30_ref source;        // 00
     Struct_141394b30_ref weak;          // 10
     Struct_141394b30_text text;         // 20
-    unsigned char unk40;                // 40
+    unsigned char inlineText;                // 40  src: GUESS (medium)
     unsigned char _pad_41[0x27];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -100,7 +100,7 @@ extern "C" Struct_141394b30_owned* sub_141394b30(Struct_141394b30_source* source
     captured.text.unk00 = 0;
     captured.text.unk10 = 0;
     captured.text.unk18 = 0;
-    captured.unk40 = 0;
+    captured.inlineText = 0;
     captured.text.unk08 = 0;
     const char* text = source->text;
     if (source->textOwner == text)

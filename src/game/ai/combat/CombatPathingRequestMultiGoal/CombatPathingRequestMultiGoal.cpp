@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1408e5be0_entry) == 0x40, "Struct_1408e5be0_entry la
 namespace {
 // Struct_1408e5830_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e5830_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char navmesh[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1408e5830_data_el) == 0x18, "Struct_1408e5830_data_el layout");
@@ -67,15 +67,15 @@ namespace {
 // Struct_1408ef250_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ef250_src {
     unsigned char _pad_0[0x118];
-    Struct_1408ef250_d* unk118;  // 118
+    Struct_1408ef250_d* goals;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x8];
-    unsigned int unk128;  // 128
+    unsigned int goalCount;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x4];
-    Struct_1408ef250_e* unk130;  // 130
+    Struct_1408ef250_e* goalLocations;  // 130  src: GUESS (medium)
     unsigned char _pad_138[0x8];
-    unsigned int unk140;  // 140
+    unsigned int goalLocationCount;  // 140  src: GUESS (medium)
     unsigned char _pad_144[0x4];
-    unsigned int unk148;  // 148
+    unsigned int chosenGoal;  // 148  src: GUESS (low) (field of CombatPathingRequestMultiGoal)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_1408ef250_src) == 0x150, "Struct_1408ef250_src layout");
@@ -85,13 +85,13 @@ namespace {
 // Struct_1408ef250_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ef250_dst {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangleIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int locationX;                 // 10  src: GUESS (low)
+    unsigned int locationY;                 // 14  src: GUESS (low)
+    unsigned int locationZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x14];
-    unsigned int unk30;  // 30
+    unsigned int goalRadius;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned int unk38;  // 38
 };
@@ -102,7 +102,7 @@ namespace {
 // Struct_1408ef250_d: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1408ef250_d {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int goalRadius;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -114,11 +114,11 @@ namespace {
 // Struct_1408ef250_e: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1408ef250_e {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangleIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int locationX;                 // 10  src: GUESS (low)
+    unsigned int locationY;                 // 14  src: GUESS (low)
+    unsigned int locationZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408ef250_e) == 0x20, "Struct_1408ef250_e layout");
@@ -137,12 +137,12 @@ static_assert(sizeof(Struct_1408e5530_elem) == 0x38, "Struct_1408e5530_elem layo
 namespace {
 // Struct_1408e5830_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e5830_candidate {
-    long long unk00;                    // 00
-    short unk08;                        // 08
+    long long navmesh;                    // 00  src: GUESS (medium)
+    short triangleIndex;                        // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float locationX;                        // 10  src: GUESS (medium)
+    float locationY;                        // 14  src: GUESS (medium)
+    float locationZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408e5830_candidate) == 0x20, "Struct_1408e5830_candidate layout");
@@ -434,7 +434,7 @@ char CombatPathingRequestMultiGoal::RefreshCachedGoal(CombatNavmeshSearch* apSea
         unsigned i = 0;  // src: GUESS (low)
         while (i < cache->linkArray.size) {
             u64 r = 3ULL * i;  // src: GUESS (low)
-            BSNavmesh_GetMatchingEdge_e0100((char*)((Struct_1408e5830_data_el*)cache->linkArray.data)[i].unk00, (char*)&outRec);
+            BSNavmesh_GetMatchingEdge_e0100((char*)((Struct_1408e5830_data_el*)cache->linkArray.data)[i].navmesh, (char*)&outRec);
             i++;
             char* base = (char*)cache->linkArray.data;  // src: GUESS (medium)
             *(long long*)(base + 8ULL * r) = outRec.q;
@@ -452,8 +452,8 @@ char CombatPathingRequestMultiGoal::RefreshCachedGoal(CombatNavmeshSearch* apSea
                 if (matchIndex != 0xFFFFFFFFu)
                     break;
                 Struct_1408e5830_candidate* candidate = (Struct_1408e5830_candidate*)((char*)(*(void**)&this->goalLocationArray) + 0x20ULL * j);  // src: GUESS (medium)
-                bool same = candidate->unk00 == lastRec->unk00  // src: GUESS (medium)
-                            && candidate->unk08 == lastRec->unk08 && lastRec->unk10 == candidate->unk10 && lastRec->unk14 == candidate->unk14 && lastRec->unk18 == candidate->unk18;
+                bool same = candidate->navmesh == lastRec->navmesh  // src: GUESS (medium)
+                            && candidate->triangleIndex == lastRec->triangleIndex && lastRec->locationX == candidate->locationX && lastRec->locationY == candidate->locationY && lastRec->locationZ == candidate->locationZ;
                 ++j;
                 matchIndex = curIndex;
                 if (!same)
@@ -604,12 +604,12 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
     BSTArrayBase_ctor((char*)&this->goalArray.size);  // src: GUESS (low)
     {
         AllocFunctor f((void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&this->goalArray);  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&this->goalArray.size, (void***)&f, ((Struct_1408ef250_src*)src)->unk128, 0x40);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&this->goalArray.size, (void***)&f, ((Struct_1408ef250_src*)src)->goalCount, 0x40);  // src: GUESS (low)
     }
 
-    unsigned cnt = ((Struct_1408ef250_src*)src)->unk128;  // src: GUESS (medium) count of 0x40-byte entries
+    unsigned cnt = ((Struct_1408ef250_src*)src)->goalCount;  // src: GUESS (medium) count of 0x40-byte entries
     if (cnt) {
-        Struct_1408ef250_d* d = ((Struct_1408ef250_src*)src)->unk118;  // src: GUESS (medium) source entry cursor
+        Struct_1408ef250_d* d = ((Struct_1408ef250_src*)src)->goals;  // src: GUESS (medium) source entry cursor
         char* end = (char*)d + ((unsigned long long)cnt << 6);  // src: GUESS (medium) end of source entries
         if ((char*)d != end) {
             for (; (char*)d != end; ++d) {
@@ -622,7 +622,7 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
                 if (idx != 0xFFFFFFFFu) {
                     Struct_1408ef250_dst* dst = (Struct_1408ef250_dst*)((char*)(*(void**)&this->goalArray) + ((unsigned long long)idx << 6));  // src: GUESS (medium) destination entry
                     BSPathingLocation_ctor_b6600(dst, d);
-                    dst->unk30 = d->unk30;
+                    dst->goalRadius = d->goalRadius;
                     dst->unk38 = d->unk38;
                 }
             }
@@ -633,12 +633,12 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
     BSTArrayBase_ctor((char*)&this->goalLocationArray.size);  // src: GUESS (low)
     {
         AllocFunctor f((void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&this->goalLocationArray);  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&this->goalLocationArray.size, (void***)&f, ((Struct_1408ef250_src*)src)->unk140, 0x20);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&this->goalLocationArray.size, (void***)&f, ((Struct_1408ef250_src*)src)->goalLocationCount, 0x20);  // src: GUESS (low)
     }
 
-    unsigned cnt2 = ((Struct_1408ef250_src*)src)->unk140;  // src: GUESS (medium) count of 0x20-byte entries
+    unsigned cnt2 = ((Struct_1408ef250_src*)src)->goalLocationCount;  // src: GUESS (medium) count of 0x20-byte entries
     if (cnt2) {
-        Struct_1408ef250_e* e = ((Struct_1408ef250_src*)src)->unk130;  // src: GUESS (medium) source entry cursor
+        Struct_1408ef250_e* e = ((Struct_1408ef250_src*)src)->goalLocations;  // src: GUESS (medium) source entry cursor
         char* end2 = (char*)e + ((unsigned long long)cnt2 << 5);  // src: GUESS (medium) end of source entries
         if ((char*)e != end2) {
             do {
@@ -651,17 +651,17 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
                 if (idx != 0xFFFFFFFFu) {
                     Struct_1408ef250_dst* dst = (Struct_1408ef250_dst*)((char*)(*(void**)&this->goalLocationArray) + ((unsigned long long)idx << 5));  // src: GUESS (medium) destination entry
                     *(unsigned long long*)dst = *(unsigned long long*)e;
-                    dst->unk08 = e->unk08;
-                    dst->unk10 = e->unk10;
-                    dst->unk14 = e->unk14;
-                    dst->unk18 = e->unk18;
+                    dst->triangleIndex = e->triangleIndex;
+                    dst->locationX = e->locationX;
+                    dst->locationY = e->locationY;
+                    dst->locationZ = e->locationZ;
                 }
                 ++e;
             } while ((char*)e != end2);
         }
     }
 
-    this->chosenGoal = ((Struct_1408ef250_src*)src)->unk148;
+    this->chosenGoal = ((Struct_1408ef250_src*)src)->chosenGoal;
     return this;  // src: GUESS (low)
 }
 

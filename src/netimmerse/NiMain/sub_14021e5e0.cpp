@@ -16,7 +16,7 @@ namespace {
 // Struct_14021e5e0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021e5e0_unk28 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021e5e0_unk28) == 0x10, "Struct_14021e5e0_unk28 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14021e5e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021e5e0_unk00 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* nextBlock;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021e5e0_unk00) == 0x88, "Struct_14021e5e0_unk00 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14021e5e0_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021e5e0_nextNode {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char nextBlock[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021e5e0_nextNode) == 0x88, "Struct_14021e5e0_nextNode layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14021e5e0_seqCurrent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021e5e0_seqCurrent {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* nextBlock;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021e5e0_seqCurrent) == 0x88, "Struct_14021e5e0_seqCurrent layout");
 }
@@ -75,7 +75,7 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
         do {
             BSModelDB_ReleaseEntry(*(void**)(containerBytes->unk28));  // release entry at cursor
             headNode = (void**)containerBytes->unk00;
-            containerBytes->unk28 = ((Struct_14021e5e0_unk28*)containerBytes->unk28)->unk08;
+            containerBytes->unk28 = ((Struct_14021e5e0_unk28*)containerBytes->unk28)->nextEntry;
             void** linkField = headNode + 0x10;  // node's +0x80 link field (src: GUESS (medium))
             if ((unsigned long long)linkField <= (unsigned long long)containerBytes->unk28) {
                 nextNode = (Struct_14021e5e0_nextNode*)*linkField;
@@ -105,7 +105,7 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
             cursorNode = rangeBegin;
         }
         containerBytes->unk28 = cursorNode;
-        ((Struct_14021e5e0_unk00*)containerBytes->unk00)->unk80 = containerBytes->unk18;
+        ((Struct_14021e5e0_unk00*)containerBytes->unk00)->nextBlock = containerBytes->unk18;
         containerBytes->unk18 = containerBytes->unk00;
         containerBytes->unk00 = nextNode;
         headNode = (void**)nextNode;
@@ -119,7 +119,7 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
     if (seq->rangeBegin == (void*)headNode) {
         nextNode = (Struct_14021e5e0_nextNode*)rangeBegin;
         rangeBegin = headNode;
-        if (seqCurrent != nullptr && (char*)&seqCurrent->unk80 <= (char*)headNode && (cursorNode = (void**)seqCurrent->unk80) != nullptr) {
+        if (seqCurrent != nullptr && (char*)&seqCurrent->nextBlock <= (char*)headNode && (cursorNode = (void**)seqCurrent->nextBlock) != nullptr) {
             rangeBegin = cursorNode;
         }
     } else {
@@ -128,7 +128,7 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
             rangeBegin = (void**)seq->rangeBegin;
         }
     }
-    if (seqCurrent != nullptr && (char*)&seqCurrent->unk80 <= (char*)headNode && (cursorNode = (void**)seqCurrent->unk80) != nullptr) {
+    if (seqCurrent != nullptr && (char*)&seqCurrent->nextBlock <= (char*)headNode && (cursorNode = (void**)seqCurrent->nextBlock) != nullptr) {
         headNode = cursorNode;
     }
     while (rangeBegin != headNode) {
@@ -136,7 +136,7 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
         *cursorNode = *rangeBegin;
         *rangeBegin = nullptr;
         rangeBegin = rangeBegin + 1;
-        if ((char*)&nextNode->unk80 <= (char*)rangeBegin && (nextNode = (Struct_14021e5e0_nextNode*)*(void**)&nextNode->unk80) != nullptr) {
+        if ((char*)&nextNode->nextBlock <= (char*)rangeBegin && (nextNode = (Struct_14021e5e0_nextNode*)*(void**)&nextNode->nextBlock) != nullptr) {
             rangeBegin = (void**)nextNode;
         }
     }

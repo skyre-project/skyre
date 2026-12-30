@@ -5,11 +5,11 @@
 namespace {
 // Struct_1411b8d60_block1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b8d60_block1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long allocator;                    // 00  src: GUESS (medium)
+    long long entries;                    // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18
+    unsigned char count[0x8];  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b8d60_block1) == 0x20, "Struct_1411b8d60_block1 layout");
 }
@@ -30,10 +30,10 @@ Struct_14036d610* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
   self->unk10 = 0;
   EH(BSTArrayBase_ctor((char*)&self->unk18));
   char* block1 = (char*)&self->unk20;  // src: GUESS (medium) second block at +0x20
-  ((Struct_1411b8d60_block1*)block1)->unk00 = 0;
-  ((Struct_1411b8d60_block1*)block1)->unk08 = 0;
-  ((Struct_1411b8d60_block1*)block1)->unk10 = 0;
-  EH(BSTArrayBase_ctor((char*)&((Struct_1411b8d60_block1*)block1)->unk18[0]));
+  ((Struct_1411b8d60_block1*)block1)->allocator = 0;
+  ((Struct_1411b8d60_block1*)block1)->entries = 0;
+  ((Struct_1411b8d60_block1*)block1)->capacity = 0;
+  EH(BSTArrayBase_ctor((char*)&((Struct_1411b8d60_block1*)block1)->count[0]));
   Functor firstAlloc;  // src: GUESS (low) functor for first scrap array, owner = self
   firstAlloc.vt = vtbl_1417efb40;
   firstAlloc.owner = self;
@@ -41,6 +41,6 @@ Struct_14036d610* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
   Functor secondAlloc;  // src: GUESS (low) functor for second scrap array, owner = block1
   secondAlloc.vt = vtbl_1417efb40;
   secondAlloc.owner = block1;
-  EH(BSTArrayBase_SetAllocSize((char*)&((Struct_1411b8d60_block1*)block1)->unk18[0], &secondAlloc, *(unsigned*)&((Struct_1411b8d60_block1*)block1)->unk10, 0x20, 8));
+  EH(BSTArrayBase_SetAllocSize((char*)&((Struct_1411b8d60_block1*)block1)->count[0], &secondAlloc, *(unsigned*)&((Struct_1411b8d60_block1*)block1)->capacity, 0x20, 8));
   return self;
 }

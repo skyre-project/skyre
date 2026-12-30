@@ -15,7 +15,7 @@
 namespace {
 // Struct_1410844a0_unk90_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410844a0_unk90_el {
-    char* unk00;                        // 00
+    char* stripsData;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -26,11 +26,11 @@ struct Struct_1410844a0_buf {
     unsigned char _pad_0[0x28];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexC[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410844a0_buf) == 0x78, "Struct_1410844a0_buf layout");
 }
@@ -51,7 +51,7 @@ __forceinline void vertex(char* dst, const float* v, float c, __m128 scale) {
 }
 
 extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsigned key, hkNormalTriangleShape* buf) {
-    NiTriStripsData* chunk = (NiTriStripsData*)((Struct_1410844a0_unk90_el*)(char*)self->unk90)[(key >> 20)].unk00;
+    NiTriStripsData* chunk = (NiTriStripsData*)((Struct_1410844a0_unk90_el*)(char*)self->unk90)[(key >> 20)].stripsData;
     unsigned short strips = chunk->strips;
     unsigned idx = key & 0xfffff;
     unsigned short* ib = NiTriStripsData_GetStripLists((char*)chunk);
@@ -82,9 +82,9 @@ extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsign
     }
     const float c = kFloat_0p0142875;
     const __m128 scale = _mm_load_ps((const float*)&self->unk70);
-    vertex((char*)((Struct_1410844a0_buf*)buf)->unk30, verts + 3 * i0, c, scale);
-    vertex((char*)((Struct_1410844a0_buf*)buf)->unk40, verts + 3 * i1, c, scale);
-    vertex((char*)((Struct_1410844a0_buf*)buf)->unk50, verts + 3 * i2, c, scale);
+    vertex((char*)((Struct_1410844a0_buf*)buf)->vertexA, verts + 3 * i0, c, scale);
+    vertex((char*)((Struct_1410844a0_buf*)buf)->vertexB, verts + 3 * i1, c, scale);
+    vertex((char*)((Struct_1410844a0_buf*)buf)->vertexC, verts + 3 * i2, c, scale);
     if (extra) {
         const float* e0 = extra + 3 * i0;
         const float* e1 = extra + 3 * i1;
@@ -93,9 +93,9 @@ extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsign
         float x = (e1[0] + e0[0]) + e2[0];
         float y = (e0[1] + e1[1]) + e2[1];
         float z = (e0[2] + e1[2]) + e2[2];
-        _mm_storeu_ps((float*)((Struct_1410844a0_buf*)buf)->unk70, _mm_setr_ps(x * third, y * third, z * third, 0.0f));
+        _mm_storeu_ps((float*)((Struct_1410844a0_buf*)buf)->normal, _mm_setr_ps(x * third, y * third, z * third, 0.0f));
         return buf;
     }
-    ComputeNormal(((Struct_1410844a0_buf*)buf)->unk30, ((Struct_1410844a0_buf*)buf)->unk40, ((Struct_1410844a0_buf*)buf)->unk50, ((Struct_1410844a0_buf*)buf)->unk70);
+    ComputeNormal(((Struct_1410844a0_buf*)buf)->vertexA, ((Struct_1410844a0_buf*)buf)->vertexB, ((Struct_1410844a0_buf*)buf)->vertexC, ((Struct_1410844a0_buf*)buf)->normal);
     return buf;
 }

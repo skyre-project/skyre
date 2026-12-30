@@ -15,9 +15,9 @@ struct Struct_141100be0_a1 {
     unsigned char _pad_6C[0xC];
     int unk78;                          // 78
     unsigned char _pad_7C[0x104];
-    unsigned char unk180[0x10];         // 180  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x10];         // 190  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x10];         // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char transformColumnX[0x10];         // 180  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char transformColumnY[0x10];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char transformColumnZ[0x10];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long unk1B0;                   // 1B0
     int unk1B8;                         // 1B8
     int unk1BC;                         // 1BC
@@ -61,9 +61,9 @@ extern "C" void* sub_141100be0(char* a1, char flag /* src: GUESS (medium) */) {
     CP(0x160, g_StaticInit_Mat4Global_vector_3);
     CP(0x170, kVec4_Zero_copy2);
     __m128* r = (__m128*)GetHkTransformIdentity();
-    *(__m128*)((Struct_141100be0_a1*)a1)->unk180 = r[0];
-    *(__m128*)((Struct_141100be0_a1*)a1)->unk190 = r[1];
-    *(__m128*)((Struct_141100be0_a1*)a1)->unk1A0 = r[2];
+    *(__m128*)((Struct_141100be0_a1*)a1)->transformColumnX = r[0];
+    *(__m128*)((Struct_141100be0_a1*)a1)->transformColumnY = r[1];
+    *(__m128*)((Struct_141100be0_a1*)a1)->transformColumnZ = r[2];
     CP(0xe0, kVec4_Zero_copy2);
     ((Struct_141100be0_a1*)a1)->unk1B0 = 0;
     ((Struct_141100be0_a1*)a1)->unk1B8 = -1;

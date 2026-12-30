@@ -11,7 +11,7 @@ namespace {
 // Struct_140dc1230_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc1230_movieRoot_h {
     unsigned char _pad_0[0x9C8];
-    unsigned char unk9C8[0x8];  // 9C8
+    unsigned char mouseStates[0x8];  // 9C8  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140dc1230_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc1230_t {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1230_t) == 0x10, "Struct_140dc1230_t layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140dc1230_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1230_v36 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1230_v36) == 0x14, "Struct_140dc1230_v36 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140dc1230_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1230_root {
     unsigned char _pad_0[0x558];
-    unsigned char unk558;  // 558
+    unsigned char gfxExtensions;  // 558  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1230_root) == 0x559, "Struct_140dc1230_root layout");
 }
@@ -52,8 +52,8 @@ static_assert(sizeof(Struct_140dc1230_root) == 0x559, "Struct_140dc1230_root lay
 namespace {
 // Struct_140dc1230_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1230_v23 {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1230_v23) == 0x8, "Struct_140dc1230_v23 layout");
 }
@@ -112,7 +112,7 @@ extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (med
                                   int delta /* src: GUESS (medium) */, char dblClick /* src: GUESS (medium) */) {
     long long savedMouseIndex = mouseIndex;
     Struct_140dc1230_root* root = (Struct_140dc1230_root*)(int64_t)environment->StringContext_pContext;
-    unsigned char unk558 = root->unk558;
+    unsigned char unk558 = root->gfxExtensions;
     bool singleMouse = unk558 != 1;
     unsigned result = 0;
     if (unk558 == 1 && button && (eventName == 0x67 || eventName == 0x68)) {
@@ -134,7 +134,7 @@ extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (med
         }
         root = (Struct_140dc1230_root*)(int64_t)environment->StringContext_pContext;
     }
-    if (root->unk558 == 1 && !singleMouse) {
+    if (root->gfxExtensions == 1 && !singleMouse) {
         if (eventName == 0x67 && dblClick) {
             char* t = push((long long*)environment);
             *t = 2;
@@ -144,30 +144,30 @@ extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (med
         char* movieRoot = (char*)GASEnvironment_GetMovieRoot((char*)environment);
         Struct_140dc1230_v23* mouseState;
         if ((unsigned)savedMouseIndex < 4)
-            mouseState = (Struct_140dc1230_v23*)&((Struct_140dc1230_movieRoot_el*)((Struct_140dc1230_movieRoot_h*)movieRoot)->unk9C8)[savedMouseIndex];
+            mouseState = (Struct_140dc1230_v23*)&((Struct_140dc1230_movieRoot_el*)((Struct_140dc1230_movieRoot_h*)movieRoot)->mouseStates)[savedMouseIndex];
         else
             mouseState = (Struct_140dc1230_v23*)0x20;
-        float unk00 = mouseState->unk00;
-        double roundedY = crt_floor((double)mouseState->unk04 + 0.5);
+        float unk00 = mouseState->x;
+        double roundedY = crt_floor((double)mouseState->y + 0.5);
         Struct_140dc1230_t* t = (Struct_140dc1230_t*)push((long long*)environment);
         *(char*)t = 3;
-        t->unk08 = roundedY / 20.0;
+        t->numberValue = roundedY / 20.0;
         double roundedX = crt_floor((double)unk00 + 0.5);
         t = (Struct_140dc1230_t*)push((long long*)environment);
-        t->unk08 = roundedX / 20.0;
+        t->numberValue = roundedX / 20.0;
         *(char*)t = 3;
         t = (Struct_140dc1230_t*)push((long long*)environment);
         *(char*)t = 4;
         result += 3;
-        *(unsigned*)&t->unk08 = savedMouseIndex;
+        *(unsigned*)&t->numberValue = savedMouseIndex;
     }
     if (eventName != 0x69) {
         if (ptargetName && (eventName == 0x6a || !singleMouse)) {
             Struct_140dc1230_t* t = (Struct_140dc1230_t*)push((long long*)environment);
             *(char*)t = 5;
             Struct_140dc1230_v36* targetNameNode = (Struct_140dc1230_v36*)*ptargetName;
-            *(long long*)&t->unk08 = (long long)targetNameNode;
-            ++targetNameNode->unk10;
+            *(long long*)&t->numberValue = (long long)targetNameNode;
+            ++targetNameNode->refCount;
             ++result;
         } else if (result) {
             char* t = push((long long*)environment);
@@ -179,7 +179,7 @@ extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (med
         if (eventName <= 0x68) {
             if (button && !singleMouse) {
                 Struct_140dc1230_t* t = (Struct_140dc1230_t*)push((long long*)environment);
-                t->unk08 = button;
+                t->numberValue = button;
                 *(char*)t = 3;
                 ++result;
             } else if (result) {
@@ -189,7 +189,7 @@ extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (med
             }
         } else if (eventName == 0x6a) {
             Struct_140dc1230_t* t = (Struct_140dc1230_t*)push((long long*)environment);
-            *(int*)&t->unk08 = delta;
+            *(int*)&t->numberValue = delta;
             *(char*)t = 4;
             ++result;
         }

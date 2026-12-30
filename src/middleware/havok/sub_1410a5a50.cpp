@@ -8,9 +8,9 @@ namespace {
 // Struct_1410a5a50_disp: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410a5a50_disp {
     unsigned char _pad_0[0x1733];
-    unsigned char unk1733;  // 1733
+    unsigned char agentTypeA;  // 1733  src: GUESS (low)
     unsigned char _pad_1734[0x3FF];
-    unsigned char unk1B33;  // 1B33
+    unsigned char agentTypeB;  // 1B33  src: GUESS (low)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1410a5a50_disp_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410a5a50_disp_b {
     unsigned char _pad_0[0x1CF0];
-    void* unk1CF0;  // 1CF0
+    void* updateFilterFunc;  // 1CF0  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_1410a5a50_disp_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410a5a50_disp_c {
     unsigned char _pad_0[0x1CF0];
-    void* unk1CF0;  // 1CF0
+    void* updateFilterFunc;  // 1CF0  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_1410a5a50_dispatcher: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410a5a50_dispatcher {
     unsigned char _pad_0[0x1CF0];
-    void* unk1CF0;  // 1CF0
+    void* updateFilterFunc;  // 1CF0  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_1410a5a50_dispatcher_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410a5a50_dispatcher_b {
     unsigned char _pad_0[0x1CF0];
-    void* unk1CF0;  // 1CF0
+    void* updateFilterFunc;  // 1CF0  src: GUESS (medium)
 };
 }
 
@@ -51,7 +51,7 @@ namespace {
 struct Struct_1410a5a50_a1 {
     unsigned char _pad_0[0x10];
     void* world;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int filterMode;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410a5a50_a1) == 0x20, "Struct_1410a5a50_a1 layout");
@@ -61,7 +61,7 @@ namespace {
 // Struct_1410a5a50_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a5a50_world {
     unsigned char _pad_0[0xC8];
-    void* unkC8;                        // C8
+    void* collisionInput;                        // C8  src: GUESS (medium)
     unsigned long long unkD0;           // D0
 };
 static_assert(sizeof(Struct_1410a5a50_world) == 0xD8, "Struct_1410a5a50_world layout");
@@ -154,10 +154,10 @@ extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* ctx /* src: GUESS (low) */, h
     Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)ctx->world;
     Clear1nTracksFilter clearFilter(world->unkD0);
 
-    CollisionInput* srcInput = (CollisionInput*)world->unkC8;
+    CollisionInput* srcInput = (CollisionInput*)world->collisionInput;
     CollisionInput localInput = *srcInput;
 
-    int32_t mode = ctx->unk18;
+    int32_t mode = ctx->filterMode;
     if (mode == 0) {
         localInput.filter = &clearFilter;
     } else if (mode == 1) {
@@ -165,13 +165,13 @@ extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* ctx /* src: GUESS (low) */, h
     }
 
     uint64_t disp = localInput.dispatcher;
-    uint64_t off1 = static_cast<uint64_t>(*(uint8_t*)&((Struct_1410a5a50_disp*)disp)->unk1733) * 0x90ULL;
-    void* orig1 = ((Struct_1410a5a50_disp_b*)((char*)disp + off1))->unk1CF0;
-    uint64_t off2 = static_cast<uint64_t>(*(uint8_t*)&((Struct_1410a5a50_disp*)disp)->unk1B33) * 0x90ULL;
-    void* orig2 = ((Struct_1410a5a50_disp_c*)((char*)disp + off2))->unk1CF0;
+    uint64_t off1 = static_cast<uint64_t>(*(uint8_t*)&((Struct_1410a5a50_disp*)disp)->agentTypeA) * 0x90ULL;
+    void* orig1 = ((Struct_1410a5a50_disp_b*)((char*)disp + off1))->updateFilterFunc;
+    uint64_t off2 = static_cast<uint64_t>(*(uint8_t*)&((Struct_1410a5a50_disp*)disp)->agentTypeB) * 0x90ULL;
+    void* orig2 = ((Struct_1410a5a50_disp_c*)((char*)disp + off2))->updateFilterFunc;
 
-    ((Struct_1410a5a50_disp_b*)((char*)disp + off1))->unk1CF0 = reinterpret_cast<void*>(&sub_1410a5d20);
-    ((Struct_1410a5a50_dispatcher*)((char*)localInput.dispatcher + off2))->unk1CF0 = reinterpret_cast<void*>(&sub_1410a5d20);
+    ((Struct_1410a5a50_disp_b*)((char*)disp + off1))->updateFilterFunc = reinterpret_cast<void*>(&sub_1410a5d20);
+    ((Struct_1410a5a50_dispatcher*)((char*)localInput.dispatcher + off2))->updateFilterFunc = reinterpret_cast<void*>(&sub_1410a5d20);
 
     AgentTrack* tracks[2];
     tracks[0] = reinterpret_cast<AgentTrack*>((char*)&island->narrowphaseAgentTrack);
@@ -197,6 +197,6 @@ extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* ctx /* src: GUESS (low) */, h
         }
     }
 
-    ((Struct_1410a5a50_dispatcher_b*)((char*)localInput.dispatcher + off1))->unk1CF0 = orig1;
-    ((Struct_1410a5a50_dispatcher*)((char*)localInput.dispatcher + off2))->unk1CF0 = orig2;
+    ((Struct_1410a5a50_dispatcher_b*)((char*)localInput.dispatcher + off1))->updateFilterFunc = orig1;
+    ((Struct_1410a5a50_dispatcher*)((char*)localInput.dispatcher + off2))->updateFilterFunc = orig2;
 }

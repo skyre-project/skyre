@@ -22,8 +22,8 @@ struct Struct_14121fcb0_elem {
     unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
+    unsigned char priority[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char actorId[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x4];           // 38  src: SHAPE (embedded object: address only)
@@ -214,7 +214,7 @@ L13:
         // Visit each 0x40-byte element: fields are passed to the visitor's vtable callbacks.
         do {
             Struct_14121fcb0_elem* elem /* src: GUESS (medium) (0x40-byte element of list) */ = (Struct_14121fcb0_elem*)((char*)list->unk00 + ((size_t)index << 6));
-            ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoReadNumericID_C)(this, &elem->unk2C);
+            ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoReadNumericID_C)(this, &elem->actorId);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, elem);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, &elem->unk04);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, &elem->unk08);
@@ -227,7 +227,7 @@ L13:
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, &elem->unk1C);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, &elem->unk20);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, &elem->unk38);
-            MovementAvoidancePriority_Read((char*)&elem->unk24, this);
+            MovementAvoidancePriority_Read((char*)&elem->priority, this);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_A)(this, &elem->unk3C);
             ++index;
         } while (index < queried);

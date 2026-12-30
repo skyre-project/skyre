@@ -8,16 +8,16 @@ namespace {
 // Struct_1409b2150_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409b2150_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1409b2150_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2150_node {
-    unsigned long long unk00;           // 00
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    char* item;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2150_node) == 0x18, "Struct_1409b2150_node layout");
 }
@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_1409b2150_node) == 0x18, "Struct_1409b2150_node layo
 namespace {
 // Struct_1409b2150_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2150_prev {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* item;                        // 08  src: GUESS (medium)
     void* endNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b2150_prev) == 0x18, "Struct_1409b2150_prev layout");
@@ -35,9 +35,9 @@ static_assert(sizeof(Struct_1409b2150_prev) == 0x18, "Struct_1409b2150_prev layo
 namespace {
 // Struct_1409b2150_successor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2150_successor {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long item;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2150_successor) == 0x18, "Struct_1409b2150_successor layout");
 }
@@ -56,12 +56,12 @@ extern "C" __int64 sub_1409b2150(clib::BSTScatterTable* self /* src: GUESS (medi
     if (!buckets)
         return 0;
     Struct_1409b2150_node* node = &((Struct_1409b2150_node*)buckets)[((unsigned long long)hash & (unsigned int)((int)self->capacity - 1))];  // src: GUESS (medium) current chain node
-    if (node->unk10) {
+    if (node->next) {
         Struct_1409b2150_prev* prev = 0;  // src: GUESS (medium) node before current in chain
         char** link;  // src: GUESS (medium) slot pointing at current node
         for (;;) {
-            link = (char**)&node->unk10;
-            if (node->unk00 == (unsigned long long)keyPtr->tag.data)
+            link = (char**)&node->next;
+            if (node->key == (unsigned long long)keyPtr->tag.data)
                 break;
             prev = (Struct_1409b2150_prev*)node;
             node = (Struct_1409b2150_node*)*link;
@@ -74,33 +74,33 @@ extern "C" __int64 sub_1409b2150(clib::BSTScatterTable* self /* src: GUESS (medi
         if (*link == endNode) {
             if (prev)
                 prev->endNode = endNode;
-            char* value = node->unk08;  // src: GUESS (low) refcounted value
+            char* value = node->item;  // src: GUESS (low) refcounted value
             *link = 0;
             if (value) {
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1409b2150_unk08*)value)->unk08[0], -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1409b2150_unk08*)value)->refCount[0], -1) == 1)
                     ((PolymorphicObject*)value)->DeletingDtor(1);
             }
             BSFixedString_Release(node);
         } else {
-            char* value = node->unk08;  // src: GUESS (low) refcounted value
+            char* value = node->item;  // src: GUESS (low) refcounted value
             *link = 0;
             if (value) {
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1409b2150_unk08*)value)->unk08[0], -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1409b2150_unk08*)value)->refCount[0], -1) == 1)
                     ((PolymorphicObject*)value)->DeletingDtor(1);
             }
             BSFixedString_Release(node);
             if (successor) {
-                node->unk00 = successor->unk00;
-                *(unsigned long long*)&node->unk08 = successor->unk08;
-                node->unk10 = successor->unk10;
+                node->key = successor->key;
+                *(unsigned long long*)&node->item = successor->item;
+                node->next = successor->next;
             } else {
-                node->unk00 = 0;
-                node->unk08 = 0;
-                node->unk10 = 0;
+                node->key = 0;
+                node->item = 0;
+                node->next = 0;
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
-            successor->unk10 = 0;
+            successor->next = 0;
         }
         ++*(int*)&self->free;
     }

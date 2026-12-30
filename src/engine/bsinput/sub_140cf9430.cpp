@@ -11,8 +11,8 @@ namespace {
 // Struct_140cf9430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf9430_self {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x38];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char devices[0x38];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSInputDeviceManager)
+    unsigned char eventSource[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf9430_self) == 0xA0, "Struct_140cf9430_self layout");
 }
@@ -70,7 +70,7 @@ extern "C" void sub_140cf9430(Struct_140cf9430_self* self /* src: GUESS (medium)
         CRT_EHVectorDestructorIterator(&table->unk28, 0x30, 0xa, InputEvent_dtor);
         BSInputEventQueue_pInstance = 0;
     }
-    void** slot = (void**)&self->unk60;  // src: GUESS (medium) (array of 6 object pointers)
+    void** slot = (void**)&self->devices;  // src: GUESS (medium) (array of 6 object pointers)
     int remaining = 6;  // src: GUESS (high) (loop count from do/while)
     do {
         if (*slot) {
@@ -86,7 +86,7 @@ extern "C" void sub_140cf9430(Struct_140cf9430_self* self /* src: GUESS (medium)
         sub_140cfadd0(g_pBSDirectInputManager);
         g_pBSDirectInputManager = 0;
     }
-    sub_140cfa270((BSTEventSource*)&self->unk98);
+    sub_140cfa270((BSTEventSource*)&self->eventSource);
     g_Main_ctor_ptr = 0;
     sub_140cfa1b0(self);
 }

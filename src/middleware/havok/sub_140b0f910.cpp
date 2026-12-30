@@ -11,7 +11,7 @@ namespace {
 // Struct_140b0f910_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b0f910_a2 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b0f910_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b0f910_x50 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* skeleton;  // 20  src: GUESS (medium)
 };
 }
 
@@ -27,10 +27,10 @@ namespace {
 // Struct_140b0f910_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b0f910_dst {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned short unk28;               // 28
+    unsigned long long frame;           // 10  src: GUESS (medium)
+    unsigned long long rigidBody;           // 18  src: GUESS (medium)
+    unsigned long long character;           // 20  src: GUESS (medium)
+    unsigned short animationBoneIndex;               // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140b0f910_dst) == 0x30, "Struct_140b0f910_dst layout");
@@ -60,9 +60,9 @@ namespace {
 // Struct_140b0f910_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0f910_tbl {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rigidBodies;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* boneToBodyMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0f910_tbl) == 0x38, "Struct_140b0f910_tbl layout");
 }
@@ -121,8 +121,8 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
         if (!tbl)
             return;
 
-        int32_t mapped = ((int32_t*)tbl->unk30)[idx];
-        Struct_140b0f910_node* node = (Struct_140b0f910_node*)((mapped >= 0) ? ((char**)tbl->unk10)[mapped] : nullptr);
+        int32_t mapped = ((int32_t*)tbl->boneToBodyMap)[idx];
+        Struct_140b0f910_node* node = (Struct_140b0f910_node*)((mapped >= 0) ? ((char**)tbl->rigidBodies)[mapped] : nullptr);
 
         const char* str = (const char*)((uint64_t)modifier->localFrameName._data & ~1ULL);
         if (str && (int)hkString_strLen(str) > 0) {
@@ -135,10 +135,10 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
                     vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
                 if (ctx.f28 || ctx.f30) {
                     Struct_140b0f910_dst* dst = (Struct_140b0f910_dst*)modifier->handleOut;
-                    dst->unk10 = ctx.f20;
-                    dst->unk18 = ctx.f28;
-                    dst->unk20 = ctx.f30;
-                    dst->unk28 = ctx.f38;
+                    dst->frame = ctx.f20;
+                    dst->rigidBody = ctx.f28;
+                    dst->character = ctx.f30;
+                    dst->animationBoneIndex = ctx.f38;
 
                     hkpWorld_lock((__int64)hkbContext_getWorld(context));
 
@@ -176,7 +176,7 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
 
         const char* str = (const char*)((uint64_t)modifier->localFrameName._data & ~1ULL);
         if (str && (int)hkString_strLen(str) > 0) {
-            Struct_140b0f910_container* container = (Struct_140b0f910_container*)((Struct_140b0f910_x50*)(((Struct_140b0f910_a2*)(*context))->unk50))->unk20;
+            Struct_140b0f910_container* container = (Struct_140b0f910_container*)((Struct_140b0f910_x50*)(((Struct_140b0f910_a2*)(*context))->setup))->skeleton;
             if (!container)
                 return;
 
@@ -210,10 +210,10 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
                 vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
             if (ctx.f28 || ctx.f30) {
                 Struct_140b0f910_dst* dst = (Struct_140b0f910_dst*)modifier->handleOut;
-                dst->unk10 = ctx.f20;
-                dst->unk18 = ctx.f28;
-                dst->unk20 = ctx.f30;
-                dst->unk28 = ctx.f38;
+                dst->frame = ctx.f20;
+                dst->rigidBody = ctx.f28;
+                dst->character = ctx.f30;
+                dst->animationBoneIndex = ctx.f38;
             }
         } else {
             *(void**)&modifier->handleOut->character = *context;

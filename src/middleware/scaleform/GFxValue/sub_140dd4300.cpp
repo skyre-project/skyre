@@ -10,9 +10,9 @@ namespace {
 // Struct_140dd4300_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd4300_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* mainMovie;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x24B0];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char ActionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140dd4300_unk00) == 0x2518, "Struct_140dd4300_unk00 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140dd4300_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd4300_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd4300_v5) == 0x14, "Struct_140dd4300_v5 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140dd4300_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd4300_v4 {
     unsigned char _pad_0[0xF0];
-    Struct_140dd4300_unkF0* unkF0;  // F0
+    Struct_140dd4300_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140dd4300_v4) == 0xF8, "Struct_140dd4300_v4 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140dd4300_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd4300_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd4300_v6) == 0x14, "Struct_140dd4300_v6 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140dd4300_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd4300_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd4300_v9) == 0xC, "Struct_140dd4300_v9 layout");
 }
@@ -94,22 +94,22 @@ extern "C" long long sub_140dd4300(GFxIMEManager* self, char* string) {
     buffer.size = 0;
     buffer.cap = 0;
     if (impl->unk00) {
-        char* obj = ((Struct_140dd4300_unk00*)impl->unk00)->unk58;
+        char* obj = ((Struct_140dd4300_unk00*)impl->unk00)->mainMovie;
         Struct_140dd4300_v4* environment = (Struct_140dd4300_v4*)(*(char* (**)(void*))(*(char**)obj + 0xe0))(obj);
-        Struct_140dd4300_v5* stringNode = (Struct_140dd4300_v5*)GASStringManager_CreateStringNode_09c80(environment->unkF0->unk4F8, string);
+        Struct_140dd4300_v5* stringNode = (Struct_140dd4300_v5*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, string);
         Ent ent;
         ent.tag = 5;
         ent.ptr = (char*)stringNode;
         Struct_140dd4300_v6* stringRef = (Struct_140dd4300_v6*)stringNode;
-        stringNode->unk10 += 2;
+        stringNode->refCount += 2;
         GArrayDataBase_GASValue_ResizeNoConstruct(&buffer, &buffer, 1u);
         GASValue_ctor_0b700(buffer.begin + (buffer.size << 5) - 0x20, (char*)&ent);
         GASValue_dtor((char*)&ent);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd4300_unk00*)impl->unk00)->unk2510, 4);
-        Struct_140dd4300_v9* unk58 = (Struct_140dd4300_v9*)((Struct_140dd4300_unk00*)impl->unk00)->unk58;
+        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd4300_unk00*)impl->unk00)->ActionQueue, 4);
+        Struct_140dd4300_v9* unk58 = (Struct_140dd4300_v9*)((Struct_140dd4300_unk00*)impl->unk00)->mainMovie;
         actionEntry->unk08 = 4;
         if (unk58)
-            ++unk58->unk08;
+            ++unk58->refCount;
         char* unk10 = (char*)actionEntry->unk10;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
@@ -120,7 +120,7 @@ extern "C" long long sub_140dd4300(GFxIMEManager* self, char* string) {
         actionEntry->unk18 = 0;
         actionEntry->unk48 = (void*)sub_140dd58f0;
         GArray_GASValue_assign(&actionEntry->unk50, &buffer);
-        if (--stringRef->unk10 == 0)
+        if (--stringRef->refCount == 0)
             GASStringNode_ReleaseNode((char*)stringRef);
     }
     return GArray_GASValue_2_GArrayDefaultPolicy_dtor(&buffer);

@@ -30,7 +30,7 @@ namespace {
 // Struct_14050cec0_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050cec0_pool {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int cursor;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_14050cec0_pool) == 0xC8, "Struct_14050cec0_pool layout");
@@ -39,9 +39,9 @@ static_assert(sizeof(Struct_14050cec0_pool) == 0xC8, "Struct_14050cec0_pool layo
 namespace {
 // Struct_14050cec0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050cec0_ctx {
-    void* unk00;                        // 00
+    void* database;                        // 00  src: GUESS (medium)
     void* releaser;                        // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int handledCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14050cec0_ctx) == 0x18, "Struct_14050cec0_ctx layout");
@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_14050cec0_ctx) == 0x18, "Struct_14050cec0_ctx layout
 namespace {
 // Struct_14050cec0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050cec0_slot {
-    unsigned int unk00;  // 00
+    unsigned int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* head;                        // 08  src: GUESS (medium)
+    void* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050cec0_slot) == 0x18, "Struct_14050cec0_slot layout");
 }
@@ -64,11 +64,11 @@ extern "C" void* sub_14050ee90(void* p, void* node);
 extern "C" void* sub_14050cec0(Struct_14050cec0_pool* pool /* src: GUESS (low) */, Struct_14050cec0_ctx* ctx /* src: GUESS (low) */, Opaque_14050cec0_unused* unused /* src: GUESS (low) */) {
     unsigned slotIndex;  // src: GUESS (medium) (index masked to 0..7 at +0xC0)
     long expected;  // src: GUESS (medium) (CAS expected value for the index counter)
-    _m_prefetchw(&pool->unkC0);
+    _m_prefetchw(&pool->cursor);
     do {
-        slotIndex = pool->unkC0;
-        expected = pool->unkC0;
-    } while (expected != _InterlockedCompareExchange((volatile long*)&pool->unkC0, (slotIndex + 1) & 7, expected));
+        slotIndex = pool->cursor;
+        expected = pool->cursor;
+    } while (expected != _InterlockedCompareExchange((volatile long*)&pool->cursor, (slotIndex + 1) & 7, expected));
 
     char hadNode = 0;  // src: GUESS (medium) (set when the slot list was non-empty)
     Opaque_14050cec0_head* head = 0;  // src: GUESS (medium) (detached list head)
@@ -83,16 +83,16 @@ extern "C" void* sub_14050cec0(Struct_14050cec0_pool* pool /* src: GUESS (low) *
         while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
     }
     _mm_mfence();
-    ret = slot->unk08;
-    headLink = &slot->unk08;
+    ret = slot->head;
+    headLink = &slot->head;
     if (ret) {
-        tail = (void**)slot->unk10;
+        tail = (void**)slot->tail;
         hadNode = 1;
-        slot->unk10 = headLink;
+        slot->tail = headLink;
         head = (Opaque_14050cec0_head*)ret;
         *headLink = 0;
     }
-    slot->unk00 = 0;
+    slot->lock = 0;
     _mm_mfence();
 
     if (hadNode) {
@@ -104,17 +104,17 @@ extern "C" void* sub_14050cec0(Struct_14050cec0_pool* pool /* src: GUESS (low) *
                 do
                     Sleep(0);
                 while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
-                headLink = &slot->unk08;
+                headLink = &slot->head;
             }
             _mm_mfence();
             if (*headLink) {
-                nextTail = (void**)slot->unk10;
+                nextTail = (void**)slot->tail;
                 nextNode = (Opaque_14050cec0_nextNode*)*headLink;
-                slot->unk10 = headLink;
+                slot->tail = headLink;
                 popped = 1;
                 *headLink = 0;
             }
-            slot->unk00 = 0;
+            slot->lock = 0;
             _mm_mfence();
             if (!popped)
                 break;
@@ -127,11 +127,11 @@ extern "C" void* sub_14050cec0(Struct_14050cec0_pool* pool /* src: GUESS (low) *
             do {
                 next = (Opaque_14050cec0_next*)entry->next;
                 entry->next = nullptr;
-                ret = sub_14050ee90(ctx->unk00, entry);  // src: GUESS (low)
+                ret = sub_14050ee90(ctx->database, entry);  // src: GUESS (low)
                 void* releaser = ctx->releaser;  // src: GUESS (medium) (object vcalled after release)
                 if (releaser)
                     ret = ((void* (*)(void*))(*(const BSResource__IEntryDB__NotifyLoadDone_vtbl**)releaser)->operator_)(releaser);  // vtbl slot 1 (+8), no header yet
-                ++ctx->unk10;
+                ++ctx->handledCount;
                 entry = (Struct_14050cec0_entry*)next;
             } while (next);
         }

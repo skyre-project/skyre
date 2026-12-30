@@ -14,7 +14,7 @@ namespace {
 // Struct_140d0cd70_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0cd70_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0cd70_obj) == 0x14, "Struct_140d0cd70_obj layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_140d0cd70(GASValue* self) {
     case 5:
     case 0xb: {
         Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->unk08;
-        unsigned* rc = &obj->unk10;
+        unsigned* rc = &obj->refCount;
         *rc += 0xffffffffu;
         if (*rc == 0) {
             GASStringNode_ReleaseNode(obj);
@@ -45,15 +45,15 @@ extern "C" void sub_140d0cd70(GASValue* self) {
         Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->unk08;
         if (obj != 0) {
             unsigned char fl = self->unk18;
-            if (((fl & 2) == 0) && ((obj->unk10 & 0x3ffffff) != 0)) {
-                obj->unk10 = obj->unk10 - 1;
+            if (((fl & 2) == 0) && ((obj->refCount & 0x3ffffff) != 0)) {
+                obj->refCount = obj->refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal(obj);
                 fl = self->unk18;
             }
             self->unk08 = 0;
             if (((fl & 1) == 0) && (obj = (Struct_140d0cd70_obj*)(int64_t)self->unk10, obj != 0) &&
-                ((obj->unk10 & 0x3ffffff) != 0)) {
-                obj->unk10 = obj->unk10 - 1;
+                ((obj->refCount & 0x3ffffff) != 0)) {
+                obj->refCount = obj->refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal(obj);
             }
             self->unk10 = 0;
@@ -79,8 +79,8 @@ extern "C" void sub_140d0cd70(GASValue* self) {
     case 9: {
         Struct_140d0cd70_obj* obj = (Struct_140d0cd70_obj*)self->unk08;
         if (obj != 0) {
-            if ((obj->unk10 & 0x3ffffff) != 0) {
-                obj->unk10 = obj->unk10 - 1;
+            if ((obj->refCount & 0x3ffffff) != 0) {
+                obj->refCount = obj->refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal(obj);
             }
             self->unk08 = 0;

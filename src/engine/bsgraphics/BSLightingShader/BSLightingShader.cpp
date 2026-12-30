@@ -68,8 +68,8 @@ struct Struct_141547d20_constData {
 namespace {
 // Struct_141547d20_constData2: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141547d20_constData2 {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float invWidth;                        // 00  src: GUESS (medium)
+    float invHeight;                        // 04  src: GUESS (medium)
     unsigned long long unk08;           // 08
 };
 }
@@ -244,7 +244,7 @@ namespace {
 // Struct_141547d20_DAT_1420cff48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141547d20_DAT_1420cff48 {
     unsigned char _pad_0[0x5C];
-    unsigned char unk5C;  // 5C
+    unsigned char constantOffset;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141547d20_DAT_1420cff48) == 0x5D, "Struct_141547d20_DAT_1420cff48 layout");
 }
@@ -253,7 +253,7 @@ namespace {
 // Struct_141547d20_DAT_1420cff50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141547d20_DAT_1420cff50 {
     unsigned char _pad_0[0x54];
-    unsigned char unk54;  // 54
+    unsigned char constantOffset;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141547d20_DAT_1420cff50) == 0x55, "Struct_141547d20_DAT_1420cff50 layout");
 }
@@ -330,7 +330,7 @@ namespace {
 // Struct_141547d20_texData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141547d20_texData {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long shaderView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141547d20_texData) == 0x18, "Struct_141547d20_texData layout");
 }
@@ -372,7 +372,7 @@ namespace {
 // Struct_141547d20_sourceTex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141547d20_sourceTex {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long shaderView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141547d20_sourceTex) == 0x18, "Struct_141547d20_sourceTex layout");
 }
@@ -653,7 +653,7 @@ namespace {
 // Struct_14154c010_dstConstants: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154c010_dstConstants {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constantData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154c010_dstConstants) == 0x10, "Struct_14154c010_dstConstants layout");
 }
@@ -661,17 +661,17 @@ namespace {
 // Struct_14154c010_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14154c010_record {
     unsigned char _pad_0[0x38];
-    float unk38;                        // 38
+    float nearColor;                        // 38  src: GUESS (low) (field of BSFogProperty)
     float unk3C;                        // 3C
     float unk40;                        // 40
-    float unk44;                        // 44
+    float farColor;                        // 44  src: GUESS (low) (field of BSFogProperty)
     float unk48;                        // 48
     float unk4C;                        // 4C
     float rangeMin;                        // 50  src: GUESS (low)
     float rangeMax;                        // 54  src: GUESS (low)
     unsigned char _pad_58[0x2C];
-    float unk84;                        // 84
-    float unk88;                        // 88
+    float power;                        // 84  src: GUESS (low) (field of BSFogProperty)
+    float clamp;                        // 88  src: GUESS (low) (field of BSFogProperty)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_14154c010_record) == 0x90, "Struct_14154c010_record layout");
@@ -684,8 +684,8 @@ namespace {
 // Struct_14154c400_DAT_1420cff48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154c400_DAT_1420cff48 {
     unsigned char _pad_0[0x54];
-    unsigned char unk54;                // 54
-    unsigned char unk55;                // 55
+    unsigned char paramsOffset;                // 54  src: GUESS (medium)
+    unsigned char amplitudeOffset;                // 55  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14154c400_DAT_1420cff48) == 0x56, "Struct_14154c400_DAT_1420cff48 layout");
 }
@@ -701,8 +701,8 @@ namespace {
 // Struct_14154c400_slot0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154c400_slot0 {
     int unk00;                          // 00
-    int unk04;                          // 04
-    float unk08;                        // 08
+    int windMagnitude;                          // 04  src: GUESS (medium)
+    float fadeAmount;                        // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_14154c400_slot0) == 0x10, "Struct_14154c400_slot0 layout");
@@ -720,11 +720,11 @@ namespace {
 // Struct_14154c400_light: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14154c400_light {
     unsigned char _pad_0[0x158];
-    float unk158;                       // 158
+    float distanceSquared;                       // 158  src: GUESS (medium)
     float clampMax;                       // 15C  src: GUESS (low)
     int unk160;                         // 160
-    float unk164;                       // 164
-    float unk168;                       // 168
+    float currentPhase;                       // 164  src: GUESS (low)
+    float previousPhase;                       // 168  src: GUESS (low)
     unsigned char _pad_16C[0x4];
 };
 static_assert(sizeof(Struct_14154c400_light) == 0x170, "Struct_14154c400_light layout");
@@ -968,7 +968,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
         NiSourceTexture* srcTex = g_pNiSourceTexture_8;  // src: GUESS (low)
         for (int texIdx = 0; texIdx < 16; ++texIdx) {  // src: GUESS (low)
             Struct_141547d20_texData* texData = (Struct_141547d20_texData*)*(char**)&srcTex->rendererTexture;  // src: GUESS (low)
-            unsigned long long texValue = texData ? texData->unk10 : 0;  // src: GUESS (low)
+            unsigned long long texValue = texData ? texData->shaderView : 0;  // src: GUESS (low)
             if (g_BSGraphics_Renderer_Init_07b70_ptr[texIdx] != texValue) {
                 g_BSGraphics_Renderer_Init_07b70_ptr[texIdx] = texValue;
                 (g_BSGraphics_Renderer_Init_07b70_index) |= 1u << texIdx;
@@ -1015,7 +1015,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
         screenOffsets[1] = g_BSShaderManager_SetLoadedRange_float_2 - g_BSGraphics_UpdateCameraState_float_2;
         screenOffsets[2] = g_BSShaderManager_SetLoadedRange_float_3 - 15.0f;
         screenOffsets[3] = g_BSShaderManager_SetLoadedRange_float_4 - 15.0f;
-        CopyFloat4((char*)&((unsigned*)cbSetA->pixelShader)[((Struct_141547d20_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk5C], (char*)screenOffsets);
+        CopyFloat4((char*)&((unsigned*)cbSetA->pixelShader)[((Struct_141547d20_DAT_1420cff48*)BSGraphics_pDefaultContext)->constantOffset], (char*)screenOffsets);
         break;
     }
     case 0xB:
@@ -1034,7 +1034,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
         break;
     case 0xE: {
         Struct_141547d20_sourceTex* sourceTex = (Struct_141547d20_sourceTex*)(*(char**)&g_pNiSourceTexture_3->rendererTexture);  // src: GUESS (low)
-        unsigned long long sourceVal = sourceTex ? sourceTex->unk10 : 0;  // src: GUESS (low)
+        unsigned long long sourceVal = sourceTex ? sourceTex->shaderView : 0;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_11 != sourceVal) {
             g_BSGraphics_Renderer_Init_07b70_ptr_11 = sourceVal;
             (g_BSGraphics_Renderer_Init_07b70_index) |= 0x400;
@@ -1054,7 +1054,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
     }
 
     BSLightingShader_FindLoadedTechniqueID((char*)&cbSetA->vertexShader, (char*)&cbSetB->perTechniqueBuffer);
-    unsigned slotIdx = ((Struct_141547d20_DAT_1420cff50*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->unk54;  // src: GUESS (low)
+    unsigned slotIdx = ((Struct_141547d20_DAT_1420cff50*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->constantOffset;  // src: GUESS (low)
     char* constData = (char*)cbSetB->perTechniqueData;  // src: GUESS (low)
     *(unsigned long long*)&((Struct_141547d20_constData*)(&((unsigned int*)constData)[slotIdx]))->unk00 = 0;
     ((Struct_141547d20_constData*)(&((unsigned int*)constData)[slotIdx]))->unk08 = 0;
@@ -1086,10 +1086,10 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
         }
         unsigned slotIdx2 = cbSetB->unk4B;  // src: GUESS (low)
         char* constData2 = (char*)cbSetB->perTechniqueData;  // src: GUESS (low)
-        ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->unk00 = 1.0f / (float)(long long)g_BSGraphics_ApplyImageSpacePostPass_int;
+        ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->invWidth = 1.0f / (float)(long long)g_BSGraphics_ApplyImageSpacePostPass_int;
         unsigned screenH = g_BSGraphics_ApplyImageSpacePostPass_int_2;  // src: GUESS (low)
         ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->unk08 = 0;
-        ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->unk04 = 1.0f / (float)(long long)screenH;
+        ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->invHeight = 1.0f / (float)(long long)screenH;
     }
     return (unsigned int)(bool)(switched);
 }
@@ -2410,11 +2410,11 @@ void BSLightingShader::FindLoadedTechniqueID(void* dstParams__p) {
         float rangeMin = record->rangeMin;  // src: GUESS (low)
         float packedA[4];  // src: GUESS (low)
         float packedB[4];  // src: GUESS (low)
-        packedA[0] = record->unk38;
+        packedA[0] = record->nearColor;
         packedA[2] = record->unk40;
         packedA[1] = record->unk3C;
         packedB[1] = record->unk48;
-        packedB[0] = record->unk44;
+        packedB[0] = record->farColor;
         packedA[3] = g_SetFramebufferRange_Execute_float;
         packedB[2] = record->unk4C;
         float rangeMax = record->rangeMax;  // src: GUESS (low)
@@ -2428,17 +2428,17 @@ void BSLightingShader::FindLoadedTechniqueID(void* dstParams__p) {
             __m128 shufA = _mm_shuffle_ps(scaledVec, scaledVec, 0xE1);  // src: GUESS (low)
             shufA = _mm_move_ss(shufA, invVec);
             __m128 shufB = _mm_shuffle_ps(shufA, shufA, 0xC6);  // src: GUESS (low)
-            shufB = _mm_move_ss(shufB, _mm_set_ss(record->unk84));
+            shufB = _mm_move_ss(shufB, _mm_set_ss(record->power));
             __m128 shufC = _mm_shuffle_ps(shufB, shufB, 0x27);  // src: GUESS (low)
-            shufC = _mm_move_ss(shufC, _mm_set_ss(record->unk88));
+            shufC = _mm_move_ss(shufC, _mm_set_ss(record->clamp));
             resultVec = _mm_shuffle_ps(shufC, shufC, 0x39);
         }
-        char* dstBase = (char*)dstConstants->unk08;  // src: GUESS (low)
+        char* dstBase = (char*)dstConstants->constantData;  // src: GUESS (low)
         BSShaderProgramData* settings = (BSShaderProgramData*)BSGraphics_pDefaultContext;  // src: GUESS (low)
         Opaque_14154c010_dstSlot0* dstSlot0 = (Opaque_14154c010_dstSlot0*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)(char)settings->unk5D];  // src: GUESS (low)
         Opaque_14154c010_dstSlot1* dstSlot1 = (Opaque_14154c010_dstSlot1*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)settings->unk5E];  // src: GUESS (low)
         Opaque_14154c010_dstSlot2* dstSlot2 = (Opaque_14154c010_dstSlot2*)&((Struct_14154c010_dstBase_el*)dstBase)[(size_t)(unsigned char)settings->unk5F];  // src: GUESS (low)
-        char* dstBase2 = (char*)dstParams->unk08;  // src: GUESS (low)
+        char* dstBase2 = (char*)dstParams->constantData;  // src: GUESS (low)
         Opaque_14154c010_dstSlot3* dstSlot3 = (Opaque_14154c010_dstSlot3*)&((Struct_14154c010_dstBase_el*)dstBase2)[(size_t)(unsigned char)g_BSGraphics_SetPixelShader_pBSPixelShaderState[0x53]];  // src: GUESS (low)
         if (dstSlot0) {
             _mm_storeu_ps((float*)dstSlot0, resultVec);
@@ -2476,7 +2476,7 @@ long long BSLightingShader::GeometrySetupConstantTreeParams(void* ctx__p, void* 
     Struct_14154c400_src* src /* src: GUESS (medium) */ = (Struct_14154c400_src*)src__p;
     char* slots = (char*)ctx->slots;  // src: GUESS (medium) float array base
     char* srcLight = (char*)src->light;  // src: GUESS (low)
-    Struct_14154c400_slot0* slot0 = (Struct_14154c400_slot0*)(slots + 4 * (size_t)((Struct_14154c400_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk54);  // src: GUESS (medium)
+    Struct_14154c400_slot0* slot0 = (Struct_14154c400_slot0*)(slots + 4 * (size_t)((Struct_14154c400_DAT_1420cff48*)BSGraphics_pDefaultContext)->paramsOffset);  // src: GUESS (medium)
     Struct_14154c400_light* light;  // src: GUESS (medium) null when no light
     if (srcLight == NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode || !srcLight) {
         light = 0;
@@ -2486,11 +2486,11 @@ long long BSLightingShader::GeometrySetupConstantTreeParams(void* ctx__p, void* 
     }
     slot0->unk00 = 0;
     float coeffB = 0.0f;  // src: GUESS (low)
-    slot0->unk04 = (*(int*)&g_pMainShadowSceneNode->windMagnitude);
+    slot0->windMagnitude = (*(int*)&g_pMainShadowSceneNode->windMagnitude);
     float rsqrtVal;  // src: GUESS (medium) inverse sqrt of light+0x158
     if (light) {
-        float value = light->unk158;  // src: GUESS (low)
-        int magic = 0x5f3759df - ((*(int*)&light->unk158) >> 1);  // src: GUESS (medium) fast inv-sqrt seed
+        float value = light->distanceSquared;  // src: GUESS (low)
+        int magic = 0x5f3759df - ((*(int*)&light->distanceSquared) >> 1);  // src: GUESS (medium) fast inv-sqrt seed
         float guess = *(float*)&magic;  // src: GUESS (medium)
         rsqrtVal = (1.5f - ((value * 0.5f) * guess) * guess) * guess * value;
     } else {
@@ -2505,22 +2505,22 @@ long long BSLightingShader::GeometrySetupConstantTreeParams(void* ctx__p, void* 
     float scaled = (kFloat_1_copy10 - (rsqrtVal - g_BSShaderManager_Initialize_float) / (g_BSShaderManager_Initialize_float_2 - g_BSShaderManager_Initialize_float)) * clampMax;  // src: GUESS (low)
     // clamp to [0, clampMax]
     float clamped = scaled > 0.0f ? scaled : 0.0f;  // src: GUESS (low)
-    slot0->unk08 = clamped < clampMax ? clamped : clampMax;
+    slot0->fadeAmount = clamped < clampMax ? clamped : clampMax;
     if (light) bits = light->unk160;
     slot0->unk0C = bits;
     long long ret = (long long)BSGraphics_pDefaultContext;  // src: GUESS (low)
-    unsigned long long idx = ((Struct_14154c400_DAT_1420cff48*)BSGraphics_pDefaultContext)->unk55;  // src: GUESS (low) slot index
+    unsigned long long idx = ((Struct_14154c400_DAT_1420cff48*)BSGraphics_pDefaultContext)->amplitudeOffset;  // src: GUESS (low) slot index
     float coeffA;  // src: GUESS (low)
     if (light)
-        coeffA = light->unk164 * kFloat_6_copy2;
+        coeffA = light->currentPhase * kFloat_6_copy2;
     else
         coeffA = 0.0f;  // src: GUESS (low)
     *(float*)(slots + 4 * idx) = coeffA;
-    if (light) coeffB = light->unk168 * kFloat_6_copy2;
+    if (light) coeffB = light->previousPhase * kFloat_6_copy2;
     *(float*)(slots + 4 * idx + 4) = coeffB;
     if (light) {
-        ret = *(unsigned int*)&light->unk164;
-        *(unsigned int*)&light->unk168 = ret;
+        ret = *(unsigned int*)&light->currentPhase;
+        *(unsigned int*)&light->previousPhase = ret;
     }
     return ret;  // src: GUESS (low)
 }

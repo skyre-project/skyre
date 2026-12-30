@@ -21,9 +21,9 @@ namespace {
 // Struct_141381e40_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141381e40_dst {
     unsigned char _pad_0[0x2A0];
-    int unk2A0;  // 2A0
+    int status;  // 2A0  src: GUESS (medium)
     unsigned char _pad_2A4[0x4];
-    unsigned char unk2A8[0x210];        // 2A8  src: SHAPE (embedded object: address only)
+    unsigned char errorMessage[0x210];        // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4B8[0x8];          // 4B8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141381e40_dst) == 0x4C0, "Struct_141381e40_dst layout");
@@ -118,11 +118,11 @@ extern "C" long long sub_141381e40(Struct_141381e40_a1* self /* src: GUESS (medi
     fs_init(&s2);
 
     Struct_141381e40_dst* dst = (Struct_141381e40_dst*)self->unk23028;
-    dst->unk2A0 = f0;
-    *(int*)((char*)&dst->unk2A0 + 4) = f4;
-    *(unsigned long long*)((char*)&dst->unk2A8 + 8) = 0;
+    dst->status = f0;
+    *(int*)((char*)&dst->status + 4) = f4;
+    *(unsigned long long*)((char*)&dst->errorMessage + 8) = 0;
     ((char*)dst)[0x2a8 + 0x10] = 0;
-    FixedString_Append_8baf0((char*)&dst->unk2A8, s1.data, s1.len);
+    FixedString_Append_8baf0((char*)&dst->errorMessage, s1.data, s1.len);
     fs_init(&s1);
     *(unsigned long long*)((char*)&dst->unk4B8 + 8) = 0;
     ((char*)dst)[0x4b8 + 0x10] = 0;

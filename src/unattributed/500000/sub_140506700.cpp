@@ -20,7 +20,7 @@ namespace {
 // Struct_140506700_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506700_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506700_entry) == 0x10, "Struct_140506700_entry layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_140506700_tmp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506700_tmp {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releaseCount;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506700_tmp) == 0x22C, "Struct_140506700_tmp layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_140506700_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506700_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_140506700_node) == 0x128, "Struct_140506700_node layout");
@@ -63,9 +63,9 @@ namespace {
 // Struct_140506700_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506700_obj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* nodePair;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506700_obj) == 0x30, "Struct_140506700_obj layout");
 }
@@ -73,8 +73,8 @@ static_assert(sizeof(Struct_140506700_obj) == 0x30, "Struct_140506700_obj layout
 namespace {
 // Struct_140506700_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506700_pair {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* terrainNode;                        // 00  src: GUESS (medium)
+    void* childNode;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506700_pair) == 0x10, "Struct_140506700_pair layout");
 }
@@ -82,10 +82,10 @@ static_assert(sizeof(Struct_140506700_pair) == 0x10, "Struct_140506700_pair layo
 namespace {
 // Struct_140506700_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506700_list {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
-    int unk1C;  // 1C
+    int lock;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506700_list) == 0x20, "Struct_140506700_list layout");
 }
@@ -123,35 +123,35 @@ extern "C" long long sub_140506700(Struct_140506700_list* list /* src: GUESS (me
     BSMultiBoundNode* child;  // src: GUESS (low)
 
     // Take a reference on the list: CAS-increment the low 31 bits at +0x1c.
-    result = (long)list->unk1C;
+    result = (long)list->lock;
     do {
         oldCount = result & 0x7FFFFFFF;
         tmp = (Struct_140506700_tmp*)(unsigned long long)(unsigned int)(oldCount + 1);
         expected = oldCount;
-        result = _InterlockedCompareExchange((volatile long*)&list->unk1C, oldCount + 1, oldCount);
+        result = _InterlockedCompareExchange((volatile long*)&list->lock, oldCount + 1, oldCount);
     } while (expected != (long)result);
 
     // Releases the list reference on every exit path.
     RefRelease guard{(char*)list};
 
-    for (i = 0; i < list->unk08; ++i) {
-        entry = (Struct_140506700_entry*)((char**)list->unk00)[i];
+    for (i = 0; i < list->count; ++i) {
+        entry = (Struct_140506700_entry*)((char**)list->entries)[i];
         if (entry && (char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode) {
             // Skip entries whose flag bits fail the filter.
-            if ((((entry->unk0C) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) {
+            if ((((entry->refCount) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) {
                 continue;
             }
-            obj = (Struct_140506700_obj*)((char**)list->unk00)[i];
+            obj = (Struct_140506700_obj*)((char**)list->entries)[i];
             // Pin the entry's refcount while it is being processed.
-            _InterlockedIncrement((volatile long*)&obj->unk0C);
+            _InterlockedIncrement((volatile long*)&obj->refCount);
             ctxData = (void**)ctx->ctxData;
-            pair = (Struct_140506700_pair*)obj->unk28;
+            pair = (Struct_140506700_pair*)obj->nodePair;
             if (pair) {
-                node = (Struct_140506700_node*)pair->unk08;
-                if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D((char*)pair->unk00, g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode, (unsigned int)(unsigned long long)tmp, 0x40000000)) {
+                node = (Struct_140506700_node*)pair->childNode;
+                if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D((char*)pair->terrainNode, g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode, (unsigned int)(unsigned long long)tmp, 0x40000000)) {
                     if (node) {
-                        for (j = 0; j < node->unk124; ++j) {
-                            item = (NiObject*)((char**)node->unk118)[j];
+                        for (j = 0; j < node->childCount; ++j) {
+                            item = (NiObject*)((char**)node->children)[j];
                             child = item->AsMultiBoundNode();
                             if (child) {
                                 child->multiBound->data->cullResult = 0;
@@ -163,17 +163,17 @@ extern "C" long long sub_140506700(Struct_140506700_list* list /* src: GUESS (me
             }
             tmp = (Struct_140506700_tmp*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;
             // Drop the entry's refcount with a CAS loop; 0x30000001 is the locked state.
-            result = (long)obj->unk0C;
+            result = (long)obj->refCount;
             do {
                 for (;;) {
                     cur = result;
                     if ((long)result == 0x30000001) break;
-                    result = _InterlockedCompareExchange((volatile long*)&obj->unk0C, result - 1, result);
+                    result = _InterlockedCompareExchange((volatile long*)&obj->refCount, result - 1, result);
                     if ((long)result == cur) goto LABEL_18;
                 }
-                result = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
+                result = _InterlockedCompareExchange((volatile long*)&obj->refCount, 0x40000000, 0x30000001);
             } while ((long)result != 0x30000001);
-            BSResource_EntryQueue_Push(&tmp->unk1F8, obj, tmp->unk228 + 1);
+            BSResource_EntryQueue_Push(&tmp->releaseQueue, obj, tmp->releaseCount + 1);
         }
     LABEL_18:;
     }

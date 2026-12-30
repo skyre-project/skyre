@@ -25,7 +25,7 @@ namespace {
 // Struct_141069520_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141069520_shapeData {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141069520_shapeData) == 0x28, "Struct_141069520_shapeData layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_141069520_geomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141069520_geomData {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int shapeType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141069520_geomData) == 0x20, "Struct_141069520_geomData layout");
@@ -58,14 +58,14 @@ namespace {
 // Struct_141069520_sink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141069520_sink {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* bodies;                        // 08  src: GUESS (medium)
+    unsigned int bodyCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned bodyCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* shape;                        // 20  src: GUESS (low)
-    char unk28;                         // 28
-    char unk29;                         // 29
+    char hasMultipleShapes;                         // 28  src: GUESS (low)
+    char hasOtherShape;                         // 29  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_141069520_sink) == 0x30, "Struct_141069520_sink layout");
@@ -96,14 +96,14 @@ extern "C" __int64 sub_141069520(Struct_141069520_sink* sink /* src: GUESS (low)
     bhkWorldObject* shape = bodyObj->body;  // src: GUESS (low)
     if (!shape) return 0;
     Struct_141069520_shapeData* shapeData = (Struct_141069520_shapeData*)shape->referencedObject;  // src: GUESS (low)
-    char** slotPtr = (char**)&shapeData->unk20;  // src: GUESS (low)
+    char** slotPtr = (char**)&shapeData->collidable;  // src: GUESS (low)
     if (!shapeData) slotPtr = 0;
     if (!slotPtr) return 0;
     hkpShape* head = (hkpShape*)*slotPtr;  // src: GUESS (low)
     if (!head) return 0;
     Struct_141069520_headData* headData = (Struct_141069520_headData*)head->userData;  // src: GUESS (low)
     if (!headData) return 0;
-    hkpCollidable* ext = (hkpCollidable*)&shapeData->unk20;  // src: GUESS (low)
+    hkpCollidable* ext = (hkpCollidable*)&shapeData->collidable;  // src: GUESS (low)
     if (!shapeData) ext = 0;
     unsigned typeBits = 0;  // src: GUESS (medium)
     if (shapeData && ext) typeBits = ext->broadPhaseHandle.collisionFilterInfo;
@@ -112,19 +112,19 @@ extern "C" __int64 sub_141069520(Struct_141069520_sink* sink /* src: GUESS (low)
         ScrapFunctor scrapFunctor;  // src: GUESS (medium)
         scrapFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         scrapFunctor.owner = sink;
-        unsigned slotIndex = BSTArrayBase_AddUninitialized(&sink->unk18, &scrapFunctor,  // src: GUESS (low)
-                                                           sink->unk10, 8u);  // src: GUESS (medium)
+        unsigned slotIndex = BSTArrayBase_AddUninitialized(&sink->bodyCount, &scrapFunctor,  // src: GUESS (low)
+                                                           sink->bodyCapacity, 8u);  // src: GUESS (medium)
         if (slotIndex != 0xFFFFFFFFu) {
             // insert into scrap array; bump refcount of the shape
-            ((char**)sink->unk08)[(size_t)slotIndex] = (char*)shape;
+            ((char**)sink->bodies)[(size_t)slotIndex] = (char*)shape;
             _InterlockedIncrement((volatile long*)&shape->_refCount);
         }
         return 0;
     }
     Struct_141069520_geomData* geomData = (Struct_141069520_geomData*)((Struct_141069520_shape*)(bhkWorldObject_GetShape(shape)))->unk10;  // src: GUESS (low)
-    if (geomData && geomData->unk18 == 5) {
+    if (geomData && geomData->shapeType == 5) {
         if (sink->shape) {
-            sink->unk28 = 1;
+            sink->hasMultipleShapes = 1;
         } else {
             // single slot empty: take a reference and store
             _InterlockedIncrement((volatile long*)&shape->_refCount);
@@ -132,6 +132,6 @@ extern "C" __int64 sub_141069520(Struct_141069520_sink* sink /* src: GUESS (low)
         }
         return 0;
     }
-    sink->unk29 = 1;
+    sink->hasOtherShape = 1;
     return 0;
 }

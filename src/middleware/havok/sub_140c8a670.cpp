@@ -11,7 +11,7 @@
 namespace {
 // Struct_140c8a670_unkAB0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8a670_unkAB0_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char createFunc[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c8a670_v17_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8a670_v17_2 {
     unsigned char _pad_0[0xAB0];
-    unsigned char unkAB0[0x8];  // AB0  src: SHAPE (embedded object: address only)
+    unsigned char agentFuncs[0x8];  // AB0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a670_v17_2) == 0xAB8, "Struct_140c8a670_v17_2 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140c8a670_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a670_v17 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x400];        // 2B0  src: SHAPE (embedded object: address only)
-    unsigned char unk6B0[0x8];          // 6B0  src: SHAPE (embedded object: address only)
+    unsigned char agentTypes[0x400];        // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char alternateAgentTypes[0x8];          // 6B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8a670_v17) == 0x6B8, "Struct_140c8a670_v17 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140c8a670_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a670_v13 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a670_v13) == 0x1C, "Struct_140c8a670_v13 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140c8a670_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a670_v18 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a670_v18) == 0x1C, "Struct_140c8a670_v18 layout");
 }
@@ -71,9 +71,9 @@ static_assert(sizeof(Struct_140c8a670_v18) == 0x1C, "Struct_140c8a670_v18 layout
 namespace {
 // Struct_140c8a670_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8a670_a3 {
-    long long unk00;  // 00
+    long long dispatcher;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
-    int unk28;  // 28
+    int useAlternateTypes;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140c8a670_a3) == 0x30, "Struct_140c8a670_a3 layout");
@@ -137,8 +137,8 @@ extern "C" hkpTransformAgent* sub_140c8a670(__m128** bodyA, __int64* bodyB, Stru
 
     hkTransform_setMul(&L, transform, childTransform);
 
-    bool zf = input->unk28 == 0;
-    Struct_140c8a670_v17* unk00 = (Struct_140c8a670_v17*)input->unk00;
+    bool zf = input->useAlternateTypes == 0;
+    Struct_140c8a670_v17* unk00 = (Struct_140c8a670_v17*)input->dispatcher;
     Struct_140c8a670_v18* shapeB = (Struct_140c8a670_v18*)*bodyB;
 
     Ctx c;
@@ -147,11 +147,11 @@ extern "C" hkpTransformAgent* sub_140c8a670(__m128** bodyA, __int64* bodyB, Stru
     c.v21 = (unsigned long long)childShape;
     c.v22 = 0;
 
-    char* unk6B0 = (char*)&unk00->unk6B0;
+    char* unk6B0 = (char*)&unk00->alternateAgentTypes;
     if (zf)
-        unk6B0 = (char*)&unk00->unk2B0;
-    unsigned char idx = *(unsigned char*)(unk6B0 + shapeB->unk18 + 0x20 * childShape->unk18);
-    Fn fn = *(Fn*)&((Struct_140c8a670_unkAB0_el*)(((Struct_140c8a670_v17_2*)unk00)->unkAB0))[(unsigned long long)idx].unk00[0];
+        unk6B0 = (char*)&unk00->agentTypes;
+    unsigned char idx = *(unsigned char*)(unk6B0 + shapeB->shapeType + 0x20 * childShape->shapeType);
+    Fn fn = *(Fn*)&((Struct_140c8a670_unkAB0_el*)(((Struct_140c8a670_v17_2*)unk00)->agentFuncs))[(unsigned long long)idx].createFunc[0];
 
     *(long long*)&transformAgent->childAgent = fn(&c, bodyB, (__int64*)input, mgr);
     return transformAgent;

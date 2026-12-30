@@ -12,12 +12,12 @@ namespace {
 // Struct_140c7bc10_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c7bc10_self_2 {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x10];        // 3020  src: SHAPE (embedded object: address only)
-    float unk3030;                      // 3030
+    unsigned char toiNormal[0x10];        // 3020  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float toiTime;                      // 3030  src: GUESS (low)
     unsigned char _pad_3034[0xC];
-    unsigned short unk3040;             // 3040
-    unsigned short unk3042;             // 3042
-    unsigned short unk3044;             // 3044
+    unsigned short firstVertex;             // 3040  src: GUESS (low)
+    unsigned short secondVertex;             // 3042  src: GUESS (low)
+    unsigned short thirdVertex;             // 3044  src: GUESS (low)
     unsigned char _pad_3046[0x2];
 };
 static_assert(sizeof(Struct_140c7bc10_self_2) == 0x3048, "Struct_140c7bc10_self_2 layout");
@@ -50,7 +50,7 @@ struct Opaque_140c7bc10_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" char sub_140c7bc10(Opaque_140c7bc10_a1* agent /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpProcessCollisionInput* collisionInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOutput /* src: GUESS (medium) */) {
     Struct_140c7bc10_self_2* self = (Struct_140c7bc10_self_2*)collisionOutput;
     __m128* oldEnd = *(__m128**)self;
-    float v6 = self->unk3030;
+    float v6 = self->toiTime;
     unsigned char r = hkpBvAgent_processCollision(agent, bodyA, bodyB, collisionInput, collisionOutput);
     if ((char*)oldEnd < *(char**)self) {
         __m128* cursor = oldEnd + 1;
@@ -61,26 +61,26 @@ extern "C" char sub_140c7bc10(Opaque_140c7bc10_a1* agent /* src: GUESS (medium) 
             r = (unsigned char)((char*)cursor - 0x10);
         } while ((char*)(cursor - 1) < *(char**)self);
     }
-    if (v6 != self->unk3030) {
-        *(__m128*)self->unk3020 = _mm_xor_ps(*(__m128*)self->unk3020, *(__m128*)kMask_SSS0);
+    if (v6 != self->toiTime) {
+        *(__m128*)self->toiNormal = _mm_xor_ps(*(__m128*)self->toiNormal, *(__m128*)kMask_SSS0);
         unsigned char c = ((char*)self)[0x304a];
         unsigned char d = ((char*)self)[0x3048];
         unsigned char e = ((char*)self)[0x3049];
         ((char*)self)[0x304a] = ((c & 0xF) << 4) | (c >> 4);
         ((char*)self)[0x3049] = d;
         ((char*)self)[0x3048] = e;
-        unsigned short w = self->unk3040;
+        unsigned short w = self->firstVertex;
         int idx = (int)d + (int)e - 1;
-        unsigned short* tbl = &self->unk3040;
+        unsigned short* tbl = &self->firstVertex;
         unsigned short t = tbl[idx];
         tbl[0] = t;
         tbl[idx] = w;
         r = ((char*)self)[0x3048] & ((char*)self)[0x3049];
         if (r == 2) {
-            unsigned short x1 = self->unk3042;
-            unsigned short x2 = self->unk3044;
-            self->unk3042 = x2;
-            self->unk3044 = x1;
+            unsigned short x1 = self->secondVertex;
+            unsigned short x2 = self->thirdVertex;
+            self->secondVertex = x2;
+            self->thirdVertex = x1;
         }
     }
     return r;

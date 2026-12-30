@@ -26,7 +26,7 @@ namespace {
 // Struct_140285430_ownerInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140285430_ownerInfo {
     unsigned char _pad_0[0x20];
-    Struct_140285430_ownerInfo_unk20* unk20;  // 20
+    Struct_140285430_ownerInfo_unk20* link;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140285430_ownerInfo) == 0x28, "Struct_140285430_ownerInfo layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_140285430_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285430_node) == 0x48, "Struct_140285430_node layout");
 }
@@ -45,9 +45,9 @@ namespace {
 // Struct_140285430_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140285430_children {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140285430_children) == 0x128, "Struct_140285430_children layout");
@@ -57,9 +57,9 @@ namespace {
 // Struct_140285430_ownerObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140285430_ownerObj {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int layerBits;  // 4C  src: GUESS (low)
     unsigned char _pad_50[0x110];
-    unsigned char unk160;  // 160
+    unsigned char bodyType;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_140285430_ownerObj) == 0x168, "Struct_140285430_ownerObj layout");
@@ -70,14 +70,14 @@ extern "C" bool sub_140285430(Struct_140285430_node* node /* src: GUESS (medium)
     if (!node)
         return false;
 
-    Struct_140285430_owner* owner = (Struct_140285430_owner*)node->unk40;  // src: GUESS (medium)
+    Struct_140285430_owner* owner = (Struct_140285430_owner*)node->collisionObject;  // src: GUESS (medium)
     if (owner) {
         Struct_140285430_ownerInfo* ownerInfo = (Struct_140285430_ownerInfo*)((char* (*)(void*))((void**)owner->unk00)[18])(owner);  // src: GUESS (medium)
-        if (ownerInfo && ownerInfo->unk20) {
-            Struct_140285430_ownerObj* ownerObj = (Struct_140285430_ownerObj*)ownerInfo->unk20->unk10;  // src: GUESS (low)
-            if (ownerObj && ownerObj->unk160 == 4) {
+        if (ownerInfo && ownerInfo->link) {
+            Struct_140285430_ownerObj* ownerObj = (Struct_140285430_ownerObj*)ownerInfo->link->unk10;  // src: GUESS (low)
+            if (ownerObj && ownerObj->bodyType == 4) {
                 // type-4 owner whose low flag bits are 2 or 3
-                if (((ownerObj->unk4C) & 0x7f) - 2u < 2u)
+                if (((ownerObj->layerBits) & 0x7f) - 2u < 2u)
                     return true;
             }
         }
@@ -87,13 +87,13 @@ extern "C" bool sub_140285430(Struct_140285430_node* node /* src: GUESS (medium)
     if (!children)
         return false;
     unsigned int idx = 0;  // src: GUESS (high)
-    if (idx < children->unk122) {
+    if (idx < children->childCount) {
         do {
-            Opaque_140285430_child* child = (Opaque_140285430_child*)((char**)children->unk118)[(size_t)idx];  // src: GUESS (medium)
+            Opaque_140285430_child* child = (Opaque_140285430_child*)((char**)children->children)[(size_t)idx];  // src: GUESS (medium)
             if (sub_140285430((Struct_140285430_node*)child))
                 return true;
             idx++;
-        } while (idx < children->unk122);
+        } while (idx < children->childCount);
     }
     return false;
 }

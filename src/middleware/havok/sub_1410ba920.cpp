@@ -16,8 +16,8 @@ namespace {
 // Struct_1410ba920_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ba920_data {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x14];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotB[0x14];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float unk54;                        // 54
 };
 static_assert(sizeof(Struct_1410ba920_data) == 0x58, "Struct_1410ba920_data layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_1410ba920_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ba920_info {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ba920_info) == 0x6C, "Struct_1410ba920_info layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1410ba920_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ba920_mem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ba920_mem) == 0xA, "Struct_1410ba920_mem layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_1410ba920_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ba920_src {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x14];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotB[0x14];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float unk54;                        // 54
 };
 static_assert(sizeof(Struct_1410ba920_src) == 0x58, "Struct_1410ba920_src layout");
@@ -67,18 +67,18 @@ extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba9
         hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = router->heap;
         Struct_1410ba920_mem* mem = (Struct_1410ba920_mem*)(char*)heap->blockAlloc(0x60);
-        mem->unk08 = 0x60;
+        mem->memSize = 0x60;
         data = (Struct_1410ba920_data*)hkpStiffSpringConstraintData_ctor(mem);
     }
-    __m128 pivotVec = _mm_loadu_ps((const float*)&src->unk30);
-    _mm_storeu_ps((float*)&data->unk30, pivotVec);
-    _mm_storeu_ps((float*)&data->unk40, _mm_loadu_ps((const float*)&src->unk40));
+    __m128 pivotVec = _mm_loadu_ps((const float*)&src->pivotA);
+    _mm_storeu_ps((float*)&data->pivotA, pivotVec);
+    _mm_storeu_ps((float*)&data->pivotB, _mm_loadu_ps((const float*)&src->pivotB));
     data->unk54 = src->unk54;
-    float s = info->unk68;
+    float s = info->scale;
     if (!(s == kFloat_1_copy10 || s != s)) {
         __m128 k = _mm_set1_ps(s);
-        _mm_storeu_ps((float*)&data->unk30, _mm_mul_ps(k, pivotVec));
-        _mm_storeu_ps((float*)&data->unk40, _mm_mul_ps(_mm_loadu_ps((const float*)&data->unk40), k));
+        _mm_storeu_ps((float*)&data->pivotA, _mm_mul_ps(k, pivotVec));
+        _mm_storeu_ps((float*)&data->pivotB, _mm_mul_ps(_mm_loadu_ps((const float*)&data->pivotB), k));
     }
     hkConstraintCinfo_CloneData(self, (char*)data, (char*)info);
     core1_tlsAllocTag = saved;

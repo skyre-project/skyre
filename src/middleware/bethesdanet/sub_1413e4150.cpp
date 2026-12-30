@@ -7,12 +7,12 @@ namespace {
 // Struct_1413e4150_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e4150_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* tasksBegin;                        // 20  src: GUESS (medium)
+    void* tasksEnd;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    long long unk38;                    // 38
-    unsigned char unk40[0xA0];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
+    long long taskCount;                    // 38  src: GUESS (medium)
+    unsigned char inlineTasks[0xA0];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e4150_a1) == 0xE8, "Struct_1413e4150_a1 layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_1413e4150_task: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e4150_task {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* result;                        // 08  src: GUESS (medium)
+    unsigned char isStarted;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413e4150_task) == 0x18, "Struct_1413e4150_task layout");
@@ -48,35 +48,35 @@ struct LockGuard {
 
 extern "C" __int64 sub_1413e4150(Struct_1413e4150_a1* self /* src: GUESS (high) */) {
     {
-        LockGuard g((char*)&self->unkE0);
+        LockGuard g((char*)&self->lock);
         bnet_TaskList_TakeNewTasks_Thunk((__int64)self);
     }
 
-    char** first = (char**)self->unk20;
-    char** last = (char**)self->unk28;
+    char** first = (char**)self->tasksBegin;
+    char** last = (char**)self->tasksEnd;
     char** beg = first;
     char** end;
     if (first == last) {
-        beg = (char**)&self->unk40;
-        end = (char**)((char*)self + ((self->unk38 + 4) << 4));
+        beg = (char**)&self->inlineTasks;
+        end = (char**)((char*)self + ((self->taskCount + 4) << 4));
     } else {
-        end = (char**)((char*)first + (self->unk38 << 4));
+        end = (char**)((char*)first + (self->taskCount << 4));
     }
 
     if (beg != end) {
         if (first == last)
-            first = (char**)&self->unk40;
+            first = (char**)&self->inlineTasks;
         Struct_1413e4150_task* task = (Struct_1413e4150_task*)*first;
         if (!(*(bool (**)(void*))(*(char**)task + 0x30))(task)) {
-            if (!task->unk10) {
+            if (!task->isStarted) {
                 (*(void (**)(void*))(*(char**)task + 0x10))(task);
-                _InterlockedExchange8((volatile char*)&task->unk10, 1);
+                _InterlockedExchange8((volatile char*)&task->isStarted, 1);
             }
             (*(void (**)(void*))(*(char**)task + 0x18))(task);
         }
         (*(void (**)(void*))(*(char**)task + 0x30))(task);
-        if (task->unk08) {
-            (*(void (**)(void*, void*))(*(char**)self + 0x28))(self, task->unk08);
+        if (task->result) {
+            (*(void (**)(void*, void*))(*(char**)self + 0x28))(self, task->result);
         }
     }
 

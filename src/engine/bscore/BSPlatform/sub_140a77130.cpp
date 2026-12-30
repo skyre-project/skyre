@@ -12,7 +12,7 @@ namespace {
 // Struct_140a77130_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a77130_other {
     unsigned char _pad_0[0x90];
-    unsigned int unk90;  // 90
+    unsigned int loadIndex;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140a77130_other) == 0x98, "Struct_140a77130_other layout");
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140a77130_other) == 0x98, "Struct_140a77130_other la
 namespace {
 // Struct_140a77130_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a77130_node {
-    void* unk00;                        // 00
+    void* file;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a77130_node) == 0x10, "Struct_140a77130_node layout");
@@ -30,12 +30,12 @@ static_assert(sizeof(Struct_140a77130_node) == 0x10, "Struct_140a77130_node layo
 namespace {
 // Struct_140a77130_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a77130_entry {
-    void* unk00;  // 00
+    void* fileName;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x88];
-    unsigned int unk90;  // 90
+    unsigned int loadIndex;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x15];
-    bool unkA9;                         // A9
-    char unkAA;                         // AA
+    bool isChecked;                         // A9  src: GUESS (medium)
+    char isMissingMasters;                         // AA  src: GUESS (medium)
     unsigned char _pad_AB[0x5];
 };
 static_assert(sizeof(Struct_140a77130_entry) == 0xB0, "Struct_140a77130_entry layout");
@@ -113,7 +113,7 @@ extern "C" void sub_140a77130(clib::BSTArray<void>* plugins /* src: GUESS (mediu
     }
     for (unsigned i = 0; i < tmp.size; ++i) {  // src: GUESS (medium) loop index over snapshot
         Struct_140a77130_entry* entry = (Struct_140a77130_entry*)((char**)tmp.data)[i];
-        const char* name = entry->unk00 ? (const char*)entry->unk00 : str_Empty_19;
+        const char* name = entry->fileName ? (const char*)entry->fileName : str_Empty_19;
         TESFile* mod = TESDataHandler_GetListFile((TESDataHandler*)g_pTESDataHandler, name);  // src: GUESS (medium) resolved plugin handle
         unsigned loadIdx = 0;  // src: GUESS (medium) load-order index of the plugin
         bool flagA9 = false;  // src: GUESS (low) loaded/active flag
@@ -124,7 +124,7 @@ extern "C" void sub_140a77130(clib::BSTArray<void>* plugins /* src: GUESS (mediu
             do {
                 if (!node)
                     break;
-                if (node->unk00 == (char*)mod)
+                if (node->file == (char*)mod)
                     found = 1;
                 else
                     ++loadIdx;
@@ -134,15 +134,15 @@ extern "C" void sub_140a77130(clib::BSTArray<void>* plugins /* src: GUESS (mediu
         } else {
             flagAA = 1;
         }
-        if (entry->unkA9 != flagA9)
-            entry->unkA9 = flagA9;
-        if (entry->unkAA != flagAA) {
-            entry->unkAA = flagAA;
+        if (entry->isChecked != flagA9)
+            entry->isChecked = flagA9;
+        if (entry->isMissingMasters != flagAA) {
+            entry->isMissingMasters = flagAA;
             if (flagAA)
-                entry->unkA9 = 0;
+                entry->isChecked = 0;
         }
-        if (entry->unk90 != loadIdx)
-            entry->unk90 = loadIdx;
+        if (entry->loadIndex != loadIdx)
+            entry->loadIndex = loadIdx;
 
         unsigned oldSize = plugins->size;  // src: GUESS (medium) size before insertion
         unsigned insertPos = 0;  // src: GUESS (medium) first slot with a larger index
@@ -151,7 +151,7 @@ extern "C" void sub_140a77130(clib::BSTArray<void>* plugins /* src: GUESS (mediu
             while (true) {
                 uintptr_t offset = (uintptr_t)insertPos * 8;  // src: GUESS (medium) byte offset of slot
                 Struct_140a77130_other* other = (Struct_140a77130_other*)*(char**)(items + offset);  // src: GUESS (low)
-                if (other->unk90 > loadIdx) {
+                if (other->loadIndex > loadIdx) {
                     AllocFunc fn((char*)plugins);  // src: GUESS (medium) allocator functor for insert
                     if (BSTArrayBase_InsertUninitialized(&plugins->size, &fn, items, plugins->capacity, insertPos, 8)) {
                         *(char**)(*(char**)plugins + offset) = (char*)entry;

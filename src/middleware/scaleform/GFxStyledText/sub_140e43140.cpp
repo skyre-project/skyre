@@ -11,7 +11,7 @@ namespace {
 // Struct_140e43140_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e43140_p {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x28];
     unsigned long long run;  // 38  src: GUESS (low)
 };
@@ -22,7 +22,7 @@ namespace {
 // Struct_140e43140_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e43140_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long itemCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e43140_arr) == 0x10, "Struct_140e43140_arr layout");
 }
@@ -36,7 +36,7 @@ struct Struct_140e43140_sp {
     unsigned char _pad_0[0x8];
     unsigned long long length;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* paragraphFormat;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e43140_sp) == 0x20, "Struct_140e43140_sp layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140e43140_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e43140_src {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* paragraphFormat;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e43140_src) == 0x20, "Struct_140e43140_src layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140e43140_src0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e43140_src0 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* paragraphFormat;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e43140_src0) == 0x20, "Struct_140e43140_src0 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140e43140_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e43140_tail {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* startIndex;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e43140_tail) == 0x40, "Struct_140e43140_tail layout");
 }
@@ -116,7 +116,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
             long long mid = half + lo;  // src: GUESS (low)
             Struct_140e43140_p* p = (Struct_140e43140_p*)Para((char*)arr, mid);  // src: GUESS (low)
             unsigned long long start = p->run;  // src: GUESS (low)
-            if ((pos >= start && pos < p->unk08 + start) || (int)start - (int)pos >= 0) {
+            if ((pos >= start && pos < p->length + start) || (int)start - (int)pos >= 0) {
                 cnt = half;
             } else {
                 lo = mid + 1;
@@ -127,7 +127,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
         iter[0] = arr;
         iter[1] = (void*)(long long)idx;
         offset = pos - *(unsigned long long*)&((StyledTextBuffer*)(Para((char*)arr, idx)))->startIndex;
-        if (idx >= 0 && idx < *(int*)&arr->unk08)
+        if (idx >= 0 && idx < *(int*)&arr->itemCount)
             valid = true;
     }
     if (!valid) {
@@ -140,7 +140,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
     Struct_140e43140_arr* arr = (Struct_140e43140_arr*)iter[0];  // src: GUESS (medium)
     long long cur = (long long)iter[1];  // src: GUESS (medium)
     unsigned long long run;  // rsi: running start offset  // src: GUESS (medium)
-    if (arr && cur >= 0 && cur < *(int*)&arr->unk08)
+    if (arr && cur >= 0 && cur < *(int*)&arr->itemCount)
         run = *(unsigned long long*)&((StyledTextBuffer*)(Para((char*)arr, cur)))->startIndex;
     else
         run = 0;
@@ -150,12 +150,12 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
         Struct_140e43140_src* src = (Struct_140e43140_src*)*(char**)source->Paragraphs;  // src: GUESS (medium)
         StyledText_InsertStyledRange((char*)dst, (long long)self->pTextAllocator, (long long*)src, 0, offset, TrimLen((char*)src));
         if (offset == 0)
-            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src->unk18);
+            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src->paragraphFormat);
         run += dst->Text_Size;
     } else {
         GFxTextParagraph* dst = (GFxTextParagraph*)Para((char*)arr, cur);  // src: GUESS (medium)
         void* iter2[2] = {iter[0], iter[1]};  // rsp+0x40
-        if (cur < arr->unk08)
+        if (cur < arr->itemCount)
             iter2[1] = (void*)(cur + 1);
         Struct_140e43140_tail* tail = (Struct_140e43140_tail*)GFxStyledText_InsertNewParagraph_42840(self, iter2, dst->pFormat);  // src: GUESS (medium)
         StyledText_InsertStyledRange((char*)tail, (long long)self->pTextAllocator, (long long*)dst, offset, 0,
@@ -165,14 +165,14 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
         StyledText_InsertStyledRange((char*)dst, (long long)self->pTextAllocator, (long long*)src0, 0, offset, TrimLen((char*)src0));
         unsigned long long remaining = count - TrimLen((char*)src0);  // src: GUESS (medium)
         if (offset == 0)
-            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src0->unk18);
+            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src0->paragraphFormat);
         if (tailLen != 0) {
             unsigned long long len = dst->Text_Size;  // src: GUESS (low)
             unsigned long long cut = tailLen < len ? tailLen : len;  // src: GUESS (low)
             GFxTextParagraph_Remove((char*)dst, len - cut, len);
         }
         run += TrimLen((char*)dst);
-        if (cur < arr->unk08) {
+        if (cur < arr->itemCount) {
             ++cur;
             iter[1] = (void*)cur;
         }
@@ -200,31 +200,31 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
             }
             if (!whole) {
                 StyledText_InsertStyledRange((char*)tail, (long long)self->pTextAllocator, (long long*)sp, 0, 0, len);
-                GFxTextParagraph_SetFormat_45450((char*)tail, self->pTextAllocator, sp->unk18);
+                GFxTextParagraph_SetFormat_45450((char*)tail, self->pTextAllocator, sp->paragraphFormat);
                 break;
             }
             sub_140e426f0(self, (long long*)iter, (char*)sp);
             remaining -= len;
             run += len;
             k = (k >= (long long)source->Paragraphs_Size) ? k : k + 1;
-            if (cur < arr->unk08) {
+            if (cur < arr->itemCount) {
                 ++cur;
                 iter[1] = (void*)cur;
             }
         }
-        *(unsigned long long*)&(tail->unk38) = run;
+        *(unsigned long long*)&(tail->startIndex) = run;
         run += TrimLen((char*)tail);
     }
 
-    if (cur < arr->unk08)
+    if (cur < arr->itemCount)
         ++cur;
-    while (cur >= 0 && cur < *(int*)&arr->unk08) {
+    while (cur >= 0 && cur < *(int*)&arr->itemCount) {
         Struct_140e43140_p* p = (Struct_140e43140_p*)Para((char*)arr, cur);  // src: GUESS (low)
         if (p->run == run)
             break;
         p->run = run;
-        run += p->unk08;
-        if (cur < arr->unk08)
+        run += p->length;
+        if (cur < arr->itemCount)
             ++cur;
     }
 

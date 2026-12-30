@@ -4,17 +4,17 @@
 namespace {
 // Struct_1407e0b90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e0b90_self {
-    void* unk00;  // 00
+    void* firstBuffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int firstCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* secondBuffer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int secondCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* thirdBuffer;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int thirdCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1407e0b90_self) == 0x48, "Struct_1407e0b90_self layout");
@@ -36,27 +36,27 @@ struct SlotRelease {  // src: GUESS (medium)
 extern "C" void sub_1407e0b90(Struct_1407e0b90_self* obj /* src: GUESS (medium) */) {
     Struct_1407e0b90_self* self = obj;  // src: GUESS (medium)
     {
-        SlotRelease g(((char*)&self->unk30));  // src: GUESS (low)
-        if (self->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk30);
-            self->unk40 = 0;
+        SlotRelease g(((char*)&self->thirdBuffer));  // src: GUESS (low)
+        if (self->thirdBuffer) {
+            BSTArrayHeapAllocator_Deallocate(&self->thirdBuffer);
+            self->thirdCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk40);
+        BSTArrayBase_dtor_e0ca0(&self->thirdCount);
     }
     {
-        SlotRelease g(((char*)&self->unk18));  // src: GUESS (low)
-        if (self->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk18);
-            self->unk28 = 0;
+        SlotRelease g(((char*)&self->secondBuffer));  // src: GUESS (low)
+        if (self->secondBuffer) {
+            BSTArrayHeapAllocator_Deallocate(&self->secondBuffer);
+            self->secondCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
+        BSTArrayBase_dtor_e0ca0(&self->secondCount);
     }
     {
         SlotRelease g(((char*)self));  // src: GUESS (low)
-        if (self->unk00) {
+        if (self->firstBuffer) {
             BSTArrayHeapAllocator_Deallocate(self);
-            self->unk10 = 0;
+            self->firstCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->firstCount);
     }
 }

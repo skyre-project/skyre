@@ -34,7 +34,7 @@ struct Struct_140d70350_self {
     unsigned long long unk1E0;  // 1E0
     unsigned char _pad_1E8[0x200];
     unsigned long long alignedRegion;          // 3E8  src: GUESS (low)
-    unsigned long long unk3F0;          // 3F0
+    unsigned long long regionSize;          // 3F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d70350_self) == 0x3F8, "Struct_140d70350_self layout");
 }
@@ -60,6 +60,6 @@ extern "C" char* sub_140d70350(Struct_140d70350_self* self /* src: GUESS (high) 
     // offset of the tail slot relative to the aligned region
     uint64_t regionOffset = (uint64_t)&self->unk1E0 - alignedRegion;  // src: GUESS (low)
     self->alignedRegion = alignedRegion;
-    self->unk3F0 = regionOffset + 0x208;
+    self->regionSize = regionOffset + 0x208;
     return (char*)self;  // src: GUESS (low)
 }

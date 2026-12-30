@@ -27,8 +27,8 @@ namespace {
 // Struct_1407dbe30_byteOff: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1407dbe30_byteOff {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int targetHandle;                 // 18  src: GUESS (medium)
+    unsigned int applyTime;                 // 1C  src: GUESS (low)
 };
 }
 
@@ -36,9 +36,9 @@ namespace {
 // Struct_1407dbe30_tab_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1407dbe30_tab_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int capacityFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* records;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbe30_tab_self) == 0x18, "Struct_1407dbe30_tab_self layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1407dbe30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dbe30_entry {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float direction;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbe30_entry) == 0x10, "Struct_1407dbe30_entry layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1407dbe30_entity: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dbe30_entity {
     unsigned char _pad_0[0x150];
-    char* unk150;  // 150
+    char* motion;  // 150  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbe30_entity) == 0x158, "Struct_1407dbe30_entity layout");
 }
@@ -73,12 +73,12 @@ static_assert(sizeof(Struct_1407dbe30_listNode) == 0x10, "Struct_1407dbe30_listN
 namespace {
 // Struct_1407dbe30_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dbe30_slot {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
+    float directionX;                        // 0C  src: GUESS (medium)
+    float directionY;                        // 10  src: GUESS (medium)
+    float directionZ;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbe30_slot) == 0x18, "Struct_1407dbe30_slot layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_1407dbe30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dbe30_self {
     unsigned char _pad_0[0xB0];
-    unsigned int unkB0;  // B0
+    unsigned int count;  // B0  src: GUESS (medium)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_1407dbe30_self) == 0xB8, "Struct_1407dbe30_self layout");
@@ -115,7 +115,7 @@ __forceinline void release_ref(char* holder /* src: GUESS (medium) */) {
 
 // element table: inline at +0x10 when the int at +8 is negative, else pointed to by the qword at +0x10
 __forceinline char* tab(Struct_1407dbe30_tab_self* self /* src: GUESS (high) */) {
-    return (*(int*)&self->unk08 >= 0) ? *(char**)&self->unk10 : (char*)&self->unk10;
+    return (*(int*)&self->capacityFlags >= 0) ? *(char**)&self->records : (char*)&self->records;
 }
 
 __forceinline float f32(unsigned bits) {
@@ -125,14 +125,14 @@ __forceinline float f32(unsigned bits) {
 
 extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) */) {
     const float k_scale = f32(0x3c6a161eu);  // src: GUESS (medium) scale constant 1/1000
-    for (unsigned idx = 0; idx < self->unkB0; ++idx) {  // src: GUESS (medium) loop index
+    for (unsigned idx = 0; idx < self->count; ++idx) {  // src: GUESS (medium) loop index
         unsigned long long byteOff = (unsigned long long)idx << 5;  // src: GUESS (medium) entry byte offset
-        if (((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->unk18 == BSUntypedPointerHandle_16_10_hNull)
+        if (((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->targetHandle == BSUntypedPointerHandle_16_10_hNull)
             continue;
-        if (((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->unk1C < appTimer) {
+        if (((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->applyTime < appTimer) {
             Actor* target = 0;  // src: GUESS (medium) object resolved from handle [retyped target -> Actor: GUESS (confidence: medium), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff + 0x18), (char**)&target);
-            ((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->unk18 = BSUntypedPointerHandle_16_10_hNull;
+            ((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->targetHandle = BSUntypedPointerHandle_16_10_hNull;
             if (target) {
                 if (!target->ShouldBeRagdolled() && !(target->actorState1.lifeState & 0x3c000))
                     sub_1407dc760((char*)target);
@@ -140,14 +140,14 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
             }
             continue;
         }
-        if (((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->unk1C != 0xFFFFFFFFu)
+        if (((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->applyTime != 0xFFFFFFFFu)
             continue;
 
         Actor* target = 0;  // src: GUESS (medium) object resolved from handle
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff + 0x18), (char**)&target);
         if (target) {
             Struct_1407dbe30_entry* entry = (Struct_1407dbe30_entry*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff);  // src: GUESS (medium) pending impulse entry
-            NiNode* hitObj = Actor_GetClosestBone(target, (float*)entry, &entry->unk0C);  // src: GUESS (low) hit object
+            NiNode* hitObj = Actor_GetClosestBone(target, (float*)entry, &entry->direction);  // src: GUESS (low) hit object
             if (hitObj) {
                 bhkNiCollisionObject* bodyInfo = (bhkNiCollisionObject*)hitObj->FindCollisionObject();  // src: GUESS (low) body info
                 if (bodyInfo) {
@@ -174,7 +174,7 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
                             }
                             if (apply) {
                                 Struct_1407dbe30_slot* slot = (Struct_1407dbe30_slot*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff);  // src: GUESS (medium) entry being applied
-                                __m128 dir = _mm_set_ps(0.0f, slot->unk14, slot->unk10, slot->unk0C);  // src: GUESS (medium) direction vector
+                                __m128 dir = _mm_set_ps(0.0f, slot->directionZ, slot->directionY, slot->directionX);  // src: GUESS (medium) direction vector
                                 __m128 dirSq = _mm_mul_ps(dir, dir);  // src: GUESS (medium) component squares
                                 float lenSq = _mm_cvtss_f32(_mm_shuffle_ps(dirSq, dirSq, 0xAA))  // src: GUESS (medium) squared length
                                               + (_mm_cvtss_f32(_mm_shuffle_ps(dirSq, dirSq, 0x55)) + _mm_cvtss_f32(dirSq));
@@ -191,9 +191,9 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
 
                                 slot = (Struct_1407dbe30_slot*)(tab((Struct_1407dbe30_tab_self*)self) + byteOff);
                                 alignas(16) float pos[4];  // src: GUESS (medium) scaled position for the impulse
-                                pos[0] = slot->unk00 * k_scale;
-                                pos[1] = slot->unk04 * k_scale;
-                                pos[2] = slot->unk08 * k_scale;
+                                pos[0] = slot->positionX * k_scale;
+                                pos[1] = slot->positionY * k_scale;
+                                pos[2] = slot->positionZ * k_scale;
                                 pos[3] = 0.0f;
 
                                 Struct_1407dbe30_entity* entity = (Struct_1407dbe30_entity*)owner->referencedObject;  // src: GUESS (medium) target rigid body holder
@@ -204,7 +204,7 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
                                         if (guard) bhkWorld_LockForWrite(guard);
                                     }
                                     hkpEntity_Activate((char*)entity);
-                                    ((hkpMotion*)&entity->unk150)->applyPointImpulse(&impulse, pos);
+                                    ((hkpMotion*)&entity->motion)->applyPointImpulse(&impulse, pos);
                                     if (ctx) {
                                         char* guard = (char*)ctx->userData;  // src: GUESS (low) lock object
                                         if (guard) bhkWorld_UnlockForWrite(guard);
@@ -217,7 +217,7 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
                 }
             }
         }
-        ((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->unk1C = (unsigned)((int)(long long)fHavokHitTimeSec_Animation * 1000) + appTimer;
+        ((Struct_1407dbe30_byteOff*)((char*)(tab((Struct_1407dbe30_tab_self*)self)) + byteOff))->applyTime = (unsigned)((int)(long long)fHavokHitTimeSec_Animation * 1000) + appTimer;
         if (target) release_ref((char*)target);
     }
 }

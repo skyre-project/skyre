@@ -50,16 +50,16 @@ namespace {
 // Struct_140eba0b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eba0b0_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int bufferAllocSize;                 // 20  src: GUESS (low) (field of CompressedArchiveFile)
+    unsigned int bufferReadSize;                 // 24  src: GUESS (low) (field of CompressedArchiveFile)
+    unsigned int pos;                 // 28  src: GUESS (low) (field of CompressedArchiveFile)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* buffer;  // 30  src: GUESS (low) (field of CompressedArchiveFile)
     unsigned char _pad_38[0x138];
-    unsigned int unk170;  // 170
+    unsigned int trueFilePos;  // 170  src: GUESS (low) (field of CompressedArchiveFile)
     unsigned char _pad_174[0x1C];
     void* zstream;                       // 190  src: GUESS (low)
-    void* unk198;                       // 198
+    void* uncompressedBuffer;                       // 198  src: GUESS (low) (field of CompressedArchiveFile)
     unsigned char _pad_1A0[0x4];
     unsigned int chunkSize;                // 1A4  src: GUESS (low)
     unsigned int readPos;                // 1A8  src: GUESS (low)
@@ -210,7 +210,7 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
     unsigned remaining = n;  // src: GUESS (medium)
     if (n <= buffered) {
         if (dst) {
-            memcpy(dst, (char*)self->unk198 + readPos, n);
+            memcpy(dst, (char*)self->uncompressedBuffer + readPos, n);
             readPos = self->readPos;
         }
         self->readPos = readPos + remaining;
@@ -218,7 +218,7 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
     }
     if (buffered) {
         if (dst) {
-            memcpy(dst, (char*)self->unk198 + readPos, buffered);
+            memcpy(dst, (char*)self->uncompressedBuffer + readPos, buffered);
             dst += buffered;
         }
         remaining -= buffered;
@@ -228,11 +228,11 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
     while (remaining) {
         unsigned chunkSize = self->chunkSize;  // src: GUESS (low)
         zstream->unk18 = chunkSize;
-        *(char**)&zstream->unk10 = (char*)self->unk198;
+        *(char**)&zstream->unk10 = (char*)self->uncompressedBuffer;
         while (zstream->unk18) {
-            unsigned rawAvail = self->unk24 - self->unk28;  // src: GUESS (medium)
+            unsigned rawAvail = self->bufferReadSize - self->pos;  // src: GUESS (medium)
             zstream->unk08 = rawAvail;
-            *(char**)zstream = (char*)self->unk30 + self->unk28;
+            *(char**)zstream = (char*)self->buffer + self->pos;
             if (rawAvail) {
                 int inflateRc = inflate_95710(zstream, 2);  // src: GUESS (medium)
                 if ((unsigned)(inflateRc + 4) <= 2 || inflateRc == 2) {
@@ -242,25 +242,25 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
                 }
                 if (inflateRc == 1) break;
             }
-            self->unk28 += rawAvail - zstream->unk08;
-            self->unk170 += rawAvail - zstream->unk08;
+            self->pos += rawAvail - zstream->unk08;
+            self->trueFilePos += rawAvail - zstream->unk08;
             if (zstream->unk08 == 0) {
                 NiFile_Flush((NiFile*)self);
-                self->unk24 = ArchiveFile_ReadFromArchive((ArchiveFile*)self, self->unk30, self->unk20, 0);
+                self->bufferReadSize = ArchiveFile_ReadFromArchive((ArchiveFile*)self, self->buffer, self->bufferAllocSize, 0);
             }
         }
         unsigned produced = self->chunkSize - zstream->unk18;  // src: GUESS (medium)
         self->produced = produced;
         if (!produced) break;
         if (remaining <= produced) {
-            if (dst) memcpy(dst, self->unk198, remaining);
+            if (dst) memcpy(dst, self->uncompressedBuffer, remaining);
             self->readPos += remaining;
             produced = remaining;
             remaining = 0;
         } else {
             remaining -= produced;
             if (dst) {
-                memcpy(dst, self->unk198, produced);
+                memcpy(dst, self->uncompressedBuffer, produced);
                 dst += self->produced;
             }
         }

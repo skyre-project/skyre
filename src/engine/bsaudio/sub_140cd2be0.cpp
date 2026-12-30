@@ -7,18 +7,18 @@ namespace {
 // Struct_140cd2be0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cd2be0_base {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int sourceID;  // 08  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140cd2be0_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd2be0_newEntry {
-    unsigned int unk00;  // 00
+    unsigned int capacityAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* bucket;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2be0_newEntry) == 0x30, "Struct_140cd2be0_newEntry layout");
 }
@@ -26,12 +26,12 @@ static_assert(sizeof(Struct_140cd2be0_newEntry) == 0x30, "Struct_140cd2be0_newEn
 namespace {
 // Struct_140cd2be0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd2be0_entry {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long resourceID;           // 00  src: GUESS (low)
+    unsigned int sourceID;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int itemCapacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* items;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
     unsigned int count;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
@@ -66,31 +66,31 @@ extern "C" unsigned sub_140cd2be0(clib::BSTArray<void>* array /* src: GUESS (hig
     }
     char* base = (char*)array->data;  // src: GUESS (medium)
     unsigned long long byteOff = (unsigned long long)slot << 6;  // src: GUESS (medium)
-    *(unsigned long long*)(base + byteOff) = entry->unk00;
-    ((Struct_140cd2be0_base*)((char*)base + byteOff))->unk08 = entry->unk08;
+    *(unsigned long long*)(base + byteOff) = entry->resourceID;
+    ((Struct_140cd2be0_base*)((char*)base + byteOff))->sourceID = entry->sourceID;
     Struct_140cd2be0_newEntry* newEntry = (Struct_140cd2be0_newEntry*)(base + byteOff + 0x10);  // src: GUESS (medium)
-    newEntry->unk00 = 0x80000000;
-    BSTArrayBase_ctor(&newEntry->unk28);
+    newEntry->capacityAndFlags = 0x80000000;
+    BSTArrayBase_ctor(&newEntry->count);
     {
-        Functor initFunctor((void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, &newEntry->unk00);  // src: GUESS (medium) (guard passed to small-array init)
-        BSTArrayBase_InitialReserve(&newEntry->unk28, &initFunctor, entry->count, 8);
+        Functor initFunctor((void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, &newEntry->capacityAndFlags);  // src: GUESS (medium) (guard passed to small-array init)
+        BSTArrayBase_InitialReserve(&newEntry->count, &initFunctor, entry->count, 8);
     }
     unsigned count = entry->count;  // src: GUESS (medium)
     if (count) {
-        char* begin = (char*)&entry->unk18;  // src: GUESS (medium)
-        char** items = (char**)&entry->unk18;  // src: GUESS (medium)
-        if (entry->unk10 >= 0) {
-            begin = (char*)entry->unk18;
+        char* begin = (char*)&entry->items;  // src: GUESS (medium)
+        char** items = (char**)&entry->items;  // src: GUESS (medium)
+        if (entry->itemCapacity >= 0) {
+            begin = (char*)entry->items;
             items = (char**)begin;
         }
         char** itemsEnd = &items[count];  // src: GUESS (medium)
         for (char** it = (char**)begin; it != itemsEnd; ++it) {  // src: GUESS (medium)
-            Functor probeFunctor((void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, &newEntry->unk00);  // src: GUESS (medium) (guard passed to index probe)
-            unsigned activeCap = newEntry->unk00 & 0x7FFFFFFF;  // src: GUESS (medium)
-            int pos = BSTArrayBase_AddUninitialized(&newEntry->unk28, &probeFunctor, activeCap, 8);  // src: GUESS (medium)
+            Functor probeFunctor((void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, &newEntry->capacityAndFlags);  // src: GUESS (medium) (guard passed to index probe)
+            unsigned activeCap = newEntry->capacityAndFlags & 0x7FFFFFFF;  // src: GUESS (medium)
+            int pos = BSTArrayBase_AddUninitialized(&newEntry->count, &probeFunctor, activeCap, 8);  // src: GUESS (medium)
             if (pos != -1) {
                 unsigned* bucket = (unsigned int*)&newEntry->bucket;  // src: GUESS (medium)
-                if ((newEntry->unk00 & 0x80000000) == 0)
+                if ((newEntry->capacityAndFlags & 0x80000000) == 0)
                     bucket = (unsigned int*)newEntry->bucket;
                 *((unsigned long long*)bucket + pos) = *(unsigned long long*)it;
             }

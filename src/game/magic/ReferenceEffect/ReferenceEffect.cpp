@@ -47,7 +47,7 @@ struct Struct_1405db910_p {
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
     long long unk18;                    // 18
-    unsigned int unk20;                 // 20
+    unsigned int refHandle;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     long long unk28;  // 28
 };
@@ -407,7 +407,7 @@ long long ReferenceEffect::LoadGame_1405db910(BGSLoadGameBuffer* buf) {
         p->unk08 = 0;
         p->unk10 = 0;
         p->unk18 = 0;
-        p->unk20 = BSUntypedPointerHandle_16_10_hNull;
+        p->refHandle = BSUntypedPointerHandle_16_10_hNull;
         p->unk28 = 0;
         controller = (char*)p;
         result = (long long)p;
@@ -422,7 +422,7 @@ long long ReferenceEffect::LoadGame_1405db910(BGSLoadGameBuffer* buf) {
         p->unk08 = 0;
         p->unk10 = 0;
         p->unk18 = 0;
-        p->unk20 = BSUntypedPointerHandle_16_10_hNull;
+        p->refHandle = BSUntypedPointerHandle_16_10_hNull;
         p->unk28 = 0;
         *(void**)p = OwnedCameraEffectController_vftable;
         ((char*)p)[0x30] = 0;

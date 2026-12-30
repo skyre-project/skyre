@@ -10,7 +10,7 @@ namespace {
 // Struct_14055b7c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055b7c0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nodeMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055b7c0_owner) == 0x10, "Struct_14055b7c0_owner layout");
 }
@@ -34,11 +34,11 @@ namespace {
 // Struct_14055b7c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055b7c0_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x100];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_14055b7c0_node) == 0x128, "Struct_14055b7c0_node layout");
@@ -50,10 +50,10 @@ struct Struct_14055b7c0_subChild {
     unsigned char _pad_0[0x10];
     void* name;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x30];
-    unsigned char unk48[0x24];          // 48
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned char rotation[0x24];          // 48  src: GUESS (medium)
+    float posX;                        // 6C  src: GUESS (medium)
+    float posY;                        // 70  src: GUESS (medium)
+    float posZ;                        // 74  src: GUESS (medium)
     unsigned char _pad_78[0x34];
     unsigned int unkAC;  // AC
 };
@@ -132,29 +132,29 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
             void** children = (void**)root->children;  // src: GUESS (medium) root child array
             void* child = children[i];  // src: GUESS (medium) current root child
             Struct_14055b7c0_node* node = (Struct_14055b7c0_node*)(*(char* (**)(void*))(*(char**)child + 0x18))(child);  // src: GUESS (medium) child node
-            unsigned int idx = atoi((const char*)node->unk10);  // src: GUESS (medium) index parsed from node name
+            unsigned int idx = atoi((const char*)node->name);  // src: GUESS (medium) index parsed from node name
             if (entries[idx].ptr != nullptr) {
                 return idx;
             }
 
-            uint16_t subCount = node->unk124;  // src: GUESS (medium)
+            uint16_t subCount = node->childCount;  // src: GUESS (medium)
             SubEntry* subEntries = new SubEntry[subCount];
             entries[idx].ptr = subEntries;
-            entries[idx].count = node->unk124;
+            entries[idx].count = node->childCount;
 
             uint32_t j = 0;  // src: GUESS (medium) loop index over node children
-            if (node->unk124 != 0) {
+            if (node->childCount != 0) {
                 do {
                     SubEntry* curBase = entries[idx].ptr;  // src: GUESS (medium)
-                    Struct_14055b7c0_subChild* subChild = (Struct_14055b7c0_subChild*)((char**)node->unk118)[j];
+                    Struct_14055b7c0_subChild* subChild = (Struct_14055b7c0_subChild*)((char**)node->children)[j];
 
-                    curBase[j].x = subChild->unk6C;
-                    curBase[j].y = subChild->unk70;
-                    curBase[j].z = subChild->unk74;
+                    curBase[j].x = subChild->posX;
+                    curBase[j].y = subChild->posY;
+                    curBase[j].z = subChild->posZ;
                     curBase[j].unk0C = subChild->unkAC;
 
                     float x, y, z;  // src: GUESS (low) decomposed rotation components
-                    NiMatrix3_ExtractAngleAndAxis(&subChild->unk48, &angleSeed, &x, &z, &y);
+                    NiMatrix3_ExtractAngleAndAxis(&subChild->rotation, &angleSeed, &x, &z, &y);
 
                     float ang = angleSeed;  // src: GUESS (low)
                     if (x > 0.0f) {
@@ -173,11 +173,11 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
                     curBase[j].val10 = val;
 
                     ++j;
-                } while (j < node->unk124);
+                } while (j < node->childCount);
             }
             ++i;
         } while (i < root->count);
     }
 
-    return BSTHashMap_SetAt_5bf40(&owner->unk08, &key, &arr, &root);
+    return BSTHashMap_SetAt_5bf40(&owner->nodeMap, &key, &arr, &root);
 }

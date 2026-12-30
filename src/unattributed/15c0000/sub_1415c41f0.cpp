@@ -63,9 +63,9 @@ namespace {
 struct Struct_1415c41f0_imgObjB {
     Struct_1415c41f0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    float unk14;                        // 14
-    float unk18;                        // 18
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415c41f0_imgObjB) == 0x20, "Struct_1415c41f0_imgObjB layout");
@@ -75,10 +75,10 @@ namespace {
 // Struct_1415c41f0_listData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c41f0_listData {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long fallbackKey;  // 100  src: GUESS (medium)
     unsigned char _pad_108[0x8];
     unsigned long long listBeg;          // 110  src: GUESS (low)
-    unsigned long long unk118;          // 118
+    unsigned long long listEnd;          // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c41f0_listData) == 0x120, "Struct_1415c41f0_listData layout");
 }
@@ -146,7 +146,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
             }
 
             uint64_t listBeg = listData->listBeg;  // src: GUESS (medium)
-            int64_t listLen = (int64_t)(listData->unk118 - listBeg) >> 3;  // src: GUESS (medium)
+            int64_t listLen = (int64_t)(listData->listEnd - listBeg) >> 3;  // src: GUESS (medium)
             long long texHandle;  // src: GUESS (medium)
             uint32_t curIdx;  // src: GUESS (medium)
             if (listLen) {
@@ -159,7 +159,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     curIdx = self->unk90;
                 }
             } else {
-                texHandle = RecordCache_GetTexture(listData->unk100);
+                texHandle = RecordCache_GetTexture(listData->fallbackKey);
                 curIdx = self->unk90;
             }
 
@@ -188,7 +188,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
         self->unk10 = baseY - 200.0f;
         self->unk18 = baseY + 700.0f;
 
-        if (((int64_t)(listData->unk118 - listData->listBeg) >> 3) != 0) {
+        if (((int64_t)(listData->listEnd - listData->listBeg) >> 3) != 0) {
             uint32_t entIdx = 0;  // src: GUESS (medium)
             if (entryCount) {
                 do {
@@ -202,7 +202,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     UIImageTextureSlot* texObj = 0;  // src: GUESS (medium)
                     if ((int32_t)entIdx >= 0) {
                         uint64_t listBeg = listData->listBeg;  // src: GUESS (low)
-                        uint64_t listLen = (int64_t)(listData->unk118 - listBeg) >> 3;  // src: GUESS (low)
+                        uint64_t listLen = (int64_t)(listData->listEnd - listBeg) >> 3;  // src: GUESS (low)
                         if ((uint64_t)(int64_t)(int32_t)entIdx < listLen) {
                             texObj = (UIImageTextureSlot*)RecordCache_GetTexture(*(uint64_t*)(listBeg + 8 * (int64_t)(int32_t)entIdx));  // src: GUESS (low)
                         }
@@ -225,9 +225,9 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     Struct_1415c41f0_imgObjB* imgObjB = (Struct_1415c41f0_imgObjB*)*(char**)(((char**)self->unk58)[entIdx] + 0x58);  // src: GUESS (medium)
                     _mm_storeu_ps((float*)&sizeVec, kVec4_0_0_670_370);
                     if (imgObjB->unk00 == (void*)vtbl_141b59880) {
-                        (*(uint64_t*)&imgObjB->unk0C) = 0;
-                        imgObjB->unk14 = 670.0f;
-                        imgObjB->unk18 = 370.0f;
+                        (*(uint64_t*)&imgObjB->topLeft) = 0;
+                        imgObjB->right = 670.0f;
+                        imgObjB->bottom = 370.0f;
                     } else {
                         (*(void (**)(void*, __m128*))(imgObjB->unk00)->unk40)(imgObjB, &sizeVec);
                     }

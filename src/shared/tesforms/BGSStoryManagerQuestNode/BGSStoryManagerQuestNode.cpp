@@ -211,7 +211,7 @@ namespace {
 // Struct_1405376d0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405376d0_candidate {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405376d0_candidate) == 0x10, "Struct_1405376d0_candidate layout");
 }
@@ -227,7 +227,7 @@ namespace {
 // Struct_1405376d0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405376d0_i {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405376d0_i) == 0x10, "Struct_1405376d0_i layout");
 }
@@ -237,7 +237,7 @@ struct Struct_1405376d0_freeSlot;
 namespace {
 // Struct_1405376d0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405376d0_freeSlot {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     Struct_1405376d0_freeSlot* nextNode;   // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405376d0_freeSlot) == 0x10, "Struct_1405376d0_freeSlot layout");
@@ -248,8 +248,8 @@ struct Struct_1405376d0_bucket;
 namespace {
 // Struct_1405376d0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405376d0_bucket {
-    unsigned long long unk00;           // 00
-    Struct_1405376d0_bucket* unk08;     // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    Struct_1405376d0_bucket* next;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405376d0_bucket) == 0x10, "Struct_1405376d0_bucket layout");
 }
@@ -641,10 +641,10 @@ restart:
     }
     int mask = table->capacity - 1;  // src: GUESS (medium)
     Struct_1405376d0_bucket* bucket = (Struct_1405376d0_bucket*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned long long)hash & (unsigned)mask)];  // src: GUESS (medium)
-    if (bucket->unk08) {
+    if (bucket->next) {
         Struct_1405376d0_bucket* node = bucket;  // src: GUESS (medium)
-        while (node->unk00 != *key) {
-            node = node->unk08;
+        while (node->key != *key) {
+            node = node->next;
             if ((char*)node == (char*)table->sentinel) {
                 int freeCount = table->free;  // src: GUESS (medium)
                 Struct_1405376d0_freeSlot* freeSlot = nullptr;  // src: GUESS (medium)
@@ -655,34 +655,34 @@ restart:
                     Struct_1405376d0_candidate* candidate = (Struct_1405376d0_candidate*)&((Struct_TES_interiorCell_el_2*)buckets)[(unsigned long long)(mask & (freeIndex - 1))];  // src: GUESS (medium)
                     freeIndex = mask & (freeIndex - 1);
                     table->good = freeIndex;
-                    if (candidate->unk08)
+                    if (candidate->next)
                         candidate = (Struct_1405376d0_candidate*)freeSlot;
                     freeSlot = (Struct_1405376d0_freeSlot*)candidate;
                 } while (!freeSlot);
                 table->free = freeCount - 1;
                 unsigned hashOut[10];  // src: GUESS (low)
-                ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(hashOut, bucket->unk00);
+                ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(hashOut, bucket->key);
                 Struct_1405376d0_home* home = (Struct_1405376d0_home*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned long long)hashOut[0] & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
                 if ((char*)bucket == (char*)home) {
-                    Struct_1405376d0_bucket* nextNode = bucket->unk08;  // src: GUESS (medium)
-                    freeSlot->unk00 = *key;
+                    Struct_1405376d0_bucket* nextNode = bucket->next;  // src: GUESS (medium)
+                    freeSlot->key = *key;
                     *(void**)&freeSlot->nextNode = nextNode;
-                    *(char**)&bucket->unk08 = (char*)freeSlot;
+                    *(char**)&bucket->next = (char*)freeSlot;
                 } else {
-                    for (Struct_1405376d0_i* i = (Struct_1405376d0_i*)home->freeSlot; (char*)i != (char*)bucket; i = (Struct_1405376d0_i*)i->unk08)  // src: GUESS (low)
+                    for (Struct_1405376d0_i* i = (Struct_1405376d0_i*)home->freeSlot; (char*)i != (char*)bucket; i = (Struct_1405376d0_i*)i->next)  // src: GUESS (low)
                         home = (Struct_1405376d0_home*)i;
-                    freeSlot->unk00 = bucket->unk00;
-                    *(void**)&freeSlot->nextNode = bucket->unk08;
+                    freeSlot->key = bucket->key;
+                    *(void**)&freeSlot->nextNode = bucket->next;
                     home->freeSlot = (char*)freeSlot;
-                    bucket->unk00 = *key;
-                    *(void**)&bucket->unk08 = table->sentinel;
+                    bucket->key = *key;
+                    *(void**)&bucket->next = table->sentinel;
                 }
                 return 1;
             }
         }
     } else {
-        bucket->unk00 = *key;
-        *(void**)&bucket->unk08 = table->sentinel;
+        bucket->key = *key;
+        *(void**)&bucket->next = table->sentinel;
         --*(int*)&table->free;
     }
     return 1;

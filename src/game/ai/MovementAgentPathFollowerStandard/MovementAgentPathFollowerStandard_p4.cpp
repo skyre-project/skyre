@@ -65,8 +65,8 @@ namespace {
 // Struct_1411d1ff0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d1ff0_DAT_14331c458 {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int y;                          // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d1ff0_DAT_14331c458) == 0xC, "Struct_1411d1ff0_DAT_14331c458 layout");
 }
@@ -78,8 +78,8 @@ namespace {
 // Struct_1411d1ff0_pathNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d1ff0_pathNode {
     unsigned char _pad_0[0x30];
-    Struct_1411d1ff0_target* unk30;     // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    Struct_1411d1ff0_target* teleportDoorInfo;     // 30  src: GUESS (low)
+    unsigned char direction[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d1ff0_pathNode) == 0x40, "Struct_1411d1ff0_pathNode layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_1411d1ff0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d1ff0_target {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pathingDoor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d1ff0_target) == 0x18, "Struct_1411d1ff0_target layout");
 }
@@ -444,18 +444,18 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
         float angle;  // src: GUESS (medium)
         Struct_1411d1ff0_target* target = 0;  // src: GUESS (medium)
         if (BSPathingNode_IsTeleportDoorNode((char*)pathNode)) {
-            target = pathNode->unk30;
+            target = pathNode->teleportDoorInfo;
         }
-        if (target && target != 0 && ((BSPathingDoor*)target->unk10)->GetThisSideHeading(&out->unk10)) {
+        if (target && target != 0 && ((BSPathingDoor*)target->pathingDoor)->GetThisSideHeading(&out->unk10)) {
             angle = out->unk10 + 3.1415927f;
         } else {
-            angle = ((float (*)(char*))MovementUtils_ComputeHeadingFromVector)((char*)&pathNode->unk38);
+            angle = ((float (*)(char*))MovementUtils_ComputeHeadingFromVector)((char*)&pathNode->direction);
         }
         out->unk10 = angle;
         out->unk14 = kFloat_0p01745329 * fTeleportNodeAngleTolerance_Pathfinding;
         *(float*)&out->unk04 = *(float*)NiPoint3_ZERO;
-        *(float*)&out->unk08 = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-        *(float*)&out->unk0C = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+        *(float*)&out->unk08 = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->y;
+        *(float*)&out->unk0C = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->z;
         return 1;
     }
     PathingRequest* fallback = this->request;  // src: GUESS (low)

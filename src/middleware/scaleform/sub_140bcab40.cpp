@@ -13,9 +13,9 @@ namespace {
 // Struct_140bcab40_p228: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcab40_p228 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x30];
-    float unk38;  // 38
+    float weight;  // 38  src: GUESS (low)
 };
 }
 
@@ -23,8 +23,8 @@ namespace {
 // Struct_140bcab40_v9_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcab40_v9_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140bcab40_cur23_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcab40_cur23_b {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char scale[0x8];  // 20  src: GUESS (low)
 };
 }
 
@@ -40,8 +40,8 @@ namespace {
 // Struct_140bcab40_cur23_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcab40_cur23_c {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140bcab40_src148: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcab40_src148 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcab40_src148) == 0x24, "Struct_140bcab40_src148 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140bcab40_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bcab40_ptr {
     unsigned char _pad_0[0x32];
-    unsigned short unk32;  // 32
+    unsigned short boneCount;  // 32  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcab40_ptr) == 0x34, "Struct_140bcab40_ptr layout");
 }
@@ -67,9 +67,9 @@ namespace {
 // Struct_140bcab40_cur23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcab40_cur23 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1E];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcab40_cur23) == 0x36, "Struct_140bcab40_cur23 layout");
 }
@@ -166,7 +166,7 @@ extern "C" void sub_140bcab40(BShkbAnimationGraph* self /* src: GUESS (medium) *
         StackPoseGuard stackPose(((char*)poseBuf));
 
         char** secondOutput = (char**)self->generatorOutputs[1];
-        if (secondOutput && ((Struct_140bcab40_p228*)(*secondOutput))->unk04 > 2 && !(((Struct_140bcab40_p228*)(*secondOutput))->unk38 <= 0.0f)) {
+        if (secondOutput && ((Struct_140bcab40_p228*)(*secondOutput))->trackCount > 2 && !(((Struct_140bcab40_p228*)(*secondOutput))->weight <= 0.0f)) {
             boneCount = BShkbAnimationGraph_BlendPoses(self, self->interpolationAmounts[0], &stackPose, 0xFFFF);
         } else if (boneCount) {
             CopyRecordDataPlanes_Thunk(self->generatorOutputs[0], &stackPose);
@@ -174,9 +174,9 @@ extern "C" void sub_140bcab40(BShkbAnimationGraph* self /* src: GUESS (medium) *
             __m128* src = (__m128*)self->characterInstance.unk88;
             intptr_t off = poseBuf->off;
             _mm_storeu_ps((float*)((char*)poseBuf + off), _mm_loadu_ps((const float*)&src[0]));
-            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->unk10[0], _mm_loadu_ps((const float*)&src[1]));
-            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->unk20[0], _mm_loadu_ps((const float*)&src[2]));
-            ((Struct_140bcab40_ptr*)stackPose.ptr)->unk32 = 0;
+            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->rotation[0], _mm_loadu_ps((const float*)&src[1]));
+            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->scale[0], _mm_loadu_ps((const float*)&src[2]));
+            ((Struct_140bcab40_ptr*)stackPose.ptr)->boneCount = 0;
         }
 
         bhkSerializable* obj238 = (bhkSerializable*)self->physicsWorld;
@@ -187,23 +187,23 @@ extern "C" void sub_140bcab40(BShkbAnimationGraph* self /* src: GUESS (medium) *
 
         Struct_140bcab40_src148* src148 = (Struct_140bcab40_src148*)self->characterInstance.unk88;
         Struct_140bcab40_cur23* cur23 = (Struct_140bcab40_cur23*)stackPose.ptr;
-        intptr_t off2 = cur23->unk14;
-        _mm_storeu_ps((float*)&((Struct_140bcab40_cur23_b*)((char*)cur23 + off2))->unk20[0], _mm_loadu_ps(&src148->unk20));
+        intptr_t off2 = cur23->worldOffset;
+        _mm_storeu_ps((float*)&((Struct_140bcab40_cur23_b*)((char*)cur23 + off2))->scale[0], _mm_loadu_ps(&src148->scale));
 
         sub_140ac8b80(self->characterInstance.unk30, inOut, &stackPose);
 
         cur23 = (Struct_140bcab40_cur23*)stackPose.ptr;
-        char* poseDst = (char*)cur23 + cur23->unk34;
+        char* poseDst = (char*)cur23 + cur23->poseOffset;
         unsigned int byteSize = (unsigned int)boneCount * 0x30;
         void* localPose = hkbCharacter_accessPoseLocal(r15);
         hkString_memCpy((char*)localPose, poseDst, (char*)(uintptr_t)byteSize);
 
         cur23 = (Struct_140bcab40_cur23*)stackPose.ptr;
-        intptr_t off3 = cur23->unk14;
+        intptr_t off3 = cur23->worldOffset;
         __m128 worldMatrices[3];
         worldMatrices[0] = _mm_loadu_ps((const float*)((char*)cur23 + off3));
-        worldMatrices[1] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->unk10[0]);
-        worldMatrices[2] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->unk20[0]);
+        worldMatrices[1] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->rotation[0]);
+        worldMatrices[2] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->scale[0]);
         BShkbAnimationGraph_SetWorldFromModel(self, worldMatrices);
     } else {
         BShkbAnimationGraph_InterpPose((char*)self, boneCount);

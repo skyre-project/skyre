@@ -33,7 +33,7 @@ namespace {
 // Struct_141091180_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141091180_v8 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* userData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091180_v8) == 0x20, "Struct_141091180_v8 layout");
 }
@@ -45,7 +45,7 @@ struct Struct_141091180_a1 {
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     Struct_141091180_v6* firstBody;         // 18  src: GUESS (low)
-    Struct_141091180_v8* unk20;         // 20
+    Struct_141091180_v8* secondBody;         // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091180_a1) == 0x28, "Struct_141091180_a1 layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_141091180_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141091180_v2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int bytesWritten;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091180_v2) == 0x20, "Struct_141091180_v2 layout");
 }
@@ -74,7 +74,7 @@ extern "C" int sub_141091180(Struct_141091180_a1* self /* src: GUESS (medium) */
     int versionNumber = 2;
     int elementSize = 4;
     Struct_141091180_v2* unk2A0 = (Struct_141091180_v2*)serializer->outputStream;
-    unk2A0->unk08 += (((int (*)(void*, int*, int, int*, int))unk2A0->unk18))(unk2A0, &versionNumber, 4, &elementSize, 1);
+    unk2A0->bytesWritten += (((int (*)(void*, int*, int, int*, int))unk2A0->writeFunc))(unk2A0, &versionNumber, 4, &elementSize, 1);
     char* unk18 = 0;
     Struct_141091180_v6* firstBody = self->firstBody;
     char* firstUserData;
@@ -83,14 +83,14 @@ extern "C" int sub_141091180(Struct_141091180_a1* self /* src: GUESS (medium) */
     else
         firstUserData = 0;
     (*(void (**)(void*, void*))(serializer->unk00)->unk60)(serializer, firstUserData);
-    Struct_141091180_v8* unk20 = self->unk20;
+    Struct_141091180_v8* unk20 = self->secondBody;
     if (unk20)
-        unk18 = unk20->unk18;
+        unk18 = unk20->userData;
     (*(void (**)(void*, void*))(serializer->unk00)->unk60)(serializer, unk18);
     (*(void (**)(void*))(self->unk00)->unk20)(self);
     Struct_141091180_v2* outputStream = (Struct_141091180_v2*)serializer->outputStream;
     elementSize = 4;
-    int result = (((int (*)(void*, void*, int, int*, int))outputStream->unk18))(outputStream, &self->unk10, 4, &elementSize, 1);
-    outputStream->unk08 += result;
+    int result = (((int (*)(void*, void*, int, int*, int))outputStream->writeFunc))(outputStream, &self->unk10, 4, &elementSize, 1);
+    outputStream->bytesWritten += result;
     return result;
 }

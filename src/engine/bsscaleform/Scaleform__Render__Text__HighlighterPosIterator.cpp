@@ -7,8 +7,8 @@
 namespace {
 // Struct_140e770e0_entry_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e770e0_entry_b {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long startIndex;           // 00  src: GUESS (medium)
+    unsigned long long length;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
     int unk14;  // 14
 };
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e770e0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e770e0_unk00 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char rangeEntries[0x8];  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e770e0_unk00) == 0x38, "Struct_140e770e0_unk00 layout");
 }
@@ -56,14 +56,14 @@ void Scaleform__Render__Text__HighlighterPosIterator::InitCurDesc() {
         unsigned long long count = ranges->unk08;  // src: GUESS (medium)
         int valC = 0;  // src: GUESS (low)
         if (count) {
-            Struct_140e770e0_entry* entry = (Struct_140e770e0_entry*)((Struct_140e770e0_unk00*)ranges->unk00)->unk30;  // src: GUESS (low)
+            Struct_140e770e0_entry* entry = (Struct_140e770e0_entry*)((Struct_140e770e0_unk00*)ranges->unk00)->rangeEntries;  // src: GUESS (low)
             do {
-                unsigned long long size = ((Struct_140e770e0_entry_b*)entry)[-1].unk08;  // src: GUESS (medium)
+                unsigned long long size = ((Struct_140e770e0_entry_b*)entry)[-1].length;  // src: GUESS (medium)
                 unsigned long long start /* src: GUESS (medium) */;
                 bool /* src: GUESS (medium) */ hit;
                 bool inRange = 1;  // src: GUESS (medium)
                 // range test: cur must lie in [start, start + size)
-                if (!size || (start = ((Struct_140e770e0_entry_b*)entry)[-1].unk00, cur < start) || (hit = cur < start + size, inRange = 1, !hit))
+                if (!size || (start = ((Struct_140e770e0_entry_b*)entry)[-1].startIndex, cur < start) || (hit = cur < start + size, inRange = 1, !hit))
                     inRange = 0;
                 if (inRange) {
                     unsigned char entryFlags = entry->entryFlags;  // src: GUESS (medium)

@@ -13,7 +13,7 @@ namespace {
 // Struct_141563fc0_bucket: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141563fc0_bucket {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563fc0_bucket) == 0x18, "Struct_141563fc0_bucket layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141563fc0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563fc0_prev {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563fc0_prev) == 0x18, "Struct_141563fc0_prev layout");
 }
@@ -37,12 +37,12 @@ namespace {
 // Struct_141563fc0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141563fc0_table {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    int unk18;                          // 18
+    unsigned int capacity;                 // 14  src: GUESS (medium)
+    int freeCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* sentinel;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long entries;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563fc0_table) == 0x38, "Struct_141563fc0_table layout");
 }
@@ -93,16 +93,16 @@ acquired:
         unsigned hashOut[2];  // src: GUESS (medium) bucket index output of Hash32
         BSCRC32_CRC_4Bytes(hashOut, handle->hashKey, hashKeyA, hashKeyB);
         int* bucket;  // src: GUESS (medium) current entry in the probe chain
-        if (table->unk30 != 0 &&
-            (bucket = (int*)(table->unk30 +
-                             (unsigned long long)((table->unk14 - 1u) & hashOut[0]) * 0x18),
-             ((Struct_141563fc0_bucket*)bucket)->unk10 != 0)) {
+        if (table->entries != 0 &&
+            (bucket = (int*)(table->entries +
+                             (unsigned long long)((table->capacity - 1u) & hashOut[0]) * 0x18),
+             ((Struct_141563fc0_bucket*)bucket)->next != 0)) {
             Struct_141563fc0_prev* prev = 0;  // src: GUESS (medium) previous entry in the chain
             do {
                 if (*bucket == (int)handle->hashKey) {
-                    Struct_141563fc0_bucket* next = (Struct_141563fc0_bucket*)*(int**)&((Struct_141563fc0_bucket*)bucket)->unk10;  // src: GUESS (medium) successor entry
-                    if ((int*)next == (int*)table->unk20) {
-                        if (prev != 0) prev->unk10 = table->unk20;
+                    Struct_141563fc0_bucket* next = (Struct_141563fc0_bucket*)*(int**)&((Struct_141563fc0_bucket*)bucket)->next;  // src: GUESS (medium) successor entry
+                    if ((int*)next == (int*)table->sentinel) {
+                        if (prev != 0) prev->next = table->sentinel;
                         bucket[4] = 0;
                         bucket[5] = 0;
                     } else {
@@ -126,18 +126,18 @@ acquired:
                             bucket[1] = word1;
                             bucket[2] = word2;
                             bucket[3] = word3;
-                            ((Struct_141563fc0_bucket*)bucket)->unk10 = next->unk10;
+                            ((Struct_141563fc0_bucket*)bucket)->next = next->next;
                         }
-                        *(int*)&next->unk10 = 0;
+                        *(int*)&next->next = 0;
                         ((int*)next)[5] = 0;
                     }
-                    table->unk18 = table->unk18 + 1;
+                    table->freeCount = table->freeCount + 1;
                     break;
                 }
                 int* nextSlot = bucket + 4;  // src: GUESS (medium) link field of the current entry
                 prev = (Struct_141563fc0_prev*)bucket;
                 bucket = *(int**)nextSlot;
-            } while (bucket != (int*)table->unk20);
+            } while (bucket != (int*)table->sentinel);
         }
         ((void (*)(void**, int))(*(BSShaderMaterial_vtbl**)handle)->__vecDelDtor)((void**)handle, 1);
     }

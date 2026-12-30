@@ -24,9 +24,9 @@ namespace {
 // Struct_140983220_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140983220_base {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int type;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* text;  // 10  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140983220_firstNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983220_firstNode_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_firstNode_2) == 0x28, "Struct_140983220_firstNode_2 layout");
 }
@@ -43,8 +43,8 @@ namespace {
 // Struct_140983220_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983220_p {
     unsigned char _pad_0[0x44];
-    unsigned int unk44;                 // 44
-    int unk48;                          // 48
+    unsigned int actorValue;                 // 44  src: GUESS (medium)
+    int perkIndex;                          // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140983220_p) == 0x4C, "Struct_140983220_p layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140983220_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983220_node {
     unsigned char _pad_0[0x78];
-    Struct_140983220_node* unk78;  // 78
+    Struct_140983220_node* nextPerk;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_node) == 0x80, "Struct_140983220_node layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140983220_res_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983220_res_2 {
     unsigned char _pad_0[0x40];
-    Struct_140983220_firstNode* unk40;  // 40
+    Struct_140983220_firstNode* perk;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_res_2) == 0x48, "Struct_140983220_res_2 layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140983220_firstNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983220_firstNode {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* nextPerk;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_firstNode) == 0x80, "Struct_140983220_firstNode layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140983220_arr8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983220_arr8_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_arr8_2) == 0x1C, "Struct_140983220_arr8_2 layout");
 }
@@ -92,9 +92,9 @@ namespace {
 // Struct_140983220_arr28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983220_arr28 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_arr28) == 0x14, "Struct_140983220_arr28 layout");
 }
@@ -103,8 +103,8 @@ namespace {
 // Struct_140983220_arr8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983220_arr8 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140983220_arr8) == 0x18, "Struct_140983220_arr8 layout");
@@ -114,7 +114,7 @@ namespace {
 // Struct_140983220_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983220_obj {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int type;  // 40  src: GUESS (low)
     unsigned char _pad_44[0xC];
     void* posPtr;  // 50  src: GUESS (low)
 };
@@ -125,7 +125,7 @@ namespace {
 // Struct_140983220_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983220_res {
     unsigned char _pad_0[0x40];
-    Struct_140983220_node* unk40;  // 40
+    Struct_140983220_node* perk;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_res) == 0x48, "Struct_140983220_res layout");
 }
@@ -229,7 +229,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
         __forceinline ~ByValue() { h->~RefHolder(); }
     } release = {starRef};  // starRef is a by-value smart pointer: the callee releases it (retail +0x3e5)
     Struct_140983220_obj* obj = (Struct_140983220_obj*)starRef->p;
-    if (obj->unk40 == 0) {
+    if (obj->type == 0) {
         float* posPtr = (float*)obj->posPtr;
         float pos[3];
         pos[0] = posPtr[0x28];
@@ -245,9 +245,9 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
         if (z > 0.0f && x >= 0.0f) {
             float one = kFloat_1_copy10;
             if (x <= one && y >= 0.0f && y <= one) {
-                ActorValueInfo* mgr = ActorValueList_GetActorValueInfo(((Struct_140983220_p*)starRef->p)->unk44);
+                ActorValueInfo* mgr = ActorValueList_GetActorValueInfo(((Struct_140983220_p*)starRef->p)->actorValue);
                 BGSSkillPerkTreeNode* unk118 = mgr->perkTree;
-                int rank = ((Struct_140983220_p*)starRef->p)->unk48;
+                int rank = ((Struct_140983220_p*)starRef->p)->perkIndex;
 
                 Visitor vis(rank);
                 BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(unk118, &vis);
@@ -255,7 +255,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
                 Arr* arr28;
                 Struct_140983220_res* res = (Struct_140983220_res*)vis.res;
                 Struct_140983220_node* node = 0;
-                if (res && (node = res->unk40) != 0) {
+                if (res && (node = res->perk) != 0) {
                     int total = 0;
                     int count = 0;
                     char* lastActive = 0;
@@ -269,23 +269,23 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
                             }
                             lastActive = (char*)node;
                         }
-                        node = node->unk78;
+                        node = node->nextPerk;
                         ++total;
                     } while (node);
 
-                    Struct_140983220_firstNode* firstNode = ((Struct_140983220_res_2*)vis.res)->unk40;
+                    Struct_140983220_firstNode* firstNode = ((Struct_140983220_res_2*)vis.res)->perk;
                     TESCondition* condition = (TESCondition*)(lastActive + 0x58);
                     char source[260];
 
-                    if (firstNode->unk78 != 0) {
+                    if (firstNode->nextPerk != 0) {
                         bool flag = (unsigned char)condition->IsTrue((TESObjectREFR*)g_pPlayer, 0) != 0;
-                        TESFullName* subObj = (TESFullName*)((Struct_140983220_firstNode_2*)firstNode)->unk20;  // src: GUESS (confidence: low) (read off the code: subObj -> TESFullName)
+                        TESFullName* subObj = (TESFullName*)((Struct_140983220_firstNode_2*)firstNode)->fullName;  // src: GUESS (confidence: low) (read off the code: subObj -> TESFullName)
                         const char* name = subObj->GetFullName();
                         const char* color = flag ? "#FFFFFF" : "#999999";
                         crt_sprintf_s_18990(source, 0x104, "<font color='%s'>%s (%u/%u)</font>", color, name, count, total);
                     } else {
                         bool flag = (unsigned char)condition->IsTrue((TESObjectREFR*)g_pPlayer, 0) != 0;
-                        TESFullName* subObj = (TESFullName*)((Struct_140983220_firstNode_2*)firstNode)->unk20;
+                        TESFullName* subObj = (TESFullName*)((Struct_140983220_firstNode_2*)firstNode)->fullName;
                         const char* name = subObj->GetFullName();
                         const char* color = flag ? "#FFFFFF" : "#999999";
                         crt_sprintf_s_18990(source, 0x104, "<font color='%s'>%s</font>", color, name);
@@ -302,9 +302,9 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
                         IAllocatorFunctor func1;
                         func1.vftable = vtbl_1417efb40;
                         func1.allocator = arr8;
-                        unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_140983220_arr8_2*)arr8)->unk18, &func1, arr8->unk10, 8);
+                        unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_140983220_arr8_2*)arr8)->count, &func1, arr8->capacity, 8);
                         if (idx1 != 0xFFFFFFFF) {
-                            ((char**)(arr8->unk08))[idx1] = copy;
+                            ((char**)(arr8->entries))[idx1] = copy;
                         }
                     }
 
@@ -313,13 +313,13 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
                         IAllocatorFunctor func2;
                         func2.vftable = vtbl_1417e16e8;
                         func2.allocator = arr28;
-                        unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_140983220_arr28*)arr28)->unk10, &func2, ((Struct_140983220_arr28*)arr28)->unk08, 0x18);
+                        unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_140983220_arr28*)arr28)->count, &func2, ((Struct_140983220_arr28*)arr28)->capacity, 0x18);
                         if (idx2 != 0xFFFFFFFF) {
                             char* base = *(char**)arr28;
                             size_t off = (size_t)idx2 * 3;
                             ((Struct_140983220_base*)(&((unsigned long long*)base)[off]))->unk00 = 0;
-                            ((Struct_140983220_base*)(&((unsigned long long*)base)[off]))->unk08 = 4;
-                            ((Struct_140983220_base*)(&((unsigned long long*)base)[off]))->unk10 = copy;
+                            ((Struct_140983220_base*)(&((unsigned long long*)base)[off]))->type = 4;
+                            ((Struct_140983220_base*)(&((unsigned long long*)base)[off]))->text = copy;
                         }
                     }
                 } else {

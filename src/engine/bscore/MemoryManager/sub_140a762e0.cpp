@@ -13,7 +13,7 @@ namespace {
 // Struct_140a762e0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a762e0_data {
     unsigned char _pad_0[0x90];
-    unsigned int unk90;  // 90
+    unsigned int fileIndex;  // 90  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140a762e0_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a762e0_v12 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a762e0_v12) == 0x10, "Struct_140a762e0_v12 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140a762e0_v50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a762e0_v50 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char uniqueKey[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a762e0_v50) == 0xA0, "Struct_140a762e0_v50 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140a762e0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a762e0_v15 {
     unsigned char _pad_0[0x48];
-    unsigned int unk48;  // 48
+    unsigned int contentNumber;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     void* elemName;  // 50  src: GUESS (low)
 };
@@ -74,12 +74,12 @@ static_assert(sizeof(Struct_140a762e0_v15) == 0x58, "Struct_140a762e0_v15 layout
 namespace {
 // Struct_140a762e0_v61: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a762e0_v61 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x70];
-    unsigned char unk78[0x18];          // 78
-    unsigned int unk90;                 // 90
+    unsigned char version[0x18];          // 78  src: GUESS (medium)
+    unsigned int fileIndex;                 // 90  src: GUESS (medium)
     unsigned char _pad_94[0x15];
-    bool unkA9;                         // A9
+    bool isChecked;                         // A9  src: GUESS (low)
     bool enabled;                         // AA  src: GUESS (low)
     unsigned char _pad_AB[0x5];
 };
@@ -211,7 +211,7 @@ extern "C" void sub_140a762e0(
                 Struct_140a762e0_v15* element = (Struct_140a762e0_v15*)arr->data[index];
                 const char* elemName = (const char*)element->elemName;
                 if (!elemName) elemName = fallback;
-                const char* refName = ((Struct_140a762e0_v12*)idCopy)->unk08;
+                const char* refName = ((Struct_140a762e0_v12*)idCopy)->name;
                 const char* refNameText = refName ? refName : fallback;
 
                 bool str_eq;
@@ -221,7 +221,7 @@ extern "C" void sub_140a762e0(
                     str_eq = (refName == nullptr);
                 }
 
-                if (str_eq && *(uint32_t*)idCopy == element->unk48) {
+                if (str_eq && *(uint32_t*)idCopy == element->contentNumber) {
                     Struct_140a762e0_v61* existing = (Struct_140a762e0_v61*)arr->data[index];
                     BSPlatform_ContentId_dtor((char*)idCopy);
                     if (existing) {
@@ -230,23 +230,23 @@ extern "C" void sub_140a762e0(
                         BSPlatform_ContentId_dtor((char*)refPairCopy);
                         if (v25) {
                             const char* lowerName = name_lc ? name_lc : fallback;
-                            const char* v27_raw = (const char*)existing->unk00;
+                            const char* v27_raw = (const char*)existing->name;
                             const char* storedName = v27_raw ? v27_raw : fallback;
                             bool namesEqual = lowerName ? (_stricmp(storedName, lowerName) == 0) : (v27_raw == nullptr);
                             if (namesEqual) {
-                                if (IsVersionOlder((char*)&existing->unk78, (char*)new_rec)) {
-                                    sub_14010c5f0(&existing->unk78, new_rec);
+                                if (IsVersionOlder((char*)&existing->version, (char*)new_rec)) {
+                                    sub_14010c5f0(&existing->version, new_rec);
                                 }
                                 FreeStr(name_lc);
                                 return;
                             }
                         } else {
-                            if (IsVersionOlder((char*)&existing->unk78, (char*)new_rec)) {
-                                sub_14010c5f0(&existing->unk78, new_rec);
+                            if (IsVersionOlder((char*)&existing->version, (char*)new_rec)) {
+                                sub_14010c5f0(&existing->version, new_rec);
                                 const char* name = name_lc ? name_lc : fallback;
                                 TESFile* listFile = (TESFile*)TESDataHandler_GetListFile(g_pTESDataHandler, name);
                                 if (listFile) {
-                                    existing->unkA9 = TESFile_GetChecked((char*)listFile);
+                                    existing->isChecked = TESFile_GetChecked((char*)listFile);
                                     bool found = false;
                                     char** node = (char**)&((TESDataHandler*)g_pTESDataHandler)->files.item;
                                     while (node) {
@@ -258,9 +258,9 @@ extern "C" void sub_140a762e0(
                                         node = (char**)node[1];
                                         if (found) break;
                                     }
-                                    existing->unk90 = sorted_idx;
+                                    existing->fileIndex = sorted_idx;
                                     existing->enabled = enabled;
-                                    existing->unkA9 = (uint8_t)enabled ^ 1;
+                                    existing->isChecked = (uint8_t)enabled ^ 1;
                                 }
                             }
                             FreeStr(name_lc);
@@ -304,7 +304,7 @@ label_16:
     Rec* refIdCopy = BSPlatform_ContentId_ContentId_Copy(&tmp72, ref_rec);
 
     const char* lowerText = name_lc ? name_lc : fallback;
-    const char* v39_raw = ((Struct_140a762e0_v12*)newCopy)->unk08;
+    const char* v39_raw = ((Struct_140a762e0_v12*)newCopy)->name;
     const char* newText = v39_raw ? v39_raw : fallback;
     uint32_t v35_id = *(uint32_t*)newCopy;
     const char* refSecondary = ((Struct_140a762e0_v36*)refIdCopy)->unk18;
@@ -374,11 +374,11 @@ label_16:
 
         record->unk90 = fileIndex;
         const char* str2_c = str2.data ? str2.data : fallback;
-        BSString_Set_0d710((BSStr*)((Struct_140a762e0_v50*)record)->unk98, str2_c, 0);
+        BSString_Set_0d710((BSStr*)((Struct_140a762e0_v50*)record)->uniqueKey, str2_c, 0);
 
         unsigned int arraySize = arr->size;
         if (arraySize) {
-            while (((Struct_140a762e0_data*)arr->data[sorted_idx])->unk90 <= fileIndex) {
+            while (((Struct_140a762e0_data*)arr->data[sorted_idx])->fileIndex <= fileIndex) {
                 if (++sorted_idx >= arraySize) {
                     goto label_103;
                 }

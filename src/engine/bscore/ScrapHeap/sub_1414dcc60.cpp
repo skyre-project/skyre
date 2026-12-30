@@ -9,7 +9,7 @@ namespace {
 // Struct_1414dcc60_newBuckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dcc60_newBuckets {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dcc60_newBuckets) == 0x10, "Struct_1414dcc60_newBuckets layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1414dcc60_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dcc60_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dcc60_entry_2) == 0x10, "Struct_1414dcc60_entry_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1414dcc60_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dcc60_cand {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dcc60_cand) == 0x10, "Struct_1414dcc60_cand layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1414dcc60_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dcc60_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dcc60_cur) == 0x10, "Struct_1414dcc60_cur layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1414dcc60_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dcc60_freeNode {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dcc60_freeNode) == 0x10, "Struct_1414dcc60_freeNode layout");
 }
@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_1414dcc60_prev) == 0x10, "Struct_1414dcc60_prev layo
 namespace {
 // Struct_1414dcc60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dcc60_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dcc60_entry) == 0x10, "Struct_1414dcc60_entry layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_1414dcc60(clib::BSTScatterTableBody* table /* src: GUESS (me
     table->free = newCount;
     table->good = newCount;
     if (newBuckets && newCount) {
-        unsigned long long* clearPtr = &newBuckets->unk08;  // src: GUESS (medium)
+        unsigned long long* clearPtr = &newBuckets->next;  // src: GUESS (medium)
         do {
             *clearPtr = 0;
             clearPtr += 2;
@@ -108,14 +108,14 @@ extern "C" void sub_1414dcc60(clib::BSTScatterTableBody* table /* src: GUESS (me
     if (oldBuckets) {
         for (Struct_1414dcc60_entry_2* entry = (Struct_1414dcc60_entry_2*)oldBuckets /* src: GUESS (medium) */; bucketCount; ++entry) {
             --bucketCount;
-            if (entry->unk08) {
+            if (entry->next) {
                 unsigned hashA;  // src: GUESS (low)
                 BSCRC32_CRC_4Bytes(&hashA, *(unsigned*)entry);
                 char* buckets = (char*)table->entries;  // src: GUESS (medium)
                 if (buckets) {
                     unsigned mask = table->capacity - 1;  // src: GUESS (medium)
                     Struct_1414dcc60_entry* bucket = (Struct_1414dcc60_entry*)(buckets + 0x10ull * (hashA & mask));  // src: GUESS (medium)
-                    if (bucket->unk08) {
+                    if (bucket->next) {
                         unsigned freeCount = table->free;  // src: GUESS (low)
                         Struct_1414dcc60_freeNode* freeNode = 0;  // src: GUESS (low)
                         if (freeCount) {
@@ -125,29 +125,29 @@ extern "C" void sub_1414dcc60(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 cand = (Struct_1414dcc60_cand*)(buckets + 0x10ull * (mask & (freeIdx - 1)));
                                 freeIdx = mask & (freeIdx - 1);
                                 table->good = freeIdx;
-                                if (cand->unk08)
+                                if (cand->next)
                                     cand = (Struct_1414dcc60_cand*)freeNode;
                                 freeNode = (Struct_1414dcc60_freeNode*)cand;
                             } while (!cand);
                             table->free = freeCount - 1;
                         }
                         unsigned hashB;  // src: GUESS (low)
-                        BSCRC32_CRC_4Bytes(&hashB, bucket->unk00);
+                        BSCRC32_CRC_4Bytes(&hashB, bucket->key);
                         char* home = buckets + 0x10ull * (hashB & (unsigned)(table->capacity - 1));  // src: GUESS (medium)
                         if ((char*)bucket == home) {
                             if (freeNode) {
                                 *(Ent*)freeNode = *(Ent*)entry;
-                                freeNode->unk08 = bucket->unk08;
-                                bucket->unk08 = (unsigned long long)freeNode;
+                                freeNode->next = bucket->next;
+                                bucket->next = (unsigned long long)freeNode;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                *(unsigned long long*)8 = bucket->unk08;
-                                bucket->unk08 = 0;
+                                *(unsigned long long*)8 = bucket->next;
+                                bucket->next = 0;
                             }
                         } else {
                             Struct_1414dcc60_prev* prev = (Struct_1414dcc60_prev*)home;  // src: GUESS (low)
-                            for (Struct_1414dcc60_cur* cur = (Struct_1414dcc60_cur*)prev->freeNode; (char*)cur != (char*)bucket; cur = (Struct_1414dcc60_cur*)cur->unk08)
+                            for (Struct_1414dcc60_cur* cur = (Struct_1414dcc60_cur*)prev->freeNode; (char*)cur != (char*)bucket; cur = (Struct_1414dcc60_cur*)cur->next)
                                 prev = (Struct_1414dcc60_prev*)cur;
                             if (freeNode) {
                                 *(Ent*)freeNode = *(Ent*)bucket;
@@ -157,11 +157,11 @@ extern "C" void sub_1414dcc60(clib::BSTScatterTableBody* table /* src: GUESS (me
                             }
                             *(unsigned long long*)&prev->freeNode = (unsigned long long)freeNode;
                             *(Ent*)bucket = *(Ent*)entry;
-                            bucket->unk08 = (unsigned long long)table->sentinel;
+                            bucket->next = (unsigned long long)table->sentinel;
                         }
                     } else {
                         *(Ent*)bucket = *(Ent*)entry;
-                        bucket->unk08 = (unsigned long long)table->sentinel;
+                        bucket->next = (unsigned long long)table->sentinel;
                         --table->free;
                     }
                 }

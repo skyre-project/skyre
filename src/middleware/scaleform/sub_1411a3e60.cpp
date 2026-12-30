@@ -17,12 +17,12 @@ namespace {
 struct Struct_1411a3e60_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1411a3e60_self_unk10* unk10;  // 10
-    void* unk18;                         // 18
+    Struct_1411a3e60_self_unk10* prev;  // 10  src: GUESS (medium)
+    void* next;                         // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char unk28;  // 28
+    char ownsRows;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
-    void* unk30;  // 30
+    void* rowTable;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a3e60_self) == 0x38, "Struct_1411a3e60_self layout");
 }
@@ -32,17 +32,17 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_1411a3e60(Struct_1411a3e60_self* target /* src: GUESS (low) */) {
     Struct_1411a3e60_self* self = target;
-    void** unk30 = (void**)self->unk30;
+    void** unk30 = (void**)self->rowTable;
     self->unk00 = DAT_141ab94c8;
-    if (unk30 && self->unk28) {
+    if (unk30 && self->ownsRows) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *unk30);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30);
     }
-    if (self->unk18) {
-        self->unk10->unk08 = self->unk18;
-        *(void**)self->unk18 = self->unk10;
-        self->unk10 = 0;
-        self->unk18 = 0;
+    if (self->next) {
+        self->prev->unk08 = self->next;
+        *(void**)self->next = self->prev;
+        self->prev = 0;
+        self->next = 0;
     }
     self->unk00 = GTexture_vftable;
     return GTexture_vftable;

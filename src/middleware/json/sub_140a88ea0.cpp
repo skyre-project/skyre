@@ -5,7 +5,7 @@ namespace {
 // Struct_140a88ea0_vbase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a88ea0_vbase {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* streamBuffer;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a88ea0_vbase) == 0x50, "Struct_140a88ea0_vbase layout");
 }
@@ -16,15 +16,15 @@ struct Struct_140a88ea0_obj {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x10];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* getBegin;                        // 20  src: GUESS (medium)
+    void* putBegin;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* getNext;                        // 40  src: GUESS (medium)
+    void* putNext;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    void* unk58;  // 58
+    void* getRemaining;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x10];
-    unsigned long long unk70;           // 70
+    unsigned long long highMark;           // 70  src: GUESS (medium)
     int state;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0xC];
     unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
@@ -107,13 +107,13 @@ extern "C" unsigned char sub_140a88ea0(char* builder /* src: GUESS (medium) */, 
     }
     ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
     obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
-    obj->unk70 = 0;
+    obj->highMark = 0;
     obj->state = 4;
 
     {
         // ostream << istream.rdbuf()
         Struct_140a88ea0_vbase* vbase = (Struct_140a88ea0_vbase*)(stream + *(int*)(*(char**)stream + 4));
-        ((void (*)(void*, void*))(*(void**)DAT_1417c87d0))(obj, vbase->unk48);
+        ((void (*)(void*, void*))(*(void**)DAT_1417c87d0))(obj, vbase->streamBuffer);
     }
 
     unsigned char ret;
@@ -123,16 +123,16 @@ extern "C" unsigned char sub_140a88ea0(char* builder /* src: GUESS (medium) */, 
         str.cap = 0xF;
         str.u.b[0] = 0;
         unsigned state = obj->state;
-        if (!(state & 2) && *(u64*)obj->unk48) {
-            u64 pptr = *(u64*)obj->unk48;
-            u64 hi = obj->unk70;
+        if (!(state & 2) && *(u64*)obj->putNext) {
+            u64 pptr = *(u64*)obj->putNext;
+            u64 hi = obj->highMark;
             if (pptr < hi) pptr = hi;
-            u64 base = *(u64*)obj->unk28;
+            u64 base = *(u64*)obj->putBegin;
             std_string_assign_0d1b0((long long*)&str, (const void*)base, pptr - base);
-        } else if (!(state & 4) && *(u64*)obj->unk40) {
-            u64 gptr = *(u64*)obj->unk40;
-            u64 eback = *(u64*)obj->unk20;
-            std_string_assign_0d1b0((long long*)&str, (const void*)eback, gptr + (long long)*(int*)obj->unk58 - eback);
+        } else if (!(state & 4) && *(u64*)obj->getNext) {
+            u64 gptr = *(u64*)obj->getNext;
+            u64 eback = *(u64*)obj->getBegin;
+            std_string_assign_0d1b0((long long*)&str, (const void*)eback, gptr + (long long)*(int*)obj->getRemaining - eback);
         }
         const char* begin = str.cap >= 0x10 ? str.u.p : str.u.b;
         const char* end = begin + str.size;

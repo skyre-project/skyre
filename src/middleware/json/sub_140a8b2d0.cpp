@@ -13,14 +13,14 @@ namespace {
 // Struct_140a8b2d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a8b2d0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    void* blockMap;                        // 08  src: GUESS (medium)
+    unsigned long long mapSize;           // 10  src: GUESS (medium)
+    unsigned long long frontOffset;           // 18  src: GUESS (medium)
+    unsigned long long elementCount;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    char* unk70;  // 70
+    char* documentBegin;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x43];
-    char unkBB;  // BB
+    char allowNumericKeys;  // BB  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
 };
 static_assert(sizeof(Struct_140a8b2d0_a1) == 0xC0, "Struct_140a8b2d0_a1 layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140a8b2d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a8b2d0_a2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* start;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8b2d0_a2) == 0x10, "Struct_140a8b2d0_a2 layout");
 }
@@ -132,7 +132,7 @@ inline void swapPayload(JVal* a, JVal* b) {
 
 extern "C" char sub_140a8b2d0(char* self /* src: GUESS (medium) */, Struct_140a8b2d0_a2* tok /* src: GUESS (low) */) {
 #define CUR() ((JVal*)GetLastSegmentedElement(self))
-#define BEGIN (*(const char**)&((Struct_140a8b2d0_a1*)self)->unk70)
+#define BEGIN (*(const char**)&((Struct_140a8b2d0_a1*)self)->documentBegin)
     JStr name;
     name.init();
     JVal init;
@@ -151,7 +151,7 @@ extern "C" char sub_140a8b2d0(char* self /* src: GUESS (medium) */, Struct_140a8
         init.v.p = map;
     }
     swapPayload(CUR(), &init);
-    CUR()->start_ = (const char*)tok->unk08 - BEGIN;
+    CUR()->start_ = (const char*)tok->start - BEGIN;
 
     Tok tokName;
     for (;;) {
@@ -176,7 +176,7 @@ extern "C" char sub_140a8b2d0(char* self /* src: GUESS (medium) */, Struct_140a8
             if (!Json_Reader_decodeString_831d0(self, (char*)&tokName, &name))
                 return Json_Reader_recoverFromError(self, 2);
         } else {
-            if (tokName.type != 6 || !((Struct_140a8b2d0_a1*)self)->unkBB) goto missing_brace;
+            if (tokName.type != 6 || !((Struct_140a8b2d0_a1*)self)->allowNumericKeys) goto missing_brace;
             JVal numberName;
             numberName.type_ = 0;
             numberName.allocated_ = 0;
@@ -208,25 +208,25 @@ extern "C" char sub_140a8b2d0(char* self /* src: GUESS (medium) */, Struct_140a8
             const char* kp = name.data();
             void* member = Json_Value_resolveReference_8e340(CUR(), kp, kp + len);
             // nodes_.push(&member)
-            u64 off = ((Struct_140a8b2d0_a1*)self)->unk18;
-            u64 sz = ((Struct_140a8b2d0_a1*)self)->unk20;
-            if (!((off + sz) & 1) && ((Struct_140a8b2d0_a1*)self)->unk10 <= (sz + 2) >> 1) {
+            u64 off = ((Struct_140a8b2d0_a1*)self)->frontOffset;
+            u64 sz = ((Struct_140a8b2d0_a1*)self)->elementCount;
+            if (!((off + sz) & 1) && ((Struct_140a8b2d0_a1*)self)->mapSize <= (sz + 2) >> 1) {
                 std_deque_Json_Value_Growmap(self, 1);
-                off = ((Struct_140a8b2d0_a1*)self)->unk18;
+                off = ((Struct_140a8b2d0_a1*)self)->frontOffset;
             }
-            off = off & (2 * ((Struct_140a8b2d0_a1*)self)->unk10 - 1);
-            ((Struct_140a8b2d0_a1*)self)->unk18 = off;
-            u64 pos = off + ((Struct_140a8b2d0_a1*)self)->unk20;
-            u64 blk = (pos >> 1) & (((Struct_140a8b2d0_a1*)self)->unk10 - 1);
-            u64* map = (u64*)((Struct_140a8b2d0_a1*)self)->unk08;
+            off = off & (2 * ((Struct_140a8b2d0_a1*)self)->mapSize - 1);
+            ((Struct_140a8b2d0_a1*)self)->frontOffset = off;
+            u64 pos = off + ((Struct_140a8b2d0_a1*)self)->elementCount;
+            u64 blk = (pos >> 1) & (((Struct_140a8b2d0_a1*)self)->mapSize - 1);
+            u64* map = (u64*)((Struct_140a8b2d0_a1*)self)->blockMap;
             if (!map[blk]) {
-                *(u64*)((u64)((Struct_140a8b2d0_a1*)self)->unk08 + 8 * blk) = (u64)MemoryManager_Allocate_0b9f0(0x10);
-                map = (u64*)((Struct_140a8b2d0_a1*)self)->unk08;
+                *(u64*)((u64)((Struct_140a8b2d0_a1*)self)->blockMap + 8 * blk) = (u64)MemoryManager_Allocate_0b9f0(0x10);
+                map = (u64*)((Struct_140a8b2d0_a1*)self)->blockMap;
             }
             ((u64*)map[blk])[pos & 1] = (u64)member;
-            ++((Struct_140a8b2d0_a1*)self)->unk20;
+            ++((Struct_140a8b2d0_a1*)self)->elementCount;
             char vok = Json_Reader_readValue(self);
-            if ((((Struct_140a8b2d0_a1*)self)->unk20)-- == 1) ((Struct_140a8b2d0_a1*)self)->unk18 = 0;
+            if ((((Struct_140a8b2d0_a1*)self)->elementCount)-- == 1) ((Struct_140a8b2d0_a1*)self)->frontOffset = 0;
             if (!vok) return Json_Reader_recoverFromError(self, 2);
         }
         {

@@ -8,9 +8,9 @@ namespace {
 // Struct_14143bb80_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14143bb80_r {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long textOwner;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143bb80_r) == 0x28, "Struct_14143bb80_r layout");
 }
@@ -19,27 +19,27 @@ namespace {
 // Struct_14143bb80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143bb80_p {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long categoryId;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long platformId;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int platform;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    char* unk48;  // 48
+    char* productName;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    char* unk58;                        // 58
-    long long unk60;                    // 60
-    unsigned char unk68[0x28];          // 68  src: SHAPE (embedded object: address only)
-    char* unk90;                        // 90
+    char* productNameOwner;                        // 58  src: GUESS (low)
+    long long productNameLength;                    // 60  src: GUESS (medium)
+    unsigned char inlineProductName[0x28];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* categoryName;                        // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
-    char* unkA0;                        // A0
-    long long unkA8;                    // A8
-    unsigned char unkB0[0x28];          // B0  src: SHAPE (embedded object: address only)
-    char* unkD8;                        // D8
+    char* categoryNameOwner;                        // A0  src: GUESS (low)
+    long long categoryNameLength;                    // A8  src: GUESS (medium)
+    unsigned char inlineCategoryName[0x28];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* franchiseName;                        // D8  src: GUESS (medium)
     unsigned char _pad_E0[0x8];
-    char* unkE8;                        // E8
-    long long unkF0;                    // F0
-    unsigned char unkF8[0x8];           // F8  src: SHAPE (embedded object: address only)
+    char* franchiseNameOwner;                        // E8  src: GUESS (low)
+    long long franchiseNameLength;                    // F0  src: GUESS (medium)
+    unsigned char inlineFranchiseName[0x8];           // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143bb80_p) == 0x100, "Struct_14143bb80_p layout");
 }
@@ -72,10 +72,10 @@ extern "C" void sub_14143bb80(void* url /* src: GUESS (medium) */, Struct_14143b
         t.v15 = 0;
         t.v16 = 0;
         t.v13 = 0;
-        Struct_14143bb80_r* r = (Struct_14143bb80_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", p->unk20);
+        Struct_14143bb80_r* r = (Struct_14143bb80_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", p->categoryId);
         char* s = *(char**)r;
-        if (r->unk10 == *(long long*)r)
-            s = (char*)r->unk20;
+        if (r->textOwner == *(long long*)r)
+            s = (char*)r->inlineText;
         bnet_Url_AppendParameter(url, "categoryID", s);
     }
     if (((char*)p)[0x38]) {
@@ -85,32 +85,32 @@ extern "C" void sub_14143bb80(void* url /* src: GUESS (medium) */, Struct_14143b
         t.v15 = 0;
         t.v16 = 0;
         t.v13 = 0;
-        Struct_14143bb80_r* r = (Struct_14143bb80_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", p->unk30);
+        Struct_14143bb80_r* r = (Struct_14143bb80_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", p->platformId);
         char* s = *(char**)r;
-        if (r->unk10 == *(long long*)r)
-            s = (char*)r->unk20;
+        if (r->textOwner == *(long long*)r)
+            s = (char*)r->inlineText;
         bnet_Url_AppendParameter(url, "platformID", s);
     }
     if (((char*)p)[0x44]) {
-        void* s = GetPlatformName_3c120(p->unk40);
+        void* s = GetPlatformName_3c120(p->platform);
         bnet_Url_AppendParameter(url, "platformName", s);
     }
-    if (p->unk60) {
-        char* s = p->unk48;
-        if (p->unk58 == s)
-            s = (char*)&p->unk68;
+    if (p->productNameLength) {
+        char* s = p->productName;
+        if (p->productNameOwner == s)
+            s = (char*)&p->inlineProductName;
         bnet_Url_AppendParameter(url, "productName", s);
     }
-    if (p->unkA8) {
-        char* s = p->unk90;
-        if (p->unkA0 == s)
-            s = (char*)&p->unkB0;
+    if (p->categoryNameLength) {
+        char* s = p->categoryName;
+        if (p->categoryNameOwner == s)
+            s = (char*)&p->inlineCategoryName;
         bnet_Url_AppendParameter(url, "categoryName", s);
     }
-    if (p->unkF0) {
-        char* s = p->unkD8;
-        if (p->unkE8 == s)
-            s = (char*)&p->unkF8;
+    if (p->franchiseNameLength) {
+        char* s = p->franchiseName;
+        if (p->franchiseNameOwner == s)
+            s = (char*)&p->inlineFranchiseName;
         bnet_Url_AppendParameter(url, "franchiseName", s);
     }
 }

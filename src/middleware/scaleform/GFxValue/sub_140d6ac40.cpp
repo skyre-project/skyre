@@ -11,14 +11,14 @@ struct Struct_140d6ac40_a1 {
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     void* unk68;                        // 68
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
-    unsigned int unk90;                 // 90
+    void* elements;                        // 70  src: GUESS (low)
+    void* elementCount;                        // 78  src: GUESS (low)
+    void* capacity;                        // 80  src: GUESS (low)
+    unsigned char stringValue[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int recursionCount;                 // 90  src: GUESS (low)
     char unk94;                         // 94
     unsigned char _pad_95[0x3];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6ac40_a1) == 0xA0, "Struct_140d6ac40_a1 layout");
 }
@@ -61,14 +61,14 @@ extern "C" char* sub_140d6ac40(Struct_140d6ac40_a1* self, long long* stringConte
     self->__vftable = GASArrayObject_vftable;
     self->unk68 = 0;
     self->objectInterfaceVtable = GASArrayObject_vftable_GASObjectInterface;
-    self->unk70 = 0;
-    self->unk78 = 0;
-    self->unk80 = 0;
-    GStringLH_ctor_fd1b0(&self->unk88);
-    self->unk90 = 0;
+    self->elements = 0;
+    self->elementCount = 0;
+    self->capacity = 0;
+    GStringLH_ctor_fd1b0(&self->stringValue);
+    self->recursionCount = 0;
     self->unk94 = 0;
     GASObject_Set_proto(&self->objectInterfaceVtable, stringContext, (char*)prototype);
-    Struct_140d6ac40_rb* rb = (Struct_140d6ac40_rb*)&self->unk98;
+    Struct_140d6ac40_rb* rb = (Struct_140d6ac40_rb*)&self->prototypeBase;
     rb->unk18 = 0;
     rb->unk08 = 0;
     rb->unk10 = 0;

@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_1405099e0_NodeT_b) == 0x28, "Struct_1405099e0_NodeT_
 namespace {
 // Struct_1405099e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405099e0_node {
-    unsigned int unk00;  // 00
+    unsigned int keyHash;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
-    unsigned char unk0C[0x1C];          // 0C  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    unsigned char state[0x1C];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* resource;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405099e0_node) == 0x30, "Struct_1405099e0_node layout");
 }
@@ -37,12 +37,12 @@ struct Struct_1405099e0_self {
     unsigned char _pad_0[0x40];
     void* table;                        // 40  src: GUESS (low)
     int capacity;                          // 48  src: GUESS (low)
-    int unk4C;                          // 4C
-    int unk50;                          // 50
+    int freeCount;                          // 4C  src: GUESS (medium)
+    int entryCount;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x8];
-    int unk5C;  // 5C
+    int lock;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0xC8];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char pendingQueue[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405099e0_self) == 0x130, "Struct_1405099e0_self layout");
 }
@@ -94,14 +94,14 @@ struct NodeT {
 
 extern "C" void sub_1405099e0(Struct_1405099e0_self* self, Struct_1405099e0_node* node, int depth /* src: GUESS (low) */) {
     int state;  // src: GUESS (medium) -- 2 = lock taken, 3 = node flag flipped, 0 = removed
-    if (_InterlockedCompareExchange((volatile long*)&self->unk5C, 0x80000000, 0) != 0) goto fallback;
+    if (_InterlockedCompareExchange((volatile long*)&self->lock, 0x80000000, 0) != 0) goto fallback;
     {
         state = 2;
-        if (ReturnTrue_04ac0(node, &node->unk28) &&
-            _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+        if (ReturnTrue_04ac0(node, &node->resource) &&
+            _InterlockedCompareExchange((volatile long*)&node->state, 0x70000000, 0x40000000) == 0x40000000) {
             int cap = self->capacity;
             int mask = cap - 1;
-            unsigned idx = (unsigned)mask & node->unk00;
+            unsigned idx = (unsigned)mask & node->keyHash;
             state = 3;
             char** tbl = (char**)self->table;
             while (tbl[idx] != (char*)node) {
@@ -109,22 +109,22 @@ extern "C" void sub_1405099e0(Struct_1405099e0_self* self, Struct_1405099e0_node
                 if (!--cap) goto done;
             }
             tbl[idx] = g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode;
-            ++self->unk4C;
-            --self->unk50;
+            ++self->freeCount;
+            --self->entryCount;
             state = 0;
         done:
             _mm_mfence();
         }
-        self->unk5C = 0;  // release table lock
+        self->lock = 0;  // release table lock
         if (state &&
-            (state != 3 || _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
+            (state != 3 || _InterlockedCompareExchange((volatile long*)&node->state, 0x70000000, 0x40000000) != 0x40000000)) {
         fallback:
             // Could not retire now; defer the node to the retry queue.
-            BSResource_EntryQueue_Push(&self->unk128, node, depth + 1);
+            BSResource_EntryQueue_Push(&self->pendingQueue, node, depth + 1);
         } else {
-            Inner* in = (Inner*)node->unk28;
+            Inner* in = (Inner*)node->resource;
             if (in) delete in;
-            node->unk28 = 0;
+            node->resource = 0;
             if (node) delete (NodeT*)node;
         }
     }

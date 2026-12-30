@@ -6,9 +6,9 @@ namespace {
 // Struct_140e4d7a0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4d7a0_entry_2 {
     unsigned char _pad_0[0x16];
-    unsigned short unk16;  // 16
+    unsigned short compactHeight;  // 16  src: GUESS (low)
     unsigned char _pad_18[0x2];
-    unsigned short unk1A;  // 1A
+    unsigned short compactBaseline;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4d7a0_entry_2) == 0x1C, "Struct_140e4d7a0_entry_2 layout");
 }
@@ -16,17 +16,17 @@ static_assert(sizeof(Struct_140e4d7a0_entry_2) == 0x1C, "Struct_140e4d7a0_entry_
 namespace {
 // Struct_140e4d7a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4d7a0_entry {
-    unsigned int unk00;  // 00
+    unsigned int sizeAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
-    int unk0C;  // 0C
+    int textPosition;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
     int intD;                          // 14  src: GUESS (low)
-    int unk18;                          // 18
+    int height;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x1];
-    signed char unk1D;  // 1D
+    signed char compactLeading;  // 1D  src: GUESS (low)
     unsigned char _pad_1E[0x8];
-    unsigned short unk26;               // 26
-    short unk28;                        // 28
+    unsigned short baselineOffset;               // 26  src: GUESS (low)
+    short leading;                        // 28  src: GUESS (low)
     unsigned char _pad_2A[0x2];
 };
 static_assert(sizeof(Struct_140e4d7a0_entry) == 0x2C, "Struct_140e4d7a0_entry layout");
@@ -47,37 +47,37 @@ extern "C" char sub_140e4d7a0(GFxTextDocView* self /* src: GUESS (medium) */, un
     Struct_140e4d7a0_entry* entry = (Struct_140e4d7a0_entry*)((char**)(*(char**)slotTable))[(unsigned long long)index];  // src: GUESS (medium)
     // high bit of the entry's first dword selects the compact 16-bit field layout
     unsigned short shortA;  // src: GUESS (low)
-    if (!((entry->unk00) >> 31))
-        shortA = entry->unk26;
+    if (!((entry->sizeAndFlags) >> 31))
+        shortA = entry->baselineOffset;
     else
-        shortA = ((Struct_140e4d7a0_entry_2*)entry)->unk1A;
+        shortA = ((Struct_140e4d7a0_entry_2*)entry)->compactBaseline;
     out[2] = shortA;
     int intB;  // src: GUESS (low)
     unsigned short shortC;  // src: GUESS (low)
-    if (!((entry->unk00) >> 31)) {
-        intB = entry->unk18;
-        shortC = entry->unk26;
+    if (!((entry->sizeAndFlags) >> 31)) {
+        intB = entry->height;
+        shortC = entry->baselineOffset;
     } else {
-        intB = ((Struct_140e4d7a0_entry_2*)entry)->unk16;
-        shortC = ((Struct_140e4d7a0_entry_2*)entry)->unk1A;
+        intB = ((Struct_140e4d7a0_entry_2*)entry)->compactHeight;
+        shortC = ((Struct_140e4d7a0_entry_2*)entry)->compactBaseline;
     }
     out[3] = (int)(long long)((float)intB - (float)shortC);
     int intD;  // src: GUESS (low)
-    if (!((entry->unk00) >> 31))
+    if (!((entry->sizeAndFlags) >> 31))
         intD = entry->intD;
     else
         intD = *(unsigned short*)&entry->intD;
     *out = intD;
     int intE;  // src: GUESS (low)
-    if (!((entry->unk00) >> 31))
-        intE = entry->unk18;
+    if (!((entry->sizeAndFlags) >> 31))
+        intE = entry->height;
     else
-        intE = ((Struct_140e4d7a0_entry_2*)entry)->unk16;
+        intE = ((Struct_140e4d7a0_entry_2*)entry)->compactHeight;
     out[1] = intE;
-    if (!((entry->unk00) >> 31))
-        out[5] = entry->unk28;
+    if (!((entry->sizeAndFlags) >> 31))
+        out[5] = entry->leading;
     else
-        out[5] = entry->unk1D;
-    out[4] = entry->unk0C;
+        out[5] = entry->compactLeading;
+    out[4] = entry->textPosition;
     return 1;
 }

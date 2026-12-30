@@ -14,17 +14,17 @@ static_assert(sizeof(Struct_1403c9400_unk00) == 0xE0, "Struct_1403c9400_unk00 la
 namespace {
 // Struct_1403c9400_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c9400_lhs {
-    Struct_1403c9400_unk00* unk00;  // 00
+    Struct_1403c9400_unk00* namedForm;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c9400_lhs) == 0x8, "Struct_1403c9400_lhs layout");
 }
 
 extern "C" int sub_1403c9400(Struct_1403c9400_lhs* lhs /* src: GUESS (medium) */, Struct_1403c9400_lhs* rhs /* src: GUESS (medium) */) {
-    if (!lhs->unk00 || !rhs->unk00)
+    if (!lhs->namedForm || !rhs->namedForm)
         return 0;
     // Each object's +0xd8 subobject exposes a virtual getter (+0x28) returning a C string.
-    char* rhsStr = (*(char* (**)(void*))(rhs->unk00->unkD8 + 0x28))(&rhs->unk00->unkD8);  // src: GUESS (medium)
-    char* lhsStr = (*(char* (**)(void*))(lhs->unk00->unkD8 + 0x28))(&lhs->unk00->unkD8);  // src: GUESS (medium)
+    char* rhsStr = (*(char* (**)(void*))(rhs->namedForm->unkD8 + 0x28))(&rhs->namedForm->unkD8);  // src: GUESS (medium)
+    char* lhsStr = (*(char* (**)(void*))(lhs->namedForm->unkD8 + 0x28))(&lhs->namedForm->unkD8);  // src: GUESS (medium)
     ptrdiff_t delta = rhsStr - lhsStr;  // src: GUESS (high)
     // Walk lhsStr; rhsStr is addressed as lhsStr[delta] so both advance in lockstep.
     for (;;) {

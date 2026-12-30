@@ -29,7 +29,7 @@ namespace {
 // Struct_140bd6030_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6030_i {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6030_i) == 0x28, "Struct_140bd6030_i layout");
 }
@@ -41,7 +41,7 @@ struct Struct_140bd6030_cand;
 namespace {
 // Struct_140bd6030_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6030_cand {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -111,7 +111,7 @@ extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* 
         Struct_140bd6030_cand* cur = slot;  // src: GUESS (medium) (chain walker)
         size_t k = *key;  // src: GUESS (medium) (lookup key)
         do {
-            if (cur->unk00 == k) {
+            if (cur->key == k) {
                 Struct_140bd6030_dst* dst = (Struct_140bd6030_dst*)&cur->unk08;  // src: GUESS (medium) (value of matched node)
                 BSFixedString_assign_b11e0(dst, val);
                 dst->unk08 = val->unk08;
@@ -141,15 +141,15 @@ extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* 
         self->free = freeCount - 1;
 
         unsigned occupantHash = 0;  // src: GUESS (medium) (hash output buffer for occupant key)
-        BSCRC32_CRC_8Bytes(&occupantHash, slot->unk00);
+        BSCRC32_CRC_8Bytes(&occupantHash, slot->key);
         Struct_140bd6030_head* head = (Struct_140bd6030_head*)(buckets + 0x28ULL * (occupantHash & (self->capacity - 1)));  // src: GUESS (medium) (bucket head of occupant)
         if ((char*)slot == (char*)head) {
             BSScatterTableEntry_ctor(freeSlot, (uint64_t)slot->freeSlot, key, val);
             slot->freeSlot = freeSlot;
         } else {
-            for (Struct_140bd6030_i* i = (Struct_140bd6030_i*)head->freeSlot; (char*)i != (char*)slot; i = (Struct_140bd6030_i*)i->unk20)  // src: GUESS (medium) (chain iterator)
+            for (Struct_140bd6030_i* i = (Struct_140bd6030_i*)head->freeSlot; (char*)i != (char*)slot; i = (Struct_140bd6030_i*)i->next)  // src: GUESS (medium) (chain iterator)
                 head = (Struct_140bd6030_head*)i;
-            freeSlot->unk00 = slot->unk00;
+            freeSlot->key = slot->key;
             freeSlot->unk08 = slot->unk08;
             freeSlot->unk10 = slot->unk10;
             freeSlot->unk18 = slot->unk18;

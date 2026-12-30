@@ -5,10 +5,10 @@
 namespace {
 // Struct_140e9df80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9df80_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long size;                    // 00  src: GUESS (low)
+    long long pageCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long pages;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9df80_self) == 0x20, "Struct_140e9df80_self layout");
 }
@@ -17,21 +17,21 @@ extern "C" long long sub_140e9df80(Struct_140e9df80_self* self);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e9df80(Struct_140e9df80_self* self) {
-    long long n = self->unk08;
+    long long n = self->pageCount;
     if (n) {
-        void** pagePtr = (void**)self->unk18 + (n - 1);
+        void** pagePtr = (void**)self->pages + (n - 1);
         do {
-            --self->unk08;
+            --self->pageCount;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *pagePtr);
             pagePtr--;
-        } while (self->unk08);
-        void* base = (void*)self->unk18;
-        self->unk08 = -1;
+        } while (self->pageCount);
+        void* base = (void*)self->pages;
+        self->pageCount = -1;
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, base);
     }
     self->unk10 = 0;
-    self->unk08 = 0;
-    self->unk00 = 0;
-    self->unk18 = 0;
+    self->pageCount = 0;
+    self->size = 0;
+    self->pages = 0;
     return 0;
 }

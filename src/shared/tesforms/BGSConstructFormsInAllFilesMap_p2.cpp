@@ -14,12 +14,12 @@ namespace {
 // Struct_1401fb790_val: a record only this function uses, as far as it is known; src: SHAPE (used as BGSConstructFormsInFileMap by the code it comes from or goes to, field names from there)
 struct Struct_1401fb790_val {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
     void* formTypeMapSentinel;                        // 18
     unsigned char _pad_20[0x8];
     unsigned long long formTypeMapEntries;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long cellBlocksMap;           // 30  src: GUESS (low)
+    unsigned long long worldSpacesMap;           // 38  src: GUESS (medium)
     unsigned int count;                 // 40
     unsigned char _pad_44[0x4];
 };
@@ -29,14 +29,14 @@ namespace {
 // Struct_1401fb790_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fb790_node {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
+    unsigned long long entries;           // 28  src: GUESS (medium)
+    unsigned long long cellBlocksMap;           // 30  src: GUESS (low)
+    unsigned long long worldSpacesMap;           // 38  src: GUESS (medium)
+    unsigned int formCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401fb790_node) == 0x48, "Struct_1401fb790_node layout");
@@ -105,13 +105,13 @@ void BGSConstructFormsInAllFilesMap::AddForm(TESFaction* form /* src: GUESS (hig
         node = (Struct_1401fb790_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
         u.node = (unsigned long long)node;
         if (node) {
-            (*(unsigned long long*)&node->unk0C) = 0;
-            node->unk14 = 0;
-            node->unk18 = g_BGSConstructFormsInAllFilesMap_data;
-            node->unk28 = 0;
-            node->unk30 = 0;
-            node->unk38 = 0;
-            node->unk40 = 0;
+            (*(unsigned long long*)&node->capacity) = 0;
+            node->lastFreeIndex = 0;
+            node->sentinel = g_BGSConstructFormsInAllFilesMap_data;
+            node->entries = 0;
+            node->cellBlocksMap = 0;
+            node->worldSpacesMap = 0;
+            node->formCount = 0;
         } else {
             node = nullptr;
         }

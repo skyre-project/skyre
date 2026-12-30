@@ -32,12 +32,12 @@ namespace {
 // Struct_141067540_desc: the fields this code uses; src: SHAPE (18 accesses, class not known)
 struct Struct_141067540_desc {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long shape;                    // 08  src: GUESS (medium)
     signed char unk10;                  // 10
     unsigned char _pad_11[0x7];
-    long long unk18;                    // 18
-    int unk20;                          // 20
-    unsigned int unk24;                 // 24
+    long long entries;                    // 18  src: GUESS (low)
+    int entryCount;                          // 20  src: GUESS (low)
+    unsigned int entryCapacityAndFlags;                 // 24  src: GUESS (low)
     unsigned char _pad_28[0x8];
     float unk30;                        // 30
     unsigned int unk34;                 // 34
@@ -56,7 +56,7 @@ namespace {
 // Struct_141067540_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141067540_a2 {
     unsigned char _pad_0[0xA1];
-    char unkA1;  // A1
+    char createCollisionBox;  // A1  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067540_a2) == 0xA2, "Struct_141067540_a2 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_141067540_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141067540_referencedObject {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067540_referencedObject) == 0x3C, "Struct_141067540_referencedObject layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_141067540_l: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067540_l {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* children;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067540_l) == 0x38, "Struct_141067540_l layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_141067540_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067540_rb {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067540_rb) == 0x1C, "Struct_141067540_rb layout");
 }
@@ -104,9 +104,9 @@ namespace {
 // Struct_141067540_e2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141067540_e2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int collisionLayer;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141067540_e2) == 0x28, "Struct_141067540_e2 layout");
@@ -186,10 +186,10 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
     }
     float cur = ((float (*)(bhkCharacterControllerCinfo*))(*(const bhkCharacterControllerCinfo_vtbl**)cinfo)->GetContactAngleSensitivityImpl)(cinfo);
     if (cur < controller->radius) ((bhkCharacterControllerCinfo*)cinfo)->SetContactAngleSensitivityImpl();
-    if (((Struct_141067540_a2*)cinfo)->unkA1) {
+    if (((Struct_141067540_a2*)cinfo)->createCollisionBox) {
         alignas(16) char desc[0x70];  // rbp-0x80 .. rbp-0x10
         alignas(16) char tmp1[0x68];
-        *(int64_t*)&((Struct_141067540_desc*)desc)->unk18 = 0;
+        *(int64_t*)&((Struct_141067540_desc*)desc)->entries = 0;
         *(int*)(desc + 0x20) = 0;
         *(unsigned*)(desc + 0x24) = 0x80000000;
         *(char*)(desc + 0x10) = 2;
@@ -229,7 +229,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
         hkpBoxShape* mem = (hkpBoxShape*)(*(Alloc8*)(*(char**)heap + 8))(heap, 0x40);
         mem->memSizeAndFlags = 0x40;
         char* shape = hkpBoxShape_ctor(mem, &he, hkConvexShapeDefaultRadius);
-        *(char**)&((Struct_141067540_desc*)desc)->unk08 = shape;
+        *(char**)&((Struct_141067540_desc*)desc)->shape = shape;
         if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
         bhkCollisionBox* obj = (bhkCollisionBox*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x40, 0x10, true);
         if (obj) {
@@ -246,10 +246,10 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
             bhkCollisionBox_InitCharController(obj, desc, controller);
         }
         setRef((char**)&controller->unk270, (char*)obj);
-        ((Struct_141067540_desc*)desc)->unk20 = 0;
-        if ((int)*(unsigned*)&((Struct_141067540_desc*)desc)->unk24 >= 0)
-            (*(Free20*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(void**)&((Struct_141067540_desc*)desc)->unk18,
-                                                                           (*(unsigned*)&((Struct_141067540_desc*)desc)->unk24 & 0x3fffffff) * 8);
+        ((Struct_141067540_desc*)desc)->entryCount = 0;
+        if ((int)*(unsigned*)&((Struct_141067540_desc*)desc)->entryCapacityAndFlags >= 0)
+            (*(Free20*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(void**)&((Struct_141067540_desc*)desc)->entries,
+                                                                           (*(unsigned*)&((Struct_141067540_desc*)desc)->entryCapacityAndFlags & 0x3fffffff) * 8);
     }
     alignas(16) __m128 boundsPair[2];
     alignas(16) __m128 box[2];
@@ -263,19 +263,19 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
         Struct_141067540_rb* rb = (Struct_141067540_rb*)rs->referencedObject;
         if (rb) {
             (*(Vf38*)(*(char**)rb + 0x38))((char*)rb, hkTransformIdentity, 0.0f, boundsPair);
-            if ((char)controller->hasBumper != 0 && rb->unk18 == 9) {
-                int64_t cnt = ((Struct_141067540_referencedObject*)rs->referencedObject)->unk38;
+            if ((char)controller->hasBumper != 0 && rb->shapeType == 9) {
+                int64_t cnt = ((Struct_141067540_referencedObject*)rs->referencedObject)->childCount;
                 int64_t off = 0;
                 for (; cnt > 0; --cnt, off += 0x20) {
                     Struct_141067540_l* l = (Struct_141067540_l*)rs->referencedObject;
                     if (!l) continue;
-                    Struct_141067540_e* e = (Struct_141067540_e*)*(char**)(off + l->unk30);
+                    Struct_141067540_e* e = (Struct_141067540_e*)*(char**)(off + l->children);
                     if (!e) continue;
                     Struct_141067540_e2* e2 = e->unk10;
                     if (!e2) continue;
-                    char* sh = (char*)e2->unk10;
+                    char* sh = (char*)e2->shape;
                     if (!sh) continue;
-                    if (e2->unk20 == g_bhkCollisionFilter_isCollisionEnabled_7c720_data) continue;
+                    if (e2->collisionLayer == g_bhkCollisionFilter_isCollisionEnabled_7c720_data) continue;
                     (*(Vf38*)(*(char**)sh + 0x38))(sh, hkTransformIdentity, 0.0f, tmpBox);
                     mn = _mm_min_ps(mn, tmpBox[0]);
                     mx = _mm_max_ps(mx, tmpBox[1]);

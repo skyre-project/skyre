@@ -15,15 +15,15 @@ namespace {
 // Struct_1411a3850_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a3850_info {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int validChunks;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xE];
     short count;  // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
-    void* unk58;                        // 58
-    double unk60;                       // 60
+    void* transAlpha;                        // 58  src: GUESS (medium)
+    double transValues;                       // 60  src: GUESS (medium)
     short unk68;                        // 68
     unsigned char _pad_6A[0x72];
-    unsigned int unkDC;  // DC
+    unsigned int freeMask;  // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a3850_info) == 0xE0, "Struct_1411a3850_info layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1411a3850_png: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a3850_png {
     unsigned char _pad_0[0x2E0];
-    void* unk2E0;  // 2E0
+    void* transAlpha;  // 2E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a3850_png) == 0x2E8, "Struct_1411a3850_png layout");
 }
@@ -43,17 +43,17 @@ extern "C" void sub_1411a3850(Struct_1411a3850_png* png, Struct_1411a3850_info* 
         if (trans != 0) {
             png_free_data(png, info, 0x2000, 0);
             void* t = png_malloc(png, 0x100);
-            info->unk58 = t;
-            png->unk2E0 = t;
-            if (num <= 0x100) memcpy(info->unk58, trans, num);
-            info->unkDC = info->unkDC | 0x2000;
+            info->transAlpha = t;
+            png->transAlpha = t;
+            if (num <= 0x100) memcpy(info->transAlpha, trans, num);
+            info->freeMask = info->freeMask | 0x2000;
         }
         if (values != 0) {
-            info->unk60 = *(double*)values;
+            info->transValues = *(double*)values;
             info->unk68 = values->unk08;
             if (num == 0) num = 1;
         }
-        info->unk08 = info->unk08 | 0x10;
+        info->validChunks = info->validChunks | 0x10;
         info->count = num;
     }
 }

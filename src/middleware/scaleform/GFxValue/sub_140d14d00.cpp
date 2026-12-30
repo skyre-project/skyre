@@ -8,7 +8,7 @@ namespace {
 // Struct_140d14d00_old_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d14d00_old_b {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* keyNode;  // 18  src: GUESS (medium)
 };
 }
 
@@ -16,8 +16,8 @@ namespace {
 // Struct_140d14d00_old: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140d14d00_old {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long nextInChain;           // 10  src: GUESS (medium)
+    void* keyNode;                        // 18  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d14d00_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d14d00_x18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d14d00_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d14d00_o {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14d00_o) == 0x14, "Struct_140d14d00_o layout");
 }
@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_140d14d00_o) == 0x14, "Struct_140d14d00_o layout");
 namespace {
 // Struct_140d14d00_newt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d14d00_newt {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14d00_newt) == 0x10, "Struct_140d14d00_newt layout");
 }
@@ -71,12 +71,12 @@ extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOw
             unsigned long long cnt = ((unsigned long long*)*table)[1] + 1;
             do {
                 char* old = (char*)*table;
-                if (((Struct_140d14d00_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                if (((Struct_140d14d00_old*)((char*)old + off))->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
                     GASObject_Watchpoint_dtor(old + off + 0x20);
-                    Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->unk18;
-                    if (--o->unk10 == 0)
+                    Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->keyNode;
+                    if (--o->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)o);
-                    ((Struct_140d14d00_old*)((char*)old + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                    ((Struct_140d14d00_old*)((char*)old + off))->nextInChain = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 off += 0x48;
                 --cnt;
@@ -98,8 +98,8 @@ extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOw
         int tag = 0x143;
         void* mgr = GMemory_pGlobalHeap;
         Struct_140d14d00_newt* newt = (Struct_140d14d00_newt*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, heapOwner, (bucketCount * 9) * 8 + 0x10, &tag);
-        newt->unk00 = 0;
-        newt->unk08 = bucketCount - 1;
+        newt->entryCount = 0;
+        newt->sizeMask = bucketCount - 1;
         if (bucketCount) {
             unsigned long long k = 0;
             do {
@@ -113,14 +113,14 @@ extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOw
             unsigned long long cnt = ((Struct_GASObject_Members*)(*table))->unk08 + 1;
             do {
                 char* old = (char*)*table;
-                if (((Struct_140d14d00_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                if (((Struct_140d14d00_old*)((char*)old + off))->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
                     GHashSetBase_add_10440((void**)&newt, heapOwner, (void**)(old + off + 0x18),
-                                           ((Struct_140d14d00_x18*)(((Struct_140d14d00_old_b*)((char*)old + off))->unk18))->unk14);
+                                           ((Struct_140d14d00_x18*)(((Struct_140d14d00_old_b*)((char*)old + off))->keyNode))->hashFlags);
                     GASObject_Watchpoint_dtor(old + off + 0x20);
-                    Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->unk18;
-                    if (--o->unk10 == 0)
+                    Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->keyNode;
+                    if (--o->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)o);
-                    ((Struct_140d14d00_old*)((char*)old + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                    ((Struct_140d14d00_old*)((char*)old + off))->nextInChain = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 off += 0x48;
                 --cnt;

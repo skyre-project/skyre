@@ -9,7 +9,7 @@ namespace {
 // Struct_141563070_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563070_prev {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563070_prev) == 0x10, "Struct_141563070_prev layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141563070_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563070_walker {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563070_walker) == 0x10, "Struct_141563070_walker layout");
 }
@@ -46,12 +46,12 @@ namespace {
 // Struct_141563070_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141563070_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    int unk10;                          // 10
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141563070_table) == 0x30, "Struct_141563070_table layout");
 }
@@ -84,10 +84,10 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
             table = (Struct_141563070_table*)node->table;
             cur = 0;
             end = 0;
-            buckets = (long long)table->unk28;
+            buckets = (long long)table->entries;
             if (buckets) {
-                cur = (unsigned int**)table->unk28;
-                end = buckets + 0x10LL * table->unk0C;
+                cur = (unsigned int**)table->entries;
+                end = buckets + 0x10LL * table->capacity;
                 found = 0;
                 do {
                     if ((unsigned __int64)cur >= end) break;
@@ -99,8 +99,8 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
             }
             bucketIndex = node->bucketIndex;
             while (1) {
-                entries = (long long)table->unk28;
-                endSlot = entries ? entries + 0x10LL * table->unk0C : 0LL;
+                entries = (long long)table->entries;
+                endSlot = entries ? entries + 0x10LL * table->capacity : 0LL;
                 if ((unsigned int**)endSlot == cur) break;
                 entry = 0;
                 key = 0;
@@ -114,11 +114,11 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
                     if (next) {
                         sentinel = (unsigned int*)table->sentinel;
                         if (next == sentinel) {
-                            prev = &((Struct_141563070_prev*)table->unk28)[(*cur[0] & (table->unk0C - 1))];
+                            prev = &((Struct_141563070_prev*)table->entries)[(*cur[0] & (table->capacity - 1))];
                             if ((unsigned int**)prev != cur) {
-                                for (walker = (Struct_141563070_walker*)prev->unk08; (unsigned int**)walker != cur; walker = (Struct_141563070_walker*)walker->unk08)
+                                for (walker = (Struct_141563070_walker*)prev->next; (unsigned int**)walker != cur; walker = (Struct_141563070_walker*)walker->next)
                                     prev = (Struct_141563070_prev*)walker;
-                                prev->unk08 = (__int64)sentinel;
+                                prev->next = (__int64)sentinel;
                             }
                             next = (unsigned int*)cur;
                             cur += 2;
@@ -128,7 +128,7 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
                             if (next < (unsigned int*)cur) cur += 2;
                         }
                         *(__int64*)&((HashSetSlot*)next)->next = 0;
-                        ++table->unk10;
+                        ++table->freeCount;
                     }
                     found2 = 0;
                     do {

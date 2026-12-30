@@ -8,7 +8,7 @@ namespace {
 // Struct_140d59770_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d59770_unk18 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d59770_unk18) == 0x10, "Struct_140d59770_unk18 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d59770_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d59770_unk08 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d59770_unk08) == 0x20, "Struct_140d59770_unk08 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d59770_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d59770_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long childCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d59770_v4) == 0x10, "Struct_140d59770_v4 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d59770_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d59770_ctx {
     unsigned char _pad_0[0x58];
-    Struct_140d59770_ctx_unk58* unk58;  // 58
+    Struct_140d59770_ctx_unk58* lastNode;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d59770_ctx) == 0x60, "Struct_140d59770_ctx layout");
 }
@@ -60,7 +60,7 @@ extern "C" void sub_140d59770(void* object /* src: GUESS (low) */, long long prc
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk98), prcc);
     Struct_140d59770_v4* unkB0 = (Struct_140d59770_v4*)self->unkB0;
     if (unkB0) {
-        unsigned long long unk08 = unkB0->unk08;
+        unsigned long long unk08 = unkB0->childCount;
         for (unsigned long long i = 0; i < unk08; ++i) {
             Struct_140d595a0* entryRef = (Struct_140d595a0*)((char**)(*(char**)(self->unkB0)))[i];
             if (entryRef) {
@@ -69,12 +69,12 @@ extern "C" void sub_140d59770(void* object /* src: GUESS (low) */, long long prc
                     unsigned int unk10 = newRefCount & 0x8FFFFFFF;
                     entryRef->unk10 = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140d59770_unk18*)entryRef->unk18)->unk08 = (char*)entryRef->unk08;
-                        ((Struct_140d59770_unk08*)entryRef->unk08)->unk18 = (char*)entryRef->unk18;
-                        entryRef->unk18 = ((Struct_140d59770_unk08*)ctx->unk58->unk08)->unk18;
-                        entryRef->unk08 = ctx->unk58->unk08;
-                        ((Struct_140d59770_unk08*)ctx->unk58->unk08)->unk18 = (char*)entryRef;
-                        ctx->unk58->unk08 = (char*)entryRef;
+                        ((Struct_140d59770_unk18*)entryRef->unk18)->next = (char*)entryRef->unk08;
+                        ((Struct_140d59770_unk08*)entryRef->unk08)->prev = (char*)entryRef->unk18;
+                        entryRef->unk18 = ((Struct_140d59770_unk08*)ctx->lastNode->unk08)->prev;
+                        entryRef->unk08 = ctx->lastNode->unk08;
+                        ((Struct_140d59770_unk08*)ctx->lastNode->unk08)->prev = (char*)entryRef;
+                        ctx->lastNode->unk08 = (char*)entryRef;
                     }
                 }
             }

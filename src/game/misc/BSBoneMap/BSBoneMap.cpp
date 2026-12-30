@@ -128,7 +128,7 @@ namespace {
 // Struct_140ff3d10_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff3d10_slots {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff3d10_slots) == 0x18, "Struct_140ff3d10_slots layout");
 }
@@ -144,10 +144,10 @@ namespace {
 // Struct_140ff3d10_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff3d10_found {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0xC];           // 18
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    unsigned char boneNames[0xC];           // 18  src: GUESS (low) (field of BSBoneMap)
+    int capacity;                          // 24  src: GUESS (medium)
+    int freeCount;                          // 28  src: GUESS (medium)
+    int freeIndex;                          // 2C  src: GUESS (low)
     unsigned char _pad_30[0x10];
     void* slots;  // 40  src: GUESS (low)
 };
@@ -394,26 +394,26 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
         Struct_140ff3d10_slots* slots = (Struct_140ff3d10_slots*)found->slots;  // src: GUESS (low)
         int remaining;  // src: GUESS (low)
         if (slots) {
-            remaining = found->unk24;
+            remaining = found->capacity;
             if (remaining) {
                 do {
                     --remaining;
-                    if (slots->unk10) {
+                    if (slots->next) {
                         ((void (*)(void* node, void* slot))EmptyFunction_00b30)(slots, ((Struct_140ff3d10_slots_2*)slots)->unk08);
-                        slots->unk10 = 0;
+                        slots->next = 0;
                         ((void (*)(void* node))BSFixedString_Release)(slots);
                     }
                     ++slots;
                 } while (remaining);
-                remaining = found->unk24 == 0 ? 0 : found->unk24;
+                remaining = found->capacity == 0 ? 0 : found->capacity;
             }
         } else {
-            found->unk24 = 0;
+            found->capacity = 0;
             remaining = 0;
         }
-        found->unk28 = remaining;
-        found->unk2C = remaining;
-        void* slotRef = &found->unk18;  // src: GUESS (low)
+        found->freeCount = remaining;
+        found->freeIndex = remaining;
+        void* slotRef = &found->boneNames;  // src: GUESS (low)
         ((int (*)(void* self, void* out))BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor)(self, &slotRef);
     } else {
         // Not found: allocate and initialise a new entry (sized 0x48), then register it.

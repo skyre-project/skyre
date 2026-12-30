@@ -9,7 +9,7 @@ namespace {
 // Struct_140acfc70_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acfc70_unk00 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140acfc70_sub60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acfc70_sub60 {
     unsigned char _pad_0[0xB8];
-    long long unkB8;  // B8
+    long long eventIdMap;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acfc70_sub60) == 0xC0, "Struct_140acfc70_sub60 layout");
 }
@@ -26,11 +26,11 @@ namespace {
 // Struct_140acfc70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acfc70_entry {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* node;                        // 58  src: GUESS (medium)
+    void* behavior;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x1C];
-    unsigned char unk84;                // 84
-    unsigned char unk85;                // 85
+    unsigned char isInactive;                // 84  src: GUESS (low)
+    unsigned char hasOwnHandler;                // 85  src: GUESS (low)
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_140acfc70_entry) == 0x88, "Struct_140acfc70_entry layout");
@@ -40,8 +40,8 @@ namespace {
 // Struct_140acfc70_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acfc70_owner {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long eventIdMap;                    // 18  src: GUESS (medium)
+    unsigned char hasEventIdMap;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140acfc70_owner) == 0x28, "Struct_140acfc70_owner layout");
@@ -73,29 +73,29 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
     ctxPtr->unk30 = 0;
     long long count = *(int*)&graph->activeNodes->unk08;
     if (!owner)
-        owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)ctx->unk00)->unk80;
+        owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)ctx->unk00)->eventQueue;
 
-    bool savedB = owner->unk20 != 0;
-    long long savedPtr = owner->unk18;
+    bool savedB = owner->hasEventIdMap != 0;
+    long long savedPtr = owner->eventIdMap;
 
     Rec rec;
     if (count > 0) {
         long long offset = 0;
         do {
             Struct_140acfc70_entry* entry = (Struct_140acfc70_entry*)(*(char**)graph->activeNodes + offset);
-            if (entry->unk84 == 0) {
-                Struct_140acfc70_sub60* sub60 = (Struct_140acfc70_sub60*)entry->unk60;
-                void** sub58 = (void**)entry->unk58;
-                owner->unk18 = sub60->unkB8;
-                owner->unk20 = 1;
-                long long b8 = sub60->unkB8;
+            if (entry->isInactive == 0) {
+                Struct_140acfc70_sub60* sub60 = (Struct_140acfc70_sub60*)entry->behavior;
+                void** sub58 = (void**)entry->node;
+                owner->eventIdMap = sub60->eventIdMap;
+                owner->hasEventIdMap = 1;
+                long long b8 = sub60->eventIdMap;
                 int id = event->id;
                 if (b8 && id >= 0)
                     id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(b8 + 0x20, id + 1, 0xffffffffffffffffULL);
                 if (id != -1) {
                     long long f8 = event->f8;
                     ctx->unk08 = (long long)sub60;
-                    bool isDirect = entry->unk85 == 0;
+                    bool isDirect = entry->hasOwnHandler == 0;
                     rec.id = id;
                     rec.f8 = f8;
                     rec.f10 = 0;
@@ -110,8 +110,8 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
         } while (count);
     }
 
-    owner->unk18 = savedPtr;
-    owner->unk20 = savedB;
+    owner->eventIdMap = savedPtr;
+    owner->hasEventIdMap = savedB;
 
     if ((ctxPtr->unk30 & DAT_1419c07c8) == 0) {
         rec.id = event->id;

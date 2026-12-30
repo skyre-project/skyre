@@ -8,12 +8,12 @@ namespace {
 // Struct_140855090_DAT_143252a88: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140855090_DAT_143252a88 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    int lastFreeIndex;                          // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1800];
-    long long unk1818;  // 1818
+    long long entries;  // 1818  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140855090_DAT_143252a88) == 0x1820, "Struct_140855090_DAT_143252a88 layout");
 }
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140855090_factory) == 0x8, "Struct_140855090_factory
 namespace {
 // Struct_140855090_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140855090_e {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_140855090_factory* factory;    // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -94,30 +94,30 @@ CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
                 _Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard);
                 if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard == -1) {
                     memset(AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2, 0, 0x1820);
-                    *(long long*)&((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk04 = 0;
-                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk10 = AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data;
-                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk0C = 0;
-                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk1818 = 0;
+                    *(long long*)&((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->capacity = 0;
+                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->sentinel = AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data;
+                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->lastFreeIndex = 0;
+                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->entries = 0;
                     atexit(dtor_1417a1240);
                     _Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard);
                 }
             }
             unsigned h;  // src: GUESS (medium) (hash of id)
             BSCRC32_CRC_4Bytes(&h, id);
-            char* buckets = (char*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk1818;  // src: GUESS (medium) (bucket array)
+            char* buckets = (char*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->entries;  // src: GUESS (medium) (bucket array)
             if (buckets != 0) {
-                unsigned long long ix = ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk04 - 1U & h;  // src: GUESS (medium) (bucket index)
+                unsigned long long ix = ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->capacity - 1U & h;  // src: GUESS (medium) (bucket index)
                 Struct_140855090_e* e = (Struct_140855090_e*)(buckets + ix * 0x18);  // src: GUESS (medium) (chain entry)
                 if (*(long long*)(buckets + 0x10 + ix * 0x18) != 0) {
                     do {
-                        if (e->unk00 == id) {
+                        if (e->key == id) {
                             Struct_140855090_factory* factory = e->factory;  // src: GUESS (medium) (factory object)
                             if (factory != 0)
                                 obj = (CombatProjectileAimController*)(*(CreateFn*)(factory->unk00)->unk08)(factory);
                             break;
                         }
                         e = (Struct_140855090_e*)e->next;
-                    } while (&e->unk00 != (int*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk10);
+                    } while (&e->key != (int*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->sentinel);
                 }
             }
             CombatObjectSaveLoadManager_SetObject(ctx, tag & 0xfffffffeu, obj);

@@ -17,13 +17,13 @@ namespace {
 // Struct_141437ab0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141437ab0_p2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int platform;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* token;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* tokenOwner;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char inlineToken[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141437ab0_p2) == 0x38, "Struct_141437ab0_p2 layout");
 }
@@ -54,11 +54,11 @@ extern "C" unsigned long long* sub_141437ab0(unsigned long long* object /* src: 
     if (token)
         bnet_Request_AddHeader_d4890((long long)object, token);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    void* platformName = GetPlatformName_18980(account->unk08);
+    void* platformName = GetPlatformName_18980(account->platform);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
-    void* unk10 = account->unk10;
-    if (account->unk20 == unk10)
-        unk10 = &account->unk30;
+    void* unk10 = account->token;
+    if (account->tokenOwner == unk10)
+        unk10 = &account->inlineToken;
     JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     if (provider[4]) {
         void* providerName = ((void* (*)(unsigned int)) & bnet_GetLanguageTag_Thunk)(*providerPtr);

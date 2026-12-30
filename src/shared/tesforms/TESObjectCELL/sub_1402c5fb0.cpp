@@ -17,9 +17,9 @@ namespace {
 // Struct_1402c5fb0_elem1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c5fb0_elem1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned char rotationFirst[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationSecond[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int rotationLast;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c5fb0_elem1) == 0x6C, "Struct_1402c5fb0_elem1 layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_1402c5fb0_elem3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c5fb0_elem3 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned char rotationFirst[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationSecond[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int rotationLast;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c5fb0_elem3) == 0x6C, "Struct_1402c5fb0_elem3 layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_1402c5fb0_elem0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c5fb0_elem0 {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float posX;                        // 6C  src: GUESS (low)
+    float posY;                        // 70  src: GUESS (low)
+    float posZ;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c5fb0_elem0) == 0x78, "Struct_1402c5fb0_elem0 layout");
 }
@@ -140,14 +140,14 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, con
 
     SceneGraph* mgr = Main_spWorldRoot;
     Struct_1402c5fb0_elem0* elem0 = (Struct_1402c5fb0_elem0*)getFirstElem((char*)mgr);
-    float s6c = elem0->unk6C;
-    float s70 = elem0->unk70;
-    float s74 = elem0->unk74;
+    float s6c = elem0->posX;
+    float s70 = elem0->posY;
+    float s74 = elem0->posZ;
 
     Struct_1402c5fb0_elem1* elem1 = (Struct_1402c5fb0_elem1*)getFirstElem((char*)mgr);
-    __m128 u48 = _mm_loadu_ps((const float*)&elem1->unk48);
-    __m128 u58 = _mm_loadu_ps((const float*)&elem1->unk58);
-    uint32_t u68 = elem1->unk68;
+    __m128 u48 = _mm_loadu_ps((const float*)&elem1->rotationFirst);
+    __m128 u58 = _mm_loadu_ps((const float*)&elem1->rotationSecond);
+    uint32_t u68 = elem1->rotationLast;
 
     if (testPoint) {
         TESObjectCELL_TestRenderCostAt(cell, testPoint, params);
@@ -222,14 +222,14 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, con
     }
 
     Struct_1402c5fb0_elem0* elem2 = (Struct_1402c5fb0_elem0*)getFirstElem((char*)mgr);
-    elem2->unk6C = s6c;
-    elem2->unk70 = s70;
-    elem2->unk74 = s74;
+    elem2->posX = s6c;
+    elem2->posY = s70;
+    elem2->posZ = s74;
 
     Struct_1402c5fb0_elem3* elem3 = (Struct_1402c5fb0_elem3*)getFirstElem((char*)mgr);
-    _mm_storeu_ps((float*)&elem3->unk48, u48);
-    _mm_storeu_ps((float*)&elem3->unk58, u58);
-    elem3->unk68 = u68;
+    _mm_storeu_ps((float*)&elem3->rotationFirst, u48);
+    _mm_storeu_ps((float*)&elem3->rotationSecond, u58);
+    elem3->rotationLast = u68;
 
     uint32_t zeroPair[2];
     zeroPair[0] = 0;

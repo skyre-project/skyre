@@ -18,8 +18,8 @@ struct Struct_DAT_14325a8d0_el {
 namespace {
 // Struct_140c4ca40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c4ca40_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140c4ca40_cur) == 0x18, "Struct_140c4ca40_cur layout
 namespace {
 // Struct_140c4ca40_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c4ca40_curEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -41,9 +41,9 @@ namespace {
 // Struct_140c4ca40_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4ca40_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4ca40_tls) == 0x20, "Struct_140c4ca40_tls layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_140c4ca40_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4ca40_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4ca40_tlsEnd) == 0x20, "Struct_140c4ca40_tlsEnd layout");
 }
@@ -83,11 +83,11 @@ long long hkaSplineCompressedAnimation::sampleTracks_140c4ca00(long long a2, lon
 void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float time /* src: GUESS (medium) */, unsigned int maxTransforms /* src: GUESS (medium) */, char* transformOut /* src: GUESS (medium) */, unsigned int maxFloats /* src: GUESS (medium) */, float* floatOut /* src: GUESS (medium) */) {
     SKD_FN(140c4ca40);
     Struct_140c4ca40_tls* tls = (Struct_140c4ca40_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4ca40_cur* cur = (Struct_140c4ca40_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtSampleSpline";
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_140c4ca40_cur* cur = (Struct_140c4ca40_cur*)tls->timerCursor;
+    if ((uint64_t)cur < tls->timerEnd) {
+        cur->label = "TtSampleSpline";
+        cur->timeStamp = __rdtsc();
+        tls->timerCursor = (uint64_t)&cur->unk10;
     }
 
     int numFrames = this->getNumOriginalFrames();
@@ -160,11 +160,11 @@ void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float time /* s
     }
 
     Struct_140c4ca40_tlsEnd* tlsEnd = (Struct_140c4ca40_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4ca40_curEnd* curEnd = (Struct_140c4ca40_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140c4ca40_curEnd* curEnd = (Struct_140c4ca40_curEnd*)tlsEnd->timerCursor;
+    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
+        curEnd->label = str_Et;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
     }
 }
 

@@ -7,7 +7,7 @@ namespace {
 // Struct_1405b6b00_rc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b6b00_rc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char useCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b6b00_rc) == 0x10, "Struct_1405b6b00_rc layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1405b6b00_rc) == 0x10, "Struct_1405b6b00_rc layout")
 namespace {
 // Struct_1405b6b00_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405b6b00_s {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* target;                        // 00  src: GUESS (low)
+    void* refControl;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b6b00_s) == 0x10, "Struct_1405b6b00_s layout");
 }
@@ -51,30 +51,30 @@ struct ReleaseGuard {
 
 extern "C" char sub_1405b6b00(Struct_1405b6b00_s* self, char* details /* src: GUESS (low) */) {
     Struct_1405b6b00_s* s = self;
-    void* obj = s->unk00;
+    void* obj = s->target;
     int tag = *(int*)obj - 0xA;
     char r = 0;
     if (tag == 0) {
         Tmp t = {0, 0};
-        Struct_1405b6b00_rc* rc = (Struct_1405b6b00_rc*)s->unk08;
+        Struct_1405b6b00_rc* rc = (Struct_1405b6b00_rc*)s->refControl;
         if (rc) {
-            _InterlockedIncrement((volatile long*)rc->unk08);
-            rc = (Struct_1405b6b00_rc*)s->unk08;
+            _InterlockedIncrement((volatile long*)rc->useCount);
+            rc = (Struct_1405b6b00_rc*)s->refControl;
         }
-        t.obj = s->unk00;
+        t.obj = s->target;
         t.rc = (RC*)rc;
         r = UpdateGFxEntryDetails(&t, details);
     } else if (tag == 1) {
         Tmp t = {0, 0};
-        Struct_1405b6b00_rc* rc = (Struct_1405b6b00_rc*)s->unk08;
+        Struct_1405b6b00_rc* rc = (Struct_1405b6b00_rc*)s->refControl;
         if (rc) {
-            _InterlockedIncrement((volatile long*)rc->unk08);
-            rc = (Struct_1405b6b00_rc*)s->unk08;
+            _InterlockedIncrement((volatile long*)rc->useCount);
+            rc = (Struct_1405b6b00_rc*)s->refControl;
         }
-        t.obj = s->unk00;
+        t.obj = s->target;
         t.rc = (RC*)rc;
         r = ModManagerMenu_OnDetails(&t, details);
     }
-    ReleaseGuard g((RC*)s->unk08);
+    ReleaseGuard g((RC*)s->refControl);
     return r;
 }

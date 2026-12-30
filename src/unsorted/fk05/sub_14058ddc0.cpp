@@ -10,7 +10,7 @@ namespace {
 // Struct_14058ddc0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058ddc0_a1_2 {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int downloadState;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058ddc0_a1_2) == 0xFC, "Struct_14058ddc0_a1_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14058ddc0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058ddc0_target {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int downloadState;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058ddc0_target) == 0xD4, "Struct_14058ddc0_target layout");
 }
@@ -153,9 +153,9 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
         changed = true;
     }
 
-    uint32_t valF8 = (((Struct_14058ddc0_a1_2*)content)->unkF8);
-    if (((Struct_14058ddc0_target*)target)->unkD0 != valF8) {
-        ((Struct_14058ddc0_target*)target)->unkD0 = valF8;
+    uint32_t valF8 = (((Struct_14058ddc0_a1_2*)content)->downloadState);
+    if (((Struct_14058ddc0_target*)target)->downloadState != valF8) {
+        ((Struct_14058ddc0_target*)target)->downloadState = valF8;
     } else if (!changed) {
         return;
     }

@@ -42,7 +42,7 @@ namespace {
 // Struct_140195c90_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140195c90_a0 {
     unsigned char _pad_0[0x20];
-    int* unk20;  // 20
+    int* sentinel;  // 20  src: GUESS (medium)
 };
 }
 
@@ -141,8 +141,8 @@ namespace {
 // Struct_1401952c0_queueObj_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1401952c0_queueObj_b {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* head;                        // 08  src: GUESS (medium)
+    void* tail;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -236,7 +236,7 @@ namespace {
 // Struct_140195c90_DAT_143223e18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195c90_DAT_143223e18 {
     unsigned char _pad_0[0x340];
-    unsigned int unk340;  // 340
+    unsigned int flags;  // 340  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195c90_DAT_143223e18) == 0x344, "Struct_140195c90_DAT_143223e18 layout");
 }
@@ -244,7 +244,7 @@ namespace {
 // Struct_140195c90_model: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195c90_model {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int taskFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195c90_model) == 0x14, "Struct_140195c90_model layout");
 }
@@ -252,7 +252,7 @@ namespace {
 // Struct_140195c90_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195c90_DAT_143230530 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int mainThreadID;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195c90_DAT_143230530) == 0x2C, "Struct_140195c90_DAT_143230530 layout");
 }
@@ -260,14 +260,14 @@ namespace {
 // Struct_140195c90_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195c90_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_140195c90_DAT_14219e5c0) == 0x164, "Struct_140195c90_DAT_14219e5c0 layout");
 }
 namespace {
 // Struct_140195c90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140195c90_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* existing;                        // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
@@ -356,16 +356,16 @@ struct Opaque_140197260_param_4;
 namespace {
 // Struct_140197260_dstList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140197260_dstList {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long fileName;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140197260_dstList) == 0x10, "Struct_140197260_dstList layout");
 }
 namespace {
 // Struct_140197260_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140197260_srcList {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* fileName;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140197260_srcList) == 0x10, "Struct_140197260_srcList layout");
 }
@@ -585,14 +585,14 @@ struct BSSpinLock;
 namespace {
 // Struct_140195980_src: a record only this function uses (the refcounted object *srcRef points to: count at +0, model key at +0x2770); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140195980_src {
-    int unk00;  // 00  refcount
+    int refCount;  // 00  refcount  src: GUESS (medium)
     unsigned char _pad_4[0x276C];
-    int unk2770;  // 2770  model key
+    int refHandle;  // 2770  model key  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195980_src) == 0x2774, "Struct_140195980_src layout");
 // Struct_140195980_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140195980_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* hitColl;                        // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
@@ -606,11 +606,11 @@ struct Struct_140195980_newColl {
     unsigned char _pad_8[0x30];
     long long unk38;  // 38
     unsigned char _pad_40[0x18];
-    unsigned int unk58;  // 58  slot value (0x80000000 = empty)
+    unsigned int arrayCapacity;  // 58  slot value (0x80000000 = empty)  src: GUESS (low)
     unsigned char _pad_5C[0x2AC];
-    long long unk308;  // 308
+    long long source;  // 308  src: GUESS (medium)
     unsigned char _pad_310[0x2A0];
-    unsigned int unk5B0;  // 5B0
+    unsigned int refHandle;  // 5B0  src: GUESS (medium)
     unsigned char _pad_5B4[0x4];
 };
 static_assert(sizeof(Struct_140195980_newColl) == 0x5B8, "Struct_140195980_newColl layout");
@@ -716,8 +716,8 @@ long long ModelLoader::Construct_1401952c0() {
             nodeBlock->item = 0;
             firstNode = nodeBlock;
         }
-        ((Struct_1401952c0_queueObj_b*)queueObj)->unk08 = firstNode;
-        ((Struct_1401952c0_queueObj_b*)queueObj)->unk10 = firstNode;
+        ((Struct_1401952c0_queueObj_b*)queueObj)->head = firstNode;
+        ((Struct_1401952c0_queueObj_b*)queueObj)->tail = firstNode;
         queueObj->unk18 = 8;
         ((Struct_1401952c0_queueObj_b*)queueObj)->unk20 = MMAlloc(0xa0);
         Struct_14019a5f0* poolObj = (Struct_14019a5f0*)MMAlloc(0x18);  // src: GUESS (low) [retyped poolObj -> Struct_14019a5f0: GUESS (confidence: low), read off the code]
@@ -845,8 +845,8 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     int keyBuf[2];  // src: GUESS (medium)
     ref->GetHandle((unsigned*)keyBuf);
 
-    if (((((Struct_140195c90_DAT_143223e18*)pSaveLoadGame)->unk340 >> 1) & 1) != 0 &&
-        ((((Struct_140195c90_DAT_143223e18*)pSaveLoadGame)->unk340 >> 3) & 1) == 0)
+    if (((((Struct_140195c90_DAT_143223e18*)pSaveLoadGame)->flags >> 1) & 1) != 0 &&
+        ((((Struct_140195c90_DAT_143223e18*)pSaveLoadGame)->flags >> 3) & 1) == 0)
         return;
     if (ref->data.objectReference->formType == 0x0f)
         return;
@@ -865,20 +865,20 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
         Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)((Struct_140195980*)this)->unk30)[(unsigned long long)(((int)((Struct_140195980*)this)->unk14 - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
         if (entry->next != 0) {
             do {
-                if (entry->unk00 == keyBuf[0]) {
+                if (entry->key == keyBuf[0]) {
                     long long* existing = (long long*)entry->existing;  // src: GUESS (medium)
                     if (existing != 0) {
                         _InterlockedExchangeAdd((long*)&((QueuedReference*)existing)->refCount, 1);
                         model = existing;
                         modelHandle = existing;
                     }
-                    if ((((Struct_140195c90_model*)model)->unk10 >> 0x10 & 0xff) != lodLevel)
+                    if ((((Struct_140195c90_model*)model)->taskFlags >> 0x10 & 0xff) != lodLevel)
                         ((IOTask*)model)->Requeue(lodLevel);
                     found = true;
                     break;
                 }
                 entry = (Struct_140195c90_entry*)entry->next;
-            } while (&entry->unk00 != ((Struct_140195c90_a0*)((Struct_140195980*)this))->unk20);
+            } while (&entry->key != ((Struct_140195c90_a0*)((Struct_140195980*)this))->sentinel);
         }
     }
 
@@ -956,8 +956,8 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
         sub_140199db0((long long)&((Struct_140195980*)this)->unk10[0], keyBuf, &modelHandle, &obSlots[0]);
         ref->modelState = 1;
         if (deferFlag == 0 ||
-            GetCurrentThreadId() != ((Struct_140195c90_DAT_143230530*)appMain)->unk28 ||
-            ((Struct_140195c90_DAT_14219e5c0*)UI_pInstance)->unk160 != 0)
+            GetCurrentThreadId() != ((Struct_140195c90_DAT_143230530*)appMain)->mainThreadID ||
+            ((Struct_140195c90_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0)
             QueuedFile_QueueMe(model);
         else
             sub_140199db0((long long)&((Struct_140195980*)this)->unk40[0], keyBuf, &modelHandle, &obSlots[1]);
@@ -1385,13 +1385,13 @@ long long* ModelLoader::CopyFilenameList(void* srcList__p, void* dstList__p, voi
     if (dstList == 0) {
         dstList = (Struct_140197260_dstList*)MMAlloc(0x10);
         if (dstList != 0) {
-            dstList->unk00 = 0;  // src: GUESS (medium)
-            dstList->unk08 = 0;
+            dstList->fileName = 0;  // src: GUESS (medium)
+            dstList->next = 0;
         }
     }
 
-    for (; srcList != 0; srcList = (Struct_140197260_srcList*)srcList->unk08) {
-        char* src = (char*)srcList->unk00;  // src: GUESS (medium)
+    for (; srcList != 0; srcList = (Struct_140197260_srcList*)srcList->next) {
+        char* src = (char*)srcList->fileName;  // src: GUESS (medium)
         s64 i = -1, n;  // src: GUESS (low)
         do {
             n = i;
@@ -1400,18 +1400,18 @@ long long* ModelLoader::CopyFilenameList(void* srcList__p, void* dstList__p, voi
         char* dst = (char*)MMAlloc(n + 2);  // src: GUESS (medium)
         strcpy_s(dst, n + 2, src);
         if (dst != 0) {
-            if (dstList->unk00 != 0) {
+            if (dstList->fileName != 0) {
                 Struct_140197260_dstList* node = (Struct_140197260_dstList*)MMAlloc(0x10);  // src: GUESS (medium)
                 Struct_140197260_dstList* nn = 0;  // src: GUESS (medium)
                 if (node != 0) {
-                    node->unk00 = dstList->unk00;
-                    node->unk08 = 0;
+                    node->fileName = dstList->fileName;
+                    node->next = 0;
                     nn = node;
                 }
-                nn->unk08 = dstList->unk08;
-                dstList->unk08 = (long long)nn;
+                nn->next = dstList->next;
+                dstList->next = (long long)nn;
             }
-            dstList->unk00 = (long long)dst;
+            dstList->fileName = (long long)dst;
         }
     }
 
@@ -1615,7 +1615,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
     QueuedFile* coll = 0;  // src: GUESS (medium) (built by the QueuedFile ctor sub_140fc8380; refcount +8, vtable dtor)
     QueuedFile* collHold = 0;  // src: GUESS (low)
     int modelKey[2];  // src: GUESS (medium)
-    modelKey[0] = ((Struct_140195980_src*)*srcRef)->unk2770;
+    modelKey[0] = ((Struct_140195980_src*)*srcRef)->refHandle;
     TESObjectREFR* handle = 0;  // src: GUESS (low) (handle lookup result; BSHandleRefObject base at +0x20)
     ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)(modelKey, &handle);
     BSSpinLock* lockObj = (BSSpinLock*)mgr->unkA0;  // src: GUESS (medium)
@@ -1631,7 +1631,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
                                                                       (unsigned long long)(((int)mgr->unk74 - 1U) & hashKey[0]) * 0x18);  // src: GUESS (medium)
             bool atEnd = (entry->next == 0);  // src: GUESS (medium)
             while (!atEnd) {
-                if (entry->unk00 == modelKey[0]) {
+                if (entry->key == modelKey[0]) {
                     QueuedFile* hitColl = (QueuedFile*)entry->hitColl;  // src: GUESS (medium)
                     if (hitColl != 0) {
                         _InterlockedExchangeAdd((long*)&hitColl->refCount, 1);
@@ -1642,7 +1642,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
                     break;
                 }
                 entry = (Struct_140195980_entry*)entry->next;
-                atEnd = (&entry->unk00 == (int*)mgr->unk80);
+                atEnd = (&entry->key == (int*)mgr->unk80);
             }
         }
 
@@ -1655,12 +1655,12 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
                 BSQueuedResourceCollectionBase_ctor_c8380(newColl, ctorFlags, (QueuedFile*)ctorArg);
                 newColl->unk00 = (long long)vtbl_1417ef048;
                 newColl->unk38 = (long long)vtbl_1417ef0e8;
-                slotVal = &newColl->unk58;
+                slotVal = &newColl->arrayCapacity;
                 *slotVal = 0x80000000;
                 BSTArrayBase_ctor((long long*)newColl + 0x60);
                 newColl->unk00 = (long long)vtbl_1417ef108;
                 newColl->unk38 = (long long)vtbl_1417ef1a8;
-                newColl->unk308 = *srcRef;
+                newColl->source = *srcRef;
                 int* srcCtl = (int*)(*srcRef);  // src: GUESS (low)
                 if (srcCtl != 0) {
                     _InterlockedExchangeAdd((long*)srcCtl, 1);
@@ -1668,9 +1668,9 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
                 }
                 EHVectorConstructorIterator((long long*)newColl + 0x62, 8, 0x2a, (void*)sub_14019a080, (void*)ReleaseRefObject_9ae90);
                 EHVectorConstructorIterator((long long*)newColl + 0x8c, 8, 0x2a, (void*)NiPointer_ctor_7b050, (void*)ReleaseRefCountedPtr_473f0);
-                newColl->unk5B0 = 0;
+                newColl->refHandle = 0;
                 if (*srcRef != 0)
-                    newColl->unk5B0 = ((Struct_140195980_src*)newColl->unk308)->unk2770;
+                    newColl->refHandle = ((Struct_140195980_src*)newColl->source)->refHandle;
             }
             if (newColl != 0) {
                 _InterlockedExchangeAdd((long*)((long long*)newColl + 1), 1);

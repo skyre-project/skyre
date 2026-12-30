@@ -5,7 +5,7 @@
 namespace {
 // Struct_140b07d60_tail_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b07d60_tail_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char expression[0x18];  // 00  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140b07d60_dst) == 0x10, "Struct_140b07d60_dst layout
 namespace {
 // Struct_140b07d60_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b07d60_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char expression[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140b07d60_data_el) == 0x18, "Struct_140b07d60_data_el layout");
@@ -94,7 +94,7 @@ extern "C" hkbExpressionDataArray* sub_140b07d60(hkbExpressionDataArray* self /*
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->expressionsData, want, 0x18);
     }
     int k = -(int)n - 1;
-    char* tail = (char*)((Struct_140b07d60_data_el*)self->expressionsData.data)[n].unk00;
+    char* tail = (char*)((Struct_140b07d60_data_el*)self->expressionsData.data)[n].expression;
     if (k >= 0) {
         char* p = (char*)&((Struct_140b07d60_tail_el*)tail)[k];
         do {

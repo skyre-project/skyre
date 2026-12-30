@@ -249,9 +249,9 @@ struct Opaque_140998060_boundsSource;
 namespace {
 // Struct_140998060_viewParams: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140998060_viewParams {
-    unsigned int unk00;                 // 00
+    unsigned int viewX;                 // 00  src: GUESS (low)
     float viewY;                        // 04  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int viewZ;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140998060_viewParams) == 0x10, "Struct_140998060_viewParams layout");
@@ -269,19 +269,19 @@ namespace {
 // field names: those of MapCameraStates::World at the same offsets
 struct Struct_140998060_self {
     unsigned char _pad_0[0x10];
-    Struct_140998060_self_unk10* unk10;  // 10
+    Struct_140998060_self_unk10* camera;  // 10  src: GUESS (low) (field of MapCameraStates__World)
     unsigned char _pad_18[0x8];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    unsigned int unk28;                 // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float positionX;                        // 20  src: GUESS (medium)
+    float positionY;                        // 24  src: GUESS (medium)
+    unsigned int positionZ;                 // 28  src: GUESS (low)
+    float offsetX;                        // 2C  src: GUESS (medium)
+    float offsetY;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float minHeight;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x8];
-    float unk4C;  // 4C
+    float heightRange;  // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    float unk58;  // 58
+    float zoomFraction;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0xC];
     void* mapData;  // 68
 };
@@ -767,12 +767,12 @@ unsigned char MapCameraStates__World::Init(void* viewParams__p) {
     SKD_FN(140998060);
     const Struct_140998060_viewParams* viewParams /* src: GUESS (low) */ = (const Struct_140998060_viewParams*)viewParams__p;
     ((void (*)(MapCameraStates__World* a1))sub_1409984b0)((MapCameraStates__World*)((Struct_140998060_self*)this));
-    *(uint32_t*)&((Struct_140998060_self*)this)->unk20 = viewParams->unk00;
+    *(uint32_t*)&((Struct_140998060_self*)this)->positionX = viewParams->viewX;
     float viewY = viewParams->viewY;  // src: GUESS (low)
-    ((Struct_140998060_self*)this)->unk24 = viewY;
-    ((Struct_140998060_self*)this)->unk28 = viewParams->unk08;
+    ((Struct_140998060_self*)this)->positionY = viewY;
+    ((Struct_140998060_self*)this)->positionZ = viewParams->viewZ;
 
-    Opaque_140998060_boundsSource* boundsSource = (Opaque_140998060_boundsSource*)((Struct_140998060_self*)this)->unk10->unk50;  // src: GUESS (low)
+    Opaque_140998060_boundsSource* boundsSource = (Opaque_140998060_boundsSource*)((Struct_140998060_self*)this)->camera->unk50;  // src: GUESS (low)
     if (boundsSource) {
         WorldBounds* bounds = (WorldBounds*)((void* (*)(void* a1))TESWorldSpace_GetWorldMapData)(boundsSource);  // src: GUESS (medium)
         if (bounds && (bounds->minX != 0 || bounds->minY != 0 || bounds->maxX != 0 || bounds->maxY != 0)) {
@@ -795,17 +795,17 @@ unsigned char MapCameraStates__World::Init(void* viewParams__p) {
             TESRegionPointList_Add(((Struct_140998060_self*)this)->mapData, topRightPoint, 0.0f);
         }
         float baseHeight = bounds->f10;  // src: GUESS (low)
-        ((Struct_140998060_self*)this)->unk40 = baseHeight;
+        ((Struct_140998060_self*)this)->minHeight = baseHeight;
         float heightRange = bounds->f14 - bounds->f10;  // src: GUESS (low)
-        ((Struct_140998060_self*)this)->unk4C = heightRange;
+        ((Struct_140998060_self*)this)->heightRange = heightRange;
         float angle = 1.5707964f - (bounds->f18 * 0.017453292f);  // src: GUESS (low)
         float slope = tanf(angle);  // src: GUESS (low)
-        ((Struct_140998060_self*)this)->unk30 = -(slope * ((heightRange * ((Struct_140998060_self*)this)->unk58) + baseHeight));
-        viewY = ((Struct_140998060_self*)this)->unk24;
+        ((Struct_140998060_self*)this)->offsetY = -(slope * ((heightRange * ((Struct_140998060_self*)this)->zoomFraction) + baseHeight));
+        viewY = ((Struct_140998060_self*)this)->positionY;
     }
 
-    float sumX = ((Struct_140998060_self*)this)->unk20 + ((Struct_140998060_self*)this)->unk2C;  // src: GUESS (low)
-    float sumY = viewY + ((Struct_140998060_self*)this)->unk30;  // src: GUESS (low)
+    float sumX = ((Struct_140998060_self*)this)->positionX + ((Struct_140998060_self*)this)->offsetX;  // src: GUESS (low)
+    float sumY = viewY + ((Struct_140998060_self*)this)->offsetY;  // src: GUESS (low)
     Vec2 delta;  // src: GUESS (low)
     delta.x = NiPoint2_ZERO;
     delta.y = g_PlayerControls_Ctor_float;
@@ -813,8 +813,8 @@ unsigned char MapCameraStates__World::Init(void* viewParams__p) {
     anchor.x = sumX;
     anchor.y = sumY;
     ((void (*)(MapCameraStates__World* a1, void* a2, const void* a3))MapCameraStates_World_RestrictPosition)((MapCameraStates__World*)((Struct_140998060_self*)this), &delta, &anchor);
-    ((Struct_140998060_self*)this)->unk2C = delta.x + ((Struct_140998060_self*)this)->unk2C;
-    ((Struct_140998060_self*)this)->unk30 = delta.y + ((Struct_140998060_self*)this)->unk30;
+    ((Struct_140998060_self*)this)->offsetX = delta.x + ((Struct_140998060_self*)this)->offsetX;
+    ((Struct_140998060_self*)this)->offsetY = delta.y + ((Struct_140998060_self*)this)->offsetY;
     return MapCameraStates_World_UpdateLandHeightPick((MapCameraStates__World*)((Struct_140998060_self*)this));
 }
 

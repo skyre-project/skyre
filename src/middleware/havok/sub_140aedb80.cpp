@@ -15,7 +15,7 @@ namespace {
 // Struct_140aedb80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aedb80_a1 {
     void* hdr;                        // 00  src: GUESS (low)
-    Struct_140aedb80_a1_unk08* unk08;   // 08
+    Struct_140aedb80_a1_unk08* sourceRows;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aedb80_a1) == 0x10, "Struct_140aedb80_a1 layout");
 }
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140aedb80_a3_unk00) == 0x4, "Struct_140aedb80_a3_unk
 namespace {
 // Struct_140aedb80_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aedb80_a3 {
-    Struct_140aedb80_a3_unk00* unk00;   // 00
-    void* unk08;                        // 08
+    Struct_140aedb80_a3_unk00* header;   // 00  src: GUESS (medium)
+    void* rows;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aedb80_a3) == 0x10, "Struct_140aedb80_a3 layout");
 }
@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_140aedb80_a3) == 0x10, "Struct_140aedb80_a3 layout")
 namespace {
 // Struct_140aedb80_h3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aedb80_h3 {
-    short unk00;                        // 00
+    short rowCapacity;                        // 00  src: GUESS (medium)
     short count;                        // 02  src: GUESS (low)
     unsigned char _pad_4[0x2];
-    short unk06;  // 06
+    short rowWidth;  // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aedb80_h3) == 0x8, "Struct_140aedb80_h3 layout");
 }
@@ -97,14 +97,14 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */,
     int srcCount = hdr->count;
     if (!(hdr->count) || !(w < 0.0f || w > 0.0f))
         return;
-    Struct_140aedb80_h3* h3 = (Struct_140aedb80_h3*)dstPose->unk00;
+    Struct_140aedb80_h3* h3 = (Struct_140aedb80_h3*)dstPose->header;
     int dstCount = h3->count;
     int rowCount = hdr->rowCount;
     int rowWidth = hdr->rowWidth;
     int totalCells = rowCount * rowWidth;
     int quadCount = rowWidth >> 2;
-    char* srcMap = (char*)pairA->unk08 + ((long long)(totalCells + 0xf) & ~0xfLL);
-    char* dstMap = (char*)dstPose->unk08 + ((long long)((int)h3->unk00 * (int)h3->unk06 + 0xf) & ~0xfLL);
+    char* srcMap = (char*)pairA->sourceRows + ((long long)(totalCells + 0xf) & ~0xfLL);
+    char* dstMap = (char*)dstPose->rows + ((long long)((int)h3->rowCapacity * (int)h3->rowWidth + 0xf) & ~0xfLL);
     int mapBytes = rowCount;
     if (h3->count && (srcCount != dstCount || hkString_memCmp(srcMap, dstMap, rowCount))) {
         int dstCells = dstCount * quadCount;
@@ -114,7 +114,7 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */,
         char* C = lifoAlloc(4 * dstCount, r88);
         hkString_memCpy(A, dstMap, rowCount);
         {
-            const unsigned* s = (const unsigned*)dstPose->unk08;
+            const unsigned* s = (const unsigned*)dstPose->rows;
             unsigned* d = (unsigned*)B;
             for (int i = dstCells; i > 0; --i)
                 *d++ = *s++;
@@ -122,7 +122,7 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */,
         for (int i = 0; i < dstCount; ++i)
             ((unsigned*)C)[i] = ((unsigned*)buf)[i];
         {
-            char* row = (char*)dstPose->unk08;  // new data rows
+            char* row = (char*)dstPose->rows;  // new data rows
             char* m = dstMap;  // new map
             unsigned* wp = (unsigned*)buf;
             for (int j = 0; j < rowCount; ++j) {
@@ -145,7 +145,7 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */,
             }
         }
         {
-            float* dst = (float*)dstPose->unk08;
+            float* dst = (float*)dstPose->rows;
             char* m = dstMap;
             float* wp = buf;
             long long off = srcMap - dstMap;
@@ -154,7 +154,7 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */,
                 if (idx == -1) {
                     dst += quadCount;
                 } else {
-                    const float* src = (const float*)((char*)pairA->unk08 + 4LL * quadCount * idx);
+                    const float* src = (const float*)((char*)pairA->sourceRows + 4LL * quadCount * idx);
                     if (flag && (unsigned char)*m != 0xff) {
                         for (int k = 0; k < quadCount; ++k)
                             dst[k] = 0.0f;
@@ -170,21 +170,21 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */,
                 ++m;
             }
         }
-        dstPose->unk00->unk02 = rowCount;
+        dstPose->header->unk02 = rowCount;
         lifoFree(C, r88);
         lifoFree(B, r89);
         lifoFree(A, r90);
     } else {
-        short* dstShorts = (short*)dstPose->unk08;
+        short* dstShorts = (short*)dstPose->rows;
         int copyWords = srcCount * quadCount;
-        float* srcData = (float*)pairA->unk08;
+        float* srcData = (float*)pairA->sourceRows;
         if (flag || !dstCount) {
             hkString_memCpy(dstMap, srcMap, mapBytes);
             for (int i = 0; i < copyWords; ++i)
                 ((unsigned*)dstShorts)[i] = 0;
             for (int i = 0; i < srcCount; ++i)
                 ((unsigned*)buf)[i] = 0;
-            dstPose->unk00->unk02 = srcCount;
+            dstPose->header->unk02 = srcCount;
         }
         float* d = (float*)dstShorts;
         for (int i = 0; i < copyWords; ++i)

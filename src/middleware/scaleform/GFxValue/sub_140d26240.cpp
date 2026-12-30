@@ -74,7 +74,7 @@ namespace {
 // Struct_140d26240_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d26240_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -86,10 +86,10 @@ namespace {
 struct Struct_140d26240_dispObj {
     Struct_140d26240_unk00* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    float unkB0;                        // B0
-    float unkB4;                        // B4
-    float unkB8;                        // B8
-    float unkBC;                        // BC
+    float xScale;                        // B0  src: GUESS (medium)
+    float yScale;                        // B4  src: GUESS (medium)
+    float xOffset;                        // B8  src: GUESS (medium)
+    float yOffset;                        // BC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d26240_dispObj) == 0xC0, "Struct_140d26240_dispObj layout");
 }
@@ -181,7 +181,7 @@ extern "C" void sub_140d26240(GASFnCall* fnCall /* src: GUESS (high) */) {
     if (!obj)
         return;
 
-    obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
+    obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
 
     {
         Val propVal;
@@ -192,12 +192,12 @@ extern "C" void sub_140d26240(GASFnCall* fnCall /* src: GUESS (high) */) {
         if (GetMember((char*)obj, (char*)fnCall, "x", &propVal)) {
             double d = GASValue_ToNumber(&propVal, (char*)fnCall->Env);
             hasCoord = true;
-            x = ((float)d - dispObj->unkB8) / dispObj->unkB0;
+            x = ((float)d - dispObj->xOffset) / dispObj->xScale;
         }
 
         if (GetMember((char*)obj, (char*)fnCall, "y", &propVal)) {
             double d = GASValue_ToNumber(&propVal, (char*)fnCall->Env);
-            y = ((float)d - dispObj->unkBC) / dispObj->unkB4;
+            y = ((float)d - dispObj->yOffset) / dispObj->yScale;
             hasCoord = true;
         }
 
@@ -213,9 +213,9 @@ extern "C" void sub_140d26240(GASFnCall* fnCall /* src: GUESS (high) */) {
         }
     }
 
-    unsigned int rc = obj->unk10;
+    unsigned int rc = obj->refCount;
     if ((rc & 0x3FFFFFFu) != 0) {
-        obj->unk10 = rc - 1;
+        obj->refCount = rc - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)obj);
     }
 }

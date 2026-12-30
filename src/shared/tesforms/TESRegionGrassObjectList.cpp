@@ -173,15 +173,15 @@ namespace {
 // Struct_1402549f0_entryInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402549f0_entryInfo {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402549f0_entryInfo) == 0x18, "Struct_1402549f0_entryInfo layout");
 }
 namespace {
 // Struct_1402549f0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402549f0_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* grassObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402549f0_cur) == 0x10, "Struct_1402549f0_cur layout");
 }
@@ -460,11 +460,11 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
     else
         subKey = 0xFFFFFFFF;
     Struct_1402549f0_entryInfo* entryInfo = (Struct_1402549f0_entryInfo*)(*(void* (**)(void*))(*(char**)entry + 0x10))(entry);  // src: GUESS (medium)
-    void* node = TESRegionGrassObjectList_Find(self, entryInfo->unk14, subKey);  // src: GUESS (medium)
+    void* node = TESRegionGrassObjectList_Find(self, entryInfo->formID, subKey);  // src: GUESS (medium)
     if (!node) return 0;
     Struct_1402549f0_cur* listHead = (Struct_1402549f0_cur*)((Struct_1402549f0_self*)self)->item;  // src: GUESS (medium)
     Struct_1402549f0* listFirst = (Struct_1402549f0*)self->next;  // src: GUESS (medium)
-    if (listFirst || listHead->unk00) {
+    if (listFirst || listHead->grassObject) {
         Struct_1402549f0* cur = (Struct_1402549f0*)listHead;  // src: GUESS (medium)
         Struct_1402549f0_cur* prev = listHead;  // src: GUESS (medium)
         while (cur->unk00 != node) {
@@ -473,7 +473,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
             if (!cur) goto L19;
         }
         if ((Struct_1402549f0_cur*)cur != listHead) {
-            prev->unk08 = cur->unk08;
+            prev->next = cur->unk08;
             cur->unk08 = 0;
             ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(cur, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(cur, 0x10);
@@ -481,13 +481,13 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
         }
         if (listFirst) {
             self->next = listFirst->unk08;
-            listHead->unk00 = listFirst->unk00;
+            listHead->grassObject = listFirst->unk00;
             listFirst->unk08 = 0;
             ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(listFirst, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(listFirst, 0x10);
             goto L19;
         }
-        listHead->unk00 = 0;
+        listHead->grassObject = 0;
     }
 L19:
     // Entry count is decremented after unlinking; the optional release is gated by the byte at +0x18.

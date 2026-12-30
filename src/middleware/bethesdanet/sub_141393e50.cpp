@@ -8,14 +8,14 @@ namespace {
 // Struct_141393e50_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141393e50_rb {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callback;                    // 08  src: GUESS (medium)
+    long long callbackDeleter;                    // 10  src: GUESS (medium)
+    unsigned char inlineStore[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
     long long unk90;                    // 90
-    long long unk98;                    // 98
+    long long downloadParams;                    // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
     long long unkA8;                    // A8
     unsigned char unkB0;                // B0
@@ -46,7 +46,7 @@ extern "C" long long* sub_141393e50(long long* source /* src: GUESS (medium) */,
     unsigned cleanupFlags;
     long long unk08;
     if (source[1]) {
-        movedPair = (*(long long* (**)(void*, Pr*, char*, unsigned, int))(*(char**)source[1] + 0x10))((void*)source[1], &t2, (char*)&rb->unk18, 0x60, 0);
+        movedPair = (*(long long* (**)(void*, Pr*, char*, unsigned, int))(*(char**)source[1] + 0x10))((void*)source[1], &t2, (char*)&rb->inlineStore, 0x60, 0);
         cleanupFlags = 4;
         unk08 = *movedPair;
     } else {
@@ -55,8 +55,8 @@ extern "C" long long* sub_141393e50(long long* source /* src: GUESS (medium) */,
         cleanupFlags = 8;
         unk08 = 0;
     }
-    rb->unk08 = unk08;
-    rb->unk10 = movedPair[1];
+    rb->callback = unk08;
+    rb->callbackDeleter = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if ((cleanupFlags & 8) != 0) {
@@ -68,7 +68,7 @@ extern "C" long long* sub_141393e50(long long* source /* src: GUESS (medium) */,
     rb->unk80 = 0;
     rb->unk88 = 0;
     rb->unk90 = 0;
-    rb->unk98 = -1;
+    rb->downloadParams = -1;
     rb->unkA8 = 0;
     rb->unkB0 = 0;
     rb->unk2B8 = 0;

@@ -16,7 +16,7 @@ namespace {
 // Struct_140392ab0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140392ab0_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140392ab0_cand) == 0x18, "Struct_140392ab0_cand layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140392ab0_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140392ab0_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140392ab0_it) == 0x18, "Struct_140392ab0_it layout");
 }
@@ -50,10 +50,10 @@ struct Opaque_140392ab0_map;
 namespace {
 // Struct_140392ab0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140392ab0_bucket {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedValue;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_140392ab0_bucket* unk10;  // 10
+    Struct_140392ab0_bucket* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140392ab0_bucket) == 0x18, "Struct_140392ab0_bucket layout");
 }
@@ -61,8 +61,8 @@ static_assert(sizeof(Struct_140392ab0_bucket) == 0x18, "Struct_140392ab0_bucket 
 namespace {
 // Struct_140392ab0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140392ab0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedValue;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     Struct_140392ab0_node* next;  // 10  src: GUESS (medium)
 };
@@ -101,12 +101,12 @@ retry:
     }
     mask = (int)self->capacity - 1;
     bucket = (Struct_140392ab0_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)mask)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_140392ab0_node*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)((int)self->capacity - 1))];
         do {
             // Key already present: overwrite value and report success.
-            if (node->unk00 == *key) {
-                node->unk08 = *value;
+            if (node->key == *key) {
+                node->mappedValue = *value;
                 return 1;
             }
             node = node->next;
@@ -122,38 +122,38 @@ retry:
             freeIdx = (unsigned)mask & (freeIdx - 1);
             self->good = freeIdx;
             cand = (Struct_140392ab0_cand*)&((Struct_Holder_cap_el*)buckets)[freeIdx];
-            if (cand->unk10)
+            if (cand->next)
                 cand = (Struct_140392ab0_cand*)freeNode;
             freeNode = (Struct_140392ab0_bucket*)cand;
         } while (!cand);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(hashBuf, bucket->unk00);
+        BSCRC32_CRC_8Bytes(hashBuf, bucket->key);
         prev = (Struct_140392ab0_prev*)&((Struct_Holder_cap_el*)buckets)[(hashBuf[0] & (unsigned)((int)self->capacity - 1))];
         if ((char*)bucket == (char*)prev) {
             // Occupant is in its home bucket: chain the new entry right after it.
-            savedNext = (unsigned long long)bucket->unk10;
-            freeNode->unk00 = *key;
-            freeNode->unk08 = *value;
-            *(unsigned long long*)&freeNode->unk10 = savedNext;
-            bucket->unk10 = freeNode;
+            savedNext = (unsigned long long)bucket->next;
+            freeNode->key = *key;
+            freeNode->mappedValue = *value;
+            *(unsigned long long*)&freeNode->next = savedNext;
+            bucket->next = freeNode;
         } else {
             // Occupant is displaced: move it to the free slot and take its place.
-            for (it = (Struct_140392ab0_it*)prev->freeNode; (char*)it != (char*)bucket; it = (Struct_140392ab0_it*)it->unk10)
+            for (it = (Struct_140392ab0_it*)prev->freeNode; (char*)it != (char*)bucket; it = (Struct_140392ab0_it*)it->next)
                 prev = (Struct_140392ab0_prev*)it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->next;
             prev->freeNode = (char*)freeNode;
             head = (char*)self->sentinel;
-            bucket->unk00 = *key;
-            bucket->unk08 = *value;
-            *(char**)&bucket->unk10 = head;
+            bucket->key = *key;
+            bucket->mappedValue = *value;
+            *(char**)&bucket->next = head;
         }
     } else {
         // Home bucket is empty: insert directly.
         head = (char*)self->sentinel;
-        bucket->unk00 = *key;
-        bucket->unk08 = *value;
-        *(char**)&bucket->unk10 = head;
+        bucket->key = *key;
+        bucket->mappedValue = *value;
+        *(char**)&bucket->next = head;
         --*(int*)&self->free;
     }
     return 1;

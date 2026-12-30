@@ -41,7 +41,7 @@ namespace {
 // Struct_140b03500_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03500_obj {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03500_obj) == 0x60, "Struct_140b03500_obj layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140b03500_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03500_p {
     unsigned char _pad_0[0x12E];
-    char unk12E;  // 12E
+    char isUpdatePending;  // 12E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03500_p) == 0x12F, "Struct_140b03500_p layout");
 }
@@ -58,8 +58,8 @@ static_assert(sizeof(Struct_140b03500_p) == 0x12F, "Struct_140b03500_p layout");
 namespace {
 // Struct_140b03500_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03500_v11 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -69,8 +69,8 @@ static_assert(sizeof(Struct_140b03500_v11) == 0x18, "Struct_140b03500_v11 layout
 namespace {
 // Struct_140b03500_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03500_v6 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -100,9 +100,9 @@ namespace {
 // Struct_140b03500_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b03500_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03500_Value) == 0x20, "Struct_140b03500_Value layout");
 }
@@ -113,7 +113,7 @@ struct Struct_140b03500_result {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03500_result) == 0x20, "Struct_140b03500_result layout");
 }
@@ -192,12 +192,12 @@ void* hkbManualSelectorGenerator::Update_03500(void* contextPtr /* src: GUESS (m
     this->currentGeneratorIndex = ((char (*)(void*))sub_140b03970)(this);
 
     Struct_140b03500_Value* Value = (Struct_140b03500_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b03500_v6* unk08 = (Struct_140b03500_v6*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtMSGRequestUpdateActiveNodes;
+    Struct_140b03500_v6* unk08 = (Struct_140b03500_v6*)Value->timerCursor;
+    if ((unsigned long long)unk08 < Value->timerEnd) {
+        unk08->label = str_TtMSGRequestUpdateActiveNodes;
         unsigned long long t = __rdtsc();
-        unk08->unk08 = (unsigned int)t;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        unk08->timeStamp = (unsigned int)t;
+        Value->timerCursor = (unsigned long long)&unk08->unk10;
     }
 
     int reloadedCurrentGeneratorIndex = (signed char)this->currentGeneratorIndex;
@@ -205,18 +205,18 @@ void* hkbManualSelectorGenerator::Update_03500(void* contextPtr /* src: GUESS (m
         char* arr = (char*)this->generators.data;
         if (((long long*)arr)[currentGeneratorIndex] != ((long long*)arr)[(long long)(signed char)reloadedCurrentGeneratorIndex]) {
             Struct_140b03500_obj* obj = (Struct_140b03500_obj*)*(char**)contextPtr;
-            Struct_140b03500_p* p = (Struct_140b03500_p*)obj->unk58;
-            p->unk12E = 1;
+            Struct_140b03500_p* p = (Struct_140b03500_p*)obj->behaviorGraph;
+            p->isUpdatePending = 1;
         }
     }
 
     Struct_140b03500_result* result = (Struct_140b03500_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b03500_result* savedResult = result;
     Struct_140b03500_v11* monitorEntry = (Struct_140b03500_v11*)result->monitorEntry;
-    if ((unsigned long long)monitorEntry < result->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((unsigned long long)monitorEntry < result->timerEnd) {
+        monitorEntry->label = str_Et;
         unsigned long long t = __rdtsc();
-        monitorEntry->unk08 = (unsigned int)t;
+        monitorEntry->timeStamp = (unsigned int)t;
         savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;

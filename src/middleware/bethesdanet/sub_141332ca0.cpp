@@ -7,8 +7,8 @@ namespace {
 // Struct_141332ca0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141332ca0_a3 {
     char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long boundTarget;                    // 08  src: GUESS (low)
+    long long boundName;                    // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -19,8 +19,8 @@ namespace {
 // Struct_141332ca0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141332ca0_v4 {
     char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long boundTarget;                    // 08  src: GUESS (low)
+    long long boundName;                    // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -55,26 +55,26 @@ extern "C" long long* sub_141332ca0(long long* self, long long* source /* src: G
         }
         curObject = (Struct_141332ca0_v4*)g_bnet_ModDetails_dtor_pItem(0x20);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_65;
-        curObject->unk08 = *source;
-        curObject->unk10 = 0;
+        curObject->boundTarget = *source;
+        curObject->boundName = 0;
         curObject->unk18 = 0;
         char* boundCallable = (char*)source[1];
         char* v8 = str_Empty_19;
         if (boundCallable)
             v8 = boundCallable;
-        BSString_Set_0d710((BSStr*)&curObject->unk10, v8, 0);
+        BSString_Set_0d710((BSStr*)&curObject->boundName, v8, 0);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_66;
         deleter = (void*)bnet_DeleteObject_32070;
     } else {
         object->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_65;
-        object->unk08 = *source;
-        object->unk10 = 0;
+        object->boundTarget = *source;
+        object->boundName = 0;
         object->unk18 = 0;
         char* boundCallable = (char*)source[1];
         char* v8 = str_Empty_19;
         if (boundCallable)
             v8 = boundCallable;
-        BSString_Set_0d710((BSStr*)&object->unk10, v8, 0);
+        BSString_Set_0d710((BSStr*)&object->boundName, v8, 0);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_66;
         deleter = (void*)DestroyObject_3b7d0;
     }

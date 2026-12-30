@@ -11,7 +11,7 @@ namespace {
 // Struct_14053fa80_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053fa80_entry {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short clipIndex;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053fa80_entry) == 0x6, "Struct_14053fa80_entry layout");
 }
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_14053fa80_entry) == 0x6, "Struct_14053fa80_entry lay
 namespace {
 // Struct_14053fa80_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053fa80_out {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long clip;                    // 00  src: GUESS (medium)
+    long long clipData;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053fa80_out) == 0x10, "Struct_14053fa80_out layout");
 }
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_14053fa80_out) == 0x10, "Struct_14053fa80_out layout
 namespace {
 // Struct_14053fa80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053fa80_node {
-    long long unk00;                    // 00
-    Struct_14053fa80_entry* unk08;      // 08
+    long long key;                    // 00  src: GUESS (medium)
+    Struct_14053fa80_entry* clip;      // 08  src: GUESS (medium)
     Struct_14053fa80_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053fa80_node) == 0x18, "Struct_14053fa80_node layout");
@@ -39,14 +39,14 @@ namespace {
 // Struct_14053fa80_indexObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053fa80_indexObj {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int capacity;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* sentinel;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    Struct_14053fa80_node* unk30;       // 30
+    Struct_14053fa80_node* entries;       // 30  src: GUESS (medium)
     long long slotBase;                    // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int clipDataCount;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_14053fa80_indexObj) == 0x50, "Struct_14053fa80_indexObj layout");
@@ -80,23 +80,23 @@ extern "C" unsigned long long sub_14053fa80(AnimationClipDataSingleton* self, vo
     if (BSTHashMapBase_GetAt(&self->clipGeneratorData, name, &indexRef.p) != 0) {
         Struct_14053fa80_indexObj* indexObj = (Struct_14053fa80_indexObj*)indexRef.p;  // src: GUESS (medium) index object owning the table
         BSCRC32_CRC_8Bytes(hash, *key);
-        if (indexObj->unk30 != nullptr) {
-            Struct_14053fa80_node* node = &indexObj->unk30[(unsigned long long)(indexObj->unk14 - 1u & hash[0])];  // src: GUESS (medium) bucket chain node
+        if (indexObj->entries != nullptr) {
+            Struct_14053fa80_node* node = &indexObj->entries[(unsigned long long)(indexObj->capacity - 1u & hash[0])];  // src: GUESS (medium) bucket chain node
             if (node->next != 0) {
                 do {
-                    if (node->unk00 == *key) {
-                        Struct_14053fa80_entry* entry = node->unk08;  // src: GUESS (medium) stored entry pointer
+                    if (node->key == *key) {
+                        Struct_14053fa80_entry* entry = node->clip;  // src: GUESS (medium) stored entry pointer
                         short slot;  // src: GUESS (medium) slot index, must be non-negative and in range
-                        if (entry != 0 && (slot = entry->unk04, -1 < slot) && (unsigned)(int)slot < indexObj->unk48) {
+                        if (entry != 0 && (slot = entry->clipIndex, -1 < slot) && (unsigned)(int)slot < indexObj->clipDataCount) {
                             found = 1;
                             long long slotBase = indexObj->slotBase;  // src: GUESS (medium) element array base
-                            out->unk00 = (long long)entry;
-                            out->unk08 = slotBase + (unsigned long long)(unsigned)(int)slot * 0x28;
+                            out->clip = (long long)entry;
+                            out->clipData = slotBase + (unsigned long long)(unsigned)(int)slot * 0x28;
                         }
                         break;
                     }
                     node = node->next;
-                } while ((long long*)node != (long long*)indexObj->unk20);
+                } while ((long long*)node != (long long*)indexObj->sentinel);
             }
         }
     }

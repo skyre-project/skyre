@@ -609,8 +609,8 @@ namespace {
 // Struct_1415940b0_slotArray_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415940b0_slotArray_2 {
     unsigned char _pad_0[0x210];
-    unsigned char unk210[0x10];         // 210  src: SHAPE (embedded object: address only)
-    unsigned char unk220[0x87DE0];      // 220  src: SHAPE (embedded object: address only)
+    unsigned char slots[0x10];         // 210  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nextSlot[0x87DE0];      // 220  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk88000[0x4010];     // 88000  src: SHAPE (embedded object: address only)
     unsigned char unk8C010[0x8];        // 8C010  src: SHAPE (embedded object: address only)
 };
@@ -1188,7 +1188,7 @@ void* BSSystemMonitor::Construct_1415940b0() {
     Struct_1415940b0_slotArray* slotArray = (Struct_1415940b0_slotArray*)&self->unkF0;  // src: GUESS (low) entries of 0x220 bytes
     u64 slotCount = 0x400;  // src: GUESS (medium) entry count
     u64 remaining = slotCount;  // src: GUESS (medium) loop counter
-    Struct_1415940b0_slot* slot = (Struct_1415940b0_slot*)((Struct_1415940b0_slotArray_2*)slotArray)->unk210;  // src: GUESS (medium) cursor into slots
+    Struct_1415940b0_slot* slot = (Struct_1415940b0_slot*)((Struct_1415940b0_slotArray_2*)slotArray)->slots;  // src: GUESS (medium) cursor into slots
     do {
         *(uint32_t*)((char*)slot - 0x210) = 0;
         *(uint64_t*)((char*)slot - 0x8) = 0;
@@ -1234,7 +1234,7 @@ void* BSSystemMonitor::Construct_1415940b0() {
                 break;
         }
 
-        slotArray = (Struct_1415940b0_slotArray*)((Struct_1415940b0_slotArray_2*)slotArray)->unk220;
+        slotArray = (Struct_1415940b0_slotArray*)((Struct_1415940b0_slotArray_2*)slotArray)->nextSlot;
         --slotCount;
     } while (slotCount);
 

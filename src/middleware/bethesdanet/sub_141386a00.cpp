@@ -8,7 +8,7 @@ namespace {
 struct Struct_141386a00_v {
     long unk00;  // 00
     unsigned char _pad_4[0x8];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141386a00_v) == 0x10, "Struct_141386a00_v layout");
 }
@@ -18,16 +18,16 @@ namespace {
 struct Struct_141386a00_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
-    void* unkE8;  // E8
+    void* jobQueue;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
-    unsigned char unkF8[0x80];          // F8  src: SHAPE (embedded object: address only)
-    void* unk178;                       // 178
+    unsigned char jobShards[0x80];          // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* userTimers;                       // 178  src: GUESS (medium)
     unsigned char _pad_180[0x18];
-    void* unk198;  // 198
+    void* counterBase;  // 198  src: GUESS (medium)
     unsigned char _pad_1A0[0x8];
-    void* unk1A8;  // 1A8
+    void* controlBlock;  // 1A8  src: GUESS (medium)
     unsigned char _pad_1B0[0x18];
     unsigned char unk1C8[0x28];         // 1C8  src: SHAPE (embedded object: address only)
     unsigned char unk1F0[0x8];          // 1F0  src: SHAPE (embedded object: address only)
@@ -52,20 +52,20 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" void sub_141386a00(void** self) {
     Struct_141386a00_p* p = (Struct_141386a00_p*)self;
     p->unk00 = bnet_UserProcessor_vftable;
-    p->unk18 = bnet_UserProcessor_vftable_for_IJobCollection;
-    p->unk178 = bnet_UserProcessor_vftable_for_UserTimers;
-    p->unk198 = bnet_UserProcessor_vftable_for_CounterBase;
-    sub_1413875b0(&p->unk178);
+    p->jobCollectionVtable = bnet_UserProcessor_vftable_for_IJobCollection;
+    p->userTimers = bnet_UserProcessor_vftable_for_UserTimers;
+    p->counterBase = bnet_UserProcessor_vftable_for_CounterBase;
+    sub_1413875b0(&p->userTimers);
     std_shared_ptr_dtor_84e80((void**)&p->unk1F0);
     std_shared_ptr_dtor_84e80((void**)&p->unk1C8);
-    volatile Struct_141386a00_v* v = (Struct_141386a00_v*)p->unk1A8;
-    if (v && _InterlockedExchangeAdd((volatile long*)&v->unk0C, -1) == 1)
+    volatile Struct_141386a00_v* v = (Struct_141386a00_v*)p->controlBlock;
+    if (v && _InterlockedExchangeAdd((volatile long*)&v->weakCount, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)v + 8))(&v->unk00);
-    p->unk198 = bnet_UserProcessor_CounterBase_vftable;
+    p->counterBase = bnet_UserProcessor_CounterBase_vftable;
     _InterlockedExchangeAdd64((volatile __int64*)g_bnet_UserProcessorCount, -1);
-    p->unk178 = bnet_UserTimers_Base_vftable;
-    sub_1413875b0(&p->unk178);
-    CRT_EHVectorDestructorIterator(&p->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    p->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+    p->userTimers = bnet_UserTimers_Base_vftable;
+    sub_1413875b0(&p->userTimers);
+    CRT_EHVectorDestructorIterator(&p->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    p->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
 }

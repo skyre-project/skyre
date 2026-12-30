@@ -21,7 +21,7 @@ namespace {
 // Struct_1410b62d0_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410b62d0_base {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char pivotB[0x8];  // 10  src: GUESS (low)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_1410b62d0_dstData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b62d0_dstData {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pivotB[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b62d0_dstData) == 0x18, "Struct_1410b62d0_dstData layout");
 }
@@ -47,8 +47,8 @@ namespace {
 // Struct_1410b62d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b62d0_a2 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* pivots;                        // 30  src: GUESS (medium)
+    int pivotCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1410b62d0_a2) == 0x40, "Struct_1410b62d0_a2 layout");
@@ -111,23 +111,23 @@ extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* cinfoIn /* src: GUESS (low
         dataOut = (Struct_1410b62d0_a2*)(new Obj50());
     }
 
-    int count = src->unk38;
-    ArrData* dstArr = (ArrData*)&dataOut->unk30;
+    int count = src->pivotCount;
+    ArrData* dstArr = (ArrData*)&dataOut->pivots;
     int cap = dstArr->cap & 0x3FFFFFFF;
     if (cap < count) {
         int newCap = cap * 2;
-        int req = src->unk38;
+        int req = src->pivotCount;
         if (count < newCap)
             req = newCap;
         hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, dstArr, req, 0x20);
     }
     dstArr->size = count;
 
-    char* srcData = (char*)src->unk30;
+    char* srcData = (char*)src->pivots;
     Struct_1410b62d0_dstData* dstData = (Struct_1410b62d0_dstData*)dstArr->data;
-    int64_t n = src->unk38;
+    int64_t n = src->pivotCount;
     if (n > 0) {
-        char* p = (char*)&dstData->unk10;
+        char* p = (char*)&dstData->pivotB;
         ptrdiff_t diff = srcData - (char*)dstData;
         do {
             _mm_storeu_ps((float*)(p - 0x10), _mm_loadu_ps((const float*)(p + diff - 0x10)));
@@ -140,20 +140,20 @@ extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* cinfoIn /* src: GUESS (low
     float scale = cloneOpts->scale;
     if (scale != kFloat_1_copy10) {
         int i = 0;
-        if (dataOut->unk38 > 0) {
+        if (dataOut->pivotCount > 0) {
             __m128 vScale = _mm_set_ss(scale);
             vScale = _mm_shuffle_ps(vScale, vScale, 0);
             int64_t off = 0;
             do {
-                char* base = (char*)dataOut->unk30;
+                char* base = (char*)dataOut->pivots;
                 __m128 scaledA = _mm_mul_ps(vScale, _mm_loadu_ps((const float*)(base + off)));
                 _mm_storeu_ps((float*)(base + off), scaledA);
-                base = (char*)dataOut->unk30;
-                __m128 scaledB = _mm_mul_ps(_mm_loadu_ps((const float*)&((Struct_1410b62d0_base*)((char*)base + off))->unk10[0]), vScale);
-                _mm_storeu_ps((float*)&((Struct_1410b62d0_base*)((char*)base + off))->unk10[0], scaledB);
+                base = (char*)dataOut->pivots;
+                __m128 scaledB = _mm_mul_ps(_mm_loadu_ps((const float*)&((Struct_1410b62d0_base*)((char*)base + off))->pivotB[0]), vScale);
+                _mm_storeu_ps((float*)&((Struct_1410b62d0_base*)((char*)base + off))->pivotB[0], scaledB);
                 ++i;
                 off += 0x20;
-            } while (i < dataOut->unk38);
+            } while (i < dataOut->pivotCount);
         }
     }
 

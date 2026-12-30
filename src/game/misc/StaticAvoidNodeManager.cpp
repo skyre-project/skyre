@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_1407b5a30_keyIn) == 0x10, "Struct_1407b5a30_keyIn la
 namespace {
 // Struct_1407b5a30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b5a30_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long item;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b5a30_node) == 0x18, "Struct_1407b5a30_node layout");
 }
@@ -66,8 +66,8 @@ namespace {
 // Struct_1407b5a30_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b5a30_table {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int capacity;                 // 1C  src: GUESS (medium)
+    unsigned int freeCount;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* sentinel;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
@@ -323,36 +323,36 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
                 BSCRC32_CRC_8Bytes(&hash, *keyPtr);  // CRC32Calculator::SizeOf64
                 char* buckets = (char*)table->buckets;  // src: GUESS (low)
                 if (buckets) {
-                    Struct_1407b5a30_node* node = &((Struct_1407b5a30_node*)buckets)[((unsigned long long)hash & (unsigned)(table->unk1C - 1))];  // src: GUESS (medium)
-                    if (node->unk10) {
+                    Struct_1407b5a30_node* node = &((Struct_1407b5a30_node*)buckets)[((unsigned long long)hash & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
+                    if (node->next) {
                         Struct_1407b5a30_node* prev = 0;  // src: GUESS (medium)
-                        while (node->unk00 != *keyPtr) {
+                        while (node->key != *keyPtr) {
                             prev = node;
-                            node = (Struct_1407b5a30_node*)node->unk10;
+                            node = (Struct_1407b5a30_node*)node->next;
                             if ((unsigned long long*)node == (unsigned long long*)table->sentinel)
                                 goto LABEL_19;
                         }
-                        Struct_1407b5a30_node* next = (Struct_1407b5a30_node*)node->unk10;  // src: GUESS (medium)
+                        Struct_1407b5a30_node* next = (Struct_1407b5a30_node*)node->next;  // src: GUESS (medium)
                         unsigned long long sentinel = (unsigned long long)table->sentinel;  // src: GUESS (medium)
                         if ((unsigned long long)next == sentinel) {
                             if (prev)
-                                prev->unk10 = sentinel;
-                            node->unk10 = 0;
+                                prev->next = sentinel;
+                            node->next = 0;
                         } else {
-                            node->unk10 = 0;
+                            node->next = 0;
                             if (next) {
                                 _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)next));
-                                node->unk10 = next->unk10;
+                                node->next = next->next;
                             } else {
-                                node->unk00 = 0;
-                                node->unk08 = 0;
-                                node->unk10 = 0;
+                                node->key = 0;
+                                node->item = 0;
+                                node->next = 0;
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            next->unk10 = 0;
+                            next->next = 0;
                         }
-                        ++table->unk20;
+                        ++table->freeCount;
                     }
                 }
             LABEL_19:

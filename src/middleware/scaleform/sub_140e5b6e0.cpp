@@ -7,7 +7,7 @@ namespace {
 // Struct_140e5b6e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5b6e0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;                // 10
+    unsigned char functionId;                // 10  src: GUESS (medium)
     unsigned char unk11;                // 11
     unsigned char unk12;                // 12
     unsigned char unk13;                // 13
@@ -16,8 +16,8 @@ struct Struct_140e5b6e0_a1 {
     unsigned char unk16;                // 16
     unsigned char unk17;                // 17
     unsigned char _pad_18[0x18];
-    char* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    char* children;                        // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5b6e0_a1) == 0x40, "Struct_140e5b6e0_a1 layout");
 }
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140e5b6e0_a1) == 0x40, "Struct_140e5b6e0_a1 layout")
 namespace {
 // Struct_140e5b6e0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5b6e0_v10 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long nextInChain;                    // 00  src: GUESS (medium)
+    long long hashValue;                    // 08  src: GUESS (medium)
+    long long key;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5b6e0_v10) == 0x18, "Struct_140e5b6e0_v10 layout");
 }
@@ -51,7 +51,7 @@ extern "C" long long sub_140e5b6e0(void* treeNode /* src: GUESS (medium) */, lon
     t += ampFunctionTreeStats->unk15 * 0x9B302C28162C613FULL;
     t += ampFunctionTreeStats->unk17 * 0xD7C3E496A311B1BFULL;
     t += ampFunctionTreeStats->unk16 * 0x5D02F409D62AEE81ULL;
-    hash = t + ampFunctionTreeStats->unk10 - 0x514D9AFBC3E934FBLL;
+    hash = t + ampFunctionTreeStats->functionId - 0x514D9AFBC3E934FBLL;
 
     table = (long long*)*tableRef;
     if (!table)
@@ -59,15 +59,15 @@ extern "C" long long sub_140e5b6e0(void* treeNode /* src: GUESS (medium) */, lon
     slotIndex = hash & (unsigned long long)table[1];
     result = (long long)slotIndex;
     entry = (Struct_140e5b6e0_v10*)(table + (3 * slotIndex + 2));
-    if (entry->unk00 == -2 || entry->unk08 != (long long)slotIndex)
+    if (entry->nextInChain == -2 || entry->hashValue != (long long)slotIndex)
         goto nolookup;
     for (;;) {
-        if (entry->unk08 == (long long)slotIndex) {
-            newRoot = *(long long*)&ampFunctionTreeStats->unk10;
-            if (entry->unk10 == newRoot)
+        if (entry->hashValue == (long long)slotIndex) {
+            newRoot = *(long long*)&ampFunctionTreeStats->functionId;
+            if (entry->key == newRoot)
                 break;
         }
-        result = entry->unk00;
+        result = entry->nextInChain;
         if (result == -1)
             goto nolookup;
         entry = (Struct_140e5b6e0_v10*)(table + (3 * result + 2));
@@ -76,9 +76,9 @@ extern "C" long long sub_140e5b6e0(void* treeNode /* src: GUESS (medium) */, lon
         table[3 * result + 4] = newRoot;
     } else {
     nolookup:
-        result = GHashSetBase_Add_57740(tableRef, tableRef, (void*)&ampFunctionTreeStats->unk10, hash);
+        result = GHashSetBase_Add_57740(tableRef, tableRef, (void*)&ampFunctionTreeStats->functionId, hash);
     }
-    for (i = 0; i < ampFunctionTreeStats->unk38; ++i)
-        result = sub_140e5b6e0(((void**)ampFunctionTreeStats->unk30)[i], tableRef);
+    for (i = 0; i < ampFunctionTreeStats->childCount; ++i)
+        result = sub_140e5b6e0(((void**)ampFunctionTreeStats->children)[i], tableRef);
     return result;
 }

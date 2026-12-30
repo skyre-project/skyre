@@ -13,13 +13,13 @@ namespace {
 // Struct_140c5bc50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bc50_v5 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2];
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    int refCount;                          // 0C  src: GUESS (medium)
+    void* dataClass;                        // 10  src: GUESS (low)
+    unsigned long long entries;           // 18  src: GUESS (medium)
+    unsigned int entryCount;                 // 20  src: GUESS (medium)
+    unsigned int entryCapacity;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bc50_v5) == 0x28, "Struct_140c5bc50_v5 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140c5bc50_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bc50_v6 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bc50_v6) == 0x10, "Struct_140c5bc50_v6 layout");
 }
@@ -42,17 +42,17 @@ extern "C" void hkSerializeMultiMap_insert_61700(void* list, void* obj, void** o
 extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* self, void** parentRef /* src: GUESS (medium) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c5bc50_v5* unk48 = (Struct_140c5bc50_v5*)Value->heap->blockAlloc(0x28);
-    unk48->unk08 = 0x28;
+    unk48->memSize = 0x28;
     Struct_140c5bc50_v6* unk10 = (Struct_140c5bc50_v6*)*parentRef;
-    *(unsigned long long*)&unk48->unk08 = 0xffff;
+    *(unsigned long long*)&unk48->memSize = 0xffff;
     unk48->unk00 = hkDataObjectDict_vftable;
     if (unk10)
-        ++unk10->unk0C;
-    unk48->unk10 = unk10;
-    unk48->unk18 = 0;
-    unk48->unk20 = 0;
-    unk48->unk24 = 0x80000000;
-    ++unk48->unk0C;
+        ++unk10->refCount;
+    unk48->dataClass = unk10;
+    unk48->entries = 0;
+    unk48->entryCount = 0;
+    unk48->entryCapacity = 0x80000000;
+    ++unk48->refCount;
     char* unk00 = (char*)unk48->unk00;
     Struct_140c5bc50* tracker = (Struct_140c5bc50*)self->tracker;
     void* objHandle = unk48;

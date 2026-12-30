@@ -8,7 +8,7 @@ namespace {
 // Struct_1405f9ac0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9ac0_holder {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9ac0_holder) == 0x10, "Struct_1405f9ac0_holder layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_1405f9ac0_obj {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char weakCount[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9ac0_obj) == 0x10, "Struct_1405f9ac0_obj layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1405f9ac0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9ac0_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9ac0_self) == 0x50, "Struct_1405f9ac0_self layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1405f9ac0_requestData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9ac0_requestData {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
@@ -75,8 +75,8 @@ struct Pair {
 extern "C" void sub_1405f9ac0(Struct_1405f9ac0_self* self /* src: GUESS (high) */, int index /* src: GUESS (low) */, Struct_1405f9ac0_requestData* requestData /* src: GUESS (low) */, Opaque_1405f9ac0_ctx* ctx /* src: GUESS (low) */) {
     const char* defaultStr = str_Empty_19;  // src: GUESS (medium)
     const char* str = str_Empty_19;  // src: GUESS (medium)
-    if (requestData->unk08)
-        str = (const char*)requestData->unk08;
+    if (requestData->name)
+        str = (const char*)requestData->name;
     const char* strArg = str;  // src: GUESS (medium)
     int intArg = index;  // src: GUESS (medium)
     Pair pairOut;  // src: GUESS (medium)
@@ -92,15 +92,15 @@ extern "C" void sub_1405f9ac0(Struct_1405f9ac0_self* self /* src: GUESS (high) *
     pairCopy.b = 0;
     Struct_1405f9ac0_holder* holder = (Struct_1405f9ac0_holder*)pairOut.b;  // src: GUESS (medium)
     if (holder)
-        _InterlockedIncrement((long volatile*)&holder->unk08);
+        _InterlockedIncrement((long volatile*)&holder->refCount);
     holder = (Struct_1405f9ac0_holder*)pairOut.b;
     pairCopy = pairOut;
-    BNETRequester_QueueResponse(&self->unk48, &pairCopy);
+    BNETRequester_QueueResponse(&self->responseQueue, &pairCopy);
     // Drop the temporary ref taken above; destroy the control block if it was the last one.
-    if (holder && _InterlockedExchangeAdd((long volatile*)&holder->unk08, -1) == 1) {
+    if (holder && _InterlockedExchangeAdd((long volatile*)&holder->refCount, -1) == 1) {
         Struct_1405f9ac0_obj* obj = (Struct_1405f9ac0_obj*)pairOut.b;  // src: GUESS (medium)
         (*(void (**)(void*))(obj->unk00))(obj);
-        if (_InterlockedExchangeAdd((long volatile*)&obj->unk0C, -1) == 1)
+        if (_InterlockedExchangeAdd((long volatile*)&obj->weakCount, -1) == 1)
             (*(void (**)(void*))(obj->unk00 + 8))(obj);
     }
 }

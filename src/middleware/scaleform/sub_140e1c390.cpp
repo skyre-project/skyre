@@ -28,14 +28,14 @@ struct Struct_140e1c390_a1 {
     unsigned int Flags;                 // 1C
     unsigned char _pad_20[0x8];
     void* fontBuffer;                        // 28  src: GUESS (low)
-    long long unk30;                    // 30
+    long long bufferLength;                    // 30  src: GUESS (medium)
     unsigned long long dataSize;           // 38  src: GUESS (low)
-    unsigned char unk40[0x40];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char compactedFont[0x40];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int flags;                 // 80  src: GUESS (medium)
-    unsigned int unk84;                 // 84
-    float unk88;                        // 88
-    float unk8C;                        // 8C
-    float unk90;                        // 90
+    unsigned int nominalSize;                 // 84  src: GUESS (medium)
+    float nominalAscent;                        // 88  src: GUESS (medium)
+    float nominalDescent;                        // 8C  src: GUESS (medium)
+    float nominalLeading;                        // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140e1c390_a1) == 0x98, "Struct_140e1c390_a1 layout");
@@ -73,7 +73,7 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
         }
         self->fontBuffer = fontBuffer;
     }
-    self->unk30 = 0;
+    self->bufferLength = 0;
     int sum = 0;
     for (;;) {
         int chunkSize = dataSize - sum;
@@ -85,9 +85,9 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
         if (toBuffer > 0) {
             long long index = 0;
             do {
-                long long unk30 = self->unk30;
+                long long unk30 = self->bufferLength;
                 char* unk28 = (char*)self->fontBuffer;
-                self->unk30 = unk30 + 1;
+                self->bufferLength = unk30 + 1;
                 char ch = pdestBuf[index++];
                 unk28[unk30] = ch;
             } while (index < savedToBuffer);
@@ -99,14 +99,14 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
     }
     GFxLogBase_GFxStream_LogError(unk3E8, str_CouldNotReadTagDefineCompactedFontBroken);
 LABEL_18:
-    GFxCompactedFont_AcquireFont_18ff0(&self->unk40, 0);
-    unsigned int unk84 = self->unk84;
+    GFxCompactedFont_AcquireFont_18ff0(&self->compactedFont, 0);
+    unsigned int unk84 = self->nominalSize;
     void* (*function)(void*) = *(void* (**)(void*))(self->unk00)->unk78;
     if (unk84) {
         float emScale = 1024.0f / (float)(long long)unk84;
-        float leading = emScale * self->unk90;
-        float ascent = emScale * self->unk88;
-        float descent = emScale * self->unk8C;
+        float leading = emScale * self->nominalLeading;
+        float ascent = emScale * self->nominalAscent;
+        float descent = emScale * self->nominalDescent;
         self->Leading = leading;
         self->Ascent = ascent;
         self->Descent = descent;

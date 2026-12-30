@@ -8,7 +8,7 @@ namespace {
 // Struct_140da3b80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da3b80_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da3b80_a1) == 0x28, "Struct_140da3b80_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140da3b80_strObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da3b80_strObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da3b80_strObj) == 0x14, "Struct_140da3b80_strObj layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140da3b80_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da3b80_env {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da3b80_env) == 0x500, "Struct_140da3b80_env layout");
 }
@@ -50,7 +50,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
 extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medium) */, char** contextRef /* src: GUESS (medium) */, float* transformValues /* src: GUESS (medium) */) {
-    char* target = (char*)&objectRef->unk20;
+    char* target = (char*)&objectRef->objectInterface;
     GASValue val;
     unsigned char propFlags;
     Struct_140da3b80_strObj* strObj;
@@ -60,11 +60,11 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     val.type = 3;
     propFlags = 0;
     val.num = d0;
-    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->unk4F8, "a", 1u, 0);
-    ++strObj->unk10;
+    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->stringManager, "a", 1u, 0);
+    ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->unk10)-- == 1)
+    if ((strObj->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -73,11 +73,11 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     val.type = 3;
     propFlags = 0;
     val.num = d1;
-    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->unk4F8, "b", 1u, 0);
-    ++strObj->unk10;
+    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->stringManager, "b", 1u, 0);
+    ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->unk10)-- == 1)
+    if ((strObj->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -86,11 +86,11 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     val.type = 3;
     propFlags = 0;
     val.num = d2;
-    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->unk4F8, "c", 1u, 0);
-    ++strObj->unk10;
+    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->stringManager, "c", 1u, 0);
+    ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->unk10)-- == 1)
+    if ((strObj->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -99,11 +99,11 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     val.type = 3;
     propFlags = 0;
     val.num = d3;
-    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->unk4F8, "d", 1u, 0);
-    ++strObj->unk10;
+    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->stringManager, "d", 1u, 0);
+    ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->unk10)-- == 1)
+    if ((strObj->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -112,11 +112,11 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     val.type = 3;
     propFlags = 0;
     val.num = d4 / 20.0;
-    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->unk4F8, "tx", 2u, 0);
-    ++strObj->unk10;
+    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->stringManager, "tx", 2u, 0);
+    ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->unk10)-- == 1)
+    if ((strObj->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -125,11 +125,11 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     val.type = 3;
     propFlags = 0;
     val.num = d5 / 20.0;
-    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->unk4F8, "ty", 2u, 0);
-    ++strObj->unk10;
+    strObj = (Struct_140da3b80_strObj*)GASStringManager_CreateConstStringNode((char*)env->stringManager, "ty", 2u, 0);
+    ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->unk10)-- == 1)
+    if ((strObj->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 }

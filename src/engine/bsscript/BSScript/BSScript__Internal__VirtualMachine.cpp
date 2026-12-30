@@ -171,7 +171,7 @@ namespace {
 // Struct_1414be790_tableMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414be790_tableMem {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextInChain[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414be790_tableMem) == 0x18, "Struct_1414be790_tableMem layout");
 }
@@ -228,7 +228,7 @@ namespace {
 // Struct_1414be790_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414be790_this {
     unsigned char _pad_0[0x9469];
-    unsigned char unk9469[0x7];  // 9469  src: SHAPE (embedded object: address only)
+    unsigned char tableAllocator[0x7];  // 9469  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414be790_this) == 0x9470, "Struct_1414be790_this layout");
 }
@@ -271,7 +271,7 @@ struct Struct_1414be790_frame {
     unsigned char _pad_0[0x8];
     Struct_1414be790_frame* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414be790_frame) == 0x30, "Struct_1414be790_frame layout");
 }
@@ -280,7 +280,7 @@ namespace {
 // Struct_1414be790_nextEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414be790_nextEntry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414be790_nextEntry) == 0x18, "Struct_1414be790_nextEntry layout");
 }
@@ -289,7 +289,7 @@ namespace {
 // Struct_1414be790_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414be790_node {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char children[0x38];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int count;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414be790_node) == 0x6C, "Struct_1414be790_node layout");
@@ -307,10 +307,10 @@ static_assert(sizeof(Struct_1414be790_prevEntry) == 0x18, "Struct_1414be790_prev
 namespace {
 // Struct_1414be790_sentry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414be790_sentry {
-    unsigned int unk00;  // 00
+    unsigned int stackId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* stack;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414be790_sentry) == 0x18, "Struct_1414be790_sentry layout");
 }
@@ -1276,9 +1276,9 @@ namespace {
 // Struct_1414be790_rootNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414be790_rootNode {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* children;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x30];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1414be790_rootNode) == 0x70, "Struct_1414be790_rootNode layout");
@@ -2961,8 +2961,8 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
     btree.root = nullptr;
     btree.unk18 = nullptr;
     Struct_1414be790_rootNode* rootNode = (Struct_1414be790_rootNode*)AllocateFromScrapHeap((char*)&btree, 0x80u);
-    rootNode->unk68 = 0;
-    rootNode->unk30 = nullptr;
+    rootNode->count = 0;
+    rootNode->children = nullptr;
     btree.root = rootNode;
 
     unsigned* tableLock = (unsigned*)&this->objectLock;
@@ -2976,14 +2976,14 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                 if (!bits--)
                     break;
             }
-            Struct_1414be790_tableMem* tableMem = (Struct_1414be790_tableMem*)MemoryManager_AllocArray24(((Struct_1414be790_this*)this)->unk9469, newCap);
+            Struct_1414be790_tableMem* tableMem = (Struct_1414be790_tableMem*)MemoryManager_AllocArray24(((Struct_1414be790_this*)this)->tableAllocator, newCap);
             this->objectTable.entries = tableMem;
             if (tableMem) {
                 this->objectTable.capacity = newCap;
                 this->objectTable.free = newCap;
                 this->objectTable.good = newCap;
                 if (newCap) {
-                    void** pSlot = (void**)&tableMem->unk10;
+                    void** pSlot = (void**)&tableMem->nextInChain;
                     do {
                         *pSlot = nullptr;
                         pSlot += 3;
@@ -3342,7 +3342,7 @@ AFTER_LOOPS:
                                 goto DONE_SEARCH;
                             }
                         }
-                        node = (Struct_1414be790_node*)*((char**)&node->unk30 + pos);
+                        node = (Struct_1414be790_node*)*((char**)&node->children + pos);
                     }
                     keepReq = true;
                 }
@@ -3371,7 +3371,7 @@ AFTER_LOOPS:
             if (req.stack) {
                 Struct_1414be790_frame* frame = (Struct_1414be790_frame*)*((char**)req.stack + 0xC);
                 while (frame) {
-                    Opaque_1414be790_fObj* fObj = (Opaque_1414be790_fObj*)*(char**)BSScript_Variable_AsObjectReference((unsigned*)&frame->unk28);
+                    Opaque_1414be790_fObj* fObj = (Opaque_1414be790_fObj*)*(char**)BSScript_Variable_AsObjectReference((unsigned*)&frame->selfVariable);
                     if (fObj)
                         BSScript_Object_UnlockForRunning((long long)fObj, req.stack);
                     frame = frame->next;
@@ -3383,43 +3383,43 @@ AFTER_LOOPS:
                 char* sbuckets = (char*)this->allRunningStacks.entries;
                 if (sbuckets) {
                     Struct_1414be790_sentry* sentry = (Struct_1414be790_sentry*)(sbuckets + 0x18ULL * (shash & (this->allRunningStacks.capacity - 1)));
-                    if (sentry->unk10) {
+                    if (sentry->next) {
                         Struct_1414be790_prevEntry* prevEntry = nullptr;
-                        while (sentry->unk00 != stackId) {
+                        while (sentry->stackId != stackId) {
                             prevEntry = (Struct_1414be790_prevEntry*)sentry;
-                            sentry = (Struct_1414be790_sentry*)sentry->unk10;
+                            sentry = (Struct_1414be790_sentry*)sentry->next;
                             if ((char*)sentry == (char*)this->allRunningStacks.sentinel)
                                 goto CLEANUP_ITER;
                         }
                         char* sentinel = (char*)this->allRunningStacks.sentinel;
-                        Struct_1414be790_nextEntry* nextEntry = (Struct_1414be790_nextEntry*)sentry->unk10;
+                        Struct_1414be790_nextEntry* nextEntry = (Struct_1414be790_nextEntry*)sentry->next;
                         if ((char*)nextEntry == sentinel) {
                             if (prevEntry)
                                 prevEntry->sentinel = sentinel;
-                            sentry->unk10 = nullptr;
-                            volatile long* st = (volatile long*)sentry->unk08;
+                            sentry->next = nullptr;
+                            volatile long* st = (volatile long*)sentry->stack;
                             if (st && _InterlockedExchangeAdd(st, -1) == 1) {
                                 ((BSScript__Stack*)st)->Dtor();
                                 ((void (*)(__int64 aw1, unsigned long long sz))operator_delete_sized)((__int64)st, 0xA0);
                             }
                         } else {
-                            sentry->unk10 = nullptr;
-                            volatile long* st = (volatile long*)sentry->unk08;
+                            sentry->next = nullptr;
+                            volatile long* st = (volatile long*)sentry->stack;
                             if (st && _InterlockedExchangeAdd(st, -1) == 1) {
                                 ((BSScript__Stack*)st)->Dtor();
                                 ((void (*)(__int64 aw1, unsigned long long sz))operator_delete_sized)((__int64)st, 0xA0);
                             }
                             if (nextEntry) {
                                 *(__m128i*)sentry = _mm_loadu_si128((const __m128i*)nextEntry);
-                                *(unsigned long long*)&sentry->unk10 = nextEntry->unk10;
+                                *(unsigned long long*)&sentry->next = nextEntry->next;
                             } else {
                                 *(unsigned long long*)sentry = 0;
-                                sentry->unk08 = 0;
-                                sentry->unk10 = 0;
+                                sentry->stack = 0;
+                                sentry->next = 0;
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            *(void**)&nextEntry->unk10 = nullptr;
+                            *(void**)&nextEntry->next = nullptr;
                         }
                         ++this->allRunningStacks.free;
                     }

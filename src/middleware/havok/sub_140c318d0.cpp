@@ -6,18 +6,18 @@
 namespace {
 // Struct_140c318d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c318d0_a1 {
-    void* unk00;                        // 00
+    void* createFunc;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* cleanupFunc;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* updateFilterFunc;                        // 30  src: GUESS (medium)
+    void* calcStatisticsFunc;                        // 38  src: GUESS (medium)
     void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* warpTimeFunc;                        // 48  src: GUESS (medium)
     void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* processFunc;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x10];
     unsigned char unk70;  // 70
     unsigned char _pad_71[0x7];
@@ -39,17 +39,17 @@ extern "C" void sub_140c31a50(char* a, char* b, char* c);
 extern "C" void Agent3Track_warpTime();  // 140c31a70
 
 extern "C" void sub_140c318d0(Struct_140c318d0_a1* funcTable /* src: GUESS (high) */) {
-    funcTable->unk00 = (void*)&hkConvexListAgent3_create;
-    funcTable->unk58 = (void*)&hkConvexListAgent3_process;
+    funcTable->createFunc = (void*)&hkConvexListAgent3_create;
+    funcTable->processFunc = (void*)&hkConvexListAgent3_process;
     funcTable->unk50 = (void*)&sub_140c31790;
-    funcTable->unk10 = (void*)&hkPredGskAgent3_cleanup_Thunk;
+    funcTable->cleanupFunc = (void*)&hkPredGskAgent3_cleanup_Thunk;
     funcTable->unk18 = (void*)&sub_140c317d0;
     funcTable->unk20 = (void*)&sub_140c317f0;
     funcTable->unk28 = (void*)&sub_140c31810;
-    funcTable->unk30 = (void*)&hkConvexListAgent3_updateFilter;
-    funcTable->unk38 = (void*)&hkConvexListAgent3_calcStatistics;
+    funcTable->updateFilterFunc = (void*)&hkConvexListAgent3_updateFilter;
+    funcTable->calcStatisticsFunc = (void*)&hkConvexListAgent3_calcStatistics;
     funcTable->unk40 = (void*)&sub_140c31a50;
-    funcTable->unk48 = (void*)&Agent3Track_warpTime;
+    funcTable->warpTimeFunc = (void*)&Agent3Track_warpTime;
     funcTable->unk08 = (void*)&sub_140c31830;
     funcTable->unk70 = 1;
 }

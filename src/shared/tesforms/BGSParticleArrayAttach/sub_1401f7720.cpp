@@ -15,7 +15,7 @@ namespace {
 // Struct_1401f7720_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f7720_entry {
     unsigned char _pad_0[0x8];
-    Struct_1401f7720_entry* unk08;  // 08
+    Struct_1401f7720_entry* parentRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7720_entry) == 0x10, "Struct_1401f7720_entry layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1401f7720_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f7720_entry2 {
     unsigned char _pad_0[0x8];
-    Struct_1401f7720_entry2* unk08;  // 08
+    Struct_1401f7720_entry2* parentRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7720_entry2) == 0x10, "Struct_1401f7720_entry2 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 struct Struct_1401f7720_root {
     void* unk00;  // 00
     unsigned char _pad_8[0x160];
-    void* unk168;  // 168
+    void* emitterList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7720_root) == 0x170, "Struct_1401f7720_root layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1401f7720_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f7720_info {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -64,7 +64,7 @@ namespace {
 struct Struct_1401f7720_node {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* emitter;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7720_node) == 0x18, "Struct_1401f7720_node layout");
 }
@@ -77,19 +77,19 @@ extern "C" unsigned long long sub_1401f7720(Struct_1401f7720_root* apAVObject /*
     if (apAVObject == 0) return 0;
     bool found = false;  // src: GUESS (medium) set when the marker is found in the list
     Struct_1401f7720_node* node = 0;  // src: GUESS (medium) list node after the marker match
-    for (Struct_1401f7720_entry* entry = (Struct_1401f7720_entry*)((fn_t)(((void**)apAVObject->unk00))[2])(apAVObject); entry != 0; entry = entry->unk08) {  // src: GUESS (medium) list cursor
+    for (Struct_1401f7720_entry* entry = (Struct_1401f7720_entry*)((fn_t)(((void**)apAVObject->unk00))[2])(apAVObject); entry != 0; entry = entry->parentRtti) {  // src: GUESS (medium) list cursor
         if ((char*)entry == NiParticleSystem_ms_RTTI) {
-            node = (Struct_1401f7720_node*)apAVObject->unk168;
+            node = (Struct_1401f7720_node*)apAVObject->emitterList;
             found = true;
             break;
         }
     }
     if (found) {
         while (node != 0) {
-            Struct_1401f7720_target* target = (Struct_1401f7720_target*)node->unk10;  // src: GUESS (low) object held by the node
+            Struct_1401f7720_target* target = (Struct_1401f7720_target*)node->emitter;  // src: GUESS (low) object held by the node
             node = (Struct_1401f7720_node*)node->next;
             if (target != 0) {
-                for (Struct_1401f7720_entry2* entry2 = (Struct_1401f7720_entry2*)((fn_t)(((void**)target->unk00))[2])(target); entry2 != 0; entry2 = entry2->unk08) {  // src: GUESS (medium) list cursor over target
+                for (Struct_1401f7720_entry2* entry2 = (Struct_1401f7720_entry2*)((fn_t)(((void**)target->unk00))[2])(target); entry2 != 0; entry2 = entry2->parentRtti) {  // src: GUESS (medium) list cursor over target
                     if ((char*)entry2 == BSPSysArrayEmitter_ms_RTTI) {
                         ((fn2_t)(*(void***)visitor->unk00)[1])(visitor->unk00, target);
                         break;
@@ -108,7 +108,7 @@ extern "C" unsigned long long sub_1401f7720(Struct_1401f7720_root* apAVObject /*
         if (childCount != 0) {
             do {
                 if ((int)stop == 1) return stop;
-                Opaque_1401f7720_child* child = (Opaque_1401f7720_child*)*(void***)((char*)info->unk118 + offset);  // src: GUESS (medium)
+                Opaque_1401f7720_child* child = (Opaque_1401f7720_child*)*(void***)((char*)info->children + offset);  // src: GUESS (medium)
                 result = sub_1401f7720((Struct_1401f7720_root*)child, visitor);
                 unsigned int nextIndex = index + 1;  // src: GUESS (low)
                 stop = result & 0xffffffffu;

@@ -8,9 +8,9 @@ namespace {
 struct Struct_141391260_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    void* callback;                        // 28  src: GUESS (medium)
+    unsigned char callbackDeleter[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* observable;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141391260_self) == 0x48, "Struct_141391260_self layout");
 }
@@ -25,15 +25,15 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void* sub_141391260(Struct_141391260_self* self) {
     try {
         self->unk00 = bnet_FailedOperation_vftable;
-        self->unk40 = bnet_FailedOperation_vftable_for_Observable;
-        bnet_Subscription_Detach((char*)&self->unk40);
-        self->unk40 = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&self->unk40);
+        self->observable = bnet_FailedOperation_vftable_for_Observable;
+        bnet_Subscription_Detach((char*)&self->observable);
+        self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+        bnet_Subscription_Detach((char*)&self->observable);
         self->unk00 = bnet_BaseCallbackJob_Job_vftable;
-        void (*v)(void*) = *(void (**)(void*))(&self->unk30);
+        void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (v)
-            v(self->unk28);
-        self->unk28 = 0;
+            v(self->callback);
+        self->callback = 0;
         self->unk00 = bnet_Job_vftable;
         return bnet_Job_vftable;
     } catch (...) {

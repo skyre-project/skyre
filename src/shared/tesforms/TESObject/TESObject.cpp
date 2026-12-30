@@ -49,7 +49,7 @@ namespace {
 // Struct_140276430_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140276430_node {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x30];
     void* noteNode;  // 128  src: GUESS (low)
 };
@@ -60,7 +60,7 @@ namespace {
 // Struct_140276430_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140276430_handle {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140276430_handle) == 0x30, "Struct_140276430_handle layout");
 }
@@ -69,8 +69,8 @@ namespace {
 // Struct_140276430_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140276430_block {
     unsigned char _pad_0[0x34];
-    int unk34;                          // 34
-    int unk38;                          // 38
+    int hasDestroyedStage;                          // 34  src: GUESS (low)
+    int needsShaderFlag;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140276430_block) == 0x40, "Struct_140276430_block layout");
@@ -336,9 +336,9 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
         if (holder)
             node = (Struct_140276430_node*)holder->Construct_1414e5a20();
         if (bShowMarkers_Display)
-            node->unkF4 &= ~1u;
+            node->flags &= ~1u;
         else
-            node->unkF4 |= 1u;
+            node->flags |= 1u;
     } else {
         unsigned modelFlags = TES_GetLODMult(this);  // src: GUESS (medium) (passed as load params[0])
         bool hasDestruction = false;  // src: GUESS (high) (form has destruction data)
@@ -352,11 +352,11 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
             hasDestruction = destructionData != 0;
             Struct_140276430_block* block = (Struct_140276430_block*)(destructionData ? &static_cast<BSMaterialObject&>(*destructionData) : 0);  // src: GUESS (medium) (destruction block)
             if (block)
-                needsNodeNote = block->unk38 != 0;
+                needsNodeNote = block->needsShaderFlag != 0;
             refScale = ((TESObjectSTAT*)owner)->data.materialThresholdAngle;
             destructionBlock = block;
             if (destructionData && block)
-                hasDestroyedStage = block->unk34 != 0;
+                hasDestroyedStage = block->hasDestroyedStage != 0;
         }
 
         enum { GO_53,
@@ -373,7 +373,7 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
                     unsigned long long len = cstrlen(path);  // src: GUESS (low) (path length)
                     strcpy_s(path + len, 0x104 - len, hasDestroyedStage ? ".Ds" : ".Dm");
                     if (BSModelDB_GetCached(path, (void**)&handle))
-                        node = (Struct_140276430_node*)handle->unk28;
+                        node = (Struct_140276430_node*)handle->modelNode;
                     next = GO_53;
                 }
             } else {
@@ -381,7 +381,7 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
                 TESObject_GetScaledModelFileName(this, ref, scaledPath);
                 if (!hasDestruction) {
                     if (BSModelDB_GetCached(scaledPath, (void**)&handle)) {
-                        node = (Struct_140276430_node*)handle->unk28;
+                        node = (Struct_140276430_node*)handle->modelNode;
                         ++iNumScaledModelsCloned;
                         next = GO_56;
                     }
@@ -396,7 +396,7 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
                     strcpy_s(destPath + len, 0x104 - len, hasDestroyedStage ? "Ds" : "Dm");
                     if (BSModelDB_GetCached(destPath, (void**)&handle)) {
                         ++iNumScaledModelsCloned;
-                        node = (Struct_140276430_node*)handle->unk28;
+                        node = (Struct_140276430_node*)handle->modelNode;
                     }
                     next = GO_53;
                 }
@@ -426,7 +426,7 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
             loadParams[3] = 0;
             int loadResult = BSModelDB_Demand_c8fe0(modelPath, (void**)&handle, loadParams);  // src: GUESS (medium) (load status)
             if (loadResult == 0 && handle)
-                node = (Struct_140276430_node*)handle->unk28;
+                node = (Struct_140276430_node*)handle->modelNode;
         }
         if (needsNodeNote && hasDestroyedStage && node && ((BSFadeNode*)node)->AsGeometry()) {  // src: GUESS (confidence: medium) (read off the code: vcall BSFadeNode)
             BSShaderProperty* noteNode = (BSShaderProperty*)node->noteNode;  // src: GUESS (medium) (node to note)

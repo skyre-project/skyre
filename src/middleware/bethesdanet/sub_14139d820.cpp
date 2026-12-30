@@ -10,7 +10,7 @@ namespace {
 // Struct_14139d820_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14139d820_v9_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char resultDeleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139d820_v9_2) == 0x90, "Struct_14139d820_v9_2 layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_14139d820_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d820_v9 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* result;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char hasResult;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14139d820_v9) == 0x4D0, "Struct_14139d820_v9 layout");
@@ -154,16 +154,16 @@ extern "C" void** sub_14139d820(void** object /* src: GUESS (low) */, void** out
                 Struct_14139d820_v9_pre* v9_pre = (Struct_14139d820_v9_pre*)object[0x4605];
                 v9_pre->statusResult = statusResult;
                 Struct_14139d820_v9* balanceOwner = (Struct_14139d820_v9*)object[0x4605];
-                void* (*old_del)(void**) = *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->unk88;
-                *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->unk88 = &Delete_9cf20;
+                void* (*old_del)(void**) = *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->resultDeleter;
+                *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->resultDeleter = &Delete_9cf20;
                 guard.deleter = old_del;
-                void* old_ptr = balanceOwner->unk80;
-                balanceOwner->unk80 = ptr;
+                void* old_ptr = balanceOwner->result;
+                balanceOwner->result = ptr;
                 guard.ptr = old_ptr;
                 if (old_del) {
                     old_del((void**)old_ptr);
                 }
-                balanceOwner->unk4C8 = 1;
+                balanceOwner->hasResult = 1;
                 void* operation = object[0x4605];
                 object[0x4605] = nullptr;
                 out[0] = operation;

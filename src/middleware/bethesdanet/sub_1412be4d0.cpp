@@ -8,7 +8,7 @@ namespace {
 // Struct_1412be4d0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be4d0_c {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412be4d0_c) == 0x10, "Struct_1412be4d0_c layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412be4d0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be4d0_ctrl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412be4d0_ctrl) == 0x10, "Struct_1412be4d0_ctrl layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1412be4d0_ctrl) == 0x10, "Struct_1412be4d0_ctrl layo
 namespace {
 // Struct_1412be4d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412be4d0_data_el {
-    char* unk00;  // 00
+    char* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1412be4d0_data_el) == 0x10, "Struct_1412be4d0_data_el layout");
@@ -38,11 +38,11 @@ namespace {
 // Struct_1412be4d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be4d0_a1 {
     Struct_1412be4d0_v0* service;         // 00  src: GUESS (low)
-    char* unk08;                        // 08
+    char* providers;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int providerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* categories;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412be4d0_a1) == 0x28, "Struct_1412be4d0_a1 layout");
 }
@@ -51,8 +51,8 @@ namespace {
 // Struct_1412be4d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be4d0_obj {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;           // 58
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned long long lastRequestId;           // 58  src: GUESS (medium)
+    unsigned char requestIds[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412be4d0_obj) == 0x68, "Struct_1412be4d0_obj layout");
 }
@@ -60,10 +60,10 @@ static_assert(sizeof(Struct_1412be4d0_obj) == 0x68, "Struct_1412be4d0_obj layout
 namespace {
 // Struct_1412be4d0_subArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be4d0_subArr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* items;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412be4d0_subArr) == 0x18, "Struct_1412be4d0_subArr layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_1412be4d0_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be4d0_v0 {
     unsigned char _pad_0[0xA];
-    char unk0A;  // 0A
+    char isEnabled;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412be4d0_v0) == 0xB, "Struct_1412be4d0_v0 layout");
 }
@@ -130,7 +130,7 @@ struct TempArray {
 extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low) */, char* query /* src: GUESS (low) */, unsigned int a3, StdFuncArg* callback /* src: GUESS (low) */) {
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
     Struct_1412be4d0_v0* service = owner->service;
-    if (service && service->unk0A) {
+    if (service && service->isEnabled) {
         StdFuncArg fnCopy;
         fnCopy.impl = nullptr;
         void* srcImpl = callback->impl;
@@ -146,22 +146,22 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
         Struct_1412be4d0_obj* obj = sp.ptr;
         char* curA2 = query;
 
-        while (idx < owner->unk18) {
+        while (idx < owner->providerCount) {
             TempArray arr;
             BSTArrayHeapAllocator_ctor((char*)&arr);
             BSTArrayBase_ctor((char*)&arr.size);
 
-            char* provider = ((char**)(owner->unk08))[idx];
-            sub_1412cc510(owner->unk20, curA2, (char*)&arr);
+            char* provider = ((char**)(owner->providers))[idx];
+            sub_1412cc510(owner->categories, curA2, (char*)&arr);
 
             unsigned int count = arr.size;
             if (count) {
                 unsigned int j = 0;
-                Struct_1412be4d0_subArr* subArr = (Struct_1412be4d0_subArr*)&obj->unk60;
-                uint64_t* lastSlot = &obj->unk58;
+                Struct_1412be4d0_subArr* subArr = (Struct_1412be4d0_subArr*)&obj->requestIds;
+                uint64_t* lastSlot = &obj->lastRequestId;
                 do {
                     if (ctrl) {
-                        _InterlockedIncrement((volatile long*)&ctrl->unk08);
+                        _InterlockedIncrement((volatile long*)&ctrl->refCount);
                         ctrl = (Struct_1412be4d0_ctrl*)sp.ctrl;
                         obj = sp.ptr;
                     }
@@ -172,7 +172,7 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
                     cb[2] = ctrl;
                     cb[7] = &cb[0];
 
-                    const char* str = ((Struct_1412be4d0_data_el*)arr.data)[(size_t)j].unk00;
+                    const char* str = ((Struct_1412be4d0_data_el*)arr.data)[(size_t)j].chars;
                     if (!str) {
                         str = str_Empty_19;
                     }
@@ -183,10 +183,10 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
                     IAllocatorFunctor functor;
                     functor.vtbl = vtbl_1417e16e8;
                     functor.data = subArr;
-                    unsigned int slot = BSTArrayBase_AddUninitialized((unsigned int*)&subArr->unk10, &functor, subArr->unk08, 8u);
+                    unsigned int slot = BSTArrayBase_AddUninitialized((unsigned int*)&subArr->count, &functor, subArr->capacity, 8u);
                     functor.vtbl = vtbl_1417e1408;
                     if (slot != 0xFFFFFFFFu) {
-                        ((uint64_t*)(subArr->unk00))[slot] = h;
+                        ((uint64_t*)(subArr->items))[slot] = h;
                     }
                     *lastSlot = h;
                     ++j;
@@ -214,12 +214,12 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
             curA2 = query;
         }
 
-        result = obj->unk58;
+        result = obj->lastRequestId;
         if (ctrl) {
-            if (_InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1) {
                 Struct_1412be4d0_c* c = (Struct_1412be4d0_c*)sp.ctrl;
                 (*(void (**)(char*))(*(char**)c + 0x0))((char*)c);
-                if (_InterlockedExchangeAdd((volatile long*)&c->unk0C, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&c->weakCount, -1) == 1) {
                     (*(void (**)(char*))(*(char**)sp.ctrl + 0x8))(sp.ctrl);
                 }
             }

@@ -10,7 +10,7 @@ namespace {
 // Struct_14142f070_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142f070_a4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char messageText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14142f070_a4) == 0x18, "Struct_14142f070_a4 layout");
 }
@@ -22,15 +22,15 @@ namespace {
 // Struct_14142f070_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142f070_a2 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x70];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x70];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk140[0x120];        // 140  src: SHAPE (embedded object: address only)
-    unsigned int unk260;                // 260
-    char unk264;                        // 264
+    unsigned char accountId[0x70];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondaryId[0x70];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char email[0x120];        // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int country;                // 260  src: GUESS (medium)
+    char hasCountry;                        // 264  src: GUESS (medium)
     unsigned char _pad_265[0x3];
-    unsigned int unk268;  // 268
+    unsigned int ageGroup;  // 268  src: GUESS (medium)
     unsigned char _pad_26C[0x4];
-    unsigned char unk270[0x8];  // 270  src: SHAPE (embedded object: address only)
+    unsigned char consentSiteLink[0x8];  // 270  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14142f070_a2) == 0x278, "Struct_14142f070_a2 layout");
 }
@@ -102,7 +102,7 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
     s.p3 = (long long)errorBuf;
     *out = 0;
 
-    if (!ReadJsonString_066f0((const char**)&s.p0, "account.external_account_id", &accountRecord->unk60, false, false)) {
+    if (!ReadJsonString_066f0((const char**)&s.p0, "account.external_account_id", &accountRecord->accountId, false, false)) {
         s.p0 = nullptr;
         return;
     }
@@ -116,13 +116,13 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
     source.a = 0;
     source.b = 0;
     if (!bnet_JsonNode_ReadStringView(object, "account.external_email", &source.a)) {
-        UnescapeJsonText_2d110((char**)&source, &accountRecord->unk140, 0, 0);
+        UnescapeJsonText_2d110((char**)&source, &accountRecord->email, 0, 0);
     }
 
     source.a = 0;
     source.b = 0;
     if (!bnet_JsonNode_ReadStringView(object, "account.external_secondary_id", &source.a)) {
-        UnescapeJsonText_06b80((const char* const*)&source, &accountRecord->unkD0, 0, 0);
+        UnescapeJsonText_06b80((const char* const*)&source, &accountRecord->secondaryId, 0, 0);
     }
 
     s.p0 = nullptr;
@@ -136,19 +136,19 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
         UnescapeJsonText_f07a0(&source, (long long*)&s.p0, 0, 0);
         unsigned int c = bnet_ParseCountry(s.c_str());
         if (c) {
-            bool z = accountRecord->unk264 == 0;
-            accountRecord->unk260 = c;
+            bool z = accountRecord->hasCountry == 0;
+            accountRecord->country = c;
             if (z)
-                accountRecord->unk264 = 1;
+                accountRecord->hasCountry = 1;
         } else {
             *out = 0x1000000010002ULL;
             FixedText512_Format((char*)errorBuf, "ConvertExternalAccountInfoResult: \"%s\" not a valid country", s.c_str());
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (char*)&errorBuf->unk10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (char*)&errorBuf->messageText);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (char*)&errorBuf->unk10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (char*)&errorBuf->messageText);
                 }
             }
         }
@@ -158,7 +158,7 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
         g_bnet_ModDetails_dtor_ptr(s.p0);
     }
 
-    accountRecord->unk268 = 0;
+    accountRecord->ageGroup = 0;
     s.p0 = nullptr;
     s.p2 = nullptr;
     s.p3 = 0;
@@ -168,7 +168,7 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
     source.b = 0;
     if (!bnet_JsonNode_ReadStringView(object, "account.external_age_group", &source.a)) {
         UnescapeJsonText_eff90((char**)&source, (unsigned long long*)&s.p0, nullptr, nullptr);
-        accountRecord->unk268 = bnet_ParseAgeGroup(s.c_str());
+        accountRecord->ageGroup = bnet_ParseAgeGroup(s.c_str());
     }
 
     if (s.p0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -176,12 +176,12 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
     }
     s.p0 = nullptr;
 
-    if (accountRecord->unk268 == 3) {
+    if (accountRecord->ageGroup == 3) {
         if (!FindJsonMemberDefault((char*)object, "_links", (char*)&source)) {
             s.p0 = nullptr;
             s.p1 = 0;
             if (!bnet_JsonNode_ReadStringView((void*)source.a, "vpc_site.href", (unsigned long long*)&s.p0)) {
-                UnescapeJsonText_2d670(&s.p0, (long long)&accountRecord->unk270, 0, 0);
+                UnescapeJsonText_2d670(&s.p0, (long long)&accountRecord->consentSiteLink, 0, 0);
             }
             s.p0 = nullptr;
         }

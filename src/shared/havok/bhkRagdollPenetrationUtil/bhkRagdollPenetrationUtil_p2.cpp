@@ -119,7 +119,7 @@ namespace {
 // Struct_141060470_byteOff: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141060470_byteOff {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 }
 
@@ -127,7 +127,7 @@ namespace {
 // Struct_141060470_elemOff: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141060470_elemOff {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
 };
 }
 
@@ -135,7 +135,7 @@ namespace {
 // Struct_141060470_unk110: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141060470_unk110 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
 };
 }
 
@@ -446,7 +446,7 @@ namespace {
 // Struct_141060470_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060470_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141060470_entry) == 0x20, "Struct_141060470_entry layout");
 }
@@ -455,8 +455,8 @@ namespace {
 // Struct_141060470_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060470_group {
     unsigned char _pad_0[0x100];
-    void* unk100;                       // 100
-    unsigned short unk108;              // 108
+    void* masterConstraints;                       // 100  src: GUESS (low)
+    unsigned short masterCount;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x6];
 };
 static_assert(sizeof(Struct_141060470_group) == 0x110, "Struct_141060470_group layout");
@@ -466,8 +466,8 @@ namespace {
 // Struct_141060470_group2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060470_group2 {
     unsigned char _pad_0[0x110];
-    void* unk110;                       // 110
-    int unk118;                         // 118
+    void* slaveConstraints;                       // 110  src: GUESS (low)
+    int slaveCount;                         // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
 };
 static_assert(sizeof(Struct_141060470_group2) == 0x120, "Struct_141060470_group2 layout");
@@ -742,7 +742,7 @@ namespace {
 // Struct_141060470_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141060470_entries {
     void* entryArr;                        // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int entityCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141060470_entries) == 0x10, "Struct_141060470_entries layout");
@@ -1390,12 +1390,12 @@ void bhkRagdollPenetrationUtil::FindLeaves(void* entries__p, clib::BSScrapArray<
     SKD_FN(141060470);
     Struct_141060470_entries* entries /* src: GUESS (medium) */ = (Struct_141060470_entries*)entries__p;
     int entryIndex = 0;  // src: GUESS (medium)
-    if (entries->unk08 > 0) {
+    if (entries->entityCount > 0) {
         long long byteOff = 0;  // src: GUESS (medium)
         do {
             bool allPass = true;  // src: GUESS (medium)
             char* entryArr = (char*)entries->entryArr;  // src: GUESS (medium)
-            Struct_141060470_refr* refr = (Struct_141060470_refr*)((Struct_141060470_byteOff*)(*(char**)(entryArr + byteOff)))->unk10;  // src: GUESS (medium)
+            Struct_141060470_refr* refr = (Struct_141060470_refr*)((Struct_141060470_byteOff*)(*(char**)(entryArr + byteOff)))->world;  // src: GUESS (medium)
             LoopScope guard(((char*)refr));  // src: GUESS (low)
             if (refr) {
                 Opaque_141060470_cell* cell = (Opaque_141060470_cell*)refr->cell;  // src: GUESS (medium)
@@ -1406,38 +1406,38 @@ void bhkRagdollPenetrationUtil::FindLeaves(void* entries__p, clib::BSScrapArray<
             }
             Struct_141060470_group* group = (Struct_141060470_group*)*(char**)(entryArr + byteOff);  // src: GUESS (medium)
             int elemIndex = 0;  // src: GUESS (medium)
-            if (group->unk108) {
+            if (group->masterCount) {
                 long long elemOff = 0;  // src: GUESS (medium)
                 do {
                     if (!allPass)
                         break;
                     bool probe;  // src: GUESS (low)
-                    hkpConstraintData* form = *(hkpConstraintData**)&((Struct_141060470_elemOff*)(*(char**)((char*)group->unk100 + elemOff)))->unk18;  // src: GUESS (medium)
-                    allPass = (unsigned)form->getType() == 0xB || !*(unsigned char*)hkpConstraintInstance_isEnabled(*(char**)(elemOff + (char*)group->unk100),
+                    hkpConstraintData* form = *(hkpConstraintData**)&((Struct_141060470_elemOff*)(*(char**)((char*)group->masterConstraints + elemOff)))->constraintData;  // src: GUESS (medium)
+                    allPass = (unsigned)form->getType() == 0xB || !*(unsigned char*)hkpConstraintInstance_isEnabled(*(char**)(elemOff + (char*)group->masterConstraints),
                                                                                                                     (unsigned char*)&probe);
                     ++elemIndex;
                     elemOff += 0x40;
-                } while (elemIndex < group->unk108);
+                } while (elemIndex < group->masterCount);
             }
             bool anyMatch = false;  // src: GUESS (medium)
             Struct_141060470_group2* group2 = (Struct_141060470_group2*)*(char**)(byteOff + (char*)entries->entryArr);  // src: GUESS (medium)
             int matchIndex = 0;  // src: GUESS (medium)
-            if (group2->unk118 > 0) {
+            if (group2->slaveCount > 0) {
                 long long matchOff = 0;  // src: GUESS (medium)
                 do {
                     if (anyMatch)
                         break;
                     bool probe2;  // src: GUESS (low)
-                    hkpConstraintData* form2 = *(hkpConstraintData**)&((Struct_141060470_unk110*)(*(char**)(matchOff + (char*)group2->unk110)))->unk18;  // src: GUESS (medium)
-                    anyMatch = (unsigned)form2->getType() != 0xB && *(unsigned char*)hkpConstraintInstance_isEnabled(*(char**)(matchOff + (char*)group2->unk110),
+                    hkpConstraintData* form2 = *(hkpConstraintData**)&((Struct_141060470_unk110*)(*(char**)(matchOff + (char*)group2->slaveConstraints)))->constraintData;  // src: GUESS (medium)
+                    anyMatch = (unsigned)form2->getType() != 0xB && *(unsigned char*)hkpConstraintInstance_isEnabled(*(char**)(matchOff + (char*)group2->slaveConstraints),
                                                                                                                      (unsigned char*)&probe2);
                     ++matchIndex;
                     matchOff += 8;
-                } while (matchIndex < group2->unk118);
+                } while (matchIndex < group2->slaveCount);
             }
             if (!allPass && !anyMatch) {
                 Struct_141060470_entry* entry = (Struct_141060470_entry*)*(char**)(byteOff + (char*)entries->entryArr);  // src: GUESS (medium)
-                char* payload = entry ? (char*)entry->unk18 : 0;  // src: GUESS (medium)
+                char* payload = entry ? (char*)entry->userData : 0;  // src: GUESS (medium)
                 ScrapFunctor f;  // src: GUESS (medium)
                 f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 f.scrap = scrap;
@@ -1449,7 +1449,7 @@ void bhkRagdollPenetrationUtil::FindLeaves(void* entries__p, clib::BSScrapArray<
             }
             ++entryIndex;
             byteOff += 8;
-        } while (entryIndex < entries->unk08);
+        } while (entryIndex < entries->entityCount);
     }
 }
 

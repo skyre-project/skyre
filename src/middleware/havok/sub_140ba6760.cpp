@@ -10,11 +10,11 @@ namespace {
 // field names: those of hkpSerializedTrack1nInfo at the same offsets
 struct Struct_140ba6760_a1 {
     void* sectors;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int sectorCount;                          // 08  src: GUESS (medium)
+    int sectorCapacity;                          // 0C  src: GUESS (medium)
     void* subTracks;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int subTrackCount;                          // 18  src: GUESS (medium)
+    int subTrackCapacity;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba6760_a1) == 0x20, "Struct_140ba6760_a1 layout");
 }
@@ -24,9 +24,9 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* track);
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
 extern "C" void sub_140ba6760(Struct_140ba6760_a1* track /* src: GUESS (medium) */) {
-    if (track->unk0C >= 0) {
+    if (track->sectorCapacity >= 0) {
         int i = 0;
-        if (track->unk08 > 0) {
+        if (track->sectorCount > 0) {
             size_t off = 0;
             do {
                 void* e = *(void**)((char*)track->sectors + off);
@@ -37,12 +37,12 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* track /* src: GUESS (medium) 
                 }
                 ++i;
                 off += 8;
-            } while (i < track->unk08);
+            } while (i < track->sectorCount);
         }
     }
-    if (track->unk1C >= 0) {
+    if (track->subTrackCapacity >= 0) {
         int j = 0;
-        if (track->unk18 > 0) {
+        if (track->subTrackCount > 0) {
             size_t off = 0;
             do {
                 void* e = *(void**)((char*)track->subTracks + off);
@@ -54,21 +54,21 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* track /* src: GUESS (medium) 
                 }
                 ++j;
                 off += 8;
-            } while (j < track->unk18);
+            } while (j < track->subTrackCount);
         }
     }
-    track->unk18 = 0;
-    if (track->unk1C >= 0) {
-        unsigned int sz = ((unsigned int)track->unk1C & 0x3fffffff) << 3;
+    track->subTrackCount = 0;
+    if (track->subTrackCapacity >= 0) {
+        unsigned int sz = ((unsigned int)track->subTrackCapacity & 0x3fffffff) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(track->subTracks, sz);
     }
     track->subTracks = 0;
-    track->unk1C = 0x80000000u;
-    track->unk08 = 0;
-    if (track->unk0C >= 0) {
-        unsigned int sz = ((unsigned int)track->unk0C & 0x3fffffff) << 3;
+    track->subTrackCapacity = 0x80000000u;
+    track->sectorCount = 0;
+    if (track->sectorCapacity >= 0) {
+        unsigned int sz = ((unsigned int)track->sectorCapacity & 0x3fffffff) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(track->sectors, sz);
     }
-    track->unk0C = 0x80000000u;
+    track->sectorCapacity = 0x80000000u;
     track->sectors = 0;
 }

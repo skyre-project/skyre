@@ -14,7 +14,7 @@ namespace {
 // Struct_1414c5c50_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5c50_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c5c50_freeSlot) == 0x18, "Struct_1414c5c50_freeSlot layout");
 }
@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_1414c5c50_freeSlot) == 0x18, "Struct_1414c5c50_freeS
 namespace {
 // Struct_1414c5c50_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5c50_bucket {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayStorage[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* freeSlot;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c5c50_bucket) == 0x20, "Struct_1414c5c50_bucket layout");
@@ -34,7 +34,7 @@ namespace {
 // Struct_1414c5c50_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5c50_candidate {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5c50_candidate) == 0x20, "Struct_1414c5c50_candidate layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1414c5c50_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5c50_homeBucket {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5c50_homeBucket) == 0x20, "Struct_1414c5c50_homeBucket layout");
 }
@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_1414c5c50_homeBucket) == 0x20, "Struct_1414c5c50_hom
 namespace {
 // Struct_1414c5c50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5c50_node {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned char sharedArray[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5c50_node) == 0x20, "Struct_1414c5c50_node layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1414c5c50_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5c50_walker {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5c50_walker) == 0x20, "Struct_1414c5c50_walker layout");
 }
@@ -97,11 +97,11 @@ extern "C" char sub_1414c5c50(Opaque_1414c5c50_table* table /* src: GUESS (low) 
     if (bucket->freeSlot) {
         // walk the chain: if the key already exists, update its value and return
         do {
-            if (node->unk00 == *key) {
-                BSTSmallSharedArray_assign(&node->unk08, value);
+            if (node->key == *key) {
+                BSTSmallSharedArray_assign(&node->sharedArray, value);
                 return 1;
             }
-            node = (Struct_1414c5c50_node*)node->unk18;
+            node = (Struct_1414c5c50_node*)node->next;
         } while ((char*)node != (char*)self->sentinel);
         int freeCount = self->free;  // src: GUESS (medium)
         Struct_1414c5c50_freeSlot* freeSlot = nullptr;  // src: GUESS (medium)
@@ -113,12 +113,12 @@ extern "C" char sub_1414c5c50(Opaque_1414c5c50_table* table /* src: GUESS (low) 
             candidate = (Struct_1414c5c50_candidate*)&((Struct_Holder_cap_el*)buckets)[(mask & (unsigned)(freeIdx - 1))];
             freeIdx = mask & (freeIdx - 1);
             self->good = freeIdx;
-            if (candidate->unk18) candidate = (Struct_1414c5c50_candidate*)freeSlot;
+            if (candidate->next) candidate = (Struct_1414c5c50_candidate*)freeSlot;
             freeSlot = (Struct_1414c5c50_freeSlot*)candidate;
         } while (!candidate);
         self->free = freeCount - 1;
         unsigned rehash[14];  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(rehash, bucket->unk00);
+        BSCRC32_CRC_8Bytes(rehash, bucket->key);
         Struct_1414c5c50_homeBucket* homeBucket = (Struct_1414c5c50_homeBucket*)&((Struct_Holder_cap_el*)buckets)[(rehash[0] & (unsigned)((int)self->capacity - 1))];  // src: GUESS (medium)
         if ((char*)bucket == (char*)homeBucket) {
             BSScript_Variable_CopyFrom(freeSlot, bucket->freeSlot, key, value);
@@ -126,11 +126,11 @@ extern "C" char sub_1414c5c50(Opaque_1414c5c50_table* table /* src: GUESS (low) 
         } else {
             // occupant belongs to another chain: move it to the free slot and relink its predecessor
             Struct_1414c5c50_walker* walker;  // src: GUESS (medium)
-            for (walker = (Struct_1414c5c50_walker*)homeBucket->unk18; (char*)walker != (char*)bucket; walker = (Struct_1414c5c50_walker*)walker->unk18)
+            for (walker = (Struct_1414c5c50_walker*)homeBucket->next; (char*)walker != (char*)bucket; walker = (Struct_1414c5c50_walker*)walker->next)
                 homeBucket = (Struct_1414c5c50_homeBucket*)walker;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            _mm_storeu_si128((__m128i*)&freeSlot->unk10, _mm_loadu_si128((__m128i*)&bucket->unk10));
-            homeBucket->unk18 = (char*)freeSlot;
+            _mm_storeu_si128((__m128i*)&freeSlot->arrayStorage, _mm_loadu_si128((__m128i*)&bucket->arrayStorage));
+            homeBucket->next = (char*)freeSlot;
             BSScript_Variable_CopyFrom(bucket, self->sentinel, key, value);
         }
     } else {

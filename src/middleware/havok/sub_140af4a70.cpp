@@ -63,8 +63,8 @@ namespace {
 // Struct_140af4a70_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af4a70_a3 {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x6];           // 06  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char transitionIndex[0x6];           // 06  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int toStateId;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4a70_a3) == 0x10, "Struct_140af4a70_a3 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140af4a70_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af4a70_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* wildcardTransitions;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4a70_unk00) == 0x60, "Struct_140af4a70_unk00 layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140af4a70_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af4a70_n {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short priority;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4a70_n) == 0x42, "Struct_140af4a70_n layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140af4a70_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4a70_v11 {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short priority;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4a70_v11) == 0x42, "Struct_140af4a70_v11 layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140af4a70_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4a70_v16 {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short priority;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4a70_v16) == 0x42, "Struct_140af4a70_v16 layout");
 }
@@ -147,28 +147,28 @@ inline char* node(char* a1, char* v10, const short* e) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140af4a70(hkbStateMachine* self, Struct_140c40020* context, Struct_140af4a70_a3* object /* src: GUESS (low) */) {
     Arr array = {nullptr, 0, (int)0x80000000};
-    hkbStateMachine_collectTransitionsInList(self, nullptr, self->sCurrentStateIndexAndEntered >> 1, -1, object->unk0C, 1, 0, 0, context, &array);
+    hkbStateMachine_collectTransitionsInList(self, nullptr, self->sCurrentStateIndexAndEntered >> 1, -1, object->toStateId, 1, 0, 0, context, &array);
     Arr wildcardArr = {nullptr, 0, (int)0x80000000};
-    hkbStateMachine_collectTransitionsInList(self, nullptr, -1, -1, object->unk0C, 1, 0, 1, context, &wildcardArr);
-    char* wildcardTransitions = ((Struct_140af4a70_unk00*)context->unk00)->unk58;
+    hkbStateMachine_collectTransitionsInList(self, nullptr, -1, -1, object->toStateId, 1, 0, 1, context, &wildcardArr);
+    char* wildcardTransitions = ((Struct_140af4a70_unk00*)context->unk00)->wildcardTransitions;
     Struct_140af4a70_v11* localTransition = nullptr;
     if (array.size)
         localTransition = (Struct_140af4a70_v11*)node((char*)self, wildcardTransitions, (const short*)array.data);
     Struct_140af4a70_v16* wildcardTransition = nullptr;
     if (wildcardArr.size)
         wildcardTransition = (Struct_140af4a70_v16*)node((char*)self, wildcardTransitions, (const short*)wildcardArr.data);
-    if (!wildcardTransition || (localTransition && wildcardTransition->unk40 <= localTransition->unk40)) {
+    if (!wildcardTransition || (localTransition && wildcardTransition->priority <= localTransition->priority)) {
         if (localTransition) {
             Struct_140af4a70_n* n = (Struct_140af4a70_n*)node((char*)self, wildcardTransitions, (short*)object);
-            if (localTransition->unk40 > n->unk40) {
-                *(int*)object->unk06 = *(int*)array.data;
+            if (localTransition->priority > n->priority) {
+                *(int*)object->transitionIndex = *(int*)array.data;
                 ((short*)object)[5] = array.data->unk04;
             }
         }
     } else {
         Struct_140af4a70_n* n = (Struct_140af4a70_n*)node((char*)self, wildcardTransitions, (short*)object);
-        if (wildcardTransition->unk40 > n->unk40) {
-            *(int*)object->unk06 = *(int*)wildcardArr.data;
+        if (wildcardTransition->priority > n->priority) {
+            *(int*)object->transitionIndex = *(int*)wildcardArr.data;
             ((short*)object)[5] = wildcardArr.data->unk04;
         }
     }

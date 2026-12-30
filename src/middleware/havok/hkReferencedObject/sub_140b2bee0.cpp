@@ -16,16 +16,16 @@ namespace {
 // Struct_140b2bee0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b2bee0_base {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* node;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    char* unk60;  // 60
+    char* nodeExtra;  // 60  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140b2bee0_unk30_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2bee0_unk30_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2bee0_unk30_el) == 0x8, "Struct_140b2bee0_unk30_el layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140b2bee0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2bee0_a4 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* rootGenerator;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2bee0_a4) == 0x88, "Struct_140b2bee0_a4 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140b2bee0_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2bee0_extra {
     unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
+    char* eventIdMap;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2bee0_extra) == 0xC0, "Struct_140b2bee0_extra layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140b2bee0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2bee0_inner {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int animationType;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2bee0_inner) == 0x14, "Struct_140b2bee0_inner layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140b2bee0_loaded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2bee0_loaded {
     unsigned char _pad_0[0x18];
-    Struct_140b2bee0_inner* unk18;  // 18
+    Struct_140b2bee0_inner* animation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2bee0_loaded) == 0x20, "Struct_140b2bee0_loaded layout");
 }
@@ -151,13 +151,13 @@ extern "C" void sub_140b2bee0(
         if (count > 0) {
             int64_t altCount = animTable->unk48;
             do {
-                uintptr_t rawName = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk30)[i].unk00 & ~(uintptr_t)1;
+                uintptr_t rawName = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk30)[i].name & ~(uintptr_t)1;
                 char* normName = BSConvertStringData((char*)rawName);
                 hkCachedHashMap_insert_b5b10(&map2, normName, (void*)(intptr_t)idx);
 
                 uintptr_t val = 0;
-                if (i >= altCount || (val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk40)[i].unk00 & ~(uintptr_t)1) == 0) {
-                    val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk30)[i].unk00 & ~(uintptr_t)1;
+                if (i >= altCount || (val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk40)[i].name & ~(uintptr_t)1) == 0) {
+                    val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk30)[i].name & ~(uintptr_t)1;
                 }
                 hkCachedHashMap_insert_b5b10(&map1, normName, (void*)val);
                 ++idx;
@@ -169,7 +169,7 @@ extern "C" void sub_140b2bee0(
     arr.data = nullptr;
     arr.size = 0;
     arr.capAndFlags = 0x80000000u;
-    hkbUtils_collectNodesLeafFirst(graph->unk80, graph, 2, &arr, 0);
+    hkbUtils_collectNodesLeafFirst(graph->rootGenerator, graph, 2, &arr, 0);
 
     int itemIdx = 0;
     int64_t byteOff = 0;
@@ -177,9 +177,9 @@ extern "C" void sub_140b2bee0(
         do {
             char* base = arr.data;
             void* mgr = (*(void*(__fastcall**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-            char* info = (*(char*(__fastcall**)(void*, void*))(*(char**)mgr + 0x20))(mgr, ((Struct_140b2bee0_base*)((char*)base + byteOff))->unk50);
+            char* info = (*(char*(__fastcall**)(void*, void*))(*(char**)mgr + 0x20))(mgr, ((Struct_140b2bee0_base*)((char*)base + byteOff))->node);
             if (*hkClass_isSuperClass(hkbClipGeneratorClass, (char*)&tagByte, info) != 0) {
-                hkbClipGenerator* item = (hkbClipGenerator*)*(char**)&((Struct_140b2bee0_base*)((char*)base + byteOff))->unk50;
+                hkbClipGenerator* item = (hkbClipGenerator*)*(char**)&((Struct_140b2bee0_base*)((char*)base + byteOff))->node;
                 uintptr_t pathPtr = (uintptr_t)item->animationName._data & ~(uintptr_t)1;
                 if (pathPtr != 0 && item->animationControl == nullptr) {
                     char* slash = crt_strrchr_a5c00((const char*)pathPtr, '\\');
@@ -200,8 +200,8 @@ extern "C" void sub_140b2bee0(
                             g_hkClass);
                         if (loaded) {
                             hkReferencedObject_RemoveReference((RefObj*)loaded);
-                            Struct_140b2bee0_inner* inner = loaded->unk18;
-                            if (inner && inner->unk10 == 6) {
+                            Struct_140b2bee0_inner* inner = loaded->animation;
+                            if (inner && inner->animationType == 6) {
                                 hkaQuantizedAnimation_SetSkeleton((char*)inner, skeleton);
                             }
                         }
@@ -215,9 +215,9 @@ extern "C" void sub_140b2bee0(
                         hkReferencedObject_RemoveReference((RefObj*)obj);
 
                         if (eventOfText && (item->flags & 0x10) == 0) {
-                            Struct_140b2bee0_extra* extra = (Struct_140b2bee0_extra*)((Struct_140b2bee0_base*)((char*)base + byteOff))->unk60;
+                            Struct_140b2bee0_extra* extra = (Struct_140b2bee0_extra*)((Struct_140b2bee0_base*)((char*)base + byteOff))->nodeExtra;
                             if (extra) {
-                                hkbBehaviorLinkingUtils_addAnnotationTriggers(item, (char*)eventOfText, extra->unkB8);
+                                hkbBehaviorLinkingUtils_addAnnotationTriggers(item, (char*)eventOfText, extra->eventIdMap);
                             } else {
                                 hkbBehaviorLinkingUtils_addAnnotationTriggers(item, (char*)eventOfText, nullptr);
                             }

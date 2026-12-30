@@ -78,7 +78,7 @@ namespace {
 // Struct_1402c06a0_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c06a0_refBase {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c06a0_refBase) == 0x2C, "Struct_1402c06a0_refBase layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1402c06a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c06a0_self {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int lock;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c06a0_self) == 0x124, "Struct_1402c06a0_self layout");
 }
@@ -95,7 +95,7 @@ namespace {
 struct Struct_1402c06a0_handleSlot {
     unsigned int slotFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c06a0_handleSlot) == 0x10, "Struct_1402c06a0_handleSlot layout");
 }
@@ -104,7 +104,7 @@ namespace {
 struct Struct_1402c06a0_heldRef {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int refCount;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1402c06a0_heldRef) == 0x30, "Struct_1402c06a0_heldRef layout");
@@ -117,7 +117,7 @@ namespace {
 // Struct_1402c0820_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c0820_refBase {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c0820_refBase) == 0x2C, "Struct_1402c0820_refBase layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_1402c0820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c0820_self {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int lock;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c0820_self) == 0x124, "Struct_1402c0820_self layout");
 }
@@ -134,7 +134,7 @@ namespace {
 struct Struct_1402c0820_entry {
     unsigned int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c0820_entry) == 0x10, "Struct_1402c0820_entry layout");
 }
@@ -143,7 +143,7 @@ namespace {
 struct Struct_1402c0820_held {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int refCount;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1402c0820_held) == 0x30, "Struct_1402c0820_held layout");
@@ -479,7 +479,7 @@ bool TESObjectCELL::IsCrimeFlagSet() {
 int TESObjectCELL::RegisterAllWaterRefs() {
     SKD_FN(1402c06a0);
     Struct_1402c06a0_self* self /* src: GUESS (high) */ = (Struct_1402c06a0_self*)this;
-    unsigned* lock = &self->unk120;  // src: GUESS (medium) // lock guarding this+0x120
+    unsigned* lock = &self->lock;  // src: GUESS (medium) // lock guarding this+0x120
     int result = 0;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
     HandleListNode* listNode = sub_1402da3b0(self);  // src: GUESS (medium) // first entry of the handle list
@@ -491,18 +491,18 @@ int TESObjectCELL::RegisterAllWaterRefs() {
                 unsigned handleIndex = nodeKey & 0xfffff;  // src: GUESS (medium)
                 unsigned handleClass = nodeKey & 0x3f00000;  // src: GUESS (medium)
                 Struct_1402c06a0_handleSlot* handleSlot = (Struct_1402c06a0_handleSlot*)(BSPointerHandleManager_5_HandleEntries + (size_t)handleIndex * 16);  // src: GUESS (medium)
-                char* refObj = (char*)handleSlot->unk08;  // src: GUESS (medium)
+                char* refObj = (char*)handleSlot->refObject;  // src: GUESS (medium)
                 Struct_1402c06a0_refBase* refBase = (Struct_1402c06a0_refBase*)(refObj ? refObj - 0x20 : 0);  // src: GUESS (medium)
                 if (refBase) {
-                    _InterlockedIncrement((volatile long*)&refBase->unk28);
+                    _InterlockedIncrement((volatile long*)&refBase->refCount);
                     heldRef = (Struct_1402c06a0_heldRef*)refBase;
                 }
                 unsigned slotFlags = handleSlot->slotFlags;  // src: GUESS (medium)
                 if ((slotFlags & 0x4000000) && (slotFlags & 0x3f00000) == handleClass &&
-                    ((heldRef->unk28) >> 11) == handleIndex) {
+                    ((heldRef->refCount) >> 11) == handleIndex) {
                     TESObjectREFR_AddWaterRefToWaterSystem((TESObjectREFR*)heldRef);
                 } else if (heldRef) {
-                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1);  // src: GUESS (medium)
+                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (medium)
                     if (((prevRefCount - 1) & 0x3ff) == 0) {
                         void** vtblPtr = (void**)heldRef->unk20;  // src: GUESS (medium)
                         ((void (*)(void*))vtblPtr[1])(&heldRef->unk20);
@@ -512,7 +512,7 @@ int TESObjectCELL::RegisterAllWaterRefs() {
             }
             listNode = listNode->next;
             if (heldRef) {
-                long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1);  // src: GUESS (medium)
+                long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (medium)
                 if (((prevRefCount - 1) & 0x3ff) == 0) {
                     void** vtblPtr = (void**)heldRef->unk20;  // src: GUESS (medium)
                     ((void (*)(void*))vtblPtr[1])(&heldRef->unk20);
@@ -543,7 +543,7 @@ int TESObjectCELL::RegisterAllWaterRefs() {
 int TESObjectCELL::UnregisterAllWaterRefs() {
     SKD_FN(1402c0820);
     Struct_1402c0820_self* self /* src: GUESS (high) */ = (Struct_1402c0820_self*)this;
-    unsigned* lock = &self->unk120;  // src: GUESS (medium) lock word at +0x120
+    unsigned* lock = &self->lock;  // src: GUESS (medium) lock word at +0x120
     int result = 0;  // src: GUESS (medium) return value, also holds thread id during unlock
     BSRecursiveLock_Lock(lock, 0);
     HandleListNode* node = sub_1402da3b0(self);  // src: GUESS (medium) first entry of list
@@ -555,18 +555,18 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
                 unsigned index = entryWord & 0xfffff;  // src: GUESS (medium) low 20 bits
                 unsigned classBits = entryWord & 0x3f00000;  // src: GUESS (medium) class field
                 Struct_1402c0820_entry* entry = (Struct_1402c0820_entry*)(BSPointerHandleManager_5_HandleEntries + (size_t)index * 16);  // src: GUESS (medium) 16-byte table entry
-                char* obj = (char*)entry->unk08;  // src: GUESS (low) stored object pointer
+                char* obj = (char*)entry->refObject;  // src: GUESS (low) stored object pointer
                 Struct_1402c0820_refBase* refBase = (Struct_1402c0820_refBase*)(obj ? obj - 0x20 : 0);  // src: GUESS (low) object base before header
                 if (refBase) {
-                    _InterlockedIncrement((volatile long*)&refBase->unk28);
+                    _InterlockedIncrement((volatile long*)&refBase->refCount);
                     held = (Struct_1402c0820_held*)refBase;
                 }
                 unsigned flags = entry->flags;  // src: GUESS (medium) entry flags
                 if ((flags & 0x4000000) && (flags & 0x3f00000) == classBits &&
-                    ((held->unk28) >> 11) == index) {
+                    ((held->refCount) >> 11) == index) {
                     TESObjectREFR_RemoveWaterRefFromWaterSystem(held);
                 } else if (held) {
-                    long prevCount = _InterlockedExchangeAdd((volatile long*)&held->unk28, -1);  // src: GUESS (medium) refcount before decrement
+                    long prevCount = _InterlockedExchangeAdd((volatile long*)&held->refCount, -1);  // src: GUESS (medium) refcount before decrement
                     if (((prevCount - 1) & 0x3ff) == 0) {
                         void** vtbl = (void**)held->unk20;  // src: GUESS (medium) vtable of held object
                         ((void (*)(void*))vtbl[1])(&held->unk20);
@@ -576,7 +576,7 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
             }
             node = node->next;
             if (held) {
-                long prevCount = _InterlockedExchangeAdd((volatile long*)&held->unk28, -1);  // src: GUESS (medium) refcount before decrement
+                long prevCount = _InterlockedExchangeAdd((volatile long*)&held->refCount, -1);  // src: GUESS (medium) refcount before decrement
                 if (((prevCount - 1) & 0x3ff) == 0) {
                     void** vtbl = (void**)held->unk20;  // src: GUESS (medium) vtable of held object
                     ((void (*)(void*))vtbl[1])(&held->unk20);

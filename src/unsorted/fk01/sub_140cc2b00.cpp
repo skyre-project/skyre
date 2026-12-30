@@ -12,7 +12,7 @@ namespace {
 // Struct_140cc2b00_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc2b00_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc2b00_cur) == 0xC, "Struct_140cc2b00_cur layout");
 }
@@ -44,7 +44,7 @@ namespace {
 struct Struct_140cc2b00_sB {
     long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     float radiusB;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -56,9 +56,9 @@ namespace {
 // Struct_140cc2b00_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc2b00_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc2b00_tls) == 0x20, "Struct_140cc2b00_tls layout");
 }
@@ -117,11 +117,11 @@ struct alignas(16) GskWork {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (low) */, __m128** bodies /* src: GUESS (low) */, clib::BSTArray<void>* hitsOut /* src: GUESS (low) */, hkpCdPointCollector* pointSink /* src: GUESS (low) */) {
     Struct_140cc2b00_tls* tls = (Struct_140cc2b00_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc2b00_cur* cur = (Struct_140cc2b00_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
+    Struct_140cc2b00_cur* cur = (Struct_140cc2b00_cur*)tls->current;
+    if ((uint64_t)cur < tls->end) {
         *(const char**)cur = "TtGsk";
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)cur + 0x10;
+        cur->timestamp = __rdtsc();
+        tls->current = (uint64_t)cur + 0x10;
     }
 
     GskCache cache;
@@ -202,7 +202,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
             localPos = pB;
 
             bool emitContact = true;
-            if (sB->unk18 == 3 && (int)hitsOut->capacity != 0) {
+            if (sB->shapeType == 3 && (int)hitsOut->capacity != 0) {
                 if (work.featureChanged != 0) {
                     hkpGsk_exitAndExportCacheImpl(&work.dimA, (char*)&cache);
                     norm0 = worldNorm[0];
@@ -259,12 +259,12 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
 
     Struct_140cc2b00_tls* tlsEnd = (Struct_140cc2b00_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc2b00_tls* tlsPtr = tlsEnd;
-    Struct_140cc2b00_curEnd* curEnd = (Struct_140cc2b00_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
+    Struct_140cc2b00_curEnd* curEnd = (Struct_140cc2b00_curEnd*)tlsEnd->current;
+    if ((uint64_t)curEnd < tlsEnd->end) {
         *(void**)curEnd = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsPtr->unk08 = (uint64_t)curEnd + 0x10;
+        tlsPtr->current = (uint64_t)curEnd + 0x10;
         return (uint64_t*)tsc;
     }
     return (uint64_t*)tlsEnd;

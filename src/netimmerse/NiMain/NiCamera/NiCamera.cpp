@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140224660_RD_stream) == 0x2A0, "Struct_140224660_RD_
 namespace {
 // Struct_140935fb0_src_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140935fb0_src_block_2 {
-    float unk00;  // 00
+    float rowX;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140935fb0_src_block_2) == 0x4, "Struct_140935fb0_src_block_2 layout");
 }
@@ -42,11 +42,11 @@ namespace {
 // Struct_140935fb0_src_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140935fb0_src_block {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rowY;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float rowZ;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float rowW;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140935fb0_src_block) == 0x34, "Struct_140935fb0_src_block layout");
 }
@@ -63,13 +63,13 @@ static_assert(sizeof(Struct_140224660_unk00) == 0x2A0C, "Struct_140224660_unk00 
 namespace {
 // Struct_140935fb0_DAT_1432566d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140935fb0_DAT_1432566d0 {
-    unsigned long long unk00;           // 00
+    unsigned long long rowX;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long rowY;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long rowZ;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long rowW;           // 30  src: GUESS (medium)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_140935fb0_DAT_1432566d0) == 0x40, "Struct_140935fb0_DAT_1432566d0 layout");
@@ -365,21 +365,21 @@ void NiCamera::CaptureSharedState() {
         }
         Struct_140935fb0_src_block* src_block = (Struct_140935fb0_src_block*)this->worldToCam;  // src: GUESS (medium)
         if (src_block == 0) {
-            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk00 = 0;
+            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->rowX = 0;
             ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk08 = 0;
-            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk10 = 0;
+            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->rowY = 0;
             ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk18 = 0;
-            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk20 = 0;
+            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->rowZ = 0;
             ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk28 = 0;
-            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk30 = 0;
+            ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->rowW = 0;
             ((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk38 = 0;
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         } else {
-            _mm_storeu_ps((float*)(g_UIMessageQueue_CaptureSharedState_vector + 0x00), _mm_loadu_ps(&((Struct_140935fb0_src_block_2*)src_block)->unk00));
-            _mm_storeu_ps((float*)&((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk10, _mm_loadu_ps(&src_block->unk10));
-            _mm_storeu_ps((float*)&((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk20, _mm_loadu_ps(&src_block->unk20));
-            _mm_storeu_ps((float*)&((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->unk30, _mm_loadu_ps(&src_block->unk30));
+            _mm_storeu_ps((float*)(g_UIMessageQueue_CaptureSharedState_vector + 0x00), _mm_loadu_ps(&((Struct_140935fb0_src_block_2*)src_block)->rowX));
+            _mm_storeu_ps((float*)&((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->rowY, _mm_loadu_ps(&src_block->rowY));
+            _mm_storeu_ps((float*)&((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->rowZ, _mm_loadu_ps(&src_block->rowZ));
+            _mm_storeu_ps((float*)&((Struct_140935fb0_DAT_1432566d0*)g_UIMessageQueue_CaptureSharedState_vector)->rowW, _mm_loadu_ps(&src_block->rowW));
         }
         __m128 block_174 = _mm_loadu_ps((const float*)&this->port);  // src: GUESS (medium)
         g_HUDMenu_dtor_33000_flag = 1;  // ready flag for consumers of the copied block

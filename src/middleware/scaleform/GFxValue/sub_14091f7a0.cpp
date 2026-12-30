@@ -8,7 +8,7 @@ namespace {
 // Struct_14091f7a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091f7a0_v4 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14091f7a0_v4) == 0x10, "Struct_14091f7a0_v4 layout");
@@ -18,9 +18,9 @@ namespace {
 // Struct_14091f7a0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14091f7a0_v2 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char unk10;  // 10
+    char isActive;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14091f7a0_v2) == 0x18, "Struct_14091f7a0_v2 layout");
@@ -31,7 +31,7 @@ namespace {
 struct Struct_14091f7a0_v3 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char unk10;  // 10
+    char isActive;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14091f7a0_v3) == 0x18, "Struct_14091f7a0_v3 layout");
@@ -41,21 +41,21 @@ extern "C" __int64 ClearList(Struct_14091f7a0* self);  // 14091f830
 extern "C" __int64 sub_14091f7a0(Struct_14091f7a0* object /* src: GUESS (low) */) {
     Struct_14091f7a0_v2* unk00 = (Struct_14091f7a0_v2*)object->unk00;
     if (unk00) {
-        unk00->unk10 = 0;
+        unk00->isActive = 0;
         unk00 = (Struct_14091f7a0_v2*)object->unk00;
     }
     if (unk00) {
         object->unk00 = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&unk00->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&unk00->refCount, -1) == 1)
             (*(void (**)(void*, int))(unk00->unk00))(unk00, 1);
     }
     Struct_14091f7a0_v3* unk08 = (Struct_14091f7a0_v3*)object->unk08;
     if (unk08)
-        unk08->unk10 = 0;
+        unk08->isActive = 0;
     Struct_14091f7a0_v4* selection = (Struct_14091f7a0_v4*)object->unk08;
     if (selection) {
         object->unk08 = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&selection->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&selection->refCount, -1) == 1)
             (*(void (**)(void*, int))(selection->unk00))(selection, 1);
     }
     return ClearList(object);

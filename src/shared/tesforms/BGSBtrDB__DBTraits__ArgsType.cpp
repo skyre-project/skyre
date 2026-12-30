@@ -30,8 +30,8 @@ struct Struct_140510380_srcRecord {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* primaryRef;                        // 10  src: GUESS (low)
+    void* secondaryRef;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140510380_srcRecord) == 0x20, "Struct_140510380_srcRecord layout");
 }
@@ -69,20 +69,20 @@ char* BGSBtrDB__DBTraits__ArgsType::sub_140510380(void* srcRecord__p) {
     dstRecord->unk00 = srcRecord->unk00;
     dstRecord->unk08 = srcRecord->unk08;
     dstRecord->unk0C = srcRecord->unk0C;
-    char* srcPtr1 = (char*)srcRecord->unk10;  // src: GUESS (medium)
-    NiRefObject* oldPtr1 = (NiRefObject*)dstRecord->unk10;  // src: GUESS (medium)
+    char* srcPtr1 = (char*)srcRecord->primaryRef;  // src: GUESS (medium)
+    NiRefObject* oldPtr1 = (NiRefObject*)dstRecord->primaryRef;  // src: GUESS (medium)
     if (srcPtr1 != (char*)oldPtr1) {
         // Transfer ownership of the first pointer; release the old one.
-        srcRecord->unk10 = 0;
-        dstRecord->unk10 = srcPtr1;
+        srcRecord->primaryRef = 0;
+        dstRecord->primaryRef = srcPtr1;
         ReleasePooledNodeRef(oldPtr1);
     }
-    char* srcPtr2 = (char*)srcRecord->unk18;  // src: GUESS (medium)
-    NiRefObject* oldPtr2 = (NiRefObject*)dstRecord->unk18;  // src: GUESS (medium)
+    char* srcPtr2 = (char*)srcRecord->secondaryRef;  // src: GUESS (medium)
+    NiRefObject* oldPtr2 = (NiRefObject*)dstRecord->secondaryRef;  // src: GUESS (medium)
     if (srcPtr2 != (char*)oldPtr2) {
         // Transfer ownership of the second pointer; release the old one.
-        srcRecord->unk18 = 0;
-        dstRecord->unk18 = srcPtr2;
+        srcRecord->secondaryRef = 0;
+        dstRecord->secondaryRef = srcPtr2;
         ReleasePooledNodeRef(oldPtr2);
     }
     return (char*)dstRecord;  // src: GUESS (low)

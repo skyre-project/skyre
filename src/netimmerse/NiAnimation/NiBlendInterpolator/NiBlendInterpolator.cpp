@@ -92,7 +92,7 @@ namespace {
 // Struct_140f5b7e0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5b7e0_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5b7e0_newObj) == 0x10, "Struct_140f5b7e0_newObj layout");
 }
@@ -270,7 +270,7 @@ long long NiBlendInterpolator::CopyMembers(char* dst__p /* src: GUESS (medium) *
                 NiRefObject* oldObj = (NiRefObject*)*(volatile int**)(dstArray + offset);  // src: GUESS (medium)
                 if ((volatile int*)oldObj != (volatile int*)newObj) {
                     if (newObj)
-                        _InterlockedIncrement((volatile long*)((Struct_140f5b7e0_newObj*)newObj)->unk08);
+                        _InterlockedIncrement((volatile long*)((Struct_140f5b7e0_newObj*)newObj)->refCount);
                     *(void**)(dstArray + offset) = newObj;
                     if (oldObj) {
                         if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)

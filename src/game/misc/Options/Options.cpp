@@ -35,10 +35,10 @@ namespace {
 // Struct_1416042e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416042e0_entry {
     Struct_1416042e0_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char isVisible;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x2F];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childBegin;                    // 38  src: GUESS (medium)
+    long long childEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416042e0_entry) == 0x48, "Struct_1416042e0_entry layout");
 }
@@ -47,12 +47,12 @@ namespace {
 // Struct_1416042e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416042e0_owner {
     unsigned long long unk00;           // 00
-    char unk08;                         // 08
+    char isVisible;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x2F];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childBegin;                    // 38  src: GUESS (medium)
+    long long childEnd;                    // 40  src: GUESS (medium)
     unsigned char _pad_48[0x20];
-    char unk68;  // 68
+    char isLayoutDone;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_1416042e0_owner) == 0x70, "Struct_1416042e0_owner layout");
@@ -63,8 +63,8 @@ namespace {
 struct Struct_141604460_bottom {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childBegin;                    // 38  src: GUESS (medium)
+    long long childEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141604460_bottom) == 0x48, "Struct_141604460_bottom layout");
 }
@@ -74,8 +74,8 @@ namespace {
 struct Struct_141604460_obj {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childBegin;                    // 38  src: GUESS (medium)
+    long long childEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141604460_obj) == 0x48, "Struct_141604460_obj layout");
 }
@@ -90,10 +90,10 @@ namespace {
 struct Struct_141604460_target {
     Struct_141604460_handler* handler;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int x;                          // 0C  src: GUESS (medium)
+    int y;                          // 10  src: GUESS (medium)
+    int width;                          // 14  src: GUESS (medium)
+    int height;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141604460_target) == 0x20, "Struct_141604460_target layout");
@@ -284,10 +284,10 @@ unsigned long long Options::Update() {
         void (*visit)(void*) = *(void (**)(void*))(entry->unk00)->unk10;  // src: GUESS (low)
         if (entry->unk00 == (void*)vtbl_141b59cc8) {
             // special-cased entry: only recurse into children when flag at +8 is set
-            if (entry->unk08) {
+            if (entry->isVisible) {
                 unsigned long long sub;  // src: GUESS (medium)
-                for (sub = 0; sub < (unsigned long long)((entry->unk40 - entry->unk38) >> 3); ++sub) {
-                    void* subEntry = ((void**)entry->unk38)[sub];  // src: GUESS (medium)
+                for (sub = 0; sub < (unsigned long long)((entry->childEnd - entry->childBegin) >> 3); ++sub) {
+                    void* subEntry = ((void**)entry->childBegin)[sub];  // src: GUESS (medium)
                     (*(void (**)(void*))(*(char**)subEntry + 0x10))(subEntry);
                 }
             }
@@ -305,18 +305,18 @@ unsigned long long Options::Update() {
     unsigned long long (*tailFn)(void*) = *(unsigned long long (**)(void*))((Struct_1416042e0_unk00*)owner->unk00)->unk10;  // src: GUESS (low)
     if ((void*)owner->unk00 != (void*)vtbl_141b59790)
         return tailFn(owner);  // src: GUESS (low)
-    if (!owner->unk68) {
+    if (!owner->isLayoutDone) {
         I_bottomBar_UpdateLayout(owner);
-        owner->unk68 = 1;
+        owner->isLayoutDone = 1;
     }
-    if (owner->unk08) {
-        ret = (owner->unk40 - owner->unk38) >> 3;
+    if (owner->isVisible) {
+        ret = (owner->childEnd - owner->childBegin) >> 3;
         if (ret) {
             do {
-                void* item = ((void**)owner->unk38)[idx];  // src: GUESS (medium)
+                void* item = ((void**)owner->childBegin)[idx];  // src: GUESS (medium)
                 (*(void (**)(void*))(*(char**)item + 0x10))(item);
                 ++idx;
-                ret = (owner->unk40 - owner->unk38) >> 3;
+                ret = (owner->childEnd - owner->childBegin) >> 3;
             } while (idx < ret);
         }
     }
@@ -334,8 +334,8 @@ void** Options::Update_141604460(float f /* src: GUESS (low) scale passed to eac
         void (*fn)(void*, float) = *(void (**)(void*, float))(obj->unk00 + 0x18);  // src: GUESS (low) virtual slot 3 of obj
         if (obj->unk00 == UI_Button3_vftable) {
             // Container type: recurse one level into its children.
-            for (j = 0; j < (unsigned long long)((obj->unk40 - obj->unk38) >> 3); ++j) {
-                child = ((char**)obj->unk38)[j];
+            for (j = 0; j < (unsigned long long)((obj->childEnd - obj->childBegin) >> 3); ++j) {
+                child = ((char**)obj->childBegin)[j];
                 (*(void (**)(void*, float))(*(char**)child + 0x18))(child, f);
             }
         } else {
@@ -347,12 +347,12 @@ void** Options::Update_141604460(float f /* src: GUESS (low) scale passed to eac
         void (*fn2)(void*, float) = *(void (**)(void*, float))(bottom->unk00 + 0x18);  // src: GUESS (low) virtual slot 3 of bottom
         if (bottom->unk00 == UI_bottomBar_vftable) {
             unsigned long long k = 0;  // src: GUESS (medium) loop index
-            if ((bottom->unk40 - bottom->unk38) >> 3) {
+            if ((bottom->childEnd - bottom->childBegin) >> 3) {
                 do {
-                    child = ((char**)bottom->unk38)[k];
+                    child = ((char**)bottom->childBegin)[k];
                     (*(void (**)(void*, float))(*(char**)child + 0x18))(child, f);
                     ++k;
-                } while (k < (unsigned long long)((bottom->unk40 - bottom->unk38) >> 3));
+                } while (k < (unsigned long long)((bottom->childEnd - bottom->childBegin) >> 3));
             }
         } else {
             fn2(bottom, f);
@@ -375,10 +375,10 @@ void** Options::Update_141604460(float f /* src: GUESS (low) scale passed to eac
             return (*(void** (**)(void*, int*))handler->unk40)(target, packed);
         }
         // Default vtable: write the fields directly into target.
-        target->unk0C = c3;
-        target->unk10 = c4;
-        target->unk14 = c5;
-        target->unk18 = c6;
+        target->x = c3;
+        target->y = c4;
+        target->width = c5;
+        target->height = c6;
         return (void**)handler;  // src: GUESS (low)
     }
 }

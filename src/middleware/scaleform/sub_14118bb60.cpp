@@ -6,8 +6,8 @@ namespace {
 // Struct_14118bb60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118bb60_a1 {
     unsigned char _pad_0[0x534];
-    unsigned char unk534[0x2A4];        // 534  src: SHAPE (embedded object: address only)
-    unsigned char unk7D8[0x8];          // 7D8  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x2A4];        // 534  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fillStyle[0x8];          // 7D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118bb60_a1) == 0x7E0, "Struct_14118bb60_a1 layout");
 }
@@ -32,13 +32,13 @@ extern "C" long long GRendererD3D1x_FillStyle_SetCxform(Struct_14118bb60* self, 
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_14118bb60(Struct_14118bb60_a1* self /* src: GUESS (medium) */, int fillMode /* src: GUESS (low) */, void* fillSource /* src: GUESS (low) */, Struct_14118bb60_a4* object /* src: GUESS (low) */, long long auxValue /* src: GUESS (low) */) {
-    Struct_14118bb60* unk7D8 = (Struct_14118bb60*)&self->unk7D8;
+    Struct_14118bb60* unk7D8 = (Struct_14118bb60*)&self->fillStyle;
     long long result;
     if (fillSource || object || auxValue != 0) {
         void* cxformSrc = object;
         if (fillSource)
             cxformSrc = fillSource;
-        result = sub_14118fb60(unk7D8, cxformSrc, &self->unk534);
+        result = sub_14118fb60(unk7D8, cxformSrc, &self->colorTransform);
         if (object) {
             unk7D8->unk58 = object->unk00;
             unk7D8->unk60 = object->unk08;
@@ -52,7 +52,7 @@ extern "C" long long sub_14118bb60(Struct_14118bb60_a1* self /* src: GUESS (medi
             unk7D8->unk7C = result;
         }
     } else {
-        result = GRendererD3D1x_FillStyle_SetCxform(unk7D8, &self->unk534);
+        result = GRendererD3D1x_FillStyle_SetCxform(unk7D8, &self->colorTransform);
         unk7D8->unk30 = object;
     }
     unk7D8->unk04 = fillMode;

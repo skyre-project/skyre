@@ -61,7 +61,7 @@ struct Struct_1407340e0_newNode;
 namespace {
 // Struct_1407340e0_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407340e0_listHead {
-    Struct_1407340e0_newNode* unk00;  // 00
+    Struct_1407340e0_newNode* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407340e0_listHead) == 0x8, "Struct_1407340e0_listHead layout");
 }
@@ -69,7 +69,7 @@ struct MemoryManager;
 namespace {
 // Struct_1407340e0_allocated: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407340e0_allocated {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
@@ -185,7 +185,7 @@ unsigned MiddleHighUtil::SaveQueuedItems(void* node__p, BGSSaveGameBuffer* buf /
 void MiddleHighUtil::LoadQueuedItems(void* listHead__p, int nodeCount /* src: GUESS (high) */, BGSLoadGameBuffer* initArg /* src: GUESS (low) */) {
     SKD_FN(1407340e0);
     Struct_1407340e0_listHead* listHead /* src: GUESS (medium) */ = (Struct_1407340e0_listHead*)listHead__p;
-    char* prevNode = (char*)listHead->unk00;  // previous head, linked as next of each new node (src: GUESS (low))
+    char* prevNode = (char*)listHead->head;  // previous head, linked as next of each new node (src: GUESS (low))
     int remaining = nodeCount;  // src: GUESS (high)
     if (nodeCount) {
         char* newNode;  // src: GUESS (high)
@@ -196,7 +196,7 @@ void MiddleHighUtil::LoadQueuedItems(void* listHead__p, int nodeCount /* src: GU
             Struct_1407340e0_allocated* allocated = (Struct_1407340e0_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
             newNode = (char*)allocated;
             if (allocated) {
-                allocated->unk00 = 0;
+                allocated->next = 0;
                 allocated->unk08 = 0;
                 allocated->unk10 = 0;
                 allocated->unk18 = 1;
@@ -213,9 +213,9 @@ void MiddleHighUtil::LoadQueuedItems(void* listHead__p, int nodeCount /* src: GU
             *(char**)newNode = prevNode;  // link new node in front of the previous one
             prevNode = newNode;
         } while (remaining);
-        *(void**)&listHead->unk00 = newNode;
+        *(void**)&listHead->head = newNode;
     } else {
-        *(void**)&listHead->unk00 = prevNode;
+        *(void**)&listHead->head = prevNode;
     }
 }
 

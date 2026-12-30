@@ -19,7 +19,7 @@ namespace {
 // Struct_1403560e0_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403560e0_subObj {
     unsigned char _pad_0[0x3C];
-    unsigned short unk3C;  // 3C
+    unsigned short infoFlags;  // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403560e0_subObj) == 0x3E, "Struct_1403560e0_subObj layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1403560e0_subObj) == 0x3E, "Struct_1403560e0_subObj 
 namespace {
 // Struct_1403560e0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403560e0_slotPtr {
-    int unk00;  // 00
+    int handleFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* handleRefObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403560e0_slotPtr) == 0x10, "Struct_1403560e0_slotPtr layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1403560e0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403560e0_ptr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403560e0_ptr) == 0x10, "Struct_1403560e0_ptr layout");
@@ -203,7 +203,7 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             target->SetSayToTopicInfo(entry);
             if (!slot) {
                 Struct_1403560e0_subObj* subObj = (Struct_1403560e0_subObj*)(*(long long*)&entry->info);
-                if (subObj && ((subObj->unk3C >> 13) & 1)) {
+                if (subObj && ((subObj->infoFlags >> 13) & 1)) {
                     slot = (TESForm*)BSTHashMap_Find_f2930((long long)subObj);
                 }
             }
@@ -226,14 +226,14 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             unsigned int idx = handleVal & 0xFFFFF;  // src: GUESS (medium) handle slot index
             unsigned int seq = handleVal & 0x3F00000;  // src: GUESS (medium) handle sequence bits
             Struct_1403560e0_slotPtr* slotPtr = (Struct_1403560e0_slotPtr*)&BSPointerHandleManager_5_HandleEntries[idx * 4];
-            unsigned int val = slotPtr->unk00;
+            unsigned int val = slotPtr->handleFlags;
             if ((val & 0x4000000) && ((val & 0x3F00000) == seq)) {
-                slotPtr->unk00 = val & ~0x4000000u;
-                Struct_1403560e0_ptr* ptr = (Struct_1403560e0_ptr*)slotPtr->unk08;
-                ptr->unk08 &= 0x3FFu;
-                NiRefObject* ptr2 = (NiRefObject*)slotPtr->unk08;
+                slotPtr->handleFlags = val & ~0x4000000u;
+                Struct_1403560e0_ptr* ptr = (Struct_1403560e0_ptr*)slotPtr->handleRefObject;
+                ptr->refCount &= 0x3FFu;
+                NiRefObject* ptr2 = (NiRefObject*)slotPtr->handleRefObject;
                 if (ptr2) {
-                    slotPtr->unk08 = nullptr;
+                    slotPtr->handleRefObject = nullptr;
                     if (((_InterlockedExchangeAdd((volatile long*)&ptr2->_refCount, -1) - 1) & 0x3FF) == 0) {
                         ptr2->DeleteThis();
                     }
@@ -247,7 +247,7 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                     maskedIdx = idx & 0xFFFFF;
                     *prevPtr = (*prevPtr & 0xFFF00000u) | maskedIdx;
                 }
-                *(unsigned int*)&slotPtr->unk00 = (slotPtr->unk00 & 0xFFF00000u) | maskedIdx;
+                *(unsigned int*)&slotPtr->handleFlags = (slotPtr->handleFlags & 0xFFF00000u) | maskedIdx;
                 g_BSPointerHandleManager_GetHandle_int_2 = idx;
             }
         }
@@ -258,7 +258,7 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (entry) {
             target->SetSayToTopicInfo(entry);
             Struct_1403560e0_subObj* subObj = (Struct_1403560e0_subObj*)(*(long long*)&entry->info);
-            if (subObj && ((subObj->unk3C >> 13) & 1)) {
+            if (subObj && ((subObj->infoFlags >> 13) & 1)) {
                 res = BSTHashMap_Find_f2930((long long)subObj);
             }
         }

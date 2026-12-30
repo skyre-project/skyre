@@ -38,10 +38,10 @@ namespace {
 // Struct_1405485a0_entries: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1405485a0_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* clipData;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;                        // 14
-    signed char unk18;                  // 18
+    float weight;                        // 14  src: GUESS (medium)
+    signed char isMirrored;                  // 18  src: GUESS (medium)
 };
 }
 extern "C" float AnimationSystemUtils_GetAnimationEndTime(MovementWeightedPoseTrack*);  // 140548290
@@ -73,8 +73,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 namespace {
 // Struct_1405485a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405485a0_ref {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long translations;           // 00  src: GUESS (medium)
+    unsigned long long translationCount;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405485a0_ref) == 0x10, "Struct_1405485a0_ref layout");
 }
@@ -84,7 +84,7 @@ struct Struct_1405485a0_self {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1405485a0_self) == 0x20, "Struct_1405485a0_self layout");
@@ -234,26 +234,26 @@ bool AnimationSystemUtils::GetTranslationFromClipData(void* self__p, float* accu
     unsigned idx = 0;  // src: GUESS (medium)
     accum[1] = g_HighProcessData_ctor_float;
     accum[2] = g_HighProcessData_ctor_float_2;
-    if (idx < self->unk18) {
+    if (idx < self->count) {
         do {
             char* entries = (char*)self->entries;  // src: GUESS (medium)
             unsigned long long entryOffset = (unsigned long long)idx << 5;  // src: GUESS (medium)
-            if (0.0f < ((Struct_1405485a0_entries*)((char*)entries + entryOffset))->unk14) {
-                Struct_1405485a0_ref* ref = (Struct_1405485a0_ref*)*(unsigned long long**)&((Struct_1405485a0_entries*)((char*)entries + entryOffset))->unk08;  // src: GUESS (medium)
+            if (0.0f < ((Struct_1405485a0_entries*)((char*)entries + entryOffset))->weight) {
+                Struct_1405485a0_ref* ref = (Struct_1405485a0_ref*)*(unsigned long long**)&((Struct_1405485a0_entries*)((char*)entries + entryOffset))->clipData;  // src: GUESS (medium)
                 if (ref) {
                     float* vec;  // src: GUESS (medium)
                     // low bit of the first qword flags inline storage; otherwise resolve the out-of-line array
-                    if ((unsigned)ref->unk08 > (~(unsigned)(unsigned char)ref->unk00 & 1))
-                        vec = (float*)((ref->unk00 & 0xfffffffffffffffeULL) + (unsigned long long)((unsigned)ref->unk08 - 1) * 0xc);
+                    if ((unsigned)ref->translationCount > (~(unsigned)(unsigned char)ref->translations & 1))
+                        vec = (float*)((ref->translations & 0xfffffffffffffffeULL) + (unsigned long long)((unsigned)ref->translationCount - 1) * 0xc);
                     else {
                         vec = GetNiPoint3_ZERO(ref);
                         entries = (char*)self->entries;
                     }
-                    float weight = ((Struct_1405485a0_entries*)((char*)entries + entryOffset))->unk14;  // src: GUESS (medium)
+                    float weight = ((Struct_1405485a0_entries*)((char*)entries + entryOffset))->weight;  // src: GUESS (medium)
                     float dx = weight * vec[0];  // src: GUESS (medium)
                     float dy = weight * vec[1];  // src: GUESS (medium)
                     float dz = weight * vec[2];  // src: GUESS (medium)
-                    if (((Struct_1405485a0_entries*)((char*)entries + entryOffset))->unk18) dx = -dx;
+                    if (((Struct_1405485a0_entries*)((char*)entries + entryOffset))->isMirrored) dx = -dx;
                     hasContribution = true;
                     accum[0] = dx + accum[0];
                     accum[1] = dy + accum[1];
@@ -261,7 +261,7 @@ bool AnimationSystemUtils::GetTranslationFromClipData(void* self__p, float* accu
                 }
             }
             idx++;
-        } while (idx < self->unk18);
+        } while (idx < self->count);
     }
     return hasContribution;  // src: GUESS (low)
 }

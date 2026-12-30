@@ -25,7 +25,7 @@ namespace {
 // Struct_140cbe730_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cbe730_data {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* memberClass;  // 18  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140cbe730_data_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140cbe730_data_b {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* memberClass;  // 18  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ struct Struct_140cbe730_e {
     long long unk08;                    // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
+    long long memberClass;                    // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     long long unk28;  // 28
@@ -90,7 +90,7 @@ extern "C" long long sub_140cbe730(Opaque_140cbe730_a1* self, ArrData* dstInfos,
                 *(long long*)(e) = 0;
                 e->unk08 = 0;
                 e->unk10 = 0;
-                e->unk18 = 0;
+                e->memberClass = 0;
                 e->unk20 = 0;
                 e->unk28 = 0;
             }
@@ -119,7 +119,7 @@ extern "C" long long sub_140cbe730(Opaque_140cbe730_a1* self, ArrData* dstInfos,
                 *(long long*)(e) = 0;
                 e->unk08 = 0;
                 e->unk10 = 0;
-                e->unk18 = 0;
+                e->memberClass = 0;
                 e->unk20 = 0;
                 e->unk28 = 0;
             }
@@ -134,12 +134,12 @@ extern "C" long long sub_140cbe730(Opaque_140cbe730_a1* self, ArrData* dstInfos,
     if (cnt530(srcClass) > 0) {
         long long offset = 0;
         do {
-            char* sourceClass = ((Struct_140cbe730_data*)((char*)loc.data + offset))->unk18;
+            char* sourceClass = ((Struct_140cbe730_data*)((char*)loc.data + offset))->memberClass;
             if (sourceClass) {
                 char* data = dstInfos->data;
-                if (!((Struct_140cbe730_data_b*)((char*)data + offset))->unk18) {
+                if (!((Struct_140cbe730_data_b*)((char*)data + offset))->memberClass) {
                     void* classname = (*(void* (**)(void*))(*(char**)sourceClass + 0x10))(sourceClass);
-                    ((Struct_140cbe730_data_b*)((char*)data + offset))->unk18 = hkDataWorldCloner_findDestClass(self, classname);
+                    ((Struct_140cbe730_data_b*)((char*)data + offset))->memberClass = hkDataWorldCloner_findDestClass(self, classname);
                 }
             }
             ++index;

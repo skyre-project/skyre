@@ -25,7 +25,7 @@ namespace {
 struct Struct_140e74190_dst {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
@@ -54,7 +54,7 @@ extern "C" char* sub_140e74190(Struct_140e74190_dst* dst /* src: GUESS (high) */
     Struct_140e74190_srcTail* srcTail = (Struct_140e74190_srcTail*)((Struct_140e74190_src_2*)src)->unk10;  // src: GUESS (medium) (second half of the source record)
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
-    GStringLH_CopyConstructHelper(&dst->unk10, (unsigned long long*)srcTail);  // src: GUESS (low)
+    GStringLH_CopyConstructHelper(&dst->name, (unsigned long long*)srcTail);  // src: GUESS (low)
     GString_ctor_fc640(&dst->unk18, &srcTail->unk08);  // src: GUESS (low)
     dst->unk20 = srcTail->unk10;
     dst->unk24 = srcTail->unk14;

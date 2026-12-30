@@ -8,12 +8,12 @@ namespace {
 // Struct_141394d40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141394d40_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* sourceObject;                        // 08  src: GUESS (medium)
+    void* sourceControl;                        // 10  src: GUESS (medium)
+    void* weakObject;                        // 18  src: GUESS (medium)
+    void* weakControl;                        // 20  src: GUESS (medium)
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* callable;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141394d40_a1) == 0x38, "Struct_141394d40_a1 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141394d40_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141394d40_t {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141394d40_t) == 0xC, "Struct_141394d40_t layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_141394d40_u: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141394d40_u {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141394d40_u) == 0x10, "Struct_141394d40_u layout");
 }
@@ -58,25 +58,25 @@ extern "C" void* sub_141394d40(Struct_141394d40_a1* self /* src: GUESS (medium) 
     Blk b;
     b.f[0] = 0;
     b.f[1] = 0;
-    Struct_141394d40_t* t = (Struct_141394d40_t*)self->unk10;
+    Struct_141394d40_t* t = (Struct_141394d40_t*)self->sourceControl;
     if (t) {
-        _InterlockedIncrement((volatile long*)&t->unk08);
-        t = (Struct_141394d40_t*)self->unk10;
+        _InterlockedIncrement((volatile long*)&t->useCount);
+        t = (Struct_141394d40_t*)self->sourceControl;
     }
-    b.f[0] = self->unk08;
+    b.f[0] = self->sourceObject;
     b.f[1] = t;
     b.f[2] = 0;
     b.f[3] = 0;
-    Struct_141394d40_u* u = (Struct_141394d40_u*)self->unk20;
+    Struct_141394d40_u* u = (Struct_141394d40_u*)self->weakControl;
     if (u) {
-        _InterlockedIncrement((volatile long*)&u->unk0C);
-        u = (Struct_141394d40_u*)self->unk20;
+        _InterlockedIncrement((volatile long*)&u->weakCount);
+        u = (Struct_141394d40_u*)self->weakControl;
     }
-    b.f[2] = self->unk18;
+    b.f[2] = self->weakObject;
     b.f[3] = u;
     b.f[4] = self->unk28;
     Guard g = {&b};
-    void* obj = self->unk30;
+    void* obj = self->callable;
     char scratch[16];
     (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, scratch);
     Fn out;

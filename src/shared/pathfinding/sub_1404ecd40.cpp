@@ -30,11 +30,11 @@ static_assert(sizeof(Struct_1404ecd40_list) == 0x10, "Struct_1404ecd40_list layo
 // Struct_1404ecd40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ecd40_self {
     Struct_1404ecd40_list pages;        // 00
-    Struct_1404ecd40_element* unk10;    // 10, last page
-    Struct_1404ecd40_element* unk18;    // 18, emptied pages kept for reuse
-    unsigned char* unk20;               // 20, write position
-    unsigned char* unk28;               // 28, read position
-    int unk30;                          // 30
+    Struct_1404ecd40_element* lastPage;    // 10, last page  src: GUESS (medium)
+    Struct_1404ecd40_element* freePages;    // 18, emptied pages kept for reuse  src: GUESS (medium)
+    unsigned char* writePosition;               // 20, write position  src: GUESS (medium)
+    unsigned char* readPosition;               // 28, read position  src: GUESS (medium)
+    int elementCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404ecd40_self) == 0x38, "Struct_1404ecd40_self layout");
@@ -44,23 +44,23 @@ extern "C" long long DefaultAllocator_Allocate(Struct_14021fd70*, unsigned);  //
 extern "C" long long sub_1404ecd40(Struct_14021fd70* self /* src: GUESS (high) */) {
     Struct_1404ecd40_self* queue = (Struct_1404ecd40_self*)self;
     // Start a new page when none is current or the cursor hit the page end.
-    if (queue->unk10 == nullptr || queue->unk20 == (unsigned char*)queue->unk10 + 0xa000) {
+    if (queue->lastPage == nullptr || queue->writePosition == (unsigned char*)queue->lastPage + 0xa000) {
         // reuse an emptied page, or allocate one
-        Struct_1404ecd40_element* page = queue->unk18;
+        Struct_1404ecd40_element* page = queue->freePages;
         if (page) {
-            queue->unk18 = page->next;
+            queue->freePages = page->next;
         } else {
             page = (Struct_1404ecd40_element*)DefaultAllocator_Allocate(self, 0xa008);  // src: GUESS (low)
         }
         // link the page at the back of the chain
         queue->pages.AppendPage(page);
-        queue->unk10 = page;
-        queue->unk20 = (unsigned char*)page;
-        if (queue->unk28 == nullptr) queue->unk28 = (unsigned char*)page;
+        queue->lastPage = page;
+        queue->writePosition = (unsigned char*)page;
+        if (queue->readPosition == nullptr) queue->readPosition = (unsigned char*)page;
     }
     // Count handed-out elements, then advance the cursor past this one.
-    unsigned char* element = queue->unk20;  // src: GUESS (medium) (cursor returned to caller)
-    ++queue->unk30;
-    queue->unk20 = element + 0x50;
+    unsigned char* element = queue->writePosition;  // src: GUESS (medium) (cursor returned to caller)
+    ++queue->elementCount;
+    queue->writePosition = element + 0x50;
     return (long long)element;  // src: GUESS (low)
 }

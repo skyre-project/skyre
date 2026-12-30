@@ -5,7 +5,7 @@
 namespace {
 // Struct_140e5aca0_bucket_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e5aca0_bucket_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140e5aca0_bucket_el) == 0x20, "Struct_140e5aca0_bucket_el layout");
@@ -67,7 +67,7 @@ extern "C" u64* sub_140e5aca0(Struct_140de8280* table /* src: GUESS (low) */, St
             u64* bucket = *walker;  // src: GUESS (medium)
             if (!bucket || idx > bucket[1])
                 break;
-            Struct_140e5aca0_key* key = (Struct_140e5aca0_key*)((Struct_140e5aca0_bucket_el*)bucket)[idx + 1].unk00;  // src: GUESS (medium)
+            Struct_140e5aca0_key* key = (Struct_140e5aca0_key*)((Struct_140e5aca0_bucket_el*)bucket)[idx + 1].key;  // src: GUESS (medium)
             u64 hash = (u64)key->unk00  // src: GUESS (low)
                        + 0x5D02F409D62AEE81ULL * key->unk06 + 0xD7C3E496A311B1BFULL * key->unk07 + 0x9B302C28162C613FULL * key->unk05 + 0xFC5D1543EC5F01ULL * key->unk04 + 0x1003FULL * (key->unk01 + 0x1003FULL * (key->unk02 + 0x1003FULL * key->unk03)) - 0x514D9AFBC3E934FBULL;
             cur = (u64*)GHashSet_Insert(table, ctx, key, hash);  // src: GUESS (low)

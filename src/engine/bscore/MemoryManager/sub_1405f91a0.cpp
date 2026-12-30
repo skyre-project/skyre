@@ -9,7 +9,7 @@ namespace {
 // Struct_1405f91a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f91a0_owner {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f91a0_owner) == 0x50, "Struct_1405f91a0_owner layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1405f91a0_refcounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f91a0_refcounted {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f91a0_refcounted) == 0xC, "Struct_1405f91a0_refcounted layout");
 }
@@ -28,7 +28,7 @@ namespace {
 struct Struct_1405f91a0_released {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f91a0_released) == 0x10, "Struct_1405f91a0_released layout");
 }
@@ -83,15 +83,15 @@ extern "C" void sub_1405f91a0(Struct_1405f91a0_owner* owner /* src: GUESS (low) 
     __m128i refPair = _mm_setzero_si128();  // src: GUESS (medium)
     Struct_1405f91a0_refcounted* refcounted = (Struct_1405f91a0_refcounted*)*(char**)((char*)&recPair + 8);  // src: GUESS (medium)
     if (refcounted) {
-        _InterlockedIncrement((volatile long*)&refcounted->unk08);
+        _InterlockedIncrement((volatile long*)&refcounted->refCount);
         refcounted = (Struct_1405f91a0_refcounted*)*(char**)((char*)&recPair + 8);
     }
     refPair = recPair;
-    BNETRequester_QueueResponse(&owner->unk48, &refPair);
-    if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->unk08, -1) == 1) {
+    BNETRequester_QueueResponse(&owner->responseQueue, &refPair);
+    if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->refCount, -1) == 1) {
         Struct_1405f91a0_released* released = (Struct_1405f91a0_released*)*(char**)((char*)&recPair + 8);  // src: GUESS (medium)
         (*(void (**)(void*))(released->unk00))(released);
-        if (_InterlockedExchangeAdd((volatile long*)&released->unk0C, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&released->weakCount, -1) == 1)
             (*(void (**)(void*))(released->unk00 + 8))(released);
     }
 }

@@ -34,7 +34,7 @@ namespace {
 // Struct_140c097c0_tmpNodes_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c097c0_tmpNodes_el {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
+    unsigned short minX;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];          // 0A
 };
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140c097c0_nodes: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c097c0_nodes {
     unsigned char _pad_0[0x10];
-    int* unk10;  // 10
+    int* nodeIndexRef;  // 10  src: GUESS (low)
 };
 }
 
@@ -58,7 +58,7 @@ namespace {
 // Struct_140c097c0_candNodes_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c097c0_candNodes_el {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
+    unsigned short minX;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];          // 0A
 };
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140c097c0_seed: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c097c0_seed {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int packedMax;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c097c0_seed) == 0x8, "Struct_140c097c0_seed layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140c097c0_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c097c0_w {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short nodeIndex;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c097c0_w) == 0x4, "Struct_140c097c0_w layout");
 }
@@ -93,9 +93,9 @@ static_assert(sizeof(Struct_140c097c0_w) == 0x4, "Struct_140c097c0_w layout");
 namespace {
 // Struct_140c097c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c097c0_arr {
-    void* unk00;                        // 00
+    void* endpoints;                        // 00  src: GUESS (medium)
     int outIndex;                          // 08  src: GUESS (low)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char endpointCapacity[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c097c0_arr) == 0x10, "Struct_140c097c0_arr layout");
 }
@@ -103,10 +103,10 @@ static_assert(sizeof(Struct_140c097c0_arr) == 0x10, "Struct_140c097c0_arr layout
 namespace {
 // Struct_140c097c0_cn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c097c0_cn {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int packedMin;                 // 00  src: GUESS (medium)
+    unsigned int packedMax;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* nodeIndexRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c097c0_cn) == 0x18, "Struct_140c097c0_cn layout");
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_140c097c0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c097c0_src {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nodeIndexRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c097c0_src) == 0x18, "Struct_140c097c0_src layout");
 }
@@ -245,11 +245,11 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
             Struct_140c097c0_src* src = (Struct_140c097c0_src*)&((Struct_140c097c0_nodes_el*)nodes)[id];
             copyNode(dst, src);
             dst += 0x18;
-            *(int*)src->unk10 = 0;
-            src->unk10 = &sentinel;
+            *(int*)src->nodeIndexRef = 0;
+            src->nodeIndexRef = &sentinel;
         }
     }
-    *(uint16_t*)&((Struct_140c097c0_tmpNodes_el*)tmpNodes)[n].unk08 = 0xffff;
+    *(uint16_t*)&((Struct_140c097c0_tmpNodes_el*)tmpNodes)[n].minX = 0xffff;
     if (cap31 >= 0)
         freeN(scratch, (int)(4 * (unsigned)cap31));
     if (cap13 >= 0)
@@ -283,7 +283,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
             char* nodes = *(char**)nodesArr;
             bool testIt = false;
             Struct_140c097c0_cn* cn = 0;
-            if (((Struct_140c097c0_nodes*)((char*)nodes + lastOff))->unk10 == &sentinel) {
+            if (((Struct_140c097c0_nodes*)((char*)nodes + lastOff))->nodeIndexRef == &sentinel) {
                 *mapLast = -1;
                 --last;
                 --mapLast;
@@ -291,7 +291,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
                 --cur;
             } else {
                 cn = (Struct_140c097c0_cn*)&((Struct_140c097c0_nodes_el*)nodes)[cur];
-                if ((int*)cn->unk10 != &sentinel) {
+                if ((int*)cn->nodeIndexRef != &sentinel) {
                     map[cur] = cur;
                     testIt = true;
                 } else {
@@ -302,17 +302,17 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
                     --mapLast;
                     map[cur] = -1;
                     ((int*)moved.data)[moved.size++] = cur;
-                    if ((*(unsigned int*)&cn->unk10 & 1) == 0) {
-                        *(int*)cn->unk10 = cur;
+                    if ((*(unsigned int*)&cn->nodeIndexRef & 1) == 0) {
+                        *(int*)cn->nodeIndexRef = cur;
                         testIt = true;
                     } else {
-                        *(uint16_t*)(((long long)*(int*)&cn->unk10 & ~1LL) + *(long long*)&sweep->markers) = (uint16_t)cur;
+                        *(uint16_t*)(((long long)*(int*)&cn->nodeIndexRef & ~1LL) + *(long long*)&sweep->markers) = (uint16_t)cur;
                     }
                 }
                 if (testIt) {
                     uint16_t* nd = (uint16_t*)cn;
-                    unsigned int d0 = cn->unk04 - *(unsigned int*)seed;
-                    unsigned int d1 = ((Struct_140c097c0_seed*)seed)->unk04 - cn->unk00;
+                    unsigned int d0 = cn->packedMax - *(unsigned int*)seed;
+                    unsigned int d1 = ((Struct_140c097c0_seed*)seed)->packedMax - cn->packedMin;
                     if (((d0 | d1) & 0x80008000u) == 0) {
                         int w4 = nd[4];
                         int t = (nd[2] - seed[0]) | (xW2 - nd[0]) | (maxW5 - w4) | (nd[5] - minW4);
@@ -349,7 +349,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
             dst += 0x18;
         }
     }
-    *(uint16_t*)&((Struct_140c097c0_candNodes_el*)candNodes)[candidates].unk08 = 0xffff;
+    *(uint16_t*)&((Struct_140c097c0_candNodes_el*)candNodes)[candidates].minX = 0xffff;
     if (cap68 >= 0)
         freeN(scratch2, (int)(4 * (unsigned)cap68));
 
@@ -359,17 +359,17 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
     // renumber the three endpoint arrays
     for (int axis = 0; axis < 3; ++axis) {
         Struct_140c097c0_arr* arr = &((Struct_140c097c0_arr*)sweep->axis)[axis];
-        unsigned int* start = (unsigned int*)arr->unk00;
+        unsigned int* start = (unsigned int*)arr->endpoints;
         unsigned int* p = start;
         unsigned int* e = (unsigned int*)((char*)&((unsigned int*)start)[arr->outIndex]);
         int outIdx = 0;
         char* nodes = *(char**)nodesArr;
         unsigned int* w = start;
         while (w < e) {
-            int nid = map[*(uint16_t*)&((Struct_140c097c0_w*)w)->unk02];
+            int nid = map[*(uint16_t*)&((Struct_140c097c0_w*)w)->nodeIndex];
             if (nid >= 0) {
                 *p = *w;
-                *(uint16_t*)&((Struct_140c097c0_w*)p)->unk02 = (uint16_t)nid;
+                *(uint16_t*)&((Struct_140c097c0_w*)p)->nodeIndex = (uint16_t)nid;
                 ++p;
                 *(uint16_t*)(nodes + hkp3AxisSweep_hkpBpNode_s_memberOffsets[(*(uint16_t*)w & 1) + 2 * axis] + 0x18LL * nid) = (uint16_t)outIdx;
                 ++outIdx;

@@ -6,9 +6,9 @@
 namespace {
 // Struct_140a7f5f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7f5f0_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long begin;                    // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7f5f0_a1) == 0x18, "Struct_140a7f5f0_a1 layout");
 }
@@ -20,13 +20,13 @@ extern "C" void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" void sub_140a7f5f0(Struct_140a7f5f0_a1* self /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (low) */) {
     try {
-        long long usedBytes = self->unk08 - self->unk00;
+        long long usedBytes = self->end - self->begin;
         unsigned long long array32Elements = AllocateArray32Elements((long long*)self, capacity);
-        std_Uninitialized_move_0fb50((long long*)self->unk00, (long long*)self->unk08, array32Elements, (long long*)self);
-        if (self->unk00) {
-            DestroyStringRange((long long*)self->unk00, (long long*)self->unk08, (long long*)self);
-            long long unk00 = self->unk00;
-            unsigned long long sz = (unsigned long long)(self->unk10 - unk00) & 0xFFFFFFFFFFFFFFE0ULL;
+        std_Uninitialized_move_0fb50((long long*)self->begin, (long long*)self->end, array32Elements, (long long*)self);
+        if (self->begin) {
+            DestroyStringRange((long long*)self->begin, (long long*)self->end, (long long*)self);
+            long long unk00 = self->begin;
+            unsigned long long sz = (unsigned long long)(self->capacityEnd - unk00) & 0xFFFFFFFFFFFFFFE0ULL;
             if (sz >= 0x1000) {
                 sz += 0x27;
                 long long hdr = *(long long*)(unk00 - 8);
@@ -36,9 +36,9 @@ extern "C" void sub_140a7f5f0(Struct_140a7f5f0_a1* self /* src: GUESS (medium) *
             }
             operator_delete_sized(unk00, sz);
         }
-        self->unk00 = array32Elements;
-        self->unk08 = array32Elements + ((unsigned long long)usedBytes & 0xFFFFFFFFFFFFFFE0ULL);
-        self->unk10 = array32Elements + (capacity << 5);
+        self->begin = array32Elements;
+        self->end = array32Elements + ((unsigned long long)usedBytes & 0xFFFFFFFFFFFFFFE0ULL);
+        self->capacityEnd = array32Elements + (capacity << 5);
     } catch (...) {
         throw;
     }

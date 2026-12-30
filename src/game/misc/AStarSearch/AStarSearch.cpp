@@ -35,10 +35,10 @@ namespace {
 // Struct_1411c9180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9180_self {
     void* unk00;                        // 00
-    unsigned char unk08[0x44];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char nodeHeap[0x44];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
     unsigned char _pad_4C[0x2C];
-    unsigned char unk78[0x170];         // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk1E8[0x8];          // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char openNodeBuckets[0x170];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AStarSearch)
+    unsigned char connectedNodes[0x8];          // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk1F0;               // 1F0
     unsigned char _pad_1F1[0x7];
 };
@@ -279,7 +279,7 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
     Struct_1411c9180_self* self /* src: GUESS (high) */ = (Struct_1411c9180_self*)this;
     try {
         self->unk00 = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
-        Struct_1411c9180_sentinel* sentinel = (Struct_1411c9180_sentinel*)&self->unk08;  // src: GUESS (medium) self-linked list head at +8
+        Struct_1411c9180_sentinel* sentinel = (Struct_1411c9180_sentinel*)&self->nodeHeap;  // src: GUESS (medium) self-linked list head at +8
         sentinel->unk00 = 0;
         sentinel->sentinel = sentinel;
         sentinel->unk10 = 0;
@@ -292,12 +292,12 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
         *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
         *(void**)&this->nodeMapEntries = 0;
         this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
-        crt_memset(&self->unk78, 0, 0xA0u);  // zero-fill 160-byte block (src: GUESS (low))
+        crt_memset(&self->openNodeBuckets, 0, 0xA0u);  // zero-fill 160-byte block (src: GUESS (low))
         *(void**)&this->bestNodeSoFar = 0;
         *(void**)&this->lastSearchedNode = 0;
         *(void**)&this->startAStarNode = 0;
         this->connectedNodesCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&self->unk1E8);  // src: GUESS (low)
+        BSTArrayBase_ctor((char*)&self->connectedNodes);  // src: GUESS (low)
         self->unk1F0 = 0;
     } catch (...) {
         throw;

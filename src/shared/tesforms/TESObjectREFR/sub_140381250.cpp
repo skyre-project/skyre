@@ -25,19 +25,19 @@ namespace {
 // Struct_140381250_DAT_1431a5730: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140381250_DAT_1431a5730 {
     unsigned char _pad_0[0x74];
-    unsigned int unk74;  // 74
+    unsigned int itemCount;  // 74  src: GUESS (medium)
     unsigned char _pad_78[0x3C];
-    unsigned int unkB4;  // B4
+    unsigned int weaponCount;  // B4  src: GUESS (medium)
     unsigned char _pad_B8[0x3C];
-    unsigned int unkF4;  // F4
+    unsigned int ammoCount;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x7C];
-    unsigned int unk174;  // 174
+    unsigned int actorCount;  // 174  src: GUESS (medium)
     unsigned char _pad_178[0x3C];
-    unsigned int unk1B4;  // 1B4
+    unsigned int teleportDoorCount;  // 1B4  src: GUESS (medium)
     unsigned char _pad_1B8[0x3C];
-    unsigned int unk1F4;  // 1F4
+    unsigned int furnitureCount;  // 1F4  src: GUESS (medium)
     unsigned char _pad_1F8[0x3C];
-    unsigned int unk234;  // 234
+    unsigned int idleMarkerCount;  // 234  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140381250_DAT_1431a5730) == 0x238, "Struct_140381250_DAT_1431a5730 layout");
 }
@@ -46,8 +46,8 @@ namespace {
 // Struct_140381250_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140381250_cur {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int handle;                 // 04  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140381250_cur) == 0x10, "Struct_140381250_cur layout");
 }
@@ -56,9 +56,9 @@ namespace {
 // Struct_140381250_combatGroup: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140381250_combatGroup {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int targetCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140381250_combatGroup) == 0x38, "Struct_140381250_combatGroup layout");
@@ -157,13 +157,13 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
         long long name = g_pPlayer->GetDisplayFullName();
         ConsoleLog_PrintLine(log, "( %9.2f, %9.2f, %9.2f ): %s", (double)playerPos.x, (double)playerPos.y, (double)playerPos.z, name);
         ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, "LoadedReferenceCollection:");
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nActors:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->unk174);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nWeapons:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->unkB4);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nAmmo:\t\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->unkF4);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nItems:\t\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->unk74);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nTeleportDoors:\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->unk1B4);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nFurniture:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->unk1F4);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nIdleMarkers:\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->unk234);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nActors:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->actorCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nWeapons:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->weaponCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nAmmo:\t\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->ammoCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nItems:\t\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->itemCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nTeleportDoors:\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->teleportDoorCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nFurniture:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->furnitureCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nIdleMarkers:\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->idleMarkerCount);
         return 1;
     }
 
@@ -182,7 +182,7 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
             do {
                 if ((char*)cur >= end)
                     break;
-                if (cur->unk08)
+                if (cur->next)
                     found = true;
                 else
                     ++cur;
@@ -193,10 +193,10 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
         unsigned handle = 0;
         while ((char*)cur != stop) {
             if (cur)
-                handle = cur->unk04;
+                handle = cur->handle;
             do {
                 ++cur;
-            } while ((char*)cur < end && !cur->unk08);
+            } while ((char*)cur < end && !cur->next);
 
             RefGuard guard;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &guard.p);
@@ -214,7 +214,7 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
 
             Struct_140381250_combatGroup* combatGroup = (Struct_140381250_combatGroup*)actor->GetCombatGroup();
             if (combatGroup) {
-                ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, "CombatGroup: nMembers: %d, nTargets: %d", combatGroup->unk30, combatGroup->unk18);
+                ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, "CombatGroup: nMembers: %d, nTargets: %d", combatGroup->memberCount, combatGroup->targetCount);
             }
         }
         return 1;

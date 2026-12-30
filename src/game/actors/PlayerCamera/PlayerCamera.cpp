@@ -71,7 +71,7 @@ namespace {
 // Struct_1408fa5d0_sB8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fa5d0_sB8 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* anchorNode;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408fa5d0_sB8) == 0x60, "Struct_1408fa5d0_sB8 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1408fa5d0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fa5d0_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1408fa5d0_DAT_1431a5720) == 0x24, "Struct_1408fa5d0_DAT_1431a5720 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_1408fa5d0_v47: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fa5d0_v47 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fa5d0_v47) == 0x100, "Struct_1408fa5d0_v47 layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_1408fa5d0_hitRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fa5d0_hitRef {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fa5d0_hitRef) == 0x2C, "Struct_1408fa5d0_hitRef layout");
 }
@@ -169,9 +169,9 @@ namespace {
 // Struct_1408fa5d0_v24: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408fa5d0_v24 {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1408fa5d0_v24) == 0xB0, "Struct_1408fa5d0_v24 layout");
@@ -183,9 +183,9 @@ struct Struct_1408fa5d0_v13 {
     unsigned char _pad_0[0x40];
     void* vatsNode;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x58];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1408fa5d0_v13) == 0xB0, "Struct_1408fa5d0_v13 layout");
@@ -1242,9 +1242,9 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                         pos1.z = cz * scale;
                     } else {
                     LABEL_25:
-                        pos1.x = vatsRoot->unkA0;
-                        pos1.y = vatsRoot->unkA4;
-                        pos1.z = vatsRoot->unkA8;
+                        pos1.x = vatsRoot->worldX;
+                        pos1.y = vatsRoot->worldY;
+                        pos1.z = vatsRoot->worldZ;
                     }
                 } else {
                     pos1.x = a2_x;
@@ -1258,10 +1258,10 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                 } else {
                     Struct_1408fa5d0_sB8* sB8 = (Struct_1408fa5d0_sB8*)this->cameraStates[0];
                     Struct_1408fa5d0_v24* anchorData;
-                    if ((char*)state == (char*)sB8 && (anchorData = (Struct_1408fa5d0_v24*)sB8->unk58) != nullptr) {
-                        pos1.x = anchorData->unkA0;
-                        pos1.y = anchorData->unkA4;
-                        pos1.z = anchorData->unkA8;
+                    if ((char*)state == (char*)sB8 && (anchorData = (Struct_1408fa5d0_v24*)sB8->anchorNode) != nullptr) {
+                        pos1.x = anchorData->worldX;
+                        pos1.y = anchorData->worldY;
+                        pos1.z = anchorData->worldZ;
                     } else {
                         pos1.x = playerRef->data.location.x;
                         pos1.y = playerRef->data.location.y;
@@ -1280,7 +1280,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                         HitData hit;
                         hit.field_30 = 0;
                         float rad;
-                        if ((char*)this->currentState == (char*)this->cameraStates[11] || ((Struct_1408fa5d0_DAT_1431a5720*)VATS_pInstance)->unk20 != 0)
+                        if ((char*)this->currentState == (char*)this->cameraStates[11] || ((Struct_1408fa5d0_DAT_1431a5720*)VATS_pInstance)->mode != 0)
                             rad = fCameraCasterBleedOutSize_Camera;
                         else
                             rad = fCameraCasterSize_Camera;
@@ -1366,14 +1366,14 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                         fadeCurrentRef = (Struct_1408fa5d0_v47*)hitRef;
                     }
                 }
-                if (fadeCurrentRef && allowFade && ((AIProcess*)fadeCurrentRef->unkF8)->GetFadeState() == 0) {
+                if (fadeCurrentRef && allowFade && ((AIProcess*)fadeCurrentRef->currentProcess)->GetFadeState() == 0) {
                     RefPtr mountRef;
                     char* p3_raw = nullptr;
                     if (!Actor_GetMountedBy(hitRef, &p3_raw) || (mountRef.p = p3_raw, p3_raw != (char*)(g_pPlayer))) {
                         mountRef.p = p3_raw;
                         Actor_FadeOut(hitRef);
                         unsigned new_h;
-                        if (!hitRef || (((Struct_1408fa5d0_hitRef*)hitRef)->unk28 & 0x3FF) == 0) {
+                        if (!hitRef || (((Struct_1408fa5d0_hitRef*)hitRef)->refCount & 0x3FF) == 0) {
                             new_h = BSUntypedPointerHandle_16_10_hNull;
                         } else {
                             unsigned tmp_h;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140c79df0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79df0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79df0_a3) == 0x14, "Struct_140c79df0_a3 layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140c79df0_a3) == 0x14, "Struct_140c79df0_a3 layout")
 namespace {
 // Struct_140c79df0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79df0_cur {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79df0_cur) == 0x18, "Struct_140c79df0_cur layout");
 }
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140c79df0_cur) == 0x18, "Struct_140c79df0_cur layout
 namespace {
 // Struct_140c79df0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79df0_curEnd {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79df0_curEnd) == 0x18, "Struct_140c79df0_curEnd layout");
 }
@@ -40,9 +40,9 @@ namespace {
 // Struct_140c79df0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c79df0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79df0_tls) == 0x20, "Struct_140c79df0_tls layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_140c79df0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c79df0_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79df0_tlsEnd) == 0x20, "Struct_140c79df0_tlsEnd layout");
 }
@@ -104,12 +104,12 @@ struct CdPoint {
 
 extern "C" void sub_140c79df0(__m128** boxA /* src: GUESS (medium) */, __m128** boxB /* src: GUESS (medium) */, Struct_140c79df0_a3* settings /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
     Struct_140c79df0_tls* tls = (Struct_140c79df0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c79df0_cur* cur = (Struct_140c79df0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtBoxBox;
+    Struct_140c79df0_cur* cur = (Struct_140c79df0_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = str_TtBoxBox;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 
     const __m128* shapeB = boxB[0];
@@ -122,7 +122,7 @@ extern "C" void sub_140c79df0(__m128** boxA /* src: GUESS (medium) */, __m128** 
     __m128 relXf[4];
     hkTransform_setMulInverseMul_a4460(relXf, boxA[2], boxB[2]);
 
-    float tol = *(const float*)&settings->unk10;
+    float tol = *(const float*)&settings->tolerance;
     __m128 tolS = _mm_load_ss(&tol);
     __m128 tolV = _mm_shuffle_ps(tolS, tolS, 0);
 
@@ -160,11 +160,11 @@ extern "C" void sub_140c79df0(__m128** boxA /* src: GUESS (medium) */, __m128** 
     }
 
     Struct_140c79df0_tlsEnd* tlsEnd = (Struct_140c79df0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c79df0_curEnd* curEnd = (Struct_140c79df0_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
+    Struct_140c79df0_curEnd* curEnd = (Struct_140c79df0_curEnd*)tlsEnd->streamCursor;
+    if ((uint64_t)curEnd < tlsEnd->streamEnd) {
+        curEnd->timerName = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+        tlsEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
     }
 }

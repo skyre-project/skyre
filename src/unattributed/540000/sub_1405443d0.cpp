@@ -27,7 +27,7 @@ namespace {
 // Struct_1405443d0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405443d0_candidate {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405443d0_candidate) == 0x18, "Struct_1405443d0_candidate layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1405443d0_freeEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405443d0_freeEntry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405443d0_freeEntry) == 0x18, "Struct_1405443d0_freeEntry layout");
@@ -58,9 +58,9 @@ struct Struct_1405443d0_cur;
 namespace {
 // Struct_1405443d0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405443d0_cur {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    Struct_1405443d0_cur* unk10;        // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
+    Struct_1405443d0_cur* next;        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405443d0_cur) == 0x18, "Struct_1405443d0_cur layout");
 }
@@ -87,21 +87,21 @@ extern "C" char sub_1405443d0(clib::BSTScatterTableBody* table /* src: GUESS (me
         }
         mask = table->capacity - 1;
         homeEntry = (Struct_1405443d0_cur*)&((Struct_Holder_cap_el*)storage)[(homeHash & mask)];
-        if (!homeEntry->unk10) {
+        if (!homeEntry->next) {
             char* sentinel = (char*)table->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeEntry, keyPtr);
-            homeEntry->unk08 = *valuePtr;
-            *(char**)&homeEntry->unk10 = sentinel;
+            homeEntry->mappedValue = *valuePtr;
+            *(char**)&homeEntry->next = sentinel;
             --table->free;
             return 1;
         }
         Struct_1405443d0_cur* probe = homeEntry;  // src: GUESS (medium)
         do {
-            if (probe->unk00 == *keyPtr) {
-                probe->unk08 = *valuePtr;
+            if (probe->key == *keyPtr) {
+                probe->mappedValue = *valuePtr;
                 return 1;
             }
-            probe = probe->unk10;
+            probe = probe->next;
         } while ((char*)probe != (char*)table->sentinel);
         unsigned freeCount = table->free;  // src: GUESS (medium)
         freeEntry = 0;
@@ -114,20 +114,20 @@ extern "C" char sub_1405443d0(clib::BSTScatterTableBody* table /* src: GUESS (me
             cursor = mask & (cursor - 1);
             table->good = cursor;
             Struct_1405443d0_candidate* candidate = (Struct_1405443d0_candidate*)&((Struct_Holder_cap_el*)storage)[cursor];  // src: GUESS (medium)
-            if (candidate->unk10) candidate = (Struct_1405443d0_candidate*)freeEntry;
+            if (candidate->next) candidate = (Struct_1405443d0_candidate*)freeEntry;
             freeEntry = (Struct_1405443d0_freeEntry*)candidate;
         } while (!freeEntry);
         table->free = freeCount - 1;
         break;
     }
-    BSCRC32_CRC_8Bytes(&hashOut2, homeEntry->unk00);
+    BSCRC32_CRC_8Bytes(&hashOut2, homeEntry->key);
     Struct_1405443d0_prev* prev = (Struct_1405443d0_prev*)&((Struct_Holder_cap_el*)storage)[(hashOut2 & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
     if ((char*)homeEntry == (char*)prev) {
-        char* savedNext = (char*)homeEntry->unk10;  // src: GUESS (medium)
+        char* savedNext = (char*)homeEntry->next;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(freeEntry, keyPtr);
-        freeEntry->unk08 = *valuePtr;
+        freeEntry->mappedValue = *valuePtr;
         freeEntry->next = savedNext;
-        *(char**)&homeEntry->unk10 = (char*)freeEntry;
+        *(char**)&homeEntry->next = (char*)freeEntry;
     } else {
         Struct_1405443d0_cur_2* cur = (Struct_1405443d0_cur_2*)prev->freeEntry;  // src: GUESS (medium)
         while ((char*)cur != (char*)homeEntry) {
@@ -135,12 +135,12 @@ extern "C" char sub_1405443d0(clib::BSTScatterTableBody* table /* src: GUESS (me
             cur = (Struct_1405443d0_cur_2*)cur->next;
         }
         _mm_storeu_si128((__m128i*)freeEntry, _mm_loadu_si128((const __m128i*)homeEntry));
-        *(unsigned long long*)&freeEntry->next = (unsigned long long)homeEntry->unk10;
+        *(unsigned long long*)&freeEntry->next = (unsigned long long)homeEntry->next;
         prev->freeEntry = (char*)freeEntry;
         char* sentinel = (char*)table->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(homeEntry, keyPtr);
-        homeEntry->unk08 = *valuePtr;
-        *(char**)&homeEntry->unk10 = sentinel;
+        homeEntry->mappedValue = *valuePtr;
+        *(char**)&homeEntry->next = sentinel;
     }
     return 1;
 }

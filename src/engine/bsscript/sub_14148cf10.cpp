@@ -7,8 +7,8 @@ namespace {
 // Struct_14148cf10_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148cf10_elem {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* boundScript;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cf10_elem) == 0x18, "Struct_14148cf10_elem layout");
 }
@@ -17,12 +17,12 @@ namespace {
 // Struct_14148cf10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148cf10_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int lastFree;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* scrapHeap;                        // 18  src: GUESS (medium)
+    void* entries;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cf10_self) == 0x28, "Struct_14148cf10_self layout");
 }
@@ -56,17 +56,17 @@ struct ElemRef {
 }  // namespace
 
 extern "C" void sub_14148cf10(Struct_14148cf10_self* self /* src: GUESS (high) */) {
-    Struct_14148cf10_elem* elem = (Struct_14148cf10_elem*)self->unk20;  // src: GUESS (medium) element array base
+    Struct_14148cf10_elem* elem = (Struct_14148cf10_elem*)self->entries;  // src: GUESS (medium) element array base
     if (elem) {
-        unsigned int remaining = self->unk04;  // src: GUESS (medium) element count
+        unsigned int remaining = self->capacity;  // src: GUESS (medium) element count
         if (remaining) {
             do {
                 --remaining;
-                if (elem->unk10) {
+                if (elem->next) {
                     try {
-                        EmptyFunction_8d550(elem, &elem->unk08);
-                        elem->unk10 = nullptr;
-                        BSScript_BoundScript_DecRef(elem->unk08);
+                        EmptyFunction_8d550(elem, &elem->boundScript);
+                        elem->next = nullptr;
+                        BSScript_BoundScript_DecRef(elem->boundScript);
                         BSFixedString_Release(elem);
                     } catch (...) {
                         throw;
@@ -74,15 +74,15 @@ extern "C" void sub_14148cf10(Struct_14148cf10_self* self /* src: GUESS (high) *
                 }
                 ++elem;
             } while (remaining);
-            elem = (Struct_14148cf10_elem*)self->unk20;
+            elem = (Struct_14148cf10_elem*)self->entries;
         }
         // heap at +0x18 frees the array (ScrapHeap::Deallocate)
-        ScrapHeap_Deallocate((ScrapHeap*)self->unk18, elem);
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        ScrapHeap_Deallocate((ScrapHeap*)self->scrapHeap, elem);
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->lastFree = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->lastFree = 0;
     }
 }

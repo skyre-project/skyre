@@ -20,28 +20,28 @@ namespace {
 // Struct_140e3e8f0_textContext: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3e8f0_textContext {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int RefCount;                 // 08  src: GUESS (low) (field of GFxTextAllocator)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    void* TextFormatStorage;                        // 10  src: GUESS (low) (field of GFxTextAllocator)
+    void* paragraphFormats;                        // 18  src: GUESS (low)
+    unsigned int TextFormatStorageCap;                 // 20  src: GUESS (low) (field of GFxTextAllocator)
+    unsigned int paragraphFormatLimit;                 // 24  src: GUESS (low)
+    unsigned int NewParagraphId;                 // 28  src: GUESS (low) (field of GFxTextAllocator)
     unsigned char _pad_2C[0x4];
     void* textFactory;                        // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char fontList[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     void* unk60;                        // 60
     void* unk68;                        // 68
-    unsigned int unk70;                 // 70
+    unsigned int color;                 // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
     unsigned char unk78;                // 78
     unsigned char _pad_79[0x1];
     unsigned short unk7A;  // 7A
     unsigned char _pad_7C[0x4];
-    unsigned char unk80;  // 80
+    unsigned char Flags;  // 80  src: GUESS (low) (field of GFxTextAllocator)
     unsigned char _pad_81[0x7];
 };
 static_assert(sizeof(Struct_140e3e8f0_textContext) == 0x88, "Struct_140e3e8f0_textContext layout");
@@ -59,24 +59,24 @@ extern "C" StyledTextContextRecord* sub_140e3e8f0(GFxStyledText* self /* src: GU
         result = 0;
         if (textContext != 0) {
             textContext->unk00 = GRefCountImplCore_vftable;
-            textContext->unk08 = 1;
+            textContext->RefCount = 1;
             textContext->unk00 = GFxTextAllocator_vftable;
-            textContext->unk10 = 0;
-            textContext->unk18 = 0;
-            textContext->unk20 = 100;
-            textContext->unk24 = 100;
-            textContext->unk28 = 1;
+            textContext->TextFormatStorage = 0;
+            textContext->paragraphFormats = 0;
+            textContext->TextFormatStorageCap = 100;
+            textContext->paragraphFormatLimit = 100;
+            textContext->NewParagraphId = 1;
             textContext->textFactory = textFactory;
             textContext->unk38 = 1;
-            GFxValue_ctor_fcc30(&textContext->unk40, (GMemoryHeap*)textFactory);
+            GFxValue_ctor_fcc30(&textContext->fontList, (GMemoryHeap*)textFactory);
             GFxValue_ctor_fcc30(&textContext->unk50, (GMemoryHeap*)textFactory);
             textContext->unk60 = 0;
             textContext->unk68 = 0;
-            textContext->unk70 = 0xff000000u;
+            textContext->color = 0xff000000u;
             textContext->unk74 = 0;
             textContext->unk78 = 0;
             textContext->unk7A = 0;
-            textContext->unk80 = 0;
+            textContext->Flags = 0;
             result = textContext;
         }
         if (self->pTextAllocator != 0) GRefCountNTSImpl_Release(self->pTextAllocator);  // release previous value before replacing

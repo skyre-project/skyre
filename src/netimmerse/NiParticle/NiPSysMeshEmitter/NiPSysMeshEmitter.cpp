@@ -22,11 +22,11 @@ namespace {
 // Struct_140fb2e30_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb2e30_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* _data;                        // 08  src: GUESS (low) (field of NiTObjectArray)
+    unsigned short _capacity;               // 10  src: GUESS (low) (field of NiTObjectArray)
     unsigned short size;               // 12  src: GUESS (low)
-    unsigned short unk14;               // 14
-    unsigned short unk16;               // 16
+    unsigned short _size;               // 14  src: GUESS (low) (field of NiTObjectArray)
+    unsigned short _growthSize;               // 16  src: GUESS (low) (field of NiTObjectArray)
 };
 static_assert(sizeof(Struct_140fb2e30_arr) == 0x18, "Struct_140fb2e30_arr layout");
 }
@@ -233,7 +233,7 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
             unsigned short size = arr->size;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (high)
             if (idx < size) {
-                char** data = (char**)arr->unk08;  // src: GUESS (medium)
+                char** data = (char**)arr->_data;  // src: GUESS (medium)
                 do {
                     if (!data[idx]) {
                         found = true;
@@ -243,12 +243,12 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
                 } while (idx < size);
             }
             if (found) {
-                AssignSlot(&((char**)arr->unk08)[idx], obj);
-                ++arr->unk14;
+                AssignSlot(&((char**)arr->_data)[idx], obj);
+                ++arr->_size;
             } else {
                 unsigned pos = size;  // src: GUESS (medium)
-                if (pos >= arr->unk10)
-                    NiTObjectArray_SetSize_b5360((char*)arr, (unsigned)arr->unk16 + pos);
+                if (pos >= arr->_capacity)
+                    NiTObjectArray_SetSize_b5360((char*)arr, (unsigned)arr->_growthSize + pos);
                 if (NiTObjectArray_NiPointer_AddFirstEmpty_guard > boot_tls2a08) {
                     crt_Init_thread_header(&NiTObjectArray_NiPointer_AddFirstEmpty_guard);
                     if (NiTObjectArray_NiPointer_AddFirstEmpty_guard == -1) {
@@ -260,17 +260,17 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
                 if (pos >= arr->size) {
                     arr->size = size + 1;
                     if (obj != g_pNiRefObject_3)
-                        ++arr->unk14;
+                        ++arr->_size;
                 } else {
-                    char** data = (char**)arr->unk08;  // src: GUESS (medium)
+                    char** data = (char**)arr->_data;  // src: GUESS (medium)
                     if (obj == g_pNiRefObject_3) {
                         if (data[pos] != g_pNiRefObject_3)
-                            --arr->unk14;
+                            --arr->_size;
                     } else if (data[pos] == g_pNiRefObject_3) {
-                        ++arr->unk14;
+                        ++arr->_size;
                     }
                 }
-                AssignSlot(&((char**)arr->unk08)[pos], obj);
+                AssignSlot(&((char**)arr->_data)[pos], obj);
             }
         }
     }

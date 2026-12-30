@@ -46,7 +46,7 @@ struct Struct_140cd28f0_src {
     unsigned int tickCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    unsigned char unk18[0x8];           // 18
+    unsigned char spData[0x8];           // 18  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
@@ -91,7 +91,7 @@ Struct_140ccdc90* BSSoundMessage::sub_140cd28f0(void* src__p) {
     dst->unk04 = src->unk04;
     dst->tickCount = src->tickCount;
     *(unsigned long long*)&dst->unk10 = src->unk10;
-    BSSoundMessage_SetSPData(dst, &src->unk18);  // src: GUESS (low)
+    BSSoundMessage_SetSPData(dst, &src->spData);  // src: GUESS (low)
     *(unsigned int*)&dst->unk20 = src->unk20;
     *(unsigned int*)&dst->unk24 = src->unk24;
     *(unsigned int*)&dst->unk28 = src->unk28;

@@ -19,15 +19,15 @@ struct Struct_140e13850_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
-    long long unk20;                    // 20
+    long long threadFunction;                    // 20  src: GUESS (medium)
     long long userHandle;                    // 28  src: GUESS (low)
-    int unk30;                          // 30
-    int unk34;                          // 34
+    int threadFlags;                          // 30  src: GUESS (medium)
+    int suspendCount;                          // 34  src: GUESS (medium)
     long long stackSize;                    // 38  src: GUESS (low)
     int processor;                          // 40  src: GUESS (low)
-    int unk44;                          // 44
-    long long unk48;                    // 48
-    int unk50;                          // 50
+    int priority;                          // 44  src: GUESS (medium)
+    long long threadHandle;                    // 48  src: GUESS (medium)
+    int exitCode;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140e13850_self) == 0x58, "Struct_140e13850_self layout");
@@ -42,14 +42,14 @@ extern "C" void* sub_140e13850(GThread* thread, long long threadFunction, long l
     GWaitable_ctor((void**)thread, 1);
     self->unk00 = GThread_vftable;
     self->unk18 = GThread_vftable_GAcquireInterface;
-    self->unk30 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk34 = 0;
+    self->threadFlags = 0;
+    self->threadHandle = 0;
+    self->exitCode = 0;
+    self->suspendCount = 0;
     self->processor = processor;
     self->stackSize = stackSize;
-    self->unk44 = 3;
-    self->unk20 = unk20;
+    self->priority = 3;
+    self->threadFunction = unk20;
     self->userHandle = userHandle;
     if (initialState)
         (*(void (**)(void*))((Struct_140e13850_unk00*)self->unk00)->unk28)(self);

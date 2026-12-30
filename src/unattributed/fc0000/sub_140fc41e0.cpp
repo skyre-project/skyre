@@ -12,7 +12,7 @@ namespace {
 // Struct_140fc41e0_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc41e0_unk08_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* cache;  // 08  src: GUESS (low)
 };
 }
 
@@ -31,9 +31,9 @@ struct Opaque_140fc41e0_p;
 namespace {
 // Struct_140fc41e0_nodeTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc41e0_nodeTable {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    char* unk08;                        // 08
+    unsigned int count;                 // 00  src: GUESS (medium)
+    unsigned int tlsIndex;                 // 04  src: GUESS (medium)
+    char* entries;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc41e0_nodeTable) == 0x10, "Struct_140fc41e0_nodeTable layout");
 }
@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_140fc41e0_nodeTable) == 0x10, "Struct_140fc41e0_node
 namespace {
 // Struct_140fc41e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc41e0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc41e0_node) == 0x10, "Struct_140fc41e0_node layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_140fc41e0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc41e0_owner {
     Struct_140fc41e0_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    void* hazards;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* threadCount;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc41e0_owner) == 0x30, "Struct_140fc41e0_owner layout");
 }
@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140fc41e0_owner) == 0x30, "Struct_140fc41e0_owner la
 namespace {
 // Struct_140fc41e0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc41e0_obj {
-    Struct_140fc41e0_owner* unk00;  // 00
+    Struct_140fc41e0_owner* owner;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     void* freeHead;                        // 38  src: GUESS (low)
     unsigned int freedCount;                 // 40  src: GUESS (low)
@@ -91,26 +91,26 @@ struct TagScope {
 extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS (high) */) {
     unsigned int index = 0;  // src: GUESS (medium)
     int prevIndex = 0;  // src: GUESS (medium)
-    if (nodeTable->unk00) {
+    if (nodeTable->count) {
         unsigned long long* tlsSlot = (unsigned long long*)((char*)__readgsqword(0x58) + 8ULL * g_tls_index);  // src: GUESS (medium)
         unsigned long long* savedSlot = tlsSlot;  // src: GUESS (medium)
         do {
-            Struct_140fc41e0_obj* obj = (Struct_140fc41e0_obj*)((Struct_140fc41e0_unk08_el*)nodeTable->unk08)[index].unk08;  // src: GUESS (medium)
+            Struct_140fc41e0_obj* obj = (Struct_140fc41e0_obj*)((Struct_140fc41e0_unk08_el*)nodeTable->entries)[index].cache;  // src: GUESS (medium)
             if (obj) {
                 if (obj->freedCount) {
                     unsigned int* tagWord = (unsigned int*)(*tlsSlot + 0x768);  // src: GUESS (medium)
                     do {
                         TagScope scope(tagWord);  // src: GUESS (medium)
-                        Struct_140fc41e0_owner* owner = obj->unk00;  // src: GUESS (medium)
-                        unsigned int count = 3 * *(unsigned int*)owner->unk28;  // src: GUESS (medium)
+                        Struct_140fc41e0_owner* owner = obj->owner;  // src: GUESS (medium)
+                        unsigned int count = 3 * *(unsigned int*)owner->threadCount;  // src: GUESS (medium)
                         u64 bytes = 8ULL * count;  // src: GUESS (medium)
                         unsigned long long* buf = 0;  // src: GUESS (medium)
                         MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&buf, bytes, 8);
-                        crt_memcpy(buf, owner->unk08, bytes);
+                        crt_memcpy(buf, owner->hazards, bytes);
                         char* freeHead = nullptr;  // src: GUESS (medium)
                         int freedCount = 0;  // src: GUESS (medium)
                         for (Struct_140fc41e0_node* node = (Struct_140fc41e0_node*)obj->freeHead; node; node = (Struct_140fc41e0_node*)obj->freeHead) {  // src: GUESS (medium)
-                            obj->freeHead = node->unk08;
+                            obj->freeHead = node->next;
                             unsigned int k = 0;  // src: GUESS (medium)
                             if (count) {
                                 unsigned long long* cursor = buf;  // src: GUESS (medium)
@@ -121,16 +121,16 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
                                     if (k >= count)
                                         goto LABEL_11;
                                 }
-                                node->unk08 = freeHead;
+                                node->next = freeHead;
                                 freeHead = (char*)node;
                                 ++freedCount;
                             } else {
                             LABEL_11:
                                 // Node not in the snapshot: release its owned reference.
-                                node->unk08 = nullptr;
-                                ((void (*)(void*, void*))(*(const SynchronizedMap_vtbl**)owner)->ReleaseItem)(owner, node->unk00);  // class: RECORDED (receiver seen in the original game)
-                                Struct_140fc41e0_node* ref = (Struct_140fc41e0_node*)node->unk08;  // src: GUESS (medium)
-                                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+                                node->next = nullptr;
+                                ((void (*)(void*, void*))(*(const SynchronizedMap_vtbl**)owner)->ReleaseItem)(owner, node->item);  // class: RECORDED (receiver seen in the original game)
+                                Struct_140fc41e0_node* ref = (Struct_140fc41e0_node*)node->next;  // src: GUESS (medium)
+                                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->next, -1) == 1)
                                     ((PolymorphicObject*)ref)->DeletingDtor(1);
                                 operator_delete_sized(node, 0x18);
                             }
@@ -145,11 +145,11 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
                 tlsSlot = savedSlot;
             }
             prevIndex = ++index;
-        } while (index < nodeTable->unk00);
+        } while (index < nodeTable->count);
     }
-    Opaque_140fc41e0_p* p = (Opaque_140fc41e0_p*)nodeTable->unk08;
+    Opaque_140fc41e0_p* p = (Opaque_140fc41e0_p*)nodeTable->entries;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
-    return TlsFree(nodeTable->unk04);
+    return TlsFree(nodeTable->tlsIndex);
 }

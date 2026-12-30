@@ -33,9 +33,9 @@ struct Struct_1402220e0_d {
     int unk60;                          // 60
     signed char unk64;                  // 64
     unsigned char _pad_65[0x3];
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
+    int scaleX;                          // 68  src: GUESS (low)
+    int scaleY;                          // 6C  src: GUESS (low)
+    int scaleZ;                          // 70  src: GUESS (low)
 };
 }
 struct MemoryManager;
@@ -46,7 +46,7 @@ namespace {
 // Struct_1402220e0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402220e0_item {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* source;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402220e0_item) == 0x40, "Struct_1402220e0_item layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1402220e0_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402220e0_match {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int cloneCount;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402220e0_match) == 0x44, "Struct_1402220e0_match layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_1402220e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402220e0_node {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
-    char* unk38;                        // 38
+    unsigned char extraClones[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* clone;                        // 30  src: GUESS (medium)
+    char* source;                        // 38  src: GUESS (medium)
     unsigned int count;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
@@ -150,21 +150,21 @@ extern "C" void sub_1402220e0(ClonedObjectCacheNode* head /* src: GUESS (medium)
         while (!match) {
             void** next = (void**)cursor->next;  // src: GUESS (medium)
             if (!next && !cursor->item) goto create;
-            if (cursor->item && ((Struct_1402220e0_item*)cursor->item)->unk38 == (char*)key) match = (Struct_1402220e0_match*)cursor->item;
+            if (cursor->item && ((Struct_1402220e0_item*)cursor->item)->source == (char*)key) match = (Struct_1402220e0_match*)cursor->item;
             cursor = (ClonedObjectCacheNode*)next;
             if (!next) {
                 if (!match) goto create;
                 break;
             }
         }
-        match->unk40 += count;
+        match->cloneCount += count;
     } else {
     create:
         Struct_1402220e0_node* node = (Struct_1402220e0_node*)MMAlloc(0x48);  // src: GUESS (medium)
         if (node) {
             BSTArray_ctor_22890(node, count);
-            BSTArray_ctor_22890(&node->unk18, count);
-            node->unk38 = (char*)key;
+            BSTArray_ctor_22890(&node->extraClones, count);
+            node->source = (char*)key;
             node->count = count;
             CloneProc cloneProc;  // src: GUESS (medium)
             *(long long*)&((Struct_1402220e0_d*)cloneProc.d)->unk0C = 0;
@@ -177,10 +177,10 @@ extern "C" void sub_1402220e0(ClonedObjectCacheNode* head /* src: GUESS (medium)
             ((Struct_1402220e0_d*)cloneProc.d)->unk58 = 0;
             ((Struct_1402220e0_d*)cloneProc.d)->unk60 = g_TES_ctor_int_3;
             ((Struct_1402220e0_d*)cloneProc.d)->unk64 = g_TESBoundObject_Clone3D_77e20_flag;
-            ((Struct_1402220e0_d*)cloneProc.d)->unk68 = 0x3f800000;
-            ((Struct_1402220e0_d*)cloneProc.d)->unk6C = 0x3f800000;
-            ((Struct_1402220e0_d*)cloneProc.d)->unk70 = 0x3f800000;
-            node->unk30 = NiObject_Clone_dc920(key, (NiCloningProcess*)cloneProc.d);
+            ((Struct_1402220e0_d*)cloneProc.d)->scaleX = 0x3f800000;
+            ((Struct_1402220e0_d*)cloneProc.d)->scaleY = 0x3f800000;
+            ((Struct_1402220e0_d*)cloneProc.d)->scaleZ = 0x3f800000;
+            node->clone = NiObject_Clone_dc920(key, (NiCloningProcess*)cloneProc.d);
         } else {
             node = 0;
         }

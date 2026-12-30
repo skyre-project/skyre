@@ -13,7 +13,7 @@ namespace {
 // Struct_14020ca20_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14020ca20_self_h {
     unsigned char _pad_0[0x6168];
-    unsigned char unk6168[0x8];  // 6168
+    unsigned char freeSlots[0x8];  // 6168  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_14020ca20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020ca20_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020ca20_entry) == 0x20, "Struct_14020ca20_entry layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14020ca20_exp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ca20_exp {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020ca20_exp) == 0x18, "Struct_14020ca20_exp layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14020ca20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ca20_self {
     unsigned char _pad_0[0x120];
-    int unk120;  // 120
+    int bucketOffset;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020ca20_self) == 0x124, "Struct_14020ca20_self layout");
 }
@@ -55,8 +55,8 @@ namespace {
 // Struct_14020ca20_bucketList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020ca20_bucketList {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    void* unk70;                        // 70
+    unsigned char lock[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* tail;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020ca20_bucketList) == 0x78, "Struct_14020ca20_bucketList layout");
 }
@@ -122,7 +122,7 @@ extern "C" int sub_14020ca20(
                     Sleep(1);
             }
             if (prev) {
-                volatile long long* slot = &((volatile long long*)((Struct_14020ca20_self_h*)self)->unk6168)[(unsigned long long)nv];  // src: GUESS (medium)
+                volatile long long* slot = &((volatile long long*)((Struct_14020ca20_self_h*)self)->freeSlots)[(unsigned long long)nv];  // src: GUESS (medium)
                 Desc* p = (Desc*)*slot;  // src: GUESS (low)
                 Desc* exp;  // src: GUESS (low)
                 for (;;) {
@@ -144,7 +144,7 @@ extern "C" int sub_14020ca20(
                 exp->d = desc->d;
                 exp->e = desc->e;
                 exp->f = desc->f;
-                BSFixedString_ctor_b1040(((Struct_14020ca20_exp*)exp)->unk10, keyHandle);
+                BSFixedString_ctor_b1040(((Struct_14020ca20_exp*)exp)->name, keyHandle);
             }
         }
         if (done) break;
@@ -152,13 +152,13 @@ extern "C" int sub_14020ca20(
         unsigned char scratch;  // src: GUESS (low)
         sub_14020a740(self + 0x60, &s, &scratch);
     }
-    Struct_14020ca20_bucketList* bucketList = (Struct_14020ca20_bucketList*)&((Struct_14020ca20_self_el*)self)[(unsigned long long)((((Struct_14020ca20_self*)self)->unk120 + bucket) & 7)];  // src: GUESS (medium)
+    Struct_14020ca20_bucketList* bucketList = (Struct_14020ca20_bucketList*)&((Struct_14020ca20_self_el*)self)[(unsigned long long)((((Struct_14020ca20_self*)self)->bucketOffset + bucket) & 7)];  // src: GUESS (medium)
     if (entry) {
-        volatile long* lk = (volatile long*)&bucketList->unk60;  // src: GUESS (medium)
+        volatile long* lk = (volatile long*)&bucketList->lock;  // src: GUESS (medium)
         while (_InterlockedCompareExchange(lk, 1, 0) != 0) Sleep(0);
         _mm_mfence();
-        *(char**)bucketList->unk70 = (char*)entry;
-        bucketList->unk70 = &entry->unk18;
+        *(char**)bucketList->tail = (char*)entry;
+        bucketList->tail = &entry->next;
         *lk = 0;
         _mm_mfence();
     }

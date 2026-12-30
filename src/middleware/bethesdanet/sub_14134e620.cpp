@@ -10,7 +10,7 @@ namespace {
 // Struct_14134e620_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14134e620_state_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char destroyFn[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134e620_state_2) == 0x90, "Struct_14134e620_state_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14134e620_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134e620_obj {
     unsigned char _pad_0[0xED0];
-    unsigned char unkED0[0x5A8];        // ED0  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x5A8];        // ED0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk1478;         // 1478
     unsigned long long unk1480;         // 1480
     unsigned long long unk1488;         // 1488
@@ -34,9 +34,9 @@ namespace {
 // Struct_14134e620_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134e620_state {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* response;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char hasResponse;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14134e620_state) == 0x4D0, "Struct_14134e620_state layout");
@@ -101,8 +101,8 @@ extern "C" uint64_t* sub_14134e620(uint64_t* self /* src: GUESS (medium) */, uin
     Struct_14134e620_obj* obj = (Struct_14134e620_obj*)g_bnet_ModDetails_dtor_pItem(0x2B40);
     memset(obj, 0, 0x2B40);
     bnet_Mods_CollectionInfo_ctor((char*)obj);
-    memset(&obj->unkED0, 0, 0x5A8);
-    bnet_Mods_MediaInfo_ctor((char*)&obj->unkED0);
+    memset(&obj->mediaInfo, 0, 0x5A8);
+    bnet_Mods_MediaInfo_ctor((char*)&obj->mediaInfo);
     obj->unk1478 = 0;
     obj->unk1480 = 0;
     obj->unk1488 = 0;
@@ -149,16 +149,16 @@ extern "C" uint64_t* sub_14134e620(uint64_t* self /* src: GUESS (medium) */, uin
             guard.deleter = nullptr;
         } else {
             Struct_14134e620_state* state = (Struct_14134e620_state*)self[0x4605];
-            void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14134e620_state_2*)state)->unk88;
-            *(void* (**)(char*))((Struct_14134e620_state_2*)state)->unk88 = &bnet_Mods_DeleteCollectionResponse;
+            void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14134e620_state_2*)state)->destroyFn;
+            *(void* (**)(char*))((Struct_14134e620_state_2*)state)->destroyFn = &bnet_Mods_DeleteCollectionResponse;
             guard.deleter = oldDel;
-            char* oldPtr = state->unk80;
-            state->unk80 = (char*)obj;
+            char* oldPtr = state->response;
+            state->response = (char*)obj;
             guard.ptr = oldPtr;
             if (oldDel) {
                 oldDel(oldPtr);
             }
-            state->unk4C8 = 1;
+            state->hasResponse = 1;
             *(long long*)(self[0x4605] + 0x90) = statusVal;
             uint64_t resPtr = self[0x4605];
             self[0x4605] = 0;

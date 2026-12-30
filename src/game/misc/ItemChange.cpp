@@ -20,7 +20,7 @@ namespace {
 // Struct_140229db0_unk08: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
 struct Struct_140229db0_unk08 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140229db0_140229db0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140229db0_140229db0 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 extern "C" float ExtraDataList_GetCurrentCharge(void* list);  // 140164950
@@ -47,8 +47,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_140229db0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140229db0_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 }
 extern "C" BaseExtraList* ExtraDataList_ctor(void* p);  // 140157420
@@ -172,25 +172,25 @@ void ItemChange::SetItemOwnership(TESForm* item /* src: GUESS (medium) */) {
         if (!hdr) return;
         void** payload = (void**)hdr[0];  // src: GUESS (medium) head payload object
         if (!payload) return;
-        Struct_140229db0_cur* next = (Struct_140229db0_cur*)((Struct_140229db0_unk08*)hdr)->unk08;  // src: GUESS (medium) second node
+        Struct_140229db0_cur* next = (Struct_140229db0_cur*)((Struct_140229db0_unk08*)hdr)->next;  // src: GUESS (medium) second node
         if (next || payload) {
             Struct_140229db0_cur* cur = (Struct_140229db0_cur*)hdr;  // src: GUESS (medium) node walker
             void** prev = hdr;  // src: GUESS (medium) node before cur
-            while ((void**)cur->unk00 != payload) {
+            while ((void**)cur->item != payload) {
                 prev = (void**)cur;
-                cur = (Struct_140229db0_cur*)cur->unk08;
+                cur = (Struct_140229db0_cur*)cur->next;
                 if (!cur) goto done;
             }
             if ((void**)cur != hdr) {
-                ((Struct_140229db0_unk08*)prev)->unk08 = cur->unk08;
-                cur->unk08 = nullptr;
+                ((Struct_140229db0_unk08*)prev)->next = cur->next;
+                cur->next = nullptr;
                 ExtraDataList_dtor_c6f30(cur, 1);
                 goto done;
             }
             if (next) {
-                ((Struct_140229db0_unk08*)hdr)->unk08 = next->unk08;
-                hdr[0] = next->unk00;
-                next->unk08 = nullptr;
+                ((Struct_140229db0_unk08*)hdr)->next = next->next;
+                hdr[0] = next->item;
+                next->next = nullptr;
                 ExtraDataList_dtor_c6f30(next, 1);
                 goto done;
             }
@@ -217,8 +217,8 @@ void ItemChange::SetItemOwnership(TESForm* item /* src: GUESS (medium) */) {
     if (obj) {
         if (hdr[0]) {
             void** n = (void**)new Hdr(hdr[0]);  // src: GUESS (medium) node pushed down the chain
-            ((Struct_140229db0_140229db0*)n)->unk08 = ((Struct_140229db0_unk08*)hdr)->unk08;
-            ((Struct_140229db0_unk08*)hdr)->unk08 = n;
+            ((Struct_140229db0_140229db0*)n)->next = ((Struct_140229db0_unk08*)hdr)->next;
+            ((Struct_140229db0_unk08*)hdr)->next = n;
             hdr[0] = obj;
             return;
         }

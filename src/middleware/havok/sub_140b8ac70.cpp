@@ -10,7 +10,7 @@ namespace {
 // Struct_140b8ac70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8ac70_obj {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8ac70_obj) == 0x178, "Struct_140b8ac70_obj layout");
 }
@@ -19,13 +19,13 @@ namespace {
 // Struct_140b8ac70_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8ac70_body {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inertiaInverse[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationColumnX[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationColumnY[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationColumnZ[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char centerOfMass[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8ac70_body) == 0x78, "Struct_140b8ac70_body layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_140b8ac70_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8ac70_a4 {
     unsigned char _pad_0[0x230];
-    unsigned char unk230[0x10];         // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8ac70_a4) == 0x248, "Struct_140b8ac70_a4 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140b8ac70_a7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8ac70_a7 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8ac70_a7) == 0x18, "Struct_140b8ac70_a7 layout");
 }
@@ -103,13 +103,13 @@ extern "C" void sub_140b8ac70(
     Struct_140b8ac70_obj* obj = (Struct_140b8ac70_obj*)motionA;
 
     do {
-        __m128 angVel = *(__m128*)body->unk20;
-        __m128 r2 = *(__m128*)body->unk60;
-        __m128 r0 = *(__m128*)body->unk40;
-        __m128 diff = _mm_sub_ps(*pPivot, *(__m128*)body->unk70);
-        entry->inertia = *(__m128*)body->unk30;
-        outPair->v[0] = *(__m128*)body->unk10;
-        __m128 r1 = *(__m128*)body->unk50;
+        __m128 angVel = *(__m128*)body->angularVelocity;
+        __m128 r2 = *(__m128*)body->rotationColumnZ;
+        __m128 r0 = *(__m128*)body->rotationColumnX;
+        __m128 diff = _mm_sub_ps(*pPivot, *(__m128*)body->centerOfMass);
+        entry->inertia = *(__m128*)body->inertiaInverse;
+        outPair->v[0] = *(__m128*)body->linearVelocity;
+        __m128 r1 = *(__m128*)body->rotationColumnY;
         entry->relPos = diff;
 
         __m128 u0 = _mm_unpacklo_ps(r0, r1);
@@ -129,15 +129,15 @@ extern "C" void sub_140b8ac70(
 
         hkMatrix3_Transpose(&matA);
 
-        __m128 invI = *(__m128*)body->unk30;
+        __m128 invI = *(__m128*)body->inertiaInverse;
         matB.r[0] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x00), matA.r[0]);
         matB.r[1] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x55), matA.r[1]);
         matB.r[2] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0xAA), matA.r[2]);
 
-        hkMatrix3_setMul(&entry->pad[0], &matB, &body->unk40);
+        hkMatrix3_setMul(&entry->pad[0], &matB, &body->rotationColumnX);
 
         ++outPair;
-        char* mPtr = (char*)&obj->unk170;
+        char* mPtr = (char*)&obj->transform;
         obj = (Struct_140b8ac70_obj*)motionB;
         entry->motion = mPtr;
         body = (Struct_140b8ac70_body*)impulseOut;
@@ -208,15 +208,15 @@ extern "C" void sub_140b8ac70(
     __m128 contactA = pairVecs[0].v[0];
     dstBody[1] = contactA;
     if (motionA->unk160 != 5) {
-        *(__m128*)((Struct_140b8ac70_a4*)motionA)->unk230 = contactA;
-        *(__m128*)((Struct_140b8ac70_a4*)motionA)->unk240 = pairVecs[0].v[1];
+        *(__m128*)((Struct_140b8ac70_a4*)motionA)->linearVelocity = contactA;
+        *(__m128*)((Struct_140b8ac70_a4*)motionA)->angularVelocity = pairVecs[0].v[1];
     }
 
     __m128 contactB = pairVecs[1].v[0];
-    *(__m128*)&impulseOut->unk10 = contactB;
+    *(__m128*)&impulseOut->linearVelocity = contactB;
     if (motionB->unk160 != 5) {
-        *(__m128*)((Struct_140b8ac70_a4*)motionB)->unk230 = contactB;
-        *(__m128*)((Struct_140b8ac70_a4*)motionB)->unk240 = pairVecs[1].v[1];
+        *(__m128*)((Struct_140b8ac70_a4*)motionB)->linearVelocity = contactB;
+        *(__m128*)((Struct_140b8ac70_a4*)motionB)->angularVelocity = pairVecs[1].v[1];
     }
 
     __m128* pVel = &pairVecs[0].v[1];

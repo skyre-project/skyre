@@ -25,7 +25,7 @@ namespace {
 // Struct_1414ac250_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ac250_cur_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long parentName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ac250_cur_2) == 0x10, "Struct_1414ac250_cur_2 layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_1414ac250_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ac250_out {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414ac250_out) == 0x20, "Struct_1414ac250_out layout");
@@ -43,11 +43,11 @@ static_assert(sizeof(Struct_1414ac250_out) == 0x20, "Struct_1414ac250_out layout
 namespace {
 // Struct_1414ac250_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac250_cur {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long parentName;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned int unk28;  // 28
+    unsigned int memberCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1414ac250_cur) == 0x30, "Struct_1414ac250_cur layout");
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1414ac250_cur) == 0x30, "Struct_1414ac250_cur layout
 namespace {
 // Struct_1414ac250_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac250_tlsSlot {
-    Struct_1414ac250_unk00* unk00;  // 00
+    Struct_1414ac250_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ac250_tlsSlot) == 0x8, "Struct_1414ac250_tlsSlot layout");
 }
@@ -68,9 +68,9 @@ namespace {
 // Struct_1414ac250_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ac250_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     Struct_1414ac250_node* buckets;  // 28  src: GUESS (low)
 };
@@ -79,9 +79,9 @@ static_assert(sizeof(Struct_1414ac250_table) == 0x30, "Struct_1414ac250_table la
 namespace {
 // Struct_1414ac250_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ac250_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* typeInfo;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ac250_node) == 0x18, "Struct_1414ac250_node layout");
 }
@@ -198,7 +198,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
         unsigned count = 0;  // src: GUESS (medium) accumulated refcount
         Struct_1414ac250_tlsSlot* tlsSlot = (Struct_1414ac250_tlsSlot*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);  // src: GUESS (medium)
         while (!done) {
-            if (BSFixedString_QEmptyString_guard > tlsSlot->unk00->unk2A08) {
+            if (BSFixedString_QEmptyString_guard > tlsSlot->tlsBlock->unk2A08) {
                 crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
                 if (BSFixedString_QEmptyString_guard == -1) {
                     Opaque_1414ac250_src* src = (Opaque_1414ac250_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
@@ -207,9 +207,9 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
                     crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
                 }
             }
-            unsigned long long key = ((Struct_1414ac250_cur_2*)cur)->unk08;  // src: GUESS (medium)
+            unsigned long long key = ((Struct_1414ac250_cur_2*)cur)->parentName;  // src: GUESS (medium)
             done = key == BSFixedString_QEmptyString_empty;
-            count += *(unsigned*)&cur->unk28;
+            count += *(unsigned*)&cur->memberCount;
             if (key != BSFixedString_QEmptyString_empty) {
                 unsigned hash;  // src: GUESS (medium) bucket hash of key
                 Struct_1414ac250_table* table = (Struct_1414ac250_table*)*owner;  // src: GUESS (medium)
@@ -217,18 +217,18 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
                 Struct_1414ac250_node* buckets = table->buckets;  // src: GUESS (medium)
                 if (!buckets)
                     goto L13;
-                unsigned long long idx = (unsigned long long)(table->unk0C - 1) & hash;  // src: GUESS (medium)
+                unsigned long long idx = (unsigned long long)(table->capacity - 1) & hash;  // src: GUESS (medium)
                 Struct_1414ac250_node* node = &buckets[idx];  // src: GUESS (medium)
-                if (!node->unk10)
+                if (!node->next)
                     goto L13;
-                while (node->unk00 != ((Struct_1414ac250_cur_2*)cur)->unk08) {
-                    node = (Struct_1414ac250_node*)node->unk10;
-                    if ((char*)node == (char*)table->unk18)
+                while (node->key != ((Struct_1414ac250_cur_2*)cur)->parentName) {
+                    node = (Struct_1414ac250_node*)node->next;
+                    if ((char*)node == (char*)table->sentinel)
                         goto L13;
                 }
-                volatile long* next = (volatile long*)node->unk08;  // src: GUESS (medium)
-                if (next != &cur->unk00) {
-                    volatile long* prev = &cur->unk00;  // src: GUESS (medium) node to release
+                volatile long* next = (volatile long*)node->typeInfo;  // src: GUESS (medium)
+                if (next != &cur->refCount) {
+                    volatile long* prev = &cur->refCount;  // src: GUESS (medium) node to release
                     cur = (Struct_1414ac250_cur*)next;
                     if (next)
                         _InterlockedIncrement(next);
@@ -240,8 +240,8 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
             }
         }
         if (count) {
-            if (((Struct_1414ac250_out*)out)->unk08)
-                ((Struct_1414ac250_out*)out)->unk18 = 0;
+            if (((Struct_1414ac250_out*)out)->entries)
+                ((Struct_1414ac250_out*)out)->count = 0;
             if (sub_1414af250(out, count) && BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(owner, ctx, out)) {
                 result = 1;
                 goto L13;
@@ -249,13 +249,13 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
             goto L13;
         }
         result = 1;
-        if (((Struct_1414ac250_out*)out)->unk08) {
+        if (((Struct_1414ac250_out*)out)->entries) {
             BSScrapArrayAllocator_Deallocate(out);
-            ((Struct_1414ac250_out*)out)->unk18 = 0;
+            ((Struct_1414ac250_out*)out)->count = 0;
         }
     }
 L13:
-    guard.p = &cur->unk00;
+    guard.p = &cur->refCount;
     return result;
 }
 

@@ -9,8 +9,8 @@ namespace {
 // Struct_14132fdb0_ctx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132fdb0_ctx_2 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8B8];         // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk920[0x8];          // 920  src: SHAPE (embedded object: address only)
+    unsigned char requestedPage[0x8B8];         // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char results[0x8];          // 920  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fdb0_ctx_2) == 0x928, "Struct_14132fdb0_ctx_2 layout");
 }
@@ -19,10 +19,10 @@ namespace {
 // Struct_14132fdb0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132fdb0_ctx {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* callback;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8F0];
-    unsigned long long unk938;          // 938
-    unsigned long long unk940;          // 940
+    unsigned long long requestKey;          // 938  src: GUESS (medium)
+    unsigned long long pageNumber;          // 940  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fdb0_ctx) == 0x948, "Struct_14132fdb0_ctx layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14132fdb0_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132fdb0_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fdb0_arr_2) == 0x14, "Struct_14132fdb0_arr_2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14132fdb0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132fdb0_ptr {
     unsigned char _pad_0[0x940];
-    unsigned long long unk940;  // 940
+    unsigned long long pageNumber;  // 940  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fdb0_ptr) == 0x948, "Struct_14132fdb0_ptr layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_14132fdb0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132fdb0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fdb0_arr) == 0xC, "Struct_14132fdb0_arr layout");
 }
@@ -60,8 +60,8 @@ struct Opaque_14132fdb0_elem;
 namespace {
 // Struct_14132fdb0_opt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132fdb0_opt {
-    unsigned long long unk00;           // 00
-    char unk08;                         // 08
+    unsigned long long page;           // 00  src: GUESS (medium)
+    char hasPage;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14132fdb0_opt) == 0x10, "Struct_14132fdb0_opt layout");
@@ -144,13 +144,13 @@ extern "C" void sub_14132fdb0(Capture* capture /* src: GUESS (low) */, ResponseA
     if (response->error) {
         unsigned int err = BSPlatform_GetBNetResultFromError(response->error);
         Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)capture->ptr;
-        uint64_t errorKey = ctx->unk938;
+        uint64_t errorKey = ctx->requestKey;
         unsigned int errorCode = err;
-        void* fn = ctx->unk40;
+        void* fn = ctx->callback;
         if (!fn)
             std_Xbad_function_call();
         (*(void (**)(void*, unsigned int*, uint64_t*, char*))(*(uintptr_t*)fn + 0x10))(
-            fn, &errorCode, &errorKey, (char*)((Struct_14132fdb0_ctx_2*)ctx)->unk920);
+            fn, &errorCode, &errorKey, (char*)((Struct_14132fdb0_ctx_2*)ctx)->results);
     } else {
         ResponseData* data = response->data;
         if (data) {
@@ -162,7 +162,7 @@ extern "C" void sub_14132fdb0(Capture* capture /* src: GUESS (low) */, ResponseA
                     unsigned idx;
                     {
                         IAllocatorFunctor func(((char*)arr));
-                        idx = BSTArrayBase_AddUninitialized(&((Struct_14132fdb0_arr_2*)arr)->unk10, &func, arr->unk08, 0x2A8u);
+                        idx = BSTArrayBase_AddUninitialized(&((Struct_14132fdb0_arr_2*)arr)->count, &func, arr->capacity, 0x2A8u);
                     }
                     Opaque_14132fdb0_elem* elem = (Opaque_14132fdb0_elem*)(*(char**)arr + (uintptr_t)idx * 0x2A8);
                     if (elem)
@@ -171,14 +171,14 @@ extern "C" void sub_14132fdb0(Capture* capture /* src: GUESS (low) */, ResponseA
                 } while (cur != data->begin + (data->end - data->begin));
             }
             if (data->count < data->total) {
-                ++((Struct_14132fdb0_ptr*)capture->ptr)->unk940;
+                ++((Struct_14132fdb0_ptr*)capture->ptr)->pageNumber;
                 Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)capture->ptr;
-                Struct_14132fdb0_opt* opt = (Struct_14132fdb0_opt*)((Struct_14132fdb0_ctx_2*)ctx)->unk68;
-                if (opt->unk08) {
-                    *(uint64_t*)bnet_Optional_Get_Checked(opt) = ctx->unk940;
+                Struct_14132fdb0_opt* opt = (Struct_14132fdb0_opt*)((Struct_14132fdb0_ctx_2*)ctx)->requestedPage;
+                if (opt->hasPage) {
+                    *(uint64_t*)bnet_Optional_Get_Checked(opt) = ctx->pageNumber;
                 } else {
-                    opt->unk00 = ctx->unk940;
-                    opt->unk08 = 1;
+                    opt->page = ctx->pageNumber;
+                    opt->hasPage = 1;
                 }
                 Capture copy = {nullptr, nullptr};
                 SharedOwner* owner = capture->owner;
@@ -194,13 +194,13 @@ extern "C" void sub_14132fdb0(Capture* capture /* src: GUESS (low) */, ResponseA
         }
         {
             Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)capture->ptr;
-            uint64_t successKey = ctx->unk938;
+            uint64_t successKey = ctx->requestKey;
             unsigned int successCode = 0;
-            void* fn = ctx->unk40;
+            void* fn = ctx->callback;
             if (!fn)
                 std_Xbad_function_call();
             (*(void (**)(void*, unsigned int*, uint64_t*, char*))(*(uintptr_t*)fn + 0x10))(
-                fn, &successCode, &successKey, (char*)((Struct_14132fdb0_ctx_2*)ctx)->unk920);
+                fn, &successCode, &successKey, (char*)((Struct_14132fdb0_ctx_2*)ctx)->results);
         }
     }
 

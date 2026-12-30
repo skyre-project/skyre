@@ -5,20 +5,20 @@
 namespace {
 // Struct_141299ec0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141299ec0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x108];
-    unsigned char unk120;  // 120
+    unsigned char hasValue;  // 120  src: GUESS (medium)
     unsigned char _pad_121[0x7];
     unsigned char unk128[0x68];         // 128  src: SHAPE (embedded object: address only)
     unsigned char unk190;               // 190
     unsigned char _pad_191[0x7];
     void* bufferPtr;                       // 198  src: GUESS (low)
-    void* unk1A0;                       // 1A0
-    void* unk1A8;                       // 1A8
+    void* bufferEnd;                       // 1A0  src: GUESS (medium)
+    void* bufferCapacity;                       // 1A8  src: GUESS (medium)
     unsigned char _pad_1B0[0x28];
-    unsigned char unk1D8;  // 1D8
+    unsigned char hasBuffer;  // 1D8  src: GUESS (medium)
     unsigned char _pad_1D9[0xB];
     unsigned char unk1E4;  // 1E4
     unsigned char _pad_1E5[0x3];
@@ -33,7 +33,7 @@ extern "C" void* DAT_143356370;
 extern "C" void sub_141299ec0(Struct_141299ec0_a1* self /* src: GUESS (medium) */) {
     if (self->unk1E4)
         self->unk1E4 = 0;
-    if (self->unk1D8) {
+    if (self->hasBuffer) {
         void* bufferPtr = self->bufferPtr;
         if (bufferPtr) {
             if (g_bnet_ModDetails_dtor_pItem) {
@@ -41,25 +41,25 @@ extern "C" void sub_141299ec0(Struct_141299ec0_a1* self /* src: GUESS (medium) *
                     ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(bufferPtr);
             }
             self->bufferPtr = 0;
-            self->unk1A0 = 0;
-            self->unk1A8 = 0;
+            self->bufferEnd = 0;
+            self->bufferCapacity = 0;
         }
-        self->unk1D8 = 0;
+        self->hasBuffer = 0;
     }
     if (self->unk190) {
         bnet_Buffer_Close_6dff0(&self->unk128);
         self->unk190 = 0;
     }
-    if (self->unk120) {
-        if (self->unk00) {
+    if (self->hasValue) {
+        if (self->begin) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self->unk00);
+                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self->begin);
             }
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->begin = 0;
+            self->end = 0;
+            self->capacityEnd = 0;
         }
-        self->unk120 = 0;
+        self->hasValue = 0;
     }
 }

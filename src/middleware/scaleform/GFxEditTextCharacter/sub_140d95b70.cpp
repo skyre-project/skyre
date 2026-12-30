@@ -8,7 +8,7 @@ namespace {
 // Struct_140d95b70_unk110: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d95b70_unk110 {
     unsigned char _pad_0[0x60];
-    unsigned long long unk60;  // 60
+    unsigned long long initialText;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95b70_unk110) == 0x68, "Struct_140d95b70_unk110 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d95b70_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d95b70_unk138 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int nameLength;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95b70_unk138) == 0x1C, "Struct_140d95b70_unk138 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140d95b70_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d95b70_state {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int color;                 // 08  src: GUESS (medium)
     unsigned short unk0C;               // 0C
     unsigned char _pad_E[0x2];
 };
@@ -46,7 +46,7 @@ namespace {
 struct Struct_140d95b70_v14 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long alphaPercent;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95b70_v14) == 0x28, "Struct_140d95b70_v14 layout");
 }
@@ -54,8 +54,8 @@ static_assert(sizeof(Struct_140d95b70_v14) == 0x28, "Struct_140d95b70_v14 layout
 namespace {
 // Struct_140d95b70_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d95b70_v12 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long xScalePercent;           // 00  src: GUESS (medium)
+    unsigned long long yScalePercent;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95b70_v12) == 0x10, "Struct_140d95b70_v12 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140d95b70_DAT_14183f3d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d95b70_DAT_14183f3d0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long yScalePercent;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95b70_DAT_14183f3d0) == 0x10, "Struct_140d95b70_DAT_14183f3d0 layout");
 }
@@ -103,9 +103,9 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     // name (+0x138 -> +0x18 == 0), or no environment, or the variable is not found (sub_140d27e80 == 0). Only an
     // empty definition text takes the "" path. (Was: a field WITHOUT a variable name fell through to the "" path, so
     // every text field lost the initial HTML text / format of its definition.)
-    if (GString_GetLength(&((Struct_140d95b70_unk110*)self->unk110)->unk60)) {
+    if (GString_GetLength(&((Struct_140d95b70_unk110*)self->unk110)->initialText)) {
         textSet = 0;
-        if (((Struct_140d95b70_unk138*)self->unk138)->unk18 != 0 && (textOwner = (*(void* (**)(void*))((((Struct_140d95b70_self*)self)->unk00) + 0xe0))(self)) != 0) {
+        if (((Struct_140d95b70_unk138*)self->unk138)->nameLength != 0 && (textOwner = (*(void* (**)(void*))((((Struct_140d95b70_self*)self)->unk00) + 0xe0))(self)) != 0) {
             state[0] = 0;
             textSet = GASEnvironment_GetVariable(textOwner, &self->unk138, state, 0, 0, 0, 0);
             GASValue_dtor(state);
@@ -113,7 +113,7 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
         if (!textSet) {
             (*(void (**)(void*, void*, bool, bool))((((Struct_140d95b70_self*)self)->unk00) + 0x3a8))(
                 self,
-                (void*)&((GString__DataDesc*)(((Struct_140d95b70_unk110*)self->unk110)->unk60 & ~3ULL))->Data[0],
+                (void*)&((GString__DataDesc*)(((Struct_140d95b70_unk110*)self->unk110)->initialText & ~3ULL))->Data[0],
                 ((*(unsigned char*)&self->unk160) >> 1) & 1,
                 true);
             GFxEditTextCharacter_UpdateVariable(self);
@@ -129,19 +129,19 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     Scaleform_Render_Text_DocView_Format((long long)self->unk118);
     // vfunc 0x100 draws with the render state filled into the 16-byte buffer below
     *(unsigned long long*)state = 1;
-    ((Struct_140d95b70_state*)state)->unk08 = 0xFF000000u;
+    ((Struct_140d95b70_state*)state)->color = 0xFF000000u;
     ((Struct_140d95b70_state*)state)->unk0C = 0;
     long long result = (*(long long (**)(void*, void*))((((Struct_140d95b70_self*)self)->unk00) + 0x100))(self, state);
     if (self->unkD8 == nullptr) {
         GFxMatrix2D_SetIdentity(matrix);
-        ((Struct_140d95b70_v14*)matrix)->unk20 = 0x4059000000000000ULL;
+        ((Struct_140d95b70_v14*)matrix)->alphaPercent = 0x4059000000000000ULL;
         ((Struct_140d95b70_v14*)matrix)->unk18 = 0;
         v13 = 0;
-        ((Struct_140d95b70_v12*)scalePercent)->unk00 = *(unsigned long long*)kDefaultScalePercentXY;
-        ((Struct_140d95b70_v12*)scalePercent)->unk08 = ((Struct_140d95b70_DAT_14183f3d0*)kDefaultScalePercentXY)->unk08;
+        ((Struct_140d95b70_v12*)scalePercent)->xScalePercent = *(unsigned long long*)kDefaultScalePercentXY;
+        ((Struct_140d95b70_v12*)scalePercent)->yScalePercent = ((Struct_140d95b70_DAT_14183f3d0*)kDefaultScalePercentXY)->yScalePercent;
         geometry = 0;
         *(unsigned long long*)v15 = 0;
-        ((Struct_140d95b70_DAT_14183f3d0*)v15)->unk08 = 0;
+        ((Struct_140d95b70_DAT_14183f3d0*)v15)->yScalePercent = 0;
         return Scaleform_GFx_TextField_UpdateAndGetGeomData(self, &geometry, true);
     }
     return result;

@@ -27,10 +27,10 @@ namespace {
 // Struct_140a77fc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a77fc0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned int capacity;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned int unk28;  // 28
+    unsigned int entryCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a77fc0_self) == 0x30, "Struct_140a77fc0_self layout");
@@ -39,9 +39,9 @@ static_assert(sizeof(Struct_140a77fc0_self) == 0x30, "Struct_140a77fc0_self layo
 namespace {
 // Struct_140a77fc0_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a77fc0_newEntry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x1];           // 10 only its address is used: extent unknown
+    unsigned long long title;           // 00  src: GUESS (low)
+    unsigned long long author;           // 08  src: GUESS (low)
+    unsigned char contentID[0x1];           // 10 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a77fc0_newEntry) == 0x18, "Struct_140a77fc0_newEntry layout");
 }
@@ -52,9 +52,9 @@ struct Struct_140a77fc0_entry {
     unsigned char _pad_0[0x10];
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* alias;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a77fc0_entry) == 0x30, "Struct_140a77fc0_entry layout");
 }
@@ -115,18 +115,18 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
         return;
     }
     keyCopy = (Struct_140a77fc0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(keyCopyBuf, key);
-    if (self->unk28 != 0) {
+    if (self->entryCount != 0) {
         for (;;) {
-            Struct_140a77fc0_entry* entry = (Struct_140a77fc0_entry*)((char**)self->unk18)[i];  // src: GUESS (medium)
+            Struct_140a77fc0_entry* entry = (Struct_140a77fc0_entry*)((char**)self->entries)[i];  // src: GUESS (medium)
             recIds[0] = entry->unk10;
             recIds[1] = entry->unk14;
             String2 = nullptr;
             aliasFlags = 0;
-            const char* entryName = entry->unk18 ? (const char*)entry->unk18 : str_Empty_19;  // src: GUESS (medium)
+            const char* entryName = entry->name ? (const char*)entry->name : str_Empty_19;  // src: GUESS (medium)
             BSString_Set_0d710(&String2, entryName, 0);
             aliasText = 0;
             aliasTail = 0;
-            const char* entryAlias = entry->unk28 ? (const char*)entry->unk28 : str_Empty_19;  // src: GUESS (low)
+            const char* entryAlias = entry->alias ? (const char*)entry->alias : str_Empty_19;  // src: GUESS (low)
             BSString_Set_0d710(&aliasText, entryAlias, 0);
             const char* entryNameStr = String2 ? String2 : str_Empty_19;  // src: GUESS (low)
             char* keyName = (char*)keyCopy->keyName;  // src: GUESS (medium)
@@ -138,12 +138,12 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
                 found = true;
                 break;
             }
-            if (++i >= self->unk28) break;
+            if (++i >= self->entryCount) break;
         }
     }
 
     if (found) {
-        Opaque_140a77fc0_match* match = (Opaque_140a77fc0_match*)((char**)self->unk18)[i];  // src: GUESS (medium)
+        Opaque_140a77fc0_match* match = (Opaque_140a77fc0_match*)((char**)self->entries)[i];  // src: GUESS (medium)
         BSPlatform_ContentId_dtor(keyCopy);
         if (match) {
             BSPlatform_ContentId_dtor(key);
@@ -160,16 +160,16 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
     Struct_140a77fc0_newEntry* newEntry = (Struct_140a77fc0_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
     if (newEntry) {
         tmpCopy = (Opaque_140a77fc0_tmpCopy*)BSPlatform_ContentId_ContentId_Copy(keyCopyBuf, key);
-        newEntry->unk00 = 0;
-        newEntry->unk08 = 0;
-        BSPlatform_ContentId_ContentId_Copy(&newEntry->unk10, tmpCopy);
+        newEntry->title = 0;
+        newEntry->author = 0;
+        BSPlatform_ContentId_ContentId_Copy(&newEntry->contentID, tmpCopy);
         BSPlatform_ContentId_dtor(tmpCopy);
     } else {
         newEntry = nullptr;
     }
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    allocArgs[1] = &self->unk18;
-    unsigned newIndex = BSTArrayBase_AddUninitialized(&self->unk28, allocArgs, self->unk20, 8);  // src: GUESS (medium)
-    ((void**)self->unk18)[newIndex] = newEntry;
+    allocArgs[1] = &self->entries;
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&self->entryCount, allocArgs, self->capacity, 8);  // src: GUESS (medium)
+    ((void**)self->entries)[newIndex] = newEntry;
     BSPlatform_ContentId_dtor(key);
 }

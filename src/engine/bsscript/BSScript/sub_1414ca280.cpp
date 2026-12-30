@@ -6,9 +6,9 @@
 namespace {
 // Struct_1414ca280_variable: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1414ca280_variable {
-    int unk00;  // 00
+    int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long objectRef;  // 08  src: GUESS (medium)
 };
 }
 struct BSScript__Object;
@@ -16,11 +16,11 @@ struct BSScript__Object;
 namespace {
 // Struct_1414ca280_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ca280_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int typeTag;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long taggedPtr;           // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ca280_node) == 0x20, "Struct_1414ca280_node layout");
 }
@@ -47,48 +47,48 @@ extern "C" int sub_1414ca280(clib::BSTScatterTable* self /* src: GUESS (medium) 
     if (buckets) {
         // bucket index = hash & (bucketCount - 1)
         node = &((Struct_1414ca280_node*)buckets)[(hash & (unsigned int)(self->capacity - 1))];
-        if (!node->unk18)
+        if (!node->next)
             return result;
-        while (node->unk00 != *key) {
-            node = (Struct_1414ca280_node*)node->unk18;
+        while (node->key != *key) {
+            node = (Struct_1414ca280_node*)node->next;
             if ((char*)node == (char*)self->sentinel)
                 return 0;
         }
         oldTag = *slot;
-        if (node->unk08 != 1) {
+        if (node->typeTag != 1) {
             // release the old tagged pointer before overwriting it
             if (oldTag == 1) {
-                ((Struct_1414ca280_variable*)slot)->unk08 &= ~1ULL;
+                ((Struct_1414ca280_variable*)slot)->objectRef &= ~1ULL;
                 BSScript_Object_ReleaseHeld((unsigned long long*)slot + 1);
             }
-            ((Struct_1414ca280_variable*)slot)->unk08 = node->taggedPtr;
+            ((Struct_1414ca280_variable*)slot)->objectRef = node->taggedPtr;
             goto LABEL_19;
         }
         if (oldTag == 1) {
             taggedPtr = node->taggedPtr;
-            ((Struct_1414ca280_variable*)slot)->unk08 &= ~1ULL;
-            oldPtr = ((Struct_1414ca280_variable*)slot)->unk08;
+            ((Struct_1414ca280_variable*)slot)->objectRef &= ~1ULL;
+            oldPtr = ((Struct_1414ca280_variable*)slot)->objectRef;
             newPtr = taggedPtr & 0xFFFFFFFFFFFFFFFEULL;
             if (newPtr != oldPtr) {
                 // addref the new object, then release the old one
                 if (newPtr)
                     BSScript_Object_IncRef((BSScript__Object*)newPtr);
-                ((Struct_1414ca280_variable*)slot)->unk08 = newPtr;
+                ((Struct_1414ca280_variable*)slot)->objectRef = newPtr;
                 BSScript_Object_ReleaseAndFree((BSScript__Object*)oldPtr);
-                ((Struct_1414ca280_variable*)slot)->unk08 = taggedPtr;
+                ((Struct_1414ca280_variable*)slot)->objectRef = taggedPtr;
                 goto LABEL_19;
             }
         } else {
             maskedPtr = node->taggedPtr & 0xFFFFFFFFFFFFFFFEULL;
-            ((Struct_1414ca280_variable*)slot)->unk08 = maskedPtr;
+            ((Struct_1414ca280_variable*)slot)->objectRef = maskedPtr;
             if (maskedPtr)
                 BSScript_Object_IncRef((BSScript__Object*)maskedPtr);
             taggedPtr = node->taggedPtr;
         }
-        ((Struct_1414ca280_variable*)slot)->unk08 = taggedPtr;
+        ((Struct_1414ca280_variable*)slot)->objectRef = taggedPtr;
     LABEL_19:
         result = 1;
-        *slot = node->unk08;
+        *slot = node->typeTag;
         return result;
     }
     return 0;

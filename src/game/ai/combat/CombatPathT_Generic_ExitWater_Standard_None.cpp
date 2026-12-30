@@ -55,7 +55,7 @@ namespace {
 // Struct_1408bfef0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bfef0_request {
     void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk118;          // 118
     unsigned int unk120;                // 120
     unsigned int unk124;                // 124
@@ -287,7 +287,7 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CopyCombatPathingRequest() {
     if ((char*)request == prev)
         return this->request;
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!prev)
         return request;  // src: GUESS (low)

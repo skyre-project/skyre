@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_140cc27f0_unk00) == 0x80, "Struct_140cc27f0_unk00 la
 namespace {
 // Struct_140cc27f0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc27f0_v15 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc27f0_v15) == 0x18, "Struct_140cc27f0_v15 layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_140cc27f0_v15) == 0x18, "Struct_140cc27f0_v15 layout
 namespace {
 // Struct_140cc27f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc27f0_v8 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc27f0_v8) == 0x18, "Struct_140cc27f0_v8 layout");
 }
@@ -51,7 +51,7 @@ struct Struct_140cc27f0_Value {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc27f0_Value) == 0x20, "Struct_140cc27f0_Value layout");
 }
@@ -81,7 +81,7 @@ namespace {
 struct Struct_140cc27f0_v10 {
     Struct_140cc27f0_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140cc27f0_v10) == 0x28, "Struct_140cc27f0_v10 layout");
@@ -122,10 +122,10 @@ static_assert(offsetof(GskIn, v1) == 0xe0, "v1");
 extern "C" unsigned long long* sub_140cc27f0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140cc27f0_Value* Value = (Struct_140cc27f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc27f0_v8* unk08 = (Struct_140cc27f0_v8*)Value->monitorEntry;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtGsk;
-        unk08->unk08 = __rdtsc();
-        Value->monitorEntry = (unsigned long long)&unk08->unk10;
+    if ((unsigned long long)unk08 < Value->streamEnd) {
+        unk08->timerName = str_TtGsk;
+        unk08->timeStamp = __rdtsc();
+        Value->monitorEntry = (unsigned long long)&unk08->nextCommand;
     }
     Struct_140cc27f0_v10* shapeA = (Struct_140cc27f0_v10*)bodyA->shape;
     __m128* shapeB = (__m128*)bodyB->shape;
@@ -151,13 +151,13 @@ extern "C" unsigned long long* sub_140cc27f0(hkpCdBody* bodyA /* src: GUESS (med
     Value = (Struct_140cc27f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc27f0_Value* savedValue = Value;
     Struct_140cc27f0_v15* monitorEntry = (Struct_140cc27f0_v15*)Value->monitorEntry;
-    if ((unsigned long long)monitorEntry < Value->unk18) {
-        monitorEntry->unk00 = str_Et;
-        monitorEntry->unk08 = __rdtsc();
-        savedValue->monitorEntry = (unsigned long long)&monitorEntry->unk10;
+    if ((unsigned long long)monitorEntry < Value->streamEnd) {
+        monitorEntry->timerName = str_Et;
+        monitorEntry->timeStamp = __rdtsc();
+        savedValue->monitorEntry = (unsigned long long)&monitorEntry->nextCommand;
     }
     // retail: comiss d, 0 / jnc skip -- NaN takes the call path, hence !(d >= 0).
-    if (featureError || !((float)((float)(separatingNormalOut.m128_f32[3] - shapeA->unk20) - shapeB[2].m128_f32[0]) >= 0.0f))
+    if (featureError || !((float)((float)(separatingNormalOut.m128_f32[3] - shapeA->radius) - shapeB[2].m128_f32[0]) >= 0.0f))
         return (unsigned long long*)(*(__int64 (**)(void*, __int64*, __int64))(*(char**)collector + 8))(collector, (__int64*)bodyA, (__int64)bodyB);
     return (unsigned long long*)Value;
 }

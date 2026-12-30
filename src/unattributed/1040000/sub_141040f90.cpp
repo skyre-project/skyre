@@ -8,7 +8,7 @@ namespace {
 // Struct_141040f90_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141040f90_record {
     unsigned char _pad_0[0x601];
-    unsigned char unk601[0x4];          // 601  src: SHAPE (embedded object: address only)
+    unsigned char pixels[0x4];          // 601  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk605[0x4];          // 605  src: SHAPE (embedded object: address only)
     unsigned char unk609[0x4];          // 609  src: SHAPE (embedded object: address only)
     unsigned char unk60D[0x4];          // 60D  src: SHAPE (embedded object: address only)
@@ -98,7 +98,7 @@ extern "C" void sub_141040f90(
         size_t count = 0;  // src: GUESS (medium) members in this subset
         if (subsetFirst == subset) {
             count = 1;
-            buf[0] = *(const uint32_t*)record->unk601;
+            buf[0] = *(const uint32_t*)record->pixels;
         }
         if (subsetSecond == subset)
             buf[count++] = *(const uint32_t*)record->unk605;

@@ -56,7 +56,7 @@ extern "C" void BSTEventSource_RemoveSink_0b2e0(void*, BSTEventSink*);  // 14060
 namespace {
 // Struct_1406096d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406096d0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char content[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_1406096d0_data_el) == 0x28, "Struct_1406096d0_data_el layout");
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_1406096d0_data_el) == 0x28, "Struct_1406096d0_data_e
 namespace {
 // Struct_1406096d0_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406096d0_data_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1406096d0_data_el_2) == 0x10, "Struct_1406096d0_data_el_2 layout");
@@ -73,7 +73,7 @@ namespace {
 // Struct_1406096d0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406096d0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int contentId;                 // 10  src: GUESS (medium)
     unsigned int unk14;                 // 14
     char* unk18;                        // 18
     unsigned char _pad_20[0x8];
@@ -302,9 +302,9 @@ void InstalledContent::CollectAndDispatchRecords() {
         bool matched;  // src: GUESS (medium)
         if (entry) {
             Rec localRec;
-            Rec* found = (Rec*)BSPlatform_ContentId_ContentId_Copy(&localRec, &entry->unk10);  // src: GUESS (medium)
+            Rec* found = (Rec*)BSPlatform_ContentId_ContentId_Copy(&localRec, &entry->contentId);  // src: GUESS (medium)
             if (BSPlatform_ContentId_IsSet_AndRelease(found)) {
-                BSPlatform_ContentId_ContentId_Copy(&slot.rec, &entry->unk10);
+                BSPlatform_ContentId_ContentId_Copy(&slot.rec, &entry->contentId);
                 matched = (char)IsContentEnabled(g_Main_Init_ptr, &slot.rec) != 0;
             } else {
                 matched = sub_140a68d10(g_Main_Init_ptr, *(void**)entry) != 0;
@@ -315,7 +315,7 @@ void InstalledContent::CollectAndDispatchRecords() {
 
         if (matched) {
             Rec localRec;
-            new (&localRec) RecWrap(entry->unk10, entry->unk14,
+            new (&localRec) RecWrap(entry->contentId, entry->unk14,
                                     (const char*)entry->unk18, (const char*)entry->unk28);
             new (&slot.rec) RecWrap(localRec);
             if (BSPlatform_ContentId_IsSet_AndRelease(&slot.rec)) {
@@ -331,7 +331,7 @@ void InstalledContent::CollectAndDispatchRecords() {
     for (uint32_t j = 0; j < secondaryCount; ++j) {
         Struct_1406096d0_entry* entry = (Struct_1406096d0_entry*)((char**)this->registeredPluginEntries.data)[j];  // src: GUESS (medium)
         Rec localRec;
-        new (&localRec) RecWrap(entry->unk10, entry->unk14,
+        new (&localRec) RecWrap(entry->contentId, entry->unk14,
                                 (const char*)entry->unk18, (const char*)entry->unk28);
         new (&slot.rec) RecWrap(localRec);
         if (BSPlatform_ContentId_IsSet_AndRelease(&slot.rec)) {
@@ -341,7 +341,7 @@ void InstalledContent::CollectAndDispatchRecords() {
             unsigned index = BSTArrayBase_AddUninitialized(&recList.size, &alloc, recList.cap, 0x28);  // src: GUESS (medium)
             alloc.vtbl = vtbl_1417e1408;
             if (index != 0xFFFFFFFFu) {
-                Rec* slotPtr = (Rec*)((Struct_1406096d0_data_el*)recList.data)[index].unk00;  // src: GUESS (medium)
+                Rec* slotPtr = (Rec*)((Struct_1406096d0_data_el*)recList.data)[index].content;  // src: GUESS (medium)
                 new (slotPtr) RecWrap(localRec);
             }
         } else {
@@ -360,7 +360,7 @@ void InstalledContent::CollectAndDispatchRecords() {
                 unsigned index = BSTArrayBase_AddUninitialized(&recList.size, &alloc, recList.cap, 0x28);  // src: GUESS (medium)
                 alloc.vtbl = vtbl_1417e1408;
                 if (index != 0xFFFFFFFFu) {
-                    Rec* slotPtr = (Rec*)((Struct_1406096d0_data_el*)recList.data)[index].unk00;  // src: GUESS (medium)
+                    Rec* slotPtr = (Rec*)((Struct_1406096d0_data_el*)recList.data)[index].content;  // src: GUESS (medium)
                     new (slotPtr) RecWrap(localRec);
                 }
             } else {
@@ -371,7 +371,7 @@ void InstalledContent::CollectAndDispatchRecords() {
                 unsigned index = BSTArrayBase_AddUninitialized(&strList.size, &alloc, strList.cap, 0x10);  // src: GUESS (medium)
                 alloc.vtbl = vtbl_1417e1408;
                 if (index != 0xFFFFFFFFu) {
-                    BSStr* dst = (BSStr*)((Struct_1406096d0_data_el_2*)strList.data)[index].unk00;  // src: GUESS (medium)
+                    BSStr* dst = (BSStr*)((Struct_1406096d0_data_el_2*)strList.data)[index].name;  // src: GUESS (medium)
                     dst->data = nullptr;
                     dst->size = 0;
                     BSString_Set_0d710(dst, srcStr, 0);

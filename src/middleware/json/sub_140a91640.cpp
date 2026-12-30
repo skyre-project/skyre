@@ -8,8 +8,8 @@ namespace {
 struct Struct_140a91640_v3 {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a91640_v3) == 0x20, "Struct_140a91640_v3 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_140a91640_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a91640_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned char unk20[0x48];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk68;                // 68
+    void* outputStream;                        // 18  src: GUESS (medium)
+    unsigned char indentString[0x48];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char styleFlags;                // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_140a91640_a1) == 0x70, "Struct_140a91640_a1 layout");
@@ -42,25 +42,25 @@ extern "C" long long sub_140a91640(Struct_140a91640_a1* self /* src: GUESS (medi
     void* stream;
     unsigned long long unk10;
     long long result;
-    self->unk68 &= 0xfe;
-    comment = (Struct_140a91640_v3*)&self->unk20;
-    *(long long*)&self->unk18 = out;
-    std_string_assign_0d1b0((long long*)&self->unk20, str_Empty_19, 0);
-    self->unk68 |= 2;
+    self->styleFlags &= 0xfe;
+    comment = (Struct_140a91640_v3*)&self->indentString;
+    *(long long*)&self->outputStream = out;
+    std_string_assign_0d1b0((long long*)&self->indentString, str_Empty_19, 0);
+    self->styleFlags |= 2;
     Json_StyledStreamWriter_writeCommentBeforeValue(self, root);
-    unk68 = self->unk68;
+    unk68 = self->styleFlags;
     if ((unk68 & 2) == 0) {
-        stream = std_write_78a60(self->unk18, 0xA);
-        unk10 = comment->unk10;
-        if (comment->unk18 >= 0x10u)
+        stream = std_write_78a60(self->outputStream, 0xA);
+        unk10 = comment->length;
+        if (comment->capacity >= 0x10u)
             comment = (Struct_140a91640_v3*)comment->next;
         std_Insert_string(stream, (char*)comment, unk10);
-        unk68 = self->unk68;
+        unk68 = self->styleFlags;
     }
-    self->unk68 = unk68 | 2;
+    self->styleFlags = unk68 | 2;
     Json_StyledStreamWriter_writeValue(self, root);
     Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(self, root);
-    result = (long long)std_write_82b80((long long*)self->unk18, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
-    self->unk18 = 0;
+    result = (long long)std_write_82b80((long long*)self->outputStream, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
+    self->outputStream = 0;
     return result;
 }

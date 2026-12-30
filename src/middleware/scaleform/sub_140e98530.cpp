@@ -27,7 +27,7 @@ namespace {
 // Struct_140e98530_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e98530_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* pages;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e98530_a1) == 0x20, "Struct_140e98530_a1 layout");
 }
@@ -82,29 +82,29 @@ extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: G
                 position = low + 1;
                 if ((long long)(high - low) <= 9)
                     break;
-                char* tab = (char*)self->unk18;
+                char* tab = (char*)self->pages;
                 char* vt = (char*)comparator->unk18;
                 count = high - 1;
                 unsigned* mid = rec(tab, low + (unsigned long long)((long long)(high - low) / 2));
                 unsigned* first = rec(tab, low);
                 swap12(first, mid);
-                unsigned* lowRecord = rec((char*)self->unk18, position);
-                unsigned* highRecord = rec((char*)self->unk18, high - 1);
+                unsigned* lowRecord = rec((char*)self->pages, position);
+                unsigned* highRecord = rec((char*)self->pages, high - 1);
                 if (less((char*)comparator->unk18, highRecord, lowRecord))
                     swap12(highRecord, lowRecord);
-                unsigned* pivotCandidate = rec((char*)self->unk18, position);
-                unsigned* lowCandidate = rec((char*)self->unk18, low);
+                unsigned* pivotCandidate = rec((char*)self->pages, position);
+                unsigned* lowCandidate = rec((char*)self->pages, low);
                 if (less((char*)comparator->unk18, lowCandidate, pivotCandidate))
                     swap12(lowCandidate, pivotCandidate);
-                unsigned* reloadedLow = rec((char*)self->unk18, low);
-                unsigned* reloadedHigh = rec((char*)self->unk18, count);
+                unsigned* reloadedLow = rec((char*)self->pages, low);
+                unsigned* reloadedHigh = rec((char*)self->pages, count);
                 if (less((char*)comparator->unk18, reloadedHigh, reloadedLow))
                     swap12(reloadedHigh, reloadedLow);
                 (void)tab;
                 (void)vt;
                 unsigned* rj;
                 while (true) {
-                    char* t = (char*)self->unk18;
+                    char* t = (char*)self->pages;
                     char* vv = (char*)comparator->unk18;
                     unsigned* piv = rec(t, low);
                     unsigned* ri;
@@ -120,7 +120,7 @@ extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: G
                         break;
                     swap12(ri, rj);
                 }
-                swap12(rec((char*)self->unk18, low), rj);
+                swap12(rec((char*)self->pages, low), rj);
                 high = copy;
                 unsigned long long curPosition = position;
                 unsigned long long pushedLow = rangeLow;
@@ -144,7 +144,7 @@ extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: G
             if ((unsigned long long)position < high) {
                 do {
                     while (true) {
-                        char* t = (char*)self->unk18;
+                        char* t = (char*)self->pages;
                         char* vv = (char*)comparator->unk18;
                         unsigned* a = rec(t, insertIndex);
                         unsigned* b = rec(t, insertIndex + 1);

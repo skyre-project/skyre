@@ -12,7 +12,7 @@ namespace {
 // Struct_1409add90_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409add90_d {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409add90_d) == 0x20, "Struct_1409add90_d layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_1409add90_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409add90_slot {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* item;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409add90_slot) == 0x18, "Struct_1409add90_slot layout");
 }
@@ -31,10 +31,10 @@ namespace {
 // Struct_1409add90_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409add90_data {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long handle;           // 08  src: GUESS (medium)
+    unsigned int formID;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char eventArgs[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409add90_data) == 0x20, "Struct_1409add90_data layout");
 }
@@ -48,9 +48,9 @@ namespace {
 struct Struct_1409add90_entry {
     unsigned char _pad_0[0x4];
     int delay;                          // 04  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int stackID;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualMachine;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409add90_entry) == 0x18, "Struct_1409add90_entry layout");
 }
@@ -83,12 +83,12 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
             entry->delay = --delay;
             if (delay) continue;
         }
-        BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)entry->unk10;  // src: GUESS (medium) -- object to answer
+        BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)entry->virtualMachine;  // src: GUESS (medium) -- object to answer
         struct {
             uint64_t type;
             uint64_t value;
         } var = {5, 0};  // BSScript::Variable, type 5
-        target->ReturnFromLatent(entry->unk08, &var);
+        target->ReturnFromLatent(entry->stackID, &var);
         BSScript_Variable_Cleanup(&var);
     }
     ReleaseRefCountedArrayEntries_b1540(&this->pendingLatentReturns, 1);
@@ -101,17 +101,17 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
     if (table) {
         scanEnd = table + 0x18ull * this->registeredHandles.capacity;
         slot = (Struct_1409add90_slot*)table;
-        while ((char*)slot < scanEnd && !slot->unk10) ++slot;
+        while ((char*)slot < scanEnd && !slot->next) ++slot;
         tableEnd = table + 0x18ull * this->registeredHandles.capacity;
     }
     while ((char*)slot != tableEnd) {
         Opaque_1409add90_key* key = (Opaque_1409add90_key*)*(void**)slot;  // src: GUESS (medium) -- slot key
-        Struct_1409add90_data* data = (Struct_1409add90_data*)slot->unk08;  // src: GUESS (medium) -- refcounted data
+        Struct_1409add90_data* data = (Struct_1409add90_data*)slot->item;  // src: GUESS (medium) -- refcounted data
         if (data)
-            SkyrimVM_SendAnimationEventUnregisteredEvent(GameVM_pInstance, data->unk08, data->unk10, &data->unk18);
+            SkyrimVM_SendAnimationEventUnregisteredEvent(GameVM_pInstance, data->handle, data->formID, &data->eventArgs);
         sink->ReleaseHandle((unsigned long long)key);
         do ++slot;
-        while ((char*)slot < scanEnd && !slot->unk10);
+        while ((char*)slot < scanEnd && !slot->next);
     }
 
     unsigned n;  // src: GUESS (medium) -- capacity / count
@@ -122,12 +122,12 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
             unsigned k = n;  // src: GUESS (high) -- remaining slots
             do {
                 --k;
-                if (s->unk10) {
-                    EmptyFunction_b1860(s, &s->unk08);
-                    s->unk10 = 0;
-                    Struct_1409add90_d* d = (Struct_1409add90_d*)s->unk08;  // src: GUESS (medium) -- refcounted data
+                if (s->next) {
+                    EmptyFunction_b1860(s, &s->item);
+                    s->next = 0;
+                    Struct_1409add90_d* d = (Struct_1409add90_d*)s->item;  // src: GUESS (medium) -- refcounted data
                     if (d && _InterlockedExchangeAdd((volatile long*)d, -1) == 1) {
-                        BSFixedString_Release(&d->unk18);
+                        BSFixedString_Release(&d->name);
                         operator_delete_sized(d, 0x20);
                     }
                 }

@@ -31,7 +31,7 @@ namespace {
 // Struct_140a09090_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a09090_newObj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
     long long unk18;                    // 18
@@ -56,7 +56,7 @@ namespace {
 // Struct_140a28dc0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a28dc0_functor {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
@@ -74,7 +74,7 @@ namespace {
 // Struct_140a321c0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a321c0_functor {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
@@ -86,7 +86,7 @@ namespace {
 // Struct_140a33690_castFunctor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a33690_castFunctor {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     int unk20;                          // 20
@@ -100,7 +100,7 @@ namespace {
 // Struct_140a4fa90_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a4fa90_newObj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     int unk18;                          // 18
     char unk1C;                         // 1C
@@ -114,7 +114,7 @@ namespace {
 // Struct_140a4fc60_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a4fc60_newObj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     unsigned char unk20;                // 20
@@ -128,7 +128,7 @@ namespace {
 // Struct_140a4fe30_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a4fe30_functor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refCount;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -155,7 +155,7 @@ namespace {
 // Struct_140a50390_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a50390_functor {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
     int unk14;                          // 14
     char unk18;                         // 18
@@ -169,7 +169,7 @@ namespace {
 // Struct_140a50570_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a50570_functor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refCount;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
     int unk14;                          // 14
     char unk18;                         // 18
@@ -183,7 +183,7 @@ namespace {
 // Struct_140a50e60_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a50e60_obj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     int unk10;                          // 10
     unsigned char _pad_14[0xC];
     long long unk20;  // 20
@@ -195,7 +195,7 @@ namespace {
 // Struct_140a51020_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a51020_newObj {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long refCount;           // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;           // 18
@@ -209,7 +209,7 @@ namespace {
 // Struct_140a511f0_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a511f0_newObj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     unsigned char _pad_20[0x8];
@@ -235,9 +235,9 @@ namespace {
 // Struct_140a51c50_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a51c50_functor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refCount;                        // 08  src: GUESS (medium)
     int unk10;                          // 10
-    int unk14;                          // 14
+    int scale;                          // 14  src: GUESS (medium)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140a51c50_functor) == 0x20, "Struct_140a51c50_functor layout");
@@ -315,28 +315,28 @@ long long ConcreteDelayFunctorFactory::Create_AttachAshPileFunctor(long long* sl
     newObj = (Struct_140a09090_newObj*)ret;
     if (newObj) {
         ret = 0;
-        newObj->unk08 = 0;
+        newObj->refCount = 0;
         newObj->unk00 = SkyrimScript_AttachAshPileFunctor_vftable;
         newObj->unk10 = 0;
         newObj->unk18 = 0;
         newObj->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&newObj->unk08);  // +8 is the refcount
+        _InterlockedIncrement((volatile long*)&newObj->refCount);  // +8 is the refcount
     } else {
         newObj = 0;
     }
     oldObj = (Struct_140a09090_newObj*)*slot;
     if (newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);  // new ref for the slot
+            _InterlockedIncrement((volatile long*)&newObj->refCount);  // new ref for the slot
         *slot = (long long)newObj;
         if (oldObj) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);  // drop slot's old ref
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);  // drop slot's old ref
             if ((int)ret == 1)
                 ret = (*(long long (**)(void*, int))(oldObj->unk00))(oldObj, 1);  // last ref: destroy
         }
     }
     if (newObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&newObj->unk08, -1) == 1)  // release local ref
+        if (_InterlockedExchangeAdd((volatile long*)&newObj->refCount, -1) == 1)  // release local ref
             return (*(long long (**)(void*, int))(newObj->unk00))(newObj, 1);
     }
     return ret;  // src: GUESS (low)
@@ -523,7 +523,7 @@ long long ConcreteDelayFunctorFactory::Create_AddRemoveConstraintFunctor(long lo
     functor = (Struct_140a28dc0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (functor) {
         result = 0;
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = vtbl_14199e7f8;
         functor->unk28 = 0;
         functor->unk10 = 0;
@@ -533,7 +533,7 @@ long long ConcreteDelayFunctorFactory::Create_AddRemoveConstraintFunctor(long lo
         functor->unk38 = 0;
         functor->unk40 = 0;
         functor->unk48 = 0;
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
@@ -541,7 +541,7 @@ long long ConcreteDelayFunctorFactory::Create_AddRemoveConstraintFunctor(long lo
     oldFunctor = *slot;
     if ((long long)functor != oldFunctor) {
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         *slot = (long long)functor;
         if (oldFunctor) {
             result = (unsigned int)_InterlockedExchangeAdd((volatile long*)(oldFunctor + 0x8), -1);
@@ -551,7 +551,7 @@ long long ConcreteDelayFunctorFactory::Create_AddRemoveConstraintFunctor(long lo
     }
     // drop the local reference; destroy if it was the last one
     if (functor) {
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
             return (*(long long (**)(void*, int))(functor->unk00))(functor, 1);
     }
     return result;
@@ -595,12 +595,12 @@ long long ConcreteDelayFunctorFactory::Create_ScrollCastFunctor(long long* slot 
     functor = (Struct_140a321c0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     if (functor) {
         ret = 0;
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = SkyrimScript_ScrollCastFunctor_vftable;
         functor->unk10 = 0;
         functor->unk18 = 0;
         functor->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
@@ -608,17 +608,17 @@ long long ConcreteDelayFunctorFactory::Create_ScrollCastFunctor(long long* slot 
     if (functor != oldFunctor) {
         // take a reference for the new object, then release the old one held by *slot
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         *slot = (long long)functor;
         if (oldFunctor) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1);
             if ((int)ret == 1)
                 ret = (*(long long (**)(void*, int))oldFunctor->unk00)(oldFunctor, 1);
         }
     }
     if (functor) {
         // drop the local reference taken above
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
             return (*(long long (**)(void*, int))functor->unk00)(functor, 1);
     }
     return ret;  // src: GUESS (low)
@@ -666,13 +666,13 @@ long long ConcreteDelayFunctorFactory::Create_CastFunctor(long long* slot /* src
     castFunctor = (Struct_140a33690_castFunctor*)retval;
     if (retval) {
         retval = 0;
-        castFunctor->unk08 = 0;
+        castFunctor->refCount = 0;
         castFunctor->unk00 = SkyrimScript_CastFunctor_vftable;
         castFunctor->unk10 = 0;
         castFunctor->unk18 = 0;
         castFunctor->unk20 = 0;
         castFunctor->unk28 = 0;
-        _InterlockedIncrement((volatile long*)&castFunctor->unk08);
+        _InterlockedIncrement((volatile long*)&castFunctor->refCount);
     } else {
         castFunctor = 0;
     }
@@ -680,7 +680,7 @@ long long ConcreteDelayFunctorFactory::Create_CastFunctor(long long* slot /* src
     if ((long long)castFunctor != *slot) {
         // take a reference on the new object before swapping it into the slot
         if (castFunctor)
-            _InterlockedIncrement((volatile long*)&castFunctor->unk08);
+            _InterlockedIncrement((volatile long*)&castFunctor->refCount);
         *slot = (long long)castFunctor;
         if (oldFunctor) {
             retval = (unsigned int)_InterlockedExchangeAdd((volatile long*)(oldFunctor + 8), 0xFFFFFFFF);
@@ -690,7 +690,7 @@ long long ConcreteDelayFunctorFactory::Create_CastFunctor(long long* slot /* src
     }
     // drop the temporary reference; destroy if last
     if (castFunctor) {
-        if (_InterlockedExchangeAdd((volatile long*)&castFunctor->unk08, 0xFFFFFFFF) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&castFunctor->refCount, 0xFFFFFFFF) == 1)
             return (*(long long (**)(long long, long long))((Struct_140a33690_unk00*)castFunctor->unk00)->unk00)((long long)castFunctor, 1);
     }
     return retval;  // src: GUESS (low)
@@ -764,13 +764,13 @@ __int64 ConcreteDelayFunctorFactory::Create_AddItemFunctor(__int64* refSlot /* s
     newObj = (Struct_140a4fa90_newObj*)result;
     if (newObj) {
         result = 0;
-        newObj->unk08 = 0;  // refcount
+        newObj->refCount = 0;  // refcount
         newObj->unk00 = SkyrimScript_AddItemFunctor_vftable;  // vtable
         newObj->unk10 = 0;
         newObj->unk18 = 0;
         newObj->unk1C = 0;
         newObj->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&newObj->unk08);
+        _InterlockedIncrement((volatile long*)&newObj->refCount);
     } else {
         newObj = 0;
     }
@@ -778,7 +778,7 @@ __int64 ConcreteDelayFunctorFactory::Create_AddItemFunctor(__int64* refSlot /* s
     // swap the slot to the new object; adjust refcounts so the slot owns one reference
     if ((__int64)newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         *refSlot = (__int64)newObj;
         if (oldObj) {
             result = (unsigned int)_InterlockedExchangeAdd((volatile long*)(oldObj + 0x8), -1);
@@ -788,7 +788,7 @@ __int64 ConcreteDelayFunctorFactory::Create_AddItemFunctor(__int64* refSlot /* s
     }
     // drop the local reference; destroy if it was the last one
     if (newObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&newObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&newObj->refCount, -1) == 1)
             return (*(__int64 (**)(void*, int))(newObj->unk00))(newObj, 1);
     }
     return result;
@@ -840,29 +840,29 @@ __int64 ConcreteDelayFunctorFactory::Create(__int64* slot /* src: GUESS (medium)
     newObj = (Struct_140a4fc60_newObj*)retval;
     if (newObj) {
         retval = 0;
-        newObj->unk08 = 0;
+        newObj->refCount = 0;
         newObj->unk00 = SkyrimScript_RemoveItemFunctor_vftable;
         newObj->unk10 = 0;
         newObj->unk18 = 0;
         newObj->unk20 = 0;
         newObj->unk28 = 0;
-        _InterlockedIncrement((volatile long*)&newObj->unk08);
+        _InterlockedIncrement((volatile long*)&newObj->refCount);
     } else {
         newObj = 0;
     }
     oldObj = (Struct_140a4fc60_newObj*)*(char**)slot;
     if (newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         *(char**)slot = (char*)newObj;
         if (oldObj) {
-            retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+            retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)retval == 1)
                 retval = (*(__int64 (**)(void*, int))(oldObj->unk00))(oldObj, 1);
         }
     }
     if (newObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&newObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&newObj->refCount, -1) == 1)
             return (*(__int64 (**)(void*, int))(newObj->unk00))(newObj, 1);
     }
     return retval;  // src: GUESS (low)
@@ -909,7 +909,7 @@ void ConcreteDelayFunctorFactory::Create_MoveToFunctor(void** slot /* src: GUESS
     Struct_140a4fe30_functor* functor = (Struct_140a4fe30_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
     if (functor) {
         // +0x08 is the refcount, +0x00 the vtable
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = SkyrimScript_MoveToFunctor_vftable;
         functor->unk10 = 0;
         functor->unk18 = 0;
@@ -917,24 +917,24 @@ void ConcreteDelayFunctorFactory::Create_MoveToFunctor(void** slot /* src: GUESS
         functor->unk28 = 0;
         functor->unk30 = 0;
         functor->unk38 = 0;
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
     Struct_140a4fe30_functor* oldFunctor = (Struct_140a4fe30_functor*)slot[0];  // src: GUESS (medium)
     if (functor != oldFunctor) {
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         slot[0] = functor;
         if (oldFunctor) {
             // drop the reference held by the slot; destroy on last release
-            if (_InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1) == 1)
                 ((PolymorphicObject*)oldFunctor)->DeletingDtor(1);
         }
     }
     if (functor) {
         // release the local reference
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
             ((PolymorphicObject*)functor)->DeletingDtor(1);
     }
 }
@@ -1113,31 +1113,31 @@ __int64 ConcreteDelayFunctorFactory::Create_EnableFunctor(void** slot /* src: GU
     functor = (Struct_140a50390_functor*)ret;
     if (ret) {
         ret = 0;
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = SkyrimScript_EnableFunctor_vftable;
         functor->unk14 = 0;
         functor->unk18 = 0;
         functor->unk20 = 0;
         // refcount at +0x8 held by the slot reference
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
     oldFunctor = (Struct_140a50390_functor*)*slot;
     if (functor != oldFunctor) {
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         *slot = functor;
         if (oldFunctor) {
             // drop the slot's reference on the old functor; destroy when it hits zero
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, 0xFFFFFFFF);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, 0xFFFFFFFF);
             if ((int)ret == 1)
                 ret = (*(__int64 (**)(void*, int))(oldFunctor->unk00))(oldFunctor, 1);
         }
     }
     if (functor) {
         // release the local reference taken above
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, 0xFFFFFFFF) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, 0xFFFFFFFF) == 1)
             return (*(__int64 (**)(void*, int))(functor->unk00))(functor, 1);
     }
     return ret;  // src: GUESS (low)
@@ -1177,28 +1177,28 @@ __int64 ConcreteDelayFunctorFactory::Create_DisableFunctor(__int64* slot /* src:
     functor = (Struct_140a50570_functor*)ret;
     if (ret) {
         ret = 0;
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = SkyrimScript_DisableFunctor_vftable;
         functor->unk14 = 0;
         functor->unk18 = 0;
         functor->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
     oldFunctor = (Struct_140a50570_functor*)*slot;
     if (functor != oldFunctor) {
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         *slot = (__int64)functor;
         if (oldFunctor) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1);
             if ((int)ret == 1)
                 ret = (*(__int64 (**)(void*, int))(oldFunctor->unk00))(oldFunctor, 1);
         }
     }
     if (functor) {
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
             return (*(__int64 (**)(void*, int))(functor->unk00))(functor, 1);
     }
     return ret;  // src: GUESS (low)
@@ -1359,29 +1359,29 @@ long long ConcreteDelayFunctorFactory::Create_SetPositionFunctor(void** slot /* 
     functor = (Struct_140a321c0_functor*)ret;
     if (ret) {
         ret = 0;
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = SkyrimScript_SetPositionFunctor_vftable;
         functor->unk10 = 0;
         functor->unk18 = 0;
         functor->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
     oldFunctor = (Struct_140a321c0_functor*)*slot;
     if (functor != oldFunctor) {
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         *slot = functor;
         if (oldFunctor) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1);
             if ((int)ret == 1)
                 ret = (*(long long (**)(void*, int))(oldFunctor->unk00))(oldFunctor, 1);
         }
     }
     if (functor) {
         // last reference dropped: destroy the functor
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
             return (*(long long (**)(void*, int))(functor->unk00))(functor, 1);
     }
     return ret;  // src: GUESS (low)
@@ -1421,12 +1421,12 @@ long long ConcreteDelayFunctorFactory::Create_SetAngleFunctor(void** functorSlot
     newFunctor = (Struct_140a321c0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
     if (newFunctor) {
         ret = 0;
-        newFunctor->unk08 = 0;
+        newFunctor->refCount = 0;
         newFunctor->unk00 = SkyrimScript_SetAngleFunctor_vftable;
         newFunctor->unk10 = 0;
         newFunctor->unk18 = 0;
         newFunctor->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&newFunctor->unk08);
+        _InterlockedIncrement((volatile long*)&newFunctor->refCount);
     } else {
         newFunctor = 0;
     }
@@ -1434,17 +1434,17 @@ long long ConcreteDelayFunctorFactory::Create_SetAngleFunctor(void** functorSlot
     if (newFunctor != oldFunctor) {
         // take a reference for the slot, then release the old functor
         if (newFunctor)
-            _InterlockedIncrement((volatile long*)&newFunctor->unk08);
+            _InterlockedIncrement((volatile long*)&newFunctor->refCount);
         *functorSlot = newFunctor;
         if (oldFunctor) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1);
             if ((long)ret == 1)
                 ret = (*(long long (**)(void*, int))(oldFunctor->unk00))(oldFunctor, 1);
         }
     }
     // drop the local reference taken above
     if (newFunctor) {
-        if (_InterlockedExchangeAdd((volatile long*)&newFunctor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&newFunctor->refCount, -1) == 1)
             return (*(long long (**)(void*, int))(newFunctor->unk00))(newFunctor, 1);
     }
     return ret;  // src: GUESS (low)
@@ -1486,29 +1486,29 @@ __int64 ConcreteDelayFunctorFactory::Create_DropObjectFunctor(__int64* slot /* s
     obj = (Struct_140a50e60_obj*)ret;
     if (ret) {
         ret = 0;
-        obj->unk08 = 0;  // refcount
+        obj->refCount = 0;  // refcount
         obj->unk00 = SkyrimScript_DropObjectFunctor_vftable;  // vtable
         obj->unk10 = 0;
         obj->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&obj->unk08);
+        _InterlockedIncrement((volatile long*)&obj->refCount);
     } else {
         obj = 0;
     }
     oldObj = (Struct_140a50e60_obj*)*slot;
     if (obj != oldObj) {
         if (obj)
-            _InterlockedIncrement((volatile long*)&obj->unk08);
+            _InterlockedIncrement((volatile long*)&obj->refCount);
         *slot = (__int64)obj;
         if (oldObj) {
             // Release the previous holder; destroy it when the last reference goes.
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, 0xFFFFFFFF);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, 0xFFFFFFFF);
             if ((int)ret == 1)
                 ret = (*(__int64 (**)(void*, int))(oldObj->unk00))(oldObj, 1);
         }
     }
     if (obj) {
         // Drop the local reference taken above.
-        if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, 0xFFFFFFFF) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, 0xFFFFFFFF) == 1)
             return (*(__int64 (**)(void*, int))(obj->unk00))(obj, 1);
     }
     return ret;  // src: GUESS (low)
@@ -1550,29 +1550,29 @@ unsigned long long ConcreteDelayFunctorFactory::Create_ForceAddRemoveRagdollFunc
     newObj = (Struct_140a51020_newObj*)result;
     if (result) {
         result = 0;
-        newObj->unk08 = 0;
+        newObj->refCount = 0;
         newObj->unk00 = SkyrimScript_ForceAddRemoveRagdollFunctor_vftable;
         newObj->unk10 = 0;
         newObj->unk18 = 0;
         newObj->unk20 = 0;
-        _InterlockedIncrement((volatile long*)&newObj->unk08);
+        _InterlockedIncrement((volatile long*)&newObj->refCount);
     } else {
         newObj = 0;
     }
     oldObj = (Struct_140a51020_newObj*)slot[0];
     if (newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         slot[0] = (char*)newObj;
         // release the previous holder; destroy it when the count drops to zero
         if (oldObj) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, 0xFFFFFFFF);
+            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, 0xFFFFFFFF);
             if ((int)result == 1)
                 result = (*(unsigned long long (**)(void*, long long))(oldObj->unk00))(oldObj, 1);
         }
     }
     if (newObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&newObj->unk08, 0xFFFFFFFF) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&newObj->refCount, 0xFFFFFFFF) == 1)
             return (*(unsigned long long (**)(void*, long long))(newObj->unk00))(newObj, 1);
     }
     return result;
@@ -1613,28 +1613,28 @@ long long ConcreteDelayFunctorFactory::Create_ApplyHavokImpulseFunctor(char** ou
     if (ret) {
         ret = 0;
         // refcount at +0x8 starts at 1; vtable at +0x0
-        newObj->unk08 = 0;
+        newObj->refCount = 0;
         newObj->unk00 = SkyrimScript_ApplyHavokImpulseFunctor_vftable;
         newObj->unk10 = 0;
         newObj->unk18 = 0;
         newObj->unk28 = 0;
-        _InterlockedIncrement((volatile long*)&newObj->unk08);
+        _InterlockedIncrement((volatile long*)&newObj->refCount);
     } else {
         newObj = 0;
     }
     oldObj = (Struct_140a511f0_newObj*)*outHandle;
     if (newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         *outHandle = (char*)newObj;
         if (oldObj) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1);
             if ((int)ret == 1)
                 ret = (*(long long (**)(void*, int))(oldObj->unk00))(oldObj, 1);
         }
     }
     if (newObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&newObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&newObj->refCount, -1) == 1)
             return (*(long long (**)(void*, int))(newObj->unk00))(newObj, 1);
     }
     return ret;  // src: GUESS (low)
@@ -1860,30 +1860,30 @@ long long ConcreteDelayFunctorFactory::Create_SetScaleFunctor(void** slot /* src
     functor = (Struct_140a51c50_functor*)result;
     if (result) {
         result = 0;
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->unk00 = SkyrimScript_SetScaleFunctor_vftable;
         functor->unk10 = 0;
-        functor->unk14 = 0x3F800000;
+        functor->scale = 0x3F800000;
         functor->unk18 = 0;
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     } else {
         functor = 0;
     }
     oldFunctor = (Struct_140a51c50_functor*)*slot;
     if (functor != oldFunctor) {
         if (functor)
-            _InterlockedIncrement((volatile long*)&functor->unk08);
+            _InterlockedIncrement((volatile long*)&functor->refCount);
         *slot = functor;
         // release the previous functor's reference
         if (oldFunctor) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->unk08, -1);
+            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1);
             if ((int)result == 1)
                 result = (*(long long (**)(void*, int))((Struct_140a33690_unk00*)oldFunctor->unk00)->unk00)(oldFunctor, 1);
         }
     }
     // drop the local reference taken above
     if (functor) {
-        if (_InterlockedExchangeAdd((volatile long*)&functor->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&functor->refCount, -1) == 1)
             return (*(long long (**)(void*, int))((Struct_140a33690_unk00*)functor->unk00)->unk00)(functor, 1);
     }
     return result;

@@ -25,7 +25,7 @@ namespace {
 // Struct_140244360_field2Pos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140244360_field2Pos {
     unsigned int recordCount;                 // 00  src: GUESS (medium)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char blocks[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140244360_field2Pos) == 0x8, "Struct_140244360_field2Pos layout");
 }
@@ -42,13 +42,13 @@ static_assert(sizeof(Struct_140244360_dst) == 0x8, "Struct_140244360_dst layout"
 namespace {
 // Struct_140244360_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140244360_src {
-    unsigned int unk00;                 // 00
+    unsigned int blockCount;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     unsigned int recordCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* blockTable;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    char unk20;  // 20
+    char hasExtraRecords;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140244360_src) == 0x28, "Struct_140244360_src layout");
@@ -60,23 +60,23 @@ extern "C" bool sub_140244360(Struct_140244360_src* src /* src: GUESS (low) */, 
     Struct_140244360_field1Pos* field1Pos = (Struct_140244360_field1Pos*)((Struct_140244360_dst_2*)dst)->unk05;  // src: GUESS (low)
     if ((char*)field1Pos > end)
         return false;
-    *(unsigned int*)dst->unk01 = src->unk00;
+    *(unsigned int*)dst->unk01 = src->blockCount;
     Struct_140244360_field2Pos* field2Pos = (Struct_140244360_field2Pos*)&field1Pos->unk04;  // src: GUESS (low)
     if ((char*)field2Pos > end)
         return false;
     field1Pos->unk00 = src->unk04;
-    char* blockPos = (char*)&field2Pos->unk04;  // src: GUESS (low)
+    char* blockPos = (char*)&field2Pos->blocks;  // src: GUESS (low)
     if (blockPos > end)
         return false;
     field2Pos->recordCount = src->recordCount;
 
     int recordCount = src->recordCount;  // src: GUESS (medium)
     int recordStride = recordCount + 0x11;  // src: GUESS (low)
-    if (src->unk20 == 0)
+    if (src->hasExtraRecords == 0)
         recordStride = recordCount;
 
     unsigned int blockIndex = 0;  // src: GUESS (medium)
-    if (src->unk00 > 0) {
+    if (src->blockCount > 0) {
         size_t blockBytes = recordStride * 4;  // src: GUESS (medium)
         do {
             char* nextPos = blockPos + blockBytes;  // src: GUESS (medium)
@@ -86,7 +86,7 @@ extern "C" bool sub_140244360(Struct_140244360_src* src /* src: GUESS (low) */, 
             memcpy(blockPos, blockTable[blockIndex], blockBytes);
             ++blockIndex;
             blockPos = nextPos;
-        } while (blockIndex < src->unk00);
+        } while (blockIndex < src->blockCount);
     }
     return blockPos == end;  // src: GUESS (low)
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140880070_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140880070_targetRef {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float locationX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140880070_targetRef) == 0x58, "Struct_140880070_targetRef layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140880070_subState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140880070_subState {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char canBlock;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140880070_subState) == 0x9, "Struct_140880070_subState layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140880070_combatCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140880070_combatCtx {
     unsigned char _pad_0[0x158];
-    Struct_140880070_unk158* unk158;  // 158
+    Struct_140880070_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140880070_combatCtx) == 0x160, "Struct_140880070_combatCtx layout");
 }
@@ -53,7 +53,7 @@ struct Struct_140880070_combatState3 {
     unsigned int targetHandle;                 // 28  src: GUESS (low)
     unsigned int actorHandle;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     Struct_140880070_targetRef* targetRef;  // D0  src: GUESS (low)
     void* actorRef;                        // D8  src: GUESS (low)
@@ -199,11 +199,11 @@ void CombatBehaviorBlock::Enter() {
     float* outPos /* src: GUESS (medium) */ = (float*)this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
     Struct_140880070_combatCtx* combatCtx = (Struct_140880070_combatCtx*)tlsBlock->unk6A0;  // src: GUESS (medium)
-    Struct_140880070_combatState3* combatState = (combatCtx->unk158)->unk20;  // src: GUESS (medium)
+    Struct_140880070_combatState3* combatState = (combatCtx->behaviorController)->unk20;  // src: GUESS (medium)
 
     Struct_140880070_targetRef* targetRef;  // src: GUESS (medium)
     unsigned int targetHandle;  // src: GUESS (medium)
-    if (combatState->unkC8 != 0) {
+    if (combatState->cacheCount != 0) {
         targetRef = combatState->targetRef;
         targetHandle = 0;
     } else {
@@ -226,10 +226,10 @@ void CombatBehaviorBlock::Enter() {
         holder1.ptr = (char*)targetRef;
     }
 
-    Struct_140880070_combatState3* combatState2 = (combatCtx->unk158)->unk20;  // src: GUESS (medium)
+    Struct_140880070_combatState3* combatState2 = (combatCtx->behaviorController)->unk20;  // src: GUESS (medium)
     char* actorRef;  // src: GUESS (medium)
     unsigned int actorHandle;  // src: GUESS (medium)
-    if (combatState2->unkC8 != 0) {
+    if (combatState2->cacheCount != 0) {
         actorRef = (char*)combatState2->actorRef;
         actorHandle = 0;
     } else {
@@ -250,26 +250,26 @@ void CombatBehaviorBlock::Enter() {
     }
     holder2.ptr = actorRef;
 
-    Struct_140880070_combatState3* combatState3 = (combatCtx->unk158)->unk20;  // src: GUESS (medium)
+    Struct_140880070_combatState3* combatState3 = (combatCtx->behaviorController)->unk20;  // src: GUESS (medium)
     Struct_140880070_subState* subState = combatState3->subState;  // src: GUESS (low)
 
     float negThresh = fCombatBlockMaxTargetRetreatVelocity;  // src: GUESS (low) negated range threshold
     float distSq;  // src: GUESS (medium) squared distance to target
     float maxDist;  // src: GUESS (medium) strafe/style range limit
 
-    if (subState->unk08 != 0 &&
+    if (subState->canBlock != 0 &&
         !Actor_IsBlocking(actorRef) &&
         CombatUtilities_IsActorUsingMelee(actorRef) &&
         CombatUtilities_IsTargetWithinStrikeAngle(
             (long long*)actorRef,
             (long long*)targetRef,
             (float*)(actorRef + 0x54),
-            &targetRef->unk54,
+            &targetRef->locationX,
             0,
             kFloat_1_copy10,
             nullptr,
             0) &&
-        CombatUtilities_CalculateRelativeVelocity((float*)actorRef, &targetRef->unk54) >
+        CombatUtilities_CalculateRelativeVelocity((float*)actorRef, &targetRef->locationX) >
             _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(negThresh), kMask_AllS_copy3)) &&
         (distSq = CombatUtilities_CalculateAnticipatedDistanceSquared((char*)targetRef, actorRef, fCombatAnticipateTime),
          maxDist = CombatAIFormulas_CalcBlockStartDistance((char*)targetRef, actorRef),

@@ -11,7 +11,7 @@ namespace {
 // Struct_140b5eae0_inactiveSimulationIsland: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5eae0_inactiveSimulationIsland {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short storageIndex;  // 2C  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b5eae0_c_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5eae0_c_2 {
     unsigned char _pad_0[0x162];
-    unsigned short unk162;  // 162
+    unsigned short inactiveFrameFlags;  // 162  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5eae0_c_2) == 0x164, "Struct_140b5eae0_c_2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b5eae0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5eae0_c {
     unsigned char _pad_0[0x161];
-    unsigned char unk161;  // 161
+    unsigned char deactivationPhase;  // 161  src: GUESS (low)
     unsigned char _pad_162[0x2];
     unsigned short unk164;  // 164
     unsigned char _pad_166[0xA];
@@ -41,7 +41,7 @@ namespace {
 // Struct_140b5eae0_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5eae0_first {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5eae0_first) == 0x138, "Struct_140b5eae0_first layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140b5eae0_lead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5eae0_lead {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5eae0_lead) == 0x138, "Struct_140b5eae0_lead layout");
 }
@@ -61,7 +61,7 @@ struct Struct_140b5eae0_other {
     unsigned char _pad_0[0x2C];
     unsigned short index;  // 2C  src: GUESS (low)
     unsigned char _pad_2E[0x3A];
-    int unk68;  // 68
+    int entityCount;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5eae0_other) == 0x6C, "Struct_140b5eae0_other layout");
 }
@@ -77,7 +77,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char grow) {
     ((long long*)self->inactiveSimulationIslands.data)[(unsigned long long)node->storageIndex] =
         ((long long*)self->inactiveSimulationIslands.data)[(long long)(self->inactiveSimulationIslands.size + -1)];
-    ((Struct_140b5eae0_inactiveSimulationIsland*)(((long long*)self->inactiveSimulationIslands.data)[(unsigned long long)node->storageIndex]))->unk2C =
+    ((Struct_140b5eae0_inactiveSimulationIsland*)(((long long*)self->inactiveSimulationIslands.data)[(unsigned long long)node->storageIndex]))->storageIndex =
         node->storageIndex;
     self->inactiveSimulationIslands.size = self->inactiveSimulationIslands.size + -1;
     if ((unsigned)self->activeSimulationIslands.size == ((unsigned)self->activeSimulationIslands.capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->activeSimulationIslands, 8);
@@ -96,14 +96,14 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
         do {
             Struct_140b5eae0_c* c = (Struct_140b5eae0_c*)*(char**)(u11 + (long long)node->entities.unk00);
             sub_140c02fc0(0.0f, 0.0f, &c->unk170);
-            *(unsigned*)&((Struct_140b5eae0_c_2*)c)->unk162 = 0;
+            *(unsigned*)&((Struct_140b5eae0_c_2*)c)->inactiveFrameFlags = 0;
             unsigned short u5 = self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
             unsigned short u9 = self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
-            if ((self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter & 3) < (c->unk161 & 3)) u9 = ~(unsigned short)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
-            if (self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter < c->unk161) u5 = ~(unsigned short)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
+            if ((self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter & 3) < (c->deactivationPhase & 3)) u9 = ~(unsigned short)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
+            if (self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter < c->deactivationPhase) u5 = ~(unsigned short)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
             u6 = (int)u7 + 1;
             c->unk164 = u5 << 0xe;
-            ((Struct_140b5eae0_c_2*)c)->unk162 = u9 << 0xe;
+            ((Struct_140b5eae0_c_2*)c)->inactiveFrameFlags = u9 << 0xe;
             u7 = u6;
             u11 = u11 + 8;
         } while ((int)u6 < node->entities.unk08);
@@ -112,7 +112,7 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
     Struct_140b5eae0_first* first = (Struct_140b5eae0_first*)*(long long*)node->entities.unk00;
     hkReferencedObject_AddReference(first);
     hkpWorldCallbackUtil_fireIslandActivated(self, node);
-    if (first->unk130 == (char*)node) {
+    if (first->island == (char*)node) {
         hkReferencedObject_RemoveReference(first);
         if (grow != 0) {
             int a = node->numConstraints + 3;
@@ -123,7 +123,7 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
                 do {
                     Struct_140b5eae0_lead* lead = (Struct_140b5eae0_lead*)*(long long*)node->entities.unk00;
                     hkpWorldOperationUtil_internalMergeTwoIslands(self, hit, node);
-                    node = (hkpSimulationIsland*)lead->unk130;
+                    node = (hkpSimulationIsland*)lead->island;
                     u6 = (int)u8 + 1;
                     u8 = u6;
                     a = node->numConstraints + 3;
@@ -140,7 +140,7 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
         unsigned short idx = node->storageIndex;
         if (idx != 0) {
             Struct_140b5eae0_other* other = (Struct_140b5eae0_other*)*(long long*)self->activeSimulationIslands.data;
-            if (other->unk68 < node->entities.unk08) {
+            if (other->entityCount < node->entities.unk08) {
                 node->storageIndex = 0;
                 other->index = idx;
                 *(long long*)self->activeSimulationIslands.data = (long long)node;

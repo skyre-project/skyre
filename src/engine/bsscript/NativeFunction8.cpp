@@ -13,7 +13,7 @@ namespace {
 // Struct_140a5ca40_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a5ca40_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argumentCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5ca40_frame) == 0x3C, "Struct_140a5ca40_frame layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140a5ca40_var2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a5ca40_var2 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatPayload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5ca40_var2) == 0xC, "Struct_140a5ca40_var2 layout");
 }
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_140a5ca40_var2) == 0xC, "Struct_140a5ca40_var2 layou
 namespace {
 // Struct_140a5ca40_var6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5ca40_var6 {
-    unsigned int unk00;  // 00
+    unsigned int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolPayload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5ca40_var6) == 0x10, "Struct_140a5ca40_var6 layout");
 }
@@ -252,7 +252,7 @@ unsigned int NativeFunction8::MarshallAndDispatch(unsigned int* arSelf /* name s
 bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID, unsigned long long* retVal, char** frame) {
     SKD_FN(140a5ca40);
     unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);
-    unsigned count = ((Struct_140a5ca40_frame*)frame)->unk38;
+    unsigned count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
 
     // impactSet: BGSImpactDataSet* (form type 0x65), resolved only when the variable is an object of that type
     Opaque_140a5ca40_arg0* impactSet = 0;
@@ -278,7 +278,7 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
                 }
             }
         }
-        count = ((Struct_140a5ca40_frame*)frame)->unk38;
+        count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
     }
 
     // text: BSFixedString; empty string when the argument is absent
@@ -287,53 +287,53 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
         text = BSScript_Variable_AsStringReference((void*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, baseOffset));
     else
         text = InputEvent_QUserEvent_7eed0();
-    count = ((Struct_140a5ca40_frame*)frame)->unk38;
+    count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
 
     float firstFloat = 0.0f;
     float fourthFloat = 0.0f;
     if (count > 2) {
         Struct_140a5ca40_var2* var2 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)2, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var2) == 4)
-            firstFloat = var2->unk08;
-        count = ((Struct_140a5ca40_frame*)frame)->unk38;
+            firstFloat = var2->floatPayload;
+        count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
     }
 
     float secondFloat = 0.0f;
     if (count > 3) {
         Struct_140a5ca40_var2* var3 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)3, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var3) == 4)
-            secondFloat = var3->unk08;
-        count = ((Struct_140a5ca40_frame*)frame)->unk38;
+            secondFloat = var3->floatPayload;
+        count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
     }
 
     float thirdFloat = 0.0f;
     if (count > 4) {
         Struct_140a5ca40_var2* var4 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)4, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var4) == 4)
-            thirdFloat = var4->unk08;
-        count = ((Struct_140a5ca40_frame*)frame)->unk38;
+            thirdFloat = var4->floatPayload;
+        count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
     }
 
     if (count > 5) {
         Struct_140a5ca40_var2* var5 = (Struct_140a5ca40_var2*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)5, baseOffset);  // src: GUESS (medium)
         if (GetVarType((unsigned*)var5) == 4)
-            fourthFloat = var5->unk08;
-        count = ((Struct_140a5ca40_frame*)frame)->unk38;
+            fourthFloat = var5->floatPayload;
+        count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
     }
 
     bool isFirst = false;
     if (count > 6) {
         Struct_140a5ca40_var6* var6 = (Struct_140a5ca40_var6*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)6, baseOffset);  // src: GUESS (medium)
-        if (GetVarType(&var6->unk00) == 5)
-            isFirst = var6->unk08 != 0;
-        count = ((Struct_140a5ca40_frame*)frame)->unk38;
+        if (GetVarType(&var6->typeTag) == 5)
+            isFirst = var6->boolPayload != 0;
+        count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
     }
 
     bool isSecond = false;
     if (count > 7) {
         Struct_140a5ca40_var6* var7 = (Struct_140a5ca40_var6*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)7, baseOffset);  // src: GUESS (medium)
-        if (GetVarType(&var7->unk00) == 5)
-            isSecond = var7->unk08 != 0;
+        if (GetVarType(&var7->typeTag) == 5)
+            isSecond = var7->boolPayload != 0;
     }
 
     // Native callback stored at +0x50 of the bound function object

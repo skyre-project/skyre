@@ -314,7 +314,7 @@ namespace {
 // Struct_14100b530_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100b530_ctx {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* device;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100b530_ctx) == 0x50, "Struct_14100b530_ctx layout");
 }
@@ -322,12 +322,12 @@ namespace {
 // Struct_14100b530_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100b530_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char indexBuffer[0x8];           // 08  src: GUESS (medium)
     unsigned long long stride;           // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int refCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* vertexData;                        // 20  src: GUESS (medium)
+    void* indexData;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100b530_record) == 0x30, "Struct_14100b530_record layout");
 }
@@ -1175,11 +1175,11 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100b530_record* record = (Struct_14100b530_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
     record->stride = stride;
-    record->unk18 = 1;
+    record->refCount = 1;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record->unk20 = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufBytes, 0, false);  // src: GUESS (low)
+    record->vertexData = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufBytes, 0, false);  // src: GUESS (low)
 
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(2, count64, &hi);  // src: GUESS (low)
@@ -1187,19 +1187,19 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record->unk28 = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, idxBytes, 0, false);  // src: GUESS (low)
+    record->indexData = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, idxBytes, 0, false);  // src: GUESS (low)
 
     NiBinaryStream* ioObj = stream->iStr;  // src: GUESS (medium)
     dataCount = 1;
     ioObj->_absoluteCurrentPos += (((unsigned int (*)(void*, void*, unsigned int, unsigned int*, int))ioObj->_readFn))(
-        ioObj, record->unk20, bufBytes, &dataCount, 1);
+        ioObj, record->vertexData, bufBytes, &dataCount, 1);
 
     // D3D11_BUFFER_DESC {ByteWidth, Usage, BindFlags, CPU, Misc, Stride} and D3D11_SUBRESOURCE_DATA must stay contiguous;
     // a split layout made CreateBuffer read garbage flags and fail.
     unsigned int vbDesc[6] = {bufBytes, 0, 1, 0, 0, 0};  // D3D11_USAGE_DEFAULT, D3D11_BIND_VERTEX_BUFFER (src: GUESS (low))
-    unsigned long long vbData[2] = {*(unsigned long long*)&record->unk20, 0};  // src: GUESS (low)
+    unsigned long long vbData[2] = {*(unsigned long long*)&record->vertexData, 0};  // src: GUESS (low)
     {
-        char* obj = (char*)ctx->unk48;  // src: GUESS (low)
+        char* obj = (char*)ctx->device;  // src: GUESS (low)
         ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)obj)->CreateBuffer)(obj, vbDesc, vbData, record);
     }
 
@@ -1207,13 +1207,13 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
     dataCount = 1;
     unsigned int idxCount = 2 * count64;  // src: GUESS (medium)
     ioObj2->_absoluteCurrentPos += (((unsigned int (*)(void*, void*, unsigned int, unsigned int*, int))ioObj2->_readFn))(
-        ioObj2, record->unk28, idxCount, &dataCount, 1);
+        ioObj2, record->indexData, idxCount, &dataCount, 1);
 
     unsigned int ibDesc[6] = {idxCount, 0, 2, 0, 0, 0};  // D3D11_BIND_INDEX_BUFFER (src: GUESS (low))
-    unsigned long long ibData[2] = {*(unsigned long long*)&record->unk28, 0};  // src: GUESS (low)
+    unsigned long long ibData[2] = {*(unsigned long long*)&record->indexData, 0};  // src: GUESS (low)
     {
-        char* obj = (char*)ctx->unk48;  // src: GUESS (low)
-        ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)obj)->CreateBuffer)(obj, ibDesc, ibData, &record->unk08);
+        char* obj = (char*)ctx->device;  // src: GUESS (low)
+        ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)obj)->CreateBuffer)(obj, ibDesc, ibData, &record->indexBuffer);
     }
 
     return record;  // src: GUESS (low)

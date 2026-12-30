@@ -13,7 +13,7 @@ namespace {
 // Struct_140d2f210_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d2f210_unk10 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int bufferLength;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2f210_unk10) == 0x1C, "Struct_140d2f210_unk10 layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140d2f210_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2f210_p {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
+    unsigned char frameLow;                // 03  src: GUESS (medium)
+    unsigned char frameHigh;                // 04  src: GUESS (medium)
     unsigned char skipCount;                // 05  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
@@ -48,12 +48,12 @@ namespace {
 // Struct_140d2f210_env2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2f210_env2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* Stack;                        // 10  src: GUESS (low) (field of GASEnvironment)
+    unsigned long long Stack_pPageStart;           // 18  src: GUESS (low) (field of GASEnvironment)
     unsigned char _pad_20[0xC8];
-    Struct_140d2f210_env2_unkE8* unkE8;  // E8
+    Struct_140d2f210_env2_unkE8* Target;  // E8  src: GUESS (low) (field of GASEnvironment)
     unsigned char _pad_F0[0x96];
-    unsigned char unk186;  // 186
+    unsigned char targetFlags;  // 186  src: GUESS (low)
     unsigned char _pad_187[0x1];
 };
 static_assert(sizeof(Struct_140d2f210_env2) == 0x188, "Struct_140d2f210_env2 layout");
@@ -71,8 +71,8 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* s
     uint32_t frame = 0;
     Struct_140d2f210_env2* env = (Struct_140d2f210_env2*)this->environment;
     GFxSprite* target;
-    if ((env->unk186 & 2) == 0)
-        target = GASObjectInterface_ToSprite_14810(&env->unkE8->unk98);
+    if ((env->targetFlags & 2) == 0)
+        target = GASObjectInterface_ToSprite_14810(&env->Target->unk98);
     else
         target = nullptr;
 
@@ -81,7 +81,7 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* s
     if (opcode == 0x8A) {
         ok = true;
         Struct_140d2f210_p* p = (Struct_140d2f210_p*)((uint8_t*)this->actionData + this->unk28);
-        frame = (uint32_t)p->unk03 | ((uint32_t)p->unk04 << 8);
+        frame = (uint32_t)p->frameLow | ((uint32_t)p->frameHigh << 8);
         skipCount = p->skipCount;
     } else {
         GASEnvironment* e = (GASEnvironment*)this->environment;  // src: GUESS (confidence: low) (read off the code: e -> GASEnvironment)
@@ -90,10 +90,10 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* s
         int64_t off = this->unk28;
         Struct_140d2f210_env2* env2 = (Struct_140d2f210_env2*)this->environment;
         skipCount = code[off + 3];
-        GASValue_dtor(env2->unk10);
-        *(char**)&env2->unk10 -= 0x20;
-        if ((uintptr_t)env2->unk10 < (uintptr_t)env2->unk18)
-            GASPagedStack_GASValue_32_PopPage((GASPagedStack_GASValue_32*)&env2->unk10);
+        GASValue_dtor(env2->Stack);
+        *(char**)&env2->Stack -= 0x20;
+        if ((uintptr_t)env2->Stack < (uintptr_t)env2->Stack_pPageStart)
+            GASPagedStack_GASValue_32_PopPage((GASPagedStack_GASValue_32*)&env2->Stack);
     }
 
     if (target && ok) {
@@ -102,7 +102,7 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* s
         if (totalFrames && frame >= totalFrames)
             frame = totalFrames - 1;
         if (frame >= GFxSprite_GetLoadingFrame(target)) {
-            uint32_t bufLen = ((Struct_140d2f210_unk10*)actionBuffer->unk10)->unk18;
+            uint32_t bufLen = ((Struct_140d2f210_unk10*)actionBuffer->unk10)->bufferLength;
             uint32_t pos = this->nextPC;
             uint32_t i = 0;
             if (skipCount) {

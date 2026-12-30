@@ -96,7 +96,7 @@ namespace {
 // Struct_1403dd070_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dd070_table {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dd070_table) == 0x20, "Struct_1403dd070_table layout");
 }
@@ -104,8 +104,8 @@ namespace {
 // Struct_1403dd070_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dd070_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    long long unk10;                    // 10
+    char* storedValue;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dd070_cursor) == 0x18, "Struct_1403dd070_cursor layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_1403dd070_slot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1403dd070_slot {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403dd070_slot) == 0x18, "Struct_1403dd070_slot layout");
@@ -122,7 +122,7 @@ namespace {
 // Struct_1403dd070_flagsOrKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dd070_flagsOrKey {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int refCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1403dd070_flagsOrKey) == 0x40, "Struct_1403dd070_flagsOrKey layout");
@@ -130,9 +130,9 @@ static_assert(sizeof(Struct_1403dd070_flagsOrKey) == 0x40, "Struct_1403dd070_fla
 namespace {
 // Struct_1403dd070_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dd070_payload {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403dd070_payload) == 0x18, "Struct_1403dd070_payload layout");
@@ -242,15 +242,15 @@ __int64 TESQuest::ReleaseEntryTables() {
     do {
         Struct_1403dd070_cursor* cursor = 0;  // src: GUESS (medium) current 0x18-byte entry
         unsigned __int64 arrayEnd = 0;  // src: GUESS (medium) end of the live entry array
-        __int64 arrayBase = *(__int64*)table->unk1C;  // src: GUESS (medium) entry array base
+        __int64 arrayBase = *(__int64*)table->entries;  // src: GUESS (medium) entry array base
         char* endCursor;  // src: GUESS (medium) iteration limit
         if (arrayBase) {
             arrayEnd = arrayBase + 0x18LL * *(unsigned int*)table;
             unsigned char foundLive = 0;  // src: GUESS (low) flag for skipping to first live entry
-            cursor = (Struct_1403dd070_cursor*)*(char**)table->unk1C;
+            cursor = (Struct_1403dd070_cursor*)*(char**)table->entries;
             do {
                 if ((unsigned __int64)cursor >= arrayEnd) break;
-                if (cursor->unk10)
+                if (cursor->next)
                     foundLive = 1;
                 else
                     ++cursor;
@@ -261,22 +261,22 @@ __int64 TESQuest::ReleaseEntryTables() {
             endCursor = 0;
         }
         while ((char*)cursor != endCursor) {
-            Struct_1403dd070_payload* payload = (Struct_1403dd070_payload*)cursor->unk08;  // src: GUESS (low) pointer stored in entry
+            Struct_1403dd070_payload* payload = (Struct_1403dd070_payload*)cursor->storedValue;  // src: GUESS (low) pointer stored in entry
             Struct_1403dd070_flagsOrKey* flagsOrKey = (Struct_1403dd070_flagsOrKey*)*(__int64*)cursor;  // src: GUESS (low) first qword of entry
             if (payload) {
                 char* innerBlock;  // src: GUESS (low) payload subobject at +0x10
-                if (payload->unk00) {
+                if (payload->entries) {
                     BSTArrayHeapAllocator_Deallocate(payload);  // BSTArrayBase::FreeBuffer
-                    innerBlock = (char*)&payload->unk10;
-                    payload->unk10 = 0;
+                    innerBlock = (char*)&payload->count;
+                    payload->count = 0;
                 } else {
-                    innerBlock = (char*)&payload->unk10;
+                    innerBlock = (char*)&payload->count;
                 }
-                if (flagsOrKey && flagsOrKey->unk38 < 2) {
-                    if (payload->unk00) {
+                if (flagsOrKey && flagsOrKey->refCount < 2) {
+                    if (payload->entries) {
                         BSTArrayHeapAllocator_Deallocate(payload);  // BSTArrayBase::FreeBuffer
-                        innerBlock = (char*)&payload->unk10;
-                        payload->unk10 = 0;
+                        innerBlock = (char*)&payload->count;
+                        payload->count = 0;
                     }
                     BSTArrayBase_dtor_e0ca0(innerBlock);
                     BSTArrayHeapAllocator_dtor(payload);
@@ -285,7 +285,7 @@ __int64 TESQuest::ReleaseEntryTables() {
             }
             do {
                 ++cursor;
-            } while ((unsigned __int64)cursor < arrayEnd && !cursor->unk10);
+            } while ((unsigned __int64)cursor < arrayEnd && !cursor->next);
         }
         table = (Struct_1403dd070_table*)((unsigned int*)table + 0xC);
         --remainingTables;
@@ -297,7 +297,7 @@ __int64 TESQuest::ReleaseEntryTables() {
         if (slot) {
             if (*(__int64*)slot) {
                 BSTArrayHeapAllocator_Deallocate(slot);  // BSTArrayBase::FreeBuffer
-                slot->unk10 = 0;
+                slot->count = 0;
             }
         }
         ++slot;

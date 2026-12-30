@@ -7,7 +7,7 @@ namespace {
 // Struct_14132f7e0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132f7e0_ctrl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132f7e0_ctrl) == 0xC, "Struct_14132f7e0_ctrl layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14132f7e0_a1) == 0x10, "Struct_14132f7e0_a1 layout")
 namespace {
 // Struct_14132f7e0_opt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132f7e0_opt {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long page;           // 00  src: GUESS (medium)
+    unsigned char hasPage;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14132f7e0_opt) == 0x10, "Struct_14132f7e0_opt layout");
@@ -35,8 +35,8 @@ namespace {
 // Struct_14132f7e0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132f7e0_p {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x638];         // 68
-    unsigned long long unk6A0;          // 6A0
+    unsigned char requestedPage[0x638];         // 68  src: GUESS (medium)
+    unsigned long long pageNumber;          // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132f7e0_p) == 0x6A8, "Struct_14132f7e0_p layout");
 }
@@ -44,11 +44,11 @@ static_assert(sizeof(Struct_14132f7e0_p) == 0x6A8, "Struct_14132f7e0_p layout");
 namespace {
 // Struct_14132f7e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132f7e0_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* operation;                        // 00  src: GUESS (low)
+    void* results;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+    void* error;                        // 18  src: GUESS (medium)
+    unsigned char logContext[0x1];           // 20 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132f7e0_a2) == 0x28, "Struct_14132f7e0_a2 layout");
 }
@@ -98,29 +98,29 @@ __forceinline void CallStdFunc(char* ctx, unsigned int code) {
 extern "C" void sub_14132f7e0(Struct_14132f7e0_a1* owner /* src: GUESS (low) */, Struct_14132f7e0_a2* response /* src: GUESS (low) */) {
     DeleterGuard guard{(void**)response};
 
-    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(response->unk00, response->unk18, &response->unk20);
+    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(response->operation, response->error, &response->logContext);
 
-    if (response->unk18) {
-        unsigned int err = BSPlatform_GetBNetResultFromError(response->unk18);
+    if (response->error) {
+        unsigned int err = BSPlatform_GetBNetResultFromError(response->error);
         CallStdFunc((char*)owner->context, err);
-    } else if (sub_14133d1a0(owner->context, response->unk08)) {
+    } else if (sub_14133d1a0(owner->context, response->results)) {
         CallStdFunc((char*)owner->context, 0);
     } else {
         Struct_14132f7e0_p* ctx = (Struct_14132f7e0_p*)owner->context;
-        ++ctx->unk6A0;
+        ++ctx->pageNumber;
         Struct_14132f7e0_p* p = (Struct_14132f7e0_p*)owner->context;
-        Struct_14132f7e0_opt* opt = (Struct_14132f7e0_opt*)&p->unk68;
-        if (opt->unk08) {
-            *(uint64_t*)bnet_Optional_Get_Checked(opt) = p->unk6A0;
+        Struct_14132f7e0_opt* opt = (Struct_14132f7e0_opt*)&p->requestedPage;
+        if (opt->hasPage) {
+            *(uint64_t*)bnet_Optional_Get_Checked(opt) = p->pageNumber;
         } else {
-            opt->unk00 = p->unk6A0;
-            opt->unk08 = 1;
+            opt->page = p->pageNumber;
+            opt->hasPage = 1;
         }
 
         SharedPtrPair sp = {nullptr, nullptr};
         Struct_14132f7e0_ctrl* ctrl = (Struct_14132f7e0_ctrl*)owner->ctrl;
         if (ctrl) {
-            _InterlockedIncrement((volatile long*)&ctrl->unk08);
+            _InterlockedIncrement((volatile long*)&ctrl->refCount);
             ctrl = (Struct_14132f7e0_ctrl*)owner->ctrl;
         }
         sp.ptr = owner->context;

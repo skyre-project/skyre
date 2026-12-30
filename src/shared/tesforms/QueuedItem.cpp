@@ -146,7 +146,7 @@ namespace {
 // Struct_140734790_loadBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140734790_loadBuffer {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char formData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140734790_loadBuffer) == 0x30, "Struct_140734790_loadBuffer layout");
 }
@@ -154,10 +154,10 @@ namespace {
 // Struct_140734790_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140734790_record {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* boundObject;                        // 08  src: GUESS (medium)
+    void* extraList;                        // 10  src: GUESS (low)
+    void* count;                        // 18  src: GUESS (low)
+    void* equipSlot;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x9];
     unsigned char unk31[0x1];           // 31
     unsigned char unk32[0x1];           // 32
@@ -289,30 +289,30 @@ void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) 
 void* QueuedItem::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(140734790);
     Struct_140734790_record* record /* src: GUESS (medium) */ = (Struct_140734790_record*)this;
-    Actor* entry = BGSLoadFormData_GetActor(((Struct_140734790_loadBuffer*)loadBuffer)->unk28);  // src: GUESS (low)
+    Actor* entry = BGSLoadFormData_GetActor(((Struct_140734790_loadBuffer*)loadBuffer)->formData);  // src: GUESS (low)
     int typeId = 0;  // src: GUESS (medium)
     loadBuffer->ReadTag3(&typeId);
     TESForm* typeObj = TESForm_GetFormByNumericID(typeId);  // src: GUESS (medium)
-    record->unk08 = RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
+    record->boundObject = RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
     int formId = -1;  // src: GUESS (medium)
     loadBuffer->LoadDataEndian(&formId, 4u);
     if (formId != -1) {
         if (entry) {
             InventoryChanges* holder = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&entry->extraList);  // src: GUESS (low)
             if (holder)
-                record->unk10 = sub_14023e4f0(holder, record->unk08, formId);
+                record->extraList = sub_14023e4f0(holder, record->boundObject, formId);
         }
     }
     // Buffers at version 0x30 and later use the newer equip-type layout.
     if (loadBuffer->GetVersion() >= 0x30) {
         loadBuffer->LoadDataEndian(&record->unk40, 1u);
-        return ((void* (*)(char*, void*))ObjectEquipParams_LoadGame)((char*)&record->unk10, loadBuffer);
+        return ((void* (*)(char*, void*))ObjectEquipParams_LoadGame)((char*)&record->extraList, loadBuffer);
     } else {
         int typeId2 = 0;  // src: GUESS (medium)
         loadBuffer->ReadTag3(&typeId2);
         TESForm* castTarget = TESForm_GetFormByNumericID(typeId2);  // src: GUESS (medium)
-        record->unk20 = RTDynamicCast_a97da(castTarget, 0, TESForm_TypeDescriptor, BGSEquipSlot_TypeDescriptor, 0);
-        loadBuffer->LoadDataEndian(&record->unk18, 4u);
+        record->equipSlot = RTDynamicCast_a97da(castTarget, 0, TESForm_TypeDescriptor, BGSEquipSlot_TypeDescriptor, 0);
+        loadBuffer->LoadDataEndian(&record->count, 4u);
         loadBuffer->LoadDataEndian(&record->unk40, 1u);
         loadBuffer->LoadDataEndian(&record->unk33, 1u);
         loadBuffer->LoadDataEndian(&record->unk31, 1u);

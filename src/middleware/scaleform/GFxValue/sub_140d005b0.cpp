@@ -7,9 +7,9 @@ namespace {
 // Struct_140d005b0_unk24A8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d005b0_unk24A8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* strings;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    int unk30;  // 30
+    int stringCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140d005b0_unk24A8) == 0x38, "Struct_140d005b0_unk24A8 layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d005b0_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d005b0_v20 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d005b0_v20) == 0x14, "Struct_140d005b0_v20 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d005b0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d005b0_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d005b0_v18) == 0x14, "Struct_140d005b0_v18 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d005b0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d005b0_v21 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d005b0_v21) == 0x14, "Struct_140d005b0_v21 layout");
 }
@@ -65,7 +65,7 @@ extern "C" long long sub_140d005b0(GFxMovieRoot* movieRoot /* src: GUESS (medium
     else
         ok = GFxMovieRoot_InvokeAliasArgs(movieRoot, methodName, f, presult, argFormat, arguments);
     if (ok) {
-        ((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->unk30 = 0;
+        ((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->stringCount = 0;
         Struct_140d3e830* retValHolder = (Struct_140d3e830*)movieRoot->pRetValHolder;
         unsigned long long oldCount = retValHolder->unk30;
         retValHolder->unk30 = oldCount + 1;
@@ -81,16 +81,16 @@ extern "C" long long sub_140d005b0(GFxMovieRoot* movieRoot /* src: GUESS (medium
         GASValue_ToStringImpl(presult, &textHandle, ctx, -1, 0);
         unsigned long long byteOffset = 8 * oldCount;
         Struct_140d005b0_v18* valueNode = (Struct_140d005b0_v18*)textHandle;
-        char* slotBase = ((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->unk10;
-        ++valueNode->unk10;
+        char* slotBase = ((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->strings;
+        ++valueNode->refCount;
         Obj* oldValueNode = *(Obj**)(slotBase + byteOffset);
-        if ((((Struct_140d005b0_v20*)oldValueNode)->unk10)-- == 1)
+        if ((((Struct_140d005b0_v20*)oldValueNode)->refCount)-- == 1)
             GASStringNode_ReleaseNode(oldValueNode);
         *(char**)(slotBase + byteOffset) = (char*)valueNode;
         Struct_140d005b0_v21* textNode = (Struct_140d005b0_v21*)textHandle;
-        if ((textNode->unk10)-- == 1)
+        if ((textNode->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)textNode);
-        r = **(long long**)(((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->unk10 + byteOffset);
+        r = **(long long**)(((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->strings + byteOffset);
     }
     GASValue_dtor(presult);
     return r;

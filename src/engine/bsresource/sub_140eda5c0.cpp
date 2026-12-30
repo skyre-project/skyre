@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140eda5c0_list_unk00) == 0x30, "Struct_140eda5c0_lis
 namespace {
 // Struct_140eda5c0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eda5c0_list {
-    Struct_140eda5c0_list_unk00* unk00;  // 00
+    Struct_140eda5c0_list_unk00* handlers;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eda5c0_list) == 0x8, "Struct_140eda5c0_list layout");
 }
@@ -49,13 +49,13 @@ LABEL_2:
             // comma ends the token: call the slot on every element with it
             i = 0;
             *out = 0;
-            count = list->unk00->unk28;
+            count = list->handlers->unk28;
             if (count) {
                 do {
-                    if (i >= list->unk00->unk28)
+                    if (i >= list->handlers->unk28)
                         elem = 0;
                     else
-                        elem = list->unk00->unk20 + ((unsigned long long)i << 5);
+                        elem = list->handlers->unk20 + ((unsigned long long)i << 5);
                     (*(void (**)(char*, char*))(*(char**)elem + 0x40))(elem, buf);
                     ++i;
                 } while (i < count);
@@ -68,13 +68,13 @@ LABEL_2:
     // end of string: flush the final token the same way
     j = 0;
     *out = 0;
-    count2 = list->unk00->unk28;
+    count2 = list->handlers->unk28;
     if (count2) {
         do {
-            if (j >= list->unk00->unk28)
+            if (j >= list->handlers->unk28)
                 elem2 = 0;
             else
-                elem2 = list->unk00->unk20 + ((unsigned long long)j << 5);
+                elem2 = list->handlers->unk20 + ((unsigned long long)j << 5);
             (*(void (**)(char*, char*))(*(char**)elem2 + 0x40))(elem2, buf);
             ++j;
         } while (j < count2);

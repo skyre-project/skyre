@@ -20,11 +20,11 @@ struct Struct_140799110_record {
     unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
     unsigned char unk30[0xC];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk3C[0xC];           // 3C  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x4];           // 48  src: SHAPE (embedded object: address only)
-    float unk4C;                        // 4C
-    float unk50;                        // 50
+    unsigned char animDuration[0x4];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float tweenStartTime;                        // 4C  src: GUESS (medium)
+    float tweenEndTime;                        // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char animationName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140799110_record) == 0x60, "Struct_140799110_record layout");
 }
@@ -40,13 +40,13 @@ extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(MovementWeightedPo
 
 extern "C" char sub_140799110(Actor* self /* src: GUESS (low) */, Opaque_140799110_src* src /* src: GUESS (medium) */,
                               MovementWeightedPoseTrack* obj /* src: GUESS (low) */, Struct_140799110_record* record /* src: GUESS (medium) */) {
-    char gatherResult = AnimationSystemUtils_GetAnimationEndpoint(self, obj, record, &record->unk0C, &record->unk48, &record->unk18,  // src: GUESS (low)
+    char gatherResult = AnimationSystemUtils_GetAnimationEndpoint(self, obj, record, &record->unk0C, &record->animDuration, &record->unk18,  // src: GUESS (low)
                                                                   &record->unk24, &record->unk30, &record->unk3C);  // src: GUESS (high)
-    BSFixedString_assign_b11e0(&record->unk58, src);
+    BSFixedString_assign_b11e0(&record->animationName, src);
     if (gatherResult != 0) {
-        float* pHigh = &record->unk50;  // src: GUESS (medium)
-        float baseValue = *(float*)&record->unk48;  // src: GUESS (medium)
-        float* pLow = &record->unk4C;  // src: GUESS (medium)
+        float* pHigh = &record->tweenEndTime;  // src: GUESS (medium)
+        float baseValue = *(float*)&record->animDuration;  // src: GUESS (medium)
+        float* pLow = &record->tweenStartTime;  // src: GUESS (medium)
         FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
         if (AnimationSystemUtils_GetEventTimeFromClipData(obj, &fixedStrings->pathTweenerStart, pLow) == 0)
             *pLow = 0.0f;

@@ -4,15 +4,15 @@
 namespace {
 // Struct_1401afed0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401afed0_self {
-    void* unk00;  // 00
+    void* primaryEntries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned char primaryCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* secondaryEntries;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
+    unsigned char secondaryCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* tertiaryEntries;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char tertiaryCount[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401afed0_self) == 0x48, "Struct_1401afed0_self layout");
 }
@@ -31,32 +31,32 @@ struct TailRelease {
 extern "C" void sub_1401afed0(Struct_1401afed0_self* self /* src: GUESS (medium) */) {
     TailRelease tailRelease{(char*)self};  // src: GUESS (low)
     char* slot;  // src: GUESS (medium)
-    if (self->unk30) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk30);
-        slot = (char*)&self->unk40;
+    if (self->tertiaryEntries) {
+        BSTArrayHeapAllocator_Deallocate(&self->tertiaryEntries);
+        slot = (char*)&self->tertiaryCount;
         *(unsigned*)slot = 0;
     } else {
-        slot = (char*)&self->unk40;
+        slot = (char*)&self->tertiaryCount;
     }
     BSTArrayBase_dtor_e0ca0(slot);
-    BSTArrayHeapAllocator_dtor(&self->unk30);
+    BSTArrayHeapAllocator_dtor(&self->tertiaryEntries);
 
-    if (self->unk18) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk18);
-        slot = (char*)&self->unk28;
+    if (self->secondaryEntries) {
+        BSTArrayHeapAllocator_Deallocate(&self->secondaryEntries);
+        slot = (char*)&self->secondaryCount;
         *(unsigned*)slot = 0;
     } else {
-        slot = (char*)&self->unk28;
+        slot = (char*)&self->secondaryCount;
     }
     BSTArrayBase_dtor_e0ca0(slot);
-    BSTArrayHeapAllocator_dtor(&self->unk18);
+    BSTArrayHeapAllocator_dtor(&self->secondaryEntries);
 
-    if (self->unk00) {
+    if (self->primaryEntries) {
         BSTArrayHeapAllocator_Deallocate(self);
-        slot = (char*)&self->unk10;
+        slot = (char*)&self->primaryCount;
         *(unsigned*)slot = 0;
     } else {
-        slot = (char*)&self->unk10;
+        slot = (char*)&self->primaryCount;
     }
     BSTArrayBase_dtor_e0ca0(slot);
 }

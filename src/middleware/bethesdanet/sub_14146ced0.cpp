@@ -9,11 +9,11 @@ namespace {
 // Struct_14146ced0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14146ced0_a1_3 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x18F];         // 11  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x2080];       // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2220[0x2];         // 2220  src: SHAPE (embedded object: address only)
-    unsigned char unk2222[0x5E];        // 2222  src: SHAPE (embedded object: address only)
-    unsigned char unk2280[0x8];         // 2280  src: SHAPE (embedded object: address only)
+    unsigned char isCompleted[0x18F];         // 11  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char criticalSection[0x2080];       // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isUpgraded[0x2];         // 2220  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isTerminating[0x5E];        // 2222  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char webSocket[0x8];         // 2280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146ced0_a1_3) == 0x2288, "Struct_14146ced0_a1_3 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14146ced0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14146ced0_a1_2 {
     unsigned char _pad_0[0x180];
-    unsigned char unk180[0x8];  // 180  src: SHAPE (embedded object: address only)
+    unsigned char operationId[0x8];  // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146ced0_a1_2) == 0x188, "Struct_14146ced0_a1_2 layout");
 }
@@ -138,27 +138,27 @@ struct CloseCallback {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14146ced0(Struct_14146ced0_a1_2* self /* src: GUESS (medium) */) {
-    if (_InterlockedExchange8((char*)&(*(unsigned char(*)[94])((Struct_14146ced0_a1_3*)self)->unk2222), 1) != 0)
+    if (_InterlockedExchange8((char*)&(*(unsigned char(*)[94])((Struct_14146ced0_a1_3*)self)->isTerminating), 1) != 0)
         return;
 
-    CsLock lock((char*)&(*(unsigned char(*)[8320])((Struct_14146ced0_a1_3*)self)->unk1A0));
+    CsLock lock((char*)&(*(unsigned char(*)[8320])((Struct_14146ced0_a1_3*)self)->criticalSection));
 
-    void* ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
+    void* ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->webSocket);
     if (ws) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_WebSocketJob_CheckReceiveFrame_index)))) <= 1) {
-                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
+                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->operationId));
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
+                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->operationId));
             }
         }
 
-        ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
+        ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->webSocket);
         auto vtbl = *reinterpret_cast<void***>(ws);
         auto isConnected = reinterpret_cast<bool (*)(void*)>(vtbl[2]);
-        if (isConnected(ws) && *(uint8_t*)&(*(unsigned char(*)[2])((Struct_14146ced0_a1_3*)self)->unk2220) != 0) {
-            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
+        if (isConnected(ws) && *(uint8_t*)&(*(unsigned char(*)[2])((Struct_14146ced0_a1_3*)self)->isUpgraded) != 0) {
+            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->webSocket);
             vtbl = *reinterpret_cast<void***>(ws);
             auto isClosing = reinterpret_cast<bool (*)(void*)>(vtbl[4]);
             if (!isClosing(ws)) {
@@ -170,13 +170,13 @@ extern "C" void sub_14146ced0(Struct_14146ced0_a1_2* self /* src: GUESS (medium)
                 return;
             }
         } else {
-            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
+            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->webSocket);
             vtbl = *reinterpret_cast<void***>(ws);
             auto abortWs = reinterpret_cast<void (*)(void*)>(vtbl[3]);
             abortWs(ws);
         }
 
-        if (_InterlockedExchange8((char*)&(*(unsigned char(*)[367])((Struct_14146ced0_a1_3*)self)->unk11), 1) == 0) {
+        if (_InterlockedExchange8((char*)&(*(unsigned char(*)[367])((Struct_14146ced0_a1_3*)self)->isCompleted), 1) == 0) {
             auto selfVtbl = *reinterpret_cast<void***>(self);
             auto onComplete = reinterpret_cast<void (*)(char*)>(selfVtbl[4]);
             onComplete((char*)self);
@@ -184,10 +184,10 @@ extern "C" void sub_14146ced0(Struct_14146ced0_a1_2* self /* src: GUESS (medium)
     } else {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_WebSocketJob_CheckReceiveFrame_index)))) <= 1) {
-                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
+                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->operationId));
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
+                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->operationId));
             }
         }
     }

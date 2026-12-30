@@ -758,7 +758,7 @@ namespace {
 // Struct_1410102d0_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410102d0_stream {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char isGood;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410102d0_stream) == 0x11, "Struct_1410102d0_stream layout");
 }
@@ -780,11 +780,11 @@ struct Struct_1410102d0_record {
     void* unk50;                        // 50
     int sizeC;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
-    unsigned char unk60[0x8];           // 60
+    unsigned char shader[0x8];           // 60  src: GUESS (medium)
     unsigned char unk68[0x4];           // 68
     unsigned int dataSize;                 // 6C  src: GUESS (low)
     unsigned char unk70[0x20];          // 70
-    unsigned char unk90[0x1];           // 90 only its address is used: extent unknown
+    unsigned char byteCode[0x1];           // 90 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410102d0_record) == 0x98, "Struct_1410102d0_record layout");
 }
@@ -2001,7 +2001,7 @@ u64* BSGraphics__Renderer::CreatePixelShaderFromStream(void* src__p) {
 void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410102d0);
     int sizeC = 0;  // src: GUESS (low)
-    if (!((Struct_1410102d0_stream*)stream)->unk10)
+    if (!((Struct_1410102d0_stream*)stream)->isGood)
         return nullptr;
     char* reader = (char*)&stream->resourceStream;  // src: GUESS (medium)
     int magic[4];  // src: GUESS (medium)
@@ -2020,7 +2020,7 @@ void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* s
     BSIOStreamTraits_Read(reader, &record->unk70, 0x20);  // src: GUESS (low)
     unsigned char flags[4];  // src: GUESS (low)
     BSIOStreamTraits_Read(reader, flags, 4);
-    BSIOStreamTraits_Read(reader, &record->unk90, dataSize);  // src: GUESS (low)
+    BSIOStreamTraits_Read(reader, &record->byteCode, dataSize);  // src: GUESS (low)
     int sizeA;  // src: GUESS (low)
     if (flags[0]) {
         sizeA = 0x10 * flags[0];
@@ -2048,7 +2048,7 @@ void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* s
     record->sizeC = sizeC;
     // Device vtbl+0x90 takes the payload bytes; device type is not in the shown headers.
     ((void (*)(void*, void*, unsigned, int, void*))(*(ID3D11Device_vtbl**)(*(void**)&BSGraphics_pDevice))->CreateComputeShader)(
-        (*(void**)&BSGraphics_pDevice), &record->unk90, dataSize, 0, &record->unk60);
+        (*(void**)&BSGraphics_pDevice), &record->byteCode, dataSize, 0, &record->shader);
     return record;  // src: GUESS (low)
 }
 

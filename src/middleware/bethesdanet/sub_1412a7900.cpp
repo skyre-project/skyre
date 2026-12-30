@@ -7,7 +7,7 @@ namespace {
 // Struct_1412a7900_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7900_a2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* callable;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a7900_a2) == 0x10, "Struct_1412a7900_a2 layout");
 }
@@ -16,10 +16,10 @@ namespace {
 // Struct_1412a7900_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7900_v4 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    void* unk78;                        // 78
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* params;                        // 78  src: GUESS (medium)
     unsigned char _pad_80[0x1D90];
     void* unk1E10;                      // 1E10
     unsigned char unk1E18;              // 1E18
@@ -42,14 +42,14 @@ extern "C" void* bnet_DeleteObject_a8ee0(void* holder);  // 1412a8ee0
 extern "C" void* sub_1412a7900(void** out /* src: GUESS (medium) */, Struct_1412a7900_a2* source /* src: GUESS (medium) */) {
     Struct_1412a7900_v4* newCallback = (Struct_1412a7900_v4*)g_bnet_ModDetails_dtor_pItem(0x1e20);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdA;
-    char* unk08 = source->unk08;
+    char* unk08 = source->callable;
     Tmp7900 t10;
     Tmp7900 t12;
     Tmp7900* movedPair;
     unsigned char cleanupFlags;
     void* copy;
     if (unk08) {
-        movedPair = ((VCall7900)(*(void***)unk08)[2])(unk08, &t12, &newCallback->unk18, 0x60, 0);
+        movedPair = ((VCall7900)(*(void***)unk08)[2])(unk08, &t12, &newCallback->inlineStorage, 0x60, 0);
         cleanupFlags = 2;
         copy = *(void**)movedPair;
     } else {
@@ -58,8 +58,8 @@ extern "C" void* sub_1412a7900(void** out /* src: GUESS (medium) */, Struct_1412
         cleanupFlags = 4;
         copy = 0;
     }
-    newCallback->unk08 = copy;
-    newCallback->unk10 = ((void**)movedPair)[1];
+    newCallback->callable = copy;
+    newCallback->destroyFn = ((void**)movedPair)[1];
     *(void**)movedPair = 0;
     ((void**)movedPair)[1] = 0;
     if (cleanupFlags & 4) {
@@ -69,9 +69,9 @@ extern "C" void* sub_1412a7900(void** out /* src: GUESS (medium) */, Struct_1412
     }
     if ((cleanupFlags & 2) && t12.fn)
         t12.fn(t12.obj);
-    bnet_CallbackParams_ctor(&newCallback->unk78);
+    bnet_CallbackParams_ctor(&newCallback->params);
     newCallback->unk1E18 = 0;
-    newCallback->unk78 = ((void**)source)[0xF];
+    newCallback->params = ((void**)source)[0xF];
     newCallback->unk1E10 = ((void**)source)[0x3C2];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdAllocator_bnet;
     *out = newCallback;

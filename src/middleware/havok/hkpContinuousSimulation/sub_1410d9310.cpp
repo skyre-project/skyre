@@ -10,7 +10,7 @@ namespace {
 // Struct_1410d9310_unk40_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d9310_unk40_h {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char contactPoints[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ struct Struct_140b89660_unk00 {
 namespace {
 // Struct_1410d9310_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d9310_unk40_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char contactPoint[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_1410d9310_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d9310_unk00 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9310_unk00) == 0x20, "Struct_1410d9310_unk00 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1410d9310_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9310_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int pairCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9310_a3) == 0xC, "Struct_1410d9310_a3 layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_1410d9310_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9310_hdr {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short contactCapacity;  // 06  src: GUESS (medium)
     unsigned char _pad_8[0x2];
-    unsigned char unk0A;  // 0A
+    unsigned char propertyStride;  // 0A  src: GUESS (medium)
     unsigned char _pad_B[0x1];
 };
 static_assert(sizeof(Struct_1410d9310_hdr) == 0xC, "Struct_1410d9310_hdr layout");
@@ -63,7 +63,7 @@ namespace {
 // Struct_1410d9310_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9310_obj {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char priority;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d9310_obj) == 0x39, "Struct_1410d9310_obj layout");
 }
@@ -105,12 +105,12 @@ extern "C" char* sub_1410d9310(char* outFlag /* src: GUESS (medium) */, Struct_1
     int i = 0;
     char buf[1024];
 
-    if (pairs->unk08 > 0) {
+    if (pairs->pairCount > 0) {
         int64_t offset = 0;
         do {
             Struct_140b89660* elem = (Struct_140b89660*)(*(char**)pairs + offset);
             Struct_1410d9310_obj* obj = (Struct_1410d9310_obj*)elem->unk00;
-            if (obj->unk38 == 5) {
+            if (obj->priority == 5) {
                 int count = hkSolveGetToiViolatingConstraintVelocity((uint64_t)worldCtx->unk08, (unsigned long long)elem->unk08, (uint64_t)worldCtx->unk18, 0x100, buf);
                 float f = ((Struct_140b89660_unk00*)worldCtx->unk00)->unk08;
                 int idx = sub_1410d8a10(f, elem, buf, count, collisionInput);
@@ -129,15 +129,15 @@ extern "C" char* sub_1410d9310(char* outFlag /* src: GUESS (medium) */, Struct_1
                     int64_t slot = curIdx * 3;
                     data[slot] = (uint64_t)elem->unk00;
 
-                    hkpConstraintData* subObj = (hkpConstraintData*)((Struct_1410d9310_unk00*)elem->unk00)->unk18;
+                    hkpConstraintData* subObj = (hkpConstraintData*)((Struct_1410d9310_unk00*)elem->unk00)->constraintData;
                     unsigned int type = subObj->getType();
                     if (type == 0xB) {
-                        Struct_1410d9310_subObj2* subObj2 = (Struct_1410d9310_subObj2*)*(char**)&((Struct_1410d9310_unk00*)elem->unk00)->unk18;
+                        Struct_1410d9310_subObj2* subObj2 = (Struct_1410d9310_subObj2*)*(char**)&((Struct_1410d9310_unk00*)elem->unk00)->constraintData;
                         int64_t idx64 = idx;
-                        data[slot + 1] = (uint64_t)((char*)&((Struct_1410d9310_unk40_el*)((Struct_1410d9310_unk40_h*)subObj2->hdr)->unk30)[idx64]);
+                        data[slot + 1] = (uint64_t)((char*)&((Struct_1410d9310_unk40_el*)((Struct_1410d9310_unk40_h*)subObj2->hdr)->contactPoints)[idx64]);
                         Struct_1410d9310_hdr* hdr = subObj2->hdr;
-                        int prod = (int)(int16_t)idx64 * (int)hdr->unk0A;
-                        uint64_t off2 = (uint64_t)hdr->unk06 << 5;
+                        int prod = (int)(int16_t)idx64 * (int)hdr->propertyStride;
+                        uint64_t off2 = (uint64_t)hdr->contactCapacity << 5;
                         data[slot + 2] = (uint64_t)((char*)hdr + (int64_t)prod + 0x30 + off2);
                     } else {
                         data[slot + 1] = 0;
@@ -147,7 +147,7 @@ extern "C" char* sub_1410d9310(char* outFlag /* src: GUESS (medium) */, Struct_1
             }
             ++i;
             offset += 0x18;
-        } while (i < pairs->unk08);
+        } while (i < pairs->pairCount);
     }
     *outFlag = res;
     return outFlag;

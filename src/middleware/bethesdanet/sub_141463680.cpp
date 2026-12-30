@@ -17,8 +17,8 @@ namespace {
 // Struct_141463680_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141463680_v6 {
     Struct_141463680_unk00* unk00;      // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141463680_v6) == 0x10, "Struct_141463680_v6 layout");
 }
@@ -28,13 +28,13 @@ namespace {
 struct Struct_141463680_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    Struct_141463680_v6* unk20;         // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    Struct_141463680_v6* controlBlock;         // 20  src: GUESS (medium)
+    void* begin;                        // 28  src: GUESS (medium)
+    void* end;                        // 30  src: GUESS (medium)
+    void* capacityEnd;                        // 38  src: GUESS (medium)
     unsigned char _pad_40[0x118];
-    void* unk158;                       // 158
-    unsigned char unk160[0x18];         // 160  src: SHAPE (embedded object: address only)
+    void* callback;                       // 158  src: GUESS (medium)
+    unsigned char callbackDeleter[0x18];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk178[0x8];          // 178  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141463680_p) == 0x180, "Struct_141463680_p layout");
@@ -49,23 +49,23 @@ extern "C" void* DAT_143356370;
 extern "C" void* sub_141463680(void* self, char flags) {
     Struct_141463680_p* p = (Struct_141463680_p*)self;
     std_shared_ptr_dtor_84e80((void**)&p->unk178);
-    void (*function)(void*) = *(void (**)(void*))(&p->unk160);
+    void (*function)(void*) = *(void (**)(void*))(&p->callbackDeleter);
     if (function)
-        function(p->unk158);
-    p->unk158 = 0;
-    void* unk28 = p->unk28;
+        function(p->callback);
+    p->callback = 0;
+    void* unk28 = p->begin;
     if (unk28) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk28);
-        p->unk28 = 0;
-        p->unk30 = 0;
-        p->unk38 = 0;
+        p->begin = 0;
+        p->end = 0;
+        p->capacityEnd = 0;
     }
-    Struct_141463680_v6* unk20 = p->unk20;
+    Struct_141463680_v6* unk20 = p->controlBlock;
     if (unk20) {
-        if (_InterlockedExchangeAdd((volatile long*)&unk20->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&unk20->useCount, -1) == 1) {
             (*(void (**)(void*))(unk20->unk00))(unk20);
-            if (_InterlockedExchangeAdd((volatile long*)&unk20->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&unk20->weakCount, -1) == 1)
                 (*(void (**)(void*))(unk20->unk00)->unk08)(unk20);
         }
     }

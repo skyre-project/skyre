@@ -13,8 +13,8 @@ namespace {
 // Struct_140872ae0_unk160: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140872ae0_unk160 {
     unsigned char _pad_0[0x128];
-    void* unk128;                       // 128
-    void* unk130;                       // 130
+    void* currentContext;                       // 128  src: GUESS (medium)
+    void* contextOffset;                       // 130  src: GUESS (low)
 };
 }
 
@@ -76,21 +76,21 @@ namespace {
 struct Struct_140872ae0_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // +08
-    unsigned int unk10;  // 10
+    unsigned int stackCapacity;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x10C];
-    unsigned int unk120;  // 120
+    unsigned int stackPos;  // 120  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_124[0x4];
-    void* unk128;  // +128
-    unsigned int unk130;  // 130
+    void* currentContext;  // +128  src: GUESS (medium)
+    unsigned int contextOffset;  // 130  src: GUESS (low)
     unsigned char _pad_134[0x4];
-    void* unk138;  // +138
-    void* unk140;  // +140
-    unsigned int unk148;                // 148
-    unsigned char unk14C[0x8];          // 14C  src: SHAPE (embedded object: address only)
+    void* currentNode;  // +138  src: GUESS (low) (field of CombatBehaviorThread)
+    void* previousNode;  // +140  src: GUESS (low) (field of CombatBehaviorThread)
+    unsigned int status;                // 148  src: GUESS (low) (field of CombatBehaviorThread)
+    unsigned char state[0x8];          // 14C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
     int seqId;                         // 154  src: GUESS (low)
-    void* unk158;  // +158
-    void* unk160;  // +160
-    unsigned int unk168;  // 168
+    void* controller;  // +158  src: GUESS (low) (field of CombatBehaviorThread)
+    void* parent;  // +160  src: GUESS (low) (field of CombatBehaviorThread)
+    unsigned int childCapacity;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140872ae0_self) == 0x170, "Struct_140872ae0_self layout");
 }
@@ -183,23 +183,23 @@ void** CombatBehaviorTreeNodeObjectBase::Construct_140872ae0(CombatBehaviorNode*
     Struct_140872ae0_self* self /* src: GUESS (high) */ = (Struct_140872ae0_self*)this;
     *(void**)self = 0;
     self->unk08 = nullptr;
-    self->unk10 = 0x80000000;
+    self->stackCapacity = 0x80000000;
     BSTArrayBase_ctor((void**)self + 0x23);  // src: GUESS (low)
-    self->unk120 = 0;
-    self->unk128 = nullptr;
-    self->unk130 = 0;
-    self->unk138 = nullptr;
-    self->unk140 = nullptr;
-    self->unk148 = 0;
-    *(unsigned long long*)self->unk14C = 2;
-    self->unk158 = owner;
-    self->unk160 = ctx;
-    self->unk168 = 0x80000000;
+    self->stackPos = 0;
+    self->currentContext = nullptr;
+    self->contextOffset = 0;
+    self->currentNode = nullptr;
+    self->previousNode = nullptr;
+    self->status = 0;
+    *(unsigned long long*)self->state = 2;
+    self->controller = owner;
+    self->parent = ctx;
+    self->childCapacity = 0x80000000;
     BSTArrayBase_ctor((void**)self + 0x32);  // src: GUESS (low)
     int seqId = owner->nextThreadID;  // src: GUESS (medium) sequence id taken from owner+0x70
     owner->nextThreadID = seqId + 1;
     self->seqId = seqId;
-    CombatBehaviorThread* ctxObj = (CombatBehaviorThread*)self->unk160;  // src: GUESS (low) object stored in ctx slot
+    CombatBehaviorThread* ctxObj = (CombatBehaviorThread*)self->parent;  // src: GUESS (low) object stored in ctx slot
     if (ctxObj != 0) {
         unsigned int* hdr = (unsigned int*)(int32_t*)&ctxObj->children.capacity;  // src: GUESS (medium) child array header
         void* registerArgs[2];  // src: GUESS (low) functor + header pair passed to ReserveSlot
@@ -215,8 +215,8 @@ void** CombatBehaviorTreeNodeObjectBase::Construct_140872ae0(CombatBehaviorNode*
                 data = (long long)ctxObj->children.data;
             ((void***)data)[(unsigned long long)slot] = (void**)self;
         }
-        self->unk128 = ((Struct_140872ae0_unk160*)self->unk160)->unk128;
-        *(void**)&self->unk130 = ((Struct_140872ae0_unk160*)self->unk160)->unk130;
+        self->currentContext = ((Struct_140872ae0_unk160*)self->parent)->currentContext;
+        *(void**)&self->contextOffset = ((Struct_140872ae0_unk160*)self->parent)->contextOffset;
     }
     return (void**)self;  // src: GUESS (low)
 }

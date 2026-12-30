@@ -7,10 +7,10 @@
 namespace {
 // Struct_1415a4970_srcMatrix: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a4970_srcMatrix {
-    unsigned long long unk00;  // 00
+    unsigned long long elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int rowCount;                 // 18  src: GUESS (medium)
+    unsigned int columnCount;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a4970_srcMatrix) == 0x20, "Struct_1415a4970_srcMatrix layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_1415a4970(Struct_1415a4970_srcMatrix* srcMatrix /* src:
     unsigned int row;  // src: GUESS (medium)
     u64 srcColStart = srcCol;  // src: GUESS (medium)
     // Bounds check against the source matrix's column (+0x1C) and row (+0x18) counts; assert on failure.
-    if (srcCol + cols > srcMatrix->unk1C || (unsigned int)(srcRow + rows) > srcMatrix->unk18)
+    if (srcCol + cols > srcMatrix->columnCount || (unsigned int)(srcRow + rows) > srcMatrix->rowCount)
         EmptyFunction_a6bb0("e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\facegen\\matrixvt.hpp", 0x42D);
     row = 0;
     dstMatrix->unk00 = 0;
@@ -38,7 +38,7 @@ extern "C" long long sub_1415a4970(Struct_1415a4970_srcMatrix* srcMatrix /* src:
             // Copy one row of the sub-block (cols floats) from source to destination.
             crt_memcpy(
                 (char*)dstMatrix->unk00 + 4ULL * dstMatrix->unk1C * (unsigned long long)row,
-                &((unsigned int*)srcMatrix->unk00)[(srcColStart + srcMatrix->unk1C * (unsigned long long)(unsigned int)(row + srcRow))],
+                &((unsigned int*)srcMatrix->elements)[(srcColStart + srcMatrix->columnCount * (unsigned long long)(unsigned int)(row + srcRow))],
                 4ULL * dstMatrix->unk1C);
             ++row;
         } while (row < dstMatrix->unk18);

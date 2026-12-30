@@ -13,7 +13,7 @@ namespace {
 // Struct_140d87af0_baseObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d87af0_baseObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectPart[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d87af0_baseObj) == 0x28, "Struct_140d87af0_baseObj layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d87af0_env: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d87af0_env {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stack[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d87af0_env) == 0x18, "Struct_140d87af0_env layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d87af0_onLoadStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d87af0_onLoadStr {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d87af0_onLoadStr) == 0x18, "Struct_140d87af0_onLoadStr layout");
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_140d87af0_onLoadStr) == 0x18, "Struct_140d87af0_onLo
 namespace {
 // Struct_140d87af0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d87af0_slot {
-    char unk00;  // 00
+    char type;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    char unk08;  // 08
+    char boolResult;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140d87af0_slot) == 0x10, "Struct_140d87af0_slot layout");
@@ -57,9 +57,9 @@ static_assert(sizeof(Struct_140d87af0_slot) == 0x10, "Struct_140d87af0_slot layo
 namespace {
 // Struct_140d87af0_str1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d87af0_str1 {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d87af0_str1) == 0x18, "Struct_140d87af0_str1 layout");
@@ -100,9 +100,9 @@ extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {
     GASValue_ToStringImpl(firstSlot, (long long*)&str1, ctx, -1, 0);
 
     Opaque_140d87af0_buf1* buf1 = nullptr;
-    GString_ctor_fc860((void**)&buf1, (const char*)str1->unk00);
+    GString_ctor_fc860((void**)&buf1, (const char*)str1->text);
 
-    if ((str1->unk10)-- == 1)
+    if ((str1->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(str1));
 
     long long ctx2 = (long long)(*(void**)&call->Env);
@@ -111,29 +111,29 @@ extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {
     GASValue_ToStringImpl(arg0_2, (long long*)&str2, ctx2, -1, 0);
 
     unsigned long long buf2 = 0;
-    GString_ctor_fc860(reinterpret_cast<void**>(&buf2), (const char*)str2->unk00);
+    GString_ctor_fc860(reinterpret_cast<void**>(&buf2), (const char*)str2->text);
 
-    char* target = baseObj ? (char*)&baseObj->unk20 : nullptr;
+    char* target = baseObj ? (char*)&baseObj->objectPart : nullptr;
     unsigned char ok = GASLoadVarsProto_LoadVariables((char*)(*(void**)&call->Env), target, &buf2);
 
     Struct_140d5f5e0* env = (Struct_140d5f5e0*)(*(void**)&call->Env);
-    GASPagedStack_GASValue_32* stack = (GASPagedStack_GASValue_32*)((Struct_140d87af0_env*)env)->unk10;
+    GASPagedStack_GASValue_32* stack = (GASPagedStack_GASValue_32*)((Struct_140d87af0_env*)env)->stack;
     stack->pCurrent += 0x20;
     if (static_cast<unsigned long long>((long long)stack->pCurrent) >= static_cast<unsigned long long>((long long)stack->pPageEnd))
         GASPagedStack_GASValue_32_PushPage(stack);
 
     Struct_140d87af0_slot* slot = (Struct_140d87af0_slot*)stack->pCurrent;
-    slot->unk08 = ok;
-    slot->unk00 = 2;
+    slot->boolResult = ok;
+    slot->type = 2;
 
     int idx = static_cast<int>(((long long)stack->pCurrent - (long long)stack->pPageStart) >> 5) + (env->unk38 << 5) - 0x20;
     Opaque_140d87af0_pool* pool = (Opaque_140d87af0_pool*)*reinterpret_cast<char**>((char*)&env->unkF0->unk4F8);
     Struct_140d87af0_onLoadStr* onLoadStr = (Struct_140d87af0_onLoadStr*)GASStringManager_CreateConstStringNode((char*)pool, "onLoad", 6, 0);
-    ++onLoadStr->unk10;
+    ++onLoadStr->refCount;
 
-    GASAsBroadcaster_BroadcastMessage(env, baseObj ? (char*)&baseObj->unk20 : nullptr, &onLoadStr, 1, idx);
+    GASAsBroadcaster_BroadcastMessage(env, baseObj ? (char*)&baseObj->objectPart : nullptr, &onLoadStr, 1, idx);
 
-    if ((onLoadStr->unk10)-- == 1)
+    if ((onLoadStr->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(onLoadStr));
 
     GASValue_dtor(reinterpret_cast<char*>((long long)stack->pCurrent));
@@ -147,7 +147,7 @@ extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {
         (*reinterpret_cast<void (**)(void*, uintptr_t)>(*reinterpret_cast<char**>(heap) + 0x60))(heap, secondBufferBase);
     }
 
-    if ((str2->unk10)-- == 1)
+    if ((str2->refCount)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(str2));
 
     uintptr_t firstBufferBase = reinterpret_cast<uintptr_t>(buf1) & ~uintptr_t(3);

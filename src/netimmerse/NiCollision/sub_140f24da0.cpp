@@ -53,7 +53,7 @@ struct Struct_140f24da0_selected {
     unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x2C];
-    void* unk60;  // 60
+    void* worldVertices;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0xC];
     unsigned short count;  // 74  src: GUESS (low)
     unsigned char _pad_76[0x2];
@@ -77,7 +77,7 @@ struct Struct_140f24da0_other {
     unsigned char unk24[0xC];           // 24
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
+    void* modelBound;                        // 38  src: GUESS (medium)
     void* vfuncObj;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f24da0_other) == 0x48, "Struct_140f24da0_other layout");
@@ -112,15 +112,15 @@ extern "C" char sub_140f24da0(float radius /* src: GUESS (low) */, NiCollisionRe
         ((Struct_140f24da0_setupBlock*)setupBlock)->unk20 = recordA->unk9C;
         _mm_storeu_si128((__m128i*)(setupBlock + 0x24), _mm_loadu_si128((const __m128i*)((Struct_140f24da0_recordA*)recordA)->unkA0));
     }
-    if (!other->unk38)
+    if (!other->modelBound)
         return 0;
     // Lazily initialise the selected record before use when its slot at +0x60 is empty.
-    if (!selected->unk60)
+    if (!selected->worldVertices)
         NiCollisionData_CreateWorldVertices(selected);
     NiCollisionData_UpdateWorldVertices(selected);
     char* vfuncObj = (char*)other->vfuncObj;  // src: GUESS (low)
     // Virtual slot 0x28 on vfuncObj: prepares the setup block for the query.
-    (*(void (**)(void*, void*, void*))(*(char**)vfuncObj + 0x28))(vfuncObj, other->unk38, setupBlock);
+    (*(void (**)(void*, void*, void*))(*(char**)vfuncObj + 0x28))(vfuncObj, other->modelBound, setupBlock);
     unsigned short count = selected->count;  // src: GUESS (low)
     unsigned short index = 0;  // src: GUESS (low)
     if (index >= count)

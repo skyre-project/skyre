@@ -20,11 +20,11 @@ namespace {
 // Struct_140e0cc70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0cc70_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    unsigned char logBase[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* loadData;                        // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x3A0];         // 48  src: SHAPE (embedded object: address only)
-    void* unk3E8;                       // 3E8
+    unsigned char stream[0x3A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* altStream;                       // 3E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0cc70_a1) == 0x3F0, "Struct_140e0cc70_a1 layout");
 }
@@ -34,8 +34,8 @@ namespace {
 struct Struct_140e0cc70_v11 {
     Struct_140e0cc70_unk00* unk00;  // 00
     unsigned char _pad_8[0x48];
-    long long unk50;                    // 50
-    long long unk58;                    // 58
+    long long buttonScaleGrid;                    // 50  src: GUESS (low)
+    long long spriteScaleGrid;                    // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0cc70_v11) == 0x60, "Struct_140e0cc70_v11 layout");
 }
@@ -56,9 +56,9 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
         int pad;
         Struct_140e0cc70_v11* obj;
     };
-    Struct_140d271d0* unk3E8 = (Struct_140d271d0*)loadProcess->unk3E8;
+    Struct_140d271d0* unk3E8 = (Struct_140d271d0*)loadProcess->altStream;
     if (!unk3E8)
-        unk3E8 = (Struct_140d271d0*)&loadProcess->unk48;
+        unk3E8 = (Struct_140d271d0*)&loadProcess->stream;
     float gridRect[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     unsigned unk4C = unk3E8->unk4C;
     int bytesLeft = unk3E8->unk50 - (int)unk4C;
@@ -74,16 +74,16 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
     int characterId = lowByte | highByte;
     GFxStream_ReadRect(unk3E8, gridRect);
     if (GFxStream_IsVerboseParse((char*)unk3E8)) {
-        GFxLogBase_LogParse_2b8b0((char*)&loadProcess->unk20, "Scale9GridLoader, id=%d, x=%d, y=%d, w=%d, h=%d\n",
+        GFxLogBase_LogParse_2b8b0((char*)&loadProcess->logBase, "Scale9GridLoader, id=%d, x=%d, y=%d, w=%d, h=%d\n",
                                   characterId, (int)gridRect[0], (int)gridRect[1], (int)gridRect[2], (int)gridRect[3]);
     }
     if (gridRect[0] >= gridRect[2])
-        return GFxLogBase_GFxLoadProcess_LogWarning(&loadProcess->unk20, "Scale9Grid has negative width %f\n",
+        return GFxLogBase_GFxLoadProcess_LogWarning(&loadProcess->logBase, "Scale9Grid has negative width %f\n",
                                                     (double)((gridRect[2] - gridRect[0]) / 20.0f));
     if (gridRect[1] >= gridRect[3])
-        return GFxLogBase_GFxLoadProcess_LogWarning(&loadProcess->unk20, "Scale9Grid has negative height %f\n",
+        return GFxLogBase_GFxLoadProcess_LogWarning(&loadProcess->logBase, "Scale9Grid has negative height %f\n",
                                                     (double)((gridRect[3] - gridRect[1]) / 20.0f));
-    char* unk38 = (char*)loadProcess->unk38;
+    char* unk38 = (char*)loadProcess->loadData;
     int key = characterId;
     Out out;
     out.f = 0;
@@ -97,21 +97,21 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
     if (!resource)
         return result;
     if (((*(int (**)(void*))(resource->unk00)->unk10)(resource) & 0xFF00) == 0x8400) {
-        result = resource->unk50;
+        result = resource->buttonScaleGrid;
         if (!result) {
             key = 0x108;
             result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, resource, 0x10, &key);
-            resource->unk50 = result;
+            resource->buttonScaleGrid = result;
         }
     } else {
         result = (*(int (**)(void*))(resource->unk00)->unk10)(resource) & 0xFF00;
         if ((int)result != 0x8100)
             goto LABEL_21;
-        result = resource->unk58;
+        result = resource->spriteScaleGrid;
         if (!result) {
             key = 0x108;
             result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, resource, 0x10, &key);
-            resource->unk58 = result;
+            resource->spriteScaleGrid = result;
         }
     }
     {

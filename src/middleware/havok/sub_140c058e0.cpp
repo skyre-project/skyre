@@ -9,7 +9,7 @@ namespace {
 // Struct_140c058e0_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c058e0_unk00_h {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];  // 04
+    unsigned char agentIndexOnCollidable[0x8];  // 04  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140c058e0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c058e0_v17 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* firstCollidable;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c058e0_v17) == 0x20, "Struct_140c058e0_v17 layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_140c058e0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c058e0_v10 {
     unsigned char _pad_0[0x70];
-    Struct_140c058e0_unk70_el* unk70;   // 70
-    int unk78;                          // 78
-    unsigned int unk7C;                 // 7C
+    Struct_140c058e0_unk70_el* collisionEntries;   // 70  src: GUESS (medium)
+    int collisionEntryCount;                          // 78  src: GUESS (medium)
+    unsigned int entryCapacityAndFlags;                 // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c058e0_v10) == 0x80, "Struct_140c058e0_v10 layout");
 }
@@ -84,25 +84,25 @@ extern "C" long long sub_140c058e0(long long machine /* src: GUESS (medium) */, 
     do {
         Struct_140c058e0_v10* collidable = (Struct_140c058e0_v10*)*srcCursor;
         int entryIndex = *cursor;
-        int lastIndex = --collidable->unk78;
+        int lastIndex = --collidable->collisionEntryCount;
         if (lastIndex != entryIndex) {
             long long wordsLeft = 2;
-            long long* unk00 = (long long*)(&collidable->unk70[(long long)entryIndex].unk00);
-            long long lastEntryOffset = ((char*)&collidable->unk70[(long long)lastIndex].unk00) - (char*)unk00;
+            long long* unk00 = (long long*)(&collidable->collisionEntries[(long long)entryIndex].unk00);
+            long long lastEntryOffset = ((char*)&collidable->collisionEntries[(long long)lastIndex].unk00) - (char*)unk00;
             do {
                 *unk00 = *(long long*)((char*)unk00 + lastEntryOffset);
                 ++unk00;
                 --wordsLeft;
             } while (wordsLeft);
         }
-        if (entryIndex < collidable->unk78) {
-            Struct_140c058e0_v17* unk00 = (collidable->unk70)[(long long)entryIndex].unk00;
-            ((unsigned short*)((Struct_140c058e0_unk00_h*)unk00)->unk04)[(unk00->unk18 != (char*)collidable)] = entryIndex;
+        if (entryIndex < collidable->collisionEntryCount) {
+            Struct_140c058e0_v17* unk00 = (collidable->collisionEntries)[(long long)entryIndex].unk00;
+            ((unsigned short*)((Struct_140c058e0_unk00_h*)unk00)->agentIndexOnCollidable)[(unk00->firstCollidable != (char*)collidable)] = entryIndex;
         }
-        unsigned int smearedCount = smear_shr(collidable->unk78 + 3);
+        unsigned int smearedCount = smear_shr(collidable->collisionEntryCount + 3);
         unsigned int cap = (smearedCount | (smearedCount >> 1)) + 1;
-        if ((int)cap < (int)(collidable->unk7C & 0x3FFFFFFFu))
-            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, (long long*)&collidable->unk70, 16, 0, cap);
+        if ((int)cap < (int)(collidable->entryCapacityAndFlags & 0x3FFFFFFFu))
+            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, (long long*)&collidable->collisionEntries, 16, 0, cap);
         ++srcCursor;
         ++cursor;
         --remaining;

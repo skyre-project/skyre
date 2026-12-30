@@ -7,7 +7,7 @@ namespace {
 // Struct_1414c5310_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5310_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5310_candidate) == 0x18, "Struct_1414c5310_candidate layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1414c5310_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5310_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5310_walk) == 0x18, "Struct_1414c5310_walk layout");
 }
@@ -38,10 +38,10 @@ struct Struct_1414c5310_node;
 namespace {
 // Struct_1414c5310_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5310_bucket {
-    unsigned int unk00;  // 00
+    unsigned int stackId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    Struct_1414c5310_bucket* unk10;     // 10
+    void* stack;                        // 08  src: GUESS (medium)
+    Struct_1414c5310_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5310_bucket) == 0x18, "Struct_1414c5310_bucket layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1414c5310_bucket) == 0x18, "Struct_1414c5310_bucket 
 namespace {
 // Struct_1414c5310_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5310_node {
-    unsigned int unk00;  // 00
+    unsigned int stackId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (medium)
     Struct_1414c5310_node* next;       // 10  src: GUESS (medium)
@@ -88,10 +88,10 @@ extern "C" char sub_1414c5310(clib::BSTScatterTableBody* self /* src: GUESS (med
     }
     mask = self->capacity - 1;
     bucket = (Struct_1414c5310_bucket*)(buckets + 0x18 * (size_t)(keyHash & (unsigned)mask));
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_1414c5310_node*)(buckets + 0x18 * (size_t)(keyHash & (unsigned)(self->capacity - 1)));
         do {
-            if (node->unk00 == *key) {
+            if (node->stackId == *key) {
                 volatile long* newRef = *value;  // src: GUESS (medium)
                 volatile long* oldRef = (volatile long*)node->ref;  // src: GUESS (medium)
                 if (*value != oldRef) {
@@ -116,41 +116,41 @@ extern "C" char sub_1414c5310(clib::BSTScatterTableBody* self /* src: GUESS (med
             cursor = (unsigned)mask & (cursor - 1);
             self->good = cursor;
             candidate = (Struct_1414c5310_candidate*)(buckets + 0x18 * (size_t)cursor);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1414c5310_candidate*)freeSlot;
             freeSlot = (Struct_1414c5310_bucket*)candidate;
         } while (!candidate);
         self->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&existingHashRaw, bucket->unk00);
+        BSCRC32_CRC_4Bytes(&existingHashRaw, bucket->stackId);
         homeTail = (Struct_1414c5310_homeTail*)(buckets + 0x18 * (size_t)(existingHashRaw & (unsigned)(self->capacity - 1)));
         if ((char*)bucket == (char*)homeTail) {
-            char* nextNode = (char*)bucket->unk10;  // src: GUESS (medium)
-            freeSlot->unk00 = *key;
-            *(volatile long**)&freeSlot->unk08 = *value;
+            char* nextNode = (char*)bucket->next;  // src: GUESS (medium)
+            freeSlot->stackId = *key;
+            *(volatile long**)&freeSlot->stack = *value;
             if (*value)
                 _InterlockedIncrement(*value);
-            *(char**)&freeSlot->unk10 = nextNode;
-            bucket->unk10 = freeSlot;
+            *(char**)&freeSlot->next = nextNode;
+            bucket->next = freeSlot;
         } else {
-            for (walk = (Struct_1414c5310_walk*)homeTail->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_1414c5310_walk*)walk->unk10)
+            for (walk = (Struct_1414c5310_walk*)homeTail->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_1414c5310_walk*)walk->next)
                 homeTail = (Struct_1414c5310_homeTail*)walk;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
-            freeSlot->unk10 = bucket->unk10;
+            freeSlot->next = bucket->next;
             homeTail->freeSlot = (char*)freeSlot;
             char* head = (char*)self->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = *key;
-            *(volatile long**)&bucket->unk08 = *value;
+            bucket->stackId = *key;
+            *(volatile long**)&bucket->stack = *value;
             if (*value)
                 _InterlockedIncrement(*value);
-            *(char**)&bucket->unk10 = head;
+            *(char**)&bucket->next = head;
         }
     } else {
         char* head = (char*)self->sentinel;  // src: GUESS (medium)
-        bucket->unk00 = *key;
-        *(volatile long**)&bucket->unk08 = *value;
+        bucket->stackId = *key;
+        *(volatile long**)&bucket->stack = *value;
         if (*value)
             _InterlockedIncrement(*value);
-        *(char**)&bucket->unk10 = head;
+        *(char**)&bucket->next = head;
         --*(int*)&self->free;
     }
     return 1;

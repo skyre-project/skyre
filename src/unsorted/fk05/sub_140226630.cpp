@@ -7,7 +7,7 @@ namespace {
 // Struct_140226630_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140226630_obj {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140226630_obj) == 0x130, "Struct_140226630_obj layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140226630_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140226630_p {
     unsigned char _pad_0[0x130];
-    unsigned short unk130;  // 130
+    unsigned short materialValue;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140226630_p) == 0x132, "Struct_140226630_p layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140226630_sp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140226630_sp {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* material;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140226630_sp) == 0x80, "Struct_140226630_sp layout");
 }
@@ -83,28 +83,28 @@ extern "C" uint32_t sub_140226630(NiObject* obj, const Param* param) {
         return 0;
 
     if (obj->AsGeometry()) {
-        NiObject* prop = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
+        NiObject* prop = (NiObject*)((Struct_140226630_obj*)obj)->shaderProperty;
         if (!prop || prop->GetRTTI() != (void*)BSLightingShaderProperty_ms_RTTI) {
-            NiObject* grassProperty = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
+            NiObject* grassProperty = (NiObject*)((Struct_140226630_obj*)obj)->shaderProperty;
             if (!grassProperty || grassProperty->GetRTTI() != (void*)BSGrassShaderProperty_ms_RTTI)
                 goto check_lighting;
         }
         {
-            NiObject* p = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
+            NiObject* p = (NiObject*)((Struct_140226630_obj*)obj)->shaderProperty;
             if (!p)
                 goto recurse;
-            ((Struct_140226630_p*)p)->unk130 = param->unk0;
+            ((Struct_140226630_p*)p)->materialValue = param->unk0;
         }
 
     check_lighting:
-        NiObject* effectProperty = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
+        NiObject* effectProperty = (NiObject*)((Struct_140226630_obj*)obj)->shaderProperty;
         if (effectProperty && effectProperty->GetRTTI() == (void*)BSEffectShaderProperty_ms_RTTI) {
-            BSShaderProperty* sp = (BSShaderProperty*)((Struct_140226630_obj*)obj)->unk128;
+            BSShaderProperty* sp = (BSShaderProperty*)((Struct_140226630_obj*)obj)->shaderProperty;
             if (sp) {
-                BSShaderProperty_SetMaterial(sp, ((Struct_140226630_sp*)sp)->unk78, true);
-                *(uint32_t*)(((Struct_140226630_sp*)sp)->unk78 + 0x48) = param->c0;
-                *(uint32_t*)(((Struct_140226630_sp*)sp)->unk78 + 0x4C) = param->c1;
-                *(uint32_t*)(((Struct_140226630_sp*)sp)->unk78 + 0x50) = param->c2;
+                BSShaderProperty_SetMaterial(sp, ((Struct_140226630_sp*)sp)->material, true);
+                *(uint32_t*)(((Struct_140226630_sp*)sp)->material + 0x48) = param->c0;
+                *(uint32_t*)(((Struct_140226630_sp*)sp)->material + 0x4C) = param->c1;
+                *(uint32_t*)(((Struct_140226630_sp*)sp)->material + 0x50) = param->c2;
             }
         }
     }

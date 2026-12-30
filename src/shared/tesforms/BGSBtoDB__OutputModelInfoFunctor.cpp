@@ -12,7 +12,7 @@ namespace {
 // Struct_140506370_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140506370_p {
     unsigned char _pad_0[0x28];
-    Struct_140506370_sub* unk28;  // 28
+    Struct_140506370_sub* distantBlock;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506370_p) == 0x30, "Struct_140506370_p layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_140506370_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140506370_p_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x60];
     float unk78;  // 78
     unsigned char _pad_7C[0x4];
@@ -33,7 +33,7 @@ namespace {
 // Struct_140506370_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506370_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506370_entry) == 0x10, "Struct_140506370_entry layout");
 }
@@ -43,9 +43,9 @@ struct Struct_140506370_ctx;
 namespace {
 // Struct_140506370_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506370_ctx {
-    void* unk00;                        // 00
-    unsigned char unk08[0x184];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18C;                // 18C
+    void* stream;                        // 00  src: GUESS (medium)
+    unsigned char lineBuffer[0x184];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int minRefCount;                // 18C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506370_ctx) == 0x190, "Struct_140506370_ctx layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140506370_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506370_sub {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* node;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506370_sub) == 0x10, "Struct_140506370_sub layout");
 }
@@ -147,25 +147,25 @@ void BGSBtoDB__OutputModelInfoFunctor::sub_140506370(void* ctxPtr__p) {
         if (!entry || (char*)entry == g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode) {
             continue;
         }
-        uint32_t state = (entry->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (medium)
+        uint32_t state = (entry->flags & 0x70000000u) + 0xD0000000u;  // src: GUESS (medium)
         if ((state & 0xEFFFFFFFu) != 0) {
             continue;
         }
 
         EntryGuard eg(entries[index]);  // src: GUESS (low)
         Struct_140506370_ctx* ctx = ctxPtr->context;  // src: GUESS (medium)
-        Struct_140506370_sub* sub = ((Struct_140506370_p*)eg.p)->unk28;  // src: GUESS (low)
-        NodeGuard ng((char*)sub->unk08);  // src: GUESS (low)
+        Struct_140506370_sub* sub = ((Struct_140506370_p*)eg.p)->distantBlock;  // src: GUESS (low)
+        NodeGuard ng((char*)sub->node);  // src: GUESS (low)
 
-        uint32_t rc = ((Struct_140506370_p_2*)ng.p)->unk08;  // src: GUESS (medium)
-        if (rc > ctx->unk18C) {
-            const char* name = ((Struct_140506370_p_2*)ng.p)->unk10;  // src: GUESS (medium)
+        uint32_t rc = ((Struct_140506370_p_2*)ng.p)->refCount;  // src: GUESS (medium)
+        if (rc > ctx->minRefCount) {
+            const char* name = ((Struct_140506370_p_2*)ng.p)->name;  // src: GUESS (medium)
             if (!name) {
                 name = "unnamed node";
             }
-            crt_sprintf_s_18990((char*)&ctx->unk08, 0x184, "\t%4d\t%s\t%.02f\r\n", rc, name, (double)((Struct_140506370_p_2*)ng.p)->unk78);
-            if (ctx->unk00) {
-                NiBinaryStream_PutS(ctx->unk00, (char*)&ctx->unk08);
+            crt_sprintf_s_18990((char*)&ctx->lineBuffer, 0x184, "\t%4d\t%s\t%.02f\r\n", rc, name, (double)((Struct_140506370_p_2*)ng.p)->unk78);
+            if (ctx->stream) {
+                NiBinaryStream_PutS(ctx->stream, (char*)&ctx->lineBuffer);
             }
         }
     }

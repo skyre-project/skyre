@@ -4,17 +4,17 @@
 namespace {
 // Struct_1401b16d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b16d0_self {
-    void* unk00;  // 00
+    void* primaryEntries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int primaryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* secondaryEntries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int secondaryCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* tertiaryEntries;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int tertiaryCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401b16d0_self) == 0x48, "Struct_1401b16d0_self layout");
@@ -27,23 +27,23 @@ extern "C" void sub_1401b16d0(Struct_1401b16d0_self* obj /* src: GUESS (low) */)
     Struct_1401b16d0_self* self = obj;  // src: GUESS (medium)
     // Each slot: release it if set, then reset the paired int and re-init the slot.
     try {
-        if (self->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk30);
-            self->unk40 = 0;
+        if (self->tertiaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&self->tertiaryEntries);
+            self->tertiaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk40);
-        BSTArrayHeapAllocator_dtor(&self->unk30);
-        if (self->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk18);
-            self->unk28 = 0;
+        BSTArrayBase_dtor_e0ca0(&self->tertiaryCount);
+        BSTArrayHeapAllocator_dtor(&self->tertiaryEntries);
+        if (self->secondaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&self->secondaryEntries);
+            self->secondaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
-        BSTArrayHeapAllocator_dtor(&self->unk18);
-        if (self->unk00) {
+        BSTArrayBase_dtor_e0ca0(&self->secondaryCount);
+        BSTArrayHeapAllocator_dtor(&self->secondaryEntries);
+        if (self->primaryEntries) {
             BSTArrayHeapAllocator_Deallocate(self);
-            self->unk10 = 0;
+            self->primaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->primaryCount);
         BSTArrayHeapAllocator_dtor(self);
     } catch (...) {
         throw;

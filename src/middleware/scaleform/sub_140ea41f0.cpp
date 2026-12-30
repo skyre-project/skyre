@@ -8,7 +8,7 @@ namespace {
 // Struct_140ea41f0_v5: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea41f0_v5 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int deviceHandle;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x23B0];
 };
 static_assert(sizeof(Struct_140ea41f0_v5) == 0x23B8, "Struct_140ea41f0_v5 layout");
@@ -18,14 +18,14 @@ namespace {
 // Struct_140ea41f0_b: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea41f0_b {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int handle;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int userId;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x38];
     int unk48;  // 48
     unsigned char _pad_4C[0x2364];
-    unsigned short unk23B0;             // 23B0
-    unsigned char unk23B2;              // 23B2
+    unsigned short lightBarRedGreen;             // 23B0  src: GUESS (medium)
+    unsigned char lightBarBlue;              // 23B2  src: GUESS (medium)
     unsigned char _pad_23B3[0x5];
 };
 static_assert(sizeof(Struct_140ea41f0_b) == 0x23B8, "Struct_140ea41f0_b layout");
@@ -53,15 +53,15 @@ extern "C" int sub_140ea41f0(int user /* src: GUESS (low) */, int* out /* src: G
 
     Struct_140ea41f0_v5* cursor = (Struct_140ea41f0_v5*)DAT_143276914;
     do {
-        if (cursor->unk04 && !*(int*)cursor) {
+        if (cursor->deviceHandle && !*(int*)cursor) {
             Struct_140ea41f0_b* b = (Struct_140ea41f0_b*)((char*)cursor - 4);
             unsigned char nb = g_scePad_CreateHandle_flag + 1;
             if (nb == 0) nb = 1;
             g_scePad_CreateHandle_flag = nb;
             int unk04 = unk0C + ((int)nb << 8);
             *out = unk04;
-            b->unk04 = unk04;
-            b->unk0C = unk0C;
+            b->handle = unk04;
+            b->userId = unk0C;
             sub_140ea45e0((char*)b);
             return 0;
         }
@@ -69,7 +69,7 @@ extern "C" int sub_140ea41f0(int user /* src: GUESS (low) */, int* out /* src: G
     } while ((long long)cursor < (long long)DAT_14327f7f4);
 
     Struct_140ea41f0_b* b = (Struct_140ea41f0_b*)g_scePad_StoreInputState_data;
-    while (b->unk04) {
+    while (b->handle) {
         ++b;
         if ((long long)b >= (long long)&g_scePad_CreateHandle_flag) return 0x8001002du;
     }
@@ -79,27 +79,27 @@ extern "C" int sub_140ea41f0(int user /* src: GUESS (low) */, int* out /* src: G
     g_scePad_CreateHandle_flag = nb;
     int newHandle = unk0C + ((int)nb << 8);
     *out = newHandle;
-    b->unk04 = newHandle;
-    b->unk0C = unk0C;
+    b->handle = newHandle;
+    b->userId = unk0C;
     b->unk48 = 9;
 
     if (unk0C) {
         if (unk0C == 1) {
-            b->unk23B0 = 0;
-            b->unk23B2 = 0x40;
+            b->lightBarRedGreen = 0;
+            b->lightBarBlue = 0x40;
         } else if (unk0C == 2) {
-            b->unk23B0 = 0x40;
-            b->unk23B2 = 0;
+            b->lightBarRedGreen = 0x40;
+            b->lightBarBlue = 0;
             scePad_SendStartReports((char*)b);
             return 0;
         } else if (unk0C == 3) {
-            b->unk23B0 = 0x4000;
-            b->unk23B2 = 0;
+            b->lightBarRedGreen = 0x4000;
+            b->lightBarBlue = 0;
             scePad_SendStartReports((char*)b);
             return 0;
         } else if (unk0C == 4) {
-            b->unk23B0 = 0x20;
-            b->unk23B2 = 0x20;
+            b->lightBarRedGreen = 0x20;
+            b->lightBarBlue = 0x20;
             scePad_SendStartReports((char*)b);
             return 0;
         }

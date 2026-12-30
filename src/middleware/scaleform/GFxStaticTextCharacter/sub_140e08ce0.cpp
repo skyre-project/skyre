@@ -11,7 +11,7 @@ namespace {
 // Struct_140e08ce0_displayObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e08ce0_displayObj {
     unsigned char _pad_0[0xC8];
-    float unkC8;  // C8
+    float visibleBounds;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e08ce0_displayObj) == 0xCC, "Struct_140e08ce0_displayObj layout");
 }
@@ -21,9 +21,9 @@ namespace {
 struct Struct_140e08ce0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned char unk38[0x20];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x48];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x2C];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x20];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char localMatrix[0x48];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lineBuffer[0x2C];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCC[0x4];           // CC  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e08ce0_self) == 0xD0, "Struct_140e08ce0_self layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_140e08ce0_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e08ce0_subObj {
     unsigned char _pad_0[0x30];
-    unsigned char unk30;  // 30
+    unsigned char isGeometryBuilt;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e08ce0_subObj) == 0x31, "Struct_140e08ce0_subObj layout");
 }
@@ -42,9 +42,9 @@ namespace {
 // Struct_140e08ce0_stateData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e08ce0_stateData {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk60;                // 60
+    unsigned char textRect[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char textMatrix[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char definitionFlags;                // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e08ce0_stateData) == 0x61, "Struct_140e08ce0_stateData layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140e08ce0_filterCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e08ce0_filterCtx {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int renderFlags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e08ce0_filterCtx) == 0x28, "Struct_140e08ce0_filterCtx layout");
 }
@@ -127,23 +127,23 @@ extern "C" void sub_140e08ce0(GFxStaticTextCharacter* self /* src: GUESS (medium
     mat2x3.m[3] = matrix2x3[3];
     mat2x3.m[4] = matrix2x3[4];
     mat2x3.m[5] = matrix2x3[5];
-    GMatrix2D_Prepend(mat2x3.m, (const float*)((Struct_140e08ce0_self*)self)->unk58);
+    GMatrix2D_Prepend(mat2x3.m, (const float*)((Struct_140e08ce0_self*)self)->localMatrix);
 
     const __m128i* matrix4x2Src = (const __m128i*)(*(void**)&renderState->pParentCxform);  // src: GUESS (medium)
     Mat4x2 mat4x2;  // src: GUESS (medium)
     mat4x2.r[0] = _mm_loadu_si128(&matrix4x2Src[0]);
     mat4x2.r[1] = _mm_loadu_si128(&matrix4x2Src[1]);
-    GRenderer_Cxform_Concatenate((float*)&mat4x2, (const float*)((Struct_140e08ce0_self*)self)->unk38);
+    GRenderer_Cxform_Concatenate((float*)&mat4x2, (const float*)((Struct_140e08ce0_self*)self)->colorTransform);
 
     if (renderState->pParentMatrix3D == nullptr) {
         Bounds4 bounds = {0.0f, 0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
-        GMatrix2D_EncloseTransform(mat2x3.m, bounds.v, (float*)&stateData->unk20);
+        GMatrix2D_EncloseTransform(mat2x3.m, bounds.v, (float*)&stateData->textRect);
         char* vtbl = (((Struct_140e08ce0_self*)self)->unk00);  // src: GUESS (medium)
         Struct_140e08ce0_displayObj* displayObj = (Struct_140e08ce0_displayObj*)(*(char* (**)(char*))(vtbl + 0xA8))((char*)self);  // src: GUESS (medium)
-        float* objBounds = &displayObj->unkC8;  // src: GUESS (medium)
+        float* objBounds = &displayObj->visibleBounds;  // src: GUESS (medium)
         if (objBounds[3] < bounds.v[1] || bounds.v[3] < objBounds[1] || bounds.v[2] < objBounds[0] || objBounds[2] < bounds.v[0]) {
             Struct_140e08ce0_filterCtx* filterCtx = (Struct_140e08ce0_filterCtx*)(*(void**)&renderState->pRenderConfig);  // src: GUESS (medium)
-            if ((filterCtx->unk24 & 0x100) == 0) {
+            if ((filterCtx->renderFlags & 0x100) == 0) {
                 return;
             }
         }
@@ -192,18 +192,18 @@ extern "C" void sub_140e08ce0(GFxStaticTextCharacter* self /* src: GUESS (medium
     renderParams.f28 = self->Filter_GlowColor;
     renderParams.f2C = self->Filter_GlowSize;
 
-    if ((stateData->unk60 & 1) != 0) {
+    if ((stateData->definitionFlags & 1) != 0) {
         renderParams.fB = 0x83;
         renderParams.f1B = maskedFlags | 3;
     }
 
-    GMatrix2D_Prepend(mat2x3.m, (const float*)&stateData->unk30);
+    GMatrix2D_Prepend(mat2x3.m, (const float*)&stateData->textMatrix);
 
     Struct_140e07ff0* subObj = (Struct_140e07ff0*)(*(void**)&self->pHighlight);  // src: GUESS (medium)
     if (subObj) {
-        if ((((Struct_140e08ce0_subObj*)subObj)->unk30) == 0) {
-            sub_140e763a0(subObj, &subObj->unk38, ((Struct_140e08ce0_self*)self)->unkA0, &self->TextGlyphRecords_Geom_VisibleRect_Left, nullptr, 0.0f, 0.0f);
-            (((Struct_140e08ce0_subObj*)subObj)->unk30) = 1;
+        if ((((Struct_140e08ce0_subObj*)subObj)->isGeometryBuilt) == 0) {
+            sub_140e763a0(subObj, &subObj->unk38, ((Struct_140e08ce0_self*)self)->lineBuffer, &self->TextGlyphRecords_Geom_VisibleRect_Left, nullptr, 0.0f, 0.0f);
+            (((Struct_140e08ce0_subObj*)subObj)->isGeometryBuilt) = 1;
             subObj = (Struct_140e07ff0*)(*(void**)&self->pHighlight);
         }
         Struct_140e08ce0_subData* subData = (Struct_140e08ce0_subData*)subObj->unk48;  // src: GUESS (medium)
@@ -214,6 +214,6 @@ extern "C" void sub_140e08ce0(GFxStaticTextCharacter* self /* src: GUESS (medium
 
     renderState->pChar = self;
     bool useAlt = ((self->Flags >> 1) & 1) != 0;  // src: GUESS (medium)
-    GFxTextLineBuffer_Display(((Struct_140e08ce0_self*)self)->unkA0, renderState, &mat2x3, &mat4x2, useAlt, &renderParams, nullptr);
+    GFxTextLineBuffer_Display(((Struct_140e08ce0_self*)self)->lineBuffer, renderState, &mat2x3, &mat4x2, useAlt, &renderParams, nullptr);
     self->Flags &= ~2u;
 }

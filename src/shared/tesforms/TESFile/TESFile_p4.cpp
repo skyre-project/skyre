@@ -686,9 +686,9 @@ namespace {
 // Struct_1401ce180_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ce180_v10 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned long long unk18;  // 18
+    unsigned long long writeFunction;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ce180_v10) == 0x20, "Struct_1401ce180_v10 layout");
 }
@@ -697,9 +697,9 @@ namespace {
 struct Struct_1401ce180_a1 {
     int lastError;  // 00  // src: FO4_PDB (confidence: medium) (TESFile::m_lastError)
     unsigned char _pad_4[0x34];
-    void* unk38;  // 38
+    void* file;  // 38  src: GUESS (low) (field of TESFile)
     unsigned char _pad_40[0x290];
-    int unk2D0;  // 2D0
+    int saveChunkOffset;  // 2D0  src: GUESS (low) (field of TESFile)
     unsigned char _pad_2D4[0x4];
 };
 static_assert(sizeof(Struct_1401ce180_a1) == 0x2D8, "Struct_1401ce180_a1 layout");
@@ -2412,30 +2412,30 @@ int TESFile::AddChunk(int chunkId /* src: GUESS (medium) */, void* chunkData /* 
     slf_v17_t1& headerSize = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x4 + 0x4);
     static_assert(sizeof(slf_v17_t1) <= 0x2, "splitlocal_fix: headerSize overruns its retail slot");
     if (dataSize > 0xFFFF) {
-        Struct_1401ce180_v10* largeHeaderStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
-        ((Struct_1401ce180_a1*)this)->unk2D0 += 0xa;
+        Struct_1401ce180_v10* largeHeaderStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->file;
+        ((Struct_1401ce180_a1*)this)->saveChunkOffset += 0xa;
         headerId = 0x58585858;
         headerSize = 4;
         itemCount = 1;
-        unsigned largeHeaderWritten = (((StreamWriteFn)largeHeaderStream->unk18))(largeHeaderStream, &headerId, 6, &itemCount, 1);
-        largeHeaderStream->unk08 += largeHeaderWritten;
+        unsigned largeHeaderWritten = (((StreamWriteFn)largeHeaderStream->writeFunction))(largeHeaderStream, &headerId, 6, &itemCount, 1);
+        largeHeaderStream->position += largeHeaderWritten;
         if (largeHeaderWritten < 6) goto fail;
-        Struct_1401ce180_v10* largePayloadStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
+        Struct_1401ce180_v10* largePayloadStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->file;
         ((Struct_1401ce180_a1*)this)->lastError = 0;
         itemCount = 1;
-        unsigned largePayloadWritten = (((StreamWriteFn)largePayloadStream->unk18))(largePayloadStream, &dataSize, 4, &itemCount, 1);
-        largePayloadStream->unk08 += largePayloadWritten;
+        unsigned largePayloadWritten = (((StreamWriteFn)largePayloadStream->writeFunction))(largePayloadStream, &dataSize, 4, &itemCount, 1);
+        largePayloadStream->position += largePayloadWritten;
         if (largePayloadWritten < 4) goto fail;
         truncatedSize = 0;
         ((Struct_1401ce180_a1*)this)->lastError = 0;
     }
-    Struct_1401ce180_v10* headerStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->unk38;
+    Struct_1401ce180_v10* headerStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->file;
     headerSize = truncatedSize;
     headerId = chunkId;
-    ((Struct_1401ce180_a1*)this)->unk2D0 += dataSize + 6;
+    ((Struct_1401ce180_a1*)this)->saveChunkOffset += dataSize + 6;
     itemCount = 1;
-    unsigned headerWritten = (((StreamWriteFn)headerStream->unk18))(headerStream, &headerId, 6, &itemCount, 1);
-    headerStream->unk08 += headerWritten;
+    unsigned headerWritten = (((StreamWriteFn)headerStream->writeFunction))(headerStream, &headerId, 6, &itemCount, 1);
+    headerStream->position += headerWritten;
     if (headerWritten < 6) goto fail;
     ((Struct_1401ce180_a1*)this)->lastError = 0;
     return TESFile_EasyWrite((TESFile*)((Struct_1401ce180_a1*)this), chunkData, dataSize);

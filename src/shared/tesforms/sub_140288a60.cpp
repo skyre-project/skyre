@@ -38,7 +38,7 @@ struct Struct_140288a60_src {
     unsigned int minRange;                 // 34  src: GUESS (medium)
     unsigned int maxRange;                 // 38  src: GUESS (medium)
     unsigned int hitBehavior;                 // 3C  src: GUESS (medium)
-    unsigned short unk40;               // 40
+    unsigned short extraFlags;               // 40  src: GUESS (medium)
     unsigned char _pad_42[0x2];
     unsigned int animationAttackMult;                 // 44  src: GUESS (medium)
     float unk48;                        // 48
@@ -156,7 +156,7 @@ extern "C" char* sub_140288a60(Struct_140288a60_self* self /* src: GUESS (medium
     self->hitBehavior = src->hitBehavior;
     self->skill = src->skill;
     self->resistance = src->resistance;
-    self->flags2 = src->unk40;
+    self->flags2 = src->extraFlags;
     self->baseVATSToHitChance = src->baseVATSToHitChance;
     self->attackAnimation = src->attackAnimation;
     self->embeddedWeaponAV = src->embeddedWeaponAV;

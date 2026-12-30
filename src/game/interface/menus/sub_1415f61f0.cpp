@@ -11,7 +11,7 @@ namespace {
 // Struct_1415f61f0_dialog: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f61f0_dialog {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int selectedIndex;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f61f0_dialog) == 0x5C, "Struct_1415f61f0_dialog layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_1415f61f0_menuData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f61f0_menuData {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
+    unsigned long long dialogsStart;           // 90  src: GUESS (medium)
+    unsigned long long dialogsEnd;           // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f61f0_menuData) == 0xA0, "Struct_1415f61f0_menuData layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_1415f61f0_d2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f61f0_d2 {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int selectedIndex;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x24];
-    unsigned long long unk80;  // 80
+    unsigned long long entries;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f61f0_d2) == 0x88, "Struct_1415f61f0_d2 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1415f61f0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f61f0_item {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long content;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f61f0_item) == 0x60, "Struct_1415f61f0_item layout");
 }
@@ -58,7 +58,7 @@ namespace {
 struct Struct_1415f61f0_s2 {
     Struct_1415f61f0_s2* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f61f0_s2) == 0x20, "Struct_1415f61f0_s2 layout");
 }
@@ -67,8 +67,8 @@ namespace {
 // Struct_1415f61f0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f61f0_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* dialogsEnd;                        // 08  src: GUESS (medium)
+    void* dialogsCapacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f61f0_vec) == 0x18, "Struct_1415f61f0_vec layout");
 }
@@ -162,12 +162,12 @@ struct FuncBuf {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415f61f0(u64* menu /* src: GUESS (medium) */) {
     u64 dialog = menu[13];  // src: GUESS (medium) (menu field 13 holds the dialog state)
-    if (((Struct_1415f61f0_dialog*)dialog)->unk58 == 0)
+    if (((Struct_1415f61f0_dialog*)dialog)->selectedIndex == 0)
         return;
 
     u64 menuData = menu[12];  // src: GUESS (medium) (menu field 12 holds the menu data)
-    u64 end_ptr = ((Struct_1415f61f0_menuData*)menuData)->unk98;  // src: GUESS (medium) (end of a vector at +0x90)
-    int64_t diff = (int64_t)(end_ptr - ((Struct_1415f61f0_menuData*)menuData)->unk90) >> 3;  // src: GUESS (medium) (element count)
+    u64 end_ptr = ((Struct_1415f61f0_menuData*)menuData)->dialogsEnd;  // src: GUESS (medium) (end of a vector at +0x90)
+    int64_t diff = (int64_t)(end_ptr - ((Struct_1415f61f0_menuData*)menuData)->dialogsStart) >> 3;  // src: GUESS (medium) (element count)
     if (diff != 0 && *(u64*)(end_ptr - 8) != 0)
         return;
 
@@ -178,11 +178,11 @@ extern "C" void sub_1415f61f0(u64* menu /* src: GUESS (medium) */) {
     StdString str(promptText);
 
     u64 dialogBlock = menu[13];
-    u64 arr = ((Struct_1415f61f0_d2*)dialogBlock)->unk80;  // src: GUESS (medium) (item array)
-    u64 idx = ((Struct_1415f61f0_d2*)dialogBlock)->unk58;  // src: GUESS (medium) (selected index)
+    u64 arr = ((Struct_1415f61f0_d2*)dialogBlock)->entries;  // src: GUESS (medium) (item array)
+    u64 idx = ((Struct_1415f61f0_d2*)dialogBlock)->selectedIndex;  // src: GUESS (medium) (selected index)
     u64 item = *(u64*)(arr + idx * 8);  // src: GUESS (medium) (selected item)
-    const Struct_1415f61f0_s2* itemName = (Struct_1415f61f0_s2*)(((Struct_1415f61f0_item*)item)->unk58 + 0x58);  // src: GUESS (low) (item name string)
-    if ((u64)itemName->unk18 >= 0x10)
+    const Struct_1415f61f0_s2* itemName = (Struct_1415f61f0_s2*)(((Struct_1415f61f0_item*)item)->content + 0x58);  // src: GUESS (low) (item name string)
+    if ((u64)itemName->capacity >= 0x10)
         itemName = itemName->next;
 
     u64 len2 = -1;
@@ -221,12 +221,12 @@ extern "C" void sub_1415f61f0(u64* menu /* src: GUESS (medium) */) {
 
     Opaque_1415f61f0_val* val = (Opaque_1415f61f0_val*)menu[18];  // src: GUESS (medium) (dialog to push)
     Struct_1415f61f0_vec* vec = (Struct_1415f61f0_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium) (dialog stack vector)
-    char* cur = (char*)vec->unk08;  // src: GUESS (medium) (vector end)
-    if ((char*)vec->unk10 == cur) {
+    char* cur = (char*)vec->dialogsEnd;  // src: GUESS (medium) (vector end)
+    if ((char*)vec->dialogsCapacityEnd == cur) {
         std_vector_EmplaceReallocate_2f9c0((Vec3*)vec, cur, (void**)&val);
     } else {
         *(void**)cur = val;
-        *(u64*)&vec->unk08 += 8;
+        *(u64*)&vec->dialogsEnd += 8;
     }
 
     SendMarketplaceEvent_c1cc0(3, "UIMenuOK");

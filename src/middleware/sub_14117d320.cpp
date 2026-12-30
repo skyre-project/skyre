@@ -8,16 +8,16 @@ namespace {
 // Struct_14117d320_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117d320_v2 {
     unsigned char _pad_0[0x1F8];
-    long long unk1F8;                   // 1F8
-    long long unk200;                   // 200
+    long long footprint;                   // 1F8  src: GUESS (low)
+    long long blockShift;                   // 200  src: GUESS (low)
     unsigned char _pad_208[0x20];
-    long long unk228;  // 228
+    long long freeBlocks;  // 228  src: GUESS (low)
     unsigned char _pad_230[0x20];
-    long long unk250;  // 250
+    long long debugBlockShift;  // 250  src: GUESS (low)
     unsigned char _pad_258[0x620];
-    long long unk878;                   // 878
-    long long unk880;                   // 880
-    unsigned char unk888[0x8];          // 888  src: SHAPE (embedded object: address only)
+    long long debugFreeBlocks;                   // 878  src: GUESS (low)
+    long long debugFootprint;                   // 880  src: GUESS (low)
+    unsigned char lock[0x8];          // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117d320_v2) == 0x890, "Struct_14117d320_v2 layout");
 }
@@ -27,10 +27,10 @@ namespace {
 struct Struct_14117d320_a2 {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long footprint;                    // 10  src: GUESS (low)
+    long long usedSpace;                    // 18  src: GUESS (low)
+    long long debugFootprint;                    // 20  src: GUESS (low)
+    long long debugUsedSpace;                    // 28  src: GUESS (low)
     long long unk30;                    // 30
     long long unk38;                    // 38
     long long unk40;                    // 40
@@ -45,15 +45,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_14117d320(void* self, Struct_14117d320_a2* stats) {
     Struct_14117d320_v2* heapRoot = (Struct_14117d320_v2*)Scaleform_HeapPT_GlobalRoot;
-    char* unk888 = (char*)&heapRoot->unk888;
+    char* unk888 = (char*)&heapRoot->lock;
     EnterCriticalSection(unk888);
     stats->unk00 = (*(long long (**)(void*))(*(char**)heapRoot + 0x58))(heapRoot);
     stats->unk08 = (*(long long (**)(void*))(*(char**)heapRoot + 0x60))(heapRoot);
-    stats->unk10 = heapRoot->unk1F8;
-    stats->unk18 = heapRoot->unk1F8 - (heapRoot->unk228 << heapRoot->unk200);
-    stats->unk20 = heapRoot->unk880;
+    stats->footprint = heapRoot->footprint;
+    stats->usedSpace = heapRoot->footprint - (heapRoot->freeBlocks << heapRoot->blockShift);
+    stats->debugFootprint = heapRoot->debugFootprint;
     stats->unk30 = 0;
-    stats->unk28 = heapRoot->unk880 - (heapRoot->unk878 << heapRoot->unk250);
+    stats->debugUsedSpace = heapRoot->debugFootprint - (heapRoot->debugFreeBlocks << heapRoot->debugBlockShift);
     stats->unk38 = 0;
     LeaveCriticalSection(unk888);
     stats->unk40 = 0;

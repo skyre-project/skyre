@@ -6,8 +6,8 @@ namespace {
 // Struct_141095950_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141095950_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* havokThread;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141095950_entry) == 0x18, "Struct_141095950_entry layout");
 }
@@ -16,11 +16,11 @@ namespace {
 // Struct_141095950_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141095950_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int freeIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0xC08];
-    void* unkC18;  // C18
+    void* entries;  // C18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141095950_self) == 0xC20, "Struct_141095950_self layout");
 }
@@ -31,14 +31,14 @@ extern "C" void HavokThread_dtor(void* p);  // 1410a0ea0
 
 extern "C" void sub_141095950(Struct_141095950_self* obj /* src: GUESS (medium) */) {
     Struct_141095950_self* self = obj;  // src: GUESS (high)
-    Struct_141095950_entry* entry = (Struct_141095950_entry*)self->unkC18;  // src: GUESS (medium)
+    Struct_141095950_entry* entry = (Struct_141095950_entry*)self->entries;  // src: GUESS (medium)
     if (entry) {
-        for (int remaining = self->unk04; remaining; ++entry) {  // src: GUESS (medium)
+        for (int remaining = self->capacity; remaining; ++entry) {  // src: GUESS (medium)
             --remaining;
-            if (entry->unk10) {
-                EmptyFunction_95d50(entry, &entry->unk08);
-                entry->unk10 = 0;
-                volatile long* refCount = *(volatile long**)&entry->unk08;  // src: GUESS (medium)
+            if (entry->next) {
+                EmptyFunction_95d50(entry, &entry->havokThread);
+                entry->next = 0;
+                volatile long* refCount = *(volatile long**)&entry->havokThread;  // src: GUESS (medium)
                 if (refCount) {
                     // last reference released: destroy and free the object
                     if (_InterlockedExchangeAdd(refCount, -1) == 1) {
@@ -48,11 +48,11 @@ extern "C" void sub_141095950(Struct_141095950_self* obj /* src: GUESS (medium) 
                 }
             }
         }
-        *(long long*)&self->unk04 = 0;
-        self->unkC18 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeIndex = 0;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
 }

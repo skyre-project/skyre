@@ -9,7 +9,7 @@ namespace {
 // Struct_141333bf0_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141333bf0_v2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -55,7 +55,7 @@ extern "C" void* sub_141333bf0(void** source /* src: GUESS (medium) */) {
         void* unk08;
         void* obj = source[1];
         if (obj) {
-            copiedOwner = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)obj + 0x10))(obj, &g.t2, ((Struct_141333bf0_v2*)result)->unk18, 0x60);
+            copiedOwner = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)obj + 0x10))(obj, &g.t2, ((Struct_141333bf0_v2*)result)->inlineStorage, 0x60);
             g.flags = 1;
             unk08 = *copiedOwner;
         } else {

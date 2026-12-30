@@ -10,7 +10,7 @@ namespace {
 // Struct_141468fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468fe0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char _pad_80[0x8];
     unsigned long long unk88;           // 88
@@ -26,7 +26,7 @@ namespace {
 // Struct_141468fe0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468fe0_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char _pad_80[0x8];
     unsigned long long unk88;           // 88
@@ -69,11 +69,11 @@ extern "C" uint64_t* sub_141468fe0(Struct_141468fe0_a1* self /* src: GUESS (medi
     Struct_141468fe0_v4* newCallback = (Struct_141468fe0_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
     newCallback->unk00 = vtbl_141b1ca60;
 
-    FuncMember* dst_fn = (FuncMember*)&newCallback->unk08;
+    FuncMember* dst_fn = (FuncMember*)&newCallback->callback;
     dst_fn->ptr = 0;
     dst_fn->deleter = nullptr;
 
-    FuncMember* src_fn = (FuncMember*)&self->unk08;
+    FuncMember* src_fn = (FuncMember*)&self->callback;
     if (dst_fn != src_fn) {
         long long sourceCallable = src_fn->ptr;
         if (sourceCallable && (char*)sourceCallable == src_fn->storage) {

@@ -32,8 +32,8 @@ namespace {
 // Struct_141021b90_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141021b90_desc {
     unsigned char _pad_0[0x2C];
-    int unk2C;                          // 2C
-    int unk30;                          // 30
+    int format;                          // 2C  src: GUESS (medium)
+    int dimension;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141021b90_desc) == 0x34, "Struct_141021b90_desc layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_141021b90_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141021b90_rec {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    long long unk10;                    // 10
-    unsigned long long unk18;           // 18
+    unsigned long long rowPitch;           // 08  src: GUESS (medium)
+    long long slicePitch;                    // 10  src: GUESS (medium)
+    unsigned long long pixels;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
 };
 static_assert(sizeof(Struct_141021b90_rec) == 0x30, "Struct_141021b90_rec layout");
@@ -497,25 +497,25 @@ struct Opaque_14102fe40_ctx;
 namespace {
 // Struct_14102fe40_descA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14102fe40_descA {
-    long long unk00;                    // 00
+    long long width;                    // 00  src: GUESS (medium)
     long long count;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102fe40_descA) == 0x30, "Struct_14102fe40_descA layout");
 }
 namespace {
 // Struct_14102fe40_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14102fe40_other {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long width;                    // 00  src: GUESS (medium)
+    long long height;                    // 08  src: GUESS (medium)
+    int format;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     long long stride;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102fe40_other) == 0x30, "Struct_14102fe40_other layout");
 }
@@ -840,7 +840,7 @@ char DirectX::_SetupImageArray(u64 base /* src: GUESS (medium) */, ptrdiff_t siz
     char* recordBase = records;  // src: GUESS (medium)
     if (!records)
         return 0;
-    int kind = ((Struct_141021b90_desc*)desc)->unk30;  // src: GUESS (high)
+    int kind = ((Struct_141021b90_desc*)desc)->dimension;  // src: GUESS (high)
     u64 end = base + size;  // src: GUESS (medium)
     unsigned long long recordIndex = 0;  // src: GUESS (medium)
     u64 rangeEnd = end;  // src: GUESS (low)
@@ -861,7 +861,7 @@ char DirectX::_SetupImageArray(u64 base /* src: GUESS (medium) */, ptrdiff_t siz
         unsigned long long height = (unsigned long long)desc->heaps;  // src: GUESS (high)
         s64 mipIndex = 0;  // src: GUESS (medium)
         for (;;) {
-            DirectX_ComputePitch(((Struct_141021b90_desc*)desc)->unk2C, width, height, &pitch, &sliceSize, flag);
+            DirectX_ComputePitch(((Struct_141021b90_desc*)desc)->format, width, height, &pitch, &sliceSize, flag);
             s64 depthIter = 0;  // src: GUESS (low)
             if (depth) {
                 long long mipSize = sliceSize;  // src: GUESS (medium)
@@ -871,12 +871,12 @@ char DirectX::_SetupImageArray(u64 base /* src: GUESS (medium) */, ptrdiff_t siz
                     *(unsigned long long*)((char*)rec - 0x10) = width;
                     ++recordIndex;
                     *(unsigned long long*)((char*)rec - 8) = height;
-                    int fmt = ((Struct_141021b90_desc*)desc)->unk2C;  // src: GUESS (high)
-                    rec->unk18 = cursor;
+                    int fmt = ((Struct_141021b90_desc*)desc)->format;  // src: GUESS (high)
+                    rec->pixels = cursor;
                     cursor += mipSize;
                     *(int*)rec = fmt;
-                    rec->unk08 = mipPitch;
-                    rec->unk10 = mipSize;
+                    rec->rowPitch = mipPitch;
+                    rec->slicePitch = mipSize;
                     ++rec;
                     if (cursor > end)
                         return 0;
@@ -919,16 +919,16 @@ char DirectX::_SetupImageArray(u64 base /* src: GUESS (medium) */, ptrdiff_t siz
             if (mipCount) {
                 Struct_141021b90_rec* recSlice = (Struct_141021b90_rec*)(0x30 * recordIndex + (long long)recordBase + 0x10);  // src: GUESS (medium)
                 while (recordIndex < maxRecords) {
-                    DirectX_ComputePitch(((Struct_141021b90_desc*)desc)->unk2C, sliceWidth, sliceHeight, &pitch, &sliceSize, flag);
+                    DirectX_ComputePitch(((Struct_141021b90_desc*)desc)->format, sliceWidth, sliceHeight, &pitch, &sliceSize, flag);
                     *(unsigned long long*)((long long)recSlice - 0x10) = sliceWidth;
                     ++recordIndex;
                     *(unsigned long long*)((long long)recSlice - 8) = sliceHeight;
-                    *(int*)recSlice = ((Struct_141021b90_desc*)desc)->unk2C;
-                    recSlice->unk08 = pitch;
+                    *(int*)recSlice = ((Struct_141021b90_desc*)desc)->format;
+                    recSlice->rowPitch = pitch;
                     long long sliceBytes = sliceSize;  // src: GUESS (medium)
-                    recSlice->unk18 = cursor;
+                    recSlice->pixels = cursor;
                     cursor += sliceBytes;
-                    recSlice->unk10 = sliceBytes;
+                    recSlice->slicePitch = sliceBytes;
                     ++recSlice;
                     if (cursor > rangeEnd)
                         return 0;
@@ -3377,30 +3377,30 @@ int DirectX::_ConvertFromR32G32B32A32_14102fe40(void* descA__p, int mode /* src:
     Struct_14102fe40_descA* descA /* src: GUESS (low) */ = (Struct_14102fe40_descA*)descA__p;
     Opaque_14102fe40_ctx* ctx /* src: GUESS (low) */ = (Opaque_14102fe40_ctx*)ctx__p;
     // 0x80004003 (E_POINTER) is returned for a missing buffer or failed allocation; 0x80004005 (E_FAIL) for a mismatch.
-    if (!descA->unk28)
+    if (!descA->pixels)
         return 0x80004003;
-    int hr = DirectX_ScratchImage_Initialize2D(ctx, mode, (void*)descA->unk00, (void*)descA->count, (void*)1, 1);  // src: GUESS (medium)
+    int hr = DirectX_ScratchImage_Initialize2D(ctx, mode, (void*)descA->width, (void*)descA->count, (void*)1, 1);  // src: GUESS (medium)
     if (hr >= 0) {
         Struct_14102fe40_other* other = (Struct_14102fe40_other*)((void* (*)(const void* a, unsigned long long b, unsigned long long c, unsigned long long d))DirectX_ScratchImage_GetImage)(ctx, 0, 0, 0);  // src: GUESS (medium)
         if (!other) {
             DirectX_ScratchImage_Release((MemoryManager*)ctx);
             return 0x80004003;
         }
-        char* srcElem = (char*)descA->unk28;  // src: GUESS (low)
+        char* srcElem = (char*)descA->pixels;  // src: GUESS (low)
         int ret;  // src: GUESS (medium)
         char* dstElem;  // src: GUESS (low)
-        if (srcElem && (dstElem = (char*)other->unk28) != nullptr) {
-            if (descA->unk00 == other->unk00) {
+        if (srcElem && (dstElem = (char*)other->pixels) != nullptr) {
+            if (descA->width == other->width) {
                 long long count = descA->count;  // src: GUESS (medium)
-                if (count == other->unk08) {
+                if (count == other->height) {
                     u64 i = 0;  // src: GUESS (medium)
                     if (!count)
                         return 0;
                     long long dstStride = other->stride;  // src: GUESS (medium)
-                    while (((bool (*)(void* a, unsigned long long b, int c, const void* d, unsigned long long e))DirectX_StoreScanline)(dstElem, dstStride, other->unk10, srcElem, descA->unk00)) {
+                    while (((bool (*)(void* a, unsigned long long b, int c, const void* d, unsigned long long e))DirectX_StoreScanline)(dstElem, dstStride, other->format, srcElem, descA->width)) {
                         dstStride = other->stride;
                         ++i;
-                        srcElem = srcElem + descA->unk18;
+                        srcElem = srcElem + descA->rowPitch;
                         dstElem += dstStride;
                         if (i >= (unsigned long long)descA->count)
                             return 0;

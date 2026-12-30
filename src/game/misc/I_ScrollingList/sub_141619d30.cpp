@@ -17,7 +17,7 @@ namespace {
 // Struct_141619d30_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141619d30_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nextSlot[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141619d30_slot) == 0x10, "Struct_141619d30_slot layout");
 }
@@ -27,25 +27,25 @@ namespace {
 struct Struct_141619d30_base {
     Struct_141619d30_unk00* unk00;  // 00
     unsigned char _pad_8[0x98];
-    void* unkA0;                        // A0
-    unsigned long long unkA8;           // A8
+    void* begin;                        // A0  src: GUESS (medium)
+    unsigned long long end;           // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141619d30_base) == 0xB0, "Struct_141619d30_base layout");
 }
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 extern "C" void* sub_141619d30(Struct_141619d30_base* self) {
     Struct_141619d30_base* base = self;  // src: GUESS (medium) byte view of self for field offsets
-    void* entry = base->unkA0;  // src: GUESS (medium) entry pointed to by +0xa0
+    void* entry = base->begin;  // src: GUESS (medium) entry pointed to by +0xa0
     if (*(int*)(*(char**)entry + 0x50) == 4) {
         (*(void (**)(void*))(self->unk00)->unk68)(self);
-        Struct_141619d30* slot = (Struct_141619d30*)base->unkA0;  // src: GUESS (medium) first element of the array at +0xa0
+        Struct_141619d30* slot = (Struct_141619d30*)base->begin;  // src: GUESS (medium) first element of the array at +0xa0
         if (slot->unk00) {
             ((PolymorphicObject*)slot->unk00)->DeletingDtor(1);
-            slot = (Struct_141619d30*)base->unkA0;
+            slot = (Struct_141619d30*)base->begin;
         }
         // shift the remaining array entries down one slot
-        entry = crt_memmove(slot, ((Struct_141619d30_slot*)slot)->unk08, base->unkA8 - (unsigned long long)((Struct_141619d30_slot*)slot)->unk08);  // src: GUESS (low)
-        *(long long*)&base->unkA8 -= 8;
+        entry = crt_memmove(slot, ((Struct_141619d30_slot*)slot)->nextSlot, base->end - (unsigned long long)((Struct_141619d30_slot*)slot)->nextSlot);  // src: GUESS (low)
+        *(long long*)&base->end -= 8;
     }
     return entry;  // src: GUESS (low)
 }

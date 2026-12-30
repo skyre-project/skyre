@@ -33,8 +33,8 @@ namespace {
 // Struct_140be6520_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be6520_i {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long sourceSkeleton;                    // 10  src: GUESS (low)
+    long long targetSkeleton;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be6520_i) == 0x20, "Struct_140be6520_i layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140be6520_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be6520_s {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long ragdollToAnimationMapper;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be6520_s) == 0x30, "Struct_140be6520_s layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140be6520_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be6520_cur {
     unsigned char _pad_0[0x1D];
-    char unk1D;  // 1D
+    char isRagdollChanged;  // 1D  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be6520_cur) == 0x1E, "Struct_140be6520_cur layout");
 }
@@ -107,15 +107,15 @@ extern "C" long long sub_140be6520(long long projectRoot /* src: GUESS (medium) 
                 hkReferencedObject_RemoveReference((long long)rec);
                 for (Struct_140be6520_i* i = (Struct_140be6520_i*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_143270100), 0); i;
                      i = (Struct_140be6520_i*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_143270100), (long long)i)) {
-                    if (i->unk10 == rigId) {
+                    if (i->sourceSkeleton == rigId) {
                         Struct_140be6520_s* s = (Struct_140be6520_s*)character->setup;
                         hkReferencedObject_AddReference((long long)i);
-                        long long old = s->unk28;
+                        long long old = s->ragdollToAnimationMapper;
                         if (old)
                             hkReferencedObject_RemoveReference(old);
-                        s->unk28 = (long long)i;
+                        s->ragdollToAnimationMapper = (long long)i;
                     }
-                    if (i->unk18 == rigId) {
+                    if (i->targetSkeleton == rigId) {
                         hkbCharacterSetup* s = character->setup;
                         hkReferencedObject_AddReference((long long)i);
                         long long old = (long long)s->animationToRagdollSkeletonMapper;
@@ -126,7 +126,7 @@ extern "C" long long sub_140be6520(long long projectRoot /* src: GUESS (medium) 
                 }
                 Struct_140be6520_cur* cur = (Struct_140be6520_cur*)character->ragdollDriver;
                 if (cur) {
-                    cur->unk1D = 1;
+                    cur->isRagdollChanged = 1;
                     *(char*)&((Struct_hkbCharacter_ragdollDriver*)character->ragdollDriver)->unk1C = 0;
                 }
             }

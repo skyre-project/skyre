@@ -20,9 +20,9 @@ struct Struct_1408c6500_self {
     unsigned char _pad_8[0x160];
     char* helper;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x70];
-    int unk1E0;  // 1E0
+    int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
-    int unk1E8;  // 1E8
+    int goalPolicy;  // 1E8  src: GUESS (medium)
     unsigned char _pad_1EC[0x4];
     long long unk1F0;                   // 1F0
     long long unk1F8;                   // 1F8
@@ -30,7 +30,7 @@ struct Struct_1408c6500_self {
     unsigned char _pad_204[0x4];
     long long unk208;  // 208
     unsigned char _pad_210[0x10];
-    long long unk220;                   // 220
+    long long searchPolicy;                   // 220  src: GUESS (medium)
     short unk228;                       // 228
     unsigned char _pad_22A[0x1];
     char unk22B;  // 22B
@@ -57,21 +57,21 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
     Struct_1408c6500_self* self = (Struct_1408c6500_self*)alloc;  // src: GUESS (medium) (object being constructed)
     if (alloc) {
         CombatNavmeshSearch_ctor((CombatNavmeshSearch*)alloc, this, &this->request);  // src: GUESS (low)
-        self->unk1E8 = 0;
+        self->goalPolicy = 0;
         self->unk1F0 = 0;
         self->unk1F8 = 0;
         self->unk200 = 0;
         self->unk208 = 0;
-        self->unk220 = 0;
+        self->searchPolicy = 0;
         self->unk228 = 0;
         self->unk22B = 0;
         self->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicySearchWander_CombatPat_vftable;
         CombatPathingRequestGeneric* helper = (CombatPathingRequestGeneric*)self->helper;  // src: GUESS (low) (sub-object at +0x168) [retyped helper -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
         // Virtual call at slot 7; a false result marks state 2.
         if (!helper->SetupSearch((CombatNavmeshSearch*)self))
-            self->unk1E0 = 2;
-        CombatPathingGoalPolicySearchWander_Setup(&self->unk1E8, (CombatNavmeshSearchT*)self);  // src: GUESS (low)
-        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&self->unk220, self);  // src: GUESS (low)
+            self->state = 2;
+        CombatPathingGoalPolicySearchWander_Setup(&self->goalPolicy, (CombatNavmeshSearchT*)self);  // src: GUESS (low)
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&self->searchPolicy, self);  // src: GUESS (low)
         return self;  // src: GUESS (low)
     }
     return alloc;  // src: GUESS (low)

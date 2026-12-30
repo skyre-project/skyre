@@ -10,7 +10,7 @@ namespace {
 // Struct_14072a370_scan2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072a370_scan2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* effect;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072a370_scan2) == 0x10, "Struct_14072a370_scan2 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_14072a370_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072a370_recordArray {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072a370_recordArray) == 0x18, "Struct_14072a370_recordArray layout");
 }
@@ -30,7 +30,7 @@ struct Struct_14072a370_bestRef;
 namespace {
 // Struct_14072a370_bestEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072a370_bestEntry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     Struct_14072a370_bestRef* effect;  // 08  src: GUESS (low)
 };
@@ -40,7 +40,7 @@ namespace {
 // Struct_14072a370_bestRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072a370_bestRef {
     unsigned char _pad_0[0x70];
-    float unk70;  // 70
+    float elapsedSeconds;  // 70  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_14072a370_bestRef) == 0x78, "Struct_14072a370_bestRef layout");
@@ -49,14 +49,14 @@ namespace {
 // Struct_14072a370_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072a370_entryRef {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* spell;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072a370_entryRef) == 0x48, "Struct_14072a370_entryRef layout");
 }
 namespace {
 // Struct_14072a370_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072a370_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* entryRef;  // 08  src: GUESS (low)
 };
@@ -118,7 +118,7 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
             if ((pSaveLoadGame->globalFlags & 2) == 0) {
                 value = (float)iMaxSummonedCreatures;
                 entryRef = (Struct_14072a370_entryRef*)entry->entryRef;
-                entryTarget = entryRef ? (char*)entryRef->unk40 : 0;
+                entryTarget = entryRef ? (char*)entryRef->spell : 0;
                 BGSEntryPoint_HandleEntryPoint(0x44, (Obj*)target, entryTarget, &value, (void*)-2LL);
                 remaining = (this->entries->count) - (int)(float)((int)value + ((float)(value - (float)(int)value) >= 0.5f)) + 1;
                 while (remaining > 0) {
@@ -135,8 +135,8 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
                             scan2 = (Struct_14072a370_scan2*)container2->data;
                             end2 = (char*)scan2 + ((unsigned long long)count2 << 4);
                             if ((char*)scan2 != end2) {
-                                while (*(unsigned*)scan2 != entry->unk00 || scan2->unk08 != (char*)entry->entryRef) {
-                                    if (!bestEntry || (cand2 = (Struct_14072a370_bestRef*)scan2->unk08) == 0 || ((bestRef2 = bestEntry->effect) != 0 && cand2->unk70 > bestRef2->unk70)) {
+                                while (*(unsigned*)scan2 != entry->key || scan2->effect != (char*)entry->entryRef) {
+                                    if (!bestEntry || (cand2 = (Struct_14072a370_bestRef*)scan2->effect) == 0 || ((bestRef2 = bestEntry->effect) != 0 && cand2->elapsedSeconds > bestRef2->elapsedSeconds)) {
                                         bestEntry = (Struct_14072a370_bestEntry*)scan2;
                                     }
                                     ++scan2;
@@ -152,16 +152,16 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
             recordArray = (Struct_14072a370_recordArray*)&this->entries->data;
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor[1] = (char*)recordArray;
-            newIndex = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->unk10, (IAllocatorFunctor*)allocFunctor, recordArray->unk08, 0x10);
+            newIndex = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->count, (IAllocatorFunctor*)allocFunctor, recordArray->capacity, 0x10);
             if (newIndex != 0xFFFFFFFFu) {
                 newSlot = (Struct_14072a370_entry*)(*(char**)recordArray + ((unsigned long long)newIndex << 4));
-                newSlot->unk00 = 0;
-                newSlot->unk00 = entry->unk00;
+                newSlot->key = 0;
+                newSlot->key = entry->key;
                 newSlot->entryRef = entry->entryRef;
             }
         } else {
-            while (*(unsigned*)scanPtr != entry->unk00 || scanPtr->unk08 != (char*)entry->entryRef) {
-                if (!bestEntry || (cand = (Struct_14072a370_bestRef*)scanPtr->unk08) == 0 || ((bestRef = bestEntry->effect) != 0 && cand->unk70 > bestRef->unk70)) {
+            while (*(unsigned*)scanPtr != entry->key || scanPtr->effect != (char*)entry->entryRef) {
+                if (!bestEntry || (cand = (Struct_14072a370_bestRef*)scanPtr->effect) == 0 || ((bestRef = bestEntry->effect) != 0 && cand->elapsedSeconds > bestRef->elapsedSeconds)) {
                     bestEntry = (Struct_14072a370_bestEntry*)scanPtr;
                 }
                 ++scanPtr;

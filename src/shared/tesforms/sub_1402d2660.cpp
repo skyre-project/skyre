@@ -13,7 +13,7 @@ namespace {
 // Struct_1402d2660_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d2660_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402d2660_p) == 0x14, "Struct_1402d2660_p layout");
 }
@@ -22,10 +22,10 @@ namespace {
 // Struct_1402d2660_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d2660_list {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d2660_list) == 0x20, "Struct_1402d2660_list layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_1402d2660_refCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d2660_refCur {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    float unk50;  // 50
+    float angleZ;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1402d2660_refCur) == 0x58, "Struct_1402d2660_refCur layout");
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_1402d2660_refCur) == 0x58, "Struct_1402d2660_refCur 
 namespace {
 // Struct_1402d2660_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d2660_refSlot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d2660_refSlot) == 0x8, "Struct_1402d2660_refSlot layout");
 }
@@ -55,9 +55,9 @@ namespace {
 // Struct_1402d2660_process: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d2660_process {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0;  // A0
+    unsigned char flags;  // A0  src: GUESS (low)
     unsigned char _pad_A1[0x2A7];
-    float unk348;  // 348
+    float northRotation;  // 348  src: GUESS (medium)
     unsigned char _pad_34C[0x4];
 };
 static_assert(sizeof(Struct_1402d2660_process) == 0x350, "Struct_1402d2660_process layout");
@@ -67,9 +67,9 @@ namespace {
 // Struct_1402d2660_sceneCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d2660_sceneCtx {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0x7];
-    unsigned char unk48[0xE0];          // 48
+    unsigned char extraList[0xE0];          // 48  src: GUESS (medium)
     void* process;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d2660_sceneCtx) == 0x130, "Struct_1402d2660_sceneCtx layout");
@@ -88,7 +88,7 @@ namespace {
 // Struct_1402d2660_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d2660_ctx {
     Struct_1402d2660_list* list;       // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* loadBuffer;                        // 08  src: GUESS (medium)
     Struct_1402d2660_ctx_unk10* sceneContext;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d2660_ctx) == 0x18, "Struct_1402d2660_ctx layout");
@@ -152,7 +152,7 @@ __forceinline bool TestBit3(unsigned v) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, Struct_1402d2660_refSlot* refSlot /* src: GUESS (medium) */) {
     ObjPtr held;  // src: GUESS (medium) (scoped ref holder released on return)
-    held.p = (char*)refSlot->unk00;
+    held.p = (char*)refSlot->ref;
     TESForm* ref = (TESForm*)held.p;  // src: GUESS (medium) (the held reference)
     if (ref) {
         if (!TestBit3(ref->formFlags)) {
@@ -165,28 +165,28 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
                 unsigned slot;  // src: GUESS (low) (index returned by the grow helper)
                 {
                     ScrapAllocFunctor func(((char*)list));
-                    slot = BSTArrayBase_AddUninitialized((unsigned*)&list->unk18, (IAllocatorFunctor*)&func, list->unk10, 8);
+                    slot = BSTArrayBase_AddUninitialized((unsigned*)&list->count, (IAllocatorFunctor*)&func, list->capacity, 8);
                 }
                 if (slot != 0xFFFFFFFF) {
-                    *((char**)(list->unk08) + slot) = visitRef;
+                    *((char**)(list->entries) + slot) = visitRef;
                 }
             } else {
                 ref->InitItemImpl();
-                if (!pSaveLoadGame->LoadForm((TESForm*)held.p, (BGSLoadFormBuffer*)ctx->unk08)) {
-                    ((Struct_1402d2660_p*)held.p)->unk10 &= ~0x200000u;
+                if (!pSaveLoadGame->LoadForm((TESForm*)held.p, (BGSLoadFormBuffer*)ctx->loadBuffer)) {
+                    ((Struct_1402d2660_p*)held.p)->formFlags &= ~0x200000u;
                 }
             }
         }
 
         Struct_1402d2660_refCur* refCur = (Struct_1402d2660_refCur*)held.p;  // src: GUESS (medium) (same reference after the visit)
-        if (refCur->unk40 == pNorthMarker) {
+        if (refCur->baseObject == pNorthMarker) {
             Struct_1402d2660_sceneCtx* sceneCtx = (Struct_1402d2660_sceneCtx*)ctx->sceneContext;  // src: GUESS (low) (scene/light context)
-            if ((sceneCtx->unk40 & 1) != 0) {
-                ExtraDataList_SetNorthRotation((char*)&sceneCtx->unk48, -refCur->unk50);
+            if ((sceneCtx->cellFlags & 1) != 0) {
+                ExtraDataList_SetNorthRotation((char*)&sceneCtx->extraList, -refCur->angleZ);
             } else {
                 Struct_1402d2660_process* process = (Struct_1402d2660_process*)sceneCtx->process;  // src: GUESS (low) (attached process object)
-                if (process && (process->unkA0 & 0x40) != 0) {
-                    process->unk348 = -refCur->unk50;
+                if (process && (process->flags & 0x40) != 0) {
+                    process->northRotation = -refCur->angleZ;
                 }
             }
         }

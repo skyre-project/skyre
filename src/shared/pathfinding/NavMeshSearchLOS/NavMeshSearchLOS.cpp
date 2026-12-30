@@ -360,17 +360,17 @@ namespace {
 // field names: those of NavMeshSearchNode at the same offsets
 struct Struct_1404efcf0_cur {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned short unk10;               // 10
+    unsigned long long navmesh;           // 08  src: GUESS (medium)
+    unsigned short triangleIndex;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int x;                 // 18  src: GUESS (medium)
+    unsigned int y;                 // 1C  src: GUESS (medium)
+    unsigned int z;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;           // 28
-    unsigned short unk30;               // 30
+    unsigned long long edgeNavmesh;           // 28  src: GUESS (low)
+    unsigned short edgeTriangle;               // 30  src: GUESS (low)
     unsigned char _pad_32[0x6];
-    unsigned int unk38;  // 38
+    unsigned int edgeIndex;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
     unsigned char _pad_40[0x8];
     unsigned long long next;  // 48
@@ -380,12 +380,12 @@ static_assert(sizeof(Struct_1404efcf0_cur) == 0x50, "Struct_1404efcf0_cur layout
 namespace {
 // Struct_1404efcf0_rec20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404efcf0_rec20 {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
+    unsigned long long navmesh;           // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 10  src: GUESS (medium)
+    unsigned int y;                 // 14  src: GUESS (medium)
+    unsigned int z;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404efcf0_rec20) == 0x20, "Struct_1404efcf0_rec20 layout");
@@ -829,11 +829,11 @@ void NavMeshSearchLOS::GetPathToNode(NavMeshSearchNode* node /* src: GUESS (medi
                 }
                 if (idx20 != 0xFFFFFFFFu) {
                     Struct_1404efcf0_rec20* rec20 = (Struct_1404efcf0_rec20*)(*(char**)out20 + 0x20LL * idx20);  // src: GUESS (medium) new 0x20 record
-                    rec20->unk00 = cur->unk08;
-                    rec20->unk08 = cur->unk10;
-                    rec20->unk10 = cur->unk18;
-                    rec20->unk14 = cur->unk1C;
-                    rec20->unk18 = cur->unk20;
+                    rec20->navmesh = cur->navmesh;
+                    rec20->triangleIndex = cur->triangleIndex;
+                    rec20->x = cur->x;
+                    rec20->y = cur->y;
+                    rec20->z = cur->z;
                 }
                 unsigned idx18;  // src: GUESS (medium) slot index returned by allocator
                 {
@@ -843,16 +843,16 @@ void NavMeshSearchLOS::GetPathToNode(NavMeshSearchNode* node /* src: GUESS (medi
                 if (idx18 != 0xFFFFFFFFu) {
                     u64 scaled18 = 3ULL * idx18;  // src: GUESS (low) index scaled to 8-byte units
                     char* rec18 = (char*)out18->data;  // src: GUESS (medium) new 0x18 record
-                    *(unsigned long long*)(rec18 + 8 * scaled18) = cur->unk28;
-                    *(unsigned short*)(rec18 + 8 * scaled18 + 8) = cur->unk30;
-                    *(unsigned*)(rec18 + 8 * scaled18 + 0x10) = cur->unk38;
+                    *(unsigned long long*)(rec18 + 8 * scaled18) = cur->edgeNavmesh;
+                    *(unsigned short*)(rec18 + 8 * scaled18 + 8) = cur->edgeTriangle;
+                    *(unsigned*)(rec18 + 8 * scaled18 + 0x10) = cur->edgeIndex;
                 }
                 cur = (Struct_1404efcf0_cur*)*nextLink;
                 nextLink = &cur->next;
             } while (*nextLink);
             lo18Wide = 0;
         }
-        BSTArray_Add_ebf20(out20, &cur->unk08);
+        BSTArray_Add_ebf20(out20, &cur->navmesh);
         unsigned count20 = out20->size;  // src: GUESS (medium) element count of out20
         if (count20 > 1) {
             unsigned lo = 0;  // src: GUESS (medium) reversal low index

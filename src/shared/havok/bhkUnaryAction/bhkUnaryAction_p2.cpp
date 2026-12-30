@@ -13,7 +13,7 @@ namespace {
 // Struct_141090bf0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141090bf0_base {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090bf0_base) == 0x76C, "Struct_141090bf0_base layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_141090bf0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141090bf0_target {
     unsigned char _pad_0[0xC6E0];
-    int unkC6E0;  // C6E0
+    int lockCount;  // C6E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141090bf0_target) == 0xC6E4, "Struct_141090bf0_target layout");
 }
@@ -43,7 +43,7 @@ struct Struct_141090bf0_t {
     unsigned char _pad_0[0x18];
     void* worldObj;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
-    void* unk30;  // 30
+    void* entity;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090bf0_t) == 0x38, "Struct_141090bf0_t layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_141090bf0_v7 {
     Struct_141090bf0_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    char unk20;  // 20
+    char flags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141090bf0_v7) == 0x28, "Struct_141090bf0_v7 layout");
@@ -78,19 +78,19 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage block
     Struct_141090bf0_base* base = (Struct_141090bf0_base*)tls[(unsigned)g_tls_index];  // src: GUESS (medium) per-thread data base
     void* r = base;  // src: GUESS (low) return value, seeded from TLS base
-    unsigned* slot = &base->unk768;  // src: GUESS (medium) thread-state slot holding a tag
+    unsigned* slot = &base->allocTag;  // src: GUESS (medium) thread-state slot holding a tag
     unsigned saved = *slot;  // src: GUESS (medium) previous tag value, restored on exit
     *slot = 0x31;
     Struct_141090bf0_t* t = (Struct_141090bf0_t*)this->referencedObject;  // src: GUESS (low)
     if (t)
-        t = (Struct_141090bf0_t*)t->unk30;
+        t = (Struct_141090bf0_t*)t->entity;
     if (t) {
         Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->worldObj;  // src: GUESS (low) world/entity object
         if (worldObj) {
             r = (*(void* (**)(void*))(worldObj->unk00)->unk138)(worldObj);
-            if (!r && !((Struct_141090bf0_target*)target)->unkC6E0) {
+            if (!r && !((Struct_141090bf0_target*)target)->lockCount) {
                 r = (*(void* (**)(void*, void*))(worldObj->unk00)->unk148)(worldObj, target);
-                if (!(worldObj->unk20 & 0x30)) {
+                if (!(worldObj->flags & 0x30)) {
                     {
                         // Log a warning: the action is being added before its targets.
                         Act a(logBuf);  // src: GUESS (medium) RAII log message formatter

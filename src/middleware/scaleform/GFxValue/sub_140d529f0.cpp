@@ -9,7 +9,7 @@ namespace {
 // Struct_140d529f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d529f0_v10 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logInterface[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d529f0_v10) == 0x20, "Struct_140d529f0_v10 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d529f0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d529f0_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d529f0_v18) == 0x14, "Struct_140d529f0_v18 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d529f0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d529f0_v12 {
     unsigned char _pad_0[0xF0];
-    Struct_140d529f0_unkF0* unkF0;  // F0
+    Struct_140d529f0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d529f0_v12) == 0xF8, "Struct_140d529f0_v12 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140d529f0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d529f0_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d529f0_v15) == 0x14, "Struct_140d529f0_v15 layout");
 }
@@ -78,15 +78,15 @@ extern "C" char sub_140d529f0(GFxMovieRoot* self, long long ppathToVar, GFxValue
         if (log) {
             RefCountImpl_Release(log);
             Struct_140d529f0_v10* errorLog = (Struct_140d529f0_v10*)(*(char* (**)(void*, unsigned))((Struct_140d529f0_unk10*)self->unk10)->unk18)(&self->unk10, ppathToVar + 4);
-            GFxLogBase_LogError_FromSubobject((char*)&errorLog->unk18, "Error: NULL pathToVar passed to SetVariable/SetDouble()\n");
+            GFxLogBase_LogError_FromSubobject((char*)&errorLog->logInterface, "Error: NULL pathToVar passed to SetVariable/SetDouble()\n");
             if (errorLog)
                 RefCountImpl_Release((char*)errorLog);
         }
         return 0;
     }
     Struct_140d529f0_v12* levelEnvironment = (Struct_140d529f0_v12*)((char* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
-    Struct_140d529f0_v18* path = (Struct_140d529f0_v18*)GASStringManager_CreateStringNode_09c80(levelEnvironment->unkF0->unk4F8, ppathToVar);
-    ++path->unk10;
+    Struct_140d529f0_v18* path = (Struct_140d529f0_v18*)GASStringManager_CreateStringNode_09c80(levelEnvironment->globalContext->unk4F8, ppathToVar);
+    ++path->refCount;
     char pdestVal[40];
     pdestVal[0] = 0;
     GFxMovieRoot_GFxValue2ASValue((char*)self, value, pdestVal);
@@ -97,7 +97,7 @@ extern "C" char sub_140d529f0(GFxMovieRoot* self, long long ppathToVar, GFxValue
         GFxMovieRoot_AddStickyVariable(self, (char**)&path, pdestVal, setType);
     GASValue_dtor(pdestVal);
     Struct_140d529f0_v15* pathNode = (Struct_140d529f0_v15*)path;
-    if (--pathNode->unk10 == 0)
+    if (--pathNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)pathNode);
     return result;
 }

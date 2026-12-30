@@ -162,7 +162,7 @@ namespace {
 // Struct_141047980_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141047980_v10 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* linkTarget;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141047980_v10) == 0x18, "Struct_141047980_v10 layout");
 }
@@ -171,11 +171,11 @@ namespace {
 struct Struct_141047980_v6 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* shape;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned int entryCount;                 // 20  src: GUESS (medium)
+    int entryCapacityFlags;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141047980_v6) == 0x28, "Struct_141047980_v6 layout");
 }
@@ -559,20 +559,20 @@ void bhkWorldObject::SaveBinary(NiStream* stream) {
 
     if (stream->saveLittleEndian != 1) {
         int cinfoSize = ((int (*)(void*))(*(const bhkWorldObject_vtbl**)this)->QCinfoSize)(this);  // class: GUESS (confidence: medium) (read, not recorded)  // src: GUESS (confidence: high)
-        ByteSwapDWordArray(object, cinfoSize, &object->unk18);
+        ByteSwapDWordArray(object, cinfoSize, &object->entries);
         object->unk00 = _byteswap_ulong(object->unk00);
     }
 
-    object->unk20 = 0;
-    int unk24 = object->unk24;
+    object->entryCount = 0;
+    int unk24 = object->entryCapacityFlags;
     if (unk24 >= 0) {
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, object->unk18, (unk24 & 0x3FFFFFFF) * 8);
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, object->entries, (unk24 & 0x3FFFFFFF) * 8);
     }
-    object->unk18 = nullptr;
-    object->unk24 = 0x80000000u;
+    object->entries = nullptr;
+    object->entryCapacityFlags = 0x80000000u;
 
-    Struct_141047980_v10* unk08 = (Struct_141047980_v10*)object->unk08;
-    NiObject* target = unk08 ? (NiObject*)unk08->unk10 : nullptr;  // src: GUESS (confidence: low) (read off the code: v8 -> NiObject)
+    Struct_141047980_v10* unk08 = (Struct_141047980_v10*)object->shape;
+    NiObject* target = unk08 ? (NiObject*)unk08->linkTarget : nullptr;  // src: GUESS (confidence: low) (read off the code: v8 -> NiObject)
 
     stream->SaveLinkID(target);
     this->bhkSerializable::SaveBinary(stream);

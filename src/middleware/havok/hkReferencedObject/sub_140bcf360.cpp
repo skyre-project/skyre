@@ -7,7 +7,7 @@ namespace {
 // Struct_140bcf360_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcf360_v6 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcf360_v6) == 0x10, "Struct_140bcf360_v6 layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_140bcf360_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcf360_rec {
     unsigned char _pad_0[0x8];
-    Struct_140bcf360_unk08_el* unk08;  // 08
+    Struct_140bcf360_unk08_el* events;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int eventCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bcf360_rec) == 0x20, "Struct_140bcf360_rec layout");
@@ -37,11 +37,11 @@ namespace {
 // Struct_140bcf360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcf360_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x140];         // 68  src: SHAPE (embedded object: address only)
+    unsigned char eventListeners[0x140];         // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int allocState;                         // 1A8  src: GUESS (low)
     unsigned char _pad_1AC[0x4];
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
-    unsigned int unk1B8;                // 1B8
+    unsigned char pendingReferences[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int pendingCount;                // 1B8  src: GUESS (low)
     unsigned char _pad_1BC[0x4];
 };
 static_assert(sizeof(Struct_140bcf360_self) == 0x1C0, "Struct_140bcf360_self layout");
@@ -71,27 +71,27 @@ extern "C" long long sub_140bcf360(Struct_140bcf360_self* graphState /* src: GUE
     Struct_140bcf360_self* self = graphState;
     Struct_140bcf360_rec* rec = eventBatch;
     unsigned int i = 0;
-    for (; i < rec->unk18; ++i) {
+    for (; i < rec->eventCount; ++i) {
         Actor* actorRef = self_->holder;
-        Struct_140bcf360_v6* eventEntry = (Struct_140bcf360_v6*)(rec->unk08)[(size_t)i].unk00;
+        Struct_140bcf360_v6* eventEntry = (Struct_140bcf360_v6*)(rec->events)[(size_t)i].unk00;
         AnimGraphEvent ev;
         BSFixedString_ctor_b1040(&ev.tag, (void* const*)eventEntry);
         ev.holder = actorRef;
-        BSFixedString_ctor_b1040(&ev.payload, (void* const*)&eventEntry->unk08);
-        ListenerSet_PumpDeferred(&self->unk68, &ev);
+        BSFixedString_ctor_b1040(&ev.payload, (void* const*)&eventEntry->payload);
+        ListenerSet_PumpDeferred(&self->eventListeners, &ev);
         ((void (*)(void*))BSFixedString_Release)(&ev.payload);
         ((void (*)(void*))BSFixedString_Release)(&ev.tag);
     }
     int allocState = self->allocState;
-    void** slotPtr = (void**)&self->unk1B0;
-    long long result = (long long)&self->unk1B0;
+    void** slotPtr = (void**)&self->pendingReferences;
+    long long result = (long long)&self->pendingReferences;
     if (allocState >= 0)
         result = (long long)*slotPtr;
     if (result) {
         if (allocState >= 0)
             slotPtr = (void**)*slotPtr;
-        if (self->unk1B8) {
-            size_t n = self->unk1B8;
+        if (self->pendingCount) {
+            size_t n = self->pendingCount;
             do {
                 if (*slotPtr)
                     hkReferencedObject_RemoveReference((RefObj*)*slotPtr);
@@ -100,7 +100,7 @@ extern "C" long long sub_140bcf360(Struct_140bcf360_self* graphState /* src: GUE
             } while (n);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(&self->allocState);
-        self->unk1B8 = 0;
+        self->pendingCount = 0;
     }
     return result;
 }

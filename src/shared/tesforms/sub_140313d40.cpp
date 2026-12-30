@@ -13,10 +13,10 @@ struct Struct_140313d40_e;
 namespace {
 // Struct_140313d40_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313d40_e {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    Struct_140313d40_e* unk10;          // 10
+    long long mappedValue;                    // 08  src: GUESS (medium)
+    Struct_140313d40_e* next;          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313d40_e) == 0x18, "Struct_140313d40_e layout");
 }
@@ -27,9 +27,9 @@ extern "C" void BSTScatterTable_Rehash_14d70(void* map);  // 140314d70
 // writes key, value and link into one entry of the scatter table
 namespace {
 void SetEntry_140313d40(Struct_140313d40_e* slot, const unsigned int& key, const s64& value, Struct_140313d40_e* next) {
-    slot->unk00 = key;
-    slot->unk08 = value;
-    slot->unk10 = next;
+    slot->key = key;
+    slot->mappedValue = value;
+    slot->next = next;
 }
 
 // scans backwards from the cursor for an entry whose link is empty; null when none is free
@@ -41,7 +41,7 @@ Struct_140313d40_e* GetNewEntry_140313d40(clib::BSTScatterTableBody* map, Struct
         do {
             map->good = (map->good - 1) & mask;
             Struct_140313d40_e* candidate = &table[map->good];
-            if (candidate->unk10 == 0)
+            if (candidate->next == 0)
                 result = candidate;
         } while (result == 0);
         map->free = available - 1;
@@ -66,7 +66,7 @@ extern "C" bool sub_140313d40(clib::BSTScatterTableBody* map /* src: GUESS (high
         Struct_140313d40_e* table = (Struct_140313d40_e*)map->entries;
         if (table) {
             Struct_140313d40_e* bucket = &table[keyHash & (map->capacity - 1)];  // src: GUESS (medium) home bucket of key
-            if (!bucket->unk10) {
+            if (!bucket->next) {
                 SetEntry_140313d40(bucket, *key, *val, (Struct_140313d40_e*)map->sentinel);
                 --map->free;
                 return 1;
@@ -74,27 +74,27 @@ extern "C" bool sub_140313d40(clib::BSTScatterTableBody* map /* src: GUESS (high
 
             Struct_140313d40_e* cursor = bucket;
             do {
-                if (cursor->unk00 == *key) {
-                    cursor->unk08 = *val;
+                if (cursor->key == *key) {
+                    cursor->mappedValue = *val;
                     return 1;
                 }
-                cursor = cursor->unk10;
+                cursor = cursor->next;
             } while (cursor != (Struct_140313d40_e*)map->sentinel);
 
             Struct_140313d40_e* freeSlot = GetNewEntry_140313d40(map, table);
             if (freeSlot) {
-                KeyHash_140313d40 bucketHash(bucket->unk00);  // src: GUESS (medium) hash of the colliding entry's key
+                KeyHash_140313d40 bucketHash(bucket->key);  // src: GUESS (medium) hash of the colliding entry's key
                 Struct_140313d40_e* home = &table[bucketHash.hashValue & (map->capacity - 1)];
                 if (bucket == home) {
-                    SetEntry_140313d40(freeSlot, *key, *val, bucket->unk10);
-                    bucket->unk10 = freeSlot;
+                    SetEntry_140313d40(freeSlot, *key, *val, bucket->next);
+                    bucket->next = freeSlot;
                 } else {
                     // colliding entry is out of its home bucket: move it to the free slot
                     Struct_140313d40_e* prev = home;
-                    while (prev->unk10 != bucket)
-                        prev = prev->unk10;
+                    while (prev->next != bucket)
+                        prev = prev->next;
                     *freeSlot = *bucket;
-                    prev->unk10 = freeSlot;
+                    prev->next = freeSlot;
                     SetEntry_140313d40(bucket, *key, *val, (Struct_140313d40_e*)map->sentinel);
                 }
                 return 1;

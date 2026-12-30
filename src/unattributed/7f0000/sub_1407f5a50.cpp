@@ -17,9 +17,9 @@ namespace {
 // Struct_1407f5a50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5a50_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* flashNode;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* light;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f5a50_self) == 0x28, "Struct_1407f5a50_self layout");
 }
@@ -29,12 +29,12 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueNodeDetach(void*, BSFadeNode*);  // 140667ad0
 extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) {
-    if (((Struct_1407f5a50_self*)self)->unk10 && *(void**)&((NiAVObject*)(((Struct_1407f5a50_self*)self)->unk10))->parent) {
+    if (((Struct_1407f5a50_self*)self)->flashNode && *(void**)&((NiAVObject*)(((Struct_1407f5a50_self*)self)->flashNode))->parent) {
         char useTaskQueue;  // src: GUESS (high)
         try {
             useTaskQueue = TaskQueueInterface_ShouldUseTaskQueue();
         } catch (...) { throw; }
-        NiAVObject* child = (NiAVObject*)((Struct_1407f5a50_self*)self)->unk10;  // src: GUESS (medium)
+        NiAVObject* child = (NiAVObject*)((Struct_1407f5a50_self*)self)->flashNode;  // src: GUESS (medium)
         if (!useTaskQueue) {
             // no task queue: notify the sub-object directly through its vtable
             NiNode* notifier = child->parent;  // src: GUESS (medium)
@@ -58,9 +58,9 @@ extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) {
             }
         }
     }
-    if (((Struct_1407f5a50_self*)self)->unk20) {
+    if (((Struct_1407f5a50_self*)self)->light) {
         try {
-            g_pMainShadowSceneNode->RemoveLight((NiPointLight*)((Struct_1407f5a50_self*)self)->unk20);
+            g_pMainShadowSceneNode->RemoveLight((NiPointLight*)((Struct_1407f5a50_self*)self)->light);
         } catch (...) { throw; }
         {
             char* q = self->unk20;

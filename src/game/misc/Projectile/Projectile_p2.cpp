@@ -74,12 +74,12 @@ namespace {
 // Struct_140801760_transformRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140801760_transformRecord {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned char rotationUpper[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationLower[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int rotationLast;                 // 68  src: GUESS (medium)
+    unsigned int positionX;                 // 6C  src: GUESS (low)
+    unsigned int positionY;                 // 70  src: GUESS (low)
+    unsigned int positionZ;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140801760_transformRecord) == 0x78, "Struct_140801760_transformRecord layout");
 }
@@ -519,27 +519,27 @@ __int64 Projectile::Sync3DWithReference(char buildMatrix /* src: GUESS (medium) 
     __int64 ret;  // src: GUESS (low)
     // Use the caller's record if given, otherwise ask the object's vfunc 0x380 for one.
     if (outRecord || (ret = ((__int64 (*)(char*))(*(Projectile_vtbl**)this)->Get3D2)(((char*)this)), (transformRecord = (Struct_140801760_transformRecord*)ret) != 0)) {
-        transformRecord->unk6C = *(unsigned*)&this->data.location.x;
-        transformRecord->unk70 = *(unsigned*)&this->data.location.y;
+        transformRecord->positionX = *(unsigned*)&this->data.location.x;
+        transformRecord->positionY = *(unsigned*)&this->data.location.y;
         ret = *(unsigned*)&this->data.location.z;
-        transformRecord->unk74 = ret;
+        transformRecord->positionZ = ret;
         if (buildMatrix) {
             Blk3 blk;  // src: GUESS (medium)
             // Rebuild the matrix from the object's Euler angles.
             NiMatrix3_FromEulerAnglesZXY((M3*)&blk, this->data.angle.z, this->data.angle.x, this->data.angle.y);
             ret = blk.c;
-            *(__m128*)transformRecord->unk48 = blk.a;
-            *(__m128*)transformRecord->unk58 = blk.b;
-            transformRecord->unk68 = ret;
+            *(__m128*)transformRecord->rotationUpper = blk.a;
+            *(__m128*)transformRecord->rotationLower = blk.b;
+            transformRecord->rotationLast = ret;
         }
         if (applyFixup) {
             ret = this->flags >> 6;
             if ((this->flags & 0x40) != 0) {
                 Blk3 blk;  // src: GUESS (medium)
                 float euler0, euler1, euler2, angle, sinPitch;  // src: GUESS (low)
-                blk.a = *(__m128*)transformRecord->unk48;
-                blk.b = *(__m128*)transformRecord->unk58;
-                blk.c = transformRecord->unk68;
+                blk.a = *(__m128*)transformRecord->rotationUpper;
+                blk.b = *(__m128*)transformRecord->rotationLower;
+                blk.c = transformRecord->rotationLast;
                 // Decompose the current matrix into Euler angles.
                 NiMatrix3_ToEulerAnglesZXY((float*)&blk, &euler0, &euler1, &euler2);
                 sinPitch = this->velocity.z;
@@ -554,9 +554,9 @@ __int64 Projectile::Sync3DWithReference(char buildMatrix /* src: GUESS (medium) 
                 euler1 = -angle;
                 NiMatrix3_FromEulerAnglesZXY((M3*)&blk, euler0, euler1, euler2);
                 ret = blk.c;
-                *(__m128*)transformRecord->unk48 = blk.a;
-                *(__m128*)transformRecord->unk58 = blk.b;
-                transformRecord->unk68 = ret;
+                *(__m128*)transformRecord->rotationUpper = blk.a;
+                *(__m128*)transformRecord->rotationLower = blk.b;
+                transformRecord->rotationLast = ret;
             }
         }
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1412bfe40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfe40_v11 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bfe40_v11) == 0xC, "Struct_1412bfe40_v11 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412bfe40_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412bfe40_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bfe40_arr_2) == 0x14, "Struct_1412bfe40_arr_2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1412bfe40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfe40_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bfe40_arr) == 0xC, "Struct_1412bfe40_arr layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1412bfe40_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfe40_p0 {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A;  // 0A
+    unsigned char isActive;  // 0A  src: GUESS (low)
     unsigned char _pad_B[0x5];
 };
 static_assert(sizeof(Struct_1412bfe40_p0) == 0x10, "Struct_1412bfe40_p0 layout");
@@ -45,8 +45,8 @@ namespace {
 // Struct_1412bfe40_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfe40_v10 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;           // 48
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned long long lastHandle;           // 48  src: GUESS (medium)
+    unsigned char handles[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bfe40_v10) == 0x58, "Struct_1412bfe40_v10 layout");
 }
@@ -63,10 +63,10 @@ static_assert(sizeof(Struct_1412bfe40_a1_unk08) == 0x10, "Struct_1412bfe40_a1_un
 namespace {
 // Struct_1412bfe40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412bfe40_a1 {
-    void* unk00;                        // 00
-    Struct_1412bfe40_a1_unk08* unk08;   // 08
+    void* session;                        // 00  src: GUESS (low)
+    Struct_1412bfe40_a1_unk08* providers;   // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int providerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412bfe40_a1) == 0x20, "Struct_1412bfe40_a1 layout");
@@ -170,8 +170,8 @@ extern "C" uint64_t sub_1412bfe40(Struct_1412bfe40_a1* owner /* src: GUESS (low)
     Arg2Guard guard(((char*)request), (Func64*)callback);
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
 
-    Struct_1412bfe40_p0* holder = (Struct_1412bfe40_p0*)owner->unk00;
-    if (holder && holder->unk0A != 0) {
+    Struct_1412bfe40_p0* holder = (Struct_1412bfe40_p0*)owner->session;
+    if (holder && holder->isActive != 0) {
         Func64 fn_copy;
         fn_copy.impl = nullptr;
         void* a3_impl = callback->impl;
@@ -185,17 +185,17 @@ extern "C" uint64_t sub_1412bfe40(Struct_1412bfe40_a1* owner /* src: GUESS (low)
         uint32_t idx = 0;
         Struct_1412bfe40_v10* sharedObject = (Struct_1412bfe40_v10*)sp.ptr;
         Struct_1412bfe40_v11* sharedControl = (Struct_1412bfe40_v11*)sp.rep;
-        if (owner->unk18 > 0) {
-            Struct_1412bfe40_arr* arr = (Struct_1412bfe40_arr*)&sharedObject->unk50;
-            uint64_t* last_slot = &sharedObject->unk48;
+        if (owner->providerCount > 0) {
+            Struct_1412bfe40_arr* arr = (Struct_1412bfe40_arr*)&sharedObject->handles;
+            uint64_t* last_slot = &sharedObject->lastHandle;
             do {
-                char* elem = ((char**)owner->unk08)[idx];
+                char* elem = ((char**)owner->providers)[idx];
 
                 Func64 cb;
                 ReqPayload req;
 
                 if (sharedControl) {
-                    _InterlockedIncrement((volatile long*)&sharedControl->unk08);
+                    _InterlockedIncrement((volatile long*)&sharedControl->refCount);
                     sharedControl = (Struct_1412bfe40_v11*)sp.rep;
                     sharedObject = (Struct_1412bfe40_v10*)sp.ptr;
                 }
@@ -224,16 +224,16 @@ extern "C" uint64_t sub_1412bfe40(Struct_1412bfe40_a1* owner /* src: GUESS (low)
                 IAllocatorFunctor functor;
                 functor.vtbl = vtbl_1417e16e8;
                 functor.alloc = arr;
-                unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_1412bfe40_arr_2*)arr)->unk10, &functor, arr->unk08, 8u);
+                unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_1412bfe40_arr_2*)arr)->count, &functor, arr->capacity, 8u);
                 functor.vtbl = vtbl_1417e1408;
                 if (slot != 0xFFFFFFFFu) {
                     *(uint64_t*)(*(char**)arr + 8ULL * slot) = queryHandle;
                 }
                 *last_slot = queryHandle;
                 ++idx;
-            } while (idx < owner->unk18);
+            } while (idx < owner->providerCount);
         }
-        result = sharedObject->unk48;
+        result = sharedObject->lastHandle;
     }
     return result;
 }

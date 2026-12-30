@@ -170,7 +170,7 @@ namespace {
 // Struct_14075e770_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14075e770_a0 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38
+    unsigned char graphHolder[0x8];  // 38  src: GUESS (medium)
 };
 }
 
@@ -424,9 +424,9 @@ namespace {
 // Struct_14075e770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075e770_p {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int graphCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x5C];
-    unsigned int unkB0;  // B0
+    unsigned int activeGraph;  // B0  src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_14075e770_p) == 0xB4, "Struct_14075e770_p layout");
 }
@@ -435,7 +435,7 @@ namespace {
 // Struct_14075e770_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075e770_p_2 {
     unsigned char _pad_0[0xB0];
-    unsigned int unkB0;  // B0
+    unsigned int activeGraph;  // B0  src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_14075e770_p_2) == 0xB4, "Struct_14075e770_p_2 layout");
 }
@@ -4911,17 +4911,17 @@ void PlayerCharacter::UpdatePositionHistory() {
 void PlayerCharacter::SwitchBehaviorGraph() {
     SKD_FN(14075e770);
     SPb obj;  // src: GUESS (medium) resolved state object held via handle
-    if (!((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&obj.p))  // class: GUESS (confidence: medium) (read, not recorded)
+    if (!((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&obj.p))  // class: GUESS (confidence: medium) (read, not recorded)
         return;
-    if (((Struct_14075e770_p*)obj.p)->unk50 != 2)
+    if (((Struct_14075e770_p*)obj.p)->graphCount != 2)
         return;
 
     long long lookupA = 0;  // src: GUESS (low) out-param of sub_140765b90
     char found;  // src: GUESS (medium) lookup success flag
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupA);  // src: GUESS (low)
+        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_UnregisterSink_c3a50(lookupA, this ? (long long)this + 0xD0 : 0);
@@ -4929,31 +4929,31 @@ void PlayerCharacter::SwitchBehaviorGraph() {
     long long lookupB = 0;  // src: GUESS (low) out-param of sub_140765930
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
+        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_UnregisterSink_c2dd0(lookupB, ActorMediator_pInstance);
 
     SPb resultRef;  // src: GUESS (low) temp ref released on scope exit
     sub_140766cf0(obj.p, &resultRef.p);
-    BSAnimationGraphManager_SetActiveGraph(obj.p, ((unsigned char)((Struct_14075e770_p*)obj.p)->unkB0 - 1) & 1);
-    bool modeFlag = ((Struct_14075e770_p*)obj.p)->unkB0 == 1;  // src: GUESS (medium) mode == 1 after toggle
+    BSAnimationGraphManager_SetActiveGraph(obj.p, ((unsigned char)((Struct_14075e770_p*)obj.p)->activeGraph - 1) & 1);
+    bool modeFlag = ((Struct_14075e770_p*)obj.p)->activeGraph == 1;  // src: GUESS (medium) mode == 1 after toggle
     Opaque_14075e770_modeArg* modeArg = (Opaque_14075e770_modeArg*)&modeFlag;  // src: GUESS (low)
     sub_140765350(obj.p, &modeArg);  // src: GUESS (low)
 
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupA);  // src: GUESS (low)
+        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_AddEventSink_c1c70(lookupA, this ? (long long)this + 0xD0 : 0);
 
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
+        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_BSAnimationGraphEvent_AddEventSink(lookupB, ActorMediator_pInstance);

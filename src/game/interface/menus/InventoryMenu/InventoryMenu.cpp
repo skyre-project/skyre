@@ -337,10 +337,10 @@ namespace {
 // Struct_1409440d0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409440d0_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movie;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x30];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* itemList;                        // 48  src: GUESS (medium)
+    void* itemCard;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409440d0_owner) == 0x58, "Struct_1409440d0_owner layout");
 }
@@ -1303,7 +1303,7 @@ void InventoryMenu::ItemDrop(FxDelegateArgs* self /* src: GUESS (medium) */) {
 void InventoryMenu::ShowSoulGemList(FxDelegateArgs* self /* src: GUESS (low) */) {
     SKD_FN(1409440d0);
     Struct_1409440d0_owner* owner = (Struct_1409440d0_owner*)*(uint64_t*)((uint64_t)self + 0x18);  // src: GUESS (medium) menu data block at +0x18
-    if (!owner || !owner->unk48) {
+    if (!owner || !owner->itemList) {
         return;
     }
 
@@ -1313,7 +1313,7 @@ void InventoryMenu::ShowSoulGemList(FxDelegateArgs* self /* src: GUESS (low) */)
         float f;
     } argSlot;  // src: GUESS (medium) reused as out-pointer and float slot
     argSlot.ptr = &itemList.s;
-    sub_140946260(owner->unk48, &argSlot);
+    sub_140946260(owner->itemList, &argSlot);
 
     unsigned int count = itemList.s.size;
     if (count) {
@@ -1342,7 +1342,7 @@ void InventoryMenu::ShowSoulGemList(FxDelegateArgs* self /* src: GUESS (low) */)
                 elem->type = 0;
             }
 
-            void* view = owner->unk10;  // src: GUESS (medium) GFx view object
+            void* view = owner->movie;  // src: GUESS (medium) GFx view object
             (*(void(__fastcall**)(void*, GFxVal*, uint64_t, uint64_t, unsigned int))(*(uint64_t*)view + 0x68))(
                 view, (GFxVal*)cardArray.s.data + itemIndex, 0, 0, 0);
 
@@ -1364,11 +1364,11 @@ void InventoryMenu::ShowSoulGemList(FxDelegateArgs* self /* src: GUESS (low) */)
             temp.Clean();
 
             argSlot.f = InventoryEntryData_GetSoulLevel(items[itemIndex]);
-            InventoryEntryData* formRef = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(owner->unk48);  // src: GUESS (low) form reference
+            InventoryEntryData* formRef = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(owner->itemList);  // src: GUESS (low) form reference
             TESBoundObject* formId = (TESBoundObject*)(formRef ? (uint64_t)formRef->object : 0);  // src: GUESS (low) form id of the gem
             BGSEntryPoint_HandleEntryPoint(0x31, (*(Obj**)&g_pPlayer), (uint64_t)formId, &argSlot);
 
-            InventoryEntryData* chargeSrc = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(owner->unk48);  // src: GUESS (low) charge source object
+            InventoryEntryData* chargeSrc = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(owner->itemList);  // src: GUESS (low) charge source object
             float maxCharge = ItemChange_GetItemBaseCharge((void**)chargeSrc);  // src: GUESS (medium) maximum soul gem charge
             float chargeAdded = argSlot.f * (kFloat_100 / maxCharge);  // src: GUESS (medium) charge added by this item
             argSlot.f = chargeAdded;
@@ -1380,24 +1380,24 @@ void InventoryMenu::ShowSoulGemList(FxDelegateArgs* self /* src: GUESS (low) */)
             temp.Clean();
         }
 
-        ItemCardUpdater_FillCardList(owner->unk50, &cardArray.s, sChooseSoulGem);
+        ItemCardUpdater_FillCardList(owner->itemCard, &cardArray.s, sChooseSoulGem);
 
-        InventoryEntryData* chargeData = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(owner->unk48);  // src: GUESS (low) gem charge data [retyped chargeData -> InventoryEntryData: GUESS (confidence: low), read off the code]
+        InventoryEntryData* chargeData = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(owner->itemList);  // src: GUESS (low) gem charge data [retyped chargeData -> InventoryEntryData: GUESS (confidence: low), read off the code]
         float curCharge = ItemCardUpdater_GetItemCharge(chargeData, 0);  // src: GUESS (medium) current gem charge
 
         GFxVal temp;  // src: GUESS (medium) scratch GFx value for SetMember
         temp.unk0 = 0;
         temp.type = 3;
         temp.val.d = curCharge;
-        temp.SetMember((GFxVal*)owner->unk50, "currentCharge");
+        temp.SetMember((GFxVal*)owner->itemCard, "currentCharge");
         temp.Clean();
 
         Provider_1409440d0 respArgs;  // src: GUESS (medium) argument block for UpdateItemCardInfo
         respArgs.vtbl = vtbl_14196f5d8;
         EHVectorConstructorIterator(respArgs.vals, 0x18, 2, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
         respArgs.count = 2;
-        GFxValue_assign((long long*)(respArgs.vals + 0x18), (long long*)owner->unk50);
-        ((void (*)(void* ctx, void* val, Provider_1409440d0* prov, void* unused))FxValue_AssignAndInvokeCall)(owner->unk10, "UpdateItemCardInfo", &respArgs, 0);
+        GFxValue_assign((long long*)(respArgs.vals + 0x18), (long long*)owner->itemCard);
+        ((void (*)(void* ctx, void* val, Provider_1409440d0* prov, void* unused))FxValue_AssignAndInvokeCall)(owner->movie, "UpdateItemCardInfo", &respArgs, 0);
         CRT_EHVectorDestructorIterator(respArgs.vals, 0x18, 2, (void (*)(void*))GFxValue_Release);
         respArgs.vtbl = vtbl_14196f398;
     } else {

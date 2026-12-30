@@ -69,7 +69,7 @@ namespace {
 // Struct_140ccf5a0_selfRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccf5a0_selfRaw {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundTable[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ccf5a0_selfRaw) == 0x38, "Struct_140ccf5a0_selfRaw layout");
 }
@@ -77,16 +77,16 @@ namespace {
 // Struct_140ccf5a0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ccf5a0_it {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* sound;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccf5a0_it) == 0x18, "Struct_140ccf5a0_it layout");
 }
 namespace {
 // Struct_140ccf5a0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccf5a0_n {
-    unsigned long long unk00;           // 00
-    char* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    char* soundNode;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccf5a0_n) == 0x18, "Struct_140ccf5a0_n layout");
@@ -94,8 +94,8 @@ static_assert(sizeof(Struct_140ccf5a0_n) == 0x18, "Struct_140ccf5a0_n layout");
 namespace {
 // Struct_140ccf5a0_nx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccf5a0_nx {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long soundNode;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccf5a0_nx) == 0x18, "Struct_140ccf5a0_nx layout");
@@ -194,7 +194,7 @@ void BSAudioManager::ProcessSoundUpdates() {
         it = (Struct_140ccf5a0_it*)base;
         do {
             if ((char*)it >= end) break;
-            if (it->unk10)
+            if (it->next)
                 found = 1;
             else
                 ++it;
@@ -205,14 +205,14 @@ void BSAudioManager::ProcessSoundUpdates() {
     }
     while ((char*)it != last) {
         if (keepGoing != 1) break;
-        keepGoing = BSAudioManager_SoundUpdator_call(&arr, (char*)it, it->unk08);
+        keepGoing = BSAudioManager_SoundUpdator_call(&arr, (char*)it, it->sound);
         do ++it;
-        while ((char*)it < end && !it->unk10);
+        while ((char*)it < end && !it->next);
     }
     unsigned keyHash;  // src: GUESS (medium) scratch hash used by the key lookup
     {
         ReadLock g(StateMapRWLock);
-        sub_140cd1850(&selfRaw->unk30, &keyHash);
+        sub_140cd1850(&selfRaw->soundTable, &keyHash);
     }
     if (arr.size) {
         unsigned* k = arr.data;  // src: GUESS (medium) key cursor
@@ -246,7 +246,7 @@ void BSAudioManager::ProcessSoundUpdates() {
                             }
                         }
                         if (hit) {
-                            node = (BSAudioSoundNode*)n->unk08;
+                            node = (BSAudioSoundNode*)n->soundNode;
                             Struct_140ccf5a0_nx* nx = (Struct_140ccf5a0_nx*)n->next;  // src: GUESS (medium) next node
                             char* sentinel = (char*)self->stateMap.sentinel;  // src: GUESS (high)
                             if ((char*)nx == sentinel) {
@@ -255,12 +255,12 @@ void BSAudioManager::ProcessSoundUpdates() {
                             } else {
                                 n->next = 0;
                                 if (nx) {
-                                    n->unk00 = nx->unk00;
-                                    *(unsigned long long*)&n->unk08 = nx->unk08;
+                                    n->key = nx->key;
+                                    *(unsigned long long*)&n->soundNode = nx->soundNode;
                                     n->next = nx->next;
                                 } else {
-                                    *(void**)&n->unk00 = 0;
-                                    n->unk08 = 0;
+                                    *(void**)&n->key = 0;
+                                    n->soundNode = 0;
                                     n->next = 0;
                                     *_errno() = 0x16;
                                     _invalid_parameter_noinfo();

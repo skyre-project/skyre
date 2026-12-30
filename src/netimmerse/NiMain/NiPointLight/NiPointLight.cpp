@@ -38,8 +38,8 @@ namespace {
 struct Struct_140275600_target {
     unsigned char _pad_0[0x140];
     unsigned int constValue;                // 140  src: GUESS (low)
-    float unk144;                       // 144
-    float unk148;                       // 148
+    float linearAttenuation;                       // 144  src: GUESS (medium)
+    float quadraticAttenuation;                       // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_140275600_target) == 0x150, "Struct_140275600_target layout");
@@ -135,25 +135,25 @@ void NiPointLight::SetLightAttenuation(int level /* src: GUESS (low) */) {
             constValue = 0;
         target->constValue = constValue;
         float defaultFloat = *(float*)&kFloat_0p01_copy3;  // src: GUESS (low)
-        *(unsigned long long*)&target->unk144 = 0;
+        *(unsigned long long*)&target->linearAttenuation = 0;
         // Flag bit 2 or (interior-cell check with mode 1) selects the distance-based branch.
         if ((g_TESObjectLIGH_GenDynamic_flag & 2) ||
             (g_tes->interiorCell && bOutQuadInLin_bLightAttenuation == 1)) {
             float scaledA = (float)level * *(float*)&fLinearRadiusMult_bLightAttenuation;  // src: GUESS (low)
             if (uLinearMethod_bLightAttenuation == 0) {
-                *(unsigned int*)&target->unk144 = fLinearValue_bLightAttenuation;
+                *(unsigned int*)&target->linearAttenuation = fLinearValue_bLightAttenuation;
                 goto L24;
             }
             if (uLinearMethod_bLightAttenuation == 2) {
                 if (scaledA != 0.0f) {
-                    target->unk144 = *(float*)&fLinearValue_bLightAttenuation / (scaledA * scaledA);
+                    target->linearAttenuation = *(float*)&fLinearValue_bLightAttenuation / (scaledA * scaledA);
                     goto L24;
                 }
             } else if (scaledA != 0.0f) {
-                target->unk144 = *(float*)&fLinearValue_bLightAttenuation / scaledA;
+                target->linearAttenuation = *(float*)&fLinearValue_bLightAttenuation / scaledA;
                 goto L24;
             }
-            target->unk144 = defaultFloat;
+            target->linearAttenuation = defaultFloat;
         }
     L24:
         // Flag bit 4 or (no interior cell with mode 1) selects the second attenuation branch.
@@ -161,17 +161,17 @@ void NiPointLight::SetLightAttenuation(int level /* src: GUESS (low) */) {
             (!g_tes->interiorCell && bOutQuadInLin_bLightAttenuation == 1)) {
             float scaledB = (float)level * *(float*)&fQuadraticRadiusMult_bLightAttenuation;  // src: GUESS (low)
             if (uQuadraticMethod_bLightAttenuation == 0) {
-                *(unsigned int*)&target->unk148 = fQuadraticValue_bLightAttenuation;
+                *(unsigned int*)&target->quadraticAttenuation = fQuadraticValue_bLightAttenuation;
             } else if (uQuadraticMethod_bLightAttenuation == 1) {
                 if (scaledB != 0.0f)
-                    target->unk148 = *(float*)&fQuadraticValue_bLightAttenuation / (float)level;
+                    target->quadraticAttenuation = *(float*)&fQuadraticValue_bLightAttenuation / (float)level;
                 else
-                    target->unk148 = defaultFloat;
+                    target->quadraticAttenuation = defaultFloat;
             } else {
                 if (scaledB != 0.0f)
-                    target->unk148 = *(float*)&fQuadraticValue_bLightAttenuation / (scaledB * scaledB);
+                    target->quadraticAttenuation = *(float*)&fQuadraticValue_bLightAttenuation / (scaledB * scaledB);
                 else
-                    target->unk148 = defaultFloat;
+                    target->quadraticAttenuation = defaultFloat;
             }
         }
     }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbcc90_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbcc90_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dbcc90_v9) == 0x18, "Struct_140dbcc90_v9 layout");
@@ -25,7 +25,7 @@ struct Struct_140dbcc90_a1 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x60];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbcc90_a1) == 0xA0, "Struct_140dbcc90_a1 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140dbcc90_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dbcc90_a3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dbcc90_a3) == 0x18, "Struct_140dbcc90_a3 layout");
@@ -92,21 +92,21 @@ extern "C" char* sub_140dbcc90(Struct_140dbcc90_a1* self, long long** stringCont
         GASValue_dtor(buffer);
     }
     if (pprototype) {
-        pprototype->unk10 = (pprototype->unk10 + 1) & 0x8FFFFFFFu;
+        pprototype->refCount = (pprototype->refCount + 1) & 0x8FFFFFFFu;
     }
     {
         Struct_140dbcc90_v9* unk30 = (Struct_140dbcc90_v9*)self->pProto;
         if (unk30) {
-            unsigned unk10 = unk30->unk10;
+            unsigned unk10 = unk30->refCount;
             if ((unk10 & 0x3FFFFFFu) != 0) {
-                unk30->unk10 = unk10 - 1;
+                unk30->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }
     }
     self->pProto = pprototype;
     {
-        Struct_140dbcc90_rbx* rbx = (Struct_140dbcc90_rbx*)&self->unk98;
+        Struct_140dbcc90_rbx* rbx = (Struct_140dbcc90_rbx*)&self->prototypeBase;
         rbx->unk08 = 0;
         rbx->unk10 = 0;
         rbx->unk18 = 0;

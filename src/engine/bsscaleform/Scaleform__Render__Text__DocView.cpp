@@ -56,7 +56,7 @@ namespace {
 // Struct_140e49d30_ret: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_140e49d30_ret {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long fontHandle;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -176,9 +176,9 @@ struct Opaque_140e49d30_ctx;
 namespace {
 // Struct_140e49d30_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e49d30_req {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long fontCache;                    // 00  src: GUESS (medium)
+    long long textFormat;                    // 08  src: GUESS (medium)
+    long long lastFormat;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e49d30_req) == 0x18, "Struct_140e49d30_req layout");
 }
@@ -877,7 +877,7 @@ namespace {
 // Struct_140e4d140_ref80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4d140_ref80 {
     unsigned char _pad_0[0x30];
-    Struct_140e4d140_font* unk30;  // 30
+    Struct_140e4d140_font* font;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4d140_ref80) == 0x38, "Struct_140e4d140_ref80 layout");
 }
@@ -885,9 +885,9 @@ namespace {
 // Struct_140e4d140_line: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4d140_line {
     unsigned char _pad_0[0x1A];
-    unsigned short unk1A;  // 1A
+    unsigned short shortBaseline;  // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0xA];
-    unsigned short unk26;  // 26
+    unsigned short baseline;  // 26  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4d140_line) == 0x28, "Struct_140e4d140_line layout");
 }
@@ -895,8 +895,8 @@ namespace {
 // Struct_140e4d140_fd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4d140_fd {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float ascent;                        // 10  src: GUESS (medium)
+    float descent;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4d140_fd) == 0x18, "Struct_140e4d140_fd layout");
 }
@@ -904,7 +904,7 @@ namespace {
 // Struct_140e4d140_font: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e4d140_font {
     unsigned char _pad_0[0x18];
-    Struct_140e4d140_fd* unk18;  // 18
+    Struct_140e4d140_fd* fontResource;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4d140_font) == 0x20, "Struct_140e4d140_font layout");
 }
@@ -962,9 +962,9 @@ namespace {
 // Struct_140e4f0b0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4f0b0_cur {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short advance;               // 02  src: GUESS (medium)
+    unsigned short lengthAndSize;               // 04  src: GUESS (medium)
+    unsigned short glyphFlags;               // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4f0b0_cur) == 0x8, "Struct_140e4f0b0_cur layout");
 }
@@ -988,7 +988,7 @@ namespace {
 // Struct_140e4f0b0_e1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f0b0_e1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long startIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4f0b0_e1) == 0x10, "Struct_140e4f0b0_e1 layout");
 }
@@ -1004,7 +1004,7 @@ namespace {
 // Struct_140e4f0b0_lineArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f0b0_lineArr {
     unsigned long long spanStart;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4f0b0_lineArr) == 0x10, "Struct_140e4f0b0_lineArr layout");
 }
@@ -1271,11 +1271,11 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
     SKD_FN(140e49d30);
     Struct_140e49d30_req* req /* src: GUESS (medium) */ = (Struct_140e49d30_req*)req__p;
     unsigned long long* cached = (unsigned long long*)((long long*)req + 3);  // src: GUESS (medium) cached result slot
-    if (!(*cached != 0 && req->unk10 != 0 && GFxTextFormat_IsFontSame((GFxTextFormatRecord*)req->unk08, (GFxTextFormatRecord*)req->unk10))) {
-        if ((long long*)req->unk00 != 0) {
-            long long tbl = *(long long*)req->unk00;
+    if (!(*cached != 0 && req->lastFormat != 0 && GFxTextFormat_IsFontSame((GFxTextFormatRecord*)req->textFormat, (GFxTextFormatRecord*)req->lastFormat))) {
+        if ((long long*)req->fontCache != 0) {
+            long long tbl = *(long long*)req->fontCache;
             unsigned long long* ent = 0;
-            if (tbl != 0) ent = findEntry(tbl, req->unk08);
+            if (tbl != 0) ent = findEntry(tbl, req->textFormat);
             unsigned long long* v = ent ? ent + 1 : 0;
             if (v != 0) {
                 int* r = (int*)*v;
@@ -1286,8 +1286,8 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
             }
         }
         {
-            GFxTextFormatRecord* rec = (GFxTextFormatRecord*)req->unk08;
-            long long* keyPtr = &req->unk08;  // src: GUESS (medium) pointer to key field
+            GFxTextFormatRecord* rec = (GFxTextFormatRecord*)req->textFormat;
+            long long* keyPtr = &req->textFormat;  // src: GUESS (medium) pointer to key field
             unsigned short fl = rec->unk42;
             if (((fl >> 11) & 1) == 0) {
                 Opaque_140e49d30_ctx* ctx = (Opaque_140e49d30_ctx*)((Struct_140e49d30*)this)->unk18;
@@ -1357,7 +1357,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                 if (*cached != 0) GFxFontHandle_Release((Struct_140d4fb80*)(*cached));  // src: GUESS (low)
                 *cached = (unsigned long long)out;
             }
-            GFxHashTableRef* mo = (GFxHashTableRef*)req->unk00;
+            GFxHashTableRef* mo = (GFxHashTableRef*)req->fontCache;
             if (mo != 0) {
                 long long tbl = (long long)mo->buckets;
                 unsigned long long key = *keyPtr;
@@ -1370,8 +1370,8 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         ent[0] = key;
                         int* r = (int*)*cached;  // src: GUESS (low)
                         if (r) ++*r;
-                        if (((Struct_140e49d30_ret*)ent)->unk08 != 0) GFxFontHandle_Release((Struct_140d4fb80*)((Struct_140e49d30_ret*)ent)->unk08);
-                        ((Struct_140e49d30_ret*)ent)->unk08 = *cached;
+                        if (((Struct_140e49d30_ret*)ent)->fontHandle != 0) GFxFontHandle_Release((Struct_140d4fb80*)((Struct_140e49d30_ret*)ent)->fontHandle);
+                        ((Struct_140e49d30_ret*)ent)->fontHandle = *cached;
                         goto done;
                     }
                 }
@@ -1380,7 +1380,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
         }
     }
 done:
-    req->unk10 = req->unk08;
+    req->lastFormat = req->textFormat;
     return *cached;  // src: GUESS (low)
 }
 
@@ -1809,14 +1809,14 @@ unsigned char Scaleform__Render__Text__DocView::GetExactCharBoundaries(float* re
         return result;
     }
 
-    if (it.ref80) font = ((Struct_140e4d140_ref80*)it.ref80)->unk30;
+    if (it.ref80) font = ((Struct_140e4d140_ref80*)it.ref80)->font;
     {
         float s = (float)(int)(g->lenAndSize & 0xfff);  // src: GUESS (low)
         if ((flags & 0x10) != 0) s = s * *(float*)kFloat_0p0625;
         s = s * *(float*)kFloat_20 * *(float*)kFloat_0p0009765625;
         unsigned glyph = 0xffffffffu;  // src: GUESS (medium)
         if (g->index < 0xffff) glyph = g->index;
-        Struct_140e4d140_fd* fd = font->unk18;  // src: GUESS (low)
+        Struct_140e4d140_fd* fd = font->fontResource;  // src: GUESS (low)
         (*(void (**)(char*, unsigned, float*))(*(char**)fd + 0x60))((char*)fd, glyph, rect);
         float left = rect[0];  // src: GUESS (low)
         float right = rect[2];  // src: GUESS (low)
@@ -1824,17 +1824,17 @@ unsigned char Scaleform__Render__Text__DocView::GetExactCharBoundaries(float* re
             right = (right - left) / *(float*)kFloat_3_copy2 + left;
             rect[2] = right;
         }
-        fd = font->unk18;
+        fd = font->fontResource;
         left = left * s;
         right = right * s;
-        float h = fd->unk14 + fd->unk10;  // src: GUESS (low)
+        float h = fd->descent + fd->ascent;  // src: GUESS (low)
         rect[0] = left;
         rect[2] = right;
         h = h * s;
-        unsigned short baseline = ((unsigned)((int*)line)[0] >> 31) ? line->unk1A  // src: GUESS (medium)
-                                                                    : line->unk26;
-        fd = font->unk18;
-        float top = ((float)(int)baseline - s * fd->unk10) + *(float*)kFloat_40;  // src: GUESS (low)
+        unsigned short baseline = ((unsigned)((int*)line)[0] >> 31) ? line->shortBaseline  // src: GUESS (medium)
+                                                                    : line->baseline;
+        fd = font->fontResource;
+        float top = ((float)(int)baseline - s * fd->ascent) + *(float*)kFloat_40;  // src: GUESS (low)
         rect[1] = top;
         float bottom = top + h;  // src: GUESS (low)
         rect[3] = bottom;
@@ -1897,7 +1897,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
         return (bool)(result);
 
     int32_t lineIdx = lineIt.idx;
-    if ((uint64_t)(uint32_t)lineIdx >= lineArr->unk08 || lineIdx < 0)
+    if ((uint64_t)(uint32_t)lineIdx >= lineArr->length || lineIdx < 0)
         return (bool)(result);
 
     int32_t* line = *(int32_t**)(lineArr->spanStart + 8ULL * (uint32_t)lineIdx);
@@ -1917,8 +1917,8 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
 
     uint32_t charOff = 0;
     while (glyphIt.cur && glyphIt.cur < glyphIt.end) {
-        int32_t adv = ((Struct_140e4f0b0_cur*)glyphIt.cur)->unk02;
-        uint16_t flags = ((Struct_140e4f0b0_cur*)glyphIt.cur)->unk06;
+        int32_t adv = ((Struct_140e4f0b0_cur*)glyphIt.cur)->advance;
+        uint16_t flags = ((Struct_140e4f0b0_cur*)glyphIt.cur)->glyphFlags;
         if (((uint8_t)flags >> 6) & 1)
             adv = -adv;
         curX += adv;
@@ -1926,7 +1926,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
             result = (((uint8_t)flags >> 7) & 1) != 0;
             if (result && outRange) {
                 outRange->spanStart = 0;
-                outRange->unk08 = 0;
+                outRange->length = 0;
                 uint32_t basePos = line[2];
                 if (line[0] < 0) {
                     basePos &= 0xFFFFFFu;
@@ -1945,7 +1945,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                     GParagraph_GetIterator((char*)styledText, fmtIt.data);
                     while (fmtIt.pos < fmtIt.limitObj[1]) {
                         Struct_140e4f0b0_e1* startRun = (Struct_140e4f0b0_e1*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                        uint64_t spanStart = (uint64_t)startRun->unk08 + styledText->unk38;
+                        uint64_t spanStart = (uint64_t)startRun->startIndex + styledText->unk38;
                         Struct_140e4f0b0_e2* formatRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                         GFxTextSpanRecord* spanFmt = (GFxTextSpanRecord*)formatRun->spanFmt;
                         if ((spanFmt->spanFlags & 0x100) != 0 &&
@@ -1965,27 +1965,27 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                                 ++spanText;
                             } while (formatChar != 0);
                             if (cmp == 0) {
-                                if (outRange->spanStart + outRange->unk08 >= spanStart) {
+                                if (outRange->spanStart + outRange->length >= spanStart) {
                                     long long* lengthRun = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                                    outRange->unk08 += (uint64_t)lengthRun[2];
+                                    outRange->length += (uint64_t)lengthRun[2];
                                 } else {
                                     if (spanStart > absPos)
                                         break;
                                     outRange->spanStart = spanStart;
                                     long long* lengthRun = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                                    outRange->unk08 = lengthRun[2];
+                                    outRange->length = lengthRun[2];
                                 }
                             } else {
                                 if (spanStart > absPos)
                                     break;
                                 outRange->spanStart = 0;
-                                outRange->unk08 = 0;
+                                outRange->length = 0;
                             }
                         } else {
                             if (spanStart > absPos)
                                 break;
                             outRange->spanStart = 0;
-                            outRange->unk08 = 0;
+                            outRange->length = 0;
                         }
                         sub_140e3bc00(fmtIt.data);
                     }
@@ -2010,14 +2010,14 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
             }
             break;
         }
-        uint32_t len = ((Struct_140e4f0b0_cur*)glyphIt.cur)->unk04 >> 12;
+        uint32_t len = ((Struct_140e4f0b0_cur*)glyphIt.cur)->lengthAndSize >> 12;
         uint32_t d = glyphIt.delta;
         charOff += len;
         if (!d)
             d = len;
         glyphIt.delta = d;
         glyphIt.cur += 8;
-        if ((((Struct_140e4f0b0_cur*)glyphIt.cur)->unk04 & 0xF000) != 0 && d != 0 && !((bool (*)(char* a))GHighlighterPosIterator_IsFinished)(glyphIt.sub)) {
+        if ((((Struct_140e4f0b0_cur*)glyphIt.cur)->lengthAndSize & 0xF000) != 0 && d != 0 && !((bool (*)(char* a))GHighlighterPosIterator_IsFinished)(glyphIt.sub)) {
             ((char* (*)(char* a, char* b))GHighlighterPosIterator_add)(glyphIt.sub, (char*)(uintptr_t)glyphIt.delta);
             glyphIt.delta = 0;
         }

@@ -16,10 +16,10 @@ namespace {
 // Struct_1416054b0_button: UI_Button3 with the members this function uses; src: SHAPE (unk<offset>; UI_Button3's header has a 64-bit unk58)
 struct Struct_1416054b0_button {
     unsigned char _pad_0[0x58];
-    float unk58;                        // 58  the margin at the sides of its text
-    float unk5C;                        // 5C  the margin above and below
+    float sideMargin;                        // 58  the margin at the sides of its text  src: GUESS (medium)
+    float verticalMargin;                        // 5C  the margin above and below  src: GUESS (medium)
     unsigned char _pad_60[0x4];
-    int unk64;                          // 64  its state
+    int state;                          // 64  its state  src: GUESS (medium)
     UI_Text3* label;                    // 68  its text  src: GUESS (low)
     unsigned char _pad_70[0x38];
 };
@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_1416054b0_button) == 0xA8, "Struct_1416054b0_button 
 // Struct_1416054b0_page: the Options page; src: SHAPE (unk<offset>; Options' header has untyped members here)
 struct Struct_1416054b0_page {
     unsigned char _pad_0[0x80];
-    UI_image* unk80;                               // 80  the frame
+    UI_image* frame;                               // 80  the frame  src: GUESS (medium)
     UI_image* highlight;                               // 88  the highlight behind the last row of the upper group  src: GUESS (low)
-    UI_Text3* unk90;                               // 90  the title
-    Struct_1416054b0_button* unk98;                // 98  music on / off
-    Struct_1416054b0_button* unkA0;                // A0  the check for missing creations
+    UI_Text3* title;                               // 90  the title  src: GUESS (medium)
+    Struct_1416054b0_button* musicButton;                // 98  music on / off  src: GUESS (medium)
+    Struct_1416054b0_button* creationCheckButton;                // A0  the check for missing creations  src: GUESS (medium)
     msvc::Vector<Struct_1416054b0_button*> list;  // A8  all buttons, in the order the player goes through them  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416054b0_page) == 0xC0, "Struct_1416054b0_page layout");
@@ -124,12 +124,12 @@ __forceinline void PutLabel(Struct_1416054b0_button* button, UI_Text3* label) {
     }
     button->label = label;
     ui::Slots(label)->SetParent((UI_element*)button);
-    UI_Button3_SetState_f1f60(button, button->unk64);
+    UI_Button3_SetState_f1f60(button, button->state);
 }
 
 __forceinline void PlaceRow(Struct_1416054b0_button* button, float top, float bottom) {
-    button->unk5C = 20.0f;
-    button->unk58 = 10.0f;
+    button->verticalMargin = 20.0f;
+    button->sideMargin = 10.0f;
     ui::SetRect(button, 740.0f, top, 3090.0f, bottom);
 }
 
@@ -151,8 +151,8 @@ __forceinline void AddButton(Struct_1416054b0_page* page, Struct_1416054b0_butto
 }  // namespace
 
 extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) */, int mode /* src: GUESS (high) */) {
-    ui::SetPicture(page->unk80, ui::FindPicture(kPicture_Frame));
-    ui::SetRect(page->unk80, 720.0f, 330.0f, 3120.0f, 1830.0f);
+    ui::SetPicture(page->frame, ui::FindPicture(kPicture_Frame));
+    ui::SetRect(page->frame, 720.0f, 330.0f, 3120.0f, 1830.0f);
 
     UI_image* highlight = page->highlight;
     ui::SetPicture(highlight, ui::FindPicture(kPicture_Highlight));
@@ -166,36 +166,36 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
     page->highlight->unk7C = 10.0f;
     page->highlight->unk84 = 10.0f;
 
-    UIComponent_SetLabelText(page->unk90, StringInternMap_GetOrInsert("Options"));
-    SetFontSize(page->unk90, 85.0f);
-    ui::ShowPlain(page->unk90);
-    ui::Slots(page->unk90)->Show(true);
-    ui::SetRect(page->unk90, 750.0f, 360.0f, 3100.0f, 510.0f);
+    UIComponent_SetLabelText(page->title, StringInternMap_GetOrInsert("Options"));
+    SetFontSize(page->title, 85.0f);
+    ui::ShowPlain(page->title);
+    ui::Slots(page->title)->Show(true);
+    ui::SetRect(page->title, 750.0f, 360.0f, 3100.0f, 510.0f);
 
     // Music on / off.
-    page->unk98 = NewButton(page);
+    page->musicButton = NewButton(page);
     UI_Text3* text = ui::NewText(nullptr, StringInternMap_GetOrInsert(g_MemoryManager_InitFunctorNodes_flag ? "CreationsTurnMusicOff" : "CreationsTurnMusicOn"));
     StyleRow(text);
     ui::Slots(text)->Show(true);
-    PutLabel(page->unk98, text);
+    PutLabel(page->musicButton, text);
     float top = 500.0f;
     float bottom = 610.0f;
-    PlaceRow(page->unk98, top, bottom);
-    OnClick(page->unk98, page, Options_UpdateCreationsMusicText);
-    AddButton(page, page->unk98);
+    PlaceRow(page->musicButton, top, bottom);
+    OnClick(page->musicButton, page, Options_UpdateCreationsMusicText);
+    AddButton(page, page->musicButton);
 
     Struct_1416054b0_button* button = NewButton(page);  // made for update all also in mode 2, where it stays unused
     if (mode != kMode_2) {
         // The check for missing creations.
-        page->unkA0 = NewButton(page);
+        page->creationCheckButton = NewButton(page);
         text = ui::NewText(nullptr, "");
         StyleRow(text);
         UIComponent_SetLabelText(text, StringInternMap_GetOrInsert(g_MemoryManager_InitFunctorNodes_flag_2 ? "CreationsDisableMissingCreationCheck" : "CreationsEnableMissingCreationCheck"));
-        PutLabel(page->unkA0, text);
-        PlaceRow(page->unkA0, 640.0f, 750.0f);
-        OnClick(page->unkA0, page, sub_141604b90);
+        PutLabel(page->creationCheckButton, text);
+        PlaceRow(page->creationCheckButton, 640.0f, 750.0f);
+        OnClick(page->creationCheckButton, page, sub_141604b90);
         ui::SetRect(page->highlight, 740.0f, 640.0f, 3090.0f, 750.0f);
-        AddButton(page, page->unkA0);
+        AddButton(page, page->creationCheckButton);
 
         // Update all.
         text = NewTextFor("CreationsOptionUpdateAll");

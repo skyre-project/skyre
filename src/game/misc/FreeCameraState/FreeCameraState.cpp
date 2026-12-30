@@ -29,7 +29,7 @@ namespace {
 // Struct_1408f6170_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f6170_outer {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float zUpDown;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f6170_outer) == 0x4C, "Struct_1408f6170_outer layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_1408f6170_sourceObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f6170_sourceObj {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float pressure;                        // 28  src: GUESS (medium)
+    float heldSeconds;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f6170_sourceObj) == 0x30, "Struct_1408f6170_sourceObj layout");
 }
@@ -255,15 +255,15 @@ char FreeCameraState::ProcessButton(char* sourceObj /* src: GUESS (low) */) {
     long long key = *eventData;  // src: GUESS (low)
     unsigned long long result = (unsigned long long)eventData;  // src: GUESS (low)
     if (key == ((long long)g_strCameraZDown)) {
-        ((Struct_1408f6170_outer*)outer)->unk48 = -((Struct_1408f6170_sourceObj*)sourceObj)->unk28;
+        ((Struct_1408f6170_outer*)outer)->zUpDown = -((Struct_1408f6170_sourceObj*)sourceObj)->pressure;
     } else if (key == ((long long)g_strCameraZUp)) {
-        unsigned int t = *(unsigned int*)&((Struct_1408f6170_sourceObj*)sourceObj)->unk28;  // src: GUESS (low)
+        unsigned int t = *(unsigned int*)&((Struct_1408f6170_sourceObj*)sourceObj)->pressure;  // src: GUESS (low)
         *(unsigned int*)&outer->zUpDown = t;
         result = t;
     } else {
         UserEvents* mgr = g_pUserEvents;  // src: GUESS (low)
         if (key == (long long)mgr->run.data) {
-            if (((Struct_1408f6170_sourceObj*)sourceObj)->unk28 == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->unk2C >= 0.0f) {
+            if (((Struct_1408f6170_sourceObj*)sourceObj)->pressure == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds >= 0.0f) {
                 *(unsigned char*)&outer->useRunSpeed = 0;
                 result = 0;
             } else {
@@ -271,7 +271,7 @@ char FreeCameraState::ProcessButton(char* sourceObj /* src: GUESS (low) */) {
                 result = 1;
             }
         } else if (key == ((long long)g_strWorldZUp)) {
-            if (((Struct_1408f6170_sourceObj*)sourceObj)->unk28 == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->unk2C >= 0.0f) {
+            if (((Struct_1408f6170_sourceObj*)sourceObj)->pressure == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds >= 0.0f) {
                 outer->verticalDirection = 0;
                 result = 0;
             } else {
@@ -279,14 +279,14 @@ char FreeCameraState::ProcessButton(char* sourceObj /* src: GUESS (low) */) {
                 result = 1;
             }
         } else if (key == ((long long)g_strWorldZDown)) {
-            if (((Struct_1408f6170_sourceObj*)sourceObj)->unk28 == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->unk2C >= 0.0f) {
+            if (((Struct_1408f6170_sourceObj*)sourceObj)->pressure == 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds >= 0.0f) {
                 *(unsigned short*)&outer->verticalDirection = 0;
                 result = 0;
             } else {
                 *(unsigned short*)&outer->verticalDirection = 0xFFFF;
                 result = 0xFF;
             }
-        } else if (key == ((long long)g_strLockToZPlane) && ((Struct_1408f6170_sourceObj*)sourceObj)->unk28 != 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->unk2C == 0.0f) {
+        } else if (key == ((long long)g_strLockToZPlane) && ((Struct_1408f6170_sourceObj*)sourceObj)->pressure != 0.0f && ((Struct_1408f6170_sourceObj*)sourceObj)->heldSeconds == 0.0f) {
             unsigned char b = (*(unsigned char*)&outer->lockToZPlane == 0);  // src: GUESS (low)
             *(unsigned char*)&outer->lockToZPlane = b;
             result = b;

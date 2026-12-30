@@ -47,7 +47,7 @@ namespace {
 // Struct_141069be0_skelFound: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141069be0_skelFound {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* skeletonNode;  // 10  src: GUESS (low)
 };
 }
 
@@ -55,7 +55,7 @@ namespace {
 // Struct_141092320_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141092320_unk08 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long userData;  // 10  src: GUESS (low)
 };
 }
 
@@ -117,7 +117,7 @@ namespace {
 // Struct_141069be0_srcRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141069be0_srcRef {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141069be0_srcRef) == 0x1C, "Struct_141069be0_srcRef layout");
 }
@@ -126,11 +126,11 @@ namespace {
 // Struct_141092320_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141092320_dst {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    int unk10;                          // 10
+    char* constraintData;                        // 08  src: GUESS (medium)
+    int priority;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long entityA;           // 18  src: GUESS (medium)
+    unsigned long long entityB;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141092320_dst) == 0x28, "Struct_141092320_dst layout");
 }
@@ -210,18 +210,18 @@ namespace {
 // Struct_141069be0_tracker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141069be0_tracker {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    int unk20;  // 20
+    int radius;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    int unk3C;                          // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    int unk4C;                          // 4C
+    float vertexAx;                        // 30  src: GUESS (medium)
+    float vertexAy;                        // 34  src: GUESS (medium)
+    float vertexAz;                        // 38  src: GUESS (medium)
+    int vertexAw;                          // 3C  src: GUESS (low)
+    float vertexBx;                        // 40  src: GUESS (medium)
+    float vertexBy;                        // 44  src: GUESS (medium)
+    float vertexBz;                        // 48  src: GUESS (medium)
+    int vertexBw;                          // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141069be0_tracker) == 0x50, "Struct_141069be0_tracker layout");
 }
@@ -230,11 +230,11 @@ namespace {
 // Struct_141092320_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141092320_record {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned char unk38;                // 38
+    unsigned long long entityA;           // 28  src: GUESS (medium)
+    unsigned long long entityB;           // 30  src: GUESS (medium)
+    unsigned char priority;                // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_141092320_record) == 0x40, "Struct_141092320_record layout");
@@ -654,7 +654,7 @@ char* bhkRefObject::sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */
 
     unsigned long long skelOut[4] = {0, 0, 0, 0};  // src: GUESS (low) -- retail uses the caller shadow slot; keep headroom for the vslot 0x178 out-param
     void** skelFound = (void**)hkpWorldObject_GetProperty_47d80(skelOut, refObject, 2);  // src: GUESS (low)
-    RayCastHitResult* skelNode = (RayCastHitResult*)((*skelFound) ? ((Struct_141069be0_skelFound*)(*skelFound))->unk10 : 0);  // src: GUESS (medium)
+    RayCastHitResult* skelNode = (RayCastHitResult*)((*skelFound) ? ((Struct_141069be0_skelFound*)(*skelFound))->skeletonNode : 0);  // src: GUESS (medium)
     bhkRefObject* shapeNode = (bhkRefObject*)bhkWorldObject_GetShape(this);  // src: GUESS (low)
     if (skelNode) {
         shapeNode = (bhkRefObject*)shapeNode->Clone();
@@ -662,14 +662,14 @@ char* bhkRefObject::sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */
         float offY = offset[1] * K_TO_HAVOK;  // src: GUESS (medium)
         float offZ = offset[2] * K_TO_HAVOK;  // src: GUESS (medium)
         Struct_141069be0_tracker* tracker = (Struct_141069be0_tracker*)shapeNode->referencedObject;  // src: GUESS (medium)
-        if (tracker && tracker->unk18 == 5) {
+        if (tracker && tracker->shapeType == 5) {
             // first vector (+0x30) and second vector (+0x40), scaled into Havok units
-            float sx = tracker->unk30 * K_TO_HAVOK;  // src: GUESS (high)
-            float sy = tracker->unk34 * K_TO_HAVOK;  // src: GUESS (high)
-            float sz = tracker->unk38 * K_TO_HAVOK;  // src: GUESS (high)
-            float ux = tracker->unk40 * K_TO_HAVOK;  // src: GUESS (high)
-            float uy = tracker->unk44 * K_TO_HAVOK;  // src: GUESS (high)
-            float uz = tracker->unk48 * K_TO_HAVOK;  // src: GUESS (high)
+            float sx = tracker->vertexAx * K_TO_HAVOK;  // src: GUESS (high)
+            float sy = tracker->vertexAy * K_TO_HAVOK;  // src: GUESS (high)
+            float sz = tracker->vertexAz * K_TO_HAVOK;  // src: GUESS (high)
+            float ux = tracker->vertexBx * K_TO_HAVOK;  // src: GUESS (high)
+            float uy = tracker->vertexBy * K_TO_HAVOK;  // src: GUESS (high)
+            float uz = tracker->vertexBz * K_TO_HAVOK;  // src: GUESS (high)
             // skeleton transform: 9 packed matrix floats rotXx..e8, translate (+0x6c), scale (+0x78)
             float rotXx = skelNode->unk48;  // src: GUESS (medium)
             float rotYx = skelNode->unk4C;  // src: GUESS (medium)
@@ -696,21 +696,21 @@ char* bhkRefObject::sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */
             float xB2 = (((rotYx * uy) + (rotXx * ux)) + rotZx * uz) * scale + tX;  // X of second vector
             float xA2 = (((rotYx * sy) + (rotXx * sx)) + rotZx * sz) * scale + tX;  // X of first vector
 
-            float* firstVec = &tracker->unk30;  // src: GUESS (medium)
+            float* firstVec = &tracker->vertexAx;  // src: GUESS (medium)
             firstVec[0] = xA2 * K_FROM_HAVOK;
             firstVec[1] = yA2 * K_FROM_HAVOK;
             firstVec[2] = zA2 * K_FROM_HAVOK;
             firstVec[3] = 0.0f;
-            tracker->unk3C = tracker->unk20;
+            tracker->vertexAw = tracker->radius;
 
             Struct_141069be0_tracker* shapeData = (Struct_141069be0_tracker*)shapeNode->referencedObject;  // src: GUESS (medium)
             if (shapeData) {
-                float* secondVec = &shapeData->unk40;  // src: GUESS (medium)
+                float* secondVec = &shapeData->vertexBx;  // src: GUESS (medium)
                 secondVec[0] = xB2 * K_FROM_HAVOK;
                 secondVec[1] = yB2 * K_FROM_HAVOK;
                 secondVec[2] = zB2 * K_FROM_HAVOK;
                 secondVec[3] = 0.0f;
-                shapeData->unk4C = shapeData->unk20;
+                shapeData->vertexBw = shapeData->radius;
             }
         }
     }
@@ -724,7 +724,7 @@ char* bhkRefObject::sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */
     r.s2 = 0;
     r.c2 = 0x80000000u;
     Struct_141069be0_srcRef* srcRef = (Struct_141069be0_srcRef*)*(char**)&source->referencedObject;  // src: GUESS (low)
-    if (srcRef && srcRef->unk18 == 9) {
+    if (srcRef && srcRef->shapeType == 9) {
         Opaque_141069be0_srcRecs* srcRecs = (Opaque_141069be0_srcRecs*)((bhkSerializable*)source)->CreateCinfo((bool*)skelOut);  // src: GUESS (low)
         sub_1410693a0(&r, srcRecs);
         ((void (*)(char*, long long))(*(const bhkSerializable_vtbl**)source)->KillCinfo)((char*)source, 1);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -808,21 +808,21 @@ void bhkRefObject::CopyCachedCinfo(char* dst /* src: GUESS (high) */) {
     SKD_FN(141092320);
     Struct_141092320_record* record = (Struct_141092320_record*)this->referencedObject;  // src: GUESS (medium)
     if (record) {
-        hkConstraintCinfo_SetData(dst, (char*)record->unk18);
-        ((Struct_141092320_dst*)dst)->unk18 = record->unk28;
-        ((Struct_141092320_dst*)dst)->unk20 = record->unk30;
-        ((Struct_141092320_dst*)dst)->unk10 = record->unk38;
+        hkConstraintCinfo_SetData(dst, (char*)record->constraintData);
+        ((Struct_141092320_dst*)dst)->entityA = record->entityA;
+        ((Struct_141092320_dst*)dst)->entityB = record->entityB;
+        ((Struct_141092320_dst*)dst)->priority = record->priority;
     } else {
         {
             TagScope_141092320 t(0x32);
-            if (((Struct_141092320_dst*)dst)->unk08) {
-                ((Struct_141092320_unk08*)(((Struct_141092320_dst*)dst)->unk08))->unk10 = 0;
-                hkReferencedObject_RemoveReference(((Struct_141092320_dst*)dst)->unk08);
+            if (((Struct_141092320_dst*)dst)->constraintData) {
+                ((Struct_141092320_unk08*)(((Struct_141092320_dst*)dst)->constraintData))->userData = 0;
+                hkReferencedObject_RemoveReference(((Struct_141092320_dst*)dst)->constraintData);
             }
-            ((Struct_141092320_dst*)dst)->unk08 = nullptr;
+            ((Struct_141092320_dst*)dst)->constraintData = nullptr;
         }
-        ((Struct_141092320_dst*)dst)->unk18 = 0;
-        ((Struct_141092320_dst*)dst)->unk20 = 0;
+        ((Struct_141092320_dst*)dst)->entityA = 0;
+        ((Struct_141092320_dst*)dst)->entityB = 0;
     }
 }
 

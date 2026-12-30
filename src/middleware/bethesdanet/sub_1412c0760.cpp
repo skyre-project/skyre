@@ -9,9 +9,9 @@ namespace {
 // Struct_1412c0760_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c0760_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long providers;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int providerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412c0760_a1) == 0x20, "Struct_1412c0760_a1 layout");
@@ -21,11 +21,11 @@ namespace {
 // Struct_1412c0760_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c0760_v11 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned int unk68;                 // 68
+    unsigned long long lastRequestId;           // 58  src: GUESS (medium)
+    unsigned long long requestIds;           // 60  src: GUESS (medium)
+    unsigned int requestCapacity;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char requestCount[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c0760_v11) == 0x78, "Struct_1412c0760_v11 layout");
 }
@@ -35,10 +35,10 @@ namespace {
 struct Struct_1412c0760_v15 {
     unsigned char _pad_0[0x58];
     unsigned long long removeRequestId;           // 58  src: GUESS (low)
-    unsigned long long unk60;           // 60
-    unsigned int unk68;                 // 68
+    unsigned long long requestIds;           // 60  src: GUESS (medium)
+    unsigned int requestCapacity;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char requestCount[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c0760_v15) == 0x78, "Struct_1412c0760_v15 layout");
 }
@@ -101,9 +101,9 @@ extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medi
     BSPlatform_BNet_ContentQuery_Make(object, (long long)&funcCopy, 1, 0, str_Subscribed);
 
     unsigned index = 0;
-    if (self->unk18) {
+    if (self->providerCount) {
         do {
-            void* provider = ((void***)(self->unk08))[index];
+            void* provider = ((void***)(self->providers))[index];
 
             uint64_t controlBlock = object[1];
             if (controlBlock) {
@@ -122,13 +122,13 @@ extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medi
 
             unsigned slotIndex;
             {
-                AllocFunctor f1((void*)&query->unk60);
-                slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&query->unk70, &f1, query->unk68, 8u);
+                AllocFunctor f1((void*)&query->requestIds);
+                slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&query->requestCount, &f1, query->requestCapacity, 8u);
             }
             if (slotIndex != 0xFFFFFFFFu) {
-                ((uint64_t*)(query->unk60))[slotIndex] = unk58;
+                ((uint64_t*)(query->requestIds))[slotIndex] = unk58;
             }
-            query->unk58 = unk58;
+            query->lastRequestId = unk58;
 
             uint64_t secondBlock = object[1];
             if (secondBlock) {
@@ -147,16 +147,16 @@ extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medi
 
             unsigned removeSlotIndex;
             {
-                AllocFunctor f2((void*)&reloadedQuery->unk60);
-                removeSlotIndex = BSTArrayBase_AddUninitialized((unsigned*)&reloadedQuery->unk70, &f2, reloadedQuery->unk68, 8u);
+                AllocFunctor f2((void*)&reloadedQuery->requestIds);
+                removeSlotIndex = BSTArrayBase_AddUninitialized((unsigned*)&reloadedQuery->requestCount, &f2, reloadedQuery->requestCapacity, 8u);
             }
             if (removeSlotIndex != 0xFFFFFFFFu) {
-                ((uint64_t*)(reloadedQuery->unk60))[removeSlotIndex] = removeRequestId;
+                ((uint64_t*)(reloadedQuery->requestIds))[removeSlotIndex] = removeRequestId;
             }
             reloadedQuery->removeRequestId = removeRequestId;
 
             ++index;
-        } while (index < self->unk18);
+        } while (index < self->providerCount);
     }
 
     return object;

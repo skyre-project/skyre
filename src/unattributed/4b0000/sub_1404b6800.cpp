@@ -11,9 +11,9 @@
 namespace {
 // Struct_1404b6800_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b6800_ent {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long key;                    // 00  src: GUESS (medium)
+    long long mappedRef;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b6800_ent) == 0x18, "Struct_1404b6800_ent layout");
 }
@@ -38,37 +38,37 @@ extern "C" bool sub_1404b6800(clib::BSTScatterTable* table /* src: GUESS (medium
     bool found = false;  // src: GUESS (high) -- return value
     if (base) {
         Struct_1404b6800_ent* ent = &((Struct_1404b6800_ent*)base)[(hash & (table->capacity - 1))];  // src: GUESS (medium) -- current chain entry
-        if (ent->unk10) {
+        if (ent->next) {
             Struct_1404b6800_ent* prev = 0;  // src: GUESS (medium) -- predecessor in chain
-            while (ent->unk00 != *key) {
+            while (ent->key != *key) {
                 prev = ent;
-                ent = (Struct_1404b6800_ent*)ent->unk10;
+                ent = (Struct_1404b6800_ent*)ent->next;
                 if ((long long*)ent == (long long*)table->sentinel) return found;  // reached sentinel: miss
             }
             found = true;
-            Struct_1404b6800_ent* nxt = (Struct_1404b6800_ent*)ent->unk10;  // src: GUESS (medium) -- next chain link
+            Struct_1404b6800_ent* nxt = (Struct_1404b6800_ent*)ent->next;  // src: GUESS (medium) -- next chain link
             long long* sent = (long long*)table->sentinel;  // src: GUESS (medium) -- sentinel entry
             if ((long long*)nxt == sent) {
-                if (prev) prev->unk10 = (long long)sent;
-                ent->unk10 = 0;
-                RelGuard g((char*)ent->unk08);
+                if (prev) prev->next = (long long)sent;
+                ent->next = 0;
+                RelGuard g((char*)ent->mappedRef);
             } else {
-                ent->unk10 = 0;
+                ent->next = 0;
                 {
-                    RelGuard g((char*)ent->unk08);
+                    RelGuard g((char*)ent->mappedRef);
                 }
                 if (nxt) {
-                    ent->unk00 = nxt->unk00;
-                    ent->unk08 = nxt->unk08;
-                    ent->unk10 = nxt->unk10;
+                    ent->key = nxt->key;
+                    ent->mappedRef = nxt->mappedRef;
+                    ent->next = nxt->next;
                 } else {
-                    ent->unk00 = 0;
-                    ent->unk08 = 0;
-                    ent->unk10 = 0;
+                    ent->key = 0;
+                    ent->mappedRef = 0;
+                    ent->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                nxt->unk10 = 0;
+                nxt->next = 0;
             }
             ++*(int*)&table->free;
         }

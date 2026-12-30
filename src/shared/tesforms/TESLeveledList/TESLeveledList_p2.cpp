@@ -33,18 +33,18 @@ struct Struct_TESLeveledList_entries_unk00_el {
 namespace {
 // Struct_1401e90f0_itemTable_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401e90f0_itemTable_el {
-    void* unk00;                        // 00
-    short unk08;                        // 08
+    void* form;                        // 00  src: GUESS (medium)
+    short count;                        // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    long long unk10;  // 10
+    long long itemExtra;  // 10  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1401e90f0_buf_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401e90f0_buf_el {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* form;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x1C];         // 0C
 };
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_1401e90f0_local_78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e90f0_local_78 {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x15];
-    unsigned char unk30[0x8];  // 30
+    unsigned char leveledList[0x8];  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e90f0_local_78) == 0x38, "Struct_1401e90f0_local_78 layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_1401e90f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e90f0_e {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401e90f0_e) == 0x10, "Struct_1401e90f0_e layout");
@@ -331,7 +331,7 @@ namespace {
 // Struct_1401e9ff0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9ff0_mem {
     unsigned long long keepCount;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e9ff0_mem) == 0x10, "Struct_1401e9ff0_mem layout");
 }
@@ -339,30 +339,30 @@ namespace {
 // Struct_1401e9ff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e9ff0_self {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;                // 12
-    unsigned char unk13;                // 13
+    unsigned char numEntries;                // 12  src: GUESS (low) (field of TESLeveledList)
+    unsigned char scriptAddedCount;                // 13  src: GUESS (low) (field of TESLeveledList)
 };
 static_assert(sizeof(Struct_1401e9ff0_self) == 0x14, "Struct_1401e9ff0_self layout");
 }
 namespace {
 // Struct_1401e9ff0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9ff0_d {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned long long form;           // 00  src: GUESS (medium)
+    unsigned short count;               // 08  src: GUESS (medium)
+    unsigned short level;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long itemExtra;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e9ff0_d) == 0x18, "Struct_1401e9ff0_d layout");
 }
 namespace {
 // Struct_1401e9ff0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9ff0_ent {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned long long form;           // 00  src: GUESS (medium)
+    unsigned short count;               // 08  src: GUESS (medium)
+    unsigned short level;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long itemExtra;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e9ff0_ent) == 0x18, "Struct_1401e9ff0_ent layout");
 }
@@ -644,9 +644,9 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
             long long* pickedForm = pickedItem;
             short pickedCount = local_res10;
             if (pickedItem != 0 && (count = savedCount, local_res10 != 0)) {
-                result = ((Struct_1401e90f0_local_78*)pickedItem)->unk1A;
+                result = ((Struct_1401e90f0_local_78*)pickedItem)->formType;
                 if ((result == ',' || result == '5' || result == 'R') && pickedItem + 6 != 0) {
-                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedItem)->unk30[0])->CalculateCurrentFormList(level, local_res10, (long long)&anchor, mode, flag);  // src: GUESS (low)
+                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedItem)->leveledList[0])->CalculateCurrentFormList(level, local_res10, (long long)&anchor, mode, flag);  // src: GUESS (low)
                     count = savedCount;
                 } else {
                     result = ((VF)(*(const TESForm_vtbl**)pickedItem)->IsBoundObject)(pickedItem);  // class: RECORDED (receiver seen in the original game)
@@ -666,13 +666,13 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
                 (entryIndex = 0, count = savedCount, (char)this->numEntries != '\0')) {
                 do {
                     unsigned long long idx = entryIndex;
-                    long long* pickedForm = *(long long**)&((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk00;
-                    short pickedCount = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk08;
-                    long long entryAux = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk10;
+                    long long* pickedForm = *(long long**)&((Struct_1401e90f0_itemTable_el*)itemTable)[idx].form;
+                    short pickedCount = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].count;
+                    long long entryAux = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].itemExtra;
                     if (pickedForm != 0 && pickedCount != 0) {
-                        unsigned char formTypeOffset = ((Struct_1401e90f0_local_78*)pickedForm)->unk1A - 0x2c;
+                        unsigned char formTypeOffset = ((Struct_1401e90f0_local_78*)pickedForm)->formType - 0x2c;
                         if (formTypeOffset < 0x27 && (0x4000000201ULL >> (formTypeOffset & 0x3f) & 1) != 0 && pickedForm + 6 != 0) {
-                            ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedForm)->unk30[0])->CalculateCurrentFormList(level, pickedCount, (long long)&anchor, mode, flag);  // src: GUESS (low)
+                            ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedForm)->leveledList[0])->CalculateCurrentFormList(level, pickedCount, (long long)&anchor, mode, flag);  // src: GUESS (low)
                         } else {
                             result = ((VF)(*(const TESForm_vtbl**)pickedForm)->IsBoundObject)(pickedForm);  // class: RECORDED (receiver seen in the original game)
                             if (result != '\0')
@@ -689,7 +689,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
             unsigned ni;
             do {
                 Struct_1401e90f0_e* e = (Struct_1401e90f0_e*)&((Struct_1401e90f0_buf_el*)anchor.buf)[i];
-                e->unk08 = (int)e->unk08 * (unsigned)count;
+                e->count = (int)e->count * (unsigned)count;
                 ni = (int)i + 1;
                 i = ni;
             } while (ni < sizeBlock[0]);
@@ -703,9 +703,9 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
             long long* pickedForm = pickedAux;
             unsigned short uv = rolledCount;
             if (pickedAux != 0 && rolledCount != 0) {
-                result = ((Struct_1401e90f0_local_78*)pickedAux)->unk1A;
+                result = ((Struct_1401e90f0_local_78*)pickedAux)->formType;
                 if ((result == ',' || result == '5' || result == 'R') && pickedAux + 6 != 0) {
-                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedAux)->unk30[0])->CalculateCurrentFormList(level, rolledCount, (long long)&anchor, mode, flag);  // src: GUESS (low)
+                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedAux)->leveledList[0])->CalculateCurrentFormList(level, rolledCount, (long long)&anchor, mode, flag);  // src: GUESS (low)
                 } else {
                     result = ((VF)(*(const TESForm_vtbl**)pickedAux)->IsBoundObject)(pickedAux);  // class: RECORDED (receiver seen in the original game)
                     if (result != '\0')
@@ -720,8 +720,8 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
     if (sizeBlock[0] != 0) {
         unsigned ni;
         do {
-            TESLeveledList_AddCalcedObject((void*)savedOut, *(long long**)&((Struct_1401e90f0_buf_el*)anchor.buf)[i].unk00,
-                                           *(unsigned*)&((Struct_1401e90f0_buf_el*)anchor.buf)[i].unk08, anchor.buf + 0x10 + i * 0x28);
+            TESLeveledList_AddCalcedObject((void*)savedOut, *(long long**)&((Struct_1401e90f0_buf_el*)anchor.buf)[i].form,
+                                           *(unsigned*)&((Struct_1401e90f0_buf_el*)anchor.buf)[i].count, anchor.buf + 0x10 + i * 0x28);
             ni = (int)i + 1;
             i = ni;
         } while (ni < sizeBlock[0]);
@@ -990,7 +990,7 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
             Struct_1401e9ff0_mem* mem = (Struct_1401e9ff0_mem*)mm_alloc(allocSize);  // src: GUESS (medium)
             if (mem) {
                 mem->keepCount = keepCount;
-                newArr = (char*)&mem->unk08;
+                newArr = (char*)&mem->entries;
                 EHVectorConstructorIterator(newArr, 0x18, keepCount, (void (*)(void*))LEVELED_OBJECT_ctor, (void (*)(void*))LEVELED_OBJECT_dtor);
             } else {
                 newArr = 0;
@@ -1008,11 +1008,11 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
                     // keep entry: copy 0x18 bytes into the new array
                     Struct_1401e9ff0_d* d = (Struct_1401e9ff0_d*)out;  // src: GUESS (medium)
                     out += 0x18;
-                    d->unk00 = ent->unk00;
-                    d->unk08 = ent->unk08;
-                    d->unk0A = ent->unk0A;
-                    d->unk10 = ent->unk10;
-                    ent->unk10 = 0;
+                    d->form = ent->form;
+                    d->count = ent->count;
+                    d->level = ent->level;
+                    d->itemExtra = ent->itemExtra;
+                    ent->itemExtra = 0;
                 }
             }
         }
@@ -1024,10 +1024,10 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
             ((void (*)(void* p, unsigned long long size))operator_delete_array_sized)(base, 0x18ull * *(unsigned long long*)base + 8);
         }
         *(char**)&self->heaps = newArr;
-        ((Struct_1401e9ff0_self*)self)->unk12 = keepCount;
+        ((Struct_1401e9ff0_self*)self)->numEntries = keepCount;
     }
     // clear skip list and release it
-    ((Struct_1401e9ff0_self*)self)->unk13 = 0;
+    ((Struct_1401e9ff0_self*)self)->scriptAddedCount = 0;
     mm_free(self->heapsByContext[0]);
     *(unsigned long long*)&self->heapsByContext = 0;
 }

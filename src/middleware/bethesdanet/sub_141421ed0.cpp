@@ -9,12 +9,12 @@ namespace {
 struct Struct_141421ed0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x2038];        // 60  src: SHAPE (embedded object: address only)
+    void* weakControl;                        // 48  src: GUESS (medium)
+    void* callback;                        // 50  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char receiveBuffer[0x2038];        // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk2098[0x8];         // 2098  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141421ed0_p) == 0x20A0, "Struct_141421ed0_p layout");
@@ -25,7 +25,7 @@ namespace {
 struct Struct_141421ed0_v {
     long unk00;  // 00
     unsigned char _pad_4[0x8];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141421ed0_v) == 0x10, "Struct_141421ed0_v layout");
 }
@@ -42,19 +42,19 @@ extern "C" void bnet_Buffer_dtor_21e30(char* self);  // 141421e30
 extern "C" void* sub_141421ed0(Struct_141421ed0_p* p) {
     try {
         *(void**)p = DAT_141b133f8;
-        p->unk18 = DAT_141b13430;
-        bnet_Subscription_Detach((char*)&p->unk18);
+        p->observable = DAT_141b13430;
+        bnet_Subscription_Detach((char*)&p->observable);
         std_shared_ptr_dtor_84e80((void**)&p->unk2098);
-        bnet_Buffer_dtor_21e30((char*)&p->unk60);
-        void (*f)(void*) = *(void (**)(void*))(&p->unk58);
+        bnet_Buffer_dtor_21e30((char*)&p->receiveBuffer);
+        void (*f)(void*) = *(void (**)(void*))(&p->callbackDeleter);
         if (f)
-            f(p->unk50);
-        p->unk50 = nullptr;
-        volatile Struct_141421ed0_v* v = (Struct_141421ed0_v*)*(volatile long**)&p->unk48;
-        if (v && _InterlockedExchangeAdd((volatile long*)&v->unk0C, -1) == 1)
+            f(p->callback);
+        p->callback = nullptr;
+        volatile Struct_141421ed0_v* v = (Struct_141421ed0_v*)*(volatile long**)&p->weakControl;
+        if (v && _InterlockedExchangeAdd((volatile long*)&v->weakCount, -1) == 1)
             (*(void (**)(volatile long*))(*(char**)v + 8))(&v->unk00);
-        p->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&p->unk18);
+        p->observable = bnet_impl_Observable_AsyncOperation_vftable;
+        bnet_Subscription_Detach((char*)&p->observable);
         *(void**)p = bnet_Job_vftable;
         return bnet_Job_vftable;
     } catch (...) {

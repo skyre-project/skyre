@@ -29,7 +29,7 @@ namespace {
 // Struct_140d26aa0_v26: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d26aa0_v26 {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d26aa0_v26) == 0x10, "Struct_140d26aa0_v26 layout");
 }
@@ -37,11 +37,11 @@ static_assert(sizeof(Struct_140d26aa0_v26) == 0x10, "Struct_140d26aa0_v26 layout
 namespace {
 // Struct_140d26aa0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d26aa0_v11 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long stackTop;                    // 00  src: GUESS (medium)
+    long long pageStart;                    // 08  src: GUESS (medium)
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
-    int unk28;                          // 28
+    long long pages;                    // 20  src: GUESS (medium)
+    int pageCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140d26aa0_v11) == 0x30, "Struct_140d26aa0_v11 layout");
@@ -50,9 +50,9 @@ static_assert(sizeof(Struct_140d26aa0_v11) == 0x30, "Struct_140d26aa0_v11 layout
 namespace {
 // Struct_140d26aa0_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d26aa0_v19 {
-    char unk00;  // 00
+    char valueType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d26aa0_v19) == 0x10, "Struct_140d26aa0_v19 layout");
@@ -61,9 +61,9 @@ static_assert(sizeof(Struct_140d26aa0_v19) == 0x10, "Struct_140d26aa0_v19 layout
 namespace {
 // Struct_140d26aa0_v24: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d26aa0_v24 {
-    char unk00;  // 00
+    char valueType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    char unk08;  // 08
+    char boolValue;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140d26aa0_v24) == 0x10, "Struct_140d26aa0_v24 layout");
@@ -119,7 +119,7 @@ extern "C" long long sub_140d26aa0(long long callee /* src: GUESS (low) */, unsi
         long long unk18 = (long long)environment->Stack_pPageStart;
         char formatChar = *formatStr;
         char* cursor = formatStr + 1;
-        int oldStackTop = ((stack->unk00 - unk18) >> 5) + 0x20 * stackPages - 0x20;
+        int oldStackTop = ((stack->stackTop - unk18) >> 5) + 0x20 * stackPages - 0x20;
         int saved = oldStackTop;
         if (formatChar) {
             unsigned long long separatorMask = 0x100100000200ull;
@@ -137,8 +137,8 @@ extern "C" long long sub_140d26aa0(long long callee /* src: GUESS (low) */, unsi
                         ++srcCursor;
                         Struct_140d26aa0_v19* stringSlot = (Struct_140d26aa0_v19*)Push((long long)stack);
                         int unk08 = *(int*)srcCursor;
-                        stringSlot->unk00 = 4;
-                        stringSlot->unk08 = unk08;
+                        stringSlot->valueType = 4;
+                        stringSlot->intValue = unk08;
                         break;
                     }
                     case 'u': {
@@ -157,15 +157,15 @@ extern "C" long long sub_140d26aa0(long long callee /* src: GUESS (low) */, unsi
                     case 'b': {
                         bool unk08 = *(int*)++srcCursor != 0;
                         Struct_140d26aa0_v24* boolSlot = (Struct_140d26aa0_v24*)Push((long long)stack);
-                        boolSlot->unk00 = 2;
-                        boolSlot->unk08 = unk08;
+                        boolSlot->valueType = 2;
+                        boolSlot->boolValue = unk08;
                         break;
                     }
                     case 'f': {
                         double unk08 = *(double*)&srcCursor[1];
                         ++srcCursor;
                         Struct_140d26aa0_v26* numberSlot = (Struct_140d26aa0_v26*)Push((long long)stack);
-                        numberSlot->unk08 = unk08;
+                        numberSlot->numberValue = unk08;
                         *(char*)numberSlot = 3;
                         break;
                     }
@@ -194,7 +194,7 @@ extern "C" long long sub_140d26aa0(long long callee /* src: GUESS (low) */, unsi
                             double unk08 = *(double*)&srcCursor[1];
                             ++srcCursor;
                             Struct_140d26aa0_v26* numberSlot = (Struct_140d26aa0_v26*)Push((long long)stack);
-                            numberSlot->unk08 = unk08;
+                            numberSlot->numberValue = unk08;
                             *(char*)numberSlot = 3;
                         }
                         break;
@@ -229,15 +229,15 @@ extern "C" long long sub_140d26aa0(long long callee /* src: GUESS (low) */, unsi
             }
         }
         int index = 0;
-        argCount = 0x20 * stackPages + (int)((stack->unk00 - unk18) >> 5) - oldStackTop - 0x20;
+        argCount = 0x20 * stackPages + (int)((stack->stackTop - unk18) >> 5) - oldStackTop - 0x20;
         if (argCount >> 1 > 0) {
             int firstArgument = oldStackTop + 1;
             do {
                 unsigned mirroredIndex = argCount + oldStackTop - index;
                 long long srcSlot = 0;
-                unsigned stackTopIndex = ((long long)(stack->unk00 - stack->unk08) >> 5) + 0x20 * stack->unk28 - 0x20;
+                unsigned stackTopIndex = ((long long)(stack->stackTop - stack->pageStart) >> 5) + 0x20 * stack->pageCount - 0x20;
                 if (mirroredIndex <= stackTopIndex)
-                    srcSlot = ((long long*)stack->unk20)[((unsigned long long)mirroredIndex >> 5)] + 0x20LL * (mirroredIndex & 0x1F);
+                    srcSlot = ((long long*)stack->pages)[((unsigned long long)mirroredIndex >> 5)] + 0x20LL * (mirroredIndex & 0x1F);
                 long long dstSlot = 0;
                 if (firstArgument + index <= stackTopIndex)
                     dstSlot = ((long long*)environment->Stack_Pages_Data)[((unsigned long long)(unsigned)(firstArgument + index) >> 5)] +

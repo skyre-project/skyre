@@ -34,7 +34,7 @@ namespace {
 // Struct_140882ab0_Obj30_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140882ab0_Obj30_tls {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_Obj30_tls) == 0x160, "Struct_140882ab0_Obj30_tls layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140882ab0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140882ab0_unk6A0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContext[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_unk6A0) == 0x130, "Struct_140882ab0_unk6A0 layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140882ab0_actorCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_actorCtx {
     unsigned char _pad_0[0x10];
-    Struct_140882ab0_unk10* unk10;  // 10
+    Struct_140882ab0_unk10* inventory;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_actorCtx) == 0x18, "Struct_140882ab0_actorCtx layout");
 }
@@ -76,7 +76,7 @@ struct Struct_140882ab0_target;
 namespace {
 // Struct_140882ab0_pTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_pTarget {
-    Struct_140882ab0_target* unk00;  // 00
+    Struct_140882ab0_target* aimController;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_pTarget) == 0x8, "Struct_140882ab0_pTarget layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140882ab0_pathState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_pathState {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int flags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_pathState) == 0x108, "Struct_140882ab0_pathState layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_140882ab0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_target {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int ownerID;  // 3C  src: GUESS (low) (field of CombatAimController)
 };
 static_assert(sizeof(Struct_140882ab0_target) == 0x40, "Struct_140882ab0_target layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140882ab0_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_tlsObj {
     unsigned char _pad_0[0x158];
-    Struct_140882ab0_unk158* unk158;  // 158
+    Struct_140882ab0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_tlsObj) == 0x160, "Struct_140882ab0_tlsObj layout");
 }
@@ -108,15 +108,15 @@ namespace {
 // Struct_140882ab0_ctxA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140882ab0_ctxA {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* inventory;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (medium)
+    void* cachedTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_ctxA) == 0xE0, "Struct_140882ab0_ctxA layout");
 }
@@ -245,7 +245,7 @@ struct Obj30 : MMAllocBase {
     uint64_t f28;
 
     __forceinline Obj30(Struct_140882ab0_Obj30_tls* tls) {
-        uint32_t c = ((Struct_Obj30_unk20*)(((Struct_140882ab0_Obj30_unk158*)tls->unk158)->unk20))->unk2C;
+        uint32_t c = ((Struct_Obj30_unk20*)(((Struct_140882ab0_Obj30_unk158*)tls->behaviorController)->unk20))->unk2C;
         vtbl = vtbl_1417fffb8;
         refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
@@ -271,14 +271,14 @@ void CombatBehaviorAdvance::Enter() {
     RefObj** slots /* src: GUESS (medium) */ = (RefObj**)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_140882ab0_tlsObj* tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->unk6A0;
-    Struct_140882ab0_ctxA* ctxA = (Struct_140882ab0_ctxA*)(tlsObj->unk158)->unk20;  // src: GUESS (low) actor context
+    Struct_140882ab0_ctxA* ctxA = (Struct_140882ab0_ctxA*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) actor context
 
     HandlePair firstPair;
-    if (ctxA->unkC8) {
-        firstPair.p = (char*)ctxA->unkD0;
+    if (ctxA->cacheCount) {
+        firstPair.p = (char*)ctxA->cachedAttacker;
         firstPair.h = 0;
     } else {
-        firstPair.h = ctxA->unk28;
+        firstPair.h = ctxA->attackerHandle;
         firstPair.p = nullptr;
     }
 
@@ -290,13 +290,13 @@ void CombatBehaviorAdvance::Enter() {
     }
     firstGuard.ptr = firstPair.p;
 
-    Struct_140882ab0_ctxA* ctxB = (Struct_140882ab0_ctxA*)(tlsObj->unk158)->unk20;  // src: GUESS (low) second actor context
+    Struct_140882ab0_ctxA* ctxB = (Struct_140882ab0_ctxA*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) second actor context
     HandlePair secondPair;
-    if (ctxB->unkC8) {
-        secondPair.p = (char*)ctxB->unkD8;
+    if (ctxB->cacheCount) {
+        secondPair.p = (char*)ctxB->cachedTarget;
         secondPair.h = 0;
     } else {
-        secondPair.h = ctxB->unk2C;
+        secondPair.h = ctxB->targetHandle;
         secondPair.p = nullptr;
     }
 
@@ -308,8 +308,8 @@ void CombatBehaviorAdvance::Enter() {
     }
     secondGuard.ptr = secondPair.p;
 
-    Struct_140882ab0_actorCtx* actorCtx = (Struct_140882ab0_actorCtx*)(tlsObj->unk158)->unk20;  // src: GUESS (low) owner context
-    float baseValue = actorCtx->unk10->unk1A0;  // src: GUESS (low) base float
+    Struct_140882ab0_actorCtx* actorCtx = (Struct_140882ab0_actorCtx*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) owner context
+    float baseValue = actorCtx->inventory->unk1A0;  // src: GUESS (low) base float
     float minDist = 0.0f;  // src: GUESS (low) output of sub_1408f1c90
     float maxDist = 0.0f;  // src: GUESS (low) output of sub_1408f1c90
     CombatAIFormulas_CalcAdvanceRanges(firstGuard.ptr, secondGuard.ptr, &minDist, &maxDist);
@@ -334,7 +334,7 @@ void CombatBehaviorAdvance::Enter() {
     }
 
     Struct_140882ab0_pathState* pathState = (Struct_140882ab0_pathState*)((CombatPath*)slots[0])->GetRequest();  // src: GUESS (low) path state
-    pathState->unk104 |= 4u;
+    pathState->flags |= 4u;
 
     Obj30* pathData = new Obj30((Struct_140882ab0_Obj30_tls*)tlsBase->unk6A0);  // src: GUESS (low) path data
     if (pathData) {
@@ -360,10 +360,10 @@ void CombatBehaviorAdvance::Enter() {
         uint32_t off;
         uint32_t pad;
     };
-    Pair128 pairRef = *(Pair128*)((Struct_140882ab0_unk6A0*)tlsBase->unk6A0)->unk128;  // src: GUESS (low) target slot pair
+    Pair128 pairRef = *(Pair128*)((Struct_140882ab0_unk6A0*)tlsBase->unk6A0)->currentContext;  // src: GUESS (low) target slot pair
     Struct_140882ab0_pTarget* pTarget = (Struct_140882ab0_pTarget*)(pairRef.p ? (char**)(*pairRef.p + pairRef.off) : nullptr);
-    Struct_140882ab0_target* target = pTarget->unk00;
-    target->unk3C |= 2u;
+    Struct_140882ab0_target* target = pTarget->aimController;
+    target->ownerID |= 2u;
     CombatAimController_ClearAim((char*)target);
 
     RefObj* watchObj = (RefObj*)new Obj50(((char*)actorCtx), 2, fCombatCloseRangeTrackTargetDistance, 0);  // src: GUESS (low) watcher object

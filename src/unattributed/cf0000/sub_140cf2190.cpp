@@ -6,7 +6,7 @@
 namespace {
 // Struct_140cf2190_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf2190_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140cf2190_data_el) == 0x18, "Struct_140cf2190_data_el layout");
@@ -43,7 +43,7 @@ extern "C" char sub_140cf2190(clib::BSTArray<void>* array /* src: GUESS (medium)
         } else {
             while (found == 0xFFFFFFFFu) {
                 unsigned mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-                cmp = (*cmpFn)(record, ((Struct_140cf2190_data_el*)array->data)[(size_t)mid].unk00);
+                cmp = (*cmpFn)(record, ((Struct_140cf2190_data_el*)array->data)[(size_t)mid].name);
                 if (cmp > 0) {
                     lo = (int)mid + 1;
                 } else if (cmp < 0) {

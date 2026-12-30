@@ -9,7 +9,7 @@ namespace {
 // Struct_140d41b80_aliasTable_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d41b80_aliasTable_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];  // 10
+    unsigned char firstEntry[0x28];  // 10  src: GUESS (low)
 };
 }
 
@@ -26,8 +26,8 @@ namespace {
 // Struct_140d41b80_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d41b80_v12 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41b80_v12) == 0x18, "Struct_140d41b80_v12 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d41b80_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d41b80_v18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41b80_v18) == 0x18, "Struct_140d41b80_v18 layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_140d41b80_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d41b80_v19 {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    long long aliasName;                    // 18  src: GUESS (medium)
+    unsigned char aliasInfo[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41b80_v19) == 0x28, "Struct_140d41b80_v19 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140d41b80_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d41b80_v20 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41b80_v20) == 0x14, "Struct_140d41b80_v20 layout");
 }
@@ -64,8 +64,8 @@ namespace {
 // Struct_140d41b80_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d41b80_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int refCount;                 // 10  src: GUESS (medium)
+    unsigned int hashFlags;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41b80_obj) == 0x18, "Struct_140d41b80_obj layout");
 }
@@ -82,7 +82,7 @@ static_assert(sizeof(Struct_140d41b80_v17_unk08) == 0x18, "Struct_140d41b80_v17_
 namespace {
 // Struct_140d41b80_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d41b80_v17 {
-    long long unk00;                    // 00
+    long long nextInChain;                    // 00  src: GUESS (medium)
     Struct_140d41b80_v17_unk08* entryNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d41b80_v17) == 0x10, "Struct_140d41b80_v17 layout");
@@ -133,32 +133,32 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
     key[0] = alias;
     key[1] = invokeAliasInfo;
     aliasTable = (Struct_140d41b80_v12*)*invokeAliases;
-    unk14 = obj->unk14;
+    unk14 = obj->hashFlags;
     if (!aliasTable) goto L20;
-    unk08 = aliasTable->unk08;
+    unk08 = aliasTable->sizeMask;
     slotIndex = unk14 & unk08;
     unk00 = slotIndex;
-    entry = (Struct_140d41b80_v17*)&((Struct_140d41b80_aliasTable_el*)aliasTable)[slotIndex].unk10[0];
-    if (entry->unk00 == -2 || (entry->entryNode->unk14 & unk08) != slotIndex) goto L20;
+    entry = (Struct_140d41b80_v17*)&((Struct_140d41b80_aliasTable_el*)aliasTable)[slotIndex].firstEntry[0];
+    if (entry->nextInChain == -2 || (entry->entryNode->unk14 & unk08) != slotIndex) goto L20;
     for (;;) {
         entryNode = (Struct_140d41b80_v18*)entry->entryNode;
-        if ((entryNode->unk14 & unk08) == slotIndex && (long long)entryNode == (long long)obj) break;
-        unk00 = entry->unk00;
+        if ((entryNode->hashFlags & unk08) == slotIndex && (long long)entryNode == (long long)obj) break;
+        unk00 = entry->nextInChain;
         if (unk00 == -1) goto L20;
-        entry = (Struct_140d41b80_v17*)&((Struct_140d41b80_aliasTable_el*)aliasTable)[unk00].unk10[0];
+        entry = (Struct_140d41b80_v17*)&((Struct_140d41b80_aliasTable_el*)aliasTable)[unk00].firstEntry[0];
     }
     if (unk00 >= 0) {
-        ++obj->unk10;
+        ++obj->refCount;
         // retail: imul rbx,rdx,0x38 / add rbx,r10 -- the entry is in the TABLE (v12 = *v10), not in the 8-byte
         // holder v10 (was: v10 + 0x38*idx -> re-registering a name wrote past the holder and kept the old callback)
         foundEntry = (Struct_140d41b80_v19*)((Struct_140d41b80_v12_el*)aliasTable)[unk00].unk00;
-        unk18 = (Struct_140d41b80_v20*)foundEntry->unk18;
-        if ((unk18->unk10)-- == 1) GASStringNode_ReleaseNode((Obj*)unk18);
-        foundEntry->unk18 = (long long)obj;
-        GFxMovieRoot_InvokeAliasInfo_assign((long long*)&foundEntry->unk20, invokeAliasInfo);
+        unk18 = (Struct_140d41b80_v20*)foundEntry->aliasName;
+        if ((unk18->refCount)-- == 1) GASStringNode_ReleaseNode((Obj*)unk18);
+        foundEntry->aliasName = (long long)obj;
+        GFxMovieRoot_InvokeAliasInfo_assign((long long*)&foundEntry->aliasInfo, invokeAliasInfo);
     } else {
     L20:
-        GHashSetBase_GPtr_GFxVideoProvider_add(invokeAliases, invokeAliases, key, obj->unk14);
+        GHashSetBase_GPtr_GFxVideoProvider_add(invokeAliases, invokeAliases, key, obj->hashFlags);
     }
     return GFxMovieRoot_InvokeAliasInfo_dtor(invokeAliasInfo);
 }

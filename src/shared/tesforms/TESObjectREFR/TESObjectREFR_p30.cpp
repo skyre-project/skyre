@@ -7,9 +7,9 @@
 namespace {
 // Struct_1403befc0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403befc0_cur {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long key;                    // 00  src: GUESS (medium)
+    long long storedValue;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403befc0_cur) == 0x18, "Struct_1403befc0_cur layout");
 }
@@ -46,22 +46,22 @@ void TESObjectREFR::RemoveFromHandleTable() {
         BSCRC32_CRC_8Bytes(&h, key);
         if (g_TESNPC_ptr_4) {
             Struct_1403befc0_cur* e = &((Struct_1403befc0_cur*)g_TESNPC_ptr_4)[(unsigned long long)((g_TESNPC_int_2 - 1u) & h)];  // src: GUESS (medium) bucket head
-            if (e->unk10 != 0) {
+            if (e->next != 0) {
                 Struct_1403befc0_cur* prev = 0;  // src: GUESS (medium) previous chain node
                 Struct_1403befc0_cur* cur;  // src: GUESS (medium) current chain node
                 do {
                     cur = e;
-                    if (cur->unk00 == key) {
-                        E* nx = (E*)cur->unk10;  // src: GUESS (medium) next chain node
+                    if (cur->key == key) {
+                        E* nx = (E*)cur->next;  // src: GUESS (medium) next chain node
                         if ((char*)nx == PTR_DAT_14209c9a0) {
-                            if (prev) prev->unk10 = (long long)PTR_DAT_14209c9a0;
-                            cur->unk10 = 0;
+                            if (prev) prev->next = (long long)PTR_DAT_14209c9a0;
+                            cur->next = 0;
                         } else {
-                            cur->unk10 = 0;
+                            cur->next = 0;
                             if (nx == 0) {
-                                cur->unk00 = 0;
-                                cur->unk08 = 0;
-                                cur->unk10 = 0;
+                                cur->key = 0;
+                                cur->storedValue = 0;
+                                cur->next = 0;
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             } else {
@@ -72,9 +72,9 @@ void TESObjectREFR::RemoveFromHandleTable() {
                         g_TESNPC_ClearUniqueActor_count = g_TESNPC_ClearUniqueActor_count + 1;
                         break;
                     }
-                    e = (Struct_1403befc0_cur*)cur->unk10;
+                    e = (Struct_1403befc0_cur*)cur->next;
                     prev = cur;
-                } while ((char*)cur->unk10 != PTR_DAT_14209c9a0);
+                } while ((char*)cur->next != PTR_DAT_14209c9a0);
             }
         }
     }

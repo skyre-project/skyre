@@ -30,11 +30,11 @@ namespace {
 // Struct_140f69c90_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f69c90_cur_2 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float rotation;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x1C];
     float unk24;  // 24
     unsigned char _pad_28[0x10];
-    float unk38;  // 38
+    float rotationMatrix;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0xC];
     float unk48;  // 48
 };
@@ -57,9 +57,9 @@ namespace {
 // Struct_140f69c90_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140f69c90_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int rotateX;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x8];
-    float unk14;                        // 14
+    float scale;                        // 14  src: GUESS (medium)
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
@@ -420,20 +420,20 @@ NiBlendAccumTransformInterpolator* NiTransformController::CreateBlendInterpolato
                     *(float*)((char*)cur - 0x8) = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
                     *(float*)((char*)cur - 0x4) = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
                     *(float*)(cur) = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
-                    _mm_storeu_ps(&((Struct_140f69c90_cur_2*)cur)->unk04, _mm_loadu_ps((const float*)g_NiQuaternion));
-                    cur->unk14 = kFloat_NegMax_copy4;
+                    _mm_storeu_ps(&((Struct_140f69c90_cur_2*)cur)->rotation, _mm_loadu_ps((const float*)g_NiQuaternion));
+                    cur->scale = kFloat_NegMax_copy4;
                     cur->unk18 = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
                     cur->unk1C = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
                     cur->unk20 = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
                     _mm_storeu_ps(&((Struct_140f69c90_cur_2*)cur)->unk24, _mm_loadu_ps((const float*)g_NiQuaternion));
                     *(unsigned int*)((char*)cur - 0xc) = 0xff7fffff;
                     *(unsigned int*)((char*)cur - 0x8) = 0xff7fffff;
-                    cur->unk08 = 0xff7fffff;
-                    *(unsigned int*)&cur->unk14 = 0xff7fffff;
+                    cur->rotateX = 0xff7fffff;
+                    *(unsigned int*)&cur->scale = 0xff7fffff;
                     *(unsigned int*)&cur->unk18 = 0xff7fffff;
                     cur->unk28 = 0xff7fffff;
                     cur->unk34 = 0xff7fffff;
-                    _mm_storeu_ps(&((Struct_140f69c90_cur_2*)cur)->unk38, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
+                    _mm_storeu_ps(&((Struct_140f69c90_cur_2*)cur)->rotationMatrix, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
                     _mm_storeu_ps(&((Struct_140f69c90_cur_2*)cur)->unk48, _mm_loadu_ps((const float*)g_Sun_Update_float));
                     cur->unk58 = g_Sun_Update_float_2;
                     ++cur;

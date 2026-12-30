@@ -19,7 +19,7 @@
 namespace {
 // Struct_140cd0230_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140cd0230_entry {
-    void* unk00;  // 00
+    void* sound;  // 00  src: GUESS (medium)
 };
 }
 
@@ -36,8 +36,8 @@ namespace {
 // Struct_140cd0230_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd0230_slots {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* movingNode;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd0230_slots) == 0x18, "Struct_140cd0230_slots layout");
 }
@@ -75,7 +75,7 @@ namespace {
 struct Struct_140cd0230_refCount {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd0230_refCount) == 0xC, "Struct_140cd0230_refCount layout");
 }
@@ -375,12 +375,12 @@ __int64 BSAudioManager::ReleaseAllSounds() {
     if (slots) {
         remaining = this->activeSounds.capacity;
         if (remaining) {
-            char* entry = (char*)&slots->unk10;  // src: GUESS (medium) first slot value; key is at entry - 8
+            char* entry = (char*)&slots->next;  // src: GUESS (medium) first slot value; key is at entry - 8
             do {
                 --remaining;
                 if (*(void**)entry) {
                     void** vtbl = *(void***)(*(void**)&tPlatformInstanceS);  // src: GUESS (medium) release vtable of the global
-                    lastResult = ((__int64 (*)(void*, void*))((const BSXAudio2Audio_vtbl*)vtbl)->ReleaseGameSound)(tPlatformInstanceS, ((Struct_140cd0230_entry*)entry)[-1].unk00);  // class: GUESS (confidence: medium) (read, not recorded)
+                    lastResult = ((__int64 (*)(void*, void*))((const BSXAudio2Audio_vtbl*)vtbl)->ReleaseGameSound)(tPlatformInstanceS, ((Struct_140cd0230_entry*)entry)[-1].sound);  // class: GUESS (confidence: medium) (read, not recorded)
                     *(void**)entry = 0;
                 }
                 entry += 0x18;
@@ -398,11 +398,11 @@ __int64 BSAudioManager::ReleaseAllSounds() {
     if (slots) {
         remaining = this->stateMap.capacity;
         if (remaining) {
-            char* entry = (char*)&slots->unk10;  // src: GUESS (medium) first slot value; key is at entry - 8
+            char* entry = (char*)&slots->next;  // src: GUESS (medium) first slot value; key is at entry - 8
             do {
                 --remaining;
                 if (*(void**)entry) {
-                    operator_delete_sized(((Struct_140cd0230_entry*)entry)[-1].unk00, 0x28);
+                    operator_delete_sized(((Struct_140cd0230_entry*)entry)[-1].sound, 0x28);
                     *(void**)entry = 0;
                 }
                 entry += 0x18;
@@ -422,12 +422,12 @@ __int64 BSAudioManager::ReleaseAllSounds() {
         if (remaining) {
             do {
                 --remaining;
-                if (slots->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_d34f0)(slots, &slots->unk08);
-                    slots->unk10 = 0;
-                    volatile Struct_140cd0230_refCount* refCount = (Struct_140cd0230_refCount*)*(volatile long**)&slots->unk08;  // src: GUESS (medium) ref-counted object
+                if (slots->next) {
+                    ((void (*)(void*, void*))EmptyFunction_d34f0)(slots, &slots->movingNode);
+                    slots->next = 0;
+                    volatile Struct_140cd0230_refCount* refCount = (Struct_140cd0230_refCount*)*(volatile long**)&slots->movingNode;  // src: GUESS (medium) ref-counted object
                     if (refCount) {
-                        lastResult = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCount->unk08, -1);
+                        lastResult = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCount->refCount, -1);
                         if ((int)lastResult == 1) {
                             void** vtbl = *(void***)refCount;  // src: GUESS (medium) release vtable of the object
                             ((void (*)(volatile long*))((const NiRefObject_vtbl*)vtbl)->DeleteThis)(&refCount->unk00);  // class: GUESS (confidence: high) (read, not recorded)
@@ -451,9 +451,9 @@ __int64 BSAudioManager::ReleaseAllSounds() {
         if (remaining) {
             do {
                 --remaining;
-                if (slots->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_d3500)(slots, &slots->unk08);
-                    slots->unk10 = 0;
+                if (slots->next) {
+                    ((void (*)(void*, void*))EmptyFunction_d3500)(slots, &slots->movingNode);
+                    slots->next = 0;
                 }
                 ++slots;
             } while (remaining);

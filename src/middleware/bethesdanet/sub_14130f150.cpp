@@ -19,11 +19,11 @@ namespace {
 // Struct_14130f150_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130f150_a1 {
     unsigned char _pad_0[0x148];
-    char* unk148;  // 148
+    char* state;  // 148  src: GUESS (low)
     unsigned char _pad_150[0x10];
-    int unk160;                         // 160
-    float unk164;                       // 164
-    unsigned char unk168[0x8];          // 168  src: SHAPE (embedded object: address only)
+    int progress;                         // 160  src: GUESS (medium)
+    float progressStep;                       // 164  src: GUESS (medium)
+    unsigned char pendingCount[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14130f150_a1) == 0x170, "Struct_14130f150_a1 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14130f150_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130f150_mgr {
     unsigned char _pad_0[0xB571];
-    unsigned char unkB571;  // B571
+    unsigned char isStopping;  // B571  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130f150_mgr) == 0xB572, "Struct_14130f150_mgr layout");
 }
@@ -66,7 +66,7 @@ struct TempObj {
 }
 
 extern "C" void sub_14130f150(Struct_14130f150_a1* a1) {
-    a1->unk160 = 0;
+    a1->progress = 0;
     int32_t count = 0;
 
     bnet_Engine_LoadCertificate(*(char**)(bnet_GetGlobalContext() + 0x1a70));
@@ -74,7 +74,7 @@ extern "C" void sub_14130f150(Struct_14130f150_a1* a1) {
     _InterlockedExchange8((volatile char*)(*(uintptr_t*)(bnet_GetGlobalContext() + 0x1a70) + 0xda21), 0);
 
     Struct_14130f150_mgr* mgr = (Struct_14130f150_mgr*)*(uintptr_t*)(bnet_GetGlobalContext() + 0x1a70);
-    if (!mgr->unkB571) {
+    if (!mgr->isStopping) {
         struct Capture {
             void* vtbl;
             char* self;
@@ -94,7 +94,7 @@ extern "C" void sub_14130f150(Struct_14130f150_a1* a1) {
 
         int32_t c = count;
         if (c == 0) {
-            *(uint64_t*)((uintptr_t)a1->unk148 + 0x88) = 0;
+            *(uint64_t*)((uintptr_t)a1->state + 0x88) = 0;
             TempObj tmp;
             tmp.f0 = ~0ULL;
             tmp.len1 = 0;
@@ -102,7 +102,7 @@ extern "C" void sub_14130f150(Struct_14130f150_a1* a1) {
             tmp.len2 = 0;
             tmp.buf2[0] = 0;
 
-            Struct_14130f150_dst* dst = (Struct_14130f150_dst*)a1->unk148;
+            Struct_14130f150_dst* dst = (Struct_14130f150_dst*)a1->state;
             dst->unk90 = ~0ULL;
             *(uint64_t*)((char*)&dst->unk98 + 8) = 0;
             *(char*)((char*)&dst->unk98 + 0x10) = 0;
@@ -115,8 +115,8 @@ extern "C" void sub_14130f150(Struct_14130f150_a1* a1) {
             FixedString_Append_8baf0((char*)&dst->unk2A8, tmp.buf2, tmp.len2);
             c = count;
         } else {
-            a1->unk164 = kFloat_1_copy10 / (float)c;
+            a1->progressStep = kFloat_1_copy10 / (float)c;
         }
-        _InterlockedExchange((volatile long*)&a1->unk168, c);
+        _InterlockedExchange((volatile long*)&a1->pendingCount, c);
     }
 }

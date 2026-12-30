@@ -36,7 +36,7 @@ namespace {
 // Struct_1414b5fc0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414b5fc0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 }
 
@@ -51,7 +51,7 @@ struct Struct_Holder_cap_el {
 namespace {
 // Struct_1414b5fc0_a2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414b5fc0_a2_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char variableSlot[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -81,7 +81,7 @@ namespace {
 // Struct_1414b5fc0_tmpObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b5fc0_tmpObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414b5fc0_tmpObj) == 0x10, "Struct_1414b5fc0_tmpObj layout");
@@ -100,9 +100,9 @@ namespace {
 // Struct_1414b5fc0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b5fc0_a3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int propertyCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned long long unk28;  // 28
+    unsigned long long properties;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b5fc0_a3) == 0x30, "Struct_1414b5fc0_a3 layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_1414b5fc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b5fc0_a1 {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* errorLogger;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b5fc0_a1) == 0x78, "Struct_1414b5fc0_a1 layout");
 }
@@ -1166,7 +1166,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
     BSScript_Value_ctor((char*)&argVal, (long long*)holder, vmThis);
 
     Owner_1414b5fc0* ownerObj = nullptr;  // src: GUESS (medium) (object whose name is used in messages)
-    Owner_1414b5fc0* owner = *(Owner_1414b5fc0**)&((Struct_1414b5fc0_a2*)(*holder))->unk08;
+    Owner_1414b5fc0* owner = *(Owner_1414b5fc0**)&((Struct_1414b5fc0_a2*)(*holder))->typeInfo;
     if (owner) {
         _InterlockedIncrement(&owner->refCount);
         ownerObj = owner;
@@ -1174,9 +1174,9 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
 
     unsigned long long* cursor = nullptr;
     unsigned long long propertiesEnd = 0;
-    unsigned long long unk28 = ((Struct_1414b5fc0_a3*)typeInfo)->unk28;
+    unsigned long long unk28 = ((Struct_1414b5fc0_a3*)typeInfo)->properties;
     if (unk28) {
-        propertiesEnd = unk28 + 0x20ULL * ((Struct_1414b5fc0_a3*)typeInfo)->unk0C;
+        propertiesEnd = unk28 + 0x20ULL * ((Struct_1414b5fc0_a3*)typeInfo)->propertyCount;
         char stopped = 0;
         cursor = (unsigned long long*)unk28;
         do {
@@ -1196,8 +1196,8 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
     char var440[1024];
 
     while (1) {
-        unsigned long long propertyBase = ((Struct_1414b5fc0_a3*)typeInfo)->unk28;
-        unsigned long long visitEnd = propertyBase ? (propertyBase + 0x20ULL * ((Struct_1414b5fc0_a3*)typeInfo)->unk0C) : 0ULL;
+        unsigned long long propertyBase = ((Struct_1414b5fc0_a3*)typeInfo)->properties;
+        unsigned long long visitEnd = propertyBase ? (propertyBase + 0x20ULL * ((Struct_1414b5fc0_a3*)typeInfo)->propertyCount) : 0ULL;
         if (cursor == (unsigned long long*)visitEnd)
             break;
 
@@ -1229,13 +1229,13 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
         volatile long* propRef = nullptr;  // src: GUESS (low) (refcounted property record ref)
         if (!BSScript_Internal_VirtualMachine_GetProperty(vmThis, (Owner_1414b2de0**)&ownerObj, propName, &propRef, (Rec_1414b2de0*)&propRec)) {
             crt_sprintf_s_18990(Buffer, 0x400, "%s does not have a property named %s, property skipped.", ownerObj->name, propName);
-            BSScript_ErrorLogger_PostError_99d90(machine->unk70, Buffer, 1);
+            BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, Buffer, 1);
             unsigned int packedHeader = **holder;
             if (packedHeader >> 3)
                 **holder = (packedHeader & 7) | (8 * (packedHeader >> 3) - 8);
         } else if (propRec.flags == 1) {
             crt_sprintf_s_18990(buffer, 0x400, "Property %s on object %s is read-only, property skipped.", propName, ownerObj->name);
-            BSScript_ErrorLogger_PostError_99d90(machine->unk70, buffer, 1);
+            BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, buffer, 1);
             unsigned int packedHeader = **holder;
             if (packedHeader >> 3)
                 **holder = (packedHeader & 7) | (8 * (packedHeader >> 3) - 8);
@@ -1288,7 +1288,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
 
             if (!isTypeMatch) {
                 crt_sprintf_s_18990(var440, 0x400, "The type of property %s on object %s does not match the passed-in type at creation, property skipped.", propName, ownerObj->name);
-                BSScript_ErrorLogger_PostError_99d90(machine->unk70, var440, 1);
+                BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, var440, 1);
                 unsigned int typeHeader = **holder;
                 if (typeHeader >> 3)
                     **holder = (typeHeader & 7) | (8 * (typeHeader >> 3) - 8);
@@ -1329,13 +1329,13 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                 volatile long* stackRef = nullptr;  // src: GUESS (low) (stack created for the setter call)
                 Struct_1414b5fc0_tmpObj* tmpObj = nullptr;  // src: GUESS (low) (temporary ref-counted object)
                 BSScript_Internal_VirtualMachine_CreateStack_bcb20((char*)vmThis, 1, &tmpObj, &stackRef);
-                if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->unk08, -1) == 1) {
+                if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->refCount, -1) == 1) {
                     ((PolymorphicObject*)tmpObj)->DeletingDtor(1);
                 }
                 volatile long* queuedStack = stackRef;
                 if (!queuedStack || !BSScript_Internal_VirtualMachine_QueueFunctionCall((char*)vmThis, (char*)queuedStack, (char**)&stackObj)) {
                     crt_sprintf_s_18990(secondText, 0x400, "error: Unable to call the setter for property %s on object %s due to stack creation failure or queue full, property skipped.", propName, ownerObj->name);
-                    BSScript_ErrorLogger_PostError_99d90(machine->unk70, secondText, 2);
+                    BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, secondText, 2);
                     unsigned int setterHeader = **holder;
                     if (setterHeader >> 3)
                         **holder = (setterHeader & 7) | (8 * (setterHeader >> 3) - 8);
@@ -1367,7 +1367,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                     BSScript_Variable_Assign((unsigned long long*)&((Struct_1414b5fc0_a2_el*)(*holder))[((unsigned long long)propRec.idx + 3)], (unsigned long long*)&propVal);
                 } else {
                     crt_sprintf_s_18990(errorText, 0x400, "error: Cannot set property %s on object %s because the object is flagged as invalid, property skipped.", propName, ownerObj->name);
-                    BSScript_ErrorLogger_PostError_99d90(machine->unk70, errorText, 2);
+                    BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, errorText, 2);
                 }
                 unsigned int packedHeader = **holder;
                 if (packedHeader >> 3)

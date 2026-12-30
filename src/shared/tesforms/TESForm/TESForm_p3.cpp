@@ -90,7 +90,7 @@ struct Opaque_1401e51a0_unused;
 namespace {
 // Struct_1401e51a0_nn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e51a0_nn {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e51a0_nn) == 0x8, "Struct_1401e51a0_nn layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_1401e51a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e51a0_node {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (medium)
     void* clone;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e51a0_node) == 0x18, "Struct_1401e51a0_node layout");
@@ -108,8 +108,8 @@ namespace {
 struct Struct_1401e51a0_map {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* buckets;                        // 10  src: GUESS (medium)
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401e51a0_map) == 0x20, "Struct_1401e51a0_map layout");
@@ -620,9 +620,9 @@ TESForm* TESForm::CreateDuplicateForm_1401e51a0(void* unused__p, void* map__p) {
     if (map) {
         Struct_1401e51a0_vt* vt = (Struct_1401e51a0_vt*)map->unk00;  // src: GUESS (medium)
         unsigned long long off = (unsigned long long)((HashFn)vt->unk08)(map, this) * 8;  // src: GUESS (medium)
-        Struct_1401e51a0_node* node = (Struct_1401e51a0_node*)*(void***)((char*)map->unk10 + off);  // src: GUESS (medium)
+        Struct_1401e51a0_node* node = (Struct_1401e51a0_node*)*(void***)((char*)map->buckets + off);  // src: GUESS (medium)
         while (node) {
-            if (((EqFn)vt->unk10)(map, this, node->unk08)) {
+            if (((EqFn)vt->unk10)(map, this, node->key)) {
                 node->clone = clone;
                 return clone;
             }
@@ -630,9 +630,9 @@ TESForm* TESForm::CreateDuplicateForm_1401e51a0(void* unused__p, void* map__p) {
         }
         Struct_1401e51a0_nn* nn = (Struct_1401e51a0_nn*)((AllocFn)vt->unk28)(map);  // src: GUESS (medium)
         ((SetNodeFn)vt->unk18)(map, nn, this, clone);
-        nn->unk00 = *(void**)((char*)map->unk10 + off);
-        *(void**)((char*)map->unk10 + off) = nn;
-        ++map->unk18;
+        nn->next = *(void**)((char*)map->buckets + off);
+        *(void**)((char*)map->buckets + off) = nn;
+        ++map->count;
     }
     return clone;
 }

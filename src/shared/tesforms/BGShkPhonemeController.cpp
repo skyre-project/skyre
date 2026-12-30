@@ -60,17 +60,17 @@ namespace {
 // Struct_140422280_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140422280_table {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    unsigned int unk58;                 // 58
-    char unk5C;                         // 5C
+    void* firstMorphs;                        // 50  src: GUESS (medium)
+    unsigned int firstCount;                 // 58  src: GUESS (medium)
+    char isFirstApplied;                         // 5C  src: GUESS (low)
     unsigned char _pad_5D[0x13];
-    void* unk70;                        // 70
-    unsigned int unk78;                 // 78
-    char unk7C;                         // 7C
+    void* secondMorphs;                        // 70  src: GUESS (medium)
+    unsigned int secondCount;                 // 78  src: GUESS (medium)
+    char isSecondApplied;                         // 7C  src: GUESS (low)
     unsigned char _pad_7D[0x13];
-    void* unk90;                        // 90
-    unsigned int unk98;                 // 98
-    char unk9C;                         // 9C
+    void* thirdMorphs;                        // 90  src: GUESS (medium)
+    unsigned int thirdCount;                 // 98  src: GUESS (medium)
+    char isThirdApplied;                         // 9C  src: GUESS (low)
     unsigned char _pad_9D[0x3];
 };
 static_assert(sizeof(Struct_140422280_table) == 0xA0, "Struct_140422280_table layout");
@@ -121,38 +121,38 @@ void BGShkPhonemeController::Sync(void** arOutput /* name src: FO4_PDB */) {
                     if (mode) {
                         if (mode == 1) {
                             int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
-                            if (index < 0x11 && (unsigned)index < table->unk58)
-                                current = *(float*)((char*)table->unk50 + 4 * (unsigned)index);
+                            if (index < 0x11 && (unsigned)index < table->firstCount)
+                                current = *(float*)((char*)table->firstMorphs + 4 * (unsigned)index);
                         } else if (mode == 2) {
                             int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
-                            if (index < 0x11 && (unsigned)index < table->unk78)
-                                current = *(float*)((char*)table->unk70 + 4 * (unsigned)index);
+                            if (index < 0x11 && (unsigned)index < table->secondCount)
+                                current = *(float*)((char*)table->secondMorphs + 4 * (unsigned)index);
                         }
                     } else {
                         int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
-                        if (index < 0x10 && (unsigned)index < table->unk98)
-                            current = *(float*)((char*)table->unk90 + 4 * (unsigned)index);
+                        if (index < 0x10 && (unsigned)index < table->thirdCount)
+                            current = *(float*)((char*)table->thirdMorphs + 4 * (unsigned)index);
                     }
                     if (current != clamped) {
                         if (mode) {
                             if (mode == 1) {
                                 int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                                 if (index < 0x11) {
-                                    *(float*)((char*)table->unk50 + 4 * (unsigned)index) = clamped;
-                                    table->unk5C = 0;  // dirty flag for set 1
+                                    *(float*)((char*)table->firstMorphs + 4 * (unsigned)index) = clamped;
+                                    table->isFirstApplied = 0;  // dirty flag for set 1
                                 }
                             } else if (mode == 2) {
                                 int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                                 if (index < 0x11) {
-                                    *(float*)((char*)table->unk70 + 4 * (unsigned)index) = clamped;
-                                    table->unk7C = 0;  // dirty flag for set 2
+                                    *(float*)((char*)table->secondMorphs + 4 * (unsigned)index) = clamped;
+                                    table->isSecondApplied = 0;  // dirty flag for set 2
                                 }
                             }
                         } else {
                             int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                             if (index < 0x10) {
-                                *(float*)((char*)table->unk90 + 4 * (unsigned)index) = clamped;
-                                table->unk9C = 0;  // dirty flag for set 0
+                                *(float*)((char*)table->thirdMorphs + 4 * (unsigned)index) = clamped;
+                                table->isThirdApplied = 0;  // dirty flag for set 0
                             }
                         }
                     }

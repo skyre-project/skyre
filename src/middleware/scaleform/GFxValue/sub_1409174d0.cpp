@@ -9,9 +9,9 @@ namespace {
 // Struct_1409174d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409174d0_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* valueData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409174d0_p) == 0x18, "Struct_1409174d0_p layout");
 }
@@ -21,12 +21,12 @@ namespace {
 struct Struct_1409174d0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;  // 28
+    void* itemCard;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x50];
-    void* unk80;                        // 80
-    int unk88;                          // 88
+    void* objectInterface;                        // 80  src: GUESS (medium)
+    int rootType;                          // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    void* unk90;  // 90
+    void* rootValue;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x60];
     char unkF8;  // F8
     unsigned char _pad_F9[0x7];
@@ -46,10 +46,10 @@ extern "C" void GFxValue_ObjectInterface_DeleteMember(void* self, char* slot2, c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1409174d0(Struct_1409174d0_a1* subMenu /* src: GUESS (medium) */, InventoryEntryData* item /* src: GUESS (medium) */) {
-    __int64 result = (subMenu->unk88 & 0x8f) - 6;
+    __int64 result = (subMenu->rootType & 0x8f) - 6;
     if ((unsigned)result <= 2) {
         if (item) {
-            ItemCard_SetItem(subMenu->unk28, item, 0);
+            ItemCard_SetItem(subMenu->itemCard, item, 0);
         } else {
             // splitlocal_fix: retail stack record rsp+0x38..0x44 {valueData +0x0, valueFlags +0x8} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v8[0x8 + 0x18];
@@ -64,24 +64,24 @@ extern "C" __int64 sub_1409174d0(Struct_1409174d0_a1* subMenu /* src: GUESS (med
             // GFxValue member +0x10 (retail keeps it in the record; as a separate local the callee read garbage and wrote past the record)
             long long& valueObj = *reinterpret_cast<long long*>(slf_v8 + 0x8 + 0x10);
             valueObj = 0;
-            Struct_1409174d0_p* p = (Struct_1409174d0_p*)subMenu->unk28;
-            GFxValue_ObjectInterface_SetMember(*(void***)p, p->unk10, str_type, &valueData,
-                                               (p->unk08 & 0x8f) == 8);
+            Struct_1409174d0_p* p = (Struct_1409174d0_p*)subMenu->itemCard;
+            GFxValue_ObjectInterface_SetMember(*(void***)p, p->valueData, str_type, &valueData,
+                                               (p->valueType & 0x8f) == 8);
             if ((valueFlags >> 6) & 1)
                 GFxValue_ObjectInterface_ObjectRelease((void*)valueData, (char*)&valueData, (int*)valueObj);
         }
         if (!subMenu->unkF8) {
-            Struct_1409174d0_p* p = (Struct_1409174d0_p*)subMenu->unk28;
-            if (GFxValue_ObjectInterface_HasMember(*(void**)p, p->unk10, str_name,
-                                                   (p->unk08 & 0x8f) == 8)) {
-                p = (Struct_1409174d0_p*)subMenu->unk28;
-                GFxValue_ObjectInterface_DeleteMember(*(void**)p, p->unk10, str_name,
-                                                      (p->unk08 & 0x8f) == 8);
+            Struct_1409174d0_p* p = (Struct_1409174d0_p*)subMenu->itemCard;
+            if (GFxValue_ObjectInterface_HasMember(*(void**)p, p->valueData, str_name,
+                                                   (p->valueType & 0x8f) == 8)) {
+                p = (Struct_1409174d0_p*)subMenu->itemCard;
+                GFxValue_ObjectInterface_DeleteMember(*(void**)p, p->valueData, str_name,
+                                                      (p->valueType & 0x8f) == 8);
             }
         }
-        ((CraftingSubMenus__CraftingSubMenu*)subMenu)->SetItemCardInfo((ItemCard*)subMenu->unk28);
-        return GFxValue_ObjectInterface_SetMember((void**)subMenu->unk80, (char*)subMenu->unk90, str_itemInfo,
-                                                  subMenu->unk28, (subMenu->unk88 & 0x8f) == 8);
+        ((CraftingSubMenus__CraftingSubMenu*)subMenu)->SetItemCardInfo((ItemCard*)subMenu->itemCard);
+        return GFxValue_ObjectInterface_SetMember((void**)subMenu->objectInterface, (char*)subMenu->rootValue, str_itemInfo,
+                                                  subMenu->itemCard, (subMenu->rootType & 0x8f) == 8);
     }
     return result;
 }

@@ -223,7 +223,7 @@ namespace {
 // Struct_140fc9560_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc9560_newObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9560_newObj) == 0xC, "Struct_140fc9560_newObj layout");
 }
@@ -231,7 +231,7 @@ namespace {
 // Struct_140fc9560_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc9560_p {
     unsigned char _pad_0[0x28];
-    Struct_140fc9560_newObj* unk28;  // 28
+    Struct_140fc9560_newObj* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9560_p) == 0x30, "Struct_140fc9560_p layout");
 }
@@ -239,9 +239,9 @@ namespace {
 // Struct_140fc9560_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc9560_table {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9560_table) == 0x20, "Struct_140fc9560_table layout");
 }
@@ -251,23 +251,23 @@ struct Struct_140fc9560_found;
 namespace {
 // Struct_140fc9560_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc9560_outPtr {
-    void* unk00;  // 00
+    void* node;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9560_outPtr) == 0x8, "Struct_140fc9560_outPtr layout");
 }
 namespace {
 // Struct_140fc9560_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc9560_slot {
-    Struct_140fc9560_found* unk00;  // 00
+    Struct_140fc9560_found* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9560_slot) == 0x8, "Struct_140fc9560_slot layout");
 }
 namespace {
 // Struct_140fc9560_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc9560_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int fileHash;                 // 00  src: GUESS (medium)
+    unsigned int extension;                 // 04  src: GUESS (medium)
+    unsigned int directoryHash;                 // 08  src: GUESS (medium)
     unsigned int state;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc9560_entry) == 0x10, "Struct_140fc9560_entry layout");
@@ -634,10 +634,10 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         Struct_140fc9560_table* table = (Struct_140fc9560_table*)&mgr->unk110;  // src: GUESS (medium) (resource table sub-object)
         char* found = nullptr;  // src: GUESS (high) (matched entry or null)
 
-        long lockVal = *(volatile long*)&table->unk1C;  // src: GUESS (medium) (table lock word)
+        long lockVal = *(volatile long*)&table->lock;  // src: GUESS (medium) (table lock word)
         for (;;) {
             long expected = lockVal & 0x7FFFFFFF;  // src: GUESS (low) (reader count from lock word)
-            long prev = _InterlockedCompareExchange((volatile long*)&table->unk1C, expected + 1, expected);  // src: GUESS (low) (value before CAS)
+            long prev = _InterlockedCompareExchange((volatile long*)&table->lock, expected + 1, expected);  // src: GUESS (low) (value before CAS)
             lockVal = prev;
             if (prev == expected)
                 break;
@@ -651,17 +651,17 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
 
         Struct_140fc9560_slot* slot = (Struct_140fc9560_slot*)((long long (*)(long long* t, unsigned* key, long long* sentinel))BSScatterTable_FindKeyOrFreeSlot)((long long*)table, (unsigned*)key, &(*(long long*)&g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry));  // src: GUESS (medium) (bucket slot for key)
         if (slot) {
-            Struct_140fc9560_entry* entry = (Struct_140fc9560_entry*)slot->unk00;  // src: GUESS (medium) (entry in bucket)
+            Struct_140fc9560_entry* entry = (Struct_140fc9560_entry*)slot->entry;  // src: GUESS (medium) (entry in bucket)
             if (entry && (char*)entry != (char*)&(*(long long*)&g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry)) {
-                if (entry->unk08 == key->unk08) {
-                    unsigned long long eKey = ((unsigned long long)entry->unk04 << 32) | entry->unk00;  // src: GUESS (medium) (entry key)
+                if (entry->directoryHash == key->unk08) {
+                    unsigned long long eKey = ((unsigned long long)entry->extension << 32) | entry->fileHash;  // src: GUESS (medium) (entry key)
                     unsigned long long kKey = ((unsigned long long)key->unk04 << 32) | key->unk00;  // src: GUESS (medium) (lookup key)
                     if (eKey == kKey) {
                         unsigned int state = entry->state;  // src: GUESS (medium) (entry state word)
                         if ((((state & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
                             _InterlockedIncrement((volatile long*)&entry->state);
                             found = (char*)entry;
-                            ++table->unk14;
+                            ++table->hitCount;
                         }
                     }
                 }
@@ -669,7 +669,7 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         }
 
         _mm_mfence();
-        _InterlockedDecrement((volatile long*)&table->unk1C);
+        _InterlockedDecrement((volatile long*)&table->lock);
 
         if (found) {
             guard.p = found;
@@ -677,13 +677,13 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         }
         result = (found != nullptr);
         if (found) {
-            NiRefObject* oldObj = (NiRefObject*)outPtr->unk00;  // src: GUESS (medium) (previously held node)
-            Struct_140fc9560_newObj* newObj = ((Struct_140fc9560_p*)guard.p)->unk28;  // src: GUESS (medium) (node of found entry)
+            NiRefObject* oldObj = (NiRefObject*)outPtr->node;  // src: GUESS (medium) (previously held node)
+            Struct_140fc9560_newObj* newObj = ((Struct_140fc9560_p*)guard.p)->modelNode;  // src: GUESS (medium) (node of found entry)
             if (((char*)oldObj) != (char*)newObj) {
                 if (newObj) {
-                    _InterlockedIncrement((volatile long*)&newObj->unk08);
+                    _InterlockedIncrement((volatile long*)&newObj->refCount);
                 }
-                outPtr->unk00 = newObj;
+                outPtr->node = newObj;
                 if (oldObj) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {
                         oldObj->DeleteThis();

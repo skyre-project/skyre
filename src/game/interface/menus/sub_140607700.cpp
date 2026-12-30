@@ -18,16 +18,16 @@ namespace {
 // Struct_140607700_msgBox: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140607700_msgBox {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* bodyText;                        // 10  src: GUESS (medium)
     unsigned short lenShort;               // 18  src: GUESS (low)
     unsigned short bufCapacity;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    long long unk20;  // 20
+    long long buttonTexts;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    unsigned int unk38;  // 38
+    unsigned int messageType;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    unsigned int unk48;                 // 48
+    void* callback;                        // 40  src: GUESS (medium)
+    unsigned int priority;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140607700_msgBox) == 0x50, "Struct_140607700_msgBox layout");
@@ -201,20 +201,20 @@ extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medi
         if (!askConfirm) {
             Struct_140607700_msgBox* msgBox = (Struct_140607700_msgBox*)(new MsgBoxData());  // src: GUESS (medium)
             unsigned int maxLen = 0x17;
-            char* oldBuf = (char*)msgBox->unk10;
+            char* oldBuf = (char*)msgBox->bodyText;
             unsigned short bufCap = msgBox->bufCapacity;
             char* bufPtr = oldBuf;
             char* bufAfter = oldBuf;
             unsigned int copyLen = 0x18;
             if (copyLen > bufCap) {
                 Opaque_140607700_v10* newBuf = (Opaque_140607700_v10*)mm_alloc(copyLen);
-                msgBox->unk10 = newBuf;
+                msgBox->bodyText = newBuf;
                 unsigned int new_cap = newBuf ? copyLen : 0;
                 bufCap = new_cap;
                 msgBox->bufCapacity = bufCap;
                 if (new_cap < copyLen)
                     copyLen = new_cap;
-                bufPtr = (char*)msgBox->unk10;
+                bufPtr = (char*)msgBox->bodyText;
                 bufAfter = bufPtr;
                 if (copyLen <= maxLen)
                     maxLen = copyLen - 1;
@@ -229,30 +229,30 @@ extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medi
                     } else if (bufPtr != src) {
                         crt_memcpy_s_0c240(bufPtr, bufCap, src, maxLen);
                     }
-                    (((char*)msgBox->unk10))[maxLen] = 0;
+                    (((char*)msgBox->bodyText))[maxLen] = 0;
                     unsigned short lenShort = 0xFFFF;
                     if (maxLen <= 0xFFFF)
                         lenShort = maxLen;
                     msgBox->lenShort = lenShort;
-                    bufAfter = (char*)msgBox->unk10;
+                    bufAfter = (char*)msgBox->bodyText;
                 }
                 if (oldBuf != bufAfter && oldBuf) {
                     mm_free(oldBuf);
                 }
             }
-            msgBox->unk38 = 0x19;
-            BSTArray_AppendStringSlot(&msgBox->unk20, str_CONTINUE);
+            msgBox->messageType = 0x19;
+            BSTArray_AppendStringSlot(&msgBox->buttonTexts, str_CONTINUE);
             AllDownloadedCb* allCb = new AllDownloadedCb();  // src: GUESS (medium)
-            AllDownloadedCb* prevCb = (AllDownloadedCb*)msgBox->unk40;  // src: GUESS (medium)
+            AllDownloadedCb* prevCb = (AllDownloadedCb*)msgBox->callback;  // src: GUESS (medium)
             if (allCb != prevCb) {
                 if (allCb)
                     _InterlockedIncrement(&allCb->rc);
-                msgBox->unk40 = allCb;
+                msgBox->callback = allCb;
                 if (prevCb && _InterlockedExchangeAdd(&prevCb->rc, -1) == 1) {
                     ((PolymorphicObject*)prevCb)->DeletingDtor(1);
                 }
             }
-            msgBox->unk48 = 0xA;
+            msgBox->priority = 0xA;
             MessageBoxMenu_QueueMessage((long long)msgBox);
         } else {
             StrListArray arr;

@@ -16,7 +16,7 @@ namespace {
 // Struct_14117ae60_entries: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14117ae60_entries {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_14117ae60_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117ae60_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ae60_unk00) == 0x10, "Struct_14117ae60_unk00 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14117ae60_probeEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117ae60_probeEntry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117ae60_probeEntry) == 0x18, "Struct_14117ae60_probeEntry layout");
 }
@@ -98,7 +98,7 @@ extern "C" unsigned long long sub_14117ae60(Struct_14117acc0* table /* src: GUES
     }
     BSScaleformImageLoader_LoadProtocolImage(table, growHint, newCapacity);
 LABEL_6:
-    slot = hash & ((Struct_14117ae60_unk00*)table->unk00)->unk08;
+    slot = hash & ((Struct_14117ae60_unk00*)table->unk00)->sizeMask;
     ++((unsigned long long*)table->unk00)[0];
     entries = (unsigned long long*)table->unk00;
     entry = (Struct_14117ae60_entry*)&((Struct_14117ae60_entries_el*)entries)[slot];
@@ -119,13 +119,13 @@ LABEL_6:
         // Collision: find a free slot by linear probing.
         probe = slot;
         do {
-            probe = ((Struct_14117ae60_entries*)entries)->unk08 & (probe + 1);
+            probe = ((Struct_14117ae60_entries*)entries)->sizeMask & (probe + 1);
             probeEntry = (Struct_14117ae60_probeEntry*)&((Struct_14117ae60_entries_el*)entries)[probe];
-        } while (probeEntry->unk10 != 0xFFFFFFFFFFFFFFFEULL);
+        } while (probeEntry->nextInChain != 0xFFFFFFFFFFFFFFFEULL);
         headHome = entry->headHome;
         if (headHome == slot) {
             // Occupant belongs to its home slot: move it to the free slot and take over this one.
-            CallbackEntry_ctor(&probeEntry->unk10, &entry->probe);
+            CallbackEntry_ctor(&probeEntry->nextInChain, &entry->probe);
             GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->valObj);
             val = (Struct_14117ae60_keyValuePair*)keyValuePair->valPair;
             if (val->valObj)
@@ -142,7 +142,7 @@ LABEL_6:
             prevLink = entries + 5 * headHome + 2;
             for (next = *prevLink; *prevLink != slot; next = *prevLink)
                 prevLink = entries + 5 * next + 2;
-            CallbackEntry_ctor(&probeEntry->unk10, &entry->probe);
+            CallbackEntry_ctor(&probeEntry->nextInChain, &entry->probe);
             *prevLink = probe;
             GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->valObj);
             val = (Struct_14117ae60_keyValuePair*)keyValuePair->valPair;

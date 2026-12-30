@@ -8,7 +8,7 @@
 namespace {
 // Struct_14148d460_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148d460_out {
-    int unk00;  // 00
+    int typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;  // 08  src: GUESS (medium)
 };
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_14148d460_out) == 0x10, "Struct_14148d460_out layout
 namespace {
 // Struct_14148d460_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148d460_node {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    int typeTag;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* objectRef;                        // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148d460_node) == 0x20, "Struct_14148d460_node layout");
 }
@@ -37,15 +37,15 @@ extern "C" unsigned char sub_14148d460(clib::BSTScatterTable* self /* src: GUESS
     unsigned char found = 0;  // src: GUESS (high) return value
     if (buckets) {
         Struct_14148d460_node* node = &((Struct_14148d460_node*)buckets)[(hash & (unsigned int)(self->capacity - 1))];  // src: GUESS (medium) bucket node
-        if (node->unk18) {
-            while (node->unk00 != *keyPtr) {
-                node = (Struct_14148d460_node*)node->unk18;
+        if (node->next) {
+            while (node->key != *keyPtr) {
+                node = (Struct_14148d460_node*)node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return found;  // src: GUESS (low)
             }
-            if (node->unk08 == 1) {
-                volatile long* newRef = (volatile long*)node->unk10;  // src: GUESS (medium) refcounted object
-                if (out->unk00 == 1) {
+            if (node->typeTag == 1) {
+                volatile long* newRef = (volatile long*)node->objectRef;  // src: GUESS (medium) refcounted object
+                if (out->typeTag == 1) {
                     volatile long* oldRef = (volatile long*)out->ref;  // src: GUESS (medium) previous object in out
                     if (newRef != oldRef) {
                         if (newRef)
@@ -55,16 +55,16 @@ extern "C" unsigned char sub_14148d460(clib::BSTScatterTable* self /* src: GUESS
                     }
                 } else {
                     *(volatile long**)&out->ref = newRef;
-                    volatile long* retainRef = (volatile long*)node->unk10;  // src: GUESS (medium) refcounted object
+                    volatile long* retainRef = (volatile long*)node->objectRef;  // src: GUESS (medium) refcounted object
                     if (retainRef)
                         _InterlockedIncrement(retainRef);
                 }
             } else {
-                if (out->unk00 == 1)
+                if (out->typeTag == 1)
                     BSScript_BoundScript_DecRef(out->ref);
-                out->ref = node->unk10;
+                out->ref = node->objectRef;
             }
-            out->unk00 = node->unk08;
+            out->typeTag = node->typeTag;
             found = 1;
         }
     }

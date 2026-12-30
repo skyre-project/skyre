@@ -11,7 +11,7 @@ namespace {
 // Struct_1410d4140_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d4140_v5 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d4140_v5) == 0xA, "Struct_1410d4140_v5 layout");
 }
@@ -23,13 +23,13 @@ struct Struct_1410d4140_a1 {
     unsigned char _pad_8[0x18];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x1F];
-    void* unk40;                        // 40
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
+    void* toiEvents;                        // 40  src: GUESS (medium)
+    unsigned int toiEventCount;                 // 48  src: GUESS (medium)
+    unsigned int toiEventCapacity;                 // 4C  src: GUESS (medium)
     void* unk50;                        // 50
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
-    void* unk60;                        // 60
+    void* toiResourceManager;                        // 60  src: GUESS (medium)
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x4];
 };
@@ -49,9 +49,9 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" char* sub_1410d4140(Struct_1410d4140_a1* self, hkpWorld* world) {
     hkpSimulation_ctor((char*)self, (char*)world);
     self->unk00 = hkpContinuousSimulation_vftable;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    self->unk4C = 0x80000000;
+    self->toiEvents = 0;
+    self->toiEventCount = 0;
+    self->toiEventCapacity = 0x80000000;
     self->unk50 = 0;
     self->unk58 = 0;
     self->unk5C = 0xFFFFFFFF;
@@ -59,16 +59,16 @@ extern "C" char* sub_1410d4140(Struct_1410d4140_a1* self, hkpWorld* world) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tls->heap;
     Struct_1410d4140_v5* memory = (Struct_1410d4140_v5*)o->blockAlloc(0x18u);
-    memory->unk08 = 0x18;
-    self->unk60 = hkpDefaultToiResourceMgr_ctor((char*)memory);
+    memory->memSize = 0x18;
+    self->toiResourceManager = hkpDefaultToiResourceMgr_ctor((char*)memory);
     self->unk68 = 0;
     int sizeOfToiEventQueue = world->sizeOfToiEventQueue;
-    int capacity = (int)self->unk4C & 0x3fffffff;
+    int capacity = (int)self->toiEventCapacity & 0x3fffffff;
     if (capacity < sizeOfToiEventQueue) {
         int doubledCapacity = 2 * capacity;
         if (sizeOfToiEventQueue < doubledCapacity)
             sizeOfToiEventQueue = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk40, sizeOfToiEventQueue, 0x90);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->toiEvents, sizeOfToiEventQueue, 0x90);
     }
     return (char*)self;
 }

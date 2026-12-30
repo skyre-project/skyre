@@ -10,12 +10,12 @@ namespace {
 // Struct_1412f4070_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f4070_a2 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long chars;           // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned char inlineBuffer[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long length;           // 28  src: GUESS (medium)
+    unsigned long long capacity;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f4070_a2) == 0x38, "Struct_1412f4070_a2 layout");
 }
@@ -24,11 +24,11 @@ namespace {
 // Struct_1412f4070_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f4070_a3 {
     unsigned long long unk00;           // 00
-    char* unk08;                        // 08
+    char* chars;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned char inlineBuffer[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long length;           // 28  src: GUESS (medium)
+    unsigned long long capacity;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f4070_a3) == 0x38, "Struct_1412f4070_a3 layout");
 }
@@ -39,16 +39,16 @@ extern "C" char DAT_141b58020[];
 extern "C" bool sub_1412f4070(void* self, Struct_1412f4070_a2* object /* src: GUESS (low) */, Struct_1412f4070_a3* source /* src: GUESS (high) */) {
     (void)self;
     object->unk00 = source->unk00;
-    object->unk08 = 0;
+    object->chars = 0;
     object->unk10 = 0;
-    const char* v = source->unk08 ? (const char*)source->unk08 : str_Empty_19;
-    bool result = BSString_Set_0d710(&object->unk08, v, 0);
-    object->unk28 = 0;
-    object->unk30 = 0;
-    _mm_storeu_si128((__m128i*)&object->unk18, _mm_loadu_si128((const __m128i*)&source->unk18));
-    _mm_storeu_si128((__m128i*)&object->unk28, _mm_loadu_si128((const __m128i*)&source->unk28));
-    source->unk28 = 0;
-    source->unk30 = 0xf;
-    *(char*)&source->unk18 = 0;
+    const char* v = source->chars ? (const char*)source->chars : str_Empty_19;
+    bool result = BSString_Set_0d710(&object->chars, v, 0);
+    object->length = 0;
+    object->capacity = 0;
+    _mm_storeu_si128((__m128i*)&object->inlineBuffer, _mm_loadu_si128((const __m128i*)&source->inlineBuffer));
+    _mm_storeu_si128((__m128i*)&object->length, _mm_loadu_si128((const __m128i*)&source->length));
+    source->length = 0;
+    source->capacity = 0xf;
+    *(char*)&source->inlineBuffer = 0;
     return result;
 }

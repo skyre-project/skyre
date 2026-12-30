@@ -87,7 +87,7 @@ namespace {
 // Struct_140fbb3c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbb3c0_self {
     unsigned char _pad_0[0x58];
-    float unk58;  // 58
+    float lastUpdateTime;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fbb3c0_self) == 0x5C, "Struct_140fbb3c0_self layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_140fbb3c0_fieldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbb3c0_fieldObj {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fbb3c0_fieldObj) == 0x80, "Struct_140fbb3c0_fieldObj layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140fbb3c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fbb3c0_a3 {
     unsigned char _pad_0[0x7C];
-    unsigned short unk7C;  // 7C
+    unsigned short particleCount;  // 7C  src: GUESS (medium)
     unsigned char _pad_7E[0x12];
     void* verts;  // 90  src: GUESS (low)
 };
@@ -305,10 +305,10 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateObject() {
 bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: GUESS (medium) */, void* a3__p, const float* positions /* src: GUESS (medium) */) {
     SKD_FN(140fbb3c0);
     Struct_140fbb3c0_a3* particleData = (Struct_140fbb3c0_a3*)a3__p;
-    float lastTime = ((Struct_140fbb3c0_self*)this)->unk58;
+    float lastTime = ((Struct_140fbb3c0_self*)this)->lastUpdateTime;
     if (currentTime < lastTime || currentTime >= lastTime + this->frequencyUpdateTime) {
-        ((Struct_140fbb3c0_self*)this)->unk58 = currentTime;
-        if (this->magnitude != 0.0f && particleData->unk7C != 0) {
+        ((Struct_140fbb3c0_self*)this)->lastUpdateTime = currentTime;
+        if (this->magnitude != 0.0f && particleData->particleCount != 0) {
             Struct_140fbb3c0_fieldObj* fieldObj = (Struct_140fbb3c0_fieldObj*)this->fieldObj;
             if (fieldObj) {
                 NiTransform firstTransform;
@@ -317,17 +317,17 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
 
                 if (this->attenuation == 0.0f) {
                     if (this->useMaxDistance != 0) {
-                        secondTransform = *(NiTransform*)fieldObj->unk7C;
+                        secondTransform = *(NiTransform*)fieldObj->worldTransform;
                         inv.trans[0] = 0.0f;
                         inv.trans[1] = 0.0f;
                         inv.trans[2] = 0.0f;
                         Struct_140fbb3c0_fieldObj* modObj = (Struct_140fbb3c0_fieldObj*)this->target;
-                        firstTransform = *(NiTransform*)modObj->unk7C;
+                        firstTransform = *(NiTransform*)modObj->worldTransform;
                         NiTransform_Invert_f5510((float*)&firstTransform, (__m128*)&inv);
                         NiTransform_times((float*)&inv, (float*)&firstTransform, (float*)&secondTransform);
 
                         uint16_t i = 0;
-                        if (particleData->unk7C != 0) {
+                        if (particleData->particleCount != 0) {
                             float pz = firstTransform.trans[2];
                             float py = firstTransform.trans[1];
                             float px = firstTransform.trans[0];
@@ -348,11 +348,11 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                                     v[2] += mag * rz;
                                 }
                                 ++i;
-                            } while (i < particleData->unk7C);
+                            } while (i < particleData->particleCount);
                         }
                     } else {
                         uint16_t i = 0;
-                        if (particleData->unk7C != 0) {
+                        if (particleData->particleCount != 0) {
                             char* verts = (char*)particleData->verts;
                             do {
                                 float rx = RandUnit();
@@ -363,21 +363,21 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                                 v[0] += mag * rx;
                                 v[1] += mag * ry;
                                 v[2] += mag * rz;
-                            } while (i < particleData->unk7C);
+                            } while (i < particleData->particleCount);
                         }
                     }
                 } else {
-                    firstTransform = *(NiTransform*)fieldObj->unk7C;
+                    firstTransform = *(NiTransform*)fieldObj->worldTransform;
                     inv.trans[0] = 0.0f;
                     inv.trans[1] = 0.0f;
                     inv.trans[2] = 0.0f;
                     Struct_140fbb3c0_fieldObj* modObj = (Struct_140fbb3c0_fieldObj*)this->target;
-                    secondTransform = *(NiTransform*)modObj->unk7C;
+                    secondTransform = *(NiTransform*)modObj->worldTransform;
                     NiTransform_Invert_f5510((float*)&secondTransform, (__m128*)&inv);
                     NiTransform_times((float*)&inv, (float*)&secondTransform, (float*)&firstTransform);
 
                     uint16_t i = 0;
-                    if (particleData->unk7C != 0) {
+                    if (particleData->particleCount != 0) {
                         float pz = secondTransform.trans[2];
                         float py = secondTransform.trans[1];
                         float px = secondTransform.trans[0];
@@ -399,7 +399,7 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                                 v[2] += scale * rz;
                             }
                             ++i;
-                        } while (i < particleData->unk7C);
+                        } while (i < particleData->particleCount);
                     }
                 }
             }

@@ -142,13 +142,13 @@ namespace {
 // Struct_140398e80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140398e80_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* firstStorage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int firstCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* secondStorage;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    int unk30;  // 30
+    int secondCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140398e80_self) == 0x38, "Struct_140398e80_self layout");
@@ -415,18 +415,18 @@ void BGSQuestInstanceText::Destruct_140398e80() {
     Struct_140398e80_self* obj /* src: GUESS (low) */ = (Struct_140398e80_self*)this;
     Struct_140398e80_self* self = obj;  // src: GUESS (low) - byte-offset view, object type not known from this shape
     try {
-        if (self->unk20) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk20);
-            self->unk30 = 0;
+        if (self->secondStorage) {
+            BSTArrayHeapAllocator_Deallocate(&self->secondStorage);
+            self->secondCount = 0;
         }
-        call_ca0(&self->unk30);
-        call_f30(&self->unk20);
-        if (self->unk08) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk08);
-            self->unk18 = 0;
+        call_ca0(&self->secondCount);
+        call_f30(&self->secondStorage);
+        if (self->firstStorage) {
+            BSTArrayHeapAllocator_Deallocate(&self->firstStorage);
+            self->firstCount = 0;
         }
-        call_ca0(&self->unk18);
-        call_f30(&self->unk08);
+        call_ca0(&self->firstCount);
+        call_f30(&self->firstStorage);
     } catch (...) {
         throw;
     }

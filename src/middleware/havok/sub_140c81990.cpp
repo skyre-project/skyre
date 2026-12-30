@@ -10,7 +10,7 @@ namespace {
 // Struct_140c81990_motion: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c81990_motion {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81990_motion) == 0x38, "Struct_140c81990_motion layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c81990_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c81990_shape {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81990_shape) == 0x24, "Struct_140c81990_shape layout");
 }
@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_140c81990_shape) == 0x24, "Struct_140c81990_shape la
 namespace {
 // Struct_140c81990_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c81990_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81990_cur) == 0x18, "Struct_140c81990_cur layout");
 }
@@ -38,10 +38,10 @@ static_assert(sizeof(Struct_140c81990_cur) == 0x18, "Struct_140c81990_cur layout
 namespace {
 // Struct_140c81990_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c81990_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81990_cur2) == 0x18, "Struct_140c81990_cur2 layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_140c81990_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c81990_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81990_v) == 0x20, "Struct_140c81990_v layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_140c81990_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c81990_v2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c81990_v2) == 0x20, "Struct_140c81990_v2 layout");
 }
@@ -74,31 +74,31 @@ extern "C" char DAT_1419c09c0[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c81990(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* a3, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
     Struct_140c81990_v* v = (Struct_140c81990_v*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c81990_cur* cur = (Struct_140c81990_cur*)v->unk08;
-    if ((char*)cur < (char*)v->unk18) {
-        cur->unk00 = str_TtSphereSphere;
+    Struct_140c81990_cur* cur = (Struct_140c81990_cur*)v->streamCursor;
+    if ((char*)cur < (char*)v->streamEnd) {
+        cur->timerName = str_TtSphereSphere;
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        v->unk08 = (unsigned long long)&cur->unk10;
+        cur->timeStamp = t;
+        v->streamCursor = (unsigned long long)&cur->nextCommand;
     }
-    __m128 d = _mm_sub_ps(*(__m128*)((Struct_140c81990_motion*)bodyB->motion)->unk30,
-                          *(__m128*)((Struct_140c81990_motion*)bodyA->motion)->unk30);
+    __m128 d = _mm_sub_ps(*(__m128*)((Struct_140c81990_motion*)bodyB->motion)->translation,
+                          *(__m128*)((Struct_140c81990_motion*)bodyA->motion)->translation);
     __m128 m = _mm_mul_ps(d, d);
     float t1 = _mm_cvtss_f32(_mm_shuffle_ps(m, m, 0x55)) + _mm_cvtss_f32(m);
     float dist = _mm_cvtss_f32(_mm_shuffle_ps(m, m, 0xAA)) + t1;
-    float s = ((Struct_140c81990_shape*)bodyA->shape)->unk20 + ((Struct_140c81990_shape*)bodyB->shape)->unk20;
+    float s = ((Struct_140c81990_shape*)bodyA->shape)->radius + ((Struct_140c81990_shape*)bodyB->shape)->radius;
     float rsum = s * s;
     if (dist < rsum)
         collector->addCdBodyPair(bodyA, bodyB);
     void* ret = TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c81990_v2* endTls = (Struct_140c81990_v2*)ret;
-    Struct_140c81990_cur2* cur2 = (Struct_140c81990_cur2*)endTls->unk08;
-    if ((char*)cur2 < (char*)endTls->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_140c81990_cur2* cur2 = (Struct_140c81990_cur2*)endTls->streamCursor;
+    if ((char*)cur2 < (char*)endTls->streamEnd) {
+        cur2->timerName = str_Et;
         unsigned long long t = __rdtsc();
         ret = (void*)t;
-        cur2->unk08 = t;
-        endTls->unk08 = (unsigned long long)&cur2->unk10;
+        cur2->timeStamp = t;
+        endTls->streamCursor = (unsigned long long)&cur2->nextCommand;
     }
     return ret;
 }

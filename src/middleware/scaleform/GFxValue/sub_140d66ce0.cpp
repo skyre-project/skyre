@@ -15,7 +15,7 @@ namespace {
 // Struct_140d66ce0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d66ce0_self_b {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 struct Struct_140d66ce0_self {
     unsigned char _pad_0[0xF0];
     char* unkF0;                        // F0
-    unsigned char unkF8;                // F8
+    unsigned char version;                // F8  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140d66ce0_xf0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d66ce0_xf0 {
     unsigned char _pad_0[0x558];
-    unsigned char unk558;  // 558
+    unsigned char extensionsState;  // 558  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_140d66ce0_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66ce0_h {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long watchpoints;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66ce0_h) == 0x60, "Struct_140d66ce0_h layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140d66ce0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66ce0_node {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66ce0_node) == 0x14, "Struct_140d66ce0_node layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_140d66ce0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66ce0_v8 {
     unsigned char _pad_0[0xF0];
-    Struct_140d66ce0_unkF0* unkF0;  // F0
+    Struct_140d66ce0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66ce0_v8) == 0xF8, "Struct_140d66ce0_v8 layout");
 }
@@ -117,7 +117,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
     Struct_140d66ce0_v8* environment = (Struct_140d66ce0_v8*)getRoot((char*)self);
     if (id > 0x15 && environment) {
         Struct_140d66ce0_h* h = (Struct_140d66ce0_h*)self->ASMovieClipObj;
-        if (h && h->unk58) {
+        if (h && h->watchpoints) {
             alignas(8) unsigned char resultVal[32];
             resultVal[0] = 0;
             const char* name = ((Struct_DAT_1420cd0b0_el*)GFxASCharacter_MemberTable)[(long long)id].unk00;
@@ -125,10 +125,10 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             do
                 ++len;
             while (name[len]);
-            Struct_140d66ce0_node* node = (Struct_140d66ce0_node*)GASStringManager_CreateConstStringNode(environment->unkF0->unk4F8, name, len, 0);
-            ++node->unk10;
+            Struct_140d66ce0_node* node = (Struct_140d66ce0_node*)GASStringManager_CreateConstStringNode(environment->globalContext->unk4F8, name, len, 0);
+            ++node->refCount;
             unsigned char ok = GASObject_InvokeWatchpoint((char*)self->ASMovieClipObj, (char*)environment, &node, newVal, resultVal);
-            if (--node->unk10 == 0)
+            if (--node->refCount == 0)
                 GASStringNode_ReleaseNode(node);
             if (ok)
                 GASValue_assign(newVal, resultVal);
@@ -169,7 +169,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             }
             break;
         case 0x24: {
-            if (((Struct_140d66ce0_self*)(getRoot((char*)self)))->unkF8 < 8) {
+            if (((Struct_140d66ce0_self*)(getRoot((char*)self)))->version < 8) {
                 res = 0;
                 break;
             }
@@ -223,7 +223,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             break;
         }
         case 0x45: {
-            if (((Struct_140d66ce0_xf0*)(((Struct_140d66ce0_self_b*)(getRoot((char*)self)))->unkF0))->unk558 != 1) {
+            if (((Struct_140d66ce0_xf0*)(((Struct_140d66ce0_self_b*)(getRoot((char*)self)))->globalContext))->extensionsState != 1) {
                 res = 0;
                 break;
             }

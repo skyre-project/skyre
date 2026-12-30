@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_1410ee460_a3) == 0xC, "Struct_1410ee460_a3 layout");
 namespace {
 // Struct_1410ee460_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ee460_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entities;                        // 00  src: GUESS (medium)
+    int entityCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410ee460_a2) == 0x10, "Struct_1410ee460_a2 layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_1410ee460_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ee460_v8 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x36];
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
@@ -64,15 +64,15 @@ extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (med
     char* tls = ((char**)__readgsqword(0x58))[g_tls_index];
     TagScope g((unsigned*)(tls + 0x768));
     Struct_1410ee460_v8* result = 0;
-    if (object->unk08 != 2 || flagRec->unk08) {
+    if (object->entityCount != 2 || flagRec->unk08) {
         result = 0;
     } else {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)(*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
         result = (Struct_1410ee460_v8*)obj->blockAlloc(0x80);
-        result->unk08 = 0x80;
+        result->memSize = 0x80;
         float f7 = *(float*)&self->unk74;
         float f6 = *(float*)&self->unk70;
-        hkpUnaryAction_ctor(result, *(void**)(object->unk00), *(void**)&self->userData);
+        hkpUnaryAction_ctor(result, *(void**)(object->entities), *(void**)&self->userData);
         result->unk00 = hkOrientHingedBodyAction_vftable;
         result->unk70 = f6;
         result->unk74 = f7;

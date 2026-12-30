@@ -24,7 +24,7 @@ namespace {
 // Struct_1415359a0_node_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415359a0_node_3 {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldRotation;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415359a0_node_3) == 0x80, "Struct_1415359a0_node_3 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1415359a0_boneNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415359a0_boneNode {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldRotation;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415359a0_boneNode) == 0x80, "Struct_1415359a0_boneNode layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1415359a0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415359a0_node_2 {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* boneEntries;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415359a0_node_2) == 0x138, "Struct_1415359a0_node_2 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1415359a0_boneEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415359a0_boneEntry {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x3C];          // 34  src: SHAPE (embedded object: address only)
+    unsigned char localTransform[0x3C];          // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_1415359a0_boneNode* boneNode;   // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415359a0_boneEntry) == 0x78, "Struct_1415359a0_boneEntry layout");
@@ -73,9 +73,9 @@ struct Struct_1415359a0_node;
 namespace {
 // Struct_1415359a0_nptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415359a0_nptr {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char normalX;                // 00  src: GUESS (medium)
+    unsigned char normalY;                // 01  src: GUESS (medium)
+    unsigned char normalZ;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1415359a0_nptr) == 0x8, "Struct_1415359a0_nptr layout");
@@ -84,10 +84,10 @@ static_assert(sizeof(Struct_1415359a0_nptr) == 0x8, "Struct_1415359a0_nptr layou
 namespace {
 // Struct_1415359a0_subEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415359a0_subEntry {
-    Struct_1415359a0_node* unk00;       // 00
+    Struct_1415359a0_node* node;       // 00  src: GUESS (medium)
     int boneIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char endVertex[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415359a0_subEntry) == 0x18, "Struct_1415359a0_subEntry layout");
 }
@@ -98,8 +98,8 @@ struct Struct_1415359a0_obj;
 namespace {
 // Struct_1415359a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415359a0_entry {
-    Struct_1415359a0_obj* unk00;        // 00
-    void* unk08;                        // 08
+    Struct_1415359a0_obj* geometry;        // 00  src: GUESS (medium)
+    void* edges;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int subCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -135,9 +135,9 @@ namespace {
 struct Struct_1415359a0_obj {
     Struct_1415359a0_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (low) (field of NiAVObject)
     unsigned char _pad_38[0x44];
-    float unk7C;  // 7C
+    float worldRotation;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x2C];
     float scale;  // AC  src: GUESS (low)
     unsigned char _pad_B0[0x44];
@@ -169,16 +169,16 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
     if (count > 0) {
         uint32_t idx = (uint32_t)rand() % count;
         Struct_1415359a0_entry* entry = &((Struct_1415359a0_entry*)(*(void**)&self->objects))[(uint64_t)idx];
-        Struct_1415359a0_obj* obj = entry->unk00;
-        if (obj->unk30 != nullptr) {
+        Struct_1415359a0_obj* obj = entry->geometry;
+        if (obj->parent != nullptr) {
             uint32_t flags = obj->flags;
             if (((uint8_t)(flags >> 20) & 1) == 0 && (flags & 1) == 0) {
                 uint32_t subCount = entry->subCount;
                 if (subCount > 0) {
                     uint32_t subIdx = (uint32_t)rand() % subCount;
-                    Struct_1415359a0_subEntry* subEntry = (Struct_1415359a0_subEntry*)&((Struct_1415359a0_a0_el*)entry->unk08)[(uint64_t)subIdx];
+                    Struct_1415359a0_subEntry* subEntry = (Struct_1415359a0_subEntry*)&((Struct_1415359a0_a0_el*)entry->edges)[(uint64_t)subIdx];
                     float t = (float)rand() * 0.000030518509f;
-                    float* endPoint = sub_141536850(&subEntry->unk10);
+                    float* endPoint = sub_141536850(&subEntry->endVertex);
                     float invT = 1.0f - t;
                     float* startPoint = sub_141536850(subEntry);
 
@@ -197,17 +197,17 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
                     dir.y = 0.0f;
                     NiPoint3_Unitize(&dir);
 
-                    Struct_1415359a0_node_2* node = (Struct_1415359a0_node_2*)subEntry->unk00;
+                    Struct_1415359a0_node_2* node = (Struct_1415359a0_node_2*)subEntry->node;
                     const float* mat = NiMatrix3_IDENTITY;
                     if (node != nullptr) {
                         int64_t boneIdx = subEntry->boneIndex;
                         if (boneIdx < 0) {
-                            mat = &((Struct_1415359a0_node_3*)node)->unk7C;
+                            mat = &((Struct_1415359a0_node_3*)node)->worldRotation;
                         } else {
-                            Struct_1415359a0_boneEntry* boneEntry = (Struct_1415359a0_boneEntry*)&((Struct_1415359a0_unk130_el*)node->unk130)[boneIdx];
+                            Struct_1415359a0_boneEntry* boneEntry = (Struct_1415359a0_boneEntry*)&((Struct_1415359a0_unk130_el*)node->boneEntries)[boneIdx];
                             Struct_1415359a0_boneNode* boneNode = boneEntry->boneNode;
-                            const float* altMat = (const float*)&boneEntry->unk34;
-                            mat = &boneNode->unk7C;
+                            const float* altMat = (const float*)&boneEntry->localTransform;
+                            mat = &boneNode->worldRotation;
                             if (boneNode == nullptr) {
                                 mat = altMat;
                             }
@@ -246,9 +246,9 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
                                     if ((vdesc & 0x200800000000000ULL) != 0) {
                                         uint32_t nOff = (vdesc >> 14) & 0x3C;
                                         Struct_1415359a0_nptr* nptr = (Struct_1415359a0_nptr*)((uint8_t*)vptr + nOff);
-                                        outNormal->x = (float)nptr->unk00 * 0.0078431377f - 1.0f;
-                                        outNormal->y = (float)nptr->unk01 * 0.0078431377f - 1.0f;
-                                        outNormal->z = (float)nptr->unk02 * 0.0078431377f - 1.0f;
+                                        outNormal->x = (float)nptr->normalX * 0.0078431377f - 1.0f;
+                                        outNormal->y = (float)nptr->normalY * 0.0078431377f - 1.0f;
+                                        outNormal->z = (float)nptr->normalZ * 0.0078431377f - 1.0f;
                                     } else {
                                         outNormal->x = vx;
                                         outNormal->y = outPos->y;
@@ -258,7 +258,7 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
 
                                     if (applyTransform) {
                                         float scale = obj->scale;
-                                        const float* m = &obj->unk7C;
+                                        const float* m = &obj->worldRotation;
                                         float px = outPos->x;
                                         float py = outPos->y;
                                         float pz = outPos->z;

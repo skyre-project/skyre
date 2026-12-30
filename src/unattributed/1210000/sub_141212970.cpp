@@ -9,7 +9,7 @@ namespace {
 // Struct_141212970_lastRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141212970_lastRef {
     unsigned char _pad_0[0x2C0];
-    unsigned char unk2C0[0x8];  // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212970_lastRef) == 0x2C8, "Struct_141212970_lastRef layout");
 }
@@ -18,12 +18,12 @@ namespace {
 // Struct_141212970_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212970_child {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x2B0];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char navmeshBounds[0x2B0];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk2B8;                // 2B8
     unsigned char _pad_2BC[0x4];
-    unsigned char unk2C0[0x30];         // 2C0  src: SHAPE (embedded object: address only)
-    float unk2F0;                       // 2F0
-    float unk2F4;                       // 2F4
+    unsigned char location[0x30];         // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float searchRadius;                       // 2F0  src: GUESS (medium)
+    float searchHeight;                       // 2F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141212970_child) == 0x2F8, "Struct_141212970_child layout");
 }
@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_141212970_child) == 0x2F8, "Struct_141212970_child l
 namespace {
 // Struct_141212970_lastChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212970_lastChild {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x2B8];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0[0x8];          // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char navmeshBounds[0x2B8];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char location[0x8];          // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212970_lastChild) == 0x2C8, "Struct_141212970_lastChild layout");
 }
@@ -42,8 +42,8 @@ static_assert(sizeof(Struct_141212970_lastChild) == 0x2C8, "Struct_141212970_las
 namespace {
 // Struct_141212970_ownerLockObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141212970_ownerLockObj {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212970_ownerLockObj) == 0x8, "Struct_141212970_ownerLockObj layout");
 }
@@ -81,14 +81,14 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
             ++index;
             // retail +0xa8: r9 = child + 8, xmm2 = [child + 0x2f4], xmm1 = [child + 0x2f0], rcx = child + 0x2c0 (Hex-Rays dropped the two
             // floats: the open-edge search radius was garbage, so no actor ever got navmesh bounds)
-            ((void (*)(void*, float, float, void*))sub_1412486f0)(&child->unk2C0, child->unk2F0, child->unk2F4, &child->unk08);
+            ((void (*)(void*, float, float, void*))sub_1412486f0)(&child->location, child->searchRadius, child->searchHeight, &child->navmeshBounds);
             child->unk2B8 = 0;
             if (self->unk20 == 1) {
                 volatile long** childSlots = *(volatile long***)&self->unk10;  // src: GUESS (medium)
                 if (childSlots) {
                     volatile Struct_141212970_lastRef* lastRef = (Struct_141212970_lastRef*)*childSlots;  // src: GUESS (medium)
                     if (lastRef && _InterlockedExchangeAdd((volatile long*)lastRef, -1) == 1) {
-                        BSPathingLocation_dtor_b6ab0((void*)lastRef->unk2C0);  // retail +0xf3 lea rcx,[rdi+0x2c0] (was +0xB0)
+                        BSPathingLocation_dtor_b6ab0((void*)lastRef->location);  // retail +0xf3 lea rcx,[rdi+0x2c0] (was +0xB0)
                         BSTArray_dtor_12bf0((void*)((volatile long*)lastRef + 2));
                         operator_delete_sized((void*)lastRef, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                     }
@@ -96,9 +96,9 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
                 }
             } else {
                 volatile Struct_141212970_lastChild* lastChild = (Struct_141212970_lastChild*)**(volatile long***)&self->unk10;  // src: GUESS (medium)
-                if (lastChild && _InterlockedExchangeAdd(&lastChild->unk00, -1) == 1) {
-                    BSPathingLocation_dtor_b6ab0((void*)&lastChild->unk2C0);
-                    BSTArray_dtor_12bf0((void*)&lastChild->unk08);
+                if (lastChild && _InterlockedExchangeAdd(&lastChild->refCount, -1) == 1) {
+                    BSPathingLocation_dtor_b6ab0((void*)&lastChild->location);
+                    BSTArray_dtor_12bf0((void*)&lastChild->navmeshBounds);
                     operator_delete_sized((void*)lastChild, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                 }
                 BSTArrayBase_MoveItems(&self->unk20, (char*)self->unk10, 0, 1, self->unk20 - 1, 8);
@@ -106,8 +106,8 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
             }
             result = _InterlockedExchangeAdd((volatile long*)child, -1);
             if (result == 1) {
-                BSPathingLocation_dtor_b6ab0(&child->unk2C0);
-                BSTArray_dtor_12bf0(&child->unk08);
+                BSPathingLocation_dtor_b6ab0(&child->location);
+                BSTArray_dtor_12bf0(&child->navmeshBounds);
                 operator_delete_sized(child, 0x2f8);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
         } while (self->unk20 != 0);
@@ -117,13 +117,13 @@ extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medi
         _mm_lfence();
         result = GetCurrentThreadId();
     }
-    if (ownerLock && ownerLockObj->unk00 == result) {
-        if (ownerLockObj->unk04 == 1) {
-            ownerLockObj->unk00 = 0;
+    if (ownerLock && ownerLockObj->owningThread == result) {
+        if (ownerLockObj->lockCount == 1) {
+            ownerLockObj->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&ownerLockObj->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&ownerLockObj->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&ownerLockObj->unk04);
+            _InterlockedDecrement((volatile long*)&ownerLockObj->lockCount);
         }
         return tag.saved;
     }

@@ -95,10 +95,10 @@ struct Struct_140407fc0_entry {
     unsigned char _pad_C[0x4];
     char* retVal;                        // 10  src: GUESS (low)
     char* handleSlot;                        // 18  src: GUESS (low)
-    unsigned int unk20;                 // 20
+    unsigned int refHandle;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x30];          // 28  src: SHAPE (embedded object: address only)
-    long long unk58;                    // 58
+    unsigned char eventList[0x30];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long startTime;                    // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140407fc0_entry) == 0x60, "Struct_140407fc0_entry layout");
 }
@@ -135,9 +135,9 @@ static_assert(sizeof(Struct_140408940_node) == 0x18, "Struct_140408940_node layo
 namespace {
 // Struct_140407fc0_subList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407fc0_subList {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* storage;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (low)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -443,23 +443,23 @@ long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) *
         Struct_140407fc0_entry* entry = (Struct_140407fc0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (low)
         if (entry) {
             unsigned handleOut /* src: GUESS (low) */;
-            entry->unk20 = *TESObjectREFR_GetHandle_f60c0(collidableRef, &handleOut);  // src: GUESS (low)
+            entry->refHandle = *TESObjectREFR_GetHandle_f60c0(collidableRef, &handleOut);  // src: GUESS (low)
             entry->handleSlot = handleSlot;
             entry->unk08 = 0;
             entry->retVal = 0;
             entry->unk00 = TriggerEntry_vftable;
-            Struct_140407fc0_subList* subList /* src: GUESS (low) */ = (Struct_140407fc0_subList*)&entry->unk28;
+            Struct_140407fc0_subList* subList /* src: GUESS (low) */ = (Struct_140407fc0_subList*)&entry->eventList;
             subList->unk28 = 0;
             subList->unk18 = 0;
             subList->unk20 = 0;
             subList->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
-            subList->unk0C = 0x14;
-            subList->unk08 = 0;
+            subList->capacity = 0x14;
+            subList->count = 0;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            subList->unk00 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);
-            entry->unk58 = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
-            entry->unk58 = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
+            subList->storage = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);
+            entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
+            entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
         } else {
             entry = 0;
         }

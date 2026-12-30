@@ -12,10 +12,10 @@ namespace {
 // Struct_14160a0f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160a0f0_node {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float offsetX;                        // 0C  src: GUESS (medium)
+    float offsetY;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160a0f0_node) == 0x38, "Struct_14160a0f0_node layout");
 }
@@ -24,31 +24,31 @@ namespace {
 // Struct_14160a0f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160a0f0_self {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isVisible;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x20];
-    char unk58;                         // 58
-    char unk59;                         // 59
+    char isSymmetricFrame;                         // 58  src: GUESS (low)
+    char isFramed;                         // 59  src: GUESS (medium)
     unsigned char _pad_5A[0x12];
-    float unk6C;                        // 6C
+    float leftScreenWidth;                        // 6C  src: GUESS (medium)
     float scaleLeft;                        // 70  src: GUESS (low)
     float scaleTop;                        // 74  src: GUESS (low)
     float scaleRight;                        // 78  src: GUESS (low)
-    float unk7C;                        // 7C
+    float rightScreenWidth;                        // 7C  src: GUESS (medium)
     float cornerTop;                        // 80  src: GUESS (low)
     float cornerLeft;                        // 84  src: GUESS (low)
     float cornerRight;                        // 88  src: GUESS (low)
     unsigned char _pad_8C[0x10];
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float tintAlpha;                        // 9C  src: GUESS (medium)
+    float tintRed;                        // A0  src: GUESS (medium)
+    float tintGreen;                        // A4  src: GUESS (medium)
+    float tintBlue;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
     void* verts;  // B0  src: GUESS (low)
 };
@@ -97,16 +97,16 @@ struct QuadData {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) */, Opaque_14160a0f0_ctx* ctx /* src: GUESS (medium) */) {
-    if (self->verts && self->unk08) {
+    if (self->verts && self->isVisible) {
         PushMenuViewport(ctx);
         BeginMenuDisplay();
 
         ColorMatrix mat;  // src: GUESS (medium)
         GRenderer_Cxform_ctor(&mat);
-        mat.m[0] = self->unkA0;
-        mat.m[2] = self->unkA4;
-        mat.m[4] = self->unkA8;
-        mat.m[6] = self->unk9C;
+        mat.m[0] = self->tintRed;
+        mat.m[2] = self->tintGreen;
+        mat.m[4] = self->tintBlue;
+        mat.m[6] = self->tintAlpha;
         mat.m[1] = 0.0f;
         mat.m[3] = 0.0f;
         mat.m[5] = 0.0f;
@@ -115,25 +115,25 @@ extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) *
         void* renderer = g_pGRenderer;  // src: GUESS (medium)
         (*(void (**)(void*, ColorMatrix*))(*(char**)renderer + 0x80))(renderer, &mat);
 
-        float bottom = self->unk18;  // src: GUESS (low)
-        float right = self->unk14;  // src: GUESS (low)
-        float top = self->unk10;  // src: GUESS (low)
-        float left = self->unk0C;  // src: GUESS (low)
+        float bottom = self->bottom;  // src: GUESS (low)
+        float right = self->right;  // src: GUESS (low)
+        float top = self->top;  // src: GUESS (low)
+        float left = self->left;  // src: GUESS (low)
 
         // walk the child chain and accumulate its offsets into the rect
-        for (Struct_14160a0f0_node* node = (Struct_14160a0f0_node*)self->unk30; node; node = (Struct_14160a0f0_node*)node->unk30) {  // src: GUESS (medium)
-            left += node->unk0C;
-            right += node->unk0C;
-            top += node->unk10;
-            bottom += node->unk10;
+        for (Struct_14160a0f0_node* node = (Struct_14160a0f0_node*)self->parent; node; node = (Struct_14160a0f0_node*)node->parent) {  // src: GUESS (medium)
+            left += node->offsetX;
+            right += node->offsetX;
+            top += node->offsetY;
+            bottom += node->offsetY;
         }
 
         float* verts = (float*)self->verts;  // src: GUESS (low)
-        if (self->unk59) {
+        if (self->isFramed) {
             float scaleRight = self->scaleRight;  // src: GUESS (low)
-            float f6c = self->unk6C;  // src: GUESS (low)
+            float f6c = self->leftScreenWidth;  // src: GUESS (low)
             float scaleLeft = self->scaleLeft;  // src: GUESS (low)
-            if (self->unk58) {
+            if (self->isSymmetricFrame) {
                 float scaleTop = self->scaleTop;  // src: GUESS (low)
                 verts[4] = left;
                 verts[5] = top;
@@ -143,7 +143,7 @@ extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) *
             } else {
                 float cornerLeft = self->cornerLeft;  // src: GUESS (low)
                 float cornerRight = self->cornerRight;  // src: GUESS (low)
-                float f7c = self->unk7C;  // src: GUESS (low)
+                float f7c = self->rightScreenWidth;  // src: GUESS (low)
                 float cornerTop = self->cornerTop;  // src: GUESS (low)
                 float scaleTop = self->scaleTop;  // src: GUESS (low)
                 verts[4] = left;

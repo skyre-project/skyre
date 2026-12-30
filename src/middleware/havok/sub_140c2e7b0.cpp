@@ -20,7 +20,7 @@ namespace {
 // Struct_140c2e7b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2e7b0_a3 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char agentDataEnd[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2e7b0_a3) == 0x48, "Struct_140c2e7b0_a3 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140c2e7b0_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2e7b0_v20 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2e7b0_v20) == 0x14, "Struct_140c2e7b0_v20 layout");
 }
@@ -38,10 +38,10 @@ namespace {
 // Struct_140c2e7b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2e7b0_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char rotationRowX[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationRowY[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationRowZ[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char translation[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2e7b0_a1) == 0x68, "Struct_140c2e7b0_a1 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140c2e7b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2e7b0_unk00 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char halfExtents[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2e7b0_unk00) == 0x38, "Struct_140c2e7b0_unk00 layout");
 }
@@ -64,10 +64,10 @@ struct Struct_140c2e7b0_v12;
 namespace {
 // Struct_140c2e7b0_A: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2e7b0_A {
-    Struct_140c2e7b0_v11* unk00;        // 00
-    Struct_140c2e7b0_v12* unk08;        // 08
+    Struct_140c2e7b0_v11* bodyA;        // 00  src: GUESS (medium)
+    Struct_140c2e7b0_v12* bodyB;        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_140c2e7b0_v20* unk18;        // 18
+    Struct_140c2e7b0_v20* collisionInput;        // 18  src: GUESS (medium)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_140c2e7b0_A) == 0x28, "Struct_140c2e7b0_A layout");
@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_140c2e7b0_v11_unk00) == 0x38, "Struct_140c2e7b0_v11_
 namespace {
 // Struct_140c2e7b0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2e7b0_v11 {
-    Struct_140c2e7b0_v11_unk00* unk00;  // 00
+    Struct_140c2e7b0_v11_unk00* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* collisionInput;  // 10  src: GUESS (low)
 };
@@ -106,9 +106,9 @@ static_assert(sizeof(Struct_140c2e7b0_v12_unk00) == 0x38, "Struct_140c2e7b0_v12_
 namespace {
 // Struct_140c2e7b0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2e7b0_v12 {
-    Struct_140c2e7b0_v12_unk00* unk00;  // 00
+    Struct_140c2e7b0_v12_unk00* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2e7b0_v12) == 0x18, "Struct_140c2e7b0_v12 layout");
 }
@@ -156,21 +156,21 @@ extern "C" char* sub_140c2e7b0(void*** self /* src: GUESS (medium) */, char* out
     trace(str_TtBoxBox3);
 
     Struct_140c2e7b0_A* A = (Struct_140c2e7b0_A*)self;
-    Struct_140c2e7b0_v11* unk00 = A->unk00;
-    Struct_140c2e7b0_v12* unk08 = A->unk08;
-    __m128 separatingNormal = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk60;
-    char** unk10 = (char**)unk08->unk10;
-    __m128 rotationRowA = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk30;
-    __m128 rotationRowB = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk40;
-    __m128 centerB = splat_add((char*)&unk08->unk00->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk08->unk00)->unk30);
+    Struct_140c2e7b0_v11* unk00 = A->bodyA;
+    Struct_140c2e7b0_v12* unk08 = A->bodyB;
+    __m128 separatingNormal = *(__m128*)((Struct_140c2e7b0_a1*)self)->translation;
+    char** unk10 = (char**)unk08->motion;
+    __m128 rotationRowA = *(__m128*)((Struct_140c2e7b0_a1*)self)->rotationRowX;
+    __m128 rotationRowB = *(__m128*)((Struct_140c2e7b0_a1*)self)->rotationRowY;
+    __m128 centerB = splat_add((char*)&unk08->shape->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk08->shape)->halfExtents);
     char** collisionInput = (char**)unk00->collisionInput;
-    __m128 halfExtentsA = splat_add((char*)&unk00->unk00->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk00->unk00)->unk30);
-    Struct_140c2e7b0_v20* unk18 = A->unk18;
-    __m128 boxShapeB = _mm_load_ss(&unk18->unk10);
+    __m128 halfExtentsA = splat_add((char*)&unk00->shape->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk00->shape)->halfExtents);
+    Struct_140c2e7b0_v20* unk18 = A->collisionInput;
+    __m128 boxShapeB = _mm_load_ss(&unk18->tolerance);
     char* unk20 = (char*)A->unk20;
 
     Frame f;
-    f.v30 = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk50;
+    f.v30 = *(__m128*)((Struct_140c2e7b0_a1*)self)->rotationRowZ;
     f.v31 = separatingNormal;
     f.v38 = kFloat_0p01_copy3;
     f.v27[2] = unk18;
@@ -196,5 +196,5 @@ extern "C" char* sub_140c2e7b0(void*** self /* src: GUESS (medium) */, char* out
 
     trace(str_Et);
 
-    return (char*)&manifold->unk40;
+    return (char*)&manifold->agentDataEnd;
 }

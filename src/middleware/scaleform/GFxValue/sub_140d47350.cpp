@@ -10,7 +10,7 @@ namespace {
 // Struct_140d47350_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47350_t {
     unsigned char _pad_0[0xF0];
-    void* unkF0;  // F0
+    void* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47350_t) == 0xF8, "Struct_140d47350_t layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d47350_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47350_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d47350_v12) == 0x18, "Struct_140d47350_v12 layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d47350_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47350_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d47350_v14) == 0x18, "Struct_140d47350_v14 layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d47350_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47350_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d47350_v15) == 0x18, "Struct_140d47350_v15 layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d47350_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d47350_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d47350_v16) == 0x18, "Struct_140d47350_v16 layout");
@@ -59,9 +59,9 @@ namespace {
 // Struct_140d47350_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d47350_v11 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* emptyStringNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4E0];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47350_v11) == 0x500, "Struct_140d47350_v11 layout");
 }
@@ -119,34 +119,34 @@ extern "C" long long sub_140d47350(GFxPlaceObject3* self, GFxSprite* sprite) {
     switch (f.b.v28) {
     case 0:
         t = (Struct_140d47350_t*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
-        unkF0 = (Struct_140d47350_v11*)t->unkF0;
+        unkF0 = (Struct_140d47350_v11*)t->globalContext;
         if (f.b.v27) {
-            stringNode = (Struct_140d47350_v15*)GASStringManager_CreateStringNode_09c80((char*)unkF0->unk4F8, f.b.v27);
+            stringNode = (Struct_140d47350_v15*)GASStringManager_CreateStringNode_09c80((char*)unkF0->stringManager, f.b.v27);
             copy = (Struct_140d47350_v14*)stringNode;
             flags = 2;
-            ++stringNode->unk10;
+            ++stringNode->refCount;
             unk10 = (Struct_140d47350_v12*)f.v18[0];
         } else {
-            unk10 = (Struct_140d47350_v12*)unkF0->unk10;
+            unk10 = (Struct_140d47350_v12*)unkF0->emptyStringNode;
             flags = 1;
             copy = (Struct_140d47350_v14*)unk10;
-            ++unk10->unk10;
+            ++unk10->refCount;
             stringNode = (Struct_140d47350_v15*)f.v18[0];
         }
         f.v18[0] = (char*)copy;
-        ++copy->unk10;
+        ++copy->refCount;
         if (flags & 2) {
             flags &= ~2u;
-            if ((stringNode->unk10)-- == 1)
+            if ((stringNode->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)stringNode);
         }
         if (flags & 1) {
-            if ((unk10->unk10)-- == 1)
+            if ((unk10->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)unk10);
         }
         GFxSprite_AddDisplayObject(sprite, &f.b, &f.v18[0], f.b.v26, 0, -1, 4, 0, 0);
         heldNode = (Struct_140d47350_v16*)f.v18[0];
-        if ((heldNode->unk10)-- == 1)
+        if ((heldNode->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)heldNode);
         break;
     case 1:
@@ -154,34 +154,34 @@ extern "C" long long sub_140d47350(GFxPlaceObject3* self, GFxSprite* sprite) {
         break;
     case 2:
         t = (Struct_140d47350_t*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
-        unkF0 = (Struct_140d47350_v11*)t->unkF0;
+        unkF0 = (Struct_140d47350_v11*)t->globalContext;
         if (f.b.v27) {
-            stringNode = (Struct_140d47350_v15*)GASStringManager_CreateStringNode_09c80((char*)unkF0->unk4F8, f.b.v27);
+            stringNode = (Struct_140d47350_v15*)GASStringManager_CreateStringNode_09c80((char*)unkF0->stringManager, f.b.v27);
             copy = (Struct_140d47350_v14*)stringNode;
             flags = 8;
-            ++stringNode->unk10;
+            ++stringNode->refCount;
             unk10 = (Struct_140d47350_v12*)f.v18[0];
         } else {
-            unk10 = (Struct_140d47350_v12*)unkF0->unk10;
+            unk10 = (Struct_140d47350_v12*)unkF0->emptyStringNode;
             flags = 4;
             copy = (Struct_140d47350_v14*)unk10;
-            ++unk10->unk10;
+            ++unk10->refCount;
             stringNode = (Struct_140d47350_v15*)f.v18[0];
         }
         f.v18[0] = (char*)copy;
-        ++copy->unk10;
+        ++copy->refCount;
         if (flags & 8) {
             flags &= ~8u;
-            if ((stringNode->unk10)-- == 1)
+            if ((stringNode->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)stringNode);
         }
         if (flags & 4) {
-            if ((unk10->unk10)-- == 1)
+            if ((unk10->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)unk10);
         }
         GFxSprite_ReplaceDisplayObject_651f0(sprite, &f.b, &f.v18[0]);
         heldNode = (Struct_140d47350_v16*)f.v18[0];
-        if ((heldNode->unk10)-- == 1)
+        if ((heldNode->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)heldNode);
         break;
     default:

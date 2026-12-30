@@ -11,7 +11,7 @@ namespace {
 // Struct_140577690_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140577690_ptr {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char pixelBytes[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577690_ptr) == 0x8, "Struct_140577690_ptr layout");
 }
@@ -21,18 +21,18 @@ namespace {
 // Struct_140577690_strSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577690_strSlot {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int isLoaded;                          // 18  src: GUESS (medium)
+    int updateCount;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577690_strSlot) == 0x20, "Struct_140577690_strSlot layout");
 }
 namespace {
 // Struct_140577690_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577690_target {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* pObjectInterface;                        // 00  src: GUESS (low) (field of GFxValue)
+    unsigned int Type;                 // 08  src: GUESS (low) (field of GFxValue)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* displayObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140577690_target) == 0x18, "Struct_140577690_target layout");
 }
@@ -41,13 +41,13 @@ namespace {
 struct Struct_140577690_req {
     void* memberName;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* textureName;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned long long bufStart;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    int unk30;  // 30
+    int bufferSize;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x3C];
-    void* unk70;                        // 70
+    void* callback;                        // 70  src: GUESS (medium)
     unsigned long long callbackContext;           // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577690_req) == 0x80, "Struct_140577690_req layout");
@@ -217,7 +217,7 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
         stbi.f30 = 0;
         stbi.start = bufStart;
         stbi.cur = bufStart;
-        stbi.end = bufStart + req->unk30;
+        stbi.end = bufStart + req->bufferSize;
 
         int ok = stbi_check_png_header((char*)&stbi);
         stbi.cur = stbi.start;
@@ -287,7 +287,7 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
 
         NiSourceTexture* obj = nullptr;
         {
-            const char* name = (const char*)req->unk10;
+            const char* name = (const char*)req->textureName;
             const char* s = name ? name : str_Empty_19;
             char* strSlot = (char*)texture;
             TempFixedStr tmp(&strSlot, s);
@@ -299,7 +299,7 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
         } else if (comp == 3) {
             // Expand RGB to RGBA with opaque alpha.
             if (numPixels > 0) {
-                char* dst = (char*)((Struct_140577690_ptr*)scrap.ptr)->unk02;
+                char* dst = (char*)((Struct_140577690_ptr*)scrap.ptr)->pixelBytes;
                 char* src = pixels + 2;
                 size_t n = (uint32_t)numPixels;
                 do {
@@ -319,8 +319,8 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
         obj->rendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, width, heightCopy, scrap.ptr, 0, 0x1C, 0);
         BSScaleformExternalTexture_SetTexture((volatile long**)texture, (volatile long*)obj);
         BSScaleformExternalTexture_QGamebryoTexture((char*)texture);
-        texture->unk18 = 1;
-        ++texture->unk1C;
+        texture->isLoaded = 1;
+        ++texture->updateCount;
 
     skip_upload:
         zero = 0;
@@ -329,19 +329,19 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
     }
 
     if (target) {
-        uint32_t flags = target->unk08 & 0x8F;
+        uint32_t flags = target->Type & 0x8F;
         if (flags - 6 <= 2) {
             GFxVal val;
             const char* memberName = (const char*)req->memberName;
             const char* memberKey = memberName ? memberName : defStr;
-            if (GFxValue_ObjectInterface_GetMember((void**)target->unk00, (VObj*)target->unk10, (void*)memberKey, (char*)&val, flags == 8)) {
-                const char* textureName = (const char*)req->unk10;
+            if (GFxValue_ObjectInterface_GetMember((void**)target->pObjectInterface, (VObj*)target->displayObject, (void*)memberKey, (char*)&val, flags == 8)) {
+                const char* textureName = (const char*)req->textureName;
                 if (textureName)
                     defStr = textureName;
                 const char* argName = defStr;
                 bool hasTex = (texture != nullptr);
                 int64_t callbackContext = req->callbackContext;
-                void* fn = req->unk70;
+                void* fn = req->callback;
                 if (!fn)
                     std_Xbad_function_call();
                 (*(void(__fastcall**)(void*, int64_t*, bool*, const char**, GFxVal*))(*(char**)fn + 0x10))(

@@ -18,7 +18,7 @@ namespace {
 // Struct_14099a680_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099a680_v19 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraDataList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099a680_v19) == 0x78, "Struct_14099a680_v19 layout");
 }
@@ -29,8 +29,8 @@ struct Struct_14099a680_rec;
 namespace {
 // Struct_14099a680_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099a680_a1 {
-    Struct_14099a680_rec* unk00;        // 00
-    unsigned int unk08;                 // 08
+    Struct_14099a680_rec* entries;        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14099a680_a1) == 0x10, "Struct_14099a680_a1 layout");
@@ -40,10 +40,10 @@ namespace {
 // Struct_14099a680_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099a680_rec {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refHandle;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
+    unsigned char displayName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int kind;                          // 18  src: GUESS (medium)
     int unk1C;                          // 1C
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
@@ -89,16 +89,16 @@ extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low)
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)object;
-    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)((__int64)object + 0x10), (IAllocatorFunctor*)&f, object->unk08, 0x38);
+    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)((__int64)object + 0x10), (IAllocatorFunctor*)&f, object->capacity, 0x38);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (result != 0xFFFFFFFFu) {
         int unk08 = *handlePtr;
-        Struct_14099a680_rec* rec = &object->unk00[(__int64)result];
+        Struct_14099a680_rec* rec = &object->entries[(__int64)result];
         rec->unk00 = 0;
-        rec->unk08 = unk08;
-        char** unk10 = (char**)&rec->unk10;
-        BGSLocalizedString_ctor(&rec->unk10);
-        rec->unk18 = kind;
+        rec->refHandle = unk08;
+        char** unk10 = (char**)&rec->displayName;
+        BGSLocalizedString_ctor(&rec->displayName);
+        rec->kind = kind;
         rec->unk1C = a4;
         rec->unk20 = -1;
         rec->unk28 = 0;
@@ -107,13 +107,13 @@ extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low)
             UpdateTaggedString(unk10, str);
         } else if (!kind && a4 == 1) {
             Struct_14099a680_v19* targetRef = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&rec->unk08, (char**)&targetRef);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&rec->refHandle, (char**)&targetRef);
             ObjRef g;
             g.p = (char*)targetRef;
             if (targetRef) {
                 char* teleportDoor = (char*)((void* (*)(char*))TESObjectREFR_GetTeleport)((char*)targetRef);
                 if (teleportDoor) {
-                    void* defaultActivateText = ExtraDataList_GetTeleportName(&targetRef->unk70);
+                    void* defaultActivateText = ExtraDataList_GetTeleportName(&targetRef->extraDataList);
                     BSFixedString_assign_b11e0(unk10, (char**)defaultActivateText);
                     if (!BGSLocalizedString_QLength(unk10)) {
                         void* byHandle = DoorTeleportData_GetTeleportCellMapName(teleportDoor);

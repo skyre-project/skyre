@@ -14,7 +14,7 @@ namespace {
 // Struct_141562030_newBuckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562030_newBuckets {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562030_newBuckets) == 0x10, "Struct_141562030_newBuckets layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_141562030_oldEnt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141562030_oldEnt {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562030_oldEnt) == 0x10, "Struct_141562030_oldEnt layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_141562030_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562030_cand {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562030_cand) == 0x10, "Struct_141562030_cand layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_141562030_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562030_walk {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562030_walk) == 0x10, "Struct_141562030_walk layout");
 }
@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_141562030_freeSlot) == 0x10, "Struct_141562030_freeS
 namespace {
 // Struct_141562030_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562030_head {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long freeSlot;  // 08  src: GUESS (low)
 };
@@ -84,9 +84,9 @@ namespace {
 // Struct_141562030_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562030_table {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int freeCursor;                          // 0C  src: GUESS (low)
     unsigned long long freeSlot;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     Struct_141562030_buckets* buckets;  // 20  src: GUESS (medium)
@@ -109,7 +109,7 @@ struct Ent16 {
 }
 
 extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (medium) hash table object */) {
-    int bucketCount = table->unk04;  // src: GUESS (medium) current bucket count
+    int bucketCount = table->capacity;  // src: GUESS (medium) current bucket count
     char* oldBuckets = (char*)table->buckets;  // src: GUESS (medium) old bucket array
     unsigned newCount = 2 * (unsigned)bucketCount;  // src: GUESS (medium) new bucket count
     if (!bucketCount)
@@ -118,11 +118,11 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
         MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
     Struct_141562030_newBuckets* newBuckets = (Struct_141562030_newBuckets*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * newCount, 0, false);  // src: GUESS (medium) new bucket array
     *(char**)&table->buckets = (char*)newBuckets;
-    table->unk04 = newCount;
-    table->unk08 = newCount;
-    table->unk0C = newCount;
+    table->capacity = newCount;
+    table->freeCount = newCount;
+    table->freeCursor = newCount;
     if (newBuckets && newCount) {
-        unsigned long long* zeroPtr = &newBuckets->unk08;  // src: GUESS (medium) walks bucket link fields
+        unsigned long long* zeroPtr = &newBuckets->next;  // src: GUESS (medium) walks bucket link fields
         do {
             *zeroPtr = 0;
             zeroPtr += 2;
@@ -132,28 +132,28 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
     if (oldBuckets) {
         for (Struct_141562030_oldEnt* oldEnt = (Struct_141562030_oldEnt*)oldBuckets; bucketCount; ++oldEnt) {  // src: GUESS (medium) old entry cursor
             --bucketCount;
-            if (oldEnt->unk08) {
+            if (oldEnt->next) {
                 char* buckets = (char*)table->buckets;  // src: GUESS (medium) current bucket array
                 if (buckets) {
-                    int mask = table->unk04 - 1;  // src: GUESS (medium) bucket index mask
+                    int mask = table->capacity - 1;  // src: GUESS (medium) bucket index mask
                     Struct_141562030_head* head = (Struct_141562030_head*)&((Struct_141562030_freeSlot_el*)buckets)[((unsigned)mask & *(unsigned*)oldEnt)];  // src: GUESS (medium) target bucket
                     if (head->freeSlot) {
-                        int freeCount = table->unk08;  // src: GUESS (medium) free slot count
+                        int freeCount = table->freeCount;  // src: GUESS (medium) free slot count
                         Struct_141562030_freeSlot* freeSlot = 0;  // src: GUESS (medium) free slot found by scan
                         if (freeCount) {
-                            int freeIdx = table->unk0C;  // src: GUESS (medium) free slot index
+                            int freeIdx = table->freeCursor;  // src: GUESS (medium) free slot index
                             Struct_141562030_cand* cand;  // src: GUESS (medium) scan candidate
                             do {
                                 cand = (Struct_141562030_cand*)&((Struct_141562030_freeSlot_el*)buckets)[(unsigned)(mask & (freeIdx - 1))];
                                 freeIdx = mask & (freeIdx - 1);
-                                table->unk0C = freeIdx;
-                                if (cand->unk08)
+                                table->freeCursor = freeIdx;
+                                if (cand->next)
                                     cand = (Struct_141562030_cand*)freeSlot;
                                 freeSlot = (Struct_141562030_freeSlot*)cand;
                             } while (!cand);
-                            table->unk08 = freeCount - 1;
+                            table->freeCount = freeCount - 1;
                         }
-                        Struct_141562030_prev* prev = (Struct_141562030_prev*)&((Struct_141562030_freeSlot_el*)buckets)[((unsigned)head->unk00 & (unsigned)mask)];  // src: GUESS (medium) chain predecessor
+                        Struct_141562030_prev* prev = (Struct_141562030_prev*)&((Struct_141562030_freeSlot_el*)buckets)[((unsigned)head->key & (unsigned)mask)];  // src: GUESS (medium) chain predecessor
                         if ((char*)head == (char*)prev) {
                             if (freeSlot) {
                                 *(Ent16*)freeSlot = *(Ent16*)oldEnt;
@@ -166,7 +166,7 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
                                 head->freeSlot = (unsigned long long)freeSlot;
                             }
                         } else {
-                            for (Struct_141562030_walk* walk = (Struct_141562030_walk*)prev->freeSlot; (char*)walk != (char*)head; walk = (Struct_141562030_walk*)walk->unk08)  // src: GUESS (medium) chain walk
+                            for (Struct_141562030_walk* walk = (Struct_141562030_walk*)prev->freeSlot; (char*)walk != (char*)head; walk = (Struct_141562030_walk*)walk->next)  // src: GUESS (medium) chain walk
                                 prev = (Struct_141562030_prev*)walk;
                             if (freeSlot) {
                                 *(Ent16*)freeSlot = *(Ent16*)head;
@@ -181,7 +181,7 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
                     } else {
                         *(Ent16*)head = *(Ent16*)oldEnt;
                         head->freeSlot = table->freeSlot;
-                        --table->unk08;
+                        --table->freeCount;
                     }
                 }
             }

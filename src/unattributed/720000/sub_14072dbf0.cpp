@@ -24,7 +24,7 @@ namespace {
 // Struct_14072dbf0_p_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14072dbf0_p_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_14072dbf0_oldF8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072dbf0_oldF8 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072dbf0_oldF8) == 0xC, "Struct_14072dbf0_oldF8 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_14072dbf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072dbf0_p {
     unsigned char _pad_0[0xF8];
-    char* unkF8;                        // F8
+    char* movementParameters;                        // F8  src: GUESS (medium)
     unsigned int unk100;                // 100
     unsigned char _pad_104[0x4];
 };
@@ -71,13 +71,13 @@ namespace {
 // Struct_14072dbf0_p50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072dbf0_p50 {
     unsigned char _pad_0[0x3B];
-    char unk3B;  // 3B
+    char isFleeing;  // 3B  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    float unk40;  // 40
+    float heading;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x48];
     float speed;  // 8C  src: GUESS (low)
     unsigned char _pad_90[0x40];
-    unsigned int unkD0;  // D0
+    unsigned int flags;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_14072dbf0_p50) == 0xD8, "Struct_14072dbf0_p50 layout");
@@ -310,11 +310,11 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
                     BSPathingLocation_assign(newProc.p + 0x10, res);
                 }
                 Struct_14072dbf0_p50* fleeRequest = (Struct_14072dbf0_p50*)newProc.p;
-                fleeRequest->unk40 = apActor->GetHeading(0);
-                fleeRequest->unk3B = 1;
+                fleeRequest->heading = apActor->GetHeading(0);
+                fleeRequest->isFleeing = 1;
                 TESRace* raceData = apActor->race;  // src: GUESS (medium)
                 unsigned int bit = ((~(raceData->data.flags >> 20)) & 1) * 4 + 8;
-                fleeRequest->unkD0 = (fleeRequest->unkD0 & 0xFFFFFFF3) | bit;
+                fleeRequest->flags = (fleeRequest->flags & 0xFFFFFFF3) | bit;
 
                 int fleeRadius = TESPackage_GetLocationRadius((long long)fleePkg, apActor);
                 float speed = (float)(unsigned int)fleeRadius;  // src: GUESS (low)
@@ -340,11 +340,11 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
 
                 RefObj actorProc;  // src: GUESS (medium)
                 apActor->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&actorProc.p);
-                Struct_14072dbf0_oldF8* oldF8 = (Struct_14072dbf0_oldF8*)((Struct_14072dbf0_p*)newProc.p)->unkF8;
+                Struct_14072dbf0_oldF8* oldF8 = (Struct_14072dbf0_oldF8*)((Struct_14072dbf0_p*)newProc.p)->movementParameters;
                 if (actorProc.p != (char*)oldF8) {
-                    if (actorProc.p) _InterlockedIncrement((volatile long*)&((Struct_14072dbf0_p_b*)actorProc.p)->unk08[0]);
-                    ((Struct_14072dbf0_p*)newProc.p)->unkF8 = actorProc.p;
-                    if (oldF8 && _InterlockedExchangeAdd((volatile long*)&oldF8->unk08, -1) == 1) {
+                    if (actorProc.p) _InterlockedIncrement((volatile long*)&((Struct_14072dbf0_p_b*)actorProc.p)->refCount[0]);
+                    ((Struct_14072dbf0_p*)newProc.p)->movementParameters = actorProc.p;
+                    if (oldF8 && _InterlockedExchangeAdd((volatile long*)&oldF8->refCount, -1) == 1) {
                         ((PolymorphicObject*)oldF8)->DeletingDtor(1);
                     }
                 }

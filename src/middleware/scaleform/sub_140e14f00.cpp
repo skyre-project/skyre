@@ -27,8 +27,8 @@ namespace {
 struct Struct_140e14f00_lc {
     unsigned char _pad_0[0x28];
     void* next;                        // 28  src: GUESS (medium)
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* head;                        // 30  src: GUESS (medium)
+    void* tail;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e14f00_lc) == 0x40, "Struct_140e14f00_lc layout");
 }
@@ -36,10 +36,10 @@ static_assert(sizeof(Struct_140e14f00_lc) == 0x40, "Struct_140e14f00_lc layout")
 namespace {
 // Struct_140e14f00_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14f00_obj {
-    unsigned long long unk00;           // 00
-    char unk08;                         // 08
+    unsigned long long lockHandle;           // 00  src: GUESS (medium)
+    char isRecursive;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x3];
-    unsigned int unk0C;  // 0C
+    unsigned int lockCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e14f00_obj) == 0x10, "Struct_140e14f00_obj layout");
 }
@@ -89,7 +89,7 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
         di->flink = 0;
         di->ev = CreateEventW(nullptr, 1, 0, nullptr);
     }
-    tail = (Node*)lc->unk38;
+    tail = (Node*)lc->tail;
     if (tail) {
         di->flink = tail;
         tail->next = di;
@@ -97,15 +97,15 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
     } else {
         di->flink = 0;
         di->next = 0;
-        lc->unk30 = di;
+        lc->head = di;
     }
-    lc->unk38 = di;
+    lc->tail = di;
     LeaveCriticalSection(lpCriticalSection);
 
     obj = (Struct_140e14f00_obj*)waiter->waitTarget;
-    obj->unk0C = 0;
-    if (obj->unk08 == 0) {
-        ReleaseSemaphore((HANDLE)obj->unk00, 1, nullptr);
+    obj->lockCount = 0;
+    if (obj->isRecursive == 0) {
+        ReleaseSemaphore((HANDLE)obj->lockHandle, 1, nullptr);
     } else {
         remaining = releaseCount;
         do {
@@ -118,7 +118,7 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
     waitResult = WaitForSingleObject(di->ev, timeoutMs);
     EnterCriticalSection(lpCriticalSection);
     if (waitResult & 0xFFFFFF7Fu) {
-        n = (Node*)lc->unk30;
+        n = (Node*)lc->head;
         if (n) {
             while (n != di) {
                 n = n->next;
@@ -130,13 +130,13 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
             if (fl)
                 fl->next = nx;
             else
-                lc->unk30 = nx;
+                lc->head = nx;
             fl2 = di->flink;
             nx2 = di->next;
             if (nx2)
                 nx2->flink = fl2;
             else
-                lc->unk38 = fl2;
+                lc->tail = fl2;
         }
     } else {
         r = 1;
@@ -151,8 +151,8 @@ LABEL_28:
     pendingWaits = releaseCount;
     do {
         waitTarget = (Struct_140e14f00_obj*)waiter->waitTarget;
-        if (!WaitForSingleObject((HANDLE)waitTarget->unk00, 0xFFFFFFFFu))
-            ++waitTarget->unk0C;
+        if (!WaitForSingleObject((HANDLE)waitTarget->lockHandle, 0xFFFFFFFFu))
+            ++waitTarget->lockCount;
         --pendingWaits;
     } while (pendingWaits);
     return r;

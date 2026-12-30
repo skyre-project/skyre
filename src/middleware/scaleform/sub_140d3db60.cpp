@@ -13,7 +13,7 @@ namespace {
 // Struct_140d3db60_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3db60_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d3db60_rcx60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3db60_rcx60 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* loader;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3db60_rcx60) == 0x30, "Struct_140d3db60_rcx60 layout");
 }
@@ -30,14 +30,14 @@ namespace {
 // Struct_140d3db60_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3db60_v13 {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int taskId;                 // 10  src: GUESS (medium)
+    unsigned int taskState;                 // 14  src: GUESS (low)
     void* loadStates;                        // 18  src: GUESS (low)
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    unsigned long long basePath;           // 20  src: GUESS (medium)
+    unsigned long long url;           // 28  src: GUESS (medium)
+    void* styleSheet;                        // 30  src: GUESS (medium)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
 };
@@ -83,7 +83,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
     if (memory) {
         GFxMovieRoot* r8 = self->pMovieRoot;
         Struct_140d3db60_rcx60* rcx60 = (Struct_140d3db60_rcx60*)(void*)r8->pLevel0Def;
-        void* rbx = rcx60->unk28;
+        void* rbx = rcx60->loader;
         void* rax = (*(void* (**)(void*))(r8->unk10))(&r8->unk10);
         newStates = GFxLoadStates_ctor_f71d0(memory, rbx, rax, 0);
     } else {
@@ -114,18 +114,18 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
         GFxLoadStates* loadStates = self->pLoadStates;
         *(void* volatile*)&styleSheetLoader->unk00 = GRefCountImplCore_vftable;
         *(void* volatile*)&styleSheetLoader->unk00 = GFxTask_vftable;
-        styleSheetLoader->unk08 = 1;
-        styleSheetLoader->unk10 = 0x20001;
+        styleSheetLoader->refCount = 1;
+        styleSheetLoader->taskId = 0x20001;
         *(void* volatile*)&styleSheetLoader->unk00 = DAT_141a2adb8;
-        styleSheetLoader->unk14 = 0;
+        styleSheetLoader->taskState = 0;
         if (loadStates)
             RefCountImpl_AddRef(loadStates);
         styleSheetLoader->loadStates = loadStates;
-        GString_ctor_fc640(&styleSheetLoader->unk20, &fileName);
-        GString_ctor_fc640(&styleSheetLoader->unk28, &pqueueEntry->unk10);
+        GString_ctor_fc640(&styleSheetLoader->basePath, &fileName);
+        GString_ctor_fc640(&styleSheetLoader->url, &pqueueEntry->unk10);
         if (unkC0)
             RefCountImpl_AddRef(unkC0);
-        styleSheetLoader->unk30 = unkC0;
+        styleSheetLoader->styleSheet = unkC0;
         styleSheetLoader->unk38 = 0;
         if (unkC0)
             RefCountImpl_Release(unkC0);
@@ -142,7 +142,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
     (*(void (**)(void*, void*))(*(char**)taskInterface + 8))(taskInterface, self->pTask);
     RefCountImpl_Release(taskInterface);
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3db60_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3db60_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(fileName & 0xFFFFFFFFFFFFFFFCull));
 
     return (unsigned long long*)self;

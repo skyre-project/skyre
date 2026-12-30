@@ -7,7 +7,7 @@ namespace {
 // Struct_140da9bc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9bc0_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9bc0_result) == 0x10, "Struct_140da9bc0_result layout");
 }
@@ -16,10 +16,10 @@ namespace {
 // Struct_140da9bc0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9bc0_v {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long next;                    // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9bc0_v) == 0x20, "Struct_140da9bc0_v layout");
 }
@@ -31,41 +31,41 @@ extern "C" long long sub_140da9bc0(Struct_140da9b00* self, GRefCountCollector_32
     GASObject_ForEachChild_GC((long long)self, prcc);
     v = (Struct_140da9bc0_v*)self->unk78;
     if (v) {
-        result = (Struct_140da9bc0_result*)(--v->unk10 >> 0x1B);
-        if ((v->unk10 & 0x8000000u) == 0) {
-            v->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
-            v->unk08 = (long long)prcc->pLastPtr->pNext;
+        result = (Struct_140da9bc0_result*)(--v->refCount >> 0x1B);
+        if ((v->refCount & 0x8000000u) == 0) {
+            v->prev = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
+            v->next = (long long)prcc->pLastPtr->pNext;
             *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev = (long long)v;
             result = (Struct_140da9bc0_result*)prcc->pLastPtr;
-            result->unk08 = (long long)v;
+            result->next = (long long)v;
             prcc->pLastPtr = (GRefCountBaseGC_323*)v;
-            v->unk10 |= 0x8000000u;
+            v->refCount |= 0x8000000u;
         }
     }
     v = (Struct_140da9bc0_v*)self->unk80;
     if (v) {
-        result = (Struct_140da9bc0_result*)(--v->unk10 >> 0x1B);
-        if ((v->unk10 & 0x8000000u) == 0) {
-            v->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
-            v->unk08 = (long long)prcc->pLastPtr->pNext;
+        result = (Struct_140da9bc0_result*)(--v->refCount >> 0x1B);
+        if ((v->refCount & 0x8000000u) == 0) {
+            v->prev = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
+            v->next = (long long)prcc->pLastPtr->pNext;
             *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev = (long long)v;
             result = (Struct_140da9bc0_result*)prcc->pLastPtr;
-            result->unk08 = (long long)v;
+            result->next = (long long)v;
             prcc->pLastPtr = (GRefCountBaseGC_323*)v;
-            v->unk10 |= 0x8000000u;
+            v->refCount |= 0x8000000u;
         }
     }
     v = (Struct_140da9bc0_v*)self->unk88;
     if (v) {
-        result = (Struct_140da9bc0_result*)(--v->unk10 >> 0x1B);
-        if ((v->unk10 & 0x8000000u) == 0) {
-            v->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
-            v->unk08 = (long long)prcc->pLastPtr->pNext;
+        result = (Struct_140da9bc0_result*)(--v->refCount >> 0x1B);
+        if ((v->refCount & 0x8000000u) == 0) {
+            v->prev = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
+            v->next = (long long)prcc->pLastPtr->pNext;
             *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev = (long long)v;
             result = (Struct_140da9bc0_result*)prcc->pLastPtr;
-            result->unk08 = (long long)v;
+            result->next = (long long)v;
             prcc->pLastPtr = (GRefCountBaseGC_323*)v;
-            v->unk10 |= 0x8000000u;
+            v->refCount |= 0x8000000u;
         }
     }
     return (long long)result;

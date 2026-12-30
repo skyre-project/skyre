@@ -14,7 +14,7 @@ namespace {
 // Struct_14087fad0_unk158_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14087fad0_unk158_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 
@@ -22,8 +22,8 @@ namespace {
 // Struct_14087fad0_x20: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14087fad0_x20 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* combatState;                        // 08  src: GUESS (medium)
+    char* inventory;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_14087fad0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087fad0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087fad0_unk158) == 0x28, "Struct_14087fad0_unk158 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14087fad0_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087fad0_unk_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087fad0_unk_tls6a0) == 0x160, "Struct_14087fad0_unk_tls6a0 layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_14087fad0_cfgBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087fad0_cfgBlock {
     unsigned char _pad_0[0x1A8];
-    float unk1A8;  // 1A8
+    float reachBonus;  // 1A8  src: GUESS (low)
     unsigned char _pad_1AC[0x4];
 };
 static_assert(sizeof(Struct_14087fad0_cfgBlock) == 0x1B0, "Struct_14087fad0_cfgBlock layout");
@@ -59,7 +59,7 @@ namespace {
 // Struct_14087fad0_subCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087fad0_subCtx {
     unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
+    unsigned char hasDetectionHits;  // 05  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_14087fad0_subCtx) == 0x8, "Struct_14087fad0_subCtx layout");
@@ -113,7 +113,7 @@ struct HandlePair {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
     Struct_14086f8c0* tlsBase = (Struct_14086f8c0*)unk_tls6a0;  // src: GUESS (low)
-    Struct_14087fad0* ctxA = (Struct_14087fad0*)((Struct_14087fad0_unk158*)tlsBase->unk158)->unk20;  // src: GUESS (low)
+    Struct_14087fad0* ctxA = (Struct_14087fad0*)((Struct_14087fad0_unk158*)tlsBase->unk158)->combatController;  // src: GUESS (low)
 
     char* refA;  // src: GUESS (medium)
     unsigned handleA;  // src: GUESS (medium)
@@ -136,7 +136,7 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
         holderA.ptr = refA;
     }
 
-    Struct_14087fad0* ctxB = (Struct_14087fad0*)((Struct_14087fad0_unk158*)tlsBase->unk158)->unk20;  // src: GUESS (low)
+    Struct_14087fad0* ctxB = (Struct_14087fad0*)((Struct_14087fad0_unk158*)tlsBase->unk158)->combatController;  // src: GUESS (low)
     Character* refB;  // src: GUESS (medium) [retyped refB -> Character: GUESS (confidence: medium), read off the code]
     unsigned handleB;  // src: GUESS (medium)
     if (ctxB->unkC8 != 0) {
@@ -157,15 +157,15 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
 
     bool inRange = false;  // src: GUESS (medium)
     if ((refB->actorState1.lifeState & 0xF0000000u) == 0x10000000u) {
-        Struct_14087fad0_subCtx* subCtx = (Struct_14087fad0_subCtx*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20))->unk08;  // src: GUESS (low)
-        if (subCtx->unk05 != 0) {
+        Struct_14087fad0_subCtx* subCtx = (Struct_14087fad0_subCtx*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->behaviorController))->combatController))->combatState;  // src: GUESS (low)
+        if (subCtx->hasDetectionHits != 0) {
             long long unkVal = *(long long*)Actor_GetCurrentAttackData((char*)refB);  // src: GUESS (low)
             if (CombatUtilities::IsTargetWithinStrikeAngle(refB, (TESObjectREFR*)refA, (float*)&refB->data.location, (float*)(refA + 0x54), (char*)unkVal, fCombatBlockAttackStrikeAngleMult, nullptr, 0)) {
                 float scale = fCombatBlockAttackReachMult;  // src: GUESS (low)
                 TESObjectWEAP* currentWeapon = refB->GetCurrentWeapon(0);  // src: GUESS (low)
                 float dist = CombatUtilities_GetWeaponReach((char*)refB, currentWeapon) * scale;  // src: GUESS (low)
-                Struct_14087fad0_cfgBlock* cfgBlock = (Struct_14087fad0_cfgBlock*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20))->unk10;  // src: GUESS (low)
-                float thresh = cfgBlock->unk1A8 + dist;  // src: GUESS (low)
+                Struct_14087fad0_cfgBlock* cfgBlock = (Struct_14087fad0_cfgBlock*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->behaviorController))->combatController))->inventory;  // src: GUESS (low)
+                float thresh = cfgBlock->reachBonus + dist;  // src: GUESS (low)
                 float threshSq = thresh * thresh;  // src: GUESS (low)
                 if (CombatUtilities_CalculateDistanceSquared_6a730(refA, refB) < threshSq || threshSq > CombatUtilities_CalculateAnticipatedDistanceSquared(refA, (char*)refB, fCombatAnticipateTime)) {
                     inRange = true;

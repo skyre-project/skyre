@@ -12,9 +12,9 @@ struct Opaque_140a6dbd0_src;
 namespace {
 // Struct_140a6dbd0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6dbd0_list {
-    void* unk00;  // 00
+    void* names;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int nameCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140a6dbd0_list) == 0x18, "Struct_140a6dbd0_list layout");
@@ -24,14 +24,14 @@ namespace {
 // Struct_140a6dbd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6dbd0_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28
-    unsigned long long unk40;           // 40
-    unsigned int unk48;                 // 48
+    unsigned char versionRecord[0x18];          // 28  src: GUESS (low)
+    unsigned long long name;           // 40  src: GUESS (medium)
+    unsigned int nameLength;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    void* fileNames;                        // 50  src: GUESS (medium)
+    unsigned int fileNameCapacity;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    unsigned unk60;  // 60
+    unsigned fileNameCount;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     void* modTime;                        // 68  src: GUESS (low)
     void* contextPtr;                        // 70  src: GUESS (low)
@@ -82,18 +82,18 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
     BSStr str;  // src: GUESS (medium)
 
     BSPlatform_ContentId_ContentId_Copy(self, src);
-    Rec_ctor_e7ac0(&self->unk28, other);
-    self->unk40 = 0;
-    self->unk48 = 0;
-    BSString_Set_0d710(&self->unk40, name, 0);
-    BSTArrayHeapAllocator_ctor(&self->unk50);
-    BSTArrayBase_ctor(&self->unk60);
+    Rec_ctor_e7ac0(&self->versionRecord, other);
+    self->name = 0;
+    self->nameLength = 0;
+    BSString_Set_0d710(&self->name, name, 0);
+    BSTArrayHeapAllocator_ctor(&self->fileNames);
+    BSTArrayBase_ctor(&self->fileNameCount);
     self->modTime = modTime;
     self->contextPtr = contextPtr;
     self->flags = flags;
-    if (list->unk10) {
+    if (list->nameCount) {
         do {
-            Opaque_140a6dbd0_elem* elem = (Opaque_140a6dbd0_elem*)list->unk00;  // src: GUESS (medium)
+            Opaque_140a6dbd0_elem* elem = (Opaque_140a6dbd0_elem*)list->names;  // src: GUESS (medium)
             str.data = nullptr;
             str.lenCap = 0;
             BSString_Set_0d710(&str, ((const char**)elem)[(unsigned long long)i], 0);
@@ -108,12 +108,12 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
             }
             BSFixedString_ctor_b0f90(&modTime, entry);
             functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            functor.alloc = &self->unk50;
-            unsigned index = BSTArrayBase_AddUninitialized(&self->unk60, &functor,  // src: GUESS (medium)
-                                                           self->unk58, 8);
+            functor.alloc = &self->fileNames;
+            unsigned index = BSTArrayBase_AddUninitialized(&self->fileNameCount, &functor,  // src: GUESS (medium)
+                                                           self->fileNameCapacity, 8);
             functor.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xFFFFFFFFu)
-                BSFixedString_ctor_b1040(&((unsigned long long*)self->unk50)[(unsigned long long)index],
+                BSFixedString_ctor_b1040(&((unsigned long long*)self->fileNames)[(unsigned long long)index],
                                          &modTime);
             BSFixedString_Release(&modTime);
             if (lowered) {
@@ -123,7 +123,7 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
                 str.data = nullptr;
             }
             ++i;
-        } while (i < list->unk10);
+        } while (i < list->nameCount);
     }
     BSPlatform_ContentId_dtor(src);
     FreeBlockAndNull_Member08(other);

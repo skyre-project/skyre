@@ -7,8 +7,8 @@ namespace {
 // Struct_1411ca220_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ca220_slot {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x6FC8];        // 38  src: SHAPE (embedded object: address only)
-    long long unk7000;                  // 7000
+    unsigned char nextElement[0x6FC8];        // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long nextPage;                  // 7000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ca220_slot) == 0x7008, "Struct_1411ca220_slot layout");
 }
@@ -38,16 +38,16 @@ extern "C" long long sub_1411ca220(Struct_14021fd70* pool /* src: GUESS (high) *
         if (slot == 0) {
             slot = (Struct_1411ca220_slot*)DefaultAllocator_Allocate(pool, 0x7008);  // src: GUESS (low)
         } else {
-            *(long long*)&pool->unk18 = slot->unk7000;
+            *(long long*)&pool->unk18 = slot->nextPage;
         }
-        slot->unk7000 = 0;
+        slot->nextPage = 0;
         *(long long*)pool->unk08 = (long long)slot;
-        *(long long*)&pool->unk08 = (long long)&slot->unk7000;
+        *(long long*)&pool->unk08 = (long long)&slot->nextPage;
         pool->unk10 = slot;
         pool->unk20 = slot;
         if (pool->unk28 == nullptr) pool->unk28 = slot;
     }
     pool->unk30 += 1;
-    pool->unk20 = &slot->unk38;
+    pool->unk20 = &slot->nextElement;
     return (long long)slot;  // src: GUESS (low)
 }

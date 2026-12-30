@@ -16,7 +16,7 @@ namespace {
 // Struct_1402cf550_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cf550_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* table;  // 20  src: GUESS (low)
 };
@@ -35,11 +35,11 @@ static_assert(sizeof(Struct_1402cf550_ctx_unk18) == 0x130, "Struct_1402cf550_ctx
 namespace {
 // Struct_1402cf550_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cf550_ctx {
-    void* unk00;                        // 00
+    void* worldSpace;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    void* unk10;                        // 10
-    Struct_1402cf550_ctx_unk18* unk18;  // 18
-    void* unk20;                        // 20
+    void* startingWorld;                        // 10  src: GUESS (medium)
+    Struct_1402cf550_ctx_unk18* targetCell;  // 18  src: GUESS (low)
+    void* skippedRefs;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cf550_ctx) == 0x28, "Struct_1402cf550_ctx layout");
 }
@@ -74,7 +74,7 @@ extern "C" int sub_1402cf550(Struct_1402cf550_self* self /* src: GUESS (medium) 
     char** end = 0;  // src: GUESS (medium) end of table slots
     char** table = (char**)self->table;  // src: GUESS (medium) scatter table slot array
     if (table) {
-        end = table + 2 * (unsigned long long)self->unk04;
+        end = table + 2 * (unsigned long long)self->capacity;
         bool ok = false;  // src: GUESS (high) found a non-empty slot
         cur = table;
         do {
@@ -86,7 +86,7 @@ extern "C" int sub_1402cf550(Struct_1402cf550_self* self /* src: GUESS (medium) 
                 cur += 2;
         } while (!ok);
     }
-    char** finish = table ? (table + 2 * (unsigned long long)self->unk04) : 0;  // src: GUESS (medium) loop bound
+    char** finish = table ? (table + 2 * (unsigned long long)self->capacity) : 0;  // src: GUESS (medium) loop bound
     while (cur != finish) {
         {
             // Hold a reference on the current ref for the duration of processing.
@@ -94,16 +94,16 @@ extern "C" int sub_1402cf550(Struct_1402cf550_self* self /* src: GUESS (medium) 
             Struct_1402cf550_ctx* ctx = (Struct_1402cf550_ctx*)*matchCtx;  // src: GUESS (low) match context array
             if (ref.p) {
                 TESObjectCELL* loc = ExtraDataList_GetPersistentCell(ref.p + 0x70);  // src: GUESS (medium) ref location
-                if ((unsigned long long)loc == TESWorldSpace_GetPersistentCell(*(char**)ctx->unk00)) {
+                if ((unsigned long long)loc == TESWorldSpace_GetPersistentCell(*(char**)ctx->worldSpace)) {
                     if (!*(char*)ctx->unk08)
                         goto do_match;
                     Opaque_1402cf550_actor* actor = (Opaque_1402cf550_actor*)((ref.p[0x1A] == 0x3E) ? ref.p : 0);  // src: GUESS (low) actor if type byte matches
-                    if (actor || ((TESObjectREFR*)ref.p)->GetFullLODRef() || ExtraDataList_GetStartingWorldOrCell(ref.p + 0x70) == *(void**)ctx->unk10) {
+                    if (actor || ((TESObjectREFR*)ref.p)->GetFullLODRef() || ExtraDataList_GetStartingWorldOrCell(ref.p + 0x70) == *(void**)ctx->startingWorld) {
                     do_match:
-                        TESWorldSpace_RemovePersistentRef((TESWorldSpace*)*(char**)ctx->unk00, (TESObjectREFR*)ref.p);
-                        TESWorldSpace_AddPersistentRef((TESWorldSpace*)ctx->unk18->unk128, (TESObjectREFR*)ref.p);
+                        TESWorldSpace_RemovePersistentRef((TESWorldSpace*)*(char**)ctx->worldSpace, (TESObjectREFR*)ref.p);
+                        TESWorldSpace_AddPersistentRef((TESWorldSpace*)ctx->targetCell->unk128, (TESObjectREFR*)ref.p);
                     } else if (*(char*)ctx->unk08) {
-                        BSTArray_NiPointer_T_push_back(ctx->unk20, &ref.p);
+                        BSTArray_NiPointer_T_push_back(ctx->skippedRefs, &ref.p);
                     }
                 }
             }

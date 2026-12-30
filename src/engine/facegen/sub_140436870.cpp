@@ -17,7 +17,7 @@ namespace {
 // Struct_140436870_cand: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140436870_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140436870_occHome: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140436870_occHome {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -33,16 +33,16 @@ namespace {
 // Struct_140436870_walk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140436870_walk {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140436870_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140436870_freeSlot {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long refVal;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140436870_freeSlot) == 0x18, "Struct_140436870_freeSlot layout");
 }
@@ -64,10 +64,10 @@ extern "C" char sub_140436870(clib::BSTScatterTableBody* map /* src: GUESS (medi
     }
     int mask = (map->capacity) - 1;  // src: GUESS (medium)
     Struct_140436870_freeSlot* homeSlot = (Struct_140436870_freeSlot*)&((Struct_Holder_cap_el*)slots)[(unsigned long long)((unsigned)bucketHash & (unsigned)mask)];  // src: GUESS (medium)
-    if (homeSlot->unk10) {
+    if (homeSlot->next) {
         Struct_140436870_freeSlot* node = homeSlot;  // src: GUESS (medium)
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 volatile long* oldVal = (volatile long*)node->refVal;  // src: GUESS (medium)
                 volatile long* newVal = *valueRef;  // src: GUESS (medium)
                 if (oldVal != newVal) {
@@ -78,7 +78,7 @@ extern "C" char sub_140436870(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 }
                 return 1;
             }
-            node = (Struct_140436870_freeSlot*)node->unk10;
+            node = (Struct_140436870_freeSlot*)node->next;
         } while ((unsigned long long*)node != ((unsigned long long*)map->sentinel));
         int freeCount = (map->free);  // src: GUESS (medium)
         Struct_140436870_freeSlot* freeSlot = 0;  // src: GUESS (medium)
@@ -88,33 +88,33 @@ extern "C" char sub_140436870(clib::BSTScatterTableBody* map /* src: GUESS (medi
             scanIdx = mask & (scanIdx - 1);
             map->good = scanIdx;
             unsigned long long* cand = (unsigned long long*)&((Struct_Holder_cap_el*)slots)[(unsigned long long)scanIdx];  // src: GUESS (medium)
-            if (((Struct_140436870_cand*)cand)->unk10) cand = (unsigned long long*)freeSlot;
+            if (((Struct_140436870_cand*)cand)->next) cand = (unsigned long long*)freeSlot;
             freeSlot = (Struct_140436870_freeSlot*)cand;
         } while (!freeSlot);
         map->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(&homeHash, homeSlot->unk00);
+        BSCRC32_CRC_8Bytes(&homeHash, homeSlot->key);
         unsigned long long* occHome = (unsigned long long*)&((Struct_Holder_cap_el*)slots)[(unsigned long long)((unsigned)homeHash & (unsigned)((map->capacity) - 1))];  // src: GUESS (medium)
         if ((unsigned long long*)homeSlot == occHome) {
-            unsigned long long nextChain = homeSlot->unk10;  // src: GUESS (medium)
+            unsigned long long nextChain = homeSlot->next;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->refVal = (unsigned long long)*valueRef;
             volatile long* refVal = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(refVal + 2);
             freeSlot->refVal = (unsigned long long)refVal;
-            freeSlot->unk10 = nextChain;
-            homeSlot->unk10 = (unsigned long long)freeSlot;
+            freeSlot->next = nextChain;
+            homeSlot->next = (unsigned long long)freeSlot;
         } else {
-            for (unsigned long long* walk = (unsigned long long*)((Struct_140436870_occHome*)occHome)->unk10; walk != (unsigned long long*)homeSlot; walk = (unsigned long long*)((Struct_140436870_walk*)walk)->unk10) occHome = walk;  // src: GUESS (medium)
+            for (unsigned long long* walk = (unsigned long long*)((Struct_140436870_occHome*)occHome)->next; walk != (unsigned long long*)homeSlot; walk = (unsigned long long*)((Struct_140436870_walk*)walk)->next) occHome = walk;  // src: GUESS (medium)
             *(__m128*)freeSlot = *(__m128*)homeSlot;
-            freeSlot->unk10 = homeSlot->unk10;
-            ((Struct_140436870_occHome*)occHome)->unk10 = (unsigned long long)freeSlot;
+            freeSlot->next = homeSlot->next;
+            ((Struct_140436870_occHome*)occHome)->next = (unsigned long long)freeSlot;
             unsigned long long sentinel = ((unsigned long long)map->sentinel);  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeSlot, key);
             homeSlot->refVal = (unsigned long long)*valueRef;
             volatile long* refVal = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(refVal + 2);
             homeSlot->refVal = (unsigned long long)refVal;
-            homeSlot->unk10 = sentinel;
+            homeSlot->next = sentinel;
         }
     } else {
         unsigned long long sentinel = ((unsigned long long)map->sentinel);  // src: GUESS (medium)
@@ -123,7 +123,7 @@ extern "C" char sub_140436870(clib::BSTScatterTableBody* map /* src: GUESS (medi
         volatile long* refVal = *valueRef;  // src: GUESS (medium)
         if (*valueRef) _InterlockedIncrement(refVal + 2);
         homeSlot->refVal = (unsigned long long)refVal;
-        homeSlot->unk10 = sentinel;
+        homeSlot->next = sentinel;
         (*(int*)&map->free)--;
     }
     return 1;

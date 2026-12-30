@@ -12,8 +12,8 @@
 namespace {
 // Struct_140f98d00_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f98d00_newNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 00  src: GUESS (medium)
+    unsigned long long prev;           // 08  src: GUESS (medium)
     unsigned long long ref;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f98d00_newNode) == 0x18, "Struct_140f98d00_newNode layout");
@@ -23,18 +23,18 @@ namespace {
 // Struct_140f98d00_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f98d00_dst {
     unsigned char _pad_0[0x110];
-    float unk110;                       // 110
-    float unk114;                       // 114
-    float unk118;                       // 118
-    unsigned int unk11C;                // 11C
+    float boundX;                       // 110  src: GUESS (medium)
+    float boundY;                       // 114  src: GUESS (medium)
+    float boundZ;                       // 118  src: GUESS (medium)
+    unsigned int boundRadius;                // 11C  src: GUESS (low)
     unsigned char _pad_120[0x38];
     void* ref;  // 158  src: GUESS (low)
     unsigned char _pad_160[0x8];
-    unsigned long long unk168;          // 168
-    void* unk170;                       // 170
-    int unk178;                         // 178
+    unsigned long long head;          // 168  src: GUESS (medium)
+    void* tail;                       // 170  src: GUESS (medium)
+    int itemCount;                         // 178  src: GUESS (medium)
     unsigned char _pad_17C[0x10];
-    int unk18C;  // 18C
+    int lastUpdate;  // 18C  src: GUESS (low) (field of NiParticleSystem)
     unsigned char _pad_190[0x1];
     unsigned char dynamicBounds;               // 191  src: GUESS (medium)
     unsigned char isWorldspace;               // 192  src: GUESS (medium)
@@ -94,8 +94,8 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140f98d00_newNode* newNode = (Struct_140f98d00_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
         if (newNode) {
-            newNode->unk00 = 0;
-            newNode->unk08 = 0;
+            newNode->next = 0;
+            newNode->prev = 0;
             newNode->ref = 0;
         } else {
             newNode = nullptr;
@@ -108,20 +108,20 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
         }
-        newNode->unk00 = 0;
-        newNode->unk08 = (unsigned long long)dst->unk170;
-        Struct_140f98d00_newNode* tail = (Struct_140f98d00_newNode*)dst->unk170;  // src: GUESS (medium)
+        newNode->next = 0;
+        newNode->prev = (unsigned long long)dst->tail;
+        Struct_140f98d00_newNode* tail = (Struct_140f98d00_newNode*)dst->tail;  // src: GUESS (medium)
         if (tail)
-            tail->unk00 = (unsigned long long)newNode;
+            tail->next = (unsigned long long)newNode;
         else
-            dst->unk168 = (unsigned long long)newNode;
-        dst->unk170 = newNode;
-        ++dst->unk178;
+            dst->head = (unsigned long long)newNode;
+        dst->tail = newNode;
+        ++dst->itemCount;
         if (newRefObj && _InterlockedExchangeAdd((volatile long*)&newRefObj->_refCount, -1) == 1)
             ((NiRefObject*)newRefObj)->DeleteThis();
     }
 
-    dst->unk18C = *(int*)&src->lastUpdate;
+    dst->lastUpdate = *(int*)&src->lastUpdate;
     dst->dynamicBounds = src->dynamicBounds;
 
     // Replace the object at +0x158 with a fresh reference from the source.
@@ -140,10 +140,10 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
     __int64 result = ((long long (*)(void*, int))(*(const NiParticlesData_vtbl**)dstRef)->SetActiveVertexCount)(dstRef, 0);  // src: GUESS (medium)
 
     if (src->dynamicBounds) {
-        dst->unk110 = *(float*)NiPoint3_ZERO;
-        dst->unk114 = *(float*)g_HighProcessData_ctor_float;
-        dst->unk118 = *(float*)g_HighProcessData_ctor_float_2;
-        dst->unk11C = 0;
+        dst->boundX = *(float*)NiPoint3_ZERO;
+        dst->boundY = *(float*)g_HighProcessData_ctor_float;
+        dst->boundZ = *(float*)g_HighProcessData_ctor_float_2;
+        dst->boundRadius = 0;
     }
     return result;
 }

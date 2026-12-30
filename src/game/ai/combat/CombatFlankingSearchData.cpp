@@ -15,15 +15,15 @@ namespace {
 // Struct_140899990_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatFlankingSearchData by the code it comes from or goes to, field names from there)
 struct Struct_140899990_self {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float startX;                        // 10  src: GUESS (medium)
+    float startY;                        // 14  src: GUESS (medium)
+    float startZ;                        // 18  src: GUESS (medium)
+    float targetX;                        // 1C  src: GUESS (medium)
+    float targetY;                        // 20  src: GUESS (medium)
+    float targetZ;                        // 24  src: GUESS (medium)
     unsigned char startDirection[0x4];  // 28  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatFlankingSearchData::StartDirection)
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float startDirectionY;                        // 2C  src: GUESS (medium)
+    float startDirectionZ;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
     float startAngle;                        // 40
     float goalAngle;                    // 44  // src: FO4_PDB (confidence: medium) (CombatFlankingSearchData::fGoalAngle)
@@ -87,18 +87,18 @@ CombatFlankingSearchData* CombatFlankingSearchData::DeletingDtor(unsigned int fl
 void CombatFlankingSearchData::Setup(int* srcInts /* src: GUESS (low) */, float* srcFloats /* src: GUESS (low) */) {
     SKD_FN(140899990);
     Struct_140899990_self* self /* src: GUESS (medium) */ = (Struct_140899990_self*)this;
-    *(int*)&self->unk10 = srcInts[0];
-    *(int*)&self->unk14 = srcInts[1];
-    *(int*)&self->unk18 = srcInts[2];
+    *(int*)&self->startX = srcInts[0];
+    *(int*)&self->startY = srcInts[1];
+    *(int*)&self->startZ = srcInts[2];
     float x = srcFloats[0];  // src: GUESS (low)
-    self->unk1C = x;
+    self->targetX = x;
     float y = srcFloats[1];  // src: GUESS (low)
-    self->unk20 = y;
+    self->targetY = y;
     float z = srcFloats[2];  // src: GUESS (low)
-    self->unk24 = z;
-    float dy = self->unk14 - y;  // src: GUESS (low)
-    float dz = self->unk18 - z;  // src: GUESS (low)
-    float dx = self->unk10 - x;  // src: GUESS (low)
+    self->targetZ = z;
+    float dy = self->startY - y;  // src: GUESS (low)
+    float dz = self->startZ - z;  // src: GUESS (low)
+    float dx = self->startX - x;  // src: GUESS (low)
     float* dir = (float*)&self->startDirection;  // src: GUESS (medium) normalized direction output
     float len2 = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (medium)
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len2)));  // src: GUESS (medium) length
@@ -115,8 +115,8 @@ void CombatFlankingSearchData::Setup(int* srcInts /* src: GUESS (low) */, float*
         nx = dx * inv;
     }
     *dir = nx;
-    self->unk2C = nz;
-    self->unk30 = ny;
+    self->startDirectionY = nz;
+    self->startDirectionZ = ny;
     self->startDistance = len;
     // GetHeadingAngle(dir) (known name); result stored at +0x40
     float helperRet = NiPoint3_GetZAngleFromVector(dir);  // src: GUESS (low)

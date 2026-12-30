@@ -125,15 +125,15 @@ static_assert(sizeof(Struct_141497660_variant) == 0x10, "Struct_141497660_varian
 namespace {
 // Struct_141497700_srcData_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141497700_srcData_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char stringEntry[0x8];  // 00  src: GUESS (low)
 };
 }
 namespace {
 // Struct_141497700_dstElemObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141497700_dstElemObj {
-    unsigned short unk00;  // 00
+    unsigned short typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141497700_dstElemObj) == 0x10, "Struct_141497700_dstElemObj layout");
 }
@@ -143,7 +143,7 @@ struct Struct_141497700_srcArray {
     unsigned char _pad_0[0x8];
     unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long elements;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141497700_srcArray) == 0x18, "Struct_141497700_srcArray layout");
 }
@@ -152,7 +152,7 @@ struct Opaque_141497700_srcElemPtr;
 namespace {
 // Struct_141497700_dstElemBool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141497700_dstElemBool {
-    unsigned short unk00;  // 00
+    unsigned short typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
     unsigned char boolValue;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
@@ -162,7 +162,7 @@ static_assert(sizeof(Struct_141497700_dstElemBool) == 0x10, "Struct_141497700_ds
 namespace {
 // Struct_141497700_dstElemFloat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141497700_dstElemFloat {
-    unsigned short unk00;  // 00
+    unsigned short typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
     float floatValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
@@ -172,7 +172,7 @@ static_assert(sizeof(Struct_141497700_dstElemFloat) == 0x10, "Struct_141497700_d
 namespace {
 // Struct_141497700_dstElemInt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141497700_dstElemInt {
-    unsigned short unk00;  // 00
+    unsigned short typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
     int intValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
@@ -182,9 +182,9 @@ static_assert(sizeof(Struct_141497700_dstElemInt) == 0x10, "Struct_141497700_dst
 namespace {
 // Struct_141497700_dstElemRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141497700_dstElemRef {
-    unsigned short unk00;  // 00
+    unsigned short typeTag;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    long long unk08;  // 08
+    long long objectRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141497700_dstElemRef) == 0x10, "Struct_141497700_dstElemRef layout");
 }
@@ -636,51 +636,51 @@ char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /
             do {
                 switch (*(unsigned short*)srcArray) {
                 case 0xB: {
-                    long long int64Value = *(long long*)(srcOffset8 + srcArray->unk10);  // src: GUESS (medium)
+                    long long int64Value = *(long long*)(srcOffset8 + srcArray->elements);  // src: GUESS (medium)
                     Struct_141497700_dstElemRef* dstElemRef = (Struct_141497700_dstElemRef*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
                     ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemRef);
                     result = 1;
-                    dstElemRef->unk00 = 1;
-                    dstElemRef->unk08 = int64Value;
+                    dstElemRef->typeTag = 1;
+                    dstElemRef->objectRef = int64Value;
                     break;
                 }
                 case 0xC: {
-                    long long srcData = srcArray->unk10;  // src: GUESS (medium)
+                    long long srcData = srcArray->elements;  // src: GUESS (medium)
                     Opaque_141497700_srcElemPtr* srcElemPtr = (Opaque_141497700_srcElemPtr*)&((Struct_141497700_srcData_el*)srcData)[elemIndex];  // src: GUESS (medium)
                     Struct_141497700_dstElemObj* dstElemObj = (Struct_141497700_dstElemObj*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
-                    if (dstElemObj->unk00 == 2) {
-                        BSFixedString_assign_b11e0(&dstElemObj->unk08, (long long*)&((Struct_141497700_srcData_el*)srcData)[elemIndex]);
+                    if (dstElemObj->typeTag == 2) {
+                        BSFixedString_assign_b11e0(&dstElemObj->text, (long long*)&((Struct_141497700_srcData_el*)srcData)[elemIndex]);
                     } else {
                         ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)(dstOffset + (long long)dstArray->data));
-                        BSFixedString_ctor_b1040(&dstElemObj->unk08, srcElemPtr);
+                        BSFixedString_ctor_b1040(&dstElemObj->text, srcElemPtr);
                     }
                     result = 2;
-                    dstElemObj->unk00 = 2;
+                    dstElemObj->typeTag = 2;
                     break;
                 }
                 case 0xD: {
-                    int intValue = *(int*)(srcOffset4 + srcArray->unk10);  // src: GUESS (medium)
+                    int intValue = *(int*)(srcOffset4 + srcArray->elements);  // src: GUESS (medium)
                     Struct_141497700_dstElemInt* dstElemInt = (Struct_141497700_dstElemInt*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
                     ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemInt);
                     result = 3;
-                    dstElemInt->unk00 = 3;
+                    dstElemInt->typeTag = 3;
                     dstElemInt->intValue = intValue;
                     break;
                 }
                 default:
                     result = (unsigned short)(*(unsigned short*)srcArray - 0xE);
                     if (*(unsigned short*)srcArray == 0xE) {
-                        float floatValue = *(float*)(srcOffset4 + srcArray->unk10);  // src: GUESS (medium)
+                        float floatValue = *(float*)(srcOffset4 + srcArray->elements);  // src: GUESS (medium)
                         Struct_141497700_dstElemFloat* dstElemFloat = (Struct_141497700_dstElemFloat*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
                         result = ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemFloat);
-                        dstElemFloat->unk00 = 4;
+                        dstElemFloat->typeTag = 4;
                         dstElemFloat->floatValue = floatValue;
                     } else if (*(unsigned short*)srcArray == 0xF) {
-                        bool boolValue = *(long long*)(srcOffset8 + srcArray->unk10) != 0;  // src: GUESS (medium)
+                        bool boolValue = *(long long*)(srcOffset8 + srcArray->elements) != 0;  // src: GUESS (medium)
                         Struct_141497700_dstElemBool* dstElemBool = (Struct_141497700_dstElemBool*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
                         ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemBool);
                         result = 5;
-                        dstElemBool->unk00 = 5;
+                        dstElemBool->typeTag = 5;
                         dstElemBool->boolValue = boolValue;
                     }
                     break;

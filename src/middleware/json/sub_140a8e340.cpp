@@ -19,7 +19,7 @@ namespace {
 // Struct_140a8e340_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a8e340_newNode {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char storedPair[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8e340_newNode) == 0x28, "Struct_140a8e340_newNode layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140a8e340_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a8e340_result {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char mappedValue[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8e340_result) == 0x38, "Struct_140a8e340_result layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140a8e340_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a8e340_head {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* root;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8e340_head) == 0x10, "Struct_140a8e340_head layout");
 }
@@ -46,10 +46,10 @@ namespace {
 // Struct_140a8e340_hint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a8e340_hint {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    char* keyString;                        // 20  src: GUESS (medium)
+    unsigned int policyAndLength;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char mappedValue[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8e340_hint) == 0x38, "Struct_140a8e340_hint layout");
 }
@@ -67,14 +67,14 @@ static_assert(sizeof(Struct_140a8e340_a1) == 0x10, "Struct_140a8e340_a1 layout")
 namespace {
 // Struct_140a8e340_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a8e340_node {
-    void* unk00;  // 00
+    void* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* right;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* keyString;                        // 20  src: GUESS (medium)
+    unsigned int policyAndLength;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a8e340_node) == 0x30, "Struct_140a8e340_node layout");
@@ -146,14 +146,14 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
 
     Struct_140a8e340_head* head = (Struct_140a8e340_head*)*(char**)dst->map;  // map head node
     Struct_140a8e340_hint* hint = (Struct_140a8e340_hint*)head;  // lower bound candidate (starts at end())
-    Struct_140a8e340_node* node = (Struct_140a8e340_node*)head->unk08;  // root
-    while (!node->unk19) {
-        const char* nk = (const char*)node->unk20;
+    Struct_140a8e340_node* node = (Struct_140a8e340_node*)head->root;  // root
+    while (!node->isNil) {
+        const char* nk = (const char*)node->keyString;
         bool less;
         if (!nk) {
-            less = node->unk28 < keyInfo;
+            less = node->policyAndLength < keyInfo;
         } else {
-            unsigned nl = node->unk28 >> 2;
+            unsigned nl = node->policyAndLength >> 2;
             unsigned kl = keyInfo >> 2;
             unsigned n = kl < nl ? kl : nl;
             int c = memcmp(nk, keyBegin, n);
@@ -165,25 +165,25 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
                 less = nl < kl;
         }
         if (less) {
-            node = (Struct_140a8e340_node*)node->unk10;
+            node = (Struct_140a8e340_node*)node->right;
         } else {
             hint = (Struct_140a8e340_hint*)node;
-            node = (Struct_140a8e340_node*)node->unk00;
+            node = (Struct_140a8e340_node*)node->left;
         }
     }
 
     if ((char*)hint != *(char**)dst->map) {
-        const char* hk = hint->unk20;
+        const char* hk = hint->keyString;
         bool eq;
         if (hk) {
-            unsigned hl = hint->unk28 >> 2;
+            unsigned hl = hint->policyAndLength >> 2;
             eq = hl == (keyInfo >> 2) && memcmp(hk, keyBegin, hl) == 0;
         } else {
-            eq = hint->unk28 == keyInfo;
+            eq = hint->policyAndLength == keyInfo;
         }
         if (eq) {
             if (keyBegin && (keyInfo & 3) == 1) free((void*)keyBegin);
-            return &hint->unk30;
+            return &hint->mappedValue;
         }
     }
 
@@ -198,10 +198,10 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
     char* map = (char*)dst->map;
     Struct_140a8e340_newNode* newNode = (Struct_140a8e340_newNode*)std_Tree_Buynode(map, &pair);
     void* out = newMap;
-    std_Tree_Insert_hint_7a180(map, &out, hint, &newNode->unk20, newNode);
+    std_Tree_Insert_hint_7a180(map, &out, hint, &newNode->storedPair, newNode);
     Struct_140a8e340_result* result = (Struct_140a8e340_result*)out;
     Json_Value_dtor(pair.value);
     if (pair.key.cstr_ && (pair.key.index_ & 3) == 1) free((void*)pair.key.cstr_);
     if (keyBegin && (keyInfo & 3) == 1) free((void*)keyBegin);
-    return &result->unk30;
+    return &result->mappedValue;
 }

@@ -17,10 +17,10 @@ namespace {
 // Struct_141136da0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141136da0_a1 {
     unsigned char _pad_0[0x10];
-    Struct_141136da0_a1_unk10* unk10;   // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    Struct_141136da0_a1_unk10* rootNode;   // 10  src: GUESS (medium)
+    int rootIndex;                          // 18  src: GUESS (medium)
+    int leafCount;                          // 1C  src: GUESS (medium)
+    unsigned char nodeManager[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141136da0_a1) == 0x28, "Struct_141136da0_a1 layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_141136da0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141136da0_p {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned long long leafData;           // 20  src: GUESS (medium)
+    unsigned int parentAndLeafFlag;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141136da0_p) == 0x30, "Struct_141136da0_p layout");
@@ -100,45 +100,45 @@ extern "C" void sub_141136da0(Struct_141136da0_a1* tree /* src: GUESS (medium) *
     HkArr<4> arr4;
     HkArr<4> arr3;
 
-    hkAabbTree_collectNodesInternal((char*)tree, tree->unk18, &arr3.d, &arr4.d);
+    hkAabbTree_collectNodesInternal((char*)tree, tree->rootIndex, &arr3.d, &arr4.d);
 
     int n3 = arr3.d.size;
     for (int i = 0; i < n3; ++i) {
         int val = ((int*)arr3.d.data)[i];
-        if (val != tree->unk18) {
-            hkAabbTreeNodeManager_releaseNode_37340((__int64)&tree->unk20, val);
+        if (val != tree->rootIndex) {
+            hkAabbTreeNodeManager_releaseNode_37340((__int64)&tree->nodeManager, val);
             n3 = arr3.d.size;
         }
     }
 
     int n4 = arr4.d.size;
-    tree->unk1C = n4;
+    tree->leafCount = n4;
     if (n4 != 0) {
         HkArr<0x20> arr2(n4);
-        int count = tree->unk1C;
+        int count = tree->leafCount;
         HkArr<8> arr1(count);
 
-        for (int i = 0; i < tree->unk1C; ++i) {
+        for (int i = 0; i < tree->leafCount; ++i) {
             int idx = ((int*)arr4.d.data)[i];
-            LeafRes* res = (LeafRes*)hkAabbTreeNodeManager_getNode((char*)&tree->unk20, (char*)(uintptr_t)(unsigned int)idx);
+            LeafRes* res = (LeafRes*)hkAabbTreeNodeManager_getNode((char*)&tree->nodeManager, (char*)(uintptr_t)(unsigned int)idx);
             Elem32* dst = &((Elem32*)arr2.d.data)[i];
             dst->a = res->a;
             dst->b = res->b;
             ((uint64_t*)arr1.d.data)[i] = res->c;
         }
 
-        int finalCount = tree->unk1C;
+        int finalCount = tree->leafCount;
         if (finalCount == 1) {
             uint64_t v = *(uint64_t*)arr1.d.data;
-            Struct_141136da0_p* p = (Struct_141136da0_p*)tree->unk10;
-            p->unk28 |= 0x80000000;
-            p->unk20 = v;
-            tree->unk10->unk2C = 0x7FFFFFFF;
+            Struct_141136da0_p* p = (Struct_141136da0_p*)tree->rootNode;
+            p->parentAndLeafFlag |= 0x80000000;
+            p->leafData = v;
+            tree->rootNode->unk2C = 0x7FFFFFFF;
         } else {
-            hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_buildBranch((char*)tree, arr2.d.data, arr1.d.data, finalCount, tree->unk10, &arr4.d, 1);
+            hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_buildBranch((char*)tree, arr2.d.data, arr1.d.data, finalCount, tree->rootNode, &arr4.d, 1);
         }
 
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_refitNode((char*)tree, tree->unk10, tree->unk18, 0x7FFFFFFFu);
-        sub_141134cf0((char*)tree, tree->unk10, 0);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_refitNode((char*)tree, tree->rootNode, tree->rootIndex, 0x7FFFFFFFu);
+        sub_141134cf0((char*)tree, tree->rootNode, 0);
     }
 }

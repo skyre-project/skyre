@@ -106,7 +106,7 @@ namespace {
 // Struct_140279200_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140279200_unk40 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* blockFooter;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140279200_unk40) == 0x88, "Struct_140279200_unk40 layout");
 }
@@ -161,13 +161,13 @@ namespace {
 // Struct_140279200_loadedData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140279200_loadedData {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    int unk60;                          // 60
+    unsigned char allocator[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* lastBlockLink;                        // 38  src: GUESS (low)
+    void* tailBlock;                        // 40  src: GUESS (medium)
+    void* freeBlocks;                        // 48  src: GUESS (medium)
+    void* writeCursor;                        // 50  src: GUESS (medium)
+    void* readCursor;                        // 58  src: GUESS (low)
+    int count;                          // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140279200_loadedData) == 0x68, "Struct_140279200_loadedData layout");
@@ -445,26 +445,26 @@ void TESObjectREFR::SetModelHandle_79200(void** item /* src: GUESS (medium) */) 
         return;
     }
     void** node = nullptr;  // src: GUESS (medium) queue node being appended
-    if (loadedData->unk40 == nullptr ||
-        (node = (void**)loadedData->unk50, node == (void**)&((Struct_140279200_unk40*)loadedData->unk40)->unk80)) {
+    if (loadedData->tailBlock == nullptr ||
+        (node = (void**)loadedData->writeCursor, node == (void**)&((Struct_140279200_unk40*)loadedData->tailBlock)->blockFooter)) {
         // tail block full or absent: take a free node, or allocate a new block
-        node = (void**)loadedData->unk48;
+        node = (void**)loadedData->freeBlocks;
         if (node == nullptr) {
-            node = (void**)DefaultAllocator_Allocate(&loadedData->unk30, 0x88);
+            node = (void**)DefaultAllocator_Allocate(&loadedData->allocator, 0x88);
         } else {
-            loadedData->unk48 = ((Struct_14021fd70_unk18*)node)->unk80;
+            loadedData->freeBlocks = ((Struct_14021fd70_unk18*)node)->unk80;
         }
         ((Struct_14021fd70_unk18*)node)->unk80 = nullptr;
-        *(void***)loadedData->unk38 = node;
-        loadedData->unk38 = node + 0x10;
-        loadedData->unk40 = node;
-        loadedData->unk50 = node;
-        if (loadedData->unk58 == nullptr) {
-            loadedData->unk58 = node;
+        *(void***)loadedData->lastBlockLink = node;
+        loadedData->lastBlockLink = node + 0x10;
+        loadedData->tailBlock = node;
+        loadedData->writeCursor = node;
+        if (loadedData->readCursor == nullptr) {
+            loadedData->readCursor = node;
         }
     }
-    loadedData->unk60 = loadedData->unk60 + 1;
-    loadedData->unk50 = node + 1;
+    loadedData->count = loadedData->count + 1;
+    loadedData->writeCursor = node + 1;
     *node = *item;
     *item = nullptr;
 }

@@ -36,9 +36,9 @@ namespace {
 // Struct_140c794c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c794c0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
+    unsigned char gskCache[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char manifold[0x4];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char manifoldVertexIds[0x4];           // 44  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c794c0_a1) == 0x48, "Struct_140c794c0_a1 layout");
 }
@@ -46,10 +46,10 @@ static_assert(sizeof(Struct_140c794c0_a1) == 0x48, "Struct_140c794c0_a1 layout")
 namespace {
 // Struct_140c794c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c794c0_p1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c794c0_p1) == 0x18, "Struct_140c794c0_p1 layout");
 }
@@ -57,10 +57,10 @@ static_assert(sizeof(Struct_140c794c0_p1) == 0x18, "Struct_140c794c0_p1 layout")
 namespace {
 // Struct_140c794c0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c794c0_p2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c794c0_p2) == 0x18, "Struct_140c794c0_p2 layout");
 }
@@ -104,7 +104,7 @@ struct Struct_140c794c0_tls1 {
     unsigned char _pad_0[0x8];
     unsigned long long startRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c794c0_tls1) == 0x20, "Struct_140c794c0_tls1 layout");
 }
@@ -115,7 +115,7 @@ struct Struct_140c794c0_tls2 {
     unsigned char _pad_0[0x8];
     unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c794c0_tls2) == 0x20, "Struct_140c794c0_tls2 layout");
 }
@@ -179,10 +179,10 @@ struct alignas(16) BigBuf {
 extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c794c0_tls1* tls1 = (Struct_140c794c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c794c0_p1* startRec = (Struct_140c794c0_p1*)tls1->startRec;
-    if ((uint64_t)startRec < tls1->unk18) {
-        startRec->unk00 = str_TtGsk;
-        startRec->unk08 = __rdtsc();
-        tls1->startRec = (uint64_t)&startRec->unk10;
+    if ((uint64_t)startRec < tls1->streamEnd) {
+        startRec->timerName = str_TtGsk;
+        startRec->timeStamp = __rdtsc();
+        tls1->startRec = (uint64_t)&startRec->nextCommand;
     }
 
     Buf32 b40;
@@ -225,16 +225,16 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
         big.i32[0] = keyIndexA;
 
         (*(void(__fastcall**)(void*, void*, uint64_t, void*))(*(uint64_t*)shapeA + 0x78))(
-            shapeA, ((Struct_140c794c0_a1*)agent)->unk18, keyIndexA, &big.bytes[0x20]);
+            shapeA, ((Struct_140c794c0_a1*)agent)->gskCache, keyIndexA, &big.bytes[0x20]);
 
         (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)shapeB + 0x78))(
-            shapeB, (char*)&((Struct_140c794c0_unk18_el*)(((Struct_140c794c0_a1*)agent)->unk18))[(int64_t)big.i32[0]], big.i32[1], &big.bytes[0xE0]);
+            shapeB, (char*)&((Struct_140c794c0_unk18_el*)(((Struct_140c794c0_a1*)agent)->gskCache))[(int64_t)big.i32[0]], big.i32[1], &big.bytes[0xE0]);
 
         float tol = *(float*)input->collisionQualityInfo;
         sub_140cc2fe0((long long*)&b60, (long long*)&b40, tol, &big, &agent[3]);
 
         if (big.i32[5] != 0) {
-            hkpGsk_exitAndExportCacheImpl(&big.i32[0], (char*)((Struct_140c794c0_a1*)agent)->unk18);
+            hkpGsk_exitAndExportCacheImpl(&big.i32[0], (char*)((Struct_140c794c0_a1*)agent)->gskCache);
         }
     }
 
@@ -298,7 +298,7 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
                     float lim2 = _mm_cvtss_f32(_mm_min_ss(
                         _mm_set_ss(allowedPenetration * qualityInfo->toiExtraSeparation + prevSep),
                         _mm_set_ss(allowedPenetration * qualityInfo->toiSeparation)));
-                    havok_processToi(&big, allowedPenetration, lim1, lim2, ((Struct_140c794c0_a1*)agent)->unk18, &agent[3], output);
+                    havok_processToi(&big, allowedPenetration, lim1, lim2, ((Struct_140c794c0_a1*)agent)->gskCache, &agent[3], output);
                     hkpGskfAgent_processCollisionNoTim(agent, (__int64)bodyA, (__int64)bodyB, (__int64)input, pointCount, (__int64)output);
                     goto epilogue;
                 }
@@ -325,7 +325,7 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
             big.f32[71] = sum_r * sum_r;
 
             if (cachedCountA != 0) {
-                char* contactSlot = (char*)&((Struct_140c794c0_unk44_el*)(((Struct_140c794c0_a1*)agent)->unk44))[(uint64_t)cachedCountA];
+                char* contactSlot = (char*)&((Struct_140c794c0_unk44_el*)(((Struct_140c794c0_a1*)agent)->manifoldVertexIds))[(uint64_t)cachedCountA];
                 (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)shapeARec + 0x78))(
                     shapeARec, contactSlot, agent[4].m128_u8[0], &big);
 
@@ -375,7 +375,7 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
                 } while (lastIdxB >= 0);
             }
 
-            pointCount = hkGskManifold_verifyAndGetPoints(((Struct_140c794c0_a1*)agent)->unk40, &big, 0, output, agent[1].m128_i64[0]);
+            pointCount = hkGskManifold_verifyAndGetPoints(((Struct_140c794c0_a1*)agent)->manifold, &big, 0, output, agent[1].m128_i64[0]);
             if (pointCount != 0 && agent[2].m128_i8[3] < 0) {
                 *(uint64_t*)&output->firstFreeContactPoint += (uint64_t)((int64_t)agent[4].m128_u8[2] * -0x30);
                 hkpGskfAgent_processCollisionNoTim(agent, (__int64)bodyA, (__int64)bodyB, (__int64)input, pointCount, (__int64)output);
@@ -391,9 +391,9 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
 epilogue:
     Struct_140c794c0_tls2* tls2 = (Struct_140c794c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c794c0_p2* endRec = (Struct_140c794c0_p2*)tls2->endRec;
-    if ((uint64_t)endRec < tls2->unk18) {
-        endRec->unk00 = str_Et;
-        endRec->unk08 = __rdtsc();
-        tls2->endRec = (uint64_t)&endRec->unk10;
+    if ((uint64_t)endRec < tls2->streamEnd) {
+        endRec->timerName = str_Et;
+        endRec->timeStamp = __rdtsc();
+        tls2->endRec = (uint64_t)&endRec->nextCommand;
     }
 }

@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_140c8dd90_entry) == 0x10, "Struct_140c8dd90_entry la
 namespace {
 // Struct_140c8dd90_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8dd90_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140c8dd90_cur) == 0x18, "Struct_140c8dd90_cur layout
 namespace {
 // Struct_140c8dd90_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8dd90_curEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -44,9 +44,9 @@ namespace {
 // Struct_140c8dd90_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8dd90_mon {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8dd90_mon) == 0x20, "Struct_140c8dd90_mon layout");
 }
@@ -67,11 +67,11 @@ struct TempCdBody {
 
 extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* self /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, uint64_t ctxA /* src: GUESS (medium) */, uint64_t ctxB /* src: GUESS (medium) */, hkpCdBodyPairCollector* collectorOut /* src: GUESS (medium) */) {
     Struct_140c8dd90_mon* mon = (Struct_140c8dd90_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8dd90_cur* cur = (Struct_140c8dd90_cur*)mon->unk08;
-    if ((uint64_t)cur < mon->unk18) {
-        cur->unk00 = str_TtShapeCollection;
-        cur->unk08 = __rdtsc();
-        mon->unk08 = (uint64_t)&cur->unk10;
+    Struct_140c8dd90_cur* cur = (Struct_140c8dd90_cur*)mon->timerCursor;
+    if ((uint64_t)cur < mon->timerEnd) {
+        cur->label = str_TtShapeCollection;
+        cur->timeStamp = __rdtsc();
+        mon->timerCursor = (uint64_t)&cur->unk10;
     }
 
     hkpShape* shape = bodyA->shape;
@@ -108,10 +108,10 @@ extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* self /* src: GUESS (mediu
     }
 
     Struct_140c8dd90_mon* monEnd = (Struct_140c8dd90_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8dd90_curEnd* curEnd = (Struct_140c8dd90_curEnd*)monEnd->unk08;
-    if ((uint64_t)curEnd < monEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        monEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140c8dd90_curEnd* curEnd = (Struct_140c8dd90_curEnd*)monEnd->timerCursor;
+    if ((uint64_t)curEnd < monEnd->timerEnd) {
+        curEnd->label = str_Et;
+        curEnd->timeStamp = __rdtsc();
+        monEnd->timerCursor = (uint64_t)&curEnd->unk10;
     }
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140da5050_unkF0: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_140da5050_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -17,13 +17,13 @@ namespace {
 // Struct_140da5050_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da5050_a3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x20];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x20];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x20];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
+    unsigned char greenMultiplier[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char blueMultiplier[0x20];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char alphaMultiplier[0x20];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char redOffset[0x20];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char greenOffset[0x20];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char blueOffset[0x20];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char alphaOffset[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da5050_a3) == 0xE8, "Struct_140da5050_a3 layout");
 }
@@ -43,51 +43,51 @@ extern "C" void sub_140da5050(GASEnvironment* environment /* src: GUESS (medium)
     char* unk20 = (char*)&targetObject->objectInterfaceVtable;
     Obj* strObj;
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "redMultiplier", 0xD, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "redMultiplier", 0xD, 0);
     ++strObj->refCount;
     (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, object);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "greenMultiplier", 0xF, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "greenMultiplier", 0xF, 0);
     ++strObj->refCount;
-    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->unk20);
+    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->greenMultiplier);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "blueMultiplier", 0xE, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "blueMultiplier", 0xE, 0);
     ++strObj->refCount;
-    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->unk40);
+    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->blueMultiplier);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "alphaMultiplier", 0xF, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "alphaMultiplier", 0xF, 0);
     ++strObj->refCount;
-    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->unk60);
+    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->alphaMultiplier);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "redOffset", 9, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "redOffset", 9, 0);
     ++strObj->refCount;
-    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->unk80);
+    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->redOffset);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "greenOffset", 0xB, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "greenOffset", 0xB, 0);
     ++strObj->refCount;
-    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->unkA0);
+    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->greenOffset);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "blueOffset", 0xA, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "blueOffset", 0xA, 0);
     ++strObj->refCount;
-    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->unkC0);
+    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->blueOffset);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "alphaOffset", 0xB, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->stringManager, "alphaOffset", 0xB, 0);
     ++strObj->refCount;
-    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->unkE0);
+    (*(void (**)(void*, void*, Obj**, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &strObj, &object->alphaOffset);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 }

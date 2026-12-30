@@ -16,7 +16,7 @@ namespace {
 // Struct_1414dbda0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dbda0_base {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long writeCursor;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dbda0_base) == 0x30, "Struct_1414dbda0_base layout");
 }
@@ -47,16 +47,16 @@ static_assert(sizeof(Struct_1414dbe90_entry) == 0x10, "Struct_1414dbe90_entry la
 namespace {
 // Struct_1414dbda0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dbda0_node {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* instructionStream;                        // 00  src: GUESS (low)
+    int opcode;                          // 08  src: GUESS (medium)
     char unk0C;                         // 0C
     unsigned char _pad_D[0x3];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long streamOffset;           // 18  src: GUESS (medium)
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
-    unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
+    unsigned char argumentArray[0x1];  // 28 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dbda0_node) == 0x30, "Struct_1414dbda0_node layout");
 }
@@ -106,18 +106,18 @@ int BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::EnterScope
         }
         Struct_1414dbda0_node* node = (Struct_1414dbda0_node*)heap->Allocate(0x40, 8);  // src: GUESS (medium)
         self->instructionBuilder = node;
-        *(u64*)&node->unk00 = *(u64*)&self->unk08;
-        node->unk08 = kind;
+        *(u64*)&node->instructionStream = *(u64*)&self->unk08;
+        node->opcode = kind;
         node->unk0C = 0;
         node->unk10 = 0;
-        node->unk18 = 0;
+        node->streamOffset = 0;
         node->unk20 = 1;
-        void* tailSlot = &node->unk28;  // src: GUESS (low)
+        void* tailSlot = &node->argumentArray;  // src: GUESS (low)
         __assume(tailSlot != nullptr);
         new (tailSlot) TailPair();
-        Struct_1414dbda0_base* base = (Struct_1414dbda0_base*)node->unk00;  // src: GUESS (low)
-        node->unk18 = base->unk28;
-        base->unk28 += 0xC;
+        Struct_1414dbda0_base* base = (Struct_1414dbda0_base*)node->instructionStream;  // src: GUESS (low)
+        node->streamOffset = base->writeCursor;
+        base->writeCursor += 0xC;
     }
     ++self->instructionCount;
     self->currentOpcode = kind;

@@ -21,7 +21,7 @@ namespace {
 // Struct_140e66c90_params: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e66c90_params {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* renderConfig;  // 68  src: GUESS (medium)
 };
 }
 
@@ -29,17 +29,17 @@ namespace {
 // Struct_140e66c90_Shapes_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e66c90_Shapes_h {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];  // 04
+    unsigned char strokeCount[0x8];  // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e66c90_items: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e66c90_items {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int meshCount;                 // 00  src: GUESS (medium)
+    unsigned int strokeCount;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int gridIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -63,7 +63,7 @@ namespace {
 // Struct_140e66c90_x68: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e66c90_x68 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 }
 
@@ -84,7 +84,7 @@ struct Struct_140e66c90_unk08_el {
 namespace {
 // Struct_140e66c90_unk38_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e66c90_unk38_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char cachedStroke[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x90];
 };
 static_assert(sizeof(Struct_140e66c90_unk38_el) == 0x98, "Struct_140e66c90_unk38_el layout");
@@ -94,7 +94,7 @@ namespace {
 // Struct_140e66c90_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e66c90_unk68 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e66c90_unk68) == 0x20, "Struct_140e66c90_unk68 layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140e66c90_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e66c90_a2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e66c90_a2) == 0x38, "Struct_140e66c90_a2 layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_140e66c90_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e66c90_v19 {
     unsigned char _pad_0[0x14C];
-    unsigned int unk14C;  // 14C
+    unsigned int fillStyleIndex;  // 14C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e66c90_v19) == 0x150, "Struct_140e66c90_v19 layout");
 }
@@ -141,7 +141,7 @@ extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, u
     float f2 = self->ScaleMultiplierInv;
     self->NumStrokes = 0;
     GFxDisplayContext* parent = (GFxDisplayContext*)*(char**)params;
-    char* r12 = ((Struct_140e66c90_unk68*)(void*)parent->pRenderConfig)->unk18;
+    char* r12 = ((Struct_140e66c90_unk68*)(void*)parent->pRenderConfig)->renderer;
     Cx6 mtx;
     mtx.f[0] = ((float*)&params->Mat_M_)[0];
     mtx.f[1] = ((float*)&params->Mat_M_)[1];
@@ -157,7 +157,7 @@ extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, u
     scaleMatrix.f[4] = f2;
     scaleMatrix.f[5] = 0.0f;
     GMatrix2D_Prepend(mtx.f, scaleMatrix.f);
-    ((void (*)(void*, void*))VF(r12, 0x80))(r12, ((Struct_140e66c90_a2*)params)->unk30);
+    ((void (*)(void*, void*))VF(r12, 0x80))(r12, ((Struct_140e66c90_a2*)params)->colorTransform);
 
     unsigned char usesEdgeAA;
     if (params->Blend > 2)
@@ -175,7 +175,7 @@ extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, u
         do {
             unsigned long long r15 = 5ULL * index;
             char* items = (char*)self->Shapes;
-            unsigned int idx = ((Struct_140e66c90_items*)(&((unsigned int*)items)[r15]))->unk10;
+            unsigned int idx = ((Struct_140e66c90_items*)(&((unsigned int*)items)[r15]))->gridIndex;
             if (idx == 0xffffffffu) {
                 if (flag) {
                     BindRec pcp;
@@ -196,7 +196,7 @@ extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, u
                 if (imgAdjustMatrices)
                     adjustMatrix = *(char**)imgAdjustMatrices;
                 unsigned int i = 0;
-                while (i < ((Struct_140e66c90_items*)(&((unsigned int*)items)[r15]))->unk00) {
+                while (i < ((Struct_140e66c90_items*)(&((unsigned int*)items)[r15]))->meshCount) {
                     unsigned long long cur = meshIndex;
                     if (cur >= (self->Meshes_Size))
                         break;
@@ -210,7 +210,7 @@ extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, u
                     ++i;
                     items = (char*)self->Shapes;
                 }
-                if (((Struct_140e66c90_items*)(&((unsigned int*)items)[r15]))->unk04) {
+                if (((Struct_140e66c90_items*)(&((unsigned int*)items)[r15]))->strokeCount) {
                     Cx6 offsetMatrix;
                     offsetMatrix.f[0] = mtx.f[0];
                     offsetMatrix.f[1] = mtx.f[1];
@@ -220,27 +220,27 @@ extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, u
                     offsetMatrix.f[5] = mtx.f[5] + halfPixel;
                     ((void (*)(void*, void*))VF(r12, 0x70))(r12, &offsetMatrix);
                     unsigned int j = 0;
-                    if (((unsigned int*)((Struct_140e66c90_Shapes_h*)self->Shapes)->unk04)[r15]) {
+                    if (((unsigned int*)((Struct_140e66c90_Shapes_h*)self->Shapes)->strokeCount)[r15]) {
                         unsigned char canBlend = usesEdgeAA;
                         do {
                             unsigned long long cur = strokeIndex;
                             if (cur >= (self->Strokes_Size))
                                 break;
-                            char* unk00 = (char*)((Struct_140e66c90_unk38_el*)self->Strokes)[cur].unk00;
+                            char* unk00 = (char*)((Struct_140e66c90_unk38_el*)self->Strokes)[cur].cachedStroke;
                             if (GFxCachedStroke_Display(unk00, *(void**)params, (char*)&((Struct_140e66c90_a2_el*)(*(char**)(void**)&params->pLineStyles))[(unsigned long long)*(unsigned int*)unk00],
                                                         &params->Mat_M_, self->ScaleMultiplier, self->PixelCurveError, self->AllowCxformAddAlpha,
                                                         canBlend, scale9Grid))
                                 ++self->NumStrokes;
                             ++j;
                             ++strokeIndex;
-                        } while (j < ((unsigned int*)((Struct_140e66c90_Shapes_h*)self->Shapes)->unk04)[r15]);
-                        r12 = ((Struct_140e66c90_x68*)(((Struct_140e66c90_params*)(*(char**)params))->unk68))->unk18;
+                        } while (j < ((unsigned int*)((Struct_140e66c90_Shapes_h*)self->Shapes)->strokeCount)[r15]);
+                        r12 = ((Struct_140e66c90_x68*)(((Struct_140e66c90_params*)(*(char**)params))->renderConfig))->renderer;
                     }
                     flag = 1;
                 }
             } else {
                 Struct_140e66c90_v19* gridRec = (Struct_140e66c90_v19*)&((Struct_140e66c90_pTexture9Grids_el*)(*(char**)self->pTexture9Grids))[idx];
-                GFxTexture9Grid_Display(gridRec, *(void**)params, (char*)&((Struct_140e66c90_unk08_el*)(void*)params->pFillStyles)[gridRec->unk14C], &mtx);
+                GFxTexture9Grid_Display(gridRec, *(void**)params, (char*)&((Struct_140e66c90_unk08_el*)(void*)params->pFillStyles)[gridRec->fillStyleIndex], &mtx);
                 flag = 1;
             }
             ++index;

@@ -6,7 +6,7 @@ namespace {
 // Struct_140ecbc60_tail_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ecbc60_tail_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char nextSlot[0x8];  // 08  src: GUESS (low)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140ecbc60_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecbc60_dst {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecbc60_dst) == 0x400, "Struct_140ecbc60_dst layout");
 }
@@ -43,17 +43,17 @@ extern "C" void sub_140ecbc60(Struct_140ecbc60_dst* dst /* src: GUESS (medium) *
             unsigned long long tail_bytes = (0x3f - split_idx) * 8;  // src: GUESS (medium)
             char* tail_src = (char*)&((long long*)node)[(unsigned long long)split_idx];  // src: GUESS (medium)
             if (tail_bytes != 0) {
-                if ((char*)&((Struct_140ecbc60_tail_src*)tail_src)->unk08[0] == 0 || tail_src == 0) {
+                if ((char*)&((Struct_140ecbc60_tail_src*)tail_src)->nextSlot[0] == 0 || tail_src == 0) {
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 } else {
-                    crt_memmove((char*)&((Struct_140ecbc60_tail_src*)tail_src)->unk08[0], tail_src, tail_bytes);
+                    crt_memmove((char*)&((Struct_140ecbc60_tail_src*)tail_src)->nextSlot[0], tail_src, tail_bytes);
                 }
             }
         }
         ((long long*)node)[(unsigned long long)split_idx] = (long long)*key;
         node->unk3FC = 0x80000040;
-        dst->unk3FC = 0x8000003f;
+        dst->entryCount = 0x8000003f;
         child = (unsigned int*)node->unk1F8;
     } else {
         // split point lies in the right half: the new key goes into dst instead
@@ -65,7 +65,7 @@ extern "C" void sub_140ecbc60(Struct_140ecbc60_dst* dst /* src: GUESS (medium) *
             crt_memcpy_s_0c240(&((long long*)dst)[(unsigned long long)(split_idx - 0x3e)], move_bytes, &((long long*)node)[(unsigned long long)split_idx], move_bytes);
         }
         node->unk3FC = 0x8000003f;
-        dst->unk3FC = 0x80000040;
+        dst->entryCount = 0x80000040;
         child = (unsigned int*)node->unk1F0;
     }
     // report the separator key taken from the child node's first 8 bytes

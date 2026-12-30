@@ -19,12 +19,12 @@ namespace {
 // Struct_140b58150_opq: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b58150_opq {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
-    void* unk28;                        // 28
-    int unk30;                          // 30
-    int unk34;                          // 34
+    void* islandMerges;                        // 18  src: GUESS (medium)
+    int islandMergeCount;                          // 20  src: GUESS (medium)
+    int islandMergeCapacity;                          // 24  src: GUESS (medium)
+    void* bodyOperations;                        // 28  src: GUESS (medium)
+    int bodyOperationCount;                          // 30  src: GUESS (medium)
+    int bodyOperationCapacity;                          // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b58150_opq) == 0x38, "Struct_140b58150_opq layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140b58150_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b58150_k {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b58150_k) == 0x18, "Struct_140b58150_k layout");
 }
@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_140b58150_k) == 0x18, "Struct_140b58150_k layout");
 namespace {
 // Struct_140b58150_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b58150_q {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* operations;                        // 00  src: GUESS (medium)
+    int operationCount;                          // 08  src: GUESS (medium)
     int capacity;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b58150_q) == 0x10, "Struct_140b58150_q layout");
@@ -122,14 +122,14 @@ extern "C" void sub_140b58150(hkpWorld* world /* src: GUESS (high) */, hkStatist
     }
     hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"multithreadedSimulationJobData", world->multithreadedSimulationJobData, 0x170, 0);
 
-    for (Struct_140b58150_k* k = (Struct_140b58150_k*)world->pendingOperationQueues; k != nullptr; k = (Struct_140b58150_k*)k->unk10) {
+    for (Struct_140b58150_k* k = (Struct_140b58150_k*)world->pendingOperationQueues; k != nullptr; k = (Struct_140b58150_k*)k->next) {
         hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"pendingOperationQueues", (void*)world->pendingOperationQueues, 0x20, 0);
         Struct_140b58150_q* q = (Struct_140b58150_q*)*(char**)world->pendingOperationQueues;
         if (q) {
             int cap = q->capacity;
             if (cap >= 0 || (char)statsCollector->includeUnmanagedArrayMemory != 0) {
-                unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(q->unk00, (unsigned)(cap & 0x3FFFFFFF) * 0x28);
-                call_v28((char*)statsCollector, "pendingOperationQueuesArray", q->unk00, q->unk08 * 0x28, alloc_sz);
+                unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(q->operations, (unsigned)(cap & 0x3FFFFFFF) * 0x28);
+                call_v28((char*)statsCollector, "pendingOperationQueuesArray", q->operations, q->operationCount * 0x28, alloc_sz);
             }
         }
     }
@@ -145,18 +145,18 @@ extern "C" void sub_140b58150(hkpWorld* world /* src: GUESS (high) */, hkStatist
 
     {
         Struct_140b58150_opq* opq = (Struct_140b58150_opq*)world->pendingOperations;
-        int cap = opq->unk24;
+        int cap = opq->islandMergeCapacity;
         if (cap >= 0 || (char)statsCollector->includeUnmanagedArrayMemory != 0) {
-            unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(opq->unk18, (unsigned)(cap & 0x3FFFFFFF) * 0x28);
-            call_v28((char*)statsCollector, "IslandMerges", opq->unk18, opq->unk20 * 0x28, alloc_sz);
+            unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(opq->islandMerges, (unsigned)(cap & 0x3FFFFFFF) * 0x28);
+            call_v28((char*)statsCollector, "IslandMerges", opq->islandMerges, opq->islandMergeCount * 0x28, alloc_sz);
         }
     }
     {
         Struct_140b58150_opq* opq = (Struct_140b58150_opq*)world->pendingOperations;
-        int cap = opq->unk34;
+        int cap = opq->bodyOperationCapacity;
         if (cap >= 0 || (char)statsCollector->includeUnmanagedArrayMemory != 0) {
-            unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(opq->unk28, (unsigned)(cap & 0x3FFFFFFF) * 0x18);
-            call_v28((char*)statsCollector, "BodyOperations", opq->unk28, opq->unk30 * 0x18, alloc_sz);
+            unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(opq->bodyOperations, (unsigned)(cap & 0x3FFFFFFF) * 0x18);
+            call_v28((char*)statsCollector, "BodyOperations", opq->bodyOperations, opq->bodyOperationCount * 0x18, alloc_sz);
         }
     }
 

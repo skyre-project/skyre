@@ -14,7 +14,7 @@ namespace {
 // Struct_140a16d00_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a16d00_inner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a16d00_inner) == 0x10, "Struct_140a16d00_inner layout");
 }
@@ -22,11 +22,11 @@ static_assert(sizeof(Struct_140a16d00_inner) == 0x10, "Struct_140a16d00_inner la
 namespace {
 // Struct_140a16d00_clearAlias: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a16d00_clearAlias {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSScript__NF_util__NativeFunctionBase)
     unsigned char _pad_8[0x20];
-    void* unk28;  // 28
+    void* returnType;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a16d00_clearAlias) == 0x58, "Struct_140a16d00_clearAlias layout");
 }
@@ -37,12 +37,12 @@ struct MemoryManager;
 namespace {
 // Struct_140a16d00_forceAlias: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a16d00_forceAlias {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSScript__NF_util__NativeFunctionBase)
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* returnType;                        // 28  src: GUESS (medium)
+    void* paramTable;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a16d00_forceAlias) == 0x58, "Struct_140a16d00_forceAlias layout");
 }
@@ -80,10 +80,10 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
     Struct_140a16d00_clearAlias* clearAlias = (Struct_140a16d00_clearAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (clearAlias) {
         BSScript_NF_util_NativeFunctionBase_ctor(clearAlias, "Clear", "LocationAlias", false, 0);
-        clearAlias->unk00 = vtbl_14199a8e0;
-        clearAlias->unk50 = (void*)Papyrus_LocationAlias_Clear;
+        clearAlias->_refCount = vtbl_14199a8e0;
+        clearAlias->callback = (void*)Papyrus_LocationAlias_Clear;
         unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (low)
-        clearAlias->unk28 = 0;
+        clearAlias->returnType = 0;
         core1_tlsAllocTag = savedTag;
     } else {
         clearAlias = 0;
@@ -96,11 +96,11 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
     Struct_140a16d00_clearAlias* getAlias = (Struct_140a16d00_clearAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (getAlias) {
         BSScript_NF_util_NativeFunctionBase_ctor(getAlias, "GetLocation", "LocationAlias", false, 0);
-        getAlias->unk00 = vtbl_14199a9a0;
-        getAlias->unk50 = (void*)Papyrus_LocationAlias_GetLocation;
+        getAlias->_refCount = vtbl_14199a9a0;
+        getAlias->callback = (void*)Papyrus_LocationAlias_GetLocation;
         unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (low)
         core1_tlsAllocTag = 0x14;
-        getAlias->unk28 = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
+        getAlias->returnType = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
         core1_tlsAllocTag = savedTag;
     } else {
         getAlias = 0;
@@ -113,13 +113,13 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
     Struct_140a16d00_forceAlias* forceAlias = (Struct_140a16d00_forceAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (forceAlias) {
         BSScript_NF_util_NativeFunctionBase_ctor(forceAlias, "ForceLocationTo", "LocationAlias", false, 1);
-        forceAlias->unk00 = vtbl_14199aa60;
-        forceAlias->unk50 = (void*)LocationAlias_ForceLocationTo;
+        forceAlias->_refCount = vtbl_14199aa60;
+        forceAlias->callback = (void*)LocationAlias_ForceLocationTo;
         unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (low)
         core1_tlsAllocTag = 0x14;
-        forceAlias->unk28 = 0;
-        Struct_140a16d00_inner* inner = (Struct_140a16d00_inner*)forceAlias->unk30;  // src: GUESS (low)
-        inner->unk08 = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
+        forceAlias->returnType = 0;
+        Struct_140a16d00_inner* inner = (Struct_140a16d00_inner*)forceAlias->paramTable;  // src: GUESS (low)
+        inner->typeInfo = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
         core1_tlsAllocTag = savedTag;
     } else {
         forceAlias = 0;

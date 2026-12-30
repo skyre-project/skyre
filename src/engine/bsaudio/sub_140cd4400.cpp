@@ -7,7 +7,7 @@ namespace {
 // Struct_140cd4400_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4400_map {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char lookupTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4400_map) == 0x10, "Struct_140cd4400_map layout");
 }
@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140cd4400_map) == 0x10, "Struct_140cd4400_map layout
 namespace {
 // Struct_140cd4400_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4400_node {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int soundFlags;                 // 0C  src: GUESS (low)
     int unk10;                          // 10
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
     int unk18;                          // 18
@@ -59,13 +59,13 @@ extern "C" void sub_140cd4400(unsigned key /* src: GUESS (low) */, unsigned valu
         }
     }
     // initialise the node fields; 0x3f800000 is float 1.0
-    node->unk00 = key;
+    node->key = key;
     node->unk04 = 0x3f800000;
     node->unk08 = 0x3f800000;
-    node->unk0C = value;
+    node->soundFlags = value;
     node->unk10 = 0;
     *(char*)&node->unk14 = 0;
     node->unk18 = 0;
     char tmp[8];  // src: GUESS (low) scratch out-slot for the insert call
-    BSTScatterTable_Insert_d1cd0(&map->unk08, &key, &node, tmp);
+    BSTScatterTable_Insert_d1cd0(&map->lookupTable, &key, &node, tmp);
 }

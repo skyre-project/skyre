@@ -512,7 +512,7 @@ namespace {
 // Struct_140616160_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140616160_tls {
     unsigned char _pad_0[0x670];
-    unsigned char unk670;  // 670
+    unsigned char threadFlags;  // 670  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140616160_tls) == 0x671, "Struct_140616160_tls layout");
 }
@@ -520,18 +520,18 @@ namespace {
 // Struct_140616160_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140616160_form {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0xC];           // 54  src: SHAPE (embedded object: address only)
-    char* unk60;                        // 60
+    unsigned char position[0xC];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* parentCell;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140616160_form) == 0x68, "Struct_140616160_form layout");
 }
 namespace {
 // Struct_140616160_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140616160_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140616160_arr) == 0x18, "Struct_140616160_arr layout");
 }
@@ -539,10 +539,10 @@ namespace {
 // Struct_140616160_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140616160_world {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int formFlags;                 // 10  src: GUESS (medium)
+    unsigned int formId;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_140616160_world) == 0x48, "Struct_140616160_world layout");
@@ -810,7 +810,7 @@ namespace {
 // Struct_140618260_master: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140618260_master {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618260_master) == 0x60, "Struct_140618260_master layout");
 }
@@ -818,7 +818,7 @@ namespace {
 // Struct_140618260_plugin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140618260_plugin {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618260_plugin) == 0x60, "Struct_140618260_plugin layout");
 }
@@ -826,12 +826,12 @@ namespace {
 // Struct_140618260_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618260_out_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x40];          // 18  src: SHAPE (embedded object: address only)
-    unsigned int unk58;                 // 58
+    unsigned char writeFunction[0x40];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int startPosition;                 // 58  src: GUESS (low)
     unsigned char _pad_5C[0x114];
-    unsigned int unk170;  // 170
+    unsigned int fallbackPosition;  // 170  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140618260_out_2) == 0x174, "Struct_140618260_out_2 layout");
 }
@@ -840,7 +840,7 @@ namespace {
 struct Struct_140618260_it {
     unsigned char _pad_0[0x10];
     void* entryRef;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618260_it) == 0x20, "Struct_140618260_it layout");
 }
@@ -848,10 +848,10 @@ namespace {
 // Struct_140618260_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618260_ctx {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int bufferPosition;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x3];
-    unsigned char unk1B[0xD];           // 1B  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    unsigned char changeFlags[0xD];           // 1B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* form;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618260_ctx) == 0x30, "Struct_140618260_ctx layout");
 }
@@ -870,13 +870,13 @@ namespace {
 // Struct_140618260_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140618260_out {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int position;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned long long unk18;  // 18
+    unsigned long long writeFunction;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x38];
-    unsigned int unk58;  // 58
+    unsigned int startPosition;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x114];
-    unsigned int unk170;  // 170
+    unsigned int fallbackPosition;  // 170  src: GUESS (low)
     unsigned char _pad_174[0xA3C];
     void* saveName;  // BB0  src: GUESS (low)
 };
@@ -1562,8 +1562,8 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
         }
 
         Struct_140616160_tls* tls = (Struct_140616160_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-        char prevFlag = (~(tls->unk670)) & 1;  // src: GUESS (low)
-        *(unsigned int*)&tls->unk670 |= 1u;
+        char prevFlag = (~(tls->threadFlags)) & 1;  // src: GUESS (low)
+        *(unsigned int*)&tls->threadFlags |= 1u;
 
         BGSUnloadedFormBuffer_FillLoadFormBuffer(&pair.ptr, loadCtx);
         BGSSaveLoadChangesMap_SetChanges((char*)loadMgr->changesMap, formId, &pair.unk0);
@@ -1589,17 +1589,17 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
             Struct_140616160_arr* arr = (Struct_140616160_arr*)&loadMgr->loadFormData.data;  // src: GUESS (low)
             // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
             BSTArrayAllocatorFunctorImage func = {vtbl_1417e16e8, (char*)arr};  // src: GUESS (low)
-            unsigned int idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->unk10, &func, arr->unk08, 8);  // src: GUESS (low)
-            ((SavedFormData**)(arr->unk00))[idx] = copy;
+            unsigned int idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->count, &func, arr->capacity, 8);  // src: GUESS (low)
+            ((SavedFormData**)(arr->entries))[idx] = copy;
         }
 
         if ((unsigned int)(status - 5) <= 1) {
-            Struct_140616160_world* world = (Struct_140616160_world*)((Struct_140616160_form*)form)->unk60;  // src: GUESS (medium)
+            Struct_140616160_world* world = (Struct_140616160_world*)((Struct_140616160_form*)form)->parentCell;  // src: GUESS (medium)
             TESWorldSpace* cell = TESObjectREFR_GetWorldSpace((void**)form);  // src: GUESS (medium)
-            if (world && ((world->unk40 & 1) != 0 || ((world->unk10 >> 13) & 1) != 0)) {
-                KeyedIntArrayMap_RemoveValue((char*)&loadMgr->references.cellReferences, world->unk14, formId);
+            if (world && ((world->cellFlags & 1) != 0 || ((world->formFlags >> 13) & 1) != 0)) {
+                KeyedIntArrayMap_RemoveValue((char*)&loadMgr->references.cellReferences, world->formId, formId);
             } else if (cell) {
-                BGSSaveLoadReferencesMap_RemoveReference((char*)&loadMgr->references, cell->formID, formId, ((Struct_140616160_form*)form)->unk54);
+                BGSSaveLoadReferencesMap_RemoveReference((char*)&loadMgr->references, cell->formID, formId, ((Struct_140616160_form*)form)->position);
             } else {
                 const char* editorId = form->GetFormEditorID();  // src: GUESS (medium)
                 ((void (*)(void* a, ...))SaveGameWarning)(
@@ -2139,7 +2139,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
         Struct_140618260_plugin* plugin = 0;  // src: GUESS (medium)
         if (i < dataHandler->compiledFileCollection.files.size)
             plugin = (Struct_140618260_plugin*)((char**)dataHandler->compiledFileCollection.files.data)[i];
-        BGSSaveGameBuffer_SaveString(saveBuf, (char*)&plugin->unk58, 0);
+        BGSSaveGameBuffer_SaveString(saveBuf, (char*)&plugin->fileName, 0);
     }
     unsigned count16 = 0;  // src: GUESS (low)
     *(unsigned short*)&count16 = dataHandler->compiledFileCollection.smallFiles.size;
@@ -2148,19 +2148,19 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
         Struct_140618260_master* master = 0;  // src: GUESS (medium)
         if (j < dataHandler->compiledFileCollection.smallFiles.size)
             master = (Struct_140618260_master*)((char**)dataHandler->compiledFileCollection.smallFiles.data)[j];
-        BGSSaveGameBuffer_SaveString(saveBuf, (char*)&master->unk58, 0);
+        BGSSaveGameBuffer_SaveString(saveBuf, (char*)&master->fileName, 0);
     }
     BGSSaveGameBuffer_Save_39990(saveBuf, (char*)out);
     BGSSaveGameBuffer_dtor(saveBuf);
 
-    count8 = out->unk58;
+    count8 = out->startPosition;
     if (count8 == 0xFFFFFFFFu)
-        count8 = out->unk170;
+        count8 = out->fallbackPosition;
 
     unsigned header[28];  // save header record; src: GUESS (medium)
     memset(header, 0, 0x64);
     count16 = 1;
-    out->unk08 += (*(StreamWriteFn*)out->unk18)((char*)out, header, 0x64, &count16, 1);
+    out->position += (*(StreamWriteFn*)out->writeFunction)((char*)out, header, 0x64, &count16, 1);
     header[2] = FormId((char*)out);
     header[6] = BGSSaveLoadGlobalData_SaveGlobalDataRange((char*)out, 0, 9);
     header[3] = FormId((char*)out);
@@ -2194,7 +2194,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
         do {
             if ((char*)it >= itEnd)
                 break;
-            if (it->unk18)
+            if (it->next)
                 found = 1;
             else
                 ++it;
@@ -2227,7 +2227,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
             }
             do
                 ++it;
-            while ((char*)it < itEnd && !it->unk18);
+            while ((char*)it < itEnd && !it->next);
         } while ((char*)it != end);
     }
 
@@ -2258,19 +2258,19 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
                     SaveGameWarning("Could not find form %08X with change flags %08X during BGSSaveLoadGame::SaveGame()",
                                     formKey, rec.flags);
                 } else {
-                    ((Struct_140618260_ctx*)ctx)->unk14 = 0;
+                    ((Struct_140618260_ctx*)ctx)->bufferPosition = 0;
                     unsigned formType = (unsigned char)((char*)formPtr)[0x1A];  // src: GUESS (medium)
                     char ch = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);  // src: GUESS (low)
                     BGSSaveFormBuffer_SetHeader((char*)ctx, formKey, rec.flags, formType, ch);
-                    ((Struct_140618260_ctx*)ctx)->unk28 = (char*)formPtr;
+                    ((Struct_140618260_ctx*)ctx)->form = (char*)formPtr;
                     if (formPtr->CheckSaveGame(ctx)) {
                         unsigned flagsKeep = rec.flags;  // src: GUESS (low)
-                        unsigned curFlags = *(unsigned*)((Struct_140618260_ctx*)ctx)->unk1B;  // src: GUESS (medium)
+                        unsigned curFlags = *(unsigned*)((Struct_140618260_ctx*)ctx)->changeFlags;  // src: GUESS (medium)
                         unsigned newFlags = curFlags & ~rec.flags;  // src: GUESS (low)
                         if (newFlags) {
                             rec.flags = newFlags | rec.flags;
                             BGSSaveLoadChangesMap_SetChangeFlags((char*)mgr->changesMap, formKey, newFlags | flagsKeep);
-                            curFlags = *(unsigned*)((Struct_140618260_ctx*)ctx)->unk1B;
+                            curFlags = *(unsigned*)((Struct_140618260_ctx*)ctx)->changeFlags;
                             flagsKeep = rec.flags;
                         }
                         unsigned clearFlags = flagsKeep & ~curFlags;  // src: GUESS (low)
@@ -2306,7 +2306,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     BGSSaveLoadHistory_Save((char*)&mgr->history, (char*)out);
     ((NiFile*)out)->seek_6(count8, kInt32_0);
     unsigned one = 1;  // src: GUESS (low)
-    out->unk08 += (*(StreamWriteFn*)out->unk18)((char*)out, header, 0x64, &one, 1);
+    out->position += (*(StreamWriteFn*)out->writeFunction)((char*)out, header, 0x64, &one, 1);
     saveMgr->globalFlags &= ~4u;
     if (formArr.data) {
         ((void (*)(void* arr))BSScrapArrayAllocator_Deallocate)(&formArr);

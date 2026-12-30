@@ -344,7 +344,7 @@ namespace {
 // Struct_14158ed40_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158ed40_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158ed40_newRef) == 0xC, "Struct_14158ed40_newRef layout");
 }
@@ -369,9 +369,9 @@ static_assert(sizeof(Struct_14158ed40_srcPos) == 0x24, "Struct_14158ed40_srcPos 
 namespace {
 // Struct_14158ed40_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14158ed40_buf {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    char* unk08;                        // 08
+    unsigned int vertexCount;                 // 00  src: GUESS (medium)
+    unsigned int indexCount;                 // 04  src: GUESS (medium)
+    char* positions;                        // 08  src: GUESS (low)
     char* vtxBuffer;                        // 10  src: GUESS (low)
     char* idxBuffer;                        // 18  src: GUESS (low)
 };
@@ -841,7 +841,7 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
     Struct_14158ed40_buf* buf /* src: GUESS (medium) */ = (Struct_14158ed40_buf*)this;
     Struct_14158ed40_srcPos* srcPos /* src: GUESS (medium) */ = (Struct_14158ed40_srcPos*)srcPos__p;  // src: GUESS (confidence: low) (read off the code: srcVec -> float*)
   // Grow path: when capacity would be exceeded, reallocate and swap the refcounted object at +0x128.
-  if (buf->unk00 + count > 0xFFFF || buf->unk04 + count > 0x2FFFD) {
+  if (buf->vertexCount + count > 0xFFFF || buf->indexCount + count > 0x2FFFD) {
     Struct_14158ed40* node = (Struct_14158ed40*)BSNiTriShapeConstructor_CreateGeometry(buf);  // src: GUESS (medium)
     if (node) {
       BSShaderResourceManager* manager = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low)
@@ -851,7 +851,7 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
       NiRefObject* oldRef = (NiRefObject*)node->unk128;  // src: GUESS (medium)
       if (((char*)oldRef) != (char*)newRef) {
         if (newRef)
-          _InterlockedIncrement((volatile long*)&newRef->unk08);
+          _InterlockedIncrement((volatile long*)&newRef->refCount);
         node->unk128 = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, 0xFFFFFFFF) == 1)
           oldRef->DeleteThis();
@@ -861,7 +861,7 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
 
   unsigned long long result;  // src: GUESS (low)
   // Copy the 3-float position and trailing 32-bit field into the record.
-  Struct_14158ed40_posOut* posOut = (Struct_14158ed40_posOut*)(buf->unk08 + 4 * (3 * (size_t)buf->unk00));  // src: GUESS (medium)
+  Struct_14158ed40_posOut* posOut = (Struct_14158ed40_posOut*)(buf->positions + 4 * (3 * (size_t)buf->vertexCount));  // src: GUESS (medium)
   _mm_storeu_ps((float*)posOut, _mm_loadu_ps((const float*)srcPos));
   _mm_storeu_ps((float*)&posOut->unk10, _mm_loadu_ps((const float*)&srcPos->unk10));
   result = srcPos->unk20;
@@ -871,8 +871,8 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
     unsigned k = 0;  // src: GUESS (medium)
     do {
       char* vtxBuf = buf->vtxBuffer;  // src: GUESS (medium)
-      _mm_storeu_ps((float*)(vtxBuf + 0x10 * (size_t)(buf->unk00 + k)), _mm_loadu_ps(srcVec));
-      unsigned idx = buf->unk04 + k;  // src: GUESS (medium)
+      _mm_storeu_ps((float*)(vtxBuf + 0x10 * (size_t)(buf->vertexCount + k)), _mm_loadu_ps(srcVec));
+      unsigned idx = buf->indexCount + k;  // src: GUESS (medium)
       char* idxBuf = buf->idxBuffer;  // src: GUESS (medium)
       unsigned short idxVal = *(unsigned short*)buf + k;  // src: GUESS (medium)
       *(unsigned short*)(idxBuf + 2 * (size_t)idx) = idxVal;
@@ -881,7 +881,7 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
     } while (k < count);
   }
 
-  buf->unk00 += count;
-  buf->unk04 += count;
+  buf->vertexCount += count;
+  buf->indexCount += count;
   return result;
 }

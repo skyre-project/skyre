@@ -15,11 +15,11 @@ namespace {
 // Struct_14052d5b0_foundEntry: the fields this code uses; src: SHAPE (10 accesses, class not known)
 struct Struct_14052d5b0_foundEntry {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float currentY;                        // 04  src: GUESS (medium)
+    float previousX;                        // 08  src: GUESS (medium)
+    float previousY;                        // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float posY;  // 14  src: GUESS (medium)
 };
 }
 namespace {
@@ -36,7 +36,7 @@ namespace {
 // Struct_14052d5b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052d5b0_self {
     unsigned char _pad_0[0xF0];
-    unsigned int unkF0;  // F0
+    unsigned int wadingCount;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052d5b0_self) == 0xF4, "Struct_14052d5b0_self layout");
 }
@@ -44,8 +44,8 @@ namespace {
 // Struct_14052d5b0_map: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052d5b0_map {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* buckets;                        // 10  src: GUESS (medium)
+    unsigned int entryCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14052d5b0_map) == 0x20, "Struct_14052d5b0_map layout");
@@ -57,7 +57,7 @@ namespace {
 // Struct_14052d5b0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052d5b0_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x34];  // +20
+    unsigned char refObjectBase[0x34];  // +20  src: GUESS (low)
     float posX;                        // 54  src: GUESS (low)
     float posY;                        // 58  src: GUESS (low)
     float posZ;                        // 5C  src: GUESS (low)
@@ -97,7 +97,7 @@ struct RefHolder {
     char* ref;
     ~RefHolder() {
         if (ref) {
-            char* rc = (char*)&((Struct_14052d5b0_ref*)ref)->unk20[0];
+            char* rc = (char*)&((Struct_14052d5b0_ref*)ref)->refObjectBase[0];
             long v = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1;
             if ((v & 0x3ff) == 0) ((NiRefObject*)rc)->DeleteThis();
         }
@@ -196,17 +196,17 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
                 entry->posX = 0;
                 entry->posZ = 0;
                 ((float*)entry)[0] = *(float*)NiPoint2_ZERO;
-                ((Struct_14052d5b0_foundEntry*)entry)->unk04 = *(float*)g_PlayerControls_Ctor_float;
-                ((Struct_14052d5b0_foundEntry*)entry)->unk08 = *(float*)NiPoint2_ZERO;
-                ((Struct_14052d5b0_foundEntry*)entry)->unk0C = *(float*)g_PlayerControls_Ctor_float;
+                ((Struct_14052d5b0_foundEntry*)entry)->currentY = *(float*)g_PlayerControls_Ctor_float;
+                ((Struct_14052d5b0_foundEntry*)entry)->previousX = *(float*)NiPoint2_ZERO;
+                ((Struct_14052d5b0_foundEntry*)entry)->previousY = *(float*)g_PlayerControls_Ctor_float;
                 *(float*)&entry->posX = *(float*)NiPoint3_ZERO;
-                ((Struct_14052d5b0_foundEntry*)entry)->unk14 = *(float*)g_HighProcessData_ctor_float;
+                ((Struct_14052d5b0_foundEntry*)entry)->posY = *(float*)g_HighProcessData_ctor_float;
                 *(float*)&entry->posZ = *(float*)g_HighProcessData_ctor_float_2;
             } else {
                 entry = nullptr;
             }
             *(float*)&entry->posX = posX;
-            ((Struct_14052d5b0_foundEntry*)entry)->unk14 = posY;
+            ((Struct_14052d5b0_foundEntry*)entry)->posY = posY;
             *(float*)&entry->posZ = posZ;
 
             unsigned handleKey = *handle;  // src: GUESS (medium) (key for insertion)
@@ -226,20 +226,20 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
                 ((SetFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, newNode, &setKey, (char*)entry);  // class: GUESS (confidence: medium) (read, not recorded)
                 newNode->next = ((MapNode**)this->wadingWaterData.unk10)[bucket];
                 ((MapNode**)this->wadingWaterData.unk10)[bucket] = newNode;
-                ++((Struct_14052d5b0_self*)this)->unkF0;
+                ++((Struct_14052d5b0_self*)this)->wadingCount;
             }
         }
 
         *(int*)&this->timeSinceLastRipplePlaced = 0;
         float prevX = *(float*)&entry->posX;  // src: GUESS (medium) (previous position X)
-        float prevY = ((Struct_14052d5b0_foundEntry*)entry)->unk14;  // src: GUESS (medium) (previous position Y)
+        float prevY = ((Struct_14052d5b0_foundEntry*)entry)->posY;  // src: GUESS (medium) (previous position Y)
         *(float*)&entry->posX = posX;
-        ((Struct_14052d5b0_foundEntry*)entry)->unk14 = posY;
+        ((Struct_14052d5b0_foundEntry*)entry)->posY = posY;
         *(float*)&entry->posZ = posZ;
         ((float*)entry)[0] = ((posX - anchorX) - -512.0f) * 0.0009765625f - 0.5f;
-        ((Struct_14052d5b0_foundEntry*)entry)->unk04 = ((posY - anchorY) - -512.0f) * 0.0009765625f - 0.5f;
-        ((Struct_14052d5b0_foundEntry*)entry)->unk08 = ((prevX - anchorX) - -512.0f) * 0.0009765625f - 0.5f;
-        ((Struct_14052d5b0_foundEntry*)entry)->unk0C = ((prevY - anchorY) - -512.0f) * 0.0009765625f - 0.5f;
+        ((Struct_14052d5b0_foundEntry*)entry)->currentY = ((posY - anchorY) - -512.0f) * 0.0009765625f - 0.5f;
+        ((Struct_14052d5b0_foundEntry*)entry)->previousX = ((prevX - anchorX) - -512.0f) * 0.0009765625f - 0.5f;
+        ((Struct_14052d5b0_foundEntry*)entry)->previousY = ((prevY - anchorY) - -512.0f) * 0.0009765625f - 0.5f;
         return;
     }
 
@@ -247,7 +247,7 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
     unsigned handleKey = *handle;  // src: GUESS (medium) (key for removal)
     unsigned hashKey = handleKey;  // src: GUESS (low) (copy passed to hash)
     unsigned bucket = ((HashFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, &hashKey);  // src: GUESS (medium) (hash bucket index); class: GUESS (confidence: medium) (read, not recorded)
-    MapNode* node = ((MapNode**)((Struct_14052d5b0_map*)map)->unk10)[bucket];  // src: GUESS (medium) (bucket chain head)
+    MapNode* node = ((MapNode**)((Struct_14052d5b0_map*)map)->buckets)[bucket];  // src: GUESS (medium) (bucket chain head)
     for (; node; node = node->next) {
         unsigned nodeKey = node->key;  // src: GUESS (low) (chain key copy)
         unsigned probeKey = handleKey;  // src: GUESS (low) (probe key copy)
@@ -259,13 +259,13 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
     unsigned removeKey = *handle;  // src: GUESS (medium) (key re-read for unlink)
     unsigned removeHash = removeKey;  // src: GUESS (low) (copy passed to hash)
     unsigned removeBucket = ((HashFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, &removeHash);  // src: GUESS (medium) (bucket index); class: GUESS (confidence: medium) (read, not recorded)
-    MapNode* prev = ((MapNode**)((Struct_14052d5b0_map*)map)->unk10)[removeBucket];  // src: GUESS (medium) (bucket chain head)
+    MapNode* prev = ((MapNode**)((Struct_14052d5b0_map*)map)->buckets)[removeBucket];  // src: GUESS (medium) (bucket chain head)
     if (prev) {
         MapNode* victim = nullptr;  // src: GUESS (medium) (node to free)
         unsigned prevKey = prev->key;  // src: GUESS (low) (chain key copy)
         unsigned probeKey = removeKey;  // src: GUESS (low) (probe key copy)
         if (((EqFn)((const NiTMapBase_vtbl*)(vt(map)))->IsKeysEqual)(map, &probeKey, &prevKey)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            ((MapNode**)((Struct_14052d5b0_map*)map)->unk10)[removeBucket] = prev->next;
+            ((MapNode**)((Struct_14052d5b0_map*)map)->buckets)[removeBucket] = prev->next;
             ((ItemFn)((const NiTMapBase_vtbl*)(vt(map)))->ClearValue)(map, prev);  // class: GUESS (confidence: medium) (read, not recorded)
             victim = prev;
         } else {
@@ -285,7 +285,7 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
         }
         if (victim) {
             ((ItemFn)((const NiTMapBase_vtbl*)(vt(map)))->DeleteItem)(map, victim);  // class: GUESS (confidence: medium) (read, not recorded)
-            --((Struct_14052d5b0_map*)map)->unk18;
+            --((Struct_14052d5b0_map*)map)->entryCount;
         }
     }
     if (oldValue) operator_delete_sized(oldValue, 0x1c);

@@ -9,7 +9,7 @@
 namespace {
 // Struct_140dd4920_owner_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd4920_owner_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char movies[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140dd4920_owner_el) == 0x50, "Struct_140dd4920_owner_el layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140dd4920_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd4920_owner {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char activeIndex;  // 2B4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd4920_owner) == 0x2B4D, "Struct_140dd4920_owner layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140dd4920_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd4920_refObj {
     Struct_140dd4920_unk00* unk00;      // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140dd4920_refObj) == 0x10, "Struct_140dd4920_refObj layout");
@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_140dd4920_refObj) == 0x10, "Struct_140dd4920_refObj 
 namespace {
 // Struct_140dd4920_slotObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd4920_slotObj {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* target;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd4920_slotObj) == 0x10, "Struct_140dd4920_slotObj layout");
 }
@@ -70,14 +70,14 @@ extern "C" long long sub_140dd4920(GFxIMEManager* self /* src: GUESS (medium) */
     result = (long long)holder;
     Struct_140dd4920_owner* owner = (Struct_140dd4920_owner*)holder->unk00;  // src: GUESS (low)
     if (owner) {
-        result = owner->unk2B4C + 0x7B;
-        s64* slotPtr = (s64*)((Struct_140dd4920_owner_el*)owner)[result].unk00;  // src: GUESS (low)
+        result = owner->activeIndex + 0x7B;
+        s64* slotPtr = (s64*)((Struct_140dd4920_owner_el*)owner)[result].movies;  // src: GUESS (low)
         Struct_140dd4920_slotObj* slotObj = (Struct_140dd4920_slotObj*)(*slotPtr);  // src: GUESS (low)
         if (slotObj) {
-            Struct_140dd4920_refObj* refObj = (Struct_140dd4920_refObj*)slotObj->unk08;  // src: GUESS (low)
+            Struct_140dd4920_refObj* refObj = (Struct_140dd4920_refObj*)slotObj->target;  // src: GUESS (low)
             if (refObj) {
-                ++refObj->unk08;
-                ++refObj->unk08;
+                ++refObj->refCount;
+                ++refObj->refCount;
                 GRefCountNTSImpl_Release(refObj);
                 if ((*(unsigned (**)(void*))(refObj->unk00)->unk160)(refObj) == 4) {
                     (*(void (**)(void*))(refObj->unk00)->unk330)(refObj);
@@ -88,7 +88,7 @@ extern "C" long long sub_140dd4920(GFxIMEManager* self /* src: GUESS (medium) */
                 }
                 return GRefCountNTSImpl_Release(refObj);
             } else {
-                if ((slotObj->unk00)-- == 1) {
+                if ((slotObj->refCount)-- == 1) {
                     GMemoryHeap* manager = GMemory_pGlobalHeap;  // src: GUESS (low)
                     result = ((long long (*)(void*, void*))manager->vtbl->Free)(manager, slotObj);
                 }

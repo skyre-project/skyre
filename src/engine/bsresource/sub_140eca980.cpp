@@ -12,14 +12,14 @@
 namespace {
 // Struct_140eca980_fullLeaf_el: the fields this code uses; src: SHAPE (13 accesses, class not known)
 struct Struct_140eca980_fullLeaf_el {
-    unsigned long long unk00;  // 00
+    unsigned long long entry;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140eca980_sepKeys_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140eca980_sepKeys_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char key[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140eca980_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eca980_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nextSlot[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eca980_slot) == 0x10, "Struct_140eca980_slot layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140eca980_fullLeaf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eca980_fullLeaf {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eca980_fullLeaf) == 0x400, "Struct_140eca980_fullLeaf layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140eca980_leftLeaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eca980_leftLeaf {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eca980_leftLeaf) == 0x400, "Struct_140eca980_leftLeaf layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140eca980_rightLeaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eca980_rightLeaf {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eca980_rightLeaf) == 0x400, "Struct_140eca980_rightLeaf layout");
 }
@@ -62,8 +62,8 @@ static_assert(sizeof(Struct_140eca980_rightLeaf) == 0x400, "Struct_140eca980_rig
 namespace {
 // Struct_140eca980_sepDst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eca980_sepDst {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long fileKey;           // 00  src: GUESS (medium)
+    unsigned int directoryHash;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140eca980_sepDst) == 0x10, "Struct_140eca980_sepDst layout");
@@ -88,11 +88,11 @@ extern "C" unsigned char sub_140eca980(Struct_140eca980_leftLeaf* leftLeaf /* sr
     u32 leftCount;  // src: GUESS (medium)
     u32 rightCount;  // src: GUESS (medium)
     if (leftLeaf)
-        leftCount = (u32)leftLeaf->unk3FC & 0x7FFFFFFFu;
+        leftCount = (u32)leftLeaf->entryCount & 0x7FFFFFFFu;
     else
         leftCount = 0x7E;
     if (rightLeaf)
-        rightCount = (u32)rightLeaf->unk3FC & 0x7FFFFFFFu;
+        rightCount = (u32)rightLeaf->entryCount & 0x7FFFFFFFu;
     else
         rightCount = 0x7E;
     if (rightCount < 0x7E) {
@@ -118,21 +118,21 @@ extern "C" unsigned char sub_140eca980(Struct_140eca980_leftLeaf* leftLeaf /* sr
                 if ((char*)slot == (char*)0xFFFFFFFFFFFFFFF8ull || !slot) {
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
-                    *(u64*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[insertIdx].unk00 = *newEntry;
+                    *(u64*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[insertIdx].entry = *newEntry;
                 commit_right:
-                    ((Struct_140eca980_fullLeaf*)fullLeaf)->unk3FC = (keepCount + 1) | 0x80000000u;
-                    rightLeaf->unk3FC = (rightFree + rightCount) | 0x80000000u;
-                    Struct_140eca980_sepDst* sepEntry = (Struct_140eca980_sepDst*)*(char**)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[keepCount].unk00;  // src: GUESS (medium)
+                    ((Struct_140eca980_fullLeaf*)fullLeaf)->entryCount = (keepCount + 1) | 0x80000000u;
+                    rightLeaf->entryCount = (rightFree + rightCount) | 0x80000000u;
+                    Struct_140eca980_sepDst* sepEntry = (Struct_140eca980_sepDst*)*(char**)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[keepCount].entry;  // src: GUESS (medium)
                     Struct_140eca980_sepDst* sepDst = (Struct_140eca980_sepDst*)&((Struct_140eca980_sepKeys_el*)sepKeys)[sepIdx];  // src: GUESS (medium)
-                    sepDst->unk08 = sepEntry->unk08;
-                    sepDst->unk00 = sepEntry->unk00;
+                    sepDst->directoryHash = sepEntry->directoryHash;
+                    sepDst->fileKey = sepEntry->fileKey;
                     *outCase = 2;
                     return 1;
                 }
-                memmove(&slot->unk08, slot, 8 * tailCount);
+                memmove(&slot->nextSlot, slot, 8 * tailCount);
             }
         }
-        *(u64*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[insertIdx].unk00 = *newEntry;
+        *(u64*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[insertIdx].entry = *newEntry;
         goto commit_right;  // src: GUESS (low)
     }
     if (leftCount >= rightCount) {
@@ -156,16 +156,16 @@ extern "C" unsigned char sub_140eca980(Struct_140eca980_leftLeaf* leftLeaf /* sr
             if (headCount && tailOver) crt_memmove_s_0c1d0(fullLeaf, 8 * tailOver, (char*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[headCount], 8 * tailOver);
             u32 tailSize = 0x7E - insertIdx;  // src: GUESS (medium)
             u64 newPos = (u32)(tailOver + 1);  // src: GUESS (medium)
-            *(u64*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[(insertIdx - (u64)headCount)].unk00 = *newEntry;
+            *(u64*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[(insertIdx - (u64)headCount)].entry = *newEntry;
             if (insertIdx != (u32)newPos && tailSize) crt_memmove_s_0c1d0((char*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[newPos], 8 * tailSize, (char*)&((Struct_140eca980_fullLeaf_el*)fullLeaf)[insertIdx], 8 * tailSize);
             newFullCount = leftKeep + 1;
         }
-        ((Struct_140eca980_fullLeaf*)fullLeaf)->unk3FC = newFullCount | 0x80000000u;
-        leftLeaf->unk3FC = (headCount + leftCount) | 0x80000000u;
+        ((Struct_140eca980_fullLeaf*)fullLeaf)->entryCount = newFullCount | 0x80000000u;
+        leftLeaf->entryCount = (headCount + leftCount) | 0x80000000u;
         Struct_140eca980_sepDst* sepEntry2 = (Struct_140eca980_sepDst*)((char**)leftLeaf)[headCount + leftCount - 1];  // src: GUESS (medium)
         Struct_140eca980_sepDst* sepDst2 = (Struct_140eca980_sepDst*)&((Struct_140eca980_sepKeys_el*)sepKeys)[(sepIdx - 1)];  // src: GUESS (medium)
-        sepDst2->unk08 = sepEntry2->unk08;
-        sepDst2->unk00 = sepEntry2->unk00;
+        sepDst2->directoryHash = sepEntry2->directoryHash;
+        sepDst2->fileKey = sepEntry2->fileKey;
         *outCase = 1;
         return 1;
     }

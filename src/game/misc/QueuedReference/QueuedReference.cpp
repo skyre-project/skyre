@@ -133,9 +133,9 @@ namespace {
 // Struct_1401944d0_collection: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401944d0_collection {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* queuedFile;                        // 08  src: GUESS (medium)
+    void* owner;                        // 10  src: GUESS (medium)
+    unsigned int queueIndex;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x144];
     long long unk160;                   // 160
     unsigned int unk168;                // 168
@@ -895,9 +895,9 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
 
     char collection[0x4d0];  // retail rsp+0x48..0x518: last dword store at +0x4c8  // src: GUESS (medium)
     ((Struct_1401944d0_collection*)collection)->unk00 = vtbl_1417ef648;
-    ((Struct_1401944d0_collection*)collection)->unk08 = 0;
-    ((Struct_1401944d0_collection*)collection)->unk10 = this;
-    ((Struct_1401944d0_collection*)collection)->unk18 = (((QueuedReference*)((long long*)this))->taskKey >> 0x10) & 0xff;
+    ((Struct_1401944d0_collection*)collection)->queuedFile = 0;
+    ((Struct_1401944d0_collection*)collection)->owner = this;
+    ((Struct_1401944d0_collection*)collection)->queueIndex = (((QueuedReference*)((long long*)this))->taskKey >> 0x10) & 0xff;
     ((Struct_1401944d0_collection*)collection)->unk160 = 0;
     ((Struct_1401944d0_collection*)collection)->unk168 = 0;
     ((Struct_1401944d0_collection*)collection)->unk280 = 0;
@@ -1007,10 +1007,10 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
     BSTArrayBase_dtor_e0ca0(&scrapArr.size);
 
     ((Struct_1401944d0_collection*)collection)->unk00 = vtbl_1417ef648;
-    long long* obj = (long long*)((Struct_1401944d0_collection*)collection)->unk08;  // src: GUESS (medium)
+    long long* obj = (long long*)((Struct_1401944d0_collection*)collection)->queuedFile;  // src: GUESS (medium)
     if (obj != 0) {
         QueuedFile_QueueMe(obj);  // retail 0x140194818: rcx = collection+8 ([rsp+0x50])
-        obj = (long long*)((Struct_1401944d0_collection*)collection)->unk08;
+        obj = (long long*)((Struct_1401944d0_collection*)collection)->queuedFile;
         if (obj != 0) {
             long prevObj = _InterlockedExchangeAdd((long*)&((QueuedFile*)obj)->refCount, -1);  // src: GUESS (medium)
             if ((int)prevObj == 1)

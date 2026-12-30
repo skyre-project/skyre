@@ -26,11 +26,11 @@ namespace {
 struct Struct_140ccb320_rec {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
+    unsigned int soundFlags;                 // 14  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned int arrayCapacity;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140ccb320_rec) == 0x38, "Struct_140ccb320_rec layout");
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140ccb320_out) == 0x5, "Struct_140ccb320_out layout"
 namespace {
 // Struct_140ccb320_fixedStringRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccb320_fixedStringRef {
-    void* unk00;  // 00
+    void* resourcePath;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ccb320_fixedStringRef) == 0x8, "Struct_140ccb320_fixedStringRef layout");
 }
@@ -115,13 +115,13 @@ bool BSAudioManager::GetSoundHandle(int* out /* src: GUESS (high) */, void* obj_
     bool succeeded = false;  // src: GUESS (high)
     Struct_140ccb320_fixedStringRef* fixedStringRef = (Struct_140ccb320_fixedStringRef*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
     char rec[0x50];  // src: GUESS (medium)
-    BSResource_ID_ctor(rec, fixedStringRef->unk00);
+    BSResource_ID_ctor(rec, fixedStringRef->resourcePath);
     *(unsigned long long*)((Struct_140ccb320_rec*)rec)->unk0C = 0;
-    ((Struct_140ccb320_rec*)rec)->unk14 = 0;
+    ((Struct_140ccb320_rec*)rec)->soundFlags = 0;
     ((Struct_140ccb320_rec*)rec)->unk18 = 0;
     ((Struct_140ccb320_rec*)rec)->unk20 = 0;
     ((Struct_140ccb320_rec*)rec)->unk28 = 0;
-    ((Struct_140ccb320_rec*)rec)->unk30 = 0x80000000u;
+    ((Struct_140ccb320_rec*)rec)->arrayCapacity = 0x80000000u;
     RecTail tail(rec);
     out[0] = -1;
     ((Struct_140ccb320_out*)out)->unk04 = 0;
@@ -130,7 +130,7 @@ bool BSAudioManager::GetSoundHandle(int* out /* src: GUESS (high) */, void* obj_
         int id = _InterlockedIncrement(&g_BSAudioManager_int_3);  // src: GUESS (high)
         BSGameSound* h = (BSGameSound*)(tPlatformInstanceS->v3(rec));  // src: GUESS (high)
         if (h) {
-            unsigned recFlags = ((Struct_140ccb320_rec*)rec)->unk14;  // src: GUESS (medium)
+            unsigned recFlags = ((Struct_140ccb320_rec*)rec)->soundFlags;  // src: GUESS (medium)
             unsigned mergedFlags = recFlags & 0xfffffff8u;  // src: GUESS (low)
             if ((flags & 7) == 0) mergedFlags = recFlags;
             unsigned soundTypeFlags = mergedFlags & 0xffffc7ffu;  // src: GUESS (low)
@@ -138,7 +138,7 @@ bool BSAudioManager::GetSoundHandle(int* out /* src: GUESS (high) */, void* obj_
             h->soundType = soundTypeFlags | flags;
             h->soundID = id;
             ApplyResolutionToGameSound(h, rec);
-            SetInitialMapEntry(h->soundID, ((Struct_140ccb320_rec*)rec)->unk14, StateMapRWLock, &this->stateMap);
+            SetInitialMapEntry(h->soundID, ((Struct_140ccb320_rec*)rec)->soundFlags, StateMapRWLock, &this->stateMap);
             Opaque_140ccb320_nullref* nullref = 0;  // src: GUESS (medium)
             this->ComposeMessage(0x19, h->soundID, 0, h, (NiAVObject**)&nullref, (int*)NiPoint3_ZERO);
             out[0] = h->soundID;

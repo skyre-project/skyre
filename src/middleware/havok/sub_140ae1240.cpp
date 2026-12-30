@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ae1240_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae1240_unk08_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char child[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -24,13 +24,13 @@ namespace {
 // Struct_140ae1240_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae1240_p {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char name;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x17];
-    void* unk50;  // 50
+    void* memberVtable;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x38];
-    Struct_140ae1240_p_unk90* unk90;    // 90
-    int unk98;                          // 98
-    unsigned int unk9C;                 // 9C
+    Struct_140ae1240_p_unk90* entries;    // 90  src: GUESS (medium)
+    int entryCount;                          // 98  src: GUESS (medium)
+    unsigned int entryCapacity;                 // 9C  src: GUESS (medium)
     void* unkA0;                        // A0
     void* unkA8;                        // A8
     unsigned char unkB0;                // B0
@@ -60,10 +60,10 @@ extern "C" void sub_140ae1240(Obj* self) {
     if (unkA0)
         hkReferencedObject_RemoveReference((RefObj*)unkA0);
     p->unkA0 = 0;
-    int lastIndex = p->unk98 - 1;
+    int lastIndex = p->entryCount - 1;
     long long remaining = lastIndex;
     if (lastIndex >= 0) {
-        char* cursor = (char*)&((Struct_140ae1240_unk08_el*)(&p->unk90->unk08))[lastIndex];
+        char* cursor = (char*)&((Struct_140ae1240_unk08_el*)(&p->entries->unk08))[lastIndex];
         do {
             if (*(void**)cursor)
                 hkReferencedObject_RemoveReference((RefObj*)*(void**)cursor);
@@ -72,13 +72,13 @@ extern "C" void sub_140ae1240(Obj* self) {
             --remaining;
         } while (remaining >= 0);
     }
-    unsigned unk9C = p->unk9C;
-    p->unk98 = 0;
+    unsigned unk9C = p->entryCapacity;
+    p->entryCount = 0;
     if ((int)unk9C >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p->unk90, (unsigned)((unk9C & 0x3fffffffu) << 5));
-    p->unk90 = 0;
-    p->unk9C = 0x80000000u;
-    p->unk50 = hkBaseObject_vftable;
-    hkStringPtr_dtor(&p->unk38);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p->entries, (unsigned)((unk9C & 0x3fffffffu) << 5));
+    p->entries = 0;
+    p->entryCapacity = 0x80000000u;
+    p->memberVtable = hkBaseObject_vftable;
+    hkStringPtr_dtor(&p->name);
     hkbNode_dtor_d1a70(self);
 }

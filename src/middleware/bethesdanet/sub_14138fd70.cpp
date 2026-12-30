@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_14138fd70_callbacks) == 0x120, "Struct_14138fd70_cal
 
 // one 0x130-byte item of the vector; src: SHAPE (unk<offset>)
 struct Struct_14138fd70_item {
-    unsigned short unk00;               // 00
+    unsigned short systemId;               // 00  src: GUESS (low)
     unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
+    unsigned short messageId;               // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
     unsigned long long unk08;              // 08
     Struct_14138fd70_callbacks callbacks;  // 10
@@ -35,9 +35,9 @@ extern "C" Struct_14138fd70_item* sub_14138fd70(Struct_14138fd70_item* first /* 
                                                 Struct_14138fd70_item* to /* src: GUESS (high) */, void* vector /* src: GUESS (medium) (the vector, unused) */) {
     (void)vector;
     for (; first != last; ++first, ++to) {
-        to->unk00 = first->unk00;
+        to->systemId = first->systemId;
         to->unk02 = first->unk02;
-        to->unk04 = first->unk04;
+        to->messageId = first->messageId;
         to->unk08 = first->unk08;
         to->callbacks.unk00 = 0;
         to->callbacks.unk08 = 0;

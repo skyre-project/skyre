@@ -11,7 +11,7 @@ namespace {
 // Struct_140b2d560_data: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140b2d560_data {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b2d560_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2d560_a3 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2d560_a3) == 0x10, "Struct_140b2d560_a3 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b2d560_memberPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2d560_memberPtr {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* animationControl;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x10];
     char* unkA0;                        // A0
     char* unkA8;                        // A8
@@ -52,7 +52,7 @@ namespace {
 // Struct_140b2d560_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2d560_subObj {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long binding;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2d560_subObj) == 0x40, "Struct_140b2d560_subObj layout");
 }
@@ -61,11 +61,11 @@ namespace {
 // Struct_140b2d560_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2d560_a1 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* rootGenerator;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x30];
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    void* unkC8;                        // C8
+    void* eventIdMap;                        // B8  src: GUESS (medium)
+    void* attributeIdMap;                        // C0  src: GUESS (medium)
+    void* variableIdMap;                        // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2d560_a1) == 0xD0, "Struct_140b2d560_a1 layout");
 }
@@ -102,18 +102,18 @@ extern "C" long long* hkaDefaultAnimationControl_ctor_f5ca0(long long* self, lon
 
 extern "C" void sub_140b2d560(Struct_140b2d560_a1* graph /* src: GUESS (medium) */, char* dstBase /* src: GUESS (medium) */, Map* visited /* src: GUESS (medium) */) {
     char* dst = dstBase;
-    if (hkMapBase_findKey(visited, (unsigned long long)graph) > ((Struct_140b2d560_a3*)visited)->unk0C) {
+    if (hkMapBase_findKey(visited, (unsigned long long)graph) > ((Struct_140b2d560_a3*)visited)->hashMask) {
         hkMapBase_insert_a6a60(visited, hkContainerHeapAllocator_s_alloc, (unsigned long long)graph, 1);
-        hkbBehaviorGraph_setEventIdMap(dst, graph->unkB8);
-        hkbBehaviorGraph_setAttributeIdMap(dst, graph->unkC0);
-        hkbBehaviorGraph_setVariableIdMap(dst, graph->unkC8);
+        hkbBehaviorGraph_setEventIdMap(dst, graph->eventIdMap);
+        hkbBehaviorGraph_setAttributeIdMap(dst, graph->attributeIdMap);
+        hkbBehaviorGraph_setVariableIdMap(dst, graph->variableIdMap);
 
         HkArray arr;
         arr.data = nullptr;
         arr.size = 0;
         arr.capacityAndFlags = 0x80000000u;
 
-        hkbUtils_collectNodesLeafFirst(graph->unk80, graph, nullptr, &arr, 0);
+        hkbUtils_collectNodesLeafFirst(graph->rootGenerator, graph, nullptr, &arr, 0);
 
         int idx = 0;
         if (arr.size > 0) {
@@ -121,27 +121,27 @@ extern "C" void sub_140b2d560(Struct_140b2d560_a1* graph /* src: GUESS (medium) 
             do {
                 void* reg = (*(void*(__fastcall**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
                 char* typeInfo = (*(char*(__fastcall**)(void*, void*))(*(char**)reg + 0x20))(
-                    reg, *(void**)&((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50);
+                    reg, *(void**)&((Struct_140b2d560_data*)((char*)arr.data + offset))->node);
 
                 char tmp0;
                 char tmp1;
                 char tmp2;
                 if (*hkClass_isSuperClass(hkbClipGeneratorClass, &tmp0, typeInfo)) {
-                    Struct_140b2d560_memberPtr* memberPtr = (Struct_140b2d560_memberPtr*)((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50;
-                    Struct_140b2d560_subObj* subObj = (Struct_140b2d560_subObj*)memberPtr->unk88;
+                    Struct_140b2d560_memberPtr* memberPtr = (Struct_140b2d560_memberPtr*)((Struct_140b2d560_data*)((char*)arr.data + offset))->node;
+                    Struct_140b2d560_subObj* subObj = (Struct_140b2d560_subObj*)memberPtr->animationControl;
                     if (subObj) {
                         char* dstMember = dst + ((int)(intptr_t)memberPtr - (int)(intptr_t)graph);
                         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         hkMemoryAllocator* mem = tls->heap;
                         hkaDefaultAnimationControl* allocated = (hkaDefaultAnimationControl*)(long long*)mem->blockAlloc(0xC0);
                         allocated->memSizeAndFlags = 0xC0;
-                        long long* cloned = hkaDefaultAnimationControl_ctor_f5ca0((long long*)allocated, subObj->unk38, 1, 0xFFFFFFFFu);
+                        long long* cloned = hkaDefaultAnimationControl_ctor_f5ca0((long long*)allocated, subObj->binding, 1, 0xFFFFFFFFu);
                         hkbClipGenerator_setAnimationControl(dstMember, cloned);
                         hkReferencedObject_RemoveReference((RefObj*)cloned);
                         dst = dstBase;
                     }
                 } else if (*hkClass_isSuperClass(hkbSequenceClass, &tmp1, typeInfo)) {
-                    Struct_140b2d560_memberPtr* memberPtr = (Struct_140b2d560_memberPtr*)((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50;
+                    Struct_140b2d560_memberPtr* memberPtr = (Struct_140b2d560_memberPtr*)((Struct_140b2d560_data*)((char*)arr.data + offset))->node;
                     Struct_140b2d560_dstMember* dstMember = (Struct_140b2d560_dstMember*)(dst + ((int)(intptr_t)memberPtr - (int)(intptr_t)graph));
 
                     char* refA8 = memberPtr->unkA8;
@@ -162,8 +162,8 @@ extern "C" void sub_140b2d560(Struct_140b2d560_a1* graph /* src: GUESS (medium) 
 
                     dst = dstBase;
                 } else if (*hkClass_isSuperClass(hkbBehaviorGraphClass, &tmp2, typeInfo)) {
-                    char* memberPtr = ((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50;
-                    char* dstMember = dst + (*(int*)&((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50 - (int)(intptr_t)graph);
+                    char* memberPtr = ((Struct_140b2d560_data*)((char*)arr.data + offset))->node;
+                    char* dstMember = dst + (*(int*)&((Struct_140b2d560_data*)((char*)arr.data + offset))->node - (int)(intptr_t)graph);
                     sub_140b2d560((Struct_140b2d560_a1*)memberPtr, dstMember, visited);
                 }
 

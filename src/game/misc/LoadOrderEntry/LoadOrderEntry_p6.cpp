@@ -18,16 +18,16 @@ struct Struct_141620170_texture {
 // Struct_141620170_row: the row as this function uses it; src: SHAPE (unk<offset>, as in sub_141620590)
 struct Struct_141620170_row {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int kind;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    UI_Text3* unk58;                    // 58  the title
-    UI_Text3* unk60;                    // 60  the size
-    UI_Text3* unk68;                    // 68
-    UI_Text3* unk70;                    // 70  the description
+    UI_Text3* titleText;                    // 58  the title  src: GUESS (medium)
+    UI_Text3* sizeText;                    // 60  the size  src: GUESS (medium)
+    UI_Text3* extraText;                    // 68  src: GUESS (low)
+    UI_Text3* descriptionText;                    // 70  the description  src: GUESS (medium)
     unsigned char _pad_78[0x38];
     Struct_141620170_texture* texture;  // B0  the texture of the highlight picture  src: GUESS (low)
 };
-static_assert(offsetof(Struct_141620170_row, unk58) == 0x58 && offsetof(Struct_141620170_row, texture) == 0xB0, "Struct_141620170_row layout");
+static_assert(offsetof(Struct_141620170_row, titleText) == 0x58 && offsetof(Struct_141620170_row, texture) == 0xB0, "Struct_141620170_row layout");
 static_assert(sizeof(Struct_141620170_row) == 0xB8, "Struct_141620170_row layout");
 
 enum { kPicture_Highlight = 0xC };  // src: GUESS (confidence: medium) (as in sub_141620590)
@@ -68,15 +68,15 @@ void LoadOrderEntry::MakeTexts() {
     row->texture = texture;
     Release(texture);  // the copy goes
 
-    row->unk58 = ui::NewText((UI_element*)row, "");
-    row->unk60 = ui::NewText((UI_element*)row, "");
-    row->unk68 = ui::NewText((UI_element*)row, "");
-    row->unk70 = ui::NewText((UI_element*)row, "");
-    LoadOrderEntry_SetupText(nullptr, row->unk58, nullptr, 0x4B);
-    LoadOrderEntry_SetupText(nullptr, row->unk60, nullptr, 0x3B);
-    LoadOrderEntry_SetupText(nullptr, row->unk68, nullptr, 0x30);
-    LoadOrderEntry_SetupText(nullptr, row->unk70, nullptr, 0x35);
-    row->unk50 = kKind_3;
-    SetAlpha(row->unk58, kHalfAlpha);
-    SetAlpha(row->unk60, kHalfAlpha);
+    row->titleText = ui::NewText((UI_element*)row, "");
+    row->sizeText = ui::NewText((UI_element*)row, "");
+    row->extraText = ui::NewText((UI_element*)row, "");
+    row->descriptionText = ui::NewText((UI_element*)row, "");
+    LoadOrderEntry_SetupText(nullptr, row->titleText, nullptr, 0x4B);
+    LoadOrderEntry_SetupText(nullptr, row->sizeText, nullptr, 0x3B);
+    LoadOrderEntry_SetupText(nullptr, row->extraText, nullptr, 0x30);
+    LoadOrderEntry_SetupText(nullptr, row->descriptionText, nullptr, 0x35);
+    row->kind = kKind_3;
+    SetAlpha(row->titleText, kHalfAlpha);
+    SetAlpha(row->sizeText, kHalfAlpha);
 }

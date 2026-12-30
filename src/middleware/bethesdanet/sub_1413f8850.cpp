@@ -7,13 +7,13 @@ namespace {
 // one 0x60-byte record of the moved array; src: SHAPE (unk<offset>)
 struct Struct_1413f8850_record {
     unsigned char unk00[0x48];          // 00  string moved by sub_14130c6e0  // src: GUESS (confidence: medium) (FixedString<0x28> move constructor)
-    void* unk48;                        // 48  // src: SHAPE
-    void* unk50;                        // 50  // src: SHAPE
-    void* unk58;                        // 58  // src: SHAPE
+    void* begin;                        // 48  // src: SHAPE; name src: GUESS (medium)
+    void* end;                        // 50  // src: SHAPE; name src: GUESS (medium)
+    void* capacityEnd;                        // 58  // src: SHAPE; name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f8850_record) == 0x60, "Struct_1413f8850_record layout");
-static_assert(offsetof(Struct_1413f8850_record, unk48) == 0x48, "unk48");
-static_assert(offsetof(Struct_1413f8850_record, unk58) == 0x58, "unk58");
+static_assert(offsetof(Struct_1413f8850_record, begin) == 0x48, "unk48");
+static_assert(offsetof(Struct_1413f8850_record, capacityEnd) == 0x58, "unk58");
 }
 
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
@@ -27,15 +27,15 @@ extern "C" void* sub_1413f8850(void* first /* src: GUESS (high) */, Struct_1413f
 
     for (; src != end; ++src, ++out) {
         FixedString_FixedString_Move_0c6e0(reinterpret_cast<long long*>(out->unk00), reinterpret_cast<long long*>(src->unk00));
-        out->unk48 = nullptr;
-        out->unk50 = nullptr;
-        out->unk58 = nullptr;
-        out->unk48 = src->unk48;
-        out->unk50 = src->unk50;
-        out->unk58 = src->unk58;
-        src->unk48 = nullptr;
-        src->unk50 = nullptr;
-        src->unk58 = nullptr;
+        out->begin = nullptr;
+        out->end = nullptr;
+        out->capacityEnd = nullptr;
+        out->begin = src->begin;
+        out->end = src->end;
+        out->capacityEnd = src->capacityEnd;
+        src->begin = nullptr;
+        src->end = nullptr;
+        src->capacityEnd = nullptr;
     }
 
     std_Destroy_range_0x60_f43f0(out, out);

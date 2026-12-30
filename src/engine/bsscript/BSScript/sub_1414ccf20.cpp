@@ -10,7 +10,7 @@ namespace {
 // Struct_1414ccf20_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ccf20_node_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char objectRef[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ccf20_node_2) == 0x18, "Struct_1414ccf20_node_2 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_1414ccf20_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ccf20_next {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned char objectRef[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ccf20_next) == 0x20, "Struct_1414ccf20_next layout");
 }
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_1414ccf20_next) == 0x20, "Struct_1414ccf20_next layo
 namespace {
 // Struct_1414ccf20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ccf20_node {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    int typeTag;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
+    unsigned long long objectRef;           // 10  src: GUESS (medium)
     void* next;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ccf20_node) == 0x20, "Struct_1414ccf20_node layout");
@@ -50,8 +50,8 @@ namespace {
 // Struct_1414ccf20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ccf20_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
@@ -74,19 +74,19 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
     unsigned char found = 0;  // src: GUESS (high) return flag
     if (!buckets)
         return 0;
-    unsigned long long bucket_index = (unsigned long long)hash & (unsigned long long)(table->unk0C - 1);  // src: GUESS (medium)
+    unsigned long long bucket_index = (unsigned long long)hash & (unsigned long long)(table->capacity - 1);  // src: GUESS (medium)
     Struct_1414ccf20_node* node = &((Struct_1414ccf20_node*)buckets)[bucket_index];  // src: GUESS (medium) current node
     if (!node->next)
         return 0;
     unsigned long long key = *key_ptr;  // src: GUESS (high)
     Struct_1414ccf20_prev* prev = 0;  // src: GUESS (medium) predecessor in chain
-    while (node->unk00 != key) {
+    while (node->key != key) {
         prev = (Struct_1414ccf20_prev*)node;
         node = (Struct_1414ccf20_node*)node->next;
         if ((char*)node == (char*)table->sentinel)
             return found;  // src: GUESS (low)
     }
-    BSTSmallSharedArray_assign(out_value, &node->unk08);
+    BSTSmallSharedArray_assign(out_value, &node->typeTag);
     char* sentinel = (char*)table->sentinel;  // src: GUESS (medium) chain end marker
     found = 1;
     Struct_1414ccf20_next* next = (Struct_1414ccf20_next*)node->next;  // src: GUESS (medium) successor of node
@@ -94,29 +94,29 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
         if (prev)
             prev->sentinel = sentinel;
         node->next = 0;
-        if (node->unk08 == 1) {
-            node->unk10 &= ~1ull;
-            BSScript_Object_ReleaseHeld(&node->unk10);
+        if (node->typeTag == 1) {
+            node->objectRef &= ~1ull;
+            BSScript_Object_ReleaseHeld(&node->objectRef);
         }
     } else {
         node->next = 0;
-        if (node->unk08 == 1) {
-            node->unk10 &= ~1ull;
-            BSScript_Object_ReleaseHeld(&node->unk10);
+        if (node->typeTag == 1) {
+            node->objectRef &= ~1ull;
+            BSScript_Object_ReleaseHeld(&node->objectRef);
         }
         if (next) {
             *(__m128i*)node = *(__m128i*)next;
-            *(__m128i*)((Struct_1414ccf20_node_2*)node)->unk10 = *(__m128i*)&next->unk10;
+            *(__m128i*)((Struct_1414ccf20_node_2*)node)->objectRef = *(__m128i*)&next->objectRef;
         } else {
-            node->unk00 = 0;
-            *(unsigned long long*)&node->unk08 = 0;
-            node->unk10 = 0;
+            node->key = 0;
+            *(unsigned long long*)&node->typeTag = 0;
+            node->objectRef = 0;
             node->next = 0;
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        next->unk18 = 0;
+        next->next = 0;
     }
-    ++table->unk10;
+    ++table->freeCount;
     return found;  // src: GUESS (low)
 }

@@ -27,7 +27,7 @@ namespace {
 // Struct_140be2900_cur: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140be2900_cur {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140be2900_freeNode: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140be2900_freeNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140be2900_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140be2900_prev {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -51,7 +51,7 @@ namespace {
 // Struct_140be2900_it: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140be2900_it {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 extern "C" void hkbBehaviorGraph_initVariablesBeforeActivate(hkbBehaviorGraph* p);
@@ -123,9 +123,9 @@ struct Opaque_140be2900_value;
 namespace {
 // Struct_140be2900_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be2900_bucket {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be2900_bucket) == 0x18, "Struct_140be2900_bucket layout");
 }
@@ -318,14 +318,14 @@ char BShkbUtils::RetrieveEventNamesAndIDsFromSymbolLinker(clib::BSTScatterTableB
     mask = map->capacity - 1;
     bucket = (Struct_140be2900_bucket*)&((Struct_Holder_cap_el*)nodes)[(hash & (unsigned)mask)];
     cur = (unsigned long long*)bucket;
-    if (bucket->unk10) {
+    if (bucket->next) {
         // walk the chain; update in place when the key already exists
         do {
             if (*cur == *key) {
                 BSFixedString_assign_b11e0(cur + 1, value);
                 return 1;
             }
-            cur = (unsigned long long*)((Struct_140be2900_cur*)cur)->unk10;
+            cur = (unsigned long long*)((Struct_140be2900_cur*)cur)->next;
         } while (cur != (unsigned long long*)map->sentinel);
         freeNode = nullptr;
         freeCount = map->free;
@@ -337,38 +337,38 @@ char BShkbUtils::RetrieveEventNamesAndIDsFromSymbolLinker(clib::BSTScatterTableB
             cursor = mask & (cursor - 1);
             map->good = cursor;
             cand = (unsigned long long*)&((Struct_Holder_cap_el*)nodes)[cursor];
-            if (((Struct_140be2900_freeNode*)cand)->unk10)
+            if (((Struct_140be2900_freeNode*)cand)->next)
                 cand = freeNode;
             freeNode = cand;
         } while (!cand);
         map->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(&hashFull, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&hashFull, bucket->key);
         prev = (unsigned long long*)&((Struct_Holder_cap_el*)nodes)[(hashFull & (unsigned)(map->capacity - 1))];
         if ((unsigned long long*)bucket == prev) {
             // occupant sits in its home bucket: chain the new node behind it
-            savedNext = bucket->unk10;
+            savedNext = bucket->next;
             BSFixedString_ctor_b1040(freeNode, key);
             BSFixedString_ctor_b1040(freeNode + 1, value);
-            ((Struct_140be2900_freeNode*)freeNode)->unk10 = savedNext;
-            bucket->unk10 = (unsigned long long)freeNode;
+            ((Struct_140be2900_freeNode*)freeNode)->next = savedNext;
+            bucket->next = (unsigned long long)freeNode;
         } else {
             // occupant is foreign: move it to the free node and take its place
-            for (it = (unsigned long long*)((Struct_140be2900_prev*)prev)->unk10; it != (unsigned long long*)bucket; it = (unsigned long long*)((Struct_140be2900_it*)it)->unk10)
+            for (it = (unsigned long long*)((Struct_140be2900_prev*)prev)->next; it != (unsigned long long*)bucket; it = (unsigned long long*)((Struct_140be2900_it*)it)->next)
                 prev = it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
-            ((Struct_140be2900_freeNode*)freeNode)->unk10 = bucket->unk10;
-            ((Struct_140be2900_prev*)prev)->unk10 = (unsigned long long)freeNode;
+            ((Struct_140be2900_freeNode*)freeNode)->next = bucket->next;
+            ((Struct_140be2900_prev*)prev)->next = (unsigned long long)freeNode;
             sentinel = (unsigned long long)map->sentinel;
             BSFixedString_ctor_b1040(bucket, key);
             BSFixedString_ctor_b1040((unsigned long long*)bucket + 1, value);
-            bucket->unk10 = sentinel;
+            bucket->next = sentinel;
         }
     } else {
         // empty bucket: fill it directly
         sentinel2 = (unsigned long long)map->sentinel;
         BSFixedString_ctor_b1040(bucket, key);
         BSFixedString_ctor_b1040((unsigned long long*)bucket + 1, value);
-        bucket->unk10 = sentinel2;
+        bucket->next = sentinel2;
         --*(int*)&map->free;
     }
     return 1;

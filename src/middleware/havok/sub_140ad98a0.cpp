@@ -7,8 +7,8 @@
 namespace {
 // Struct_140ad98a0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad98a0_v13 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140ad98a0_v13) == 0x18, "Struct_140ad98a0_v13 layout
 namespace {
 // Struct_140ad98a0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad98a0_v9 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -30,9 +30,9 @@ namespace {
 // Struct_140ad98a0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad98a0_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad98a0_Value) == 0x20, "Struct_140ad98a0_Value layout");
 }
@@ -43,7 +43,7 @@ struct Struct_140ad98a0_v12 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad98a0_v12) == 0x20, "Struct_140ad98a0_v12 layout");
 }
@@ -56,12 +56,12 @@ extern "C" void* hkbWorld_stepSingleThreaded(void* a, float b, void* c);  // 140
 struct Opaque_140ad98a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140ad98a0(Opaque_140ad98a0_a1* self, float deltaTime, void* jobQueue, void* jobThreadPool) {
     Struct_140ad98a0_Value* Value = (Struct_140ad98a0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad98a0_v9* unk08 = (Struct_140ad98a0_v9*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = "TthkbWorld::step";
+    Struct_140ad98a0_v9* unk08 = (Struct_140ad98a0_v9*)Value->timerCursor;
+    if ((unsigned long long)unk08 < Value->timerEnd) {
+        unk08->label = "TthkbWorld::step";
         unsigned long long t = __rdtsc();
-        unk08->unk08 = t;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        unk08->timeStamp = t;
+        Value->timerCursor = (unsigned long long)&unk08->unk10;
     }
     if (jobQueue && jobThreadPool)
         LthkbWorld_stepMultithreaded(self, deltaTime, jobQueue, jobThreadPool);
@@ -70,10 +70,10 @@ extern "C" void* sub_140ad98a0(Opaque_140ad98a0_a1* self, float deltaTime, void*
     Struct_140ad98a0_v12* monitorStream = (Struct_140ad98a0_v12*)TlsGetValue(hkMonitorStream_m_instance);
     void* result = monitorStream;
     Struct_140ad98a0_v13* monitorEntry = (Struct_140ad98a0_v13*)monitorStream->monitorEntry;
-    if ((unsigned long long)monitorEntry < monitorStream->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((unsigned long long)monitorEntry < monitorStream->timerEnd) {
+        monitorEntry->label = str_Et;
         result = (void*)__rdtsc();
-        monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
+        monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
         monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;

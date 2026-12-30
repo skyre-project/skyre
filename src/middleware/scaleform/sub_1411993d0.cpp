@@ -5,18 +5,18 @@ namespace {
 // Struct_1411993d0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411993d0_b {
     unsigned char _pad_0[0x1E4];
-    unsigned int unk1E4;  // 1E4
+    unsigned int rowBytes;  // 1E4  src: GUESS (medium)
     unsigned char _pad_1E8[0x10];
-    void* unk1F8;                       // 1F8
-    void* unk200;                       // 200
-    void* unk208;                       // 208
-    void* unk210;                       // 210
-    void* unk218;                       // 218
-    void* unk220;                       // 220
+    void* previousRow;                       // 1F8  src: GUESS (medium)
+    void* rowBuffer;                       // 200  src: GUESS (medium)
+    void* subRow;                       // 208  src: GUESS (medium)
+    void* upRow;                       // 210  src: GUESS (medium)
+    void* averageRow;                       // 218  src: GUESS (medium)
+    void* paethRow;                       // 220  src: GUESS (medium)
     unsigned char _pad_228[0x2D];
     unsigned char filterType;  // 255  src: GUESS (low)
     unsigned char _pad_256[0x1BA];
-    unsigned char unk410;  // 410
+    unsigned char mngFeatures;  // 410  src: GUESS (low)
     unsigned char _pad_411[0x7];
 };
 static_assert(sizeof(Struct_1411993d0_b) == 0x418, "Struct_1411993d0_b layout");
@@ -28,7 +28,7 @@ extern "C" void* png_malloc(char* ctx, unsigned size);  // 1411a6f40
 extern "C" void sub_1411993d0(Struct_1411993d0_b* b, unsigned edx, unsigned char filterType /* src: GUESS (medium) */) {
     if (!b)
         return;
-    if (((b->unk410 & 4) && edx == 0x40) || !edx) {
+    if (((b->mngFeatures & 4) && edx == 0x40) || !edx) {
         switch (filterType) {
         case 0:
             goto L7;
@@ -55,36 +55,36 @@ extern "C" void sub_1411993d0(Struct_1411993d0_b* b, unsigned edx, unsigned char
             b->filterType = filterType;
             break;
         }
-        if (b->unk200) {
-            if ((b->filterType & 0x10) && !b->unk208) {
-                unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
-                b->unk208 = p;
+        if (b->rowBuffer) {
+            if ((b->filterType & 0x10) && !b->subRow) {
+                unsigned char* p = (unsigned char*)png_malloc((char*)b, b->rowBytes + 1);
+                b->subRow = p;
                 *p = 1;
             }
-            if ((b->filterType & 0x20) && !b->unk210) {
-                if (b->unk1F8) {
-                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
-                    b->unk210 = p;
+            if ((b->filterType & 0x20) && !b->upRow) {
+                if (b->previousRow) {
+                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->rowBytes + 1);
+                    b->upRow = p;
                     *p = 2;
                 } else {
                     png_warning_a16f0((char*)b, "Can't add Up filter after starting");
                     b->filterType &= 0xdf;
                 }
             }
-            if ((b->filterType & 0x40) && !b->unk218) {
-                if (b->unk1F8) {
-                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
-                    b->unk218 = p;
+            if ((b->filterType & 0x40) && !b->averageRow) {
+                if (b->previousRow) {
+                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->rowBytes + 1);
+                    b->averageRow = p;
                     *p = 3;
                 } else {
                     png_warning_a16f0((char*)b, "Can't add Average filter after starting");
                     b->filterType &= 0xbf;
                 }
             }
-            if ((b->filterType & 0x80) && !b->unk220) {
-                if (b->unk1F8) {
-                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
-                    b->unk220 = p;
+            if ((b->filterType & 0x80) && !b->paethRow) {
+                if (b->previousRow) {
+                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->rowBytes + 1);
+                    b->paethRow = p;
                     *p = 4;
                 } else {
                     png_warning_a16f0((char*)b, "Can't add Paeth filter after starting");

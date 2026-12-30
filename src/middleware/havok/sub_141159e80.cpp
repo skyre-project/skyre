@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_141159e80_regVtbl) == 0x28, "Struct_141159e80_regVtb
 namespace {
 // Struct_141159e80_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159e80_p1 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159e80_p1) == 0x18, "Struct_141159e80_p1 layout");
 }
@@ -42,10 +42,10 @@ static_assert(sizeof(Struct_141159e80_p1) == 0x18, "Struct_141159e80_p1 layout")
 namespace {
 // Struct_141159e80_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159e80_p2 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159e80_p2) == 0x18, "Struct_141159e80_p2 layout");
 }
@@ -53,10 +53,10 @@ static_assert(sizeof(Struct_141159e80_p2) == 0x18, "Struct_141159e80_p2 layout")
 namespace {
 // Struct_141159e80_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159e80_p3 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159e80_p3) == 0x18, "Struct_141159e80_p3 layout");
 }
@@ -67,7 +67,7 @@ struct Struct_141159e80_tls1 {
     unsigned char _pad_0[0x8];
     unsigned long long beginRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159e80_tls1) == 0x20, "Struct_141159e80_tls1 layout");
 }
@@ -78,7 +78,7 @@ struct Struct_141159e80_tls2 {
     unsigned char _pad_0[0x8];
     unsigned long long lenRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159e80_tls2) == 0x20, "Struct_141159e80_tls2 layout");
 }
@@ -89,7 +89,7 @@ struct Struct_141159e80_tls3 {
     unsigned char _pad_0[0x8];
     unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159e80_tls3) == 0x20, "Struct_141159e80_tls3 layout");
 }
@@ -130,10 +130,10 @@ extern "C" hkReferencedObject* hkResource_getContents_hkReferencedObject(long lo
 extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /* name src: FO4_PDB */, hkSerializeUtil__ErrorDetails* errorDetails /* name src: FO4_PDB */) {
     Struct_141159e80_tls1* tls1 = (Struct_141159e80_tls1*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141159e80_p1* beginRec = (Struct_141159e80_p1*)tls1->beginRec;
-    if ((uint64_t)beginRec < tls1->unk18) {
-        beginRec->unk00 = "Ttread obj";
-        beginRec->unk08 = __rdtsc();
-        tls1->beginRec = (uint64_t)&beginRec->unk10;
+    if ((uint64_t)beginRec < tls1->streamEnd) {
+        beginRec->timerName = "Ttread obj";
+        beginRec->timeStamp = __rdtsc();
+        tls1->beginRec = (uint64_t)&beginRec->nextCommand;
     }
 
     ArrData arr;
@@ -156,10 +156,10 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
 
     Struct_141159e80_tls2* tls2 = (Struct_141159e80_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141159e80_p2* lenRec = (Struct_141159e80_p2*)tls2->lenRec;
-    if ((uint64_t)lenRec < tls2->unk18) {
-        lenRec->unk00 = "Mibytes";
+    if ((uint64_t)lenRec < tls2->streamEnd) {
+        lenRec->timerName = "Mibytes";
         lenRec->unk08 = n;
-        tls2->lenRec = (uint64_t)&lenRec->unk10;
+        tls2->lenRec = (uint64_t)&lenRec->nextCommand;
     }
 
     RefObj* obj = (RefObj*)hkSerializeUtil_loadOnHeap_2b2f0(arr.data, arr.size, errorDetails, nullptr, nullptr, 1);
@@ -199,10 +199,10 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
 done:
     Struct_141159e80_tls3* tls3 = (Struct_141159e80_tls3*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141159e80_p3* endRec = (Struct_141159e80_p3*)tls3->endRec;
-    if ((uint64_t)endRec < tls3->unk18) {
-        endRec->unk00 = str_Et;
-        endRec->unk08 = __rdtsc();
-        tls3->endRec = (uint64_t)&endRec->unk10;
+    if ((uint64_t)endRec < tls3->streamEnd) {
+        endRec->timerName = str_Et;
+        endRec->timeStamp = __rdtsc();
+        tls3->endRec = (uint64_t)&endRec->nextCommand;
     }
 
     arr.size = 0;

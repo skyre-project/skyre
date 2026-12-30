@@ -35,7 +35,7 @@ namespace {
 struct Struct_140ba1790_a4 {
     long long arrBase;                    // 00  src: GUESS (low)
     int index;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba1790_a4) == 0x10, "Struct_140ba1790_a4 layout");
 }
@@ -60,7 +60,7 @@ extern "C" char sub_140ba1790(float maxT /* src: GUESS (low) */, __m128* dirIn /
     float dotVal = vt;
     if (dotVal <= kFloat_0p01_copy3 || dotVal >= maxT)
         return 0;
-    if (arr->index == (arr->unk0C & 0x3FFFFFFF))
+    if (arr->index == (arr->capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 0x40);
     long long arrBase = arr->arrBase;
     __m128 invDir = _mm_xor_ps(_mm_set_ss(dotVal), kMask_AllS_copy3);

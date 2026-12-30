@@ -14,15 +14,15 @@ struct Struct_140a7b810_builder {
         unsigned char byte10;           // 10
         unsigned int dword10;           // 10  bit 8 is cleared
     };
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* comments;                        // 18  src: GUESS (low)
+    void* startOffset;                        // 20  src: GUESS (low)
+    void* limitOffset;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a7b810_builder) == 0x30, "Struct_140a7b810_builder layout");
 static_assert(offsetof(Struct_140a7b810_builder, settings) == 0x8, "Struct_140a7b810_builder settings");
 static_assert(offsetof(Struct_140a7b810_builder, byte10) == 0x10, "Struct_140a7b810_builder byte10");
-static_assert(offsetof(Struct_140a7b810_builder, unk18) == 0x18, "Struct_140a7b810_builder unk18");
-static_assert(offsetof(Struct_140a7b810_builder, unk28) == 0x28, "Struct_140a7b810_builder unk28");
+static_assert(offsetof(Struct_140a7b810_builder, comments) == 0x18, "Struct_140a7b810_builder unk18");
+static_assert(offsetof(Struct_140a7b810_builder, limitOffset) == 0x28, "Struct_140a7b810_builder unk28");
 
 // Struct_140a7b810_setting: the local value each setting is built in before it is copied into the settings; src: SHAPE (class not known)
 struct Struct_140a7b810_setting {
@@ -34,9 +34,9 @@ struct Struct_140a7b810_setting {
         unsigned int flags;             // 08
         unsigned char kind;             // 08  // src: SHAPE (value kind: 4 = string, 5 = bool)
     };
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* comments;                        // 10  src: GUESS (medium)
+    void* startOffset;                        // 18  src: GUESS (low)
+    void* limitOffset;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a7b810_setting) == 0x28, "Struct_140a7b810_setting layout");
 }
@@ -74,45 +74,45 @@ extern "C" void* sub_140a7b810(void* self /* src: GUESS (high) */) {
     builder->vtable = (void*)vtbl_1419b5a28;
     builder->byte10 = 0;
     builder->dword10 &= ~0x100u;
-    builder->unk18 = nullptr;
-    builder->unk20 = nullptr;
-    builder->unk28 = nullptr;
+    builder->comments = nullptr;
+    builder->startOffset = nullptr;
+    builder->limitOffset = nullptr;
 
     Struct_140a7b810_setting setting;
 
     // commentStyle = "All"
     setting.kind = 4;
     setting.flags |= 0x100u;
-    setting.unk10 = nullptr;
-    setting.unk18 = nullptr;
-    setting.unk20 = nullptr;
+    setting.comments = nullptr;
+    setting.startOffset = nullptr;
+    setting.limitOffset = nullptr;
     setting.text = Json_Value_duplicateAndPrefixStringValue(str_All, 3u);
     SetSetting(builder, str_commentStyle, DAT_1419b3eac, &setting);
 
     // indentation = "\t"
     setting.kind = 4;
     setting.flags |= 0x100u;
-    setting.unk10 = nullptr;
-    setting.unk18 = nullptr;
-    setting.unk20 = nullptr;
+    setting.comments = nullptr;
+    setting.startOffset = nullptr;
+    setting.limitOffset = nullptr;
     setting.text = Json_Value_duplicateAndPrefixStringValue(DAT_1419b6958, 1u);
     SetSetting(builder, str_indentation, DAT_1419b3ebb, &setting);
 
     // enableYAMLCompatibility = false
     setting.kind = 5;
     setting.flags &= ~0x100u;
-    setting.unk10 = nullptr;
-    setting.unk18 = nullptr;
-    setting.unk20 = nullptr;
+    setting.comments = nullptr;
+    setting.startOffset = nullptr;
+    setting.limitOffset = nullptr;
     setting.textByte = 0;
     SetSetting(builder, str_enableYAMLCompatibility, DAT_1419b6917, &setting);
 
     // dropNullPlaceholders = false
     setting.kind = 5;
     setting.flags &= ~0x100u;
-    setting.unk10 = nullptr;
-    setting.unk18 = nullptr;
-    setting.unk20 = nullptr;
+    setting.comments = nullptr;
+    setting.startOffset = nullptr;
+    setting.limitOffset = nullptr;
     setting.textByte = 0;
     SetSetting(builder, str_dropNullPlaceholders, DAT_1419b692c, &setting);
 

@@ -414,17 +414,17 @@ namespace {
 // Struct_14030f470_tableObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030f470_tableObj {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int bucketCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030f470_tableObj) == 0x18, "Struct_14030f470_tableObj layout");
 }
 namespace {
 // Struct_14030f470_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030f470_chain {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* headValue;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030f470_chain) == 0x10, "Struct_14030f470_chain layout");
 }
@@ -1024,10 +1024,10 @@ void* TESWorldSpace::ClearFormHashTable() {
     Struct_14030f470_tableObj* table = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) hash table object
     if (table) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
-        unsigned bucketCount = table->unk08;  // src: GUESS (medium) bucket count
+        unsigned bucketCount = table->bucketCount;  // src: GUESS (medium) bucket count
         Struct_14030f470_tableObj* node = nullptr;  // src: GUESS (medium) current bucket entry
         if (bucketCount) {
-            char** buckets = (char**)table->unk10;  // src: GUESS (medium) bucket array
+            char** buckets = (char**)table->buckets;  // src: GUESS (medium) bucket array
             while (1) {
                 node = (Struct_14030f470_tableObj*)buckets[bucketIdx];
                 if (node) break;
@@ -1035,17 +1035,17 @@ void* TESWorldSpace::ClearFormHashTable() {
             }
             do {
                 Struct_14030f470_tableObj* curTable = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table reloaded each pass
-                Struct_14030f470_chain* chain = (Struct_14030f470_chain*)node->unk10;  // src: GUESS (medium) per-entry node list head
+                Struct_14030f470_chain* chain = (Struct_14030f470_chain*)node->buckets;  // src: GUESS (medium) per-entry node list head
                 if (node->next) {
                     node = (Struct_14030f470_tableObj*)node->next;
                 } else {
-                    unsigned nextIdx = ((unsigned int (*)(void*, unsigned int))(*(const NiTMapBase_vtbl**)curTable)->KeyToHashIndex)(curTable, node->unk08) + 1;  // src: GUESS (medium) next bucket index from vcall hash
-                    unsigned nextBucketCount = curTable->unk08;  // src: GUESS (medium) bucket count
+                    unsigned nextIdx = ((unsigned int (*)(void*, unsigned int))(*(const NiTMapBase_vtbl**)curTable)->KeyToHashIndex)(curTable, node->bucketCount) + 1;  // src: GUESS (medium) next bucket index from vcall hash
+                    unsigned nextBucketCount = curTable->bucketCount;  // src: GUESS (medium) bucket count
                     if (nextIdx >= nextBucketCount) {
                     LABEL_12:
                         node = nullptr;
                     } else {
-                        char** nextBuckets = (char**)curTable->unk10;  // src: GUESS (medium) bucket array
+                        char** nextBuckets = (char**)curTable->buckets;  // src: GUESS (medium) bucket array
                         while (1) {
                             node = (Struct_14030f470_tableObj*)nextBuckets[nextIdx];
                             if (node) break;
@@ -1055,17 +1055,17 @@ void* TESWorldSpace::ClearFormHashTable() {
                     }
                 }
                 if (chain) {
-                    for (Struct_14030f470_entry* entry = (Struct_14030f470_entry*)chain->unk08; entry; chain->unk08 = entry) {  // src: GUESS (medium) walk list entries
+                    for (Struct_14030f470_entry* entry = (Struct_14030f470_entry*)chain->next; entry; chain->next = entry) {  // src: GUESS (medium) walk list entries
                         long long* nextLink = (long long*)&entry->next;  // src: GUESS (low) link field of entry
                         entry = entry->next;
                         *nextLink = 0;
-                        TESObjectREFR* head = (TESObjectREFR*)chain->unk08;  // src: GUESS (low) entry being freed
+                        TESObjectREFR* head = (TESObjectREFR*)chain->next;  // src: GUESS (low) entry being freed
                         if (head) {
                             BSSimpleList_Clear_7f6b0((long long*)head, nullptr, nullptr);
                             operator_delete_sized(head, 16);
                         }
                     }
-                    chain->unk00 = nullptr;
+                    chain->headValue = nullptr;
                     operator_delete_sized(chain, 16);
                 }
             } while (node);

@@ -9,9 +9,9 @@ namespace {
 struct Struct_140d7c9c0_dstBytes {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int isBorrowed;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* resource;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7c9c0_dstBytes) == 0x18, "Struct_140d7c9c0_dstBytes layout");
 }
@@ -28,12 +28,12 @@ extern "C" void* sub_140d7c9c0(Struct_140d7c9c0_dstBytes* dstObj /* src: GUESS (
         if (srcPtr)
             GFxResource_AddRef_077d0(srcPtr);
     }
-    if (dstBytes->unk08 == 0) {
-        Opaque_140d7a0d0_newPayload* dstPtr = (Opaque_140d7a0d0_newPayload*)dstBytes->unk10;  // src: GUESS (medium)
+    if (dstBytes->isBorrowed == 0) {
+        Opaque_140d7a0d0_newPayload* dstPtr = (Opaque_140d7a0d0_newPayload*)dstBytes->resource;  // src: GUESS (medium)
         if (dstPtr)
             GFxResource_Release_07fb0(dstPtr);
     }
-    dstBytes->unk08 = srcBytes->unk08;
-    dstBytes->unk10 = (void*)srcBytes->unk10;
+    dstBytes->isBorrowed = srcBytes->unk08;
+    dstBytes->resource = (void*)srcBytes->unk10;
     return dstObj;  // src: GUESS (low)
 }

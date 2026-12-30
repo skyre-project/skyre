@@ -21,7 +21,7 @@
 namespace {
 // Struct_1407d7dc0_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407d7dc0_arr_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char queuedEntry[0x28];  // 00  src: GUESS (low)
 };
 }
 
@@ -36,8 +36,8 @@ namespace {
 // Struct_1407d7dc0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d7dc0_actor {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d7dc0_actor) == 0x2C, "Struct_1407d7dc0_actor layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1407d7dc0_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d7dc0_entryObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d7dc0_entryObj) == 0xC, "Struct_1407d7dc0_entryObj layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1407d7dc0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d7dc0_held {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d7dc0_held) == 0xC, "Struct_1407d7dc0_held layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1407d7dc0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d7dc0_old {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d7dc0_old) == 0xC, "Struct_1407d7dc0_old layout");
 }
@@ -69,9 +69,9 @@ namespace {
 // Struct_1407d7dc0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407d7dc0_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* animObject;                        // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long queuedTask;           // 18  src: GUESS (medium)
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
 };
@@ -431,7 +431,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             char* base = (char*)((Struct_1407d7ce0*)this)->unk08;  // src: GUESS (medium) -- element array base
             do {
                 Struct_1407d7dc0_e* e = &((Struct_1407d7dc0_e*)base)[(unsigned long long)i];  // src: GUESS (medium) -- current element
-                if (*(unsigned*)e == *handle && e->unk08 == (char*)target) {
+                if (*(unsigned*)e == *handle && e->animObject == (char*)target) {
                     found = true;
                     break;
                 }
@@ -454,9 +454,9 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             if (idx != 0xFFFFFFFFu) {
                 Struct_1407d7dc0_e* e = (Struct_1407d7dc0_e*)&((Struct_1407d7dc0_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium) -- new element
                 *(unsigned*)e = key;
-                e->unk08 = (char*)target;
+                e->animObject = (char*)target;
                 e->unk10 = 0;
-                e->unk18 = 0;
+                e->queuedTask = 0;
                 e->unk20 = 0;
             }
             unsigned mode = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low) -- mode value passed to the constructor
@@ -468,7 +468,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
                 entryObj = 0;
             }
             if (entryObj) {
-                _InterlockedIncrement((volatile long*)&entryObj->unk08);
+                _InterlockedIncrement((volatile long*)&entryObj->refCount);
                 held = (Struct_1407d7dc0_held*)entryObj;
             } else {
                 entryObj = 0;
@@ -477,12 +477,12 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             Struct_1407d7dc0_old* old = (Struct_1407d7dc0_old*)slot->entryObj;  // src: GUESS (medium) -- previously stored object
             if ((char*)old != (char*)entryObj) {
                 if (entryObj) {
-                    _InterlockedIncrement((volatile long*)&entryObj->unk08);
+                    _InterlockedIncrement((volatile long*)&entryObj->refCount);
                     entryObj = (Struct_1407d7dc0_entryObj*)held;
                 }
                 slot->entryObj = entryObj;
                 if (old) {
-                    if (_InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                         ((PolymorphicObject*)old)->DeletingDtor(1);
                     entryObj = (Struct_1407d7dc0_entryObj*)held;
                 }
@@ -495,12 +495,12 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
         }
     }
     if (actor) {
-        char* rc = (char*)&actor->unk20;  // src: GUESS (medium) -- ref-count object inside actor
-        if ((_InterlockedExchangeAdd((volatile long*)&actor->unk28, -1) - 1 & 0x3FF) == 0)
+        char* rc = (char*)&actor->handleBase;  // src: GUESS (medium) -- ref-count object inside actor
+        if ((_InterlockedExchangeAdd((volatile long*)&actor->refCount, -1) - 1 & 0x3FF) == 0)
             ((void (*)(void*))(*(const NiRefObject_vtbl**)rc)->DeleteThis)(rc);
     }
     if (held) {
-        if (_InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     }
     core1_tlsAllocTag = oldTag;

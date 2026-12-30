@@ -9,7 +9,7 @@ namespace {
 // Struct_141617920_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141617920_entryPtr {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int commandType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141617920_entryPtr) == 0x54, "Struct_141617920_entryPtr layout");
 }
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_141617920_item) == 0x68, "Struct_141617920_item layo
 namespace {
 // Struct_141617920_items: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141617920_items {
-    Struct_141617920_item* unk00;  // 00
+    Struct_141617920_item* firstItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141617920_items) == 0x8, "Struct_141617920_items layout");
 }
@@ -46,9 +46,9 @@ namespace {
 struct Struct_141617920_entry {
     unsigned char _pad_0[0x38];
     void* items;                        // 38  src: GUESS (low)
-    void* unk40;                        // 40
+    void* itemsEnd;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    int unk50;  // 50
+    int commandType;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141617920_entry) == 0x58, "Struct_141617920_entry layout");
@@ -58,10 +58,10 @@ namespace {
 // Struct_141617920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141617920_self {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
+    void* contents;                        // 68  src: GUESS (medium)
     void* vecAEnd;                        // 70  src: GUESS (low)
     unsigned char _pad_78[0x8];
-    unsigned char unk80[0x8];           // 80
+    unsigned char contentsCopy[0x8];           // 80  src: GUESS (low)
     void* vecBEnd;                        // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141617920_self) == 0x90, "Struct_141617920_self layout");
@@ -70,8 +70,8 @@ static_assert(sizeof(Struct_141617920_self) == 0x90, "Struct_141617920_self layo
 namespace {
 // Struct_141617920_vecA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141617920_vecA {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* listBegin;                        // 00  src: GUESS (medium)
+    void* listEnd;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141617920_vecA) == 0x10, "Struct_141617920_vecA layout");
 }
@@ -101,33 +101,33 @@ struct StrHolder {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141617920(Struct_141617920_self* self) {
-    Struct_141617920_vecA* vecA = (Struct_141617920_vecA*)&self->unk68;  // src: GUESS (medium)
+    Struct_141617920_vecA* vecA = (Struct_141617920_vecA*)&self->contents;  // src: GUESS (medium)
     char* vecAEnd = (char*)self->vecAEnd;  // src: GUESS (medium)
-    char* cur = (char*)self->unk68;  // src: GUESS (medium)
+    char* cur = (char*)self->contents;  // src: GUESS (medium)
     if (cur != vecAEnd) {
         do {
             MarketplaceContent_dtor_bdb80((MarketplaceContent*)cur);
             cur += 0x170;
         } while (cur != vecAEnd);
-        cur = (char*)vecA->unk00;
+        cur = (char*)vecA->listBegin;
     }
-    vecA->unk08 = cur;
+    vecA->listEnd = cur;
 
-    Struct_141617920_vecA* vecB = (Struct_141617920_vecA*)&self->unk80;  // src: GUESS (medium)
+    Struct_141617920_vecA* vecB = (Struct_141617920_vecA*)&self->contentsCopy;  // src: GUESS (medium)
     char* vecBEnd = (char*)self->vecBEnd;  // src: GUESS (medium)
-    char* curB = (char*)vecB->unk00;  // src: GUESS (medium)
+    char* curB = (char*)vecB->listBegin;  // src: GUESS (medium)
     if (curB != vecBEnd) {
         do {
             MarketplaceContent_dtor_bdb80((MarketplaceContent*)curB);
             curB += 0x170;
         } while (curB != vecBEnd);
-        curB = (char*)vecB->unk00;
+        curB = (char*)vecB->listBegin;
     }
-    vecB->unk08 = curB;
+    vecB->listEnd = curB;
 
     ListMenu_RebuildEntryList(vecA);
     if ((char**)vecB != (char**)vecA)
-        std_vector_MarketplaceContent_assign_41db0((Vec3*)vecB, (char*)vecA->unk00, (char*)vecA->unk08);  // copy vecA into vecB
+        std_vector_MarketplaceContent_assign_41db0((Vec3*)vecB, (char*)vecA->listBegin, (char*)vecA->listEnd);  // copy vecA into vecB
 
     char* ownedStr = 0;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
@@ -137,7 +137,7 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
         for (;;) {
             Struct_141617920_entryPtr* entryPtr = (Struct_141617920_entryPtr*)g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator;  // src: GUESS (medium)
             entryPtr = (Struct_141617920_entryPtr*)((char**)entryPtr)[idx];
-            if (entryPtr->unk50 == 8) {  // find first entry of type 8
+            if (entryPtr->commandType == 8) {  // find first entry of type 8
                 entry = (Struct_141617920_entry*)entryPtr;
                 break;
             }
@@ -147,10 +147,10 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
     }
 
     Struct_141617920_items* items = (Struct_141617920_items*)entry->items;  // src: GUESS (medium)
-    if ((uintptr_t)entry->unk40 - (uintptr_t)items < 8) {
+    if ((uintptr_t)entry->itemsEnd - (uintptr_t)items < 8) {
         SendMarketplaceEvent(0x44u);  // no item present: report error code 0x44
     } else {
-        Struct_141617920_item* item = items->unk00;  // src: GUESS (medium)
+        Struct_141617920_item* item = items->firstItem;  // src: GUESS (medium)
         StrHolder h;  // src: GUESS (medium)
         h.p = 0;
         h.n = 0;

@@ -35,7 +35,7 @@ namespace {
 struct Struct_14133a7a0_v3 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* destroyFn;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
@@ -54,7 +54,7 @@ extern "C" void* sub_14133a7a0(Struct_14133a7a0_a1* self /* src: GUESS (medium) 
                                             callbackParams->unk18,
                                             &callbackParams->unk20,
                                             self->unk10);
-    void* result = callbackParams->unk10;
+    void* result = callbackParams->destroyFn;
     if (result)
         result = ((void* (*)(void*))result)(callbackParams->unk08);
     callbackParams->unk08 = 0;

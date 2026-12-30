@@ -13,9 +13,9 @@ struct BPlusTreeCursorState;
 namespace {
 // Struct_1402464f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402464f0_e {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long fileKey;           // 00  src: GUESS (low)
+    int directoryHash;                          // 08  src: GUESS (medium)
+    unsigned char refCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402464f0_e) == 0x10, "Struct_1402464f0_e layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1402464f0_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402464f0_res {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* stream;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402464f0_res) == 0x28, "Struct_1402464f0_res layout");
 }
@@ -33,8 +33,8 @@ namespace {
 // Struct_1402464f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402464f0_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x1C];          // 40  src: SHAPE (embedded object: address only)
-    int unk5C;                          // 5C
+    unsigned char entryTable[0x1C];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int tableLock;                          // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402464f0_self) == 0x60, "Struct_1402464f0_self layout");
 }
@@ -43,9 +43,9 @@ namespace {
 // Struct_1402464f0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402464f0_table {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402464f0_table) == 0x20, "Struct_1402464f0_table layout");
 }
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_1402464f0_table) == 0x20, "Struct_1402464f0_table la
 namespace {
 // Struct_1402464f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402464f0_out {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402464f0_out) == 0x8, "Struct_1402464f0_out layout");
 }
@@ -83,15 +83,15 @@ struct LoadGuard {
 extern "C" bool sub_1402464f0(Struct_1402464f0_self* self /* src: GUESS (high) */, Struct_140245760_1* key /* src: GUESS (high) */, Struct_1402464f0_out* out /* src: GUESS (high) */, char byTable /* src: GUESS (high) */) {
     Struct_1402464f0_res* res;  // src: GUESS (medium)
     if (byTable) {
-        res = (Struct_1402464f0_res*)BSResource_EntryDB_FindOrCreateEntry_45760(&self->unk40, key);
+        res = (Struct_1402464f0_res*)BSResource_EntryDB_FindOrCreateEntry_45760(&self->entryTable, key);
     } else {
-        Struct_1402464f0_table* table = (Struct_1402464f0_table*)&self->unk40;  // src: GUESS (high)
+        Struct_1402464f0_table* table = (Struct_1402464f0_table*)&self->entryTable;  // src: GUESS (high)
         unsigned spins = 0;  // src: GUESS (medium)
         res = nullptr;
-        long cur = self->unk5C;  // src: GUESS (medium)
+        long cur = self->tableLock;  // src: GUESS (medium)
         for (;;) {
             long base = cur & 0x7fffffff;  // src: GUESS (medium)
-            long prev = _InterlockedCompareExchange((volatile long*)&table->unk1C, base + 1, base);  // src: GUESS (medium)
+            long prev = _InterlockedCompareExchange((volatile long*)&table->lock, base + 1, base);  // src: GUESS (medium)
             cur = prev;
             if (base == prev) break;
             if (spins >= 10000) {
@@ -104,26 +104,26 @@ extern "C" bool sub_1402464f0(Struct_1402464f0_self* self /* src: GUESS (high) *
         void** slot = BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(table, key, g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);  // src: GUESS (medium)
         if (slot) {
             Struct_1402464f0_e* e = (Struct_1402464f0_e*)*slot;  // src: GUESS (medium)
-            if (e && (char*)e != g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode && e->unk08 == key->unk08 && e->unk00 == *(unsigned long long*)key) {
-                _InterlockedIncrement((volatile long*)&e->unk0C);
+            if (e && (char*)e != g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode && e->directoryHash == key->unk08 && e->fileKey == *(unsigned long long*)key) {
+                _InterlockedIncrement((volatile long*)&e->refCount);
                 res = (Struct_1402464f0_res*)e;
-                ++table->unk14;
+                ++table->hitCount;
             }
         }
         _mm_mfence();
-        _InterlockedDecrement((volatile long*)&table->unk1C);
+        _InterlockedDecrement((volatile long*)&table->lock);
         if (!res) {
             LoadGuard g;  // src: GUESS (medium)
             Opaque_1402464f0_v* v = nullptr;  // src: GUESS (low)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(g.b + 8), key, &v)) {
                 res = (Struct_1402464f0_res*)BSResource_EntryDB_FindOrCreateEntry_45760(table, key);
-                if (!res->unk20) {
+                if (!res->stream) {
                     int tmp;  // src: GUESS (low)
-                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.b + 8), v, &res->unk20, &tmp);
+                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.b + 8), v, &res->stream, &tmp);
                 }
             }
         }
     }
-    out->unk00 = res;
+    out->entry = res;
     return res != nullptr;
 }

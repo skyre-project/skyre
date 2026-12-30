@@ -153,10 +153,10 @@ inline void MoveDown(void* dst /* src: GUESS (medium) */, void* src /* src: GUES
 namespace {
 // Struct_1411ea020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ea020_self {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    unsigned int formID;                 // 00  src: GUESS (medium)
+    float centerX;                        // 04  src: GUESS (medium)
+    float centerY;                        // 08  src: GUESS (medium)
+    float centerZ;                        // 0C  src: GUESS (medium)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -378,8 +378,8 @@ inline void CopyZeroPoint_1411ea020(float* dst) {
 Struct_1404c3b90* NavMeshInfo::Construct_1411ea020() {
     SKD_FN(1411ea020);
     Struct_1411ea020_self* self = (Struct_1411ea020_self*)this;
-    self->unk00 = 0;
-    CopyZeroPoint_1411ea020(&self->unk04);
+    self->formID = 0;
+    CopyZeroPoint_1411ea020(&self->centerX);
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;

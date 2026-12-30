@@ -11,8 +11,8 @@ namespace {
 // Struct_140c04820_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c04820_a5 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char shapeCollectionFilter[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rayFilter[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c04820_a5) == 0x30, "Struct_140c04820_a5 layout");
 }
@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_140c04820_a5) == 0x30, "Struct_140c04820_a5 layout")
 namespace {
 // Struct_140c04820_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c04820_v12 {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c04820_v12) == 0x18, "Struct_140c04820_v12 layout");
 }
@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_140c04820_v12) == 0x18, "Struct_140c04820_v12 layout
 namespace {
 // Struct_140c04820_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c04820_v20 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c04820_v20) == 0x18, "Struct_140c04820_v20 layout");
 }
@@ -43,9 +43,9 @@ namespace {
 // Struct_140c04820_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c04820_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c04820_Value) == 0x20, "Struct_140c04820_Value layout");
 }
@@ -69,7 +69,7 @@ struct Struct_140c04820_result {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c04820_result) == 0x20, "Struct_140c04820_result layout");
 }
@@ -90,22 +90,22 @@ struct TraceArg {
 
 extern "C" void* sub_140c04820(hkpSimpleWorldRayCaster* self, void** broadphase, __m128i* inputArray, int numRays, Struct_140c04820_a5* filter, void* cache, hkpWorldRayCastOutput* outputs) {
     Struct_140c04820_Value* Value = (Struct_140c04820_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c04820_v12* unk08 = (Struct_140c04820_v12*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtRayCstFSPSim;
+    Struct_140c04820_v12* unk08 = (Struct_140c04820_v12*)Value->streamCursor;
+    if ((unsigned long long)unk08 < Value->streamEnd) {
+        unk08->timerName = str_TtRayCstFSPSim;
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->streamCursor = (unsigned long long)&unk08->nextCommand;
     }
     self->result = outputs;
     char* unk20 = 0;
     *(void**)&self->input = inputArray;
-    char* unk28 = (char*)&filter->unk28;
+    char* unk28 = (char*)&filter->rayFilter;
     if (!filter)
         unk28 = 0;
     *(void**)&self->filter = unk28;
     if (((unsigned char*)inputArray)[0x20] && filter)
-        unk20 = (char*)&filter->unk20;
+        unk20 = (char*)&filter->shapeCollectionFilter;
     *(void**)&self->shapeInput.rayShapeCollectionFilter = unk20;
     __m128i firstInput = *inputArray;
     TraceArg traceArg;
@@ -117,11 +117,11 @@ extern "C" void* sub_140c04820(hkpSimpleWorldRayCaster* self, void** broadphase,
     (*(void (**)(void*, void*, void*, int))(*(char**)broadphase + 0xc8))(broadphase, &traceArg, self, 0);
     Struct_140c04820_result* result = (Struct_140c04820_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c04820_v20* monitorEntry = (Struct_140c04820_v20*)result->monitorEntry;
-    if ((unsigned long long)monitorEntry < result->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((unsigned long long)monitorEntry < result->streamEnd) {
+        monitorEntry->timerName = str_Et;
         unsigned long long t = __rdtsc();
-        monitorEntry->unk08 = t;
-        result->monitorEntry = (unsigned long long)&monitorEntry->unk10;
+        monitorEntry->timeStamp = t;
+        result->monitorEntry = (unsigned long long)&monitorEntry->nextCommand;
     }
     return result;
 }

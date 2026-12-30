@@ -58,8 +58,8 @@ namespace {
 // Struct_141489380_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141489380_next {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
+    unsigned char boundScript[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long next;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141489380_next) == 0x20, "Struct_141489380_next layout");
 }
@@ -67,10 +67,10 @@ static_assert(sizeof(Struct_141489380_next) == 0x20, "Struct_141489380_next layo
 namespace {
 // Struct_141489380_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141489380_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    unsigned int typeTag;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* boundScript;                        // 10  src: GUESS (medium)
     unsigned long long next;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141489380_node) == 0x20, "Struct_141489380_node layout");
@@ -827,7 +827,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                 Struct_141489380_node* node = &((Struct_141489380_node*)table)[(hash & (self->attachedScripts.capacity - 1))];  // src: GUESS (medium)
                 if (node->next) {
                     Struct_141489380_prev* prev = nullptr;  // src: GUESS (medium)
-                    while (node->unk00 != key) {
+                    while (node->handle != key) {
                         prev = (Struct_141489380_prev*)node;
                         node = (Struct_141489380_node*)node->next;
                         if ((char*)node == (char*)self->attachedScripts.sentinel) {
@@ -835,7 +835,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                         }
                     }
 
-                    Variant_assign_const_Variant(&removedCopy, &node->unk08);
+                    Variant_assign_const_Variant(&removedCopy, &node->typeTag);
                     Struct_141489380_next* next = (Struct_141489380_next*)node->next;  // src: GUESS (medium)
                     char* sentinel = (char*)self->attachedScripts.sentinel;
                     if ((char*)next == sentinel) {
@@ -843,26 +843,26 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                             prev->sentinel = sentinel;
                         }
                         node->next = 0;
-                        if (node->unk08 == 1) {
-                            BSScript_BoundScript_DecRef((int*)node->unk10);
+                        if (node->typeTag == 1) {
+                            BSScript_BoundScript_DecRef((int*)node->boundScript);
                         }
                     } else {
                         node->next = 0;
-                        if (node->unk08 == 1) {
-                            BSScript_BoundScript_DecRef((int*)node->unk10);
+                        if (node->typeTag == 1) {
+                            BSScript_BoundScript_DecRef((int*)node->boundScript);
                         }
                         if (next) {
                             _mm_storeu_ps((float*)node, _mm_loadu_ps((const float*)next));
-                            _mm_storeu_ps((float*)&node->unk10, _mm_loadu_ps((const float*)&next->unk10));
+                            _mm_storeu_ps((float*)&node->boundScript, _mm_loadu_ps((const float*)&next->boundScript));
                         } else {
-                            node->unk00 = 0;
-                            *(unsigned long long*)&node->unk08 = 0;
-                            node->unk10 = 0;
+                            node->handle = 0;
+                            *(unsigned long long*)&node->typeTag = 0;
+                            node->boundScript = 0;
                             node->next = 0;
                             *_errno() = 0x16;
                             _invalid_parameter_noinfo();
                         }
-                        next->unk18 = 0;
+                        next->next = 0;
                     }
                     ++self->attachedScripts.free;
                 }

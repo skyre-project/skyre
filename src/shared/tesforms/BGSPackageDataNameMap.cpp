@@ -39,7 +39,7 @@ struct Arr24 {
 namespace {
 // Struct_14044cc70_srcEntry_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044cc70_srcEntry_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14044cc70_srcEntry_el) == 0x10, "Struct_14044cc70_srcEntry_el layout");
@@ -48,8 +48,8 @@ namespace {
 // Struct_14044cc70_srcEntry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14044cc70_srcEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned char firstByte;                // 08  src: GUESS (low)
+    unsigned char secondByte;                // 09  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14044cc70_srcEntry) == 0x10, "Struct_14044cc70_srcEntry layout");
@@ -58,9 +58,9 @@ namespace {
 // Struct_14044cc70_dstArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044cc70_dstArray {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044cc70_dstArray) == 0x14, "Struct_14044cc70_dstArray layout");
 }
@@ -68,8 +68,8 @@ namespace {
 // Struct_14044cc70_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044cc70_newEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned char firstByte;                // 08  src: GUESS (low)
+    unsigned char secondByte;                // 09  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14044cc70_newEntry) == 0x10, "Struct_14044cc70_newEntry layout");
@@ -260,13 +260,13 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
                 --remaining;
             } while (remaining);
         }
-        dstArray->unk10 = 0;
+        dstArray->count = 0;
     }
 
     unsigned srcCount = src->nameMap.size;  // src: GUESS (medium)
     if (srcCount) {
         srcEntry = (Struct_14044cc70_srcEntry*)src->nameMap.data;
-        srcEnd = (char*)((Struct_14044cc70_srcEntry_el*)srcEntry)[(unsigned long long)srcCount].unk00;
+        srcEnd = (char*)((Struct_14044cc70_srcEntry_el*)srcEntry)[(unsigned long long)srcCount].name;
     } else {
         srcEnd = 0;
     }
@@ -274,19 +274,19 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
     AllocFrame frame;  // src: GUESS (low) allocator callback frame
     frame.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     frame.owner = (char*)dstArray;
-    result = BSTArrayBase_SetAllocSize(&dstArray->unk10, &frame, dstArray->unk08, srcCount, 0x10);
+    result = BSTArrayBase_SetAllocSize(&dstArray->count, &frame, dstArray->capacity, srcCount, 0x10);
 
     for (; (char*)srcEntry != srcEnd; ++srcEntry) {
         frame.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         frame.owner = (char*)dstArray;
-        result = BSTArrayBase_AddUninitialized(&dstArray->unk10, &frame, dstArray->unk08, 0x10);
+        result = BSTArrayBase_AddUninitialized(&dstArray->count, &frame, dstArray->capacity, 0x10);
         frame.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         if ((unsigned)result != 0xFFFFFFFFu) {
             Struct_14044cc70_newEntry* newEntry = (Struct_14044cc70_newEntry*)(*(char**)dstArray + 0x10LL * (unsigned)result);  // src: GUESS (medium)
             BSFixedString_ctor_b1040(newEntry, srcEntry);
-            newEntry->unk08 = srcEntry->unk08;
-            result = srcEntry->unk09;
-            newEntry->unk09 = result;
+            newEntry->firstByte = srcEntry->firstByte;
+            result = srcEntry->secondByte;
+            newEntry->secondByte = result;
         }
     }
     return result;

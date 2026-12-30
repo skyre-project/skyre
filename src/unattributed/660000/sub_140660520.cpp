@@ -4,15 +4,15 @@
 namespace {
 // Struct_140660520_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140660520_base {
-    void* unk00;  // 00
+    void* firstBuffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10
-    void* unk18;                        // 18
+    unsigned char firstCount[0x8];           // 10  src: GUESS (low)
+    void* secondBuffer;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];           // 28
-    void* unk30;                        // 30
+    unsigned char secondCount[0x8];           // 28  src: GUESS (low)
+    void* thirdBuffer;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x1];  // 40 only its address is used: extent unknown
+    unsigned char thirdCount[0x1];  // 40 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140660520_base) == 0x48, "Struct_140660520_base layout");
 }
@@ -24,32 +24,32 @@ extern "C" void sub_140660520(Struct_140660520_base* owner /* src: GUESS (medium
     Struct_140660520_base* base = owner;  // src: GUESS (medium) (base of the three holder slots)
     try {
         char* slot;  // src: GUESS (medium) (current slot's value field)
-        if (base->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk30);
-            slot = (char*)&base->unk40;
+        if (base->thirdBuffer) {
+            BSTArrayHeapAllocator_Deallocate(&base->thirdBuffer);
+            slot = (char*)&base->thirdCount;
             *(int*)slot = 0;
         } else {
-            slot = (char*)&base->unk40;
+            slot = (char*)&base->thirdCount;
         }
         BSTArrayBase_dtor_e0ca0(slot);
-        BSTArrayHeapAllocator_dtor(&base->unk30);
+        BSTArrayHeapAllocator_dtor(&base->thirdBuffer);
 
-        if (base->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk18);
-            slot = (char*)&base->unk28;
+        if (base->secondBuffer) {
+            BSTArrayHeapAllocator_Deallocate(&base->secondBuffer);
+            slot = (char*)&base->secondCount;
             *(int*)slot = 0;
         } else {
-            slot = (char*)&base->unk28;
+            slot = (char*)&base->secondCount;
         }
         BSTArrayBase_dtor_e0ca0(slot);
-        BSTArrayHeapAllocator_dtor(&base->unk18);
+        BSTArrayHeapAllocator_dtor(&base->secondBuffer);
 
-        if (base->unk00) {
+        if (base->firstBuffer) {
             BSTArrayHeapAllocator_Deallocate(base);
-            slot = (char*)&base->unk10;
+            slot = (char*)&base->firstCount;
             *(int*)slot = 0;
         } else {
-            slot = (char*)&base->unk10;
+            slot = (char*)&base->firstCount;
         }
         BSTArrayBase_dtor_e0ca0(slot);
         BSTArrayHeapAllocator_dtor(base);

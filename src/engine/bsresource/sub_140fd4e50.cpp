@@ -10,15 +10,15 @@
 namespace {
 // Struct_140fd4e50_ring_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fd4e50_ring_el_b {
-    unsigned char unk00[0x8];  // 00
+    unsigned char freeSlot[0x8];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140fd4e50_ring_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fd4e50_ring_el {
-    unsigned char unk00[0x4000];        // 00
-    unsigned char unk4000[0x8];         // 4000
+    unsigned char jobs[0x4000];        // 00  src: GUESS (medium)
+    unsigned char freeRing[0x8];         // 4000  src: GUESS (medium)
 };
 }
 struct BSResourceCacheSlot;
@@ -27,7 +27,7 @@ namespace {
 // Struct_140fd4e50_job: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd4e50_job {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd4e50_job) == 0x10, "Struct_140fd4e50_job layout");
 }
@@ -36,12 +36,12 @@ namespace {
 // Struct_140fd4e50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd4e50_self {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x300];        // 128  src: SHAPE (embedded object: address only)
+    unsigned char pendingQueue[0x300];        // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk428;                // 428
     unsigned char _pad_42C[0xC];
-    unsigned char unk438[0x4000];       // 438  src: SHAPE (embedded object: address only)
-    unsigned char unk4438[0x2000];      // 4438  src: SHAPE (embedded object: address only)
-    unsigned char unk6438[0x8];         // 6438  src: SHAPE (embedded object: address only)
+    unsigned char jobPool[0x4000];       // 438  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char freeRing[0x2000];      // 4438  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char freeCursor[0x8];         // 6438  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd4e50_self) == 0x6440, "Struct_140fd4e50_self layout");
 }
@@ -65,7 +65,7 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
             unsigned newWord = count ? (slotWord & 0xF7FFFFFF) : 0x40000000;  // src: GUESS (medium) new state word
             slotWord = _InterlockedCompareExchange((VL*)&node->unk0C, newWord, slotWord);
             if (slotWord == snap) {
-                if (!count) BSResource_EntryBucketQueue_Push_64e40(&self->unk128, node, self->unk428 + 0x1F, k);
+                if (!count) BSResource_EntryBucketQueue_Push_64e40(&self->pendingQueue, node, self->unk428 + 0x1F, k);
                 return;
             }
             continue;
@@ -75,13 +75,13 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
             slotWord = _InterlockedCompareExchange((VL*)&node->unk0C, 0xF0000000, slotWord);
             if (slotWord == snap) {
                 Struct_140fd4e50_job* job = (Struct_140fd4e50_job*)node->unk10;  // src: GUESS (medium) attached job
-                char* ring = (char*)&self->unk438;  // src: GUESS (medium) free ring base
+                char* ring = (char*)&self->jobPool;  // src: GUESS (medium) free ring base
                 unsigned spins = 0;  // src: GUESS (medium) backoff counter
                 node->unk10 = 0;
-                if (job && (unsigned long long)job >= (unsigned long long)ring && (unsigned long long)job < (unsigned long long)&self->unk4438) {
-                    BSFixedString_Release(&job->unk08);
-                    unsigned long long slot = (unsigned long long)&((Struct_140fd4e50_ring_el_b*)ring)[(unsigned)_InterlockedExchangeAdd((VL*)&self->unk6438, 1)];  // src: GUESS (medium) ring slot
-                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140fd4e50_ring_el*)slot)->unk4000[0], (long long)job, 0)) {
+                if (job && (unsigned long long)job >= (unsigned long long)ring && (unsigned long long)job < (unsigned long long)&self->freeRing) {
+                    BSFixedString_Release(&job->name);
+                    unsigned long long slot = (unsigned long long)&((Struct_140fd4e50_ring_el_b*)ring)[(unsigned)_InterlockedExchangeAdd((VL*)&self->freeCursor, 1)];  // src: GUESS (medium) ring slot
+                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140fd4e50_ring_el*)slot)->freeRing[0], (long long)job, 0)) {
                         unsigned long ms;  // src: GUESS (medium) Sleep backoff
                         if (spins >= 10000) {
                             ms = 1;
@@ -111,8 +111,8 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
             if (ok) {
                 Struct_140fd4e50_job* job = (Struct_140fd4e50_job*)node->unk10;  // src: GUESS (medium) attached job
                 node->unk10 = 0;
-                int ret = sub_140fd4ce0(self, node, job->unk08, (BSResourceCacheSlot*)job, state);  // src: GUESS (low) job result
-                ReturnItemToSlotTable(&self->unk438, (unsigned long long)job);
+                int ret = sub_140fd4ce0(self, node, job->name, (BSResourceCacheSlot*)job, state);  // src: GUESS (low) job result
+                ReturnItemToSlotTable(&self->jobPool, (unsigned long long)job);
                 if (ret) {
                     int cur2 = node->unk0C;  // src: GUESS (medium) re-read state word
                     for (;;) {
@@ -126,7 +126,7 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
                         if ((busyWord & 0x7FFFFFF) == 0) {
                             busyWord = _InterlockedCompareExchange((VL*)&node->unk0C, 0x40000000, busyWord);
                             if ((int)busyWord == expect) {
-                                BSResource_EntryBucketQueue_Push_64e40(&self->unk128, node, self->unk428 + 0x1F, k);
+                                BSResource_EntryBucketQueue_Push_64e40(&self->pendingQueue, node, self->unk428 + 0x1F, k);
                                 return;
                             }
                             continue;

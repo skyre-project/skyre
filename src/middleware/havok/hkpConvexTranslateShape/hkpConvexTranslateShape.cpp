@@ -28,7 +28,7 @@ namespace {
 // Struct_140b42370_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b42370_a3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char rayTo[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b42370_a3) == 0x28, "Struct_140b42370_a3 layout");
@@ -38,8 +38,8 @@ namespace {
 // Struct_140b42370_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b42370_a4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];  // +20
-    int unk40;  // 40
+    unsigned char shapeKeys[0x20];  // +20  src: GUESS (medium)
+    int shapeKeyIndex;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b42370_a4) == 0x44, "Struct_140b42370_a4 layout");
 }
@@ -65,8 +65,8 @@ static_assert(sizeof(Struct_140b42640_this) == 0x58, "Struct_140b42640_this layo
 namespace {
 // Struct_140b42370_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b42370_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -76,8 +76,8 @@ static_assert(sizeof(Struct_140b42370_p) == 0x18, "Struct_140b42370_p layout");
 namespace {
 // Struct_140b42370_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b42370_q {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -88,9 +88,9 @@ namespace {
 // Struct_140b42370_tv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b42370_tv {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b42370_tv) == 0x20, "Struct_140b42370_tv layout");
 }
@@ -99,9 +99,9 @@ namespace {
 // Struct_140b42370_tv2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b42370_tv2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b42370_tv2) == 0x20, "Struct_140b42370_tv2 layout");
 }
@@ -158,30 +158,30 @@ char* hkpConvexTranslateShape::castRayImpl_140b42370(char* hitFlag /* src: GUESS
     SKD_FN(140b42370);
     hkpConvexTranslateShape* convexTranslateShape = this;
     Struct_140b42370_tv* tv = (Struct_140b42370_tv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b42370_p* p = (Struct_140b42370_p*)tv->unk08;
-    if ((unsigned long long)p < tv->unk18) {
-        p->unk00 = str_TtrcConvTransl;
-        p->unk08 = __rdtsc();
-        tv->unk08 = (unsigned long long)&p->unk10;
+    Struct_140b42370_p* p = (Struct_140b42370_p*)tv->timerCursor;
+    if ((unsigned long long)p < tv->timerEnd) {
+        p->label = str_TtrcConvTransl;
+        p->timeStamp = __rdtsc();
+        tv->timerCursor = (unsigned long long)&p->unk10;
     }
     __m128 localFrom = _mm_sub_ps(*(__m128*)object, *(__m128*)&convexTranslateShape->translation);
     __m128 localInput[3];
     localInput[2] = *(__m128*)((Struct_140b42370_a3*)object)->unk20;
-    __m128 localTo = _mm_sub_ps(*(__m128*)((Struct_140b42370_a3*)object)->unk10, *(__m128*)&convexTranslateShape->translation);
-    ++((Struct_140b42370_a4*)castState)->unk40;
+    __m128 localTo = _mm_sub_ps(*(__m128*)((Struct_140b42370_a3*)object)->rayTo, *(__m128*)&convexTranslateShape->translation);
+    ++((Struct_140b42370_a4*)castState)->shapeKeyIndex;
     hkpShape* obj = (hkpShape*)convexTranslateShape->childShape.childShape;
     localInput[0] = localFrom;
     localInput[1] = localTo;
     (*(void (**)(void*, char*, void*, void*))(*(char**)obj + 0x40))(obj, hitFlag, localInput, castState);
-    --((Struct_140b42370_a4*)castState)->unk40;
+    --((Struct_140b42370_a4*)castState)->shapeKeyIndex;
     if (*hitFlag)
-        ((int*)&((Struct_140b42370_a4*)castState)->unk20[0])[((Struct_140b42370_a4*)castState)->unk40] = 0;
+        ((int*)&((Struct_140b42370_a4*)castState)->shapeKeys[0])[((Struct_140b42370_a4*)castState)->shapeKeyIndex] = 0;
     Struct_140b42370_tv2* tv2 = (Struct_140b42370_tv2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b42370_q* q = (Struct_140b42370_q*)tv2->unk08;
-    if ((unsigned long long)q < tv2->unk18) {
-        q->unk00 = str_Et;
-        q->unk08 = __rdtsc();
-        tv2->unk08 = (unsigned long long)&q->unk10;
+    Struct_140b42370_q* q = (Struct_140b42370_q*)tv2->timerCursor;
+    if ((unsigned long long)q < tv2->timerEnd) {
+        q->label = str_Et;
+        q->timeStamp = __rdtsc();
+        tv2->timerCursor = (unsigned long long)&q->unk10;
     }
     return hitFlag;
 }

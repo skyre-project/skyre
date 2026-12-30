@@ -16,11 +16,11 @@ namespace {
 // Struct_140640f70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140640f70_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int freeIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140640f70_self) == 0x28, "Struct_140640f70_self layout");
 }
@@ -31,10 +31,10 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long sub_140640f70(Struct_140640f70_self* obj /* src: GUESS (medium) */) {
     Struct_140640f70_self* self = obj;  // src: GUESS (medium) object owning the array
-    Struct_140640f70_entry* entry = (Struct_140640f70_entry*)self->unk20;  // src: GUESS (medium) current 16-byte entry
+    Struct_140640f70_entry* entry = (Struct_140640f70_entry*)self->entries;  // src: GUESS (medium) current 16-byte entry
     long long ret = 0;  // src: GUESS (low) return value of the free call
     if (entry) {
-        unsigned remaining = self->unk04;  // src: GUESS (medium) entry count
+        unsigned remaining = self->capacity;  // src: GUESS (medium) entry count
         if (remaining) {
             // release each entry's +8 pointer if it is set, then clear it
             do {
@@ -45,19 +45,19 @@ extern "C" long long sub_140640f70(Struct_140640f70_self* obj /* src: GUESS (med
                 }
                 ++entry;
             } while (remaining);
-            entry = (Struct_140640f70_entry*)self->unk20;
+            entry = (Struct_140640f70_entry*)self->entries;
         }
         // one-time init of the memory manager before freeing
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate of the array block
         ret = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entry, false);
-        *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeIndex = 0;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
     return ret;  // src: GUESS (low)
 }

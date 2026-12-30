@@ -8,7 +8,7 @@ namespace {
 // Struct_141332330_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141332330_a3 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -19,7 +19,7 @@ namespace {
 // Struct_141332330_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141332330_v4 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -56,21 +56,21 @@ extern "C" void** sub_141332330(void** self, char** functionPtr /* src: GUESS (m
         }
         curObject = (Struct_141332330_v4*)g_bnet_ModDetails_dtor_pItem(0x18);
         curObject->unk00 = bnet_ICopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;
-        curObject->unk08 = 0;
+        curObject->name = 0;
         curObject->unk10 = 0;
         char* nameText = *functionPtr ? *functionPtr : str_Empty_19;
-        BSString_Set_0d710((BSStr*)&curObject->unk08, nameText, 0);
+        BSString_Set_0d710((BSStr*)&curObject->name, nameText, 0);
         curObject->unk00 = bnet_CopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;
         function = (void (*)())bnet_DeleteObject_31e30;
     } else {
         object->unk00 = bnet_ICopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;
-        object->unk08 = 0;
+        object->name = 0;
         object->unk10 = 0;
         char* copy = *functionPtr;
         char* textOrEmpty = str_Empty_19;
         if (copy)
             textOrEmpty = copy;
-        BSString_Set_0d710((BSStr*)&object->unk08, textOrEmpty, 0);
+        BSString_Set_0d710((BSStr*)&object->name, textOrEmpty, 0);
         curObject->unk00 = bnet_CopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;
         function = (void (*)())DestroyObject_3b740;
     }

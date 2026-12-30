@@ -5,7 +5,7 @@ namespace {
 // Struct_140ddd240_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ddd240_unk08 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* prev;  // 18  src: GUESS (medium)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_140ddd240_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddd240_unk58 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd240_unk58) == 0x10, "Struct_140ddd240_unk58 layout");
 }
@@ -22,10 +22,10 @@ namespace {
 // Struct_140ddd240_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddd240_e {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* next;                        // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd240_e) == 0x20, "Struct_140ddd240_e layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140ddd240_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ddd240_other {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* lastNode;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd240_other) == 0x60, "Struct_140ddd240_other layout");
 }
@@ -65,13 +65,13 @@ extern "C" long long sub_140ddd240(Struct_140ddd240* self, long long collector /
             Struct_140ddd240_e* e = (Struct_140ddd240_e*)((char**)self->unk140)[i];
             result = (long long)e;
             if (e) {
-                if ((--e->unk10 >> 27 & 1) == 0) {
-                    e->unk18 = ((Struct_140ddd240_unk08*)(((Struct_140ddd240_unk58*)other->unk58)->unk08))->unk18;
-                    e->unk08 = ((Struct_140ddd240_unk58*)other->unk58)->unk08;
-                    ((Struct_140ddd240_unk08*)(((Struct_140ddd240_unk58*)other->unk58)->unk08))->unk18 = (char*)e;
-                    ((Struct_140ddd240_unk58*)other->unk58)->unk08 = (char*)e;
-                    other->unk58 = e;
-                    e->unk10 |= 0x8000000u;
+                if ((--e->refCount >> 27 & 1) == 0) {
+                    e->prev = ((Struct_140ddd240_unk08*)(((Struct_140ddd240_unk58*)other->lastNode)->next))->prev;
+                    e->next = ((Struct_140ddd240_unk58*)other->lastNode)->next;
+                    ((Struct_140ddd240_unk08*)(((Struct_140ddd240_unk58*)other->lastNode)->next))->prev = (char*)e;
+                    ((Struct_140ddd240_unk58*)other->lastNode)->next = (char*)e;
+                    other->lastNode = e;
+                    e->refCount |= 0x8000000u;
                 }
             }
         }

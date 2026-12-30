@@ -7,9 +7,9 @@
 namespace {
 // Struct_140d452f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d452f0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long elements;           // 00  src: GUESS (medium)
+    unsigned long long elementCount;           // 08  src: GUESS (medium)
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d452f0_a1) == 0x18, "Struct_140d452f0_a1 layout");
 }
@@ -17,27 +17,27 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GArrayDataBase_Reserve_50060(void*, void*, unsigned long long);  // 140d50060
 
 extern "C" long long sub_140d452f0(Struct_140d452f0_a1* dataBlock /* src: GUESS (high) */) {
-    s64 result = dataBlock->unk10;
-    if (dataBlock->unk08) {
+    s64 result = dataBlock->capacity;
+    if (dataBlock->elementCount) {
         if (((unsigned long long)result & 0xFFFFFFFFFFFFFFFEULL) != 0) {
-            if (dataBlock->unk00) {
+            if (dataBlock->elements) {
                 GMemoryHeap* obj = GMemory_pGlobalHeap;
-                result = ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(dataBlock->unk00));
-                dataBlock->unk00 = 0;
+                result = ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(dataBlock->elements));
+                dataBlock->elements = 0;
             }
-            dataBlock->unk10 = 0;
-            dataBlock->unk08 = 0;
+            dataBlock->capacity = 0;
+            dataBlock->elementCount = 0;
             return result;
         }
-        dataBlock->unk08 = 0;
+        dataBlock->elementCount = 0;
         return result;
     } else {
         if (result == 0) {
             result = GArrayDataBase_Reserve_50060(dataBlock, dataBlock, 0);
-            dataBlock->unk08 = 0;
+            dataBlock->elementCount = 0;
             return result;
         }
-        dataBlock->unk08 = 0;
+        dataBlock->elementCount = 0;
         return result;
     }
 }

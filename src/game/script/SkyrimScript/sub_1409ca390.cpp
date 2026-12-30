@@ -8,8 +8,8 @@ namespace {
 // Struct_1409ca390_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ca390_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* item;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca390_entry) == 0x18, "Struct_1409ca390_entry layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_1409ca390_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca390_block {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* item;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca390_block) == 0x18, "Struct_1409ca390_block layout");
 }
@@ -28,11 +28,11 @@ namespace {
 // Struct_1409ca390_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ca390_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int goodIndex;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca390_self) == 0x28, "Struct_1409ca390_self layout");
 }
@@ -44,22 +44,22 @@ extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1409ca390(Struct_1409ca390_self* self /* src: GUESS (medium) */, __int64 (*releaseEntry)(__int64, __int64) /* src: GUESS (medium) */, bool freeBlock /* src: GUESS (medium) */) {
     __int64 ret = 0;  // src: GUESS (medium) return value of last release callback
-    Struct_1409ca390_entry* entry = (Struct_1409ca390_entry*)self->unk20;  // src: GUESS (medium) entry array base
+    Struct_1409ca390_entry* entry = (Struct_1409ca390_entry*)self->entries;  // src: GUESS (medium) entry array base
     unsigned int remaining;  // src: GUESS (medium) entries left to visit
     if (!entry) {
         // No entry array: reset both count fields and bail out.
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->goodIndex = 0;
         return ret;  // src: GUESS (low)
     }
-    remaining = self->unk04;
+    remaining = self->capacity;
     if (remaining) {
         do {
             --remaining;
-            if (entry->unk10) {
-                ret = releaseEntry((__int64)entry, (__int64)&entry->unk08);
-                volatile long* refCount = *(volatile long**)&entry->unk08;  // src: GUESS (medium) refcounted control block
-                entry->unk10 = 0;
+            if (entry->next) {
+                ret = releaseEntry((__int64)entry, (__int64)&entry->item);
+                volatile long* refCount = *(volatile long**)&entry->item;  // src: GUESS (medium) refcounted control block
+                entry->next = 0;
                 if (refCount) {
                     ret = (unsigned int)_InterlockedExchangeAdd(refCount, -1);
                     // Last reference dropped: destroy the payload and free the control block.
@@ -71,18 +71,18 @@ extern "C" __int64 sub_1409ca390(Struct_1409ca390_self* self /* src: GUESS (medi
             }
             ++entry;
         } while (remaining);
-        remaining = self->unk04;
+        remaining = self->capacity;
     }
     if (freeBlock) {
-        Struct_1409ca390_block* block = (Struct_1409ca390_block*)self->unk20;  // src: GUESS (medium) block to free
+        Struct_1409ca390_block* block = (Struct_1409ca390_block*)self->entries;  // src: GUESS (medium) block to free
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(block, false);
-        self->unk04 = 0;
+        self->capacity = 0;
         remaining = 0;
-        self->unk20 = 0;
+        self->entries = 0;
     }
-    self->unk08 = remaining;
-    self->unk0C = remaining;
+    self->freeCount = remaining;
+    self->goodIndex = remaining;
     return ret;  // src: GUESS (low)
 }

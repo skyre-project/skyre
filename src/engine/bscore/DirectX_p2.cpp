@@ -101,11 +101,11 @@ namespace {
 // Struct_141030bb0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141030bb0_dst {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int format;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141030bb0_dst) == 0x30, "Struct_141030bb0_dst layout");
 }
@@ -494,7 +494,7 @@ unsigned int DirectX::ConvertSurface(Struct_14102bc90* self /* src: GUESS (mediu
     if (!buf)
         return 0x8007000E;
     srcData = (unsigned long long*)self->unk28;
-    dstData = (char*)dst->unk28;
+    dstData = (char*)dst->pixels;
     if (!srcData || !dstData)
         return 0x80004003;
     status = 0;
@@ -507,14 +507,14 @@ unsigned int DirectX::ConvertSurface(Struct_14102bc90* self /* src: GUESS (mediu
             status = 0x80004005;
             break;
         }
-        DirectX_ConvertScanline(buf, *(unsigned long long*)self, dst->unk10, self->unk10, mode);
-        if (!DirectX_StoreScanline(dstData, dst->unk18, dst->unk10, buf, *(unsigned long long*)self)) {
+        DirectX_ConvertScanline(buf, *(unsigned long long*)self, dst->format, self->unk10, mode);
+        if (!DirectX_StoreScanline(dstData, dst->rowPitch, dst->format, buf, *(unsigned long long*)self)) {
             status = 0x80004005;
             break;
         }
         stride = self->unk18;
         srcData = (unsigned long long*)((char*)srcData + stride);
-        dstData += dst->unk18;
+        dstData += dst->rowPitch;
         if (++index >= self->unk08)
             break;
     }

@@ -9,11 +9,11 @@ struct Struct_1412f8c30_p {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unkE8;                        // E8
     int unkF0;                          // F0
     unsigned char _pad_F4[0x4];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char jobShards[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f8c30_p) == 0x100, "Struct_1412f8c30_p layout");
 }
@@ -35,12 +35,12 @@ extern "C" void* sub_1412f8c30(void* self) {
     bnet_TaskList_ctor(p);
     p->unk00 = bnet_implComposite_ThreadSafe_vftable;
     p->unk18 = bnet_implComposite_ThreadSafe_vftable_for_IJobCollection;
-    bnet_SharedMutex_ctor(&p->unkE0);
+    bnet_SharedMutex_ctor(&p->lock);
     p->unk00 = bnet_Composite_ThreadSafe_vftable;
     p->unk18 = bnet_Composite_ThreadSafe_vftable_for_IJobCollection;
     p->unkE8 = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
     p->unkF0 = 0;
-    EHVectorConstructorIterator(&p->unkF8, 0x40, 2, bnet_JobShard_ctor_f9660, bnet_JobShard_dtor_f9f20);
+    EHVectorConstructorIterator(&p->jobShards, 0x40, 2, bnet_JobShard_ctor_f9660, bnet_JobShard_dtor_f9f20);
     p->unk00 = DAT_141ae6538;
     p->unk18 = DAT_141ae6588;
     return self;

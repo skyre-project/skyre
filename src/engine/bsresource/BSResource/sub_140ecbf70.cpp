@@ -10,7 +10,7 @@ namespace {
 // Struct_140ecbf70_window_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ecbf70_window_b {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char flags;  // 10  src: GUESS (low)
 };
 }
 
@@ -18,14 +18,14 @@ namespace {
 // Struct_140ecbf70_window: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecbf70_window {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // +08
-    unsigned int unk10;  // 10
+    unsigned long long windowStart;  // +08  src: GUESS (medium)
+    unsigned int windowEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // +18
-    unsigned int unk20;  // 20
+    unsigned long long filePosition;  // +18  src: GUESS (medium)
+    unsigned int capacity;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // +28
-    unsigned int unk30;  // 30
+    unsigned long long buffer;  // +28  src: GUESS (medium)
+    unsigned int flags;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecbf70_window) == 0x38, "Struct_140ecbf70_window layout");
 }
@@ -35,9 +35,9 @@ extern "C" unsigned sub_140ecbf70(u64* window /* src: GUESS (medium) */,
                                   u64* outPtr /* src: GUESS (medium) */,
                                   unsigned* outRemain /* src: GUESS (medium) */,
                                   u64 addr /* src: GUESS (medium) */) {
-    ((Struct_140ecbf70_window*)window)->unk30 |= 1;
-    u64 hi = *(u64*)&((Struct_140ecbf70_window*)window)->unk10;  // src: GUESS (medium)
-    u64 lo = ((Struct_140ecbf70_window*)window)->unk08;  // src: GUESS (medium)
+    ((Struct_140ecbf70_window*)window)->flags |= 1;
+    u64 hi = *(u64*)&((Struct_140ecbf70_window*)window)->windowEnd;  // src: GUESS (medium)
+    u64 lo = ((Struct_140ecbf70_window*)window)->windowStart;  // src: GUESS (medium)
     unsigned err = 0;  // src: GUESS (medium)
     u64 page;  // src: GUESS (medium)
     bool inWindow = false;  // src: GUESS (high)
@@ -48,34 +48,34 @@ extern "C" unsigned sub_140ecbf70(u64* window /* src: GUESS (medium) */,
         if (page >= lo && page < hi) inWindow = true;
     }
     if (!inWindow) {
-        u64 delta = page - ((Struct_140ecbf70_window*)window)->unk18;  // src: GUESS (medium)
+        u64 delta = page - ((Struct_140ecbf70_window*)window)->filePosition;  // src: GUESS (medium)
         if (delta) {
             typedef unsigned (*SeekFn)(u64, u64, int, u64*);
             unsigned r = ((unsigned int (*)(unsigned long long, unsigned long long, int, unsigned long long*))(*(const BSResource__Stream_vtbl**)window[0])->DoSeek)(window[0], delta, 1, window + 3);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (r) return r;
         }
-        unsigned cap = ((Struct_140ecbf70_window*)window)->unk20;  // src: GUESS (medium)
+        unsigned cap = ((Struct_140ecbf70_window*)window)->capacity;  // src: GUESS (medium)
         unsigned want = (*outRemain + 0xFFF) & 0xFFFFF000u;  // src: GUESS (medium)
         u64 got = 0;  // src: GUESS (medium)
         if (want && want < cap) cap = want;
-        if ((((Struct_140ecbf70_window_b*)window[0])->unk10 & 1) != 0) return 8;
+        if ((((Struct_140ecbf70_window_b*)window[0])->flags & 1) != 0) return 8;
         typedef unsigned (*ReadFn)(u64, u64, unsigned, u64*);
-        err = ((unsigned int (*)(unsigned long long, unsigned long long, unsigned int, unsigned long long*))(*(const BSResource__Stream_vtbl**)window[0])->DoRead)(window[0], ((Struct_140ecbf70_window*)window)->unk28, cap, &got);  // class: RECORDED (receiver seen in the original game)
+        err = ((unsigned int (*)(unsigned long long, unsigned long long, unsigned int, unsigned long long*))(*(const BSResource__Stream_vtbl**)window[0])->DoRead)(window[0], ((Struct_140ecbf70_window*)window)->buffer, cap, &got);  // class: RECORDED (receiver seen in the original game)
         if (got) {
-            u64 base = ((Struct_140ecbf70_window*)window)->unk18;  // src: GUESS (medium)
-            ((Struct_140ecbf70_window*)window)->unk08 = base;
-            ((Struct_140ecbf70_window*)window)->unk18 = base + got;
-            *(u64*)&((Struct_140ecbf70_window*)window)->unk10 = base + got;
+            u64 base = ((Struct_140ecbf70_window*)window)->filePosition;  // src: GUESS (medium)
+            ((Struct_140ecbf70_window*)window)->windowStart = base;
+            ((Struct_140ecbf70_window*)window)->filePosition = base + got;
+            *(u64*)&((Struct_140ecbf70_window*)window)->windowEnd = base + got;
         }
         if (err) return err;
     }
-    u64 l = ((Struct_140ecbf70_window*)window)->unk08;  // src: GUESS (medium)
-    u64 h = *(u64*)&((Struct_140ecbf70_window*)window)->unk10;  // src: GUESS (medium)
+    u64 l = ((Struct_140ecbf70_window*)window)->windowStart;  // src: GUESS (medium)
+    u64 h = *(u64*)&((Struct_140ecbf70_window*)window)->windowEnd;  // src: GUESS (medium)
     if (l >= h || l > addr || addr >= h) {
         *outRemain = 0;
     } else {
-        *outPtr = addr + ((Struct_140ecbf70_window*)window)->unk28 - l;
-        *outRemain = ((Struct_140ecbf70_window*)window)->unk10 - addr;
+        *outPtr = addr + ((Struct_140ecbf70_window*)window)->buffer - l;
+        *outRemain = ((Struct_140ecbf70_window*)window)->windowEnd - addr;
     }
     return err;
 }

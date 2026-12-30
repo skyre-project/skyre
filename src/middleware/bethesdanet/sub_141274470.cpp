@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_141274470_v5) == 0x60, "Struct_141274470_v5 layout")
 namespace {
 // Struct_141274470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141274470_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 18  src: GUESS (medium)
+    unsigned char inlineItems[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141274470_self) == 0x28, "Struct_141274470_self layout");
 }
@@ -40,13 +40,13 @@ struct CountReset {
 extern "C" void* sub_141274470(void* holder /* src: GUESS (medium) */) {
     CountReset g((char*)holder);
     Struct_141274470_self* self = (Struct_141274470_self*)holder;
-    void** unk08 = (void**)self->unk08;
-    void** unk00 = (void**)self->unk00;
+    void** unk08 = (void**)self->end;
+    void** unk00 = (void**)self->begin;
     void* result = 0;
     if (unk00 == unk08) {
         unsigned long long index = 0;
-        if (self->unk18) {
-            Struct_141274470_v5* unk20 = (Struct_141274470_v5*)&self->unk20;
+        if (self->count) {
+            Struct_141274470_v5* unk20 = (Struct_141274470_v5*)&self->inlineItems;
             do {
                 if (*(void**)unk20) {
                     if (*(void**)g_bnet_ModDetails_dtor_pItem) {
@@ -60,12 +60,12 @@ extern "C" void* sub_141274470(void* holder /* src: GUESS (medium) */) {
                 }
                 ++index;
                 ++unk20;
-            } while (index < self->unk18);
+            } while (index < self->count);
         }
     } else {
         std_Destroy_range_64ee0(unk00, unk08, self);
-        result = self->unk00;
-        self->unk08 = self->unk00;
+        result = self->begin;
+        self->end = self->begin;
     }
     return result;
 }

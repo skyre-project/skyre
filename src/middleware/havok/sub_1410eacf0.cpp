@@ -10,17 +10,17 @@ namespace {
 // Struct_1410eacf0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410eacf0_v3 {
     unsigned char _pad_0[0x45];
-    unsigned char unk45;  // 45
+    unsigned char materialType;  // 45  src: GUESS (medium)
     unsigned char _pad_46[0x2];
-    void* unk48;                        // 48
-    int unk50;                          // 50
-    int unk54;                          // 54
-    void* unk58;                        // 58
-    int unk60;                          // 60
-    int unk64;                          // 64
-    void* unk68;                        // 68
-    int unk70;                          // 70
-    int unk74;                          // 74
+    void* wideMaterials;                        // 48  src: GUESS (medium)
+    int wideMaterialCount;                          // 50  src: GUESS (medium)
+    int wideMaterialCapacity;                          // 54  src: GUESS (medium)
+    void* shortMaterials;                        // 58  src: GUESS (medium)
+    int shortMaterialCount;                          // 60  src: GUESS (medium)
+    int shortMaterialCapacity;                          // 64  src: GUESS (medium)
+    void* byteMaterials;                        // 68  src: GUESS (medium)
+    int byteMaterialCount;                          // 70  src: GUESS (medium)
+    int byteMaterialCapacity;                          // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410eacf0_v3) == 0x78, "Struct_1410eacf0_v3 layout");
 }
@@ -31,27 +31,27 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 
 extern "C" void* sub_1410eacf0(hkpCompressedMeshShapeBuilder* self, hkpCompressedMeshShape__Chunk* chunk, int material) {
     Struct_1410eacf0_v3* unkF8 = (Struct_1410eacf0_v3*)(char*)self->unkF8;
-    unsigned char tag = unkF8->unk45;
+    unsigned char tag = unkF8->materialType;
     void* result = (void*)(uintptr_t)tag;
     switch (tag) {
     case 4:
-        if (unkF8->unk50 == (unkF8->unk54 & 0x3fffffff))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unkF8->unk48, 4);
-        result = unkF8->unk48;
-        ((int*)result)[(unkF8->unk50)++] = material;
+        if (unkF8->wideMaterialCount == (unkF8->wideMaterialCapacity & 0x3fffffff))
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unkF8->wideMaterials, 4);
+        result = unkF8->wideMaterials;
+        ((int*)result)[(unkF8->wideMaterialCount)++] = material;
         break;
     case 3:
-        if (unkF8->unk60 == (unkF8->unk64 & 0x3fffffff))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unkF8->unk58, 2);
-        result = unkF8->unk58;
-        ((short*)result)[(unkF8->unk60)++] = material;
+        if (unkF8->shortMaterialCount == (unkF8->shortMaterialCapacity & 0x3fffffff))
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unkF8->shortMaterials, 2);
+        result = unkF8->shortMaterials;
+        ((short*)result)[(unkF8->shortMaterialCount)++] = material;
         break;
     case 2:
-        if (unkF8->unk70 == (unkF8->unk74 & 0x3fffffff))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unkF8->unk68, 1);
-        result = (char*)unkF8->unk68 + unkF8->unk70;
+        if (unkF8->byteMaterialCount == (unkF8->byteMaterialCapacity & 0x3fffffff))
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unkF8->byteMaterials, 1);
+        result = (char*)unkF8->byteMaterials + unkF8->byteMaterialCount;
         *(char*)result = material;
-        ++unkF8->unk70;
+        ++unkF8->byteMaterialCount;
         break;
     default:
         if ((int)chunk->materialInfo == -1 && tag == 1)

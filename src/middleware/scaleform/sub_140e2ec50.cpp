@@ -19,7 +19,7 @@
 namespace {
 // Struct_140e2ec50_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e2ec50_unk40_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char fontResource[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140e2ec50_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2ec50_v10 {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long bindData;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2ec50_v10) == 0x40, "Struct_140e2ec50_v10 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140e2ec50_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2ec50_v12 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* loadData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2ec50_v12) == 0x48, "Struct_140e2ec50_v12 layout");
 }
@@ -63,10 +63,10 @@ namespace {
 // Struct_140e2ec50_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2ec50_v15 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* font;                        // 08  src: GUESS (medium)
+    unsigned int bindIndex;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    Struct_140e2ec50_v15* unk18;  // 18
+    Struct_140e2ec50_v15* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2ec50_v15) == 0x20, "Struct_140e2ec50_v15 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 struct Struct_140e2ec50_v18 {
     Struct_140e2ec50_unk00* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2ec50_v18) == 0x20, "Struct_140e2ec50_v18 layout");
 }
@@ -118,27 +118,27 @@ extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* 
         return (unsigned int)(bool)(false);
     while (!isFound) {
         pmd = (Struct_140e2ec50_v12*)((long long*)impl->unk00)[index];
-        GFxMovieDataDef_LoadTaskData_WaitForLoadFinish(pmd->unk40);
-        Struct_140e2ec50_v15* fontEntry = (Struct_140e2ec50_v15*)*(long long*)&((GFxMovieDataDef__LoadTaskData*)pmd->unk40)->BindData_pFonts;
+        GFxMovieDataDef_LoadTaskData_WaitForLoadFinish(pmd->loadData);
+        Struct_140e2ec50_v15* fontEntry = (Struct_140e2ec50_v15*)*(long long*)&((GFxMovieDataDef__LoadTaskData*)pmd->loadData)->BindData_pFonts;
         if (fontEntry) {
             int styleMask = 3;
             if (fontFlags & 0x300)
                 styleMask = 0x303;
             int checkedMask = (fontFlags & 0x10) | styleMask;
             for (;;) {
-                Struct_140e2ec50_v18* unk08 = (Struct_140e2ec50_v18*)fontEntry->unk08;
-                if (((unsigned)checkedMask & unk08->unk1C) == (unsigned)(fontFlags & 0x313)) {
+                Struct_140e2ec50_v18* unk08 = (Struct_140e2ec50_v18*)fontEntry->font;
+                if (((unsigned)checkedMask & unk08->fontFlags) == (unsigned)(fontFlags & 0x313)) {
                     const char* entryName = (*(NameFn*)(unk08->unk00)->unk78)(unk08);
                     if (!GString_CompareNoCase(entryName, name))
                         break;
                 }
-                fontEntry = fontEntry->unk18;
+                fontEntry = fontEntry->next;
                 if (!fontEntry) {
                     unk10 = curUnk10;
                     goto next;
                 }
             }
-            unk10 = fontEntry->unk10;
+            unk10 = fontEntry->bindIndex;
             isFound = 1;
             curUnk10 = unk10;
         }
@@ -202,7 +202,7 @@ extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* 
         pdata[0] = 0;
         pdata[1] = 0;
         long long v28;
-        GFxMovieDefImpl__BindTaskData* unk38 = (GFxMovieDefImpl__BindTaskData*)movie->unk38;
+        GFxMovieDefImpl__BindTaskData* unk38 = (GFxMovieDefImpl__BindTaskData*)movie->bindData;
         if (unk38->ResourceBinding_Frozen && unk10 < unk38->ResourceBinding_ResourceCount) {
             long long* fontHandle = (long long*)&((Struct_140e2ec50_unk40_el*)unk38->ResourceBinding_pResources)[unk10];
             if (*fontHandle) {

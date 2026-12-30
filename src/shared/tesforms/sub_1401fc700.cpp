@@ -9,7 +9,7 @@ namespace {
 // Struct_1401fc700_innerTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fc700_innerTable {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc700_innerTable) == 0x18, "Struct_1401fc700_innerTable layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1401fc700_outerTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fc700_outerTable {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc700_outerTable) == 0x18, "Struct_1401fc700_outerTable layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1401fc700_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fc700_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char tableBody[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc700_record) == 0x10, "Struct_1401fc700_record layout");
 }
@@ -42,9 +42,9 @@ namespace {
 // Struct_1401fc700_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fc700_container {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int lastFreeIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* outerTable;  // 20  src: GUESS (low)
 };
@@ -55,9 +55,9 @@ namespace {
 // Struct_1401fc700_innerNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fc700_innerNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
+    unsigned char tableBody[0x4];           // 08  src: GUESS (medium)
     int innerCount;                          // 0C  src: GUESS (low)
-    void* unk10;                        // 10
+    void* freeCount;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* innerTable;  // 28  src: GUESS (low)
 };
@@ -84,27 +84,27 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
     s64 returnValue = clearOuter;  // src: GUESS (medium)
     Struct_1401fc700_outerTable* outerTable = (Struct_1401fc700_outerTable*)container->outerTable;  // src: GUESS (medium)
     if (outerTable) {
-        int outerCount = container->unk04;  // src: GUESS (medium)
+        int outerCount = container->capacity;  // src: GUESS (medium)
         if (outerCount) {
-            char* outerEntry = (char*)&outerTable->unk10;  // src: GUESS (medium)
+            char* outerEntry = (char*)&outerTable->next;  // src: GUESS (medium)
             do {
                 --outerCount;
                 if (*(void**)outerEntry) {
                     Struct_1401fc700_innerNode* innerNode = (Struct_1401fc700_innerNode*)*(char**)(outerEntry - 8);  // src: GUESS (medium)
                     if (innerNode) {
-                        char* innerHeader = (char*)&innerNode->unk08;  // src: GUESS (medium)
+                        char* innerHeader = (char*)&innerNode->tableBody;  // src: GUESS (medium)
                         Struct_1401fc700_innerTable* innerTable = (Struct_1401fc700_innerTable*)innerNode->innerTable;  // src: GUESS (medium)
                         if (innerTable) {
                             int innerCount = innerNode->innerCount;  // src: GUESS (medium)
                             if (innerCount) {
-                                char* innerEntry = (char*)&innerTable->unk10;  // src: GUESS (medium)
+                                char* innerEntry = (char*)&innerTable->next;  // src: GUESS (medium)
                                 do {
                                     --innerCount;
                                     if (*(void**)innerEntry) {
                                         Struct_1401fc700_record* record = (Struct_1401fc700_record*)*(char**)(innerEntry - 8);  // src: GUESS (medium)
                                         if (record) {
                                             BSContainer_ClearHashMap((char*)record, true);
-                                            BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor((char*)&record->unk08);
+                                            BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor((char*)&record->tableBody);
                                             FreeRec((char*)record);
                                         }
                                         *(void**)innerEntry = 0;
@@ -112,7 +112,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                                     innerEntry += 0x18;
                                 } while (innerCount);
                                 innerTable = (Struct_1401fc700_innerTable*)innerNode->innerTable;
-                                innerHeader = (char*)&innerNode->unk08;
+                                innerHeader = (char*)&innerNode->tableBody;
                             }
                             // Release the inner table through the allocator.
                             if (MemoryManager_Instance_uiinitFence != 2)
@@ -121,7 +121,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                             innerNode->innerTable = 0;
                         }
                         innerNode->innerCount = 0;
-                        innerNode->unk10 = 0;
+                        innerNode->freeCount = 0;
                         sub_1401fd670(innerHeader);
                         FreeRec((char*)innerNode);
                     }
@@ -129,7 +129,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                 }
                 outerEntry += 0x18;
             } while (outerCount);
-            outerCount = container->unk04;
+            outerCount = container->capacity;
             returnValue = clearOuter;
         }
         if (clearOuter) {
@@ -137,15 +137,15 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(outerTableCopy, false);
-            container->unk04 = 0;
+            container->capacity = 0;
             container->outerTable = 0;
             outerCount = 0;
         }
-        container->unk08 = outerCount;
-        container->unk0C = outerCount;
+        container->freeCount = outerCount;
+        container->lastFreeIndex = outerCount;
     } else {
-        *(uint64_t*)&container->unk04 = 0;
-        container->unk0C = 0;
+        *(uint64_t*)&container->capacity = 0;
+        container->lastFreeIndex = 0;
     }
     return returnValue;  // src: GUESS (low)
 }

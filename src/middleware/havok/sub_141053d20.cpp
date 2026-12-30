@@ -14,7 +14,7 @@ namespace {
 // Struct_141053d20_hkA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_hkA {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_hkA) == 0x28, "Struct_141053d20_hkA layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_141053d20_hkB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_hkB {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_hkB) == 0x28, "Struct_141053d20_hkB layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_141053d20_created: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141053d20_created {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int collisionGroup;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_created) == 0x24, "Struct_141053d20_created layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_141053d20_colA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_colA {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_colA) == 0x30, "Struct_141053d20_colA layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_141053d20_colB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_colB {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_colB) == 0x30, "Struct_141053d20_colB layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_141053d20_entA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_entA {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* owner;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_entA) == 0x20, "Struct_141053d20_entA layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_141053d20_entB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_entB {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* owner;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_entB) == 0x20, "Struct_141053d20_entB layout");
 }
@@ -77,9 +77,9 @@ namespace {
 // Struct_141053d20_foundConstraint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_foundConstraint {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* referencedObject;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int collisionGroup;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141053d20_foundConstraint) == 0x28, "Struct_141053d20_foundConstraint layout");
@@ -89,7 +89,7 @@ namespace {
 // Struct_141053d20_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053d20_world {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053d20_world) == 0x438, "Struct_141053d20_world layout");
 }
@@ -232,12 +232,12 @@ extern "C" bool sub_141053d20(int useGroup /* src: GUESS (low) */, long long* ro
                 char* c = IsKindOf(elem, g_strbhkConstraint) ? elem : nullptr;
                 if (c && IsKindOf(c, bhkGroupConstraint_ms_RTTI)) {
                     Struct_141053d20_entA* entA = (Struct_141053d20_entA*)(*(char* (**)(char*))(*(uintptr_t*)c + 0x1A0))(c);
-                    char* ownerA = entA ? entA->unk18 : nullptr;
+                    char* ownerA = entA ? entA->owner : nullptr;
                     if (ownerA == (char*)rbB) {
                         foundConstraint = (Struct_141053d20_foundConstraint*)c;
                     } else {
                         Struct_141053d20_entB* entB = (Struct_141053d20_entB*)(*(char* (**)(char*))(*(uintptr_t*)c + 0x1A8))(c);
-                        char* ownerB = entB ? entB->unk18 : nullptr;
+                        char* ownerB = entB ? entB->owner : nullptr;
                         if (ownerB == (char*)rbB)
                             foundConstraint = (Struct_141053d20_foundConstraint*)c;
                     }
@@ -253,12 +253,12 @@ extern "C" bool sub_141053d20(int useGroup /* src: GUESS (low) */, long long* ro
         if (!createNew) {
             uint32_t pair[2];
             pair[0] = 0;
-            pair[1] = foundConstraint->unk20;
+            pair[1] = foundConstraint->collisionGroup;
             NiAVObject_SetCollisionFilterInfoRecursive(rootsB, pair);
             Struct_141053d20_world* world = (Struct_141053d20_world*)(*(char* (**)(char*))(*(uintptr_t*)foundConstraint + 0x138))((char*)foundConstraint);
-            char* world430 = world ? world->unk430 : nullptr;
+            char* world430 = world ? world->ownerWorld : nullptr;
             if (world430)
-                bhkWorld_Remove_4aa10(world430, foundConstraint->unk10);
+                bhkWorld_Remove_4aa10(world430, foundConstraint->referencedObject);
             bhkRigidBody_RemoveActCon(rbA, (long long)foundConstraint);
             return true;
         }
@@ -270,12 +270,12 @@ create_path:
         return false;
 
     Struct_141053d20_hkA* hkA = (Struct_141053d20_hkA*)*(char**)&rbA->referencedObject;
-    Struct_141053d20_colA* colA = (Struct_141053d20_colA*)(hkA ? (char*)&hkA->unk20 : nullptr);
-    uint32_t infoA = (hkA && colA) ? colA->unk2C : 0;
+    Struct_141053d20_colA* colA = (Struct_141053d20_colA*)(hkA ? (char*)&hkA->collidable : nullptr);
+    uint32_t infoA = (hkA && colA) ? colA->collisionFilterInfo : 0;
 
     Struct_141053d20_hkB* hkB = (Struct_141053d20_hkB*)*(char**)&rbB->referencedObject;
-    Struct_141053d20_colB* colB = (Struct_141053d20_colB*)(hkB ? (char*)&hkB->unk20 : nullptr);
-    uint32_t infoB = (hkB && colB) ? colB->unk2C : 0;
+    Struct_141053d20_colB* colB = (Struct_141053d20_colB*)(hkB ? (char*)&hkB->collidable : nullptr);
+    uint32_t infoB = (hkB && colB) ? colB->collisionFilterInfo : 0;
 
     uint32_t groupA = infoA >> 16;
 
@@ -343,7 +343,7 @@ create_path:
             created = (bhkConstraint*)bhkGroupConstraint_ctor_b70e0(mem, (char*)&cinfo);
     }
 
-    *(uint32_t*)&((Struct_141053d20_created*)created)->unk20 = infoB >> 16;
+    *(uint32_t*)&((Struct_141053d20_created*)created)->collisionGroup = infoB >> 16;
     rbA->AddLinkedObject(created);
     bhkWorld_Add_49ef0(worldObj, (char*)created->referencedObject);
     return true;

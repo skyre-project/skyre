@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1403de580_node) == 0x408, "Struct_1403de580_node lay
 namespace {
 // Struct_1403de580_limit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403de580_limit {
-    void* unk00;  // 00
+    void* nextBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403de580_limit) == 0x8, "Struct_1403de580_limit layout");
 }
@@ -23,13 +23,13 @@ namespace {
 // Struct_1403de580_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403de580_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char headBlock[0x8];           // 08  src: GUESS (medium)
     void* listHead;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    void* tailBlock;                        // 18  src: GUESS (medium)
+    void* freeBlocks;                        // 20  src: GUESS (medium)
+    unsigned long long count;           // 28  src: GUESS (low)
     void* nextNode;                        // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int pendingPops;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1403de580_self) == 0x40, "Struct_1403de580_self layout");
@@ -41,42 +41,42 @@ typedef void (*RelFn)(char*, char*);
 typedef long long (*TailFn)(char*);
 
 extern "C" long long sub_1403de580(Struct_1403de580_self* self /* src: GUESS (medium) */) {
-    void** listHead = (void**)&self->unk08;  // src: GUESS (medium) (list head slot at +0x8)
+    void** listHead = (void**)&self->headBlock;  // src: GUESS (medium) (list head slot at +0x8)
     Struct_1403de580_node* node;  // src: GUESS (low)
     char* nextNode;  // src: GUESS (low)
     char* nextNode2;  // src: GUESS (low)
     RelFn rel = (RelFn)DeallocateFromScrapHeap;  // src: GUESS (low) (release callback pointer)
-    if (self->unk38) {
+    if (self->pendingPops) {
         do {
             *(unsigned long long*)&self->nextNode += 8;
             Struct_1403de580_limit* limit = (Struct_1403de580_limit*)((char*)*listHead + 0x400);  // src: GUESS (low) (next link at +0x400)
             if ((unsigned long long)self->nextNode < (unsigned long long)limit) {
                 node = (Struct_1403de580_node*)*listHead;
             } else {
-                node = (Struct_1403de580_node*)limit->unk00;
-                if ((char*)*listHead == (char*)self->unk18) {
-                    self->unk28 = 0;
+                node = (Struct_1403de580_node*)limit->nextBlock;
+                if ((char*)*listHead == (char*)self->tailBlock) {
+                    self->count = 0;
                     *(unsigned long long*)&self->nextNode = 0;
                     self->listHead = listHead;
-                    self->unk18 = nullptr;
+                    self->tailBlock = nullptr;
                 } else {
                     self->nextNode = node;
                 }
                 rel((char*)self, (char*)*listHead);
                 *listHead = node;
             }
-        } while (--self->unk38 != 0);
+        } while (--self->pendingPops != 0);
     } else {
         node = (Struct_1403de580_node*)*listHead;
     }
     if (node) {
         do {
             nextNode = node->nextNode;
-            if ((char*)node == (char*)self->unk18) {
-                self->unk28 = 0;
+            if ((char*)node == (char*)self->tailBlock) {
+                self->count = 0;
                 *(unsigned long long*)&self->nextNode = 0;
                 self->listHead = listHead;
-                self->unk18 = nullptr;
+                self->tailBlock = nullptr;
             } else {
                 self->nextNode = nextNode;
             }
@@ -86,14 +86,14 @@ extern "C" long long sub_1403de580(Struct_1403de580_self* self /* src: GUESS (me
         } while (nextNode);
     }
     self->listHead = listHead;
-    self->unk18 = nullptr;
-    self->unk28 = 0;
+    self->tailBlock = nullptr;
+    self->count = 0;
     self->nextNode = nullptr;
-    if (self->unk20) {
+    if (self->freeBlocks) {
         do {
-            nextNode2 = *(char**)((char*)self->unk20 + 0x400);
-            rel((char*)self, (char*)self->unk20);
-            self->unk20 = nextNode2;
+            nextNode2 = *(char**)((char*)self->freeBlocks + 0x400);
+            rel((char*)self, (char*)self->freeBlocks);
+            self->freeBlocks = nextNode2;
         } while (nextNode2);
     }
     return ((TailFn)ScrapHeapAllocator_Dtor)((char*)self);

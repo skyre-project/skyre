@@ -226,7 +226,7 @@ namespace {
 // Struct_140bba2e0_mod: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bba2e0_mod {
     unsigned char _pad_0[0x90];
-    float unk90;  // 90
+    float targetLocation;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bba2e0_mod) == 0x94, "Struct_140bba2e0_mod layout");
 }
@@ -243,13 +243,13 @@ struct Struct_140bba2e0_self {
     unsigned char _pad_49[0x7];
     char lookAtTarget;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
-    long long unk58;                    // 58
+    long long bonesData;                    // 58  src: GUESS (medium)
     int bonesCount;                          // 60  src: GUESS (low)
-    unsigned int unk64;                 // 64
-    long long unk68;                    // 68
+    unsigned int bonesCapacity;                 // 64  src: GUESS (medium)
+    long long eyeBonesData;                    // 68  src: GUESS (medium)
     int eyeBonesCount;                          // 70  src: GUESS (low)
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
+    unsigned int eyeBonesCapacity;                 // 74  src: GUESS (medium)
+    unsigned int limitAngleDegrees;                 // 78  src: GUESS (medium)
     unsigned int limitAngleThresholdDegrees;                 // 7C  src: GUESS (medium)
     char continueLookOutsideOfLimit;                         // 80  src: GUESS (medium)
     unsigned char _pad_81[0x3];
@@ -257,18 +257,18 @@ struct Struct_140bba2e0_self {
     unsigned int offGain;                 // 88  src: GUESS (medium)
     char useBoneGains;                         // 8C  src: GUESS (medium)
     unsigned char _pad_8D[0x3];
-    float unk90;  // 90
+    float targetLocation;  // 90  src: GUESS (low)
     unsigned char _pad_94[0xC];
     char targetOutsideLimits;  // A0  src: GUESS (medium)
     unsigned char _pad_A1[0x7];
     unsigned int targetOutOfLimitEventId;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
-    void* unkB0;                        // B0
+    void* limitEventPayload;                        // B0  src: GUESS (medium)
     char lookAtCamera;                         // B8  src: GUESS (medium)
     unsigned char _pad_B9[0x3];
-    unsigned int unkBC;                 // BC
-    unsigned int unkC0;                 // C0
-    unsigned int unkC4;                 // C4
+    unsigned int lookAtCameraX;                 // BC  src: GUESS (low)
+    unsigned int lookAtCameraY;                 // C0  src: GUESS (low)
+    unsigned int lookAtCameraZ;                 // C4  src: GUESS (low)
     unsigned int timeStep;                 // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     long long unkD0;  // D0
@@ -651,31 +651,31 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     self->enable = mod->enable;
     self->unk00 = BSLookAtModifier_vftable;
     self->lookAtTarget = mod->lookAtTarget;
-    self->unk58 = 0;
+    self->bonesData = 0;
     self->bonesCount = 0;
-    self->unk64 = 0x80000000u;
-    self->unk68 = 0;
+    self->bonesCapacity = 0x80000000u;
+    self->eyeBonesData = 0;
     self->eyeBonesCount = 0;
-    self->unk74 = 0x80000000u;
-    self->unk78 = *(unsigned int*)&mod->limitAngleDegrees;
+    self->eyeBonesCapacity = 0x80000000u;
+    self->limitAngleDegrees = *(unsigned int*)&mod->limitAngleDegrees;
     self->limitAngleThresholdDegrees = mod->limitAngleThresholdDegrees;
     self->continueLookOutsideOfLimit = mod->continueLookOutsideOfLimit;
     self->onGain = mod->onGain;
     self->offGain = mod->offGain;
     self->useBoneGains = mod->useBoneGains;
-    _mm_store_ps(&self->unk90, _mm_load_ps(&((Struct_140bba2e0_mod*)mod)->unk90));
+    _mm_store_ps(&self->targetLocation, _mm_load_ps(&((Struct_140bba2e0_mod*)mod)->targetLocation));
     self->targetOutsideLimits = mod->targetOutsideLimits;
     self->targetOutOfLimitEventId = mod->targetOutOfLimitEventId;
-    self->unkB0 = 0;
+    self->limitEventPayload = 0;
     Opaque_140bba2e0_ro* ro = (Opaque_140bba2e0_ro*)mod->targetOutOfLimitEventPayload;  // src: GUESS (medium) shared ref-counted object
     if (ro) hkReferencedObject_AddReference((char*)ro);
-    RefObj_140bba2e0* old = (RefObj_140bba2e0*)self->unkB0;  // src: GUESS (medium) previous shared object
+    RefObj_140bba2e0* old = (RefObj_140bba2e0*)self->limitEventPayload;  // src: GUESS (medium) previous shared object
     if (old) ((void (*)(RefObj_140bba2e0* obj))hkReferencedObject_RemoveReference)(old);
-    self->unkB0 = ro;
+    self->limitEventPayload = ro;
     self->lookAtCamera = mod->lookAtCamera;
-    self->unkBC = *(unsigned int*)&mod->lookAtCameraX;
-    self->unkC0 = *(unsigned int*)&mod->lookAtCameraY;
-    self->unkC4 = *(unsigned int*)&mod->lookAtCameraZ;
+    self->lookAtCameraX = *(unsigned int*)&mod->lookAtCameraX;
+    self->lookAtCameraY = *(unsigned int*)&mod->lookAtCameraY;
+    self->lookAtCameraZ = *(unsigned int*)&mod->lookAtCameraZ;
     self->timeStep = mod->timeStep;
     self->unkD0 = 0;
     self->unk30 = 0;

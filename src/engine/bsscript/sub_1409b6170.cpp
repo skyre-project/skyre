@@ -9,7 +9,7 @@ namespace {
 // Struct_1409b6170_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6170_candidate {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6170_candidate) == 0x28, "Struct_1409b6170_candidate layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_1409b6170_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6170_freeNode {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    double unk20;                       // 20
+    unsigned char namePair[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    double next;                       // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6170_freeNode) == 0x28, "Struct_1409b6170_freeNode layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1409b6170_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6170_homeBucket {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6170_homeBucket) == 0x28, "Struct_1409b6170_homeBucket layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1409b6170_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6170_prev {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6170_prev) == 0x28, "Struct_1409b6170_prev layout");
 }
@@ -49,9 +49,9 @@ struct Struct_1409b6170_bucket;
 namespace {
 // Struct_1409b6170_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6170_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* boundScript;                        // 08  src: GUESS (medium)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     Struct_1409b6170_bucket* freeNode;     // 20  src: GUESS (low)
@@ -88,13 +88,13 @@ reload:
     if (bucket->freeNode) {
         Struct_1409b6170_bucket* node = bucket;  // src: GUESS (medium)
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 volatile signed __int32* newPtr = *value;  // src: GUESS (medium)
-                volatile signed __int32* oldPtr = (volatile int*)node->unk08;  // src: GUESS (medium)
+                volatile signed __int32* oldPtr = (volatile int*)node->boundScript;  // src: GUESS (medium)
                 if (newPtr != oldPtr) {
                     if (newPtr)
                         _InterlockedIncrement((volatile long*)newPtr);
-                    *(volatile int**)&node->unk08 = newPtr;
+                    *(volatile int**)&node->boundScript = newPtr;
                     BSScript_BoundScript_DecRef((int*)oldPtr);
                 }
                 BSFixedString_assign_b11e0(&node->unk10, value + 1);
@@ -117,12 +117,12 @@ reload:
                 freeIdx = mask & (freeIdx - 1);
                 table->good = freeIdx;
                 candidate = (Struct_1409b6170_candidate*)&((Struct_1408dda00_srcEntries_el*)buckets)[(size_t)freeIdx];
-                if (candidate->unk20)
+                if (candidate->next)
                     candidate = (Struct_1409b6170_candidate*)freeNode;
                 freeNode = (Struct_1409b6170_freeNode*)candidate;
             } while (!candidate);
             table->free = count - 1;
-            BSCRC32_CRC_4Bytes(&hashOut2, bucket->unk00);
+            BSCRC32_CRC_4Bytes(&hashOut2, bucket->key);
             {
                 Struct_1409b6170_homeBucket* homeBucket = (Struct_1409b6170_homeBucket*)&((Struct_1408dda00_srcEntries_el*)buckets)[(size_t)(hashOut2 & (table->capacity - 1))];  // src: GUESS (medium)
                 if ((char*)bucket == (char*)homeBucket) {
@@ -130,12 +130,12 @@ reload:
                     *(char**)&bucket->freeNode = (char*)freeNode;
                 } else {
                     Struct_1409b6170_prev* prev;  // src: GUESS (low)
-                    for (prev = (Struct_1409b6170_prev*)homeBucket->unk20; (char*)prev != (char*)bucket; prev = (Struct_1409b6170_prev*)prev->unk20)
+                    for (prev = (Struct_1409b6170_prev*)homeBucket->next; (char*)prev != (char*)bucket; prev = (Struct_1409b6170_prev*)prev->next)
                         homeBucket = (Struct_1409b6170_homeBucket*)prev;
                     _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-                    _mm_storeu_si128((__m128i*)&freeNode->unk10, _mm_loadu_si128((__m128i*)&bucket->unk10));
-                    freeNode->unk20 = *(double*)&bucket->freeNode;
-                    homeBucket->unk20 = (char*)freeNode;
+                    _mm_storeu_si128((__m128i*)&freeNode->namePair, _mm_loadu_si128((__m128i*)&bucket->unk10));
+                    freeNode->next = *(double*)&bucket->freeNode;
+                    homeBucket->next = (char*)freeNode;
                     BSTScatterTableEntry_Construct(bucket, table->sentinel, key, value);
                 }
             }

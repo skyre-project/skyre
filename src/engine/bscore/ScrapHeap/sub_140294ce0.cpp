@@ -10,7 +10,7 @@ namespace {
 // Struct_140294ce0_oldNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140294ce0_oldNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140294ce0_oldNode) == 0x18, "Struct_140294ce0_oldNode layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140294ce0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140294ce0_slot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140294ce0_slot) == 0x18, "Struct_140294ce0_slot layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140294ce0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140294ce0_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140294ce0_walk) == 0x18, "Struct_140294ce0_walk layout");
 }
@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_140294ce0_walk) == 0x18, "Struct_140294ce0_walk layo
 namespace {
 // Struct_140294ce0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140294ce0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140294ce0_bucket) == 0x18, "Struct_140294ce0_bucket layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140294ce0_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140294ce0_freeNode {
     unsigned char _pad_0[0x10];
-    Struct_140294ce0_freeNode* unk10;  // 10
+    Struct_140294ce0_freeNode* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140294ce0_freeNode) == 0x18, "Struct_140294ce0_freeNode layout");
 }
@@ -101,7 +101,7 @@ extern "C" u64* sub_140294ce0(clib::BSTScatterTableBody* table /* src: GUESS (me
         Struct_140294ce0_oldNode* oldNode;  // src: GUESS (medium)
         for (oldNode = (Struct_140294ce0_oldNode*)oldBuckets; oldCount; ++oldNode) {
             --oldCount;
-            if (!oldNode->unk10)
+            if (!oldNode->next)
                 continue;
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldNode);
@@ -110,7 +110,7 @@ extern "C" u64* sub_140294ce0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 continue;
             int mask = table->capacity - 1;  // src: GUESS (medium)
             Struct_140294ce0_bucket* bucket = (Struct_140294ce0_bucket*)(buckets + 0x18ULL * (hash & (unsigned)mask));  // src: GUESS (medium)
-            if (bucket->unk10) {
+            if (bucket->next) {
                 int freeSlots = table->free;  // src: GUESS (medium)
                 Struct_140294ce0_freeNode* freeNode = 0;  // src: GUESS (medium)
                 if (freeSlots) {
@@ -119,45 +119,45 @@ extern "C" u64* sub_140294ce0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         freeIdx = (unsigned)mask & (freeIdx - 1);
                         table->good = freeIdx;
                         Struct_140294ce0_slot* slot = (Struct_140294ce0_slot*)(buckets + 0x18ULL * freeIdx);  // src: GUESS (medium)
-                        if (slot->unk10)
+                        if (slot->next)
                             slot = (Struct_140294ce0_slot*)freeNode;
                         freeNode = (Struct_140294ce0_freeNode*)slot;
                     } while (!freeNode);
                     table->free = freeSlots - 1;
                 }
                 unsigned newHash;  // src: GUESS (medium)
-                BSCRC32_CRC_4Bytes(&newHash, bucket->unk00);
+                BSCRC32_CRC_4Bytes(&newHash, bucket->key);
                 Struct_140294ce0_head* head = (Struct_140294ce0_head*)(buckets + 0x18ULL * (newHash & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
-                if ((unsigned*)head == &bucket->unk00) {
+                if ((unsigned*)head == &bucket->key) {
                     if (freeNode) {
                         copy16(freeNode, oldNode);
-                        *(u64*)&freeNode->unk10 = oldNode->unk10;
-                        *(u64*)&freeNode->unk10 = bucket->unk10;
-                        *(char**)&bucket->unk10 = (char*)freeNode;
+                        *(u64*)&freeNode->next = oldNode->next;
+                        *(u64*)&freeNode->next = bucket->next;
+                        *(char**)&bucket->next = (char*)freeNode;
                     } else {
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
-                        *(u64*)&freeNode->unk10 = bucket->unk10;
-                        bucket->unk10 = 0;
+                        *(u64*)&freeNode->next = bucket->next;
+                        bucket->next = 0;
                     }
                 } else {
                     Struct_140294ce0_walk* walk;  // src: GUESS (medium)
-                    for (walk = (Struct_140294ce0_walk*)head->freeNode; (unsigned*)walk != &bucket->unk00; walk = (Struct_140294ce0_walk*)walk->unk10)
+                    for (walk = (Struct_140294ce0_walk*)head->freeNode; (unsigned*)walk != &bucket->key; walk = (Struct_140294ce0_walk*)walk->next)
                         head = (Struct_140294ce0_head*)walk;
                     if (freeNode) {
                         copy16(freeNode, bucket);
-                        *(u64*)&freeNode->unk10 = bucket->unk10;
+                        *(u64*)&freeNode->next = bucket->next;
                     } else {
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
                     }
                     head->freeNode = (char*)freeNode;
                     copy16(bucket, oldNode);
-                    bucket->unk10 = (u64)table->sentinel;
+                    bucket->next = (u64)table->sentinel;
                 }
             } else {
                 copy16(bucket, oldNode);
-                bucket->unk10 = (u64)table->sentinel;
+                bucket->next = (u64)table->sentinel;
                 --table->free;
             }
         }

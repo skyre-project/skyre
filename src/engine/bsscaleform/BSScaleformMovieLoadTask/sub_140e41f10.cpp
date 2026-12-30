@@ -17,7 +17,7 @@ namespace {
 // Struct_140e41f10_xfffffffffffffffcULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e41f10_xfffffffffffffffcULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140e41f10_xfffffffffffffffcULL_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e41f10_xfffffffffffffffcULL_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140e41f10_xfffffffffffffffcULL_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e41f10_xfffffffffffffffcULL_c {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140e41f10_xfffffffffffffffcULL_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e41f10_xfffffffffffffffcULL_d {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct GFxTextFormat;
@@ -52,7 +52,7 @@ namespace {
 // Struct_140e41f10_p28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e41f10_p28 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e41f10_p28) == 0xC, "Struct_140e41f10_p28 layout");
 }
@@ -63,8 +63,8 @@ struct Opaque_140e41f10_v26;
 namespace {
 // Struct_140e41f10_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e41f10_v29 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long startIndex;           // 00  src: GUESS (medium)
+    unsigned long long length;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e41f10_v29) == 0x10, "Struct_140e41f10_v29 layout");
 }
@@ -72,9 +72,9 @@ static_assert(sizeof(Struct_140e41f10_v29) == 0x10, "Struct_140e41f10_v29 layout
 namespace {
 // Struct_140e41f10_run: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e41f10_run {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long startIndex;           // 00  src: GUESS (medium)
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned long long textFormat;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e41f10_run) == 0x18, "Struct_140e41f10_run layout");
 }
@@ -195,14 +195,14 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
                 fresh = true;
             } else {
                 Struct_140e41f10_run* run = (Struct_140e41f10_run*)(it.runs[0] + 0x18 * it.idx);
-                unsigned long long unk00 = run->unk00;
+                unsigned long long unk00 = run->startIndex;
                 if (position < unk00) {
                     it.c = unk00 - position;
                     it.a = it.str[0] + 2 * position;
                     fresh = true;
                 } else {
                     styledRun = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&it, it.str[0] + 2 * unk00, unk00,
-                                                                                      run->unk08, (unsigned*)run->unk10);
+                                                                                      run->length, (unsigned*)run->textFormat);
                 }
             }
             if (fresh) {
@@ -226,9 +226,9 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
                         GFxFontHandle_Release(T.p30);
                     if (T.p28)
                         GRefCountNTSImpl_Release((void*)T.p28);
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL*)(T.o2a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL*)(T.o2a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
                         freeBlock0(T.o2a);
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_b*)(T.o1a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_b*)(T.o1a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
                         freeBlock0(T.o1a);
                 } else {
                     assignTF(L, (char*)unk18);
@@ -240,12 +240,12 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
             } else {
                 Struct_140e41f10_v29* object = (Struct_140e41f10_v29*)(it.runs[0] + 0x18 * it.idx);
                 u64 reloadedPosition = it.pos;
-                if (reloadedPosition >= object->unk00) {
-                    it.pos = reloadedPosition + object->unk08;
+                if (reloadedPosition >= object->startIndex) {
+                    it.pos = reloadedPosition + object->length;
                     if (it.idx < (long long)it.runs[1])
                         ++it.idx;
                 } else {
-                    it.pos = object->unk00;
+                    it.pos = object->startIndex;
                 }
             }
             if (remaining <= 0)
@@ -256,7 +256,7 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
     GStringDH_CopyConstructHelper(&textFormatRecord->unk08, &L.o1a, (void*)L.o1b);
     GStringDH_CopyConstructHelper(&textFormatRecord->unk18, &L.o2a, (void*)L.o1b);
     if (L.p28)
-        ++((Struct_140e41f10_p28*)L.p28)->unk08;
+        ++((Struct_140e41f10_p28*)L.p28)->refCount;
     *(long long*)&textFormatRecord->unk28 = L.p28;
     if (L.p30)
         ++*L.p30;
@@ -270,9 +270,9 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
         GFxFontHandle_Release(L.p30);
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_c*)(L.o2a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_c*)(L.o2a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
         freeBlock0(L.o2a);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_d*)(L.o1a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_d*)(L.o1a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
         freeBlock0(L.o1a);
     int* reloadedFmt = it.fmt;
     if (reloadedFmt) {

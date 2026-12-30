@@ -8,7 +8,7 @@
 namespace {
 // Struct_1401f4280_entries_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4280_entries_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1401f4280_entries_el) == 0x18, "Struct_1401f4280_entries_el layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1401f4280_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f4280_entries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4280_entries) == 0x18, "Struct_1401f4280_entries layout");
 }
@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_1401f4280_entries) == 0x18, "Struct_1401f4280_entrie
 namespace {
 // Struct_1401f4280_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f4280_freeSlot {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int keyLow;                 // 00  src: GUESS (medium)
+    unsigned int keyHigh;                 // 04  src: GUESS (medium)
+    unsigned int valueLow;                 // 08  src: GUESS (medium)
+    unsigned int valueHigh;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4280_freeSlot) == 0x10, "Struct_1401f4280_freeSlot layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_1401f4280_freeSlot) == 0x10, "Struct_1401f4280_freeS
 namespace {
 // Struct_1401f4280_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f4280_slot {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int keyLow;                 // 00  src: GUESS (medium)
+    unsigned int keyHigh;                 // 04  src: GUESS (medium)
+    unsigned int valueLow;                 // 08  src: GUESS (medium)
+    unsigned int valueHigh;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4280_slot) == 0x10, "Struct_1401f4280_slot layout");
 }
@@ -58,7 +58,7 @@ extern "C" void sub_1401f4280(clib::BSTScatterTableBody* self) {
     self->free = newBucketCount;
     self->good = newBucketCount;
     if (entries != 0 && newBucketCount != 0) {
-        unsigned long long* cursor = &entries->unk10;  // src: GUESS (low)
+        unsigned long long* cursor = &entries->next;  // src: GUESS (low)
         do {
             *cursor = 0;
             cursor += 3;
@@ -77,13 +77,13 @@ extern "C" void sub_1401f4280(clib::BSTScatterTableBody* self) {
                 if (entries != 0) {
                     unsigned mask = self->capacity - 1;  // src: GUESS (low)
                     unsigned long long bucketIdx = mask & hash;  // src: GUESS (low)
-                    Struct_1401f4280_slot* slot = (Struct_1401f4280_slot*)((Struct_1401f4280_entries_el*)entries)[bucketIdx].unk00;  // src: GUESS (low)
-                    if (*(unsigned long long*)((char*)&entries->unk10 + bucketIdx * 0x18) == 0) {
+                    Struct_1401f4280_slot* slot = (Struct_1401f4280_slot*)((Struct_1401f4280_entries_el*)entries)[bucketIdx].key;  // src: GUESS (low)
+                    if (*(unsigned long long*)((char*)&entries->next + bucketIdx * 0x18) == 0) {
                         unsigned a = ((unsigned*)srcEntry)[1], b = ((unsigned*)srcEntry)[2], c = ((unsigned*)srcEntry)[3];  // src: GUESS (low)
-                        slot->unk00 = *(unsigned*)srcEntry;
-                        slot->unk04 = a;
-                        slot->unk08 = b;
-                        slot->unk0C = c;
+                        slot->keyLow = *(unsigned*)srcEntry;
+                        slot->keyHigh = a;
+                        slot->valueLow = b;
+                        slot->valueHigh = c;
                         ((unsigned long long*)slot)[2] = (unsigned long long)self->sentinel;
                         *(int*)&self->free -= 1;
                     } else {
@@ -94,15 +94,15 @@ extern "C" void sub_1401f4280(clib::BSTScatterTableBody* self) {
                             do {
                                 idx = (idx - 1) & mask;
                                 self->good = idx;
-                                freeSlot = (Struct_1401f4280_freeSlot*)((Struct_1401f4280_entries_el*)entries)[(unsigned long long)idx].unk00;
-                                if (*(unsigned long long*)((char*)&entries->unk10 + (unsigned long long)idx * 0x18) != 0) freeSlot = (Struct_1401f4280_freeSlot*)prev;
+                                freeSlot = (Struct_1401f4280_freeSlot*)((Struct_1401f4280_entries_el*)entries)[(unsigned long long)idx].key;
+                                if (*(unsigned long long*)((char*)&entries->next + (unsigned long long)idx * 0x18) != 0) freeSlot = (Struct_1401f4280_freeSlot*)prev;
                                 prev = (unsigned long long*)freeSlot;
                             } while (freeSlot == 0);
                             *(int*)&self->free -= 1;
                         }
                         unsigned homeHash;  // src: GUESS (low)
                         BSCRC32_CRC_8Bytes(&homeHash, *(unsigned long long*)slot);
-                        unsigned long long* home = (unsigned long long*)((Struct_1401f4280_entries_el*)entries)[(unsigned long long)((self->capacity - 1U) & homeHash)].unk00;  // src: GUESS (low)
+                        unsigned long long* home = (unsigned long long*)((Struct_1401f4280_entries_el*)entries)[(unsigned long long)((self->capacity - 1U) & homeHash)].key;  // src: GUESS (low)
                         if ((unsigned long long*)slot == home) {
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;
@@ -111,10 +111,10 @@ extern "C" void sub_1401f4280(clib::BSTScatterTableBody* self) {
                                 ((unsigned long long*)slot)[2] = 0;
                             } else {
                                 unsigned a = ((unsigned*)srcEntry)[1], b = ((unsigned*)srcEntry)[2], c = ((unsigned*)srcEntry)[3];  // src: GUESS (low)
-                                freeSlot->unk00 = *(unsigned*)srcEntry;
-                                freeSlot->unk04 = a;
-                                freeSlot->unk08 = b;
-                                freeSlot->unk0C = c;
+                                freeSlot->keyLow = *(unsigned*)srcEntry;
+                                freeSlot->keyHigh = a;
+                                freeSlot->valueLow = b;
+                                freeSlot->valueHigh = c;
                                 ((unsigned long long*)freeSlot)[2] = ((unsigned long long*)slot)[2];
                                 ((unsigned long long*)slot)[2] = (unsigned long long)freeSlot;
                             }
@@ -131,10 +131,10 @@ extern "C" void sub_1401f4280(clib::BSTScatterTableBody* self) {
                             }
                             home[2] = (unsigned long long)freeSlot;
                             unsigned a = ((unsigned*)srcEntry)[1], b = ((unsigned*)srcEntry)[2], c = ((unsigned*)srcEntry)[3];  // src: GUESS (low)
-                            slot->unk00 = *(unsigned*)srcEntry;
-                            slot->unk04 = a;
-                            slot->unk08 = b;
-                            slot->unk0C = c;
+                            slot->keyLow = *(unsigned*)srcEntry;
+                            slot->keyHigh = a;
+                            slot->valueLow = b;
+                            slot->valueHigh = c;
                             ((unsigned long long*)slot)[2] = (unsigned long long)self->sentinel;
                         }
                     }

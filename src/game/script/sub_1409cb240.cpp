@@ -9,7 +9,7 @@ namespace {
 // Struct_1409cb240_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cb240_payload {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb240_payload) == 0x10, "Struct_1409cb240_payload layout");
 }
@@ -25,7 +25,7 @@ struct Struct_1409cb240_entry {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb240_entry) == 0x18, "Struct_1409cb240_entry layout");
 }
@@ -52,9 +52,9 @@ extern "C" unsigned sub_1409cb240(clib::BSTArray<void>* array /* src: GUESS (med
     entry->unk00 = record->unk00;
     entry->unk04 = record->unk04;
     entry->unk08 = record->unk08;
-    entry->unk10 = record->unk10;
-    Opaque_1409cb240_payload* payload = (Opaque_1409cb240_payload*)record->unk10;  // src: GUESS (low)
+    entry->payload = record->payload;
+    Opaque_1409cb240_payload* payload = (Opaque_1409cb240_payload*)record->payload;  // src: GUESS (low)
     if (payload)
-        _InterlockedIncrement((volatile long*)((Struct_1409cb240_payload*)payload)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1409cb240_payload*)payload)->refCount);
     return index;  // src: GUESS (low)
 }

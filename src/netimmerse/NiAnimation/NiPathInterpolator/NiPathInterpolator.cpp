@@ -25,13 +25,13 @@
 namespace {
 // Struct_140f650e0_outBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f650e0_outBuf {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];  // +0C
-    unsigned int unk10;  // 10
+    unsigned int translateX;                 // 00  src: GUESS (low)
+    unsigned int translateY;                 // 04  src: GUESS (low)
+    unsigned int translateZ;                 // 08  src: GUESS (low)
+    unsigned char rotation[0x4];  // +0C  src: GUESS (medium)
+    unsigned int rotateX;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int scale;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f650e0_outBuf) == 0x20, "Struct_140f650e0_outBuf layout");
 }
@@ -368,16 +368,16 @@ bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* un
         if (x == (*(float*)&NiInterpolator_INVALID_POINT3) &&
             (*(float*)&g_NiBlendPoint3Interpolator_Update3_float) == this->position.y &&
             (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2) == this->position.z) {
-            ((Struct_140f650e0_outBuf*)outBuf)->unk00 = 0xFF7FFFFFu;
-            ((Struct_140f650e0_outBuf*)outBuf)->unk10 = 0xFF7FFFFFu;
-            ((Struct_140f650e0_outBuf*)outBuf)->unk1C = 0xFF7FFFFFu;
+            ((Struct_140f650e0_outBuf*)outBuf)->translateX = 0xFF7FFFFFu;
+            ((Struct_140f650e0_outBuf*)outBuf)->rotateX = 0xFF7FFFFFu;
+            ((Struct_140f650e0_outBuf*)outBuf)->scale = 0xFF7FFFFFu;
             return false;
         }
-        *(float*)&((Struct_140f650e0_outBuf*)outBuf)->unk00 = x;
-        ((Struct_140f650e0_outBuf*)outBuf)->unk04 = *(uint32_t*)&this->position.y;
-        ((Struct_140f650e0_outBuf*)outBuf)->unk08 = *(uint32_t*)&this->position.z;
+        *(float*)&((Struct_140f650e0_outBuf*)outBuf)->translateX = x;
+        ((Struct_140f650e0_outBuf*)outBuf)->translateY = *(uint32_t*)&this->position.y;
+        ((Struct_140f650e0_outBuf*)outBuf)->translateZ = *(uint32_t*)&this->position.z;
         if (((*(uint8_t*)&this->flags >> 5) & 1) != 0) {
-            _mm_storeu_ps((float*)&((Struct_140f650e0_outBuf*)outBuf)->unk0C[0], _mm_loadu_ps((const float*)&this->rotation[0]));
+            _mm_storeu_ps((float*)&((Struct_140f650e0_outBuf*)outBuf)->rotation[0], _mm_loadu_ps((const float*)&this->rotation[0]));
         }
         return true;
     }
@@ -500,12 +500,12 @@ bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* un
     this->position.z = pt.z;
     this->position.y = pt.y;
 
-    ((Struct_140f650e0_outBuf*)outBuf)->unk00 = *(uint32_t*)&this->position.x;
-    ((Struct_140f650e0_outBuf*)outBuf)->unk04 = *(uint32_t*)&this->position.y;
-    ((Struct_140f650e0_outBuf*)outBuf)->unk08 = *(uint32_t*)&this->position.z;
+    ((Struct_140f650e0_outBuf*)outBuf)->translateX = *(uint32_t*)&this->position.x;
+    ((Struct_140f650e0_outBuf*)outBuf)->translateY = *(uint32_t*)&this->position.y;
+    ((Struct_140f650e0_outBuf*)outBuf)->translateZ = *(uint32_t*)&this->position.z;
 
     if (((*(uint8_t*)&this->flags >> 5) & 1) != 0) {
-        _mm_storeu_ps((float*)&((Struct_140f650e0_outBuf*)outBuf)->unk0C[0], _mm_loadu_ps((const float*)&this->rotation[0]));
+        _mm_storeu_ps((float*)&((Struct_140f650e0_outBuf*)outBuf)->rotation[0], _mm_loadu_ps((const float*)&this->rotation[0]));
     }
     *(float*)&this->lastComputedTime = time;
     return true;

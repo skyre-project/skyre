@@ -8,7 +8,7 @@
 namespace {
 // Struct_141175520_unk130_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141175520_unk130_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char queueSlot[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_141175520_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141175520_p_2 {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char deferredQueues[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141175520_p_2) == 0x138, "Struct_141175520_p_2 layout");
 }
@@ -26,10 +26,10 @@ namespace {
 struct Struct_141175520_p {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
-    unsigned int unk1F0;                // 1F0
+    unsigned char requestQueues[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int queueIndex;                // 1F0  src: GUESS (medium)
     unsigned char _pad_1F4[0x44];
-    unsigned char unk238[0x8];  // 238  src: SHAPE (embedded object: address only)
+    unsigned char releaseRing[0x8];  // 238  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141175520_p) == 0x240, "Struct_141175520_p layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_141175520_p) == 0x240, "Struct_141175520_p layout");
 namespace {
 // Struct_141175520_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141175520_slot {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char head[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141175520_slot) == 0x18, "Struct_141175520_slot layout");
 }
@@ -49,9 +49,9 @@ namespace {
 // Struct_141175520_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141175520_v8 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned int stateFlags;                 // 0C  src: GUESS (low)
+    void* entry;                        // 10  src: GUESS (medium)
+    unsigned long long next;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141175520_v8) == 0x20, "Struct_141175520_v8 layout");
 }
@@ -68,18 +68,18 @@ extern "C" void** sub_141175520(void** self, char flags) {
     Struct_141175520_p* p = (Struct_141175520_p*)self;
     p->unk00 = BSResource_EntryDB_ScaleformFile_DBTraits_vftable;
     long long remaining = 8;
-    _m_prefetchw(&p->unk1F0);
+    _m_prefetchw(&p->queueIndex);
     do {
         unsigned unk1F0;
         long oldIndex;
         do {
-            unk1F0 = p->unk1F0;
+            unk1F0 = p->queueIndex;
             oldIndex = unk1F0;
-        } while (oldIndex != _InterlockedCompareExchange((long*)&p->unk1F0, (unk1F0 + 1) & 7, oldIndex));
+        } while (oldIndex != _InterlockedCompareExchange((long*)&p->queueIndex, (unk1F0 + 1) & 7, oldIndex));
         unsigned long long slotOffset = (unsigned long long)unk1F0 * 3;
         Struct_141175520_v8* poppedTask = 0;
-        Struct_141175520_slot* slot = (Struct_141175520_slot*)&((Struct_141175520_unk130_el*)(((Struct_141175520_p_2*)p)->unk130))[slotOffset];
-        unsigned long long* unk08 = (unsigned long long*)&slot->unk08;
+        Struct_141175520_slot* slot = (Struct_141175520_slot*)&((Struct_141175520_unk130_el*)(((Struct_141175520_p_2*)p)->deferredQueues))[slotOffset];
+        unsigned long long* unk08 = (unsigned long long*)&slot->head;
         for (;;) {
             while (_InterlockedCompareExchange((long*)slot, 1, 0))
                 Sleep(0);
@@ -88,26 +88,26 @@ extern "C" void** sub_141175520(void** self, char flags) {
             char hasTask;
             if (firstTask) {
                 poppedTask = firstTask;
-                *unk08 = firstTask->unk18;
-                firstTask->unk18 = 0;
+                *unk08 = firstTask->next;
+                firstTask->next = 0;
                 hasTask = 1;
                 if (!*unk08)
-                    slot->unk10 = unk08;
+                    slot->tail = unk08;
             } else {
                 hasTask = 0;
             }
-            slot->unk00 = 0;
+            slot->lock = 0;
             _mm_mfence();
             if (!hasTask)
                 break;
-            void* unk10 = poppedTask->unk10;
-            poppedTask->unk10 = 0;
-            BSResource_RingEnqueue(&p->unk238, unk10);
-            unsigned unk0C = poppedTask->unk0C;
+            void* unk10 = poppedTask->entry;
+            poppedTask->entry = 0;
+            BSResource_RingEnqueue(&p->releaseRing, unk10);
+            unsigned unk0C = poppedTask->stateFlags;
             unsigned oldRefCount;
             do {
                 oldRefCount = unk0C;
-                unk0C = _InterlockedCompareExchange((long*)&poppedTask->unk0C,
+                unk0C = _InterlockedCompareExchange((long*)&poppedTask->stateFlags,
                                                     (unk0C & 0x7FFFFFF) | 0x50000000, unk0C);
             } while (unk0C != oldRefCount);
         }
@@ -115,7 +115,7 @@ extern "C" void** sub_141175520(void** self, char flags) {
     } while (remaining);
     BSResource_FlushDeferredQueue((long long)self, 1);
     BSResource_EntryDB_ScaleformFil_pInstance = 0;
-    BSResource_DrainRequestQueues(&p->unkD0);
+    BSResource_DrainRequestQueues(&p->requestQueues);
     BSResource_IEntryDB_dtor_cd4c0(self);
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x850);

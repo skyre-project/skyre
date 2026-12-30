@@ -24,7 +24,7 @@ struct Buf {
 namespace {
 // Struct_1414c91e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c91e0_owner {
-    void* unk00;                        // 00
+    void* typeMap;                        // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414c91e0_owner) == 0x10, "Struct_1414c91e0_owner layout");
@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_1414c91e0_owner) == 0x10, "Struct_1414c91e0_owner la
 namespace {
 // Struct_1414c91e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c91e0_entry {
-    long unk00;  // 00
+    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_1414c91e0_entry) == 0x10, "Struct_1414c91e0_entry layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1414c91e0_held_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c91e0_held_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_1414c91e0_held_ref) == 0x10, "Struct_1414c91e0_held_ref layout");
 }
@@ -50,20 +50,20 @@ namespace {
 // Struct_1414c91e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c91e0_table {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c91e0_table) == 0x24, "Struct_1414c91e0_table layout");
 }
 namespace {
 // Struct_1414c91e0_table_release: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c91e0_table_release {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char typeName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c91e0_table_release) == 0x18, "Struct_1414c91e0_table_release layout");
 }
@@ -171,16 +171,16 @@ long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: 
     volatile Struct_1414c91e0_entry* entry = (Struct_1414c91e0_entry*)*(volatile long**)(*holder + 0x10);  // src: GUESS (medium) (entry pinned from holder)
 
     if (entry) {
-        _InterlockedIncrement(&entry->unk00);
+        _InterlockedIncrement(&entry->_refCount);
         held_ref = (Struct_1414c91e0_held_ref*)entry;
         found = 0;
-        unsigned char ok = BSTHashMap_GetAt(owner->unk00, (char*)&entry->unk08, &found);  // src: GUESS (low)
+        unsigned char ok = BSTHashMap_GetAt(owner->typeMap, (char*)&entry->name, &found);  // src: GUESS (low)
         if (!ok || found == nullptr) {
             if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
             Opaque_1414c91e0_node* node = (Opaque_1414c91e0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28u, 0, 0);  // src: GUESS (medium) (new 0x28-byte node)
             if (node)
-                inserted = (long long)sub_1414c6710(node, (long long*)&held_ref->unk08);
+                inserted = (long long)sub_1414c6710(node, (long long*)&held_ref->name);
             if (inserted)
                 _InterlockedIncrement((volatile long*)inserted);
             volatile long* prev = found;  // src: GUESS (medium) (previous found entry, released below)
@@ -191,17 +191,17 @@ long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: 
                 release_obj(prev);
             }
             release_obj((volatile long*)inserted);
-            BSTScatterTable_InsertOrUpdate_c5a40((char*)owner->unk00 + 8, (char*)&held_ref->unk08, &found, 0);  // src: GUESS (low)
+            BSTScatterTable_InsertOrUpdate_c5a40((char*)owner->typeMap + 8, (char*)&held_ref->name, &found, 0);  // src: GUESS (low)
             BSScript_LookupOrInsertRefCounted(owner, (s64*)(&found), (s64*)(&held_ref));  // src: GUESS (low)
         }
         volatile Struct_1414c91e0_table* table = (Struct_1414c91e0_table*)found;  // src: GUESS (medium) (table entry after lookup or insert)
         // the heap BSTArray is at table+0x10 (data +0, capacity +8, size +0x10): retail lea rbx, [rax+0x10] is the
         // functor array and the data pointer, the size is [rbx+0x10] (v11 was v8+0x20, the size field itself)
-        char* items_base = (char*)&table->unk10;  // src: GUESS (medium) (BSTArray header inside table)
+        char* items_base = (char*)&table->entries;  // src: GUESS (medium) (BSTArray header inside table)
         key_args[0] = (long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         key_args[1] = (long long)items_base;
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&table->unk20, key_args,
-                                                     table->unk18, 8u);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&table->count, key_args,
+                                                     table->capacity, 8u);
         ret = idx;
         if (idx != 0xFFFFFFFFu) {
             *(long long*)(*(long long*)items_base + 8LL * idx) = *value;
@@ -211,11 +211,11 @@ long long BSScript::LookupOrInsertRefCounted(void* owner__p, s64* value /* src: 
         }
         volatile Struct_1414c91e0_table_release* table_release = (Struct_1414c91e0_table_release*)found;  // src: GUESS (medium) (reference dropped at end of hit path)
         if (table_release) {
-            unsigned r = _InterlockedExchangeAdd(&table_release->unk00, -1);  // src: GUESS (medium) (previous refcount)
+            unsigned r = _InterlockedExchangeAdd(&table_release->refCount, -1);  // src: GUESS (medium) (previous refcount)
             ret = r;
             if (r == 1) {
-                BSTArray_dtor_c6d50((char*)&table_release->unk10);
-                BSFixedString_Release((clib::BSFixedString*)(&table_release->unk08));
+                BSTArray_dtor_c6d50((char*)&table_release->entries);
+                BSFixedString_Release((clib::BSFixedString*)(&table_release->typeName));
                 ((void (*)(void*))operator_delete_sized)((void*)table_release);
             }
         }

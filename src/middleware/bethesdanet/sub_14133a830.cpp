@@ -35,7 +35,7 @@ namespace {
 struct Struct_14133a830_v3 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* destroyFn;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
@@ -60,7 +60,7 @@ extern "C" void* sub_14133a830(Struct_14133a830_a1* self /* src: GUESS (medium) 
     Struct_14133a830_rdx* rdx = (Struct_14133a830_rdx*)rcx->unk08;
     unsigned char b = rdx->unk0B;
     BSPlatform_OnUserContentListed_Filtered(b, 0, v3->unk00, v3->unk08, v3->unk18, &v3->unk20, str_GetSubscribedContentListAsync);
-    void* result = v3->unk10;
+    void* result = v3->destroyFn;
     if (result)
         result = ((void* (*)(void*))result)(v3->unk08);
     v3->unk08 = nullptr;

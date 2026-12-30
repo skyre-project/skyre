@@ -8,7 +8,7 @@ namespace {
 // Struct_140e1af10_t_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e1af10_t_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1af10_t_2) == 0x18, "Struct_140e1af10_t_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e1af10_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e1af10_t {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1af10_t) == 0x10, "Struct_140e1af10_t layout");
 }
@@ -25,11 +25,11 @@ static_assert(sizeof(Struct_140e1af10_t) == 0x10, "Struct_140e1af10_t layout");
 namespace {
 // Struct_140e1af10_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1af10_e {
-    long long unk00;                    // 00
-    unsigned long long unk08;           // 08
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
-    float unk14;                        // 14
+    long long nextInChain;                    // 00  src: GUESS (medium)
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    unsigned short leftChar;               // 10  src: GUESS (medium)
+    unsigned short rightChar;               // 12  src: GUESS (medium)
+    float adjustment;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1af10_e) == 0x18, "Struct_140e1af10_e layout");
 }
@@ -40,19 +40,19 @@ extern "C" float sub_140e1af10(GFxFontData* self, unsigned leftChar /* src: GUES
     const unsigned long long K = 0x1003f;
     unsigned long long h = ((unsigned long long)(k2 >> 8) * K + (k2 & 0xff)) * K + (k1 >> 8);
     h = h * K + 0xb8908ffcb768f005ULL + (k1 & 0xff);
-    unsigned long long b = h & t->unk08;
-    Struct_140e1af10_e* e = &((Struct_140e1af10_e*)(((Struct_140e1af10_t_2*)t)->unk10))[b];
-    if (e->unk00 == -2) return 0.0f;
-    if (e->unk08 != b) return 0.0f;
+    unsigned long long b = h & t->sizeMask;
+    Struct_140e1af10_e* e = &((Struct_140e1af10_e*)(((Struct_140e1af10_t_2*)t)->entries))[b];
+    if (e->nextInChain == -2) return 0.0f;
+    if (e->hashValue != b) return 0.0f;
     long long i = b;
     for (;;) {
-        e = &((Struct_140e1af10_e*)(((Struct_140e1af10_t_2*)t)->unk10))[i];
-        if (e->unk08 == b && e->unk10 == k1 &&
-            e->unk12 == k2)
+        e = &((Struct_140e1af10_e*)(((Struct_140e1af10_t_2*)t)->entries))[i];
+        if (e->hashValue == b && e->leftChar == k1 &&
+            e->rightChar == k2)
             break;
-        i = e->unk00;
+        i = e->nextInChain;
         if (i == -1) return 0.0f;
     }
     if (i < 0) return 0.0f;
-    return e->unk14;
+    return e->adjustment;
 }

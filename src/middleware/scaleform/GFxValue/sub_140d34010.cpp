@@ -8,7 +8,7 @@ namespace {
 // Struct_140d34010_curSelf: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d34010_curSelf {
     unsigned char _pad_0[0x138];
-    float unk138;  // 138
+    float perspectiveFov;  // 138  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d34010_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d34010_v3 {
     unsigned char _pad_0[0x88];
-    float unk88;  // 88
+    float perspectiveFov;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_140d34010_v3) == 0x90, "Struct_140d34010_v3 layout");
@@ -36,9 +36,9 @@ namespace {
 struct Struct_140d34010_v2 {
     Struct_140d34010_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    Struct_140d34010_v3* unk30;  // 30
+    Struct_140d34010_v3* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x50];
-    float unk88;  // 88
+    float perspectiveFov;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_140d34010_v2) == 0x90, "Struct_140d34010_v2 layout");
@@ -47,16 +47,16 @@ extern "C" float sub_140d34010(GFxCharacter* self, bool checkAncestors) {
     Struct_140d34010_v2* curSelf = (Struct_140d34010_v2*)self;
     if (self->PerspFOV == 0.0f) {
         while (checkAncestors) {
-            Struct_140d34010_v3* unk30 = curSelf->unk30;
+            Struct_140d34010_v3* unk30 = curSelf->parent;
             if (!unk30) {
                 if (!(*(void* (**)(void*))(curSelf->unk00)->unkA8)(curSelf))
-                    return curSelf->unk88;
-                return ((Struct_140d34010_curSelf*)((*(void* (**)(void*))(curSelf->unk00)->unkA8)(curSelf)))->unk138;
+                    return curSelf->perspectiveFov;
+                return ((Struct_140d34010_curSelf*)((*(void* (**)(void*))(curSelf->unk00)->unkA8)(curSelf)))->perspectiveFov;
             }
             curSelf = (Struct_140d34010_v2*)unk30;
-            if (unk30->unk88 != 0.0f)
-                return curSelf->unk88;
+            if (unk30->perspectiveFov != 0.0f)
+                return curSelf->perspectiveFov;
         }
     }
-    return curSelf->unk88;
+    return curSelf->perspectiveFov;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_141521ad0_child_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141521ad0_child_b {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_141521ad0_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141521ad0_ret {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_141521ad0_x128: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141521ad0_x128 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long flags;  // 38  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_141521ad0_child: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141521ad0_child {
     unsigned char _pad_0[0xF4];
-    signed char unkF4;  // F4
+    signed char flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141521ad0_child) == 0xF5, "Struct_141521ad0_child layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_141521ad0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141521ad0_obj {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141521ad0_obj) == 0x130, "Struct_141521ad0_obj layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_141521ad0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141521ad0_state {
     unsigned char _pad_0[0x1C];
-    int unk1C;  // 1C
+    int flags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141521ad0_state) == 0x20, "Struct_141521ad0_state layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_141521ad0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141521ad0_ctx {
     void* procContext;                        // 00  src: GUESS (low)
-    char unk08;                         // 08
+    char isFiltered;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141521ad0_ctx) == 0x10, "Struct_141521ad0_ctx layout");
@@ -94,10 +94,10 @@ namespace {
 // Struct_141521ad0_procCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141521ad0_procCtx {
     unsigned char _pad_0[0x150];
-    int unk150;  // 150
+    int renderMode;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0xC];
     int flagsVal;                         // 160  src: GUESS (low)
-    int unk164;                         // 164
+    int stateFlags;                         // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141521ad0_procCtx) == 0x168, "Struct_141521ad0_procCtx layout");
 }
@@ -120,7 +120,7 @@ struct Struct_141521ad0_ref {
     Struct_141521ad0_link* link;        // 130  src: GUESS (low)
     void* unk138;                         // 138
     unsigned char _pad_140[0x10];
-    char unk150;  // 150
+    char geometryType;  // 150  src: GUESS (medium)
     unsigned char _pad_151[0x7];
 };
 static_assert(sizeof(Struct_141521ad0_ref) == 0x158, "Struct_141521ad0_ref layout");
@@ -137,16 +137,16 @@ extern "C" int sub_141521ad0(Struct_141521ad0_ctx* ctx /* src: GUESS (low) */, N
         return 2;
     for (unsigned i = 0; i < parent->children.freeIdx; ++i) {  // src: GUESS (high) (loop index over children)
         Struct_141521ad0_child* child = (Struct_141521ad0_child*)*ARRAY_ELEMENT(char*, parent->children.data, i);  // src: GUESS (medium)
-        if ((char*)child && vc38((char*)child) && (child->unkF4 & 1) == 0) {
+        if ((char*)child && vc38((char*)child) && (child->flags & 1) == 0) {
             bool hasTarget = false;  // src: GUESS (low)
-            if (((Struct_141521ad0_ret*)(vc38((char*)child)))->unk128) {
+            if (((Struct_141521ad0_ret*)(vc38((char*)child)))->shaderProperty) {
                 Struct_141521ad0_obj* obj = (Struct_141521ad0_obj*)vc38((char*)child);  // src: GUESS (low)
-                if (((unsigned char (*)(char*))(*(const BSShaderProperty_vtbl**)((char*)obj->unk128))->Unk_3C)((char*)obj->unk128)) {
-                    if ((((Struct_141521ad0_x128*)(((Struct_141521ad0_child_b*)(vc38((char*)child)))->unk128))->unk38 & 0x100000000ULL) == 0)
+                if (((unsigned char (*)(char*))(*(const BSShaderProperty_vtbl**)((char*)obj->shaderProperty))->Unk_3C)((char*)obj->shaderProperty)) {
+                    if ((((Struct_141521ad0_x128*)(((Struct_141521ad0_child_b*)(vc38((char*)child)))->shaderProperty))->flags & 0x100000000ULL) == 0)
                         hasTarget = true;
                 }
             }
-            if (!ctx->unk08 || hasTarget) {
+            if (!ctx->isFiltered || hasTarget) {
                 Struct_141521ad0_ref* ref = (Struct_141521ad0_ref*)vc38((char*)child);  // src: GUESS (low)
                 Struct_141521ad0_procCtx* procCtx = (Struct_141521ad0_procCtx*)ctx->procContext;  // src: GUESS (low)
                 Struct_141521ad0_link* link = ref->link;  // src: GUESS (low)
@@ -158,16 +158,16 @@ extern "C" int sub_141521ad0(Struct_141521ad0_ctx* ctx /* src: GUESS (low) */, N
                         // dispatch only for objects with a bound/attached state or type 0xB
                         if (ref->unk138 || ref->link ||
                             ((char* (*)(void*))(*(const NiObject_vtbl**)((char*)ref))->AsParticlesGeom)((char*)ref) ||  // class: GUESS (confidence: medium) (read, not recorded)
-                            (unsigned char)ref->unk150 == 0xB) {
-                            ((void (*)(char*, char*, char*, int))g_BSShaderManager_Initialize_data_2[procCtx->unk150])((char*)procCtx, (char*)ref, (char*)geom, 0);
+                            (unsigned char)ref->geometryType == 0xB) {
+                            ((void (*)(char*, char*, char*, int))g_BSShaderManager_Initialize_data_2[procCtx->renderMode])((char*)procCtx, (char*)ref, (char*)geom, 0);
                             int flagsVal = procCtx->flagsVal;  // src: GUESS (low)
                             if (flagsVal) {
                                 Struct_141521ad0_state* state = ref->geom->unk70;  // src: GUESS (low)
                                 if (state) {
                                     if (flagsVal == 0xFFFF)
-                                        state->unk1C = 0;
+                                        state->flags = 0;
                                     else
-                                        state->unk1C |= procCtx->unk164;
+                                        state->flags |= procCtx->stateFlags;
                                 }
                             }
                         }

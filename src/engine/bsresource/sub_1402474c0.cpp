@@ -9,7 +9,7 @@ namespace {
 // Struct_1402474c0_ring_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402474c0_ring_2 {
     unsigned char _pad_0[0x68];
-    long long unk68;  // 68
+    long long head;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402474c0_ring_2) == 0x70, "Struct_1402474c0_ring_2 layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1402474c0_ring_2) == 0x70, "Struct_1402474c0_ring_2 
 namespace {
 // Struct_1402474c0_mgr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402474c0_mgr_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char queueSlot[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1402474c0_mgr_el) == 0x18, "Struct_1402474c0_mgr_el layout");
@@ -27,8 +27,8 @@ namespace {
 // Struct_1402474c0_ring: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402474c0_ring {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    void* unk70;                        // 70
+    unsigned char lock[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* tail;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402474c0_ring) == 0x78, "Struct_1402474c0_ring layout");
 }
@@ -38,7 +38,7 @@ namespace {
 struct Struct_1402474c0_job {
     unsigned char _pad_0[0x10];
     long long expected;                    // 10  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402474c0_job) == 0x20, "Struct_1402474c0_job layout");
 }
@@ -143,43 +143,43 @@ extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) *
             idx = mgr->unk120;
         } while ((unsigned)_InterlockedCompareExchange((volatile long*)&mgr->unk120, (idx + 1) & 7, idx) !=
                  idx);
-        Struct_1402474c0_ring* ring = (Struct_1402474c0_ring*)((Struct_1402474c0_mgr_el*)mgr)[idx].unk00;
+        Struct_1402474c0_ring* ring = (Struct_1402474c0_ring*)((Struct_1402474c0_mgr_el*)mgr)[idx].queueSlot;
         s64 head = 0;
         long long* tail = 0;
         bool have = false;
-        SpinLock((volatile long*)&ring->unk60);
+        SpinLock((volatile long*)&ring->lock);
         _mm_mfence();
-        long long* node = &((Struct_1402474c0_ring_2*)ring)->unk68;
+        long long* node = &((Struct_1402474c0_ring_2*)ring)->head;
         if (*node) {
             head = *node;
-            tail = (long long*)ring->unk70;
+            tail = (long long*)ring->tail;
             *node = 0;
-            ring->unk70 = node;
+            ring->tail = node;
             have = true;
         }
-        *(volatile int*)ring->unk60 = 0;
+        *(volatile int*)ring->lock = 0;
         _mm_mfence();
         if (have) {
             s64 more = 0;
             long long* moreTail = 0;
             for (;; tail = moreTail) {
                 bool h = false;
-                SpinLock((volatile long*)&ring->unk60);
+                SpinLock((volatile long*)&ring->lock);
                 _mm_mfence();
                 if (*node) {
                     more = *node;
-                    moreTail = (long long*)ring->unk70;
+                    moreTail = (long long*)ring->tail;
                     *node = 0;
-                    ring->unk70 = node;
+                    ring->tail = node;
                     h = true;
                 }
-                *(volatile int*)ring->unk60 = 0;
+                *(volatile int*)ring->lock = 0;
                 _mm_mfence();
                 if (!h)
                     break;
                 *tail = more;
             }
-            BSResource_MergeSortList(&ring->unk60, &head, (long long)&jobSlot);
+            BSResource_MergeSortList(&ring->lock, &head, (long long)&jobSlot);
             Struct_1402474c0_pending* pending = (Struct_1402474c0_pending*)head;
             if (pending) {
                 do {
@@ -192,14 +192,14 @@ extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) *
         }
     }
 
-    Struct_1402474c0_ring* ring = (Struct_1402474c0_ring*)((Struct_1402474c0_mgr_el*)mgr)[(((unsigned)ringBias + mgr->unk120) & 7)].unk00;
+    Struct_1402474c0_ring* ring = (Struct_1402474c0_ring*)((Struct_1402474c0_mgr_el*)mgr)[(((unsigned)ringBias + mgr->unk120) & 7)].queueSlot;
     if (job) {
-        while (_InterlockedCompareExchange((volatile long*)&ring->unk60, 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&ring->lock, 1, 0))
             Sleep(0);
         _mm_mfence();
-        *(long long*)ring->unk70 = (long long)job;
-        ring->unk70 = &job->unk18;
-        *(volatile int*)ring->unk60 = 0;
+        *(long long*)ring->tail = (long long)job;
+        ring->tail = &job->next;
+        *(volatile int*)ring->lock = 0;
         _mm_mfence();
     }
     return result;

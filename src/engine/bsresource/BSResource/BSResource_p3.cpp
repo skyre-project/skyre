@@ -61,7 +61,7 @@ namespace {
 // Struct_1404306a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404306a0_self {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char jobQueue[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404306a0_self) == 0xD8, "Struct_1404306a0_self layout");
 }
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_1404306a0_unk00) == 0x890, "Struct_1404306a0_unk00 l
 namespace {
 // Struct_1404306a0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404306a0_tlsSlot {
-    Struct_1404306a0_unk00* unk00;  // 00
+    Struct_1404306a0_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404306a0_tlsSlot) == 0x8, "Struct_1404306a0_tlsSlot layout");
 }
@@ -95,8 +95,8 @@ namespace {
 // Struct_140514a30_queue_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140514a30_queue_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x40];         // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk168[0x8];          // 168  src: SHAPE (embedded object: address only)
+    unsigned char pendingQueue[0x40];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nodePool[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514a30_queue_2) == 0x170, "Struct_140514a30_queue_2 layout");
 }
@@ -104,8 +104,8 @@ namespace {
 // Struct_140514a30_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514a30_pool {
     unsigned char _pad_0[0x5000];
-    unsigned char unk5000[0x1000];      // 5000  src: SHAPE (embedded object: address only)
-    int unk6000;                        // 6000
+    unsigned char freeRing[0x1000];      // 5000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int freeCursor;                        // 6000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514a30_pool) == 0x6004, "Struct_140514a30_pool layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_140514a30_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514a30_slot {
     unsigned char _pad_0[0x5000];
-    long long unk5000;  // 5000
+    long long freeNode;  // 5000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514a30_slot) == 0x5008, "Struct_140514a30_slot layout");
 }
@@ -129,9 +129,9 @@ namespace {
 // Struct_140514a30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514a30_node {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    char* firstRef;                        // 10  src: GUESS (low)
+    char* secondRef;                        // 18  src: GUESS (low)
+    unsigned char name[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514a30_node) == 0x28, "Struct_140514a30_node layout");
 }
@@ -265,7 +265,7 @@ extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState*, void*, void*
 namespace {
 // Struct_140fcb160_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcb160_self_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char bucket[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140fcb160_self_el) == 0x18, "Struct_140fcb160_self_el layout");
@@ -284,10 +284,10 @@ namespace {
 // Struct_140fcb160_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fcb160_slot {
     unsigned char _pad_0[0x60];
-    int unk60;  // 60
+    int lock;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
-    unsigned char unk68[0x8];           // 68
-    void* unk70;                        // 70
+    unsigned char head[0x8];           // 68  src: GUESS (medium)
+    void* tail;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcb160_slot) == 0x78, "Struct_140fcb160_slot layout");
 }
@@ -317,7 +317,7 @@ unsigned long long BSResource::WaitForEntryState(void* self__p, Struct_140427d10
         if (((state + 0xd0000000u) & 0xefffffffu) == 0) return 0;
         if (state == 0x50000000) return 1;
         if (retryCount == 0) {
-            sub_14042d8f0(&self->unkD0, ppState->unk00);
+            sub_14042d8f0(&self->jobQueue, ppState->unk00);
             state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;
             continue;
         }
@@ -327,7 +327,7 @@ unsigned long long BSResource::WaitForEntryState(void* self__p, Struct_140427d10
             state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;
             continue;
         }
-        if (((char (*)())(tlsSlot->unk00->unk888))()) {
+        if (((char (*)())(tlsSlot->tlsBlock->unk888))()) {
             state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;
             continue;
         }
@@ -409,7 +409,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
                 state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, state);
                 if (state == oldState) {
                     if (!refCount)
-                        BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->unk128, entry, queue->unk158 + 1);
+                        BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->pendingQueue, entry, queue->unk158 + 1);
                     return (unsigned)state;
                 }
                 continue;
@@ -419,16 +419,16 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
             state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0xF0000000u, state);
             if (state == oldState) {
                 Struct_140514a30_node* node = (Struct_140514a30_node*)entry->unk10;
-                Struct_140514a30_pool* pool = (Struct_140514a30_pool*)((Struct_140514a30_queue_2*)queue)->unk168;
+                Struct_140514a30_pool* pool = (Struct_140514a30_pool*)((Struct_140514a30_queue_2*)queue)->nodePool;
                 unsigned spins = 0;
                 entry->unk10 = 0;
-                if (node && (char*)node >= (char*)pool && (char*)node < (char*)&pool->unk5000) {
-                    BSFixedString_Release(&node->unk20);
-                    ReleasePooledNodeRef((NiRefObject*)node->unk18);
-                    ReleasePooledNodeRef((NiRefObject*)node->unk10);
-                    unsigned idx = _InterlockedExchangeAdd((volatile long*)&pool->unk6000, 1);
+                if (node && (char*)node >= (char*)pool && (char*)node < (char*)&pool->freeRing) {
+                    BSFixedString_Release(&node->name);
+                    ReleasePooledNodeRef((NiRefObject*)node->secondRef);
+                    ReleasePooledNodeRef((NiRefObject*)node->firstRef);
+                    unsigned idx = _InterlockedExchangeAdd((volatile long*)&pool->freeCursor, 1);
                     Struct_140514a30_slot* slot = (Struct_140514a30_slot*)(&((unsigned long long*)pool)[idx]);
-                    while (_InterlockedCompareExchange64(&slot->unk5000, (long long)node, 0)) {
+                    while (_InterlockedCompareExchange64(&slot->freeNode, (long long)node, 0)) {
                         unsigned ms;  // src: GUESS (medium) Sleep interval for back-off
                         if (spins >= 0x2710) {
                             ms = 1;
@@ -461,7 +461,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
     BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->unk10;  // src: GUESS (medium) completion payload node
     entry->unk10 = 0;
     int done = BSResource_AcquireAndProcessHeldObject(queue, entry, payload->name, payload, stateBits);  // src: GUESS (low) completion result
-    BSResource_ClaimTableSlot(((Struct_140514a30_queue_2*)queue)->unk168, payload);
+    BSResource_ClaimTableSlot(((Struct_140514a30_queue_2*)queue)->nodePool, payload);
     if (done) {
         long cur = entry->unk0C;
         for (;;) {
@@ -478,7 +478,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
                 break;
             newBits = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, newBits);
             if (newBits == expected) {
-                BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->unk128, entry, queue->unk158 + 1);
+                BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->pendingQueue, entry, queue->unk158 + 1);
                 return result;
             }
         }
@@ -644,42 +644,42 @@ void BSResource::DrainSubmissionSlot(Struct_14020bed0* self) {
     } while ((unsigned)_InterlockedCompareExchange((volatile long*)&self->unk120, (idx + 1) & 7, idx) != idx);
     Opaque_140fcb160_batchHead* list = 0;  // src: GUESS (medium) detached pending list
     char tmp[8];
-    Struct_140fcb160_slot* slot = (Struct_140fcb160_slot*)((Struct_140fcb160_self_el*)self)[(unsigned long long)idx].unk00;  // src: GUESS (medium) selected submission slot
-    void** pendingHead = (void**)&slot->unk68;  // src: GUESS (medium) slot's pending list head (+0x68)
+    Struct_140fcb160_slot* slot = (Struct_140fcb160_slot*)((Struct_140fcb160_self_el*)self)[(unsigned long long)idx].bucket;  // src: GUESS (medium) selected submission slot
+    void** pendingHead = (void**)&slot->head;  // src: GUESS (medium) slot's pending list head (+0x68)
     char** tail = 0;  // src: GUESS (medium) tail of the detached list
     bool got = false;  // src: GUESS (medium) whether a batch was detached
-    Lock((volatile long*)&slot->unk60);
+    Lock((volatile long*)&slot->lock);
     Opaque_140fcb160_batchHead* head = (Opaque_140fcb160_batchHead*)*pendingHead;  // src: GUESS (medium) first pending node
     if (head != 0) {
-        tail = (char**)slot->unk70;
+        tail = (char**)slot->tail;
         got = true;
-        slot->unk70 = pendingHead;
+        slot->tail = pendingHead;
         list = head;
         *pendingHead = 0;
     }
-    *(volatile long*)&slot->unk60 = 0;
+    *(volatile long*)&slot->lock = 0;
     _mm_mfence();
     if (got) {
         char** batchTail = 0;  // src: GUESS (medium) tail of the re-detached batch
         char* batchHead = 0;  // src: GUESS (medium) head of the re-detached batch
         for (;;) {
             got = false;
-            Lock((volatile long*)&slot->unk60);
+            Lock((volatile long*)&slot->lock);
             char* fresh = (char*)*pendingHead;  // src: GUESS (medium) newly submitted nodes, if any
             if (fresh != 0) {
-                batchTail = (char**)slot->unk70;
+                batchTail = (char**)slot->tail;
                 batchHead = fresh;
-                slot->unk70 = pendingHead;
+                slot->tail = pendingHead;
                 got = true;
                 *pendingHead = 0;
             }
-            *(volatile long*)&slot->unk60 = 0;
+            *(volatile long*)&slot->lock = 0;
             _mm_mfence();
             if (!got) break;
             *tail = batchHead;
             tail = batchTail;
         }
-        MergeSortLinkedListByKey_ca080(&slot->unk60, &list, tmp);
+        MergeSortLinkedListByKey_ca080(&slot->lock, &list, tmp);
         Struct_140fcb160_node* node = (Struct_140fcb160_node*)list;  // src: GUESS (medium) current node being dispatched
         while (node != 0) {
             char* next = node->next;  // src: GUESS (medium) next node in the detached list

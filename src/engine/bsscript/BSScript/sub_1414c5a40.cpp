@@ -6,10 +6,10 @@
 namespace {
 // Struct_1414c5a40_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5a40_oldValue {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char typeName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5a40_oldValue) == 0x18, "Struct_1414c5a40_oldValue layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1414c5a40_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5a40_freeNode {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long typeList;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c5a40_freeNode) == 0x18, "Struct_1414c5a40_freeNode layout");
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1414c5a40_freeNode) == 0x18, "Struct_1414c5a40_freeN
 namespace {
 // Struct_1414c5a40_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5a40_head {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long typeList;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5a40_head) == 0x18, "Struct_1414c5a40_head layout");
 }
@@ -73,25 +73,25 @@ extern "C" char sub_1414c5a40(clib::BSTScatterTableBody* self /* src: GUESS (med
     mask = self->capacity - 1;
     bucketIndex = hash & (unsigned)mask;
     head = (Struct_1414c5a40_head*)(buckets + 0x18 * bucketIndex);
-    if (head->unk10) {
+    if (head->next) {
         node = (Struct_1414c5a40_head*)(buckets + 0x18 * bucketIndex);
         do {
-            if (node->unk00 == (unsigned long long)key->data) {
+            if (node->key == (unsigned long long)key->data) {
                 newValue = *valueRef;
-                oldValue = (Struct_1414c5a40_oldValue*)node->unk08;
-                if (*valueRef != &oldValue->unk00) {
+                oldValue = (Struct_1414c5a40_oldValue*)node->typeList;
+                if (*valueRef != &oldValue->refCount) {
                     if (newValue)
                         _InterlockedIncrement(newValue);
-                    node->unk08 = (unsigned long long)newValue;
-                    if (oldValue && !_InterlockedDecrement(&oldValue->unk00)) {
-                        BSTArray_dtor_c6d50((char*)&oldValue->unk10);
-                        BSFixedString_Release((clib::BSFixedString*)&oldValue->unk08);
+                    node->typeList = (unsigned long long)newValue;
+                    if (oldValue && !_InterlockedDecrement(&oldValue->refCount)) {
+                        BSTArray_dtor_c6d50((char*)&oldValue->entries);
+                        BSFixedString_Release((clib::BSFixedString*)&oldValue->typeName);
                         ((void (*)(void*, int))operator_delete_sized)((void*)oldValue, 0x28);
                     }
                 }
                 return 1;
             }
-            node = (Struct_1414c5a40_head*)node->unk10;
+            node = (Struct_1414c5a40_head*)node->next;
         } while ((unsigned long long*)node != (unsigned long long*)self->sentinel);
         freeCount = self->free;
         freeNode = nullptr;
@@ -107,28 +107,28 @@ extern "C" char sub_1414c5a40(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeNode = (Struct_1414c5a40_freeNode*)candidate;
         } while (!candidate);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(hashBuf, head->unk00);
+        BSCRC32_CRC_8Bytes(hashBuf, head->key);
         prev = (unsigned long long*)(buckets + 0x18ULL * (hashBuf[0] & (unsigned)(self->capacity - 1)));
         if ((unsigned long long*)head == prev) {
-            savedNext = head->unk10;
+            savedNext = head->next;
             BSFixedString_ctor_b1040(freeNode, key);
-            freeNode->unk08 = (unsigned long long)*valueRef;
+            freeNode->typeList = (unsigned long long)*valueRef;
             if (*valueRef)
                 _InterlockedIncrement(*valueRef);
             freeNode->next = savedNext;
-            head->unk10 = (unsigned long long)freeNode;
+            head->next = (unsigned long long)freeNode;
         } else {
             for (it = (unsigned long long*)prev[2]; it != (unsigned long long*)head; it = (unsigned long long*)it[2])
                 prev = it;
             *(__m128i*)freeNode = *(__m128i*)head;
-            freeNode->next = head->unk10;
+            freeNode->next = head->next;
             prev[2] = (unsigned long long)freeNode;
             savedHead = (unsigned long long)self->sentinel;
             BSFixedString_ctor_b1040(head, key);
-            head->unk08 = (unsigned long long)*valueRef;
+            head->typeList = (unsigned long long)*valueRef;
             if (*valueRef)
                 _InterlockedIncrement(*valueRef);
-            head->unk10 = savedHead;
+            head->next = savedHead;
         }
         return 1;
     LABEL_13:
@@ -137,10 +137,10 @@ extern "C" char sub_1414c5a40(clib::BSTScatterTableBody* self /* src: GUESS (med
     } else {
         savedHead = (unsigned long long)self->sentinel;
         BSFixedString_ctor_b1040(buckets + 0x18 * bucketIndex, key);
-        head->unk08 = (unsigned long long)*valueRef;
+        head->typeList = (unsigned long long)*valueRef;
         if (*valueRef)
             _InterlockedIncrement(*valueRef);
-        head->unk10 = savedHead;
+        head->next = savedHead;
         --*(int*)&self->free;
     }
     return 1;

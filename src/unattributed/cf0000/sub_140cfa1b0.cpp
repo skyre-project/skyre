@@ -5,17 +5,17 @@
 namespace {
 // Struct_140cfa1b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfa1b0_self {
-    void* unk00;  // 00
+    void* firstBuffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int firstCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* secondBuffer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int secondCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* thirdBuffer;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int thirdCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140cfa1b0_self) == 0x48, "Struct_140cfa1b0_self layout");
@@ -26,25 +26,25 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_140cfa1b0(Struct_140cfa1b0_self* self /* src: GUESS (medium) */) {
     try {
-        if (self->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk30);
-            self->unk40 = 0;
+        if (self->thirdBuffer) {
+            BSTArrayHeapAllocator_Deallocate(&self->thirdBuffer);
+            self->thirdCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk40);
-        BSTArrayHeapAllocator_dtor(&self->unk30);
+        BSTArrayBase_dtor_e0ca0(&self->thirdCount);
+        BSTArrayHeapAllocator_dtor(&self->thirdBuffer);
 
-        if (self->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk18);
-            self->unk28 = 0;
+        if (self->secondBuffer) {
+            BSTArrayHeapAllocator_Deallocate(&self->secondBuffer);
+            self->secondCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
-        BSTArrayHeapAllocator_dtor(&self->unk18);
+        BSTArrayBase_dtor_e0ca0(&self->secondCount);
+        BSTArrayHeapAllocator_dtor(&self->secondBuffer);
 
-        if (self->unk00) {
+        if (self->firstBuffer) {
             BSTArrayHeapAllocator_Deallocate(self);
-            self->unk10 = 0;
+            self->firstCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->firstCount);
         BSTArrayHeapAllocator_dtor(self);
     } catch (...) {
         throw;

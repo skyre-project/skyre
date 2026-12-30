@@ -12,8 +12,8 @@ namespace {
 // Struct_140b86be0_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b86be0_v13 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char massFactorsA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char massFactorsB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b86be0_v13) == 0x48, "Struct_140b86be0_v13 layout");
 }
@@ -22,9 +22,9 @@ namespace {
 // Struct_140b86be0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b86be0_Value {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b86be0_Value) == 0x20, "Struct_140b86be0_Value layout");
 }
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140b86be0_Value) == 0x20, "Struct_140b86be0_Value la
 namespace {
 // Struct_140b86be0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b86be0_rec {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_140b86be0_rec) == 0x18, "Struct_140b86be0_rec layout
 namespace {
 // Struct_140b86be0_rec2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b86be0_rec2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -55,9 +55,9 @@ namespace {
 // Struct_140b86be0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b86be0_v18 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b86be0_v18) == 0x20, "Struct_140b86be0_v18 layout");
 }
@@ -76,11 +76,11 @@ extern "C" void* sub_140b86be0(void* contactManager /* src: GUESS (medium) */, l
     if (result) {
         (*(void (**)(void*))(*(char**)constraintOwner + 0x30))(constraintOwner);
         Struct_140b86be0_Value* Value = (Struct_140b86be0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b86be0_rec* rec = (Struct_140b86be0_rec*)Value->unk08;
-        if ((unsigned long long)rec < (unsigned long long)Value->unk18) {
-            rec->unk00 = str_TtSetMassChang;
-            rec->unk08 = __rdtsc();
-            Value->unk08 = (long long)&rec->unk10;
+        Struct_140b86be0_rec* rec = (Struct_140b86be0_rec*)Value->timerCursor;
+        if ((unsigned long long)rec < (unsigned long long)Value->timerEnd) {
+            rec->label = str_TtSetMassChang;
+            rec->timeStamp = __rdtsc();
+            Value->timerCursor = (long long)&rec->unk10;
         }
         Struct_140b86be0_v13* modifierAtom = (Struct_140b86be0_v13*)hkpConstraintInstance_FindModifierAtom(instance, 0x1B);
         if (!modifierAtom) {
@@ -105,16 +105,16 @@ extern "C" void* sub_140b86be0(void* contactManager /* src: GUESS (medium) */, l
             massVec = *(__m128i*)massFactorsB;
             otherFactors = (char*)massFactorsA;
         }
-        *(__m128i*)modifierAtom->unk30 = massVec;
-        *(__m128i*)modifierAtom->unk40 = *(__m128i*)otherFactors;
+        *(__m128i*)modifierAtom->massFactorsA = massVec;
+        *(__m128i*)modifierAtom->massFactorsB = *(__m128i*)otherFactors;
         Struct_140b86be0_v18* monitorStream = (Struct_140b86be0_v18*)TlsGetValue(hkMonitorStream_m_instance);
         result = monitorStream;
-        Struct_140b86be0_rec2* rec2 = (Struct_140b86be0_rec2*)monitorStream->unk08;
-        if ((unsigned long long)rec2 < (unsigned long long)monitorStream->unk18) {
-            rec2->unk00 = str_Et;
+        Struct_140b86be0_rec2* rec2 = (Struct_140b86be0_rec2*)monitorStream->timerCursor;
+        if ((unsigned long long)rec2 < (unsigned long long)monitorStream->timerEnd) {
+            rec2->label = str_Et;
             unsigned long long t = __rdtsc();
-            rec2->unk08 = t;
-            monitorStream->unk08 = (long long)&rec2->unk10;
+            rec2->timeStamp = t;
+            monitorStream->timerCursor = (long long)&rec2->unk10;
             result = (void*)t;
         }
     }

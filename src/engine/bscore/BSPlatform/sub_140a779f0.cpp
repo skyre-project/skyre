@@ -11,8 +11,8 @@ namespace {
 // Struct_140a779f0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a779f0_rec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char author[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char contentID[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a779f0_rec) == 0x18, "Struct_140a779f0_rec layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140a779f0_srcRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a779f0_srcRec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char author[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char contentID[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a779f0_srcRec) == 0x18, "Struct_140a779f0_srcRec layout");
 }
@@ -31,12 +31,12 @@ namespace {
 // Struct_140a779f0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a779f0_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char author[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int entryCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a779f0_src) == 0x30, "Struct_140a779f0_src layout");
@@ -45,11 +45,11 @@ static_assert(sizeof(Struct_140a779f0_src) == 0x30, "Struct_140a779f0_src layout
 namespace {
 // Struct_140a779f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a779f0_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long title;                    // 00  src: GUESS (medium)
+    long long author;                    // 08  src: GUESS (medium)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
-    unsigned char unk18[0x1];  // 18 only its address is used: extent unknown
+    unsigned char entries[0x1];  // 18 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a779f0_self) == 0x20, "Struct_140a779f0_self layout");
 }
@@ -73,16 +73,16 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 // Layout as used here: +0 and +8 are BSFixedStrings, +0x10 is a byte,
 // +0x18 is a sub-array header, +0x28 is the record count.
 extern "C" char* sub_140a779f0(Struct_140a779f0_self* self /* src: GUESS (medium) */, Struct_140a779f0_src* src /* src: GUESS (medium) */) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    clib::BSTArray<void>* subArray = (clib::BSTArray<void>*)&self->unk18;  // src: GUESS (low)
+    self->title = 0;
+    self->author = 0;
+    clib::BSTArray<void>* subArray = (clib::BSTArray<void>*)&self->entries;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(subArray);
     BSTArrayBase_ctor(&subArray->size);
     BSFixedString_assign_b11e0(self, src);
-    BSFixedString_assign_b11e0(&self->unk08, &src->unk08);
+    BSFixedString_assign_b11e0(&self->author, &src->author);
     self->unk10 = src->unk10;
     unsigned i = 0;  // src: GUESS (medium)
-    if (src->unk28 == 0)
+    if (src->entryCount == 0)
         return (char*)self;
     do {
         // DAT_14369ac98 is a one-time init flag for the allocator
@@ -90,10 +90,10 @@ extern "C" char* sub_140a779f0(Struct_140a779f0_self* self /* src: GUESS (medium
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140a779f0_rec* rec = (Struct_140a779f0_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
         if (rec) {
-            Struct_140a779f0_srcRec* srcRec = (Struct_140a779f0_srcRec*)((char**)src->unk18)[(unsigned long long)i];  // src: GUESS (medium)
+            Struct_140a779f0_srcRec* srcRec = (Struct_140a779f0_srcRec*)((char**)src->entries)[(unsigned long long)i];  // src: GUESS (medium)
             BSFixedString_ctor_b1040(rec, srcRec);
-            BSFixedString_ctor_b1040(&rec->unk08, &srcRec->unk08);
-            BSPlatform_ContentId_ContentId_Copy(&rec->unk10, &srcRec->unk10);
+            BSFixedString_ctor_b1040(&rec->author, &srcRec->author);
+            BSPlatform_ContentId_ContentId_Copy(&rec->contentID, &srcRec->contentID);
         } else {
             rec = 0;
         }
@@ -104,6 +104,6 @@ extern "C" char* sub_140a779f0(Struct_140a779f0_self* self /* src: GUESS (medium
         allocFn[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         ((void**)subArray->data)[slot] = rec;
         i = i + 1;
-    } while (i < src->unk28);
+    } while (i < src->entryCount);
     return (char*)self;
 }

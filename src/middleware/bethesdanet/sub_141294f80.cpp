@@ -8,12 +8,12 @@ namespace {
 // Struct_141294f80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141294f80_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char newestVersion[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* folderSuffix;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char versionText[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk68;           // 68
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
@@ -28,8 +28,8 @@ namespace {
 struct Struct_141294f80_a2 {
     unsigned char _pad_0[0x660];
     unsigned char unk660[0x50F0];       // 660  src: SHAPE (embedded object: address only)
-    unsigned long long unk5750;         // 5750
-    unsigned long long unk5758;         // 5758
+    unsigned long long spanStart;         // 5750  src: GUESS (medium)
+    unsigned long long spanEnd;         // 5758  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141294f80_a2) == 0x5760, "Struct_141294f80_a2 layout");
 }
@@ -149,14 +149,14 @@ __forceinline const char* get_arg_str(const char* base) {
 extern "C" void sub_141294f80(Struct_141294f80_a1* self /* src: GUESS (medium) */, Struct_141294f80_a2* source /* src: GUESS (medium) */) {
     InfoStruct info;
 
-    uint64_t start = source->unk5750;
-    int64_t diff = source->unk5758 - start;
+    uint64_t start = source->spanStart;
+    int64_t diff = source->spanEnd - start;
     SpanArg span;
     span.ptr = start;
     span.count = diff / 0x38;
 
     const char* s_arg = get_arg_str((char*)source);
-    if (sub_141296820(self, &span, s_arg, &self->unk40, &self->unk58, &info)) {
+    if (sub_141296820(self, &span, s_arg, &self->newestVersion, &self->versionText, &info)) {
         BSString_Set_0d710((BSStr*)&self->unkA0, info.s2.c_str(), 0);
         BSString_Set_0d710((BSStr*)&self->unk90, info.s1.c_str(), 0);
         BSString_Set_0d710((BSStr*)&self->unk80, info.s0.c_str(), 0);
@@ -166,12 +166,12 @@ extern "C" void sub_141294f80(Struct_141294f80_a1* self /* src: GUESS (medium) *
         if (self->folderSuffix)
             folderSuffix = self->folderSuffix;
 
-        FormatString_27190(&self->unk08, "%s-%s.ckm", info.s0.c_str(), folderSuffix);
+        FormatString_27190(&self->fileName, "%s-%s.ckm", info.s0.c_str(), folderSuffix);
     }
 
     {
         TempHandle th(get_arg_str((char*)source));
-        BSPlatform_ContentId_assign((int*)&self->unk18, (int*)th.data);
+        BSPlatform_ContentId_assign((int*)&self->contentId, (int*)th.data);
     }
 
     BSString_Set_0d710((BSStr*)&self->unk70, get_arg_str((char*)&source->unk660), 0);

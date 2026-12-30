@@ -17,20 +17,20 @@ namespace {
 struct Struct_141480fc0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
-    void* unk120;                       // 120
-    unsigned long long unk128;          // 128
+    void* observable;                       // 120  src: GUESS (medium)
+    unsigned long long operationId;          // 128  src: GUESS (low)
     unsigned char _pad_130[0x18];
     unsigned long long socket;          // 148  src: GUESS (low)
     unsigned long long host;          // 150  src: GUESS (low)
     unsigned long long port;          // 158  src: GUESS (low)
     unsigned long long service;          // 160  src: GUESS (low)
     unsigned long long flags;          // 168  src: GUESS (low)
-    unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
+    unsigned char sendBuffer[0x10];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk180;          // 180
-    unsigned long long unk188;          // 188
-    Struct_141480fc0_unk190* unk190;    // 190
+    unsigned long long timeout;          // 188  src: GUESS (medium)
+    Struct_141480fc0_unk190* callback;    // 190  src: GUESS (medium)
     unsigned char _pad_198[0x8];
     unsigned long long unk1A0;          // 1A0
     unsigned long long unk1A8;          // 1A8
@@ -57,26 +57,26 @@ extern "C" void* sub_141480fc0(
     void* onDone /* src: GUESS (low) */) {
     Struct_141480fc0_self* self = (Struct_141480fc0_self*)a1;
     bnet_StepsOperation_ctor(self);
-    bnet_Subscription_ctor(&self->unk120);
+    bnet_Subscription_ctor(&self->observable);
 
     self->unk00 = vtbl_141b20ca8;
-    self->unk18 = vtbl_141b20cf8;
-    self->unk120 = vtbl_141b20d08;
+    self->jobCollectionVtable = vtbl_141b20cf8;
+    self->observable = vtbl_141b20d08;
 
     self->socket = socket;
     self->host = host;
     self->port = port;
     self->service = service;
     self->flags = flags;
-    _mm_storeu_ps((float*)&self->unk170, _mm_loadu_ps((const float*)argument));
+    _mm_storeu_ps((float*)&self->sendBuffer, _mm_loadu_ps((const float*)argument));
     self->unk180 = 0;
-    self->unk188 = *timeoutRef;
+    self->timeout = *timeoutRef;
 
-    (*(void (**)(void*, void*))(*(char**)onDone + 0x18))(onDone, &self->unk190);
+    (*(void (**)(void*, void*))(*(char**)onDone + 0x18))(onDone, &self->callback);
 
     self->unk1A0 = 0;
     self->unk1A8 = 0;
-    self->unk190->unk78 = self->unk128;
+    self->callback->unk78 = self->operationId;
 
     return a1;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1408aedf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aedf0_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aedf0_obj) == 0x2C, "Struct_1408aedf0_obj layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_1408aedf0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aedf0_cur {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int refHandle;                 // 04  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aedf0_cur) == 0x10, "Struct_1408aedf0_cur layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_1408aedf0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aedf0_entries {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aedf0_entries) == 0x28, "Struct_1408aedf0_entries layout");
 }
@@ -46,10 +46,10 @@ namespace {
 // Struct_1408aedf0_scrap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aedf0_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* references;                        // 08  src: GUESS (medium)
+    unsigned int referenceCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned referenceCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aedf0_scrap) == 0x20, "Struct_1408aedf0_scrap layout");
 }
@@ -77,25 +77,25 @@ extern "C" int sub_1408aedf0(Struct_1408aedf0_entries* entries /* src: GUESS (me
     char* end = 0;  // src: GUESS (medium) one past last entry in scan window
     char* last = 0;  // src: GUESS (medium) table end bound
     unsigned char found = 0;  // src: GUESS (medium) non-null handle seen
-    char* begin = (char*)entries->unk20;  // src: GUESS (medium) entry table base
+    char* begin = (char*)entries->entries;  // src: GUESS (medium) entry table base
     if (begin) {
-        end = begin + 0x10ull * entries->unk04;
+        end = begin + 0x10ull * entries->capacity;
         found = 0;
-        cur = (Struct_1408aedf0_cur*)entries->unk20;
+        cur = (Struct_1408aedf0_cur*)entries->entries;
         do {
             if ((char*)cur >= end) break;
-            if (cur->unk08)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
         } while (!found);
-        last = begin + 0x10ull * entries->unk04;
+        last = begin + 0x10ull * entries->capacity;
     } else {
         last = 0;
     }
     if ((char*)cur == last) return 1;
     do {
-        unsigned handle = cur->unk04;  // src: GUESS (medium) entry handle key
+        unsigned handle = cur->refHandle;  // src: GUESS (medium) entry handle key
         Struct_1408aedf0_scrap* scrap = (Struct_1408aedf0_scrap*)container->scrap;  // src: GUESS (medium) scrap array owner
         Struct_1408aedf0_obj* obj = 0;  // src: GUESS (medium) resolved refcounted object
         // BSPointerHandle::GetAndInvalidate: resolve the entry handle to a refcounted object
@@ -107,13 +107,13 @@ extern "C" int sub_1408aedf0(Struct_1408aedf0_entries* entries /* src: GUESS (me
                     void* allocState[2];  // src: GUESS (low) allocator functor pair
                     allocState[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     allocState[1] = scrap;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&scrap->unk18, allocState,  // src: GUESS (low)
-                                                                 scrap->unk10, 8);  // src: GUESS (medium) slot index
+                    unsigned idx = BSTArrayBase_AddUninitialized(&scrap->referenceCount, allocState,  // src: GUESS (low)
+                                                                 scrap->referenceCapacity, 8);  // src: GUESS (medium) slot index
                     allocState[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (idx != 0xFFFFFFFFu) {
-                        void** arr = (void**)scrap->unk08;  // src: GUESS (medium) scrap array storage
+                        void** arr = (void**)scrap->references;  // src: GUESS (medium) scrap array storage
                         arr[idx] = obj;
-                        _InterlockedIncrement((long*)&obj->unk28);
+                        _InterlockedIncrement((long*)&obj->refCount);
                         arr[idx] = obj;
                     }
                 }
@@ -121,7 +121,7 @@ extern "C" int sub_1408aedf0(Struct_1408aedf0_entries* entries /* src: GUESS (me
         }
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk08);
+        while ((char*)cur < end && !cur->next);
     } while ((char*)cur != last);
     return 1;
 }

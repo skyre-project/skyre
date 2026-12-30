@@ -48,12 +48,12 @@ static_assert(sizeof(Struct_1410abd30_shapeData) == 0x58, "Struct_1410abd30_shap
 namespace {
 // Struct_1410abd30_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410abd30_elem {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    long long unk10;                    // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    long long storageA;                    // 00  src: GUESS (low)
+    int countA;                          // 08  src: GUESS (low)
+    int capacityA;                          // 0C  src: GUESS (low)
+    long long storageB;                    // 10  src: GUESS (low)
+    int countB;                          // 18  src: GUESS (low)
+    int capacityB;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410abd30_elem) == 0x20, "Struct_1410abd30_elem layout");
 }
@@ -66,10 +66,10 @@ struct Struct_1410abd30_self {
     void* name;                        // 08  src: GUESS (low)
     void* elems;                        // 10  src: GUESS (low)
     int capacity;                          // 18  src: GUESS (low)
-    int unk1C;                          // 1C
+    int elementCapacity;                          // 1C  src: GUESS (medium)
     void* list;                        // 20  src: GUESS (low)
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int slotCount;                          // 28  src: GUESS (low)
+    int slotCapacity;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410abd30_self) == 0x30, "Struct_1410abd30_self layout");
 }
@@ -93,25 +93,25 @@ extern "C" long long sub_1410abd30(Struct_1410abd30_self* self /* src: GUESS (me
             if (obj) {
                 Struct_1410abd30_shapeData* shapeData = obj->shapeData;  // src: GUESS (low)
                 if (shapeData) {
-                    int count = self->unk28;  // src: GUESS (medium)
-                    if (count == (self->unk2C & 0x3FFFFFFF)) {
+                    int count = self->slotCount;  // src: GUESS (medium)
+                    if (count == (self->slotCapacity & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->list, 8);
-                        count = self->unk28;
+                        count = self->slotCount;
                     }
                     char* list = (char*)self->list;  // src: GUESS (medium)
                     s64* slot = (s64*)(list + 8LL * count);  // src: GUESS (medium)
                     if (slot) {
                         *slot = 0;
                     }
-                    int index = self->unk28;  // src: GUESS (medium)
+                    int index = self->slotCount;  // src: GUESS (medium)
                     list = (char*)self->list;
                     Struct_1410abd30_entrySlot* entrySlot = (Struct_1410abd30_entrySlot*)(list + 8LL * index);  // src: GUESS (medium)
-                    self->unk28 = index + 1;
+                    self->slotCount = index + 1;
                     entrySlot->unk04 = shapeData->unk50;
                     entrySlot->unk00 = self->unk00;
                     int cap = self->capacity;  // src: GUESS (medium)
                     int index2 = cap;  // src: GUESS (medium)
-                    if (cap == (self->unk1C & 0x3FFFFFFF)) {
+                    if (cap == (self->elementCapacity & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->elems, 0x20);
                         cap = self->capacity;
                         index2 = cap;
@@ -119,17 +119,17 @@ extern "C" long long sub_1410abd30(Struct_1410abd30_self* self /* src: GUESS (me
                     char* elems = (char*)self->elems;  // src: GUESS (medium)
                     Struct_1410abd30_elem* elem = (Struct_1410abd30_elem*)(elems + 0x20LL * cap);  // src: GUESS (medium)
                     if (elem) {
-                        elem->unk00 = 0;
-                        elem->unk08 = 0;
-                        elem->unk0C = 0x80000000;
-                        elem->unk10 = 0;
-                        elem->unk18 = 0;
-                        elem->unk1C = 0x80000000;
+                        elem->storageA = 0;
+                        elem->countA = 0;
+                        elem->capacityA = 0x80000000;
+                        elem->storageB = 0;
+                        elem->countB = 0;
+                        elem->capacityB = 0x80000000;
                         index2 = self->capacity;
                         elems = (char*)self->elems;
                     }
                     self->capacity = index2 + 1;
-                    sub_1410ac2f0(shapeData, elems + 0x20LL * index2, self->unk28 - 1);
+                    sub_1410ac2f0(shapeData, elems + 0x20LL * index2, self->slotCount - 1);
                 }
             }
         }

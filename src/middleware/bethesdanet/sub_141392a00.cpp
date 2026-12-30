@@ -9,9 +9,9 @@ namespace {
 struct Struct_141392a00_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    void* callback;                        // 28  src: GUESS (medium)
+    unsigned char callbackDeleter[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* observable;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141392a00_a1) == 0x48, "Struct_141392a00_a1 layout");
 }
@@ -28,15 +28,15 @@ extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" char* sub_141392a00(Struct_141392a00_a1* self, char flags) {
     void (*function)(void*);
     self->unk00 = bnet_FailedOperation_vftable;
-    self->unk40 = bnet_FailedOperation_vftable_for_Observable;
-    bnet_Subscription_Detach((char*)&self->unk40);
-    self->unk40 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk40);
+    self->observable = bnet_FailedOperation_vftable_for_Observable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     self->unk00 = bnet_BaseCallbackJob_Job_vftable;
-    function = *(void (**)(void*))(&self->unk30);
+    function = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->unk28);
-    self->unk28 = 0;
+        function(self->callback);
+    self->callback = 0;
     self->unk00 = bnet_Job_vftable;
     if (flags & 1)
         operator_delete_sized((char*)self, 0x68);

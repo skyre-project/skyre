@@ -32,8 +32,8 @@ namespace {
 // Struct_140fe94e0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe94e0_c {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0xC];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char pointB[0xC];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pointC[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe94e0_c) == 0x20, "Struct_140fe94e0_c layout");
 }
@@ -69,7 +69,7 @@ extern "C" char sub_140fe94e0(BSPortal* occ /* src: GUESS (medium) */, float* bo
         _mm_storeu_ps(c + 8, thirdRow);
     }
     float n[4];  // src: GUESS (low)
-    NiPlane_ctor_f74f0(n, c, ((Struct_140fe94e0_c*)c)->unk0C, ((Struct_140fe94e0_c*)c)->unk18);
+    NiPlane_ctor_f74f0(n, c, ((Struct_140fe94e0_c*)c)->pointB, ((Struct_140fe94e0_c*)c)->pointC);
     float py = queryPt[1], px = queryPt[0], pz = queryPt[2];  // src: GUESS (medium)
     float d = (px * n[0] + py * n[1] + pz * n[2]) - n[3];
     float nd = -d;  // src: GUESS (low)

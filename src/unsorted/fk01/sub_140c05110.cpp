@@ -13,8 +13,8 @@ namespace {
 // Struct_140c05110_a4: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c05110_a4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    unsigned int maxPenetration;                 // 10  src: GUESS (medium)
+    float tolerance;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c05110_a4) == 0x18, "Struct_140c05110_a4 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140c05110_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c05110_unk10 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c05110_unk10) == 0x38, "Struct_140c05110_unk10 layout");
 }
@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_140c05110_unk10) == 0x38, "Struct_140c05110_unk10 la
 namespace {
 // Struct_140c05110_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c05110_a3 {
-    Struct_140c05110_unk00* unk00;  // 00
+    Struct_140c05110_unk00* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c05110_a3) == 0x18, "Struct_140c05110_a3 layout");
 }
@@ -112,7 +112,7 @@ extern "C" uint64_t sub_140c05110(hkpWorldLinearCaster* castState /* src: GUESS 
     *(void**)&castState->collidableA = bodyRef;
     *(unsigned long long*)&castState->startPointCollector = startCollector;
     *(unsigned long long*)&castState->filter = filterBits;
-    castState->typeA = bodyRef->unk00->unk18;
+    castState->typeA = bodyRef->shape->unk18;
 
     QueryPacket pkt;
     pkt.tag = 0;
@@ -131,8 +131,8 @@ extern "C" uint64_t sub_140c05110(hkpWorldLinearCaster* castState /* src: GUESS 
 
     *(unsigned long long*)&castState->shapeInput.config = configBits;
 
-    __m128 delta = _mm_sub_ps(*originPos, *(__m128*)((Struct_140c05110_unk10*)bodyRef->unk10)->unk30);
-    castState->shapeInput.tolerance = ((Struct_140c05110_a4*)originPos)->unk14;
+    __m128 delta = _mm_sub_ps(*originPos, *(__m128*)((Struct_140c05110_unk10*)bodyRef->transform)->translation);
+    castState->shapeInput.tolerance = ((Struct_140c05110_a4*)originPos)->tolerance;
     *(__m128*)&castState->shapeInput.path.x = delta;  // src: GUESS (confidence: low) (read off the code: member none)
 
     __m128 sq = _mm_mul_ps(delta, delta);
@@ -143,8 +143,8 @@ extern "C" uint64_t sub_140c05110(hkpWorldLinearCaster* castState /* src: GUESS 
     castState->shapeInput.cachedPathLength = lenTmp;
 
     __m128 bounds[2];
-    void* obj = bodyRef->unk00;
-    ((hkpShape*)obj)->getAabbImpl((void*)bodyRef->unk10, ((Struct_140c05110_a4*)originPos)->unk14, (void*)bounds);
+    void* obj = bodyRef->shape;
+    ((hkpShape*)obj)->getAabbImpl((void*)bodyRef->transform, ((Struct_140c05110_a4*)originPos)->tolerance, (void*)bounds);
 
     __m128 boundMin = bounds[0];
     __m128 boundMax = bounds[1];
@@ -157,7 +157,7 @@ extern "C" uint64_t sub_140c05110(hkpWorldLinearCaster* castState /* src: GUESS 
     pkt.v1 = _mm_add_ps(blendedOrigin, delta);
     pkt.tag = tagValue;
 
-    *(unsigned int*)&castState->shapeInput.maxExtraPenetration = ((Struct_140c05110_a4*)originPos)->unk10;
+    *(unsigned int*)&castState->shapeInput.maxExtraPenetration = ((Struct_140c05110_a4*)originPos)->maxPenetration;
 
     return ((uint64_t (*)(void*, QueryPacket*, char*))(*(const hkp3AxisSweep_vtbl**)(sweepBroad))->castAabb)(
         sweepBroad,

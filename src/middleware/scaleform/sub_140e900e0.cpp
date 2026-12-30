@@ -53,15 +53,15 @@ namespace {
 // Struct_140e900e0_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e900e0_ret {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int upperVertex;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e900e0_b2_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140e900e0_b2_el {
-    unsigned char unk00[0x10];          // 00
-    unsigned int unk10;                 // 10
+    unsigned char chain[0x10];          // 00  src: GUESS (low)
+    unsigned int upperVertex;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];         // 14
 };
 }
@@ -70,14 +70,14 @@ namespace {
 // Struct_140e900e0_upperEntry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e900e0_upperEntry {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int style;  // 2C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e900e0_unk250_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e900e0_unk250_el {
-    unsigned char unk00[0x1C];  // 00
+    unsigned char baseLine[0x1C];  // 00  src: GUESS (low)
 };
 }
 
@@ -85,7 +85,7 @@ namespace {
 // Struct_140e900e0_v86: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e900e0_v86 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int firstEnd;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e900e0_v86) == 0x14, "Struct_140e900e0_v86 layout");
 }
@@ -100,7 +100,7 @@ struct Struct_140e900e0_a1 {
     unsigned char _pad_228[0x10];
     unsigned long long BaseLines;  // 238
     unsigned char _pad_240[0x10];
-    char* unk250;                       // 250
+    char* baseLinePages;                       // 250  src: GUESS (medium)
     unsigned long long PendingEnds;          // 258
     unsigned char _pad_260[0x10];
     unsigned char unk270[0x8];  // 270  src: SHAPE (embedded object: address only)
@@ -121,7 +121,7 @@ namespace {
 // Struct_140e900e0_v56: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e900e0_v56 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int style;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e900e0_v56) == 0x18, "Struct_140e900e0_v56 layout");
 }
@@ -151,7 +151,7 @@ static_assert(sizeof(Struct_140e900e0_v53_unk00) == 0x30, "Struct_140e900e0_v53_
 namespace {
 // Struct_140e900e0_v53: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e900e0_v53 {
-    Struct_140e900e0_v53_unk00* unk00;  // 00
+    Struct_140e900e0_v53_unk00* edge;  // 00  src: GUESS (low)
     void* upperMonotone;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e900e0_v53) == 0x10, "Struct_140e900e0_v53 layout");
@@ -160,11 +160,11 @@ static_assert(sizeof(Struct_140e900e0_v53) == 0x10, "Struct_140e900e0_v53 layout
 namespace {
 // Struct_140e900e0_v59: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e900e0_v59 {
-    unsigned long long unk00;           // 00
+    unsigned long long head;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned int style;                 // 14  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long baseLine;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e900e0_v59) == 0x20, "Struct_140e900e0_v59 layout");
 }
@@ -244,7 +244,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
     unsigned lowerEnd = recFirst((char*)self, unk10);
     unsigned lastUpper = upperBase->lastUpper;
     unsigned unk04 = upperBase->leftStyle;
-    unsigned upperNext = *(unsigned*)&((Struct_140e900e0_ret*)(entryAt((char*)self, position)))->unk10;
+    unsigned upperNext = *(unsigned*)&((Struct_140e900e0_ret*)(entryAt((char*)self, position)))->upperVertex;
     Rec16 loc;
     loc.first = prevVertex;
     loc.p = (char*)pendingMonotone;
@@ -327,8 +327,8 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             if (isSet)
                 upperNext = lastUpper;
             else
-                upperNext = *(unsigned*)&((Struct_140e900e0_b2_el*)base)[(unsigned long long)position].unk10;
-            unk04 = curChain->unk00->unk2C;
+                upperNext = *(unsigned*)&((Struct_140e900e0_b2_el*)base)[(unsigned long long)position].upperVertex;
+            unk04 = curChain->edge->unk2C;
             isBefore = isBeforeEnd;
         }
     }
@@ -357,10 +357,10 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         if (isSet)
             upperVertex = lastUpper;
         else
-            upperVertex = *(unsigned*)&((Struct_140e900e0_b2_el*)base)[(unsigned long long)nextUpperIndex].unk10;
-        unsigned upperStyle = *(unsigned*)&((Struct_140e900e0_upperEntry*)(*(void**)upperEntry))->unk2C;
+            upperVertex = *(unsigned*)&((Struct_140e900e0_b2_el*)base)[(unsigned long long)nextUpperIndex].upperVertex;
+        unsigned upperStyle = *(unsigned*)&((Struct_140e900e0_upperEntry*)(*(void**)upperEntry))->style;
         Struct_140e900e0_v56* nextMonotone = (Struct_140e900e0_v56*)chainEntry->p;
-        if (nextMonotone && nextMonotone->unk14 == style) {
+        if (nextMonotone && nextMonotone->style == style) {
             char* splitMonotone = GTessellator_startMonotone_92f80((char*)self, style);
             char* copiedMonotone = chainEntry->p;
             movedMonotone = splitMonotone;
@@ -368,11 +368,11 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             copy = splitMonotone;
             *(B32*)splitMonotone = *(B32*)copiedMonotone;
             Struct_140e900e0_v59* clearedMonotone = (Struct_140e900e0_v59*)chainEntry->p;
-            clearedMonotone->unk00 = 0;
+            clearedMonotone->head = 0;
             clearedMonotone->unk08 = 0xffffffffffffffffULL;
             clearedMonotone->unk10 = 0xffffffffu;
             clearedMonotone->style = style;
-            clearedMonotone->unk18 = 0;
+            clearedMonotone->baseLine = 0;
         }
         while (true) {
             bool relink = true;
@@ -431,15 +431,15 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             if (z)
                 upperVertex = lastUpper;
             else
-                upperVertex = *(unsigned*)&((Struct_140e900e0_b2_el*)b2)[(unsigned long long)nextUpperIndex].unk10;
+                upperVertex = *(unsigned*)&((Struct_140e900e0_b2_el*)b2)[(unsigned long long)nextUpperIndex].upperVertex;
             movedMonotone = copy;
-            upperStyle = *(unsigned*)&((Struct_140e900e0_upperEntry*)(*(void**)upperEntry))->unk2C;
+            upperStyle = *(unsigned*)&((Struct_140e900e0_upperEntry*)(*(void**)upperEntry))->style;
         }
     }
     unsigned long long cnt = self->BaseLines;
-    char* last = (char*)&((Struct_140e900e0_unk250_el*)(((char**)self->unk250)[((cnt - 1) >> 4)]))[((cnt - 1) & 0xf)];
+    char* last = (char*)&((Struct_140e900e0_unk250_el*)(((char**)self->baseLinePages)[((cnt - 1) >> 4)]))[((cnt - 1) & 0xf)];
     if (pendingStart == last) {
-        unsigned long long endIndex = ((Struct_140e900e0_v86*)pendingStart)->unk10;
+        unsigned long long endIndex = ((Struct_140e900e0_v86*)pendingStart)->firstEnd;
         if (endIndex < self->PendingEnds)
             self->PendingEnds = endIndex;
         unsigned long long unk238 = self->BaseLines;

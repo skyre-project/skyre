@@ -10,7 +10,7 @@ namespace {
 // Struct_141480100_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141480100_v14 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char observable[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141480100_v14) == 0x128, "Struct_141480100_v14 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_141480100_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141480100_ptr {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* operationId;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x10];
-    unsigned long long unk90;  // 90
+    unsigned long long errorCode;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141480100_ptr) == 0x98, "Struct_141480100_ptr layout");
 }
@@ -30,8 +30,8 @@ namespace {
 // Struct_141480100_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141480100_v10 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x10B0];       // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1250;              // 1250
+    unsigned char socketHolder[0x10B0];       // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isClosed;              // 1250  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141480100_v10) == 0x1251, "Struct_141480100_v10 layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_141480100_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141480100_v11 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x188];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x10];         // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char jobCollection[0x188];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char socketHolder[0x10];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk1B0;                       // 1B0
     unsigned char _pad_1B8[0x8];
     unsigned char unk1C0[0x18];         // 1C0  src: SHAPE (embedded object: address only)
@@ -89,15 +89,15 @@ extern "C" void** sub_141480100(char** socketRef /* src: GUESS (low) */, void** 
     int state = 0;
     (void)state;
     Struct_141480100_v10* socket = (Struct_141480100_v10*)*socketRef;
-    if (!socket || socket->unk1250 || bnet_SocketHolder_IsClosed(&socket->unk1A0)) {
+    if (!socket || socket->isClosed || bnet_SocketHolder_IsClosed(&socket->socketHolder)) {
         Proxy proxy;
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&proxy, (void*)0x2000000000013ULL);
 
         ScopedPtr scopedPtr = {nullptr, nullptr};
         (*(void (**)(void*, ScopedPtr*))(*(void***)onDone + 3))(onDone, &scopedPtr);
 
-        ((Struct_141480100_ptr*)scopedPtr.ptr)->unk78 = proxy.p1;
-        ((Struct_141480100_ptr*)scopedPtr.ptr)->unk90 = 0x2000000000013ULL;
+        ((Struct_141480100_ptr*)scopedPtr.ptr)->operationId = proxy.p1;
+        ((Struct_141480100_ptr*)scopedPtr.ptr)->errorCode = 0x2000000000013ULL;
 
         {
             ScopedPtr scopedCopy = {scopedPtr.ptr, scopedPtr.del};
@@ -121,7 +121,7 @@ extern "C" void** sub_141480100(char** socketRef /* src: GUESS (low) */, void** 
         __m128i bufferCopy = _mm_loadu_si128(bufferPtr);
         Struct_141480100_v14* sendTask = (Struct_141480100_v14*)bnet_SecureSocket_ReceiveTask_ctor_810d0(
             mem,
-            &openSocket->unk1A0,
+            &openSocket->socketHolder,
             unk1B0,
             &openSocket->unk1C0,
             &openSocket->unk1D8,
@@ -132,13 +132,13 @@ extern "C" void** sub_141480100(char** socketRef /* src: GUESS (low) */, void** 
             extraRef);
 
         ScopedPtr scopedPtr = {(char*)sendTask, (void (*)(void*))bnet_DeleteObject_7e2c0};
-        Op* operation = sendTask ? (Op*)&sendTask->unk120 : nullptr;
+        Op* operation = sendTask ? (Op*)&sendTask->observable : nullptr;
         bnet_AsyncOperationProxy_ctor_ed4b0(proxyOut, operation);
         state = 2;
         void* callbackArguments[2] = {(char*)sendTask, (void*)bnet_DeleteObject_7e2c0};
         scopedPtr.ptr = nullptr;
         scopedPtr.del = nullptr;
-        void* subObj = &openSocket->unk18;
+        void* subObj = &openSocket->jobCollection;
         (*(void (**)(void*, void**))(*(void***)subObj))(subObj, callbackArguments);
     }
     return proxyOut;

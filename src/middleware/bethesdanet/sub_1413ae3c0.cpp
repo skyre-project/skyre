@@ -56,20 +56,20 @@ typedef void* (*ResultDeleter)(void* result);  // src: GUESS (confidence: medium
 // Struct_1413ae3c0_pending: the request object the result is handed to; src: SHAPE
 struct Struct_1413ae3c0_pending {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80  // src: GUESS (confidence: medium) (result object)
+    void* result;                        // 80  // src: GUESS (confidence: medium) (result object); name src: GUESS (medium)
     ResultDeleter deleter;                // 88  // src: GUESS (confidence: medium) (its deleter); name src: GUESS (low)
-    unsigned long long unk90;           // 90  // src: GUESS (confidence: medium) (result code)
+    unsigned long long resultCode;           // 90  // src: GUESS (confidence: medium) (result code); name src: GUESS (medium)
     unsigned char _pad_98[0x430];
-    unsigned char unk4C8;  // 4C8 // src: GUESS (confidence: low) (done flag)
+    unsigned char hasResult;  // 4C8 // src: GUESS (confidence: low) (done flag); name src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
-static_assert(offsetof(Struct_1413ae3c0_pending, unk90) == 0x90, "Struct_1413ae3c0_pending layout");
-static_assert(offsetof(Struct_1413ae3c0_pending, unk4C8) == 0x4C8, "Struct_1413ae3c0_pending layout");
+static_assert(offsetof(Struct_1413ae3c0_pending, resultCode) == 0x90, "Struct_1413ae3c0_pending layout");
+static_assert(offsetof(Struct_1413ae3c0_pending, hasResult) == 0x4C8, "Struct_1413ae3c0_pending layout");
 
 // Struct_1413ae3c0_out: a two-word handle (pointer + control) moved to the caller; src: SHAPE
 struct Struct_1413ae3c0_out {
-    Struct_1413ae3c0_pending* unk00;    // 00
-    void* unk08;                        // 08
+    Struct_1413ae3c0_pending* operation;    // 00  src: GUESS (medium)
+    void* operationDeleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ae3c0_out) == 0x10, "Struct_1413ae3c0_out layout");
 
@@ -201,18 +201,18 @@ extern "C" Struct_1413ae3c0_out* sub_1413ae3c0(Struct_1413ae3c0_self* self /* sr
         return out;
     }
 
-    self->unk23028->unk90 = resultCode;
+    self->unk23028->resultCode = resultCode;
     Struct_1413ae3c0_pending* pending = self->unk23028;
     ResultDeleter oldDeleter = pending->deleter;
     pending->deleter = bnet_Account_DeleteAccountInfoResponse_adba0;
-    void* oldResult = pending->unk80;
-    pending->unk80 = result;
+    void* oldResult = pending->result;
+    pending->result = result;
     if (oldDeleter)
         oldDeleter(oldResult);
-    pending->unk4C8 = 1;
+    pending->hasResult = 1;
 
-    out->unk00 = self->unk23028;
-    out->unk08 = self->unk23030;
+    out->operation = self->unk23028;
+    out->operationDeleter = self->unk23030;
     self->unk23028 = nullptr;
     self->unk23030 = nullptr;
     if (oldDeleter)

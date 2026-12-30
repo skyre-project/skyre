@@ -107,8 +107,8 @@ namespace {
 // Struct_141619db0_parentCont: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141619db0_parentCont {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
+    unsigned long long childrenStart;           // 58  src: GUESS (medium)
+    unsigned long long childrenEnd;           // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141619db0_parentCont) == 0x68, "Struct_141619db0_parentCont layout");
 }
@@ -118,8 +118,8 @@ struct Struct_141619db0_imageCtrl {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int width;                 // 14  src: GUESS (medium)
+    unsigned int height;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x94];
     void* dimsSrc;  // B0  src: GUESS (low)
 };
@@ -494,8 +494,8 @@ void UI_ScrollingList::CreateListEntry() {
     _mm_storeu_ps(&rect.x, kVec4_0_0_25_25);
     if (imageCtrl->unk00 == &vtbl_141b59880) {
         (*(uint64_t*)&imageCtrl->unk0C) = 0;
-        imageCtrl->unk14 = 0x41C80000;
-        imageCtrl->unk18 = 0x41C80000;
+        imageCtrl->width = 0x41C80000;
+        imageCtrl->height = 0x41C80000;
     } else {
         (*(void (**)(char*, Rect16*))((Struct_141619db0_unk00*)imageCtrl->unk00)->unk40)((char*)imageCtrl, &rect);
     }
@@ -515,7 +515,7 @@ void UI_ScrollingList::CreateListEntry() {
     UI_Button3_SetHighlighted(ctrl, 0);
 
     Struct_141619db0_parentCont* parentCont = (Struct_141619db0_parentCont*)owner->unkD0;  // src: GUESS (medium) (parent container of owner)
-    if (parentCont->unk58 == parentCont->unk60) {
+    if (parentCont->childrenStart == parentCont->childrenEnd) {
         UI_Button3_SetHighlighted(ctrl, 1);
         parentCont = (Struct_141619db0_parentCont*)owner->unkD0;
     }

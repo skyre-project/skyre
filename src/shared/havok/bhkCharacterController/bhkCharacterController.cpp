@@ -129,9 +129,9 @@ namespace {
 // Struct_141065d20_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141065d20_record_2 {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float vertexA;  // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float vertexB;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141065d20_record_2) == 0x44, "Struct_141065d20_record_2 layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_141065d20_record2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141065d20_record2_2 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float vertexB;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141065d20_record2_2) == 0x44, "Struct_141065d20_record2_2 layout");
 }
@@ -149,7 +149,7 @@ namespace {
 // Struct_141067d50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067d50_base {
     unsigned char _pad_0[0x230];
-    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+    unsigned char upVector[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067d50_base) == 0x238, "Struct_141067d50_base layout");
 }
@@ -192,9 +192,9 @@ namespace {
 // Struct_141065d20_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141065d20_record {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x18];
     int stamp;  // 3C  src: GUESS (low)
 };
@@ -205,9 +205,9 @@ namespace {
 // Struct_141065d20_record2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141065d20_record2 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int radius;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x28];
-    int unk4C;  // 4C
+    int vertexRadius;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141065d20_record2) == 0x50, "Struct_141065d20_record2 layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_141065d20_record3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141065d20_record3 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141065d20_record3) == 0x24, "Struct_141065d20_record3 layout");
 }
@@ -236,8 +236,8 @@ namespace {
 // Struct_141067d50_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141067d50_node {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* rootCollidable;                        // 30  src: GUESS (medium)
+    int shapeKey;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141067d50_node) == 0x40, "Struct_141067d50_node layout");
@@ -295,7 +295,7 @@ namespace {
 // Struct_141067d50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067d50_cur {
     unsigned char _pad_0[0x18];
-    Struct_141067d50_cur* unk18;  // 18
+    Struct_141067d50_cur* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067d50_cur) == 0x20, "Struct_141067d50_cur layout");
 }
@@ -304,7 +304,7 @@ namespace {
 // Struct_141067d50_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067d50_info {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int materialId;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067d50_info) == 0x24, "Struct_141067d50_info layout");
 }
@@ -313,7 +313,7 @@ namespace {
 // Struct_141067d50_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067d50_walk {
     unsigned char _pad_0[0x18];
-    Struct_141067d50_walk* unk18;  // 18
+    Struct_141067d50_walk* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067d50_walk) == 0x20, "Struct_141067d50_walk layout");
 }
@@ -400,9 +400,9 @@ namespace {
 struct Struct_141067d50_obj {
     Struct_141067d50_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_141067d50_obj_unk10* unk10;  // 10
+    Struct_141067d50_obj_unk10* havokShape;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int materialId;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x7];
@@ -768,7 +768,7 @@ namespace {
 // Struct_1410663f0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410663f0_v5 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     float probeRadius;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -780,13 +780,13 @@ namespace {
 struct Struct_1410663f0_shapeEntry {
     unsigned long long rayCaster;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long transform;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x3];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410663f0_shapeEntry) == 0x30, "Struct_1410663f0_shapeEntry layout");
 }
@@ -1323,10 +1323,10 @@ void bhkCharacterController::ChangeSize(float stepScale /* src: GUESS (medium) *
         bhkShape* node = this->shapes[0];  // src: GUESS (medium) (tracked-value holder)
         Struct_141065d20_record* record;  // src: GUESS (medium) (node->+0x10 object)
         float newValue, finalValue;  // src: GUESS (low) (value written back and compared)
-        if (node && (record = (Struct_141065d20_record*)*(char**)&node->referencedObject) != 0 && record->unk18 == 5) {
+        if (node && (record = (Struct_141065d20_record*)*(char**)&node->referencedObject) != 0 && record->shapeType == 5) {
             if ((this->flags >> 20) & 1)
                 stepScale = 100.0f;
-            float cur = record->unk20;  // src: GUESS (medium) (current value)
+            float cur = record->radius;  // src: GUESS (medium) (current value)
             float target = this->destRadius;  // src: GUESS (medium) (move target)
             float delta = stepScale * 5.0f;  // src: GUESS (medium) (max step this frame)
             if (cur <= target) {
@@ -1345,22 +1345,22 @@ void bhkCharacterController::ChangeSize(float stepScale /* src: GUESS (medium) *
                     delta = target - cur;
                 }
             }
-            __m128 posA = _mm_loadu_ps(&((Struct_141065d20_record_2*)record)->unk30);  // src: GUESS (low) (vector record A)
-            __m128 posB = _mm_loadu_ps(&((Struct_141065d20_record_2*)record)->unk40);  // src: GUESS (low) (vector record B)
+            __m128 posA = _mm_loadu_ps(&((Struct_141065d20_record_2*)record)->vertexA);  // src: GUESS (low) (vector record A)
+            __m128 posB = _mm_loadu_ps(&((Struct_141065d20_record_2*)record)->vertexB);  // src: GUESS (low) (vector record B)
             ((float*)&posB)[2] = ((float*)&posB)[2] + delta;
-            int stamp = *(int*)&record->unk20;  // src: GUESS (low) (copied tag field)
+            int stamp = *(int*)&record->radius;  // src: GUESS (low) (copied tag field)
             ((float*)&posA)[2] = ((float*)&posA)[2] - delta;
-            _mm_storeu_ps(&((Struct_141065d20_record_2*)record)->unk30, posA);
+            _mm_storeu_ps(&((Struct_141065d20_record_2*)record)->vertexA, posA);
             record->stamp = stamp;
             Struct_141065d20_record2* record2 = (Struct_141065d20_record2*)*(char**)&node->referencedObject;  // src: GUESS (medium) (same object re-read)
             bool done = false;  // src: GUESS (medium) (write-back succeeded flag)
             if (record2) {
-                int stamp2 = record2->unk20;  // src: GUESS (low) (copied tag field)
-                _mm_storeu_ps(&((Struct_141065d20_record2_2*)record2)->unk40, posB);
-                record2->unk4C = stamp2;
+                int stamp2 = record2->radius;  // src: GUESS (low) (copied tag field)
+                _mm_storeu_ps(&((Struct_141065d20_record2_2*)record2)->vertexB, posB);
+                record2->vertexRadius = stamp2;
                 Struct_141065d20_record3* record3 = (Struct_141065d20_record3*)*(char**)&node->referencedObject;  // src: GUESS (medium) (same object re-read)
                 if (record3) {
-                    record3->unk20 = newValue;
+                    record3->radius = newValue;
                     done = true;
                 }
             }
@@ -1593,39 +1593,39 @@ void bhkCharacterController::SetSupportMaterial(char* node /* src: GUESS (low) *
     SKD_FN(141067d50);
     if ((int)this->surfaceMaterial != 0)  // already resolved, nothing to do
         return;
-    hkpCdBody* root = (hkpCdBody*)((Struct_141067d50_node*)node)->unk30;  // src: GUESS (medium)
+    hkpCdBody* root = (hkpCdBody*)((Struct_141067d50_node*)node)->rootCollidable;  // src: GUESS (medium)
     int value = 0;  // src: GUESS (medium)
     if (!root)
         return;
     char* top = (char*)root;  // src: GUESS (medium)
-    for (Struct_141067d50_cur* cur = (Struct_141067d50_cur*)root->parent; cur; cur = cur->unk18)
+    for (Struct_141067d50_cur* cur = (Struct_141067d50_cur*)root->parent; cur; cur = cur->parent)
         top = (char*)cur;
     int flags = ((hkpCollidable*)top)->broadPhaseHandle.collisionFilterInfo & 0x7F;  // src: GUESS (medium)
     this->supportLayer = flags;
     char* chainRoot = (char*)root;  // src: GUESS (medium)
-    for (Struct_141067d50_walk* walk = (Struct_141067d50_walk*)root->parent; walk; walk = walk->unk18)
+    for (Struct_141067d50_walk* walk = (Struct_141067d50_walk*)root->parent; walk; walk = walk->parent)
         chainRoot = (char*)walk;
     signed char offset = ((hkpCollidable*)chainRoot)->ownerOffset;  // src: GUESS (medium)
     Struct_141067d50_base* base = (Struct_141067d50_base*)(chainRoot + offset);  // src: GUESS (medium)
     char* valueSrc;  // src: GUESS (medium)
     if (((hkpCollidable*)chainRoot)->broadPhaseHandle.type == 1 && base != 0)
-        valueSrc = (char*)&base->unk230;
+        valueSrc = (char*)&base->upVector;
     else
         valueSrc = kVec4_Zero_copy2;
     _mm_storeu_ps((float*)&this->up, _mm_loadu_ps((const float*)valueSrc));
-    if (((Struct_141067d50_node*)node)->unk38 == -1) {
+    if (((Struct_141067d50_node*)node)->shapeKey == -1) {
         if (root->shape) {
             Struct_141067d50_info* info = (Struct_141067d50_info*)(*(char**)&root->shape->userData);  // src: GUESS (low)
             if (info)
-                value = info->unk20;
+                value = info->materialId;
         }
     } else if (flags != 0x11) {
         Struct_141067d50_obj* obj = (Struct_141067d50_obj*)sub_141051b10(root);  // src: GUESS (low)
         if (obj) {
-            if (obj->unk10->unk18 == 9 && obj->unk28 != (unsigned char)value)
-                value = obj->unk20;
+            if (obj->havokShape->unk18 == 9 && obj->unk28 != (unsigned char)value)
+                value = obj->materialId;
             else
-                value = ((int (*)(void*, unsigned int))(*(const bhkShapeCollection_vtbl**)obj)->QSubMaterial)(obj, ((Struct_141067d50_node*)node)->unk38);
+                value = ((int (*)(void*, unsigned int))(*(const bhkShapeCollection_vtbl**)obj)->QSubMaterial)(obj, ((Struct_141067d50_node*)node)->shapeKey);
         }
     }
     this->surfaceMaterial = value;
@@ -2122,7 +2122,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
     bhkShape* firstShape = this->shapes[0];  // src: GUESS (confidence: high)
     if (firstShape) {
         Struct_1410663f0_v5* shapeRef = (Struct_1410663f0_v5*)firstShape->referencedObject;
-        if (shapeRef && shapeRef->unk18 == 5) {
+        if (shapeRef && shapeRef->shapeType == 5) {
             if (shapeRef) {
                 probeRadius = shapeRef->probeRadius;
             } else {
@@ -2150,11 +2150,11 @@ bool bhkCharacterController::CheckInsideOfObject() {
         if (anyHit)
             break;
         Struct_1410663f0_shapeEntry* shapeEntry = (Struct_1410663f0_shapeEntry*)shapes.data[i];  // src: GUESS (medium)
-        switch (shapeEntry->unk2C & 0x7F) {
+        switch (shapeEntry->filterInfo & 0x7F) {
         case 2:
         case 0xA:
-            if (shapeEntry->unk28 == 1) {
-                Struct_1410663f0_owner* owner = (Struct_1410663f0_owner*)((int64_t)shapeEntry + (int8_t)shapeEntry->unk20);  // src: GUESS (medium)
+            if (shapeEntry->broadPhaseType == 1) {
+                Struct_1410663f0_owner* owner = (Struct_1410663f0_owner*)((int64_t)shapeEntry + (int8_t)shapeEntry->ownerOffset);  // src: GUESS (medium)
                 if (owner) {
                     uint8_t ownerType = owner->ownerType;  // src: GUESS (medium)
                     if (ownerType == 4 || ownerType == 5)
@@ -2194,8 +2194,8 @@ bool bhkCharacterController::CheckInsideOfObject() {
                 rayOut.unk40 = 0;
                 rayOut.shapeKeys[0] = 0xFFFFFFFF;
 
-                hkVector4_setTransformedInversePos(&rayIn.from, (const __m128*)shapeEntry->unk10, &posA);
-                hkVector4_setTransformedInversePos(&rayIn.to, (const __m128*)shapeEntry->unk10, &posB);
+                hkVector4_setTransformedInversePos(&rayIn.from, (const __m128*)shapeEntry->transform, &posA);
+                hkVector4_setTransformedInversePos(&rayIn.to, (const __m128*)shapeEntry->transform, &posB);
 
                 bool hitA = false;  // src: GUESS (medium) (first sweep hit)
                 for (uint32_t pass = 0; pass < 3; ++pass) {
@@ -2212,8 +2212,8 @@ bool bhkCharacterController::CheckInsideOfObject() {
                     hitA = !(rayOut.hitFraction >= one);
                 }
 
-                hkVector4_setTransformedInversePos(&rayIn.from, (const __m128*)shapeEntry->unk10, &posB);
-                hkVector4_setTransformedInversePos(&rayIn.to, (const __m128*)shapeEntry->unk10, &posA);
+                hkVector4_setTransformedInversePos(&rayIn.from, (const __m128*)shapeEntry->transform, &posB);
+                hkVector4_setTransformedInversePos(&rayIn.to, (const __m128*)shapeEntry->transform, &posA);
 
                 if (!hitA) {
                     for (uint32_t pass = 0; pass < 3; ++pass) {

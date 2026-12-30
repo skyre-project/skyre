@@ -9,7 +9,7 @@ namespace {
 // Struct_140db2510_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2510_result {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2510_result) == 0x14, "Struct_140db2510_result layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140db2510_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2510_v13 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2510_v13) == 0x14, "Struct_140db2510_v13 layout");
 }
@@ -27,11 +27,11 @@ namespace {
 // Struct_140db2510_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db2510_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* result;                        // 08  src: GUESS (medium)
+    long long thisObject;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* env;                        // 30  src: GUESS (medium)
+    int argCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140db2510_p) == 0x40, "Struct_140db2510_p layout");
@@ -63,35 +63,35 @@ extern "C" long long sub_140db2510(void** object /* src: GUESS (low) */) {
     if (!GASFnCall_CheckThisPtr(object, 8))
         return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)object, str_String);
     Struct_140db2510_p* p = (Struct_140db2510_p*)object;
-    long long unk10 = p->unk10;
+    long long unk10 = p->thisObject;
     int sum = 0;
     int endIndex = -1;
-    if (p->unk38 >= 1) {
+    if (p->argCount >= 1) {
         void* startArg = GASFnCall_Arg(object, 0);
-        sum = GASValue_ToNumber((Val*)startArg, (char*)p->unk30);
+        sum = GASValue_ToNumber((Val*)startArg, (char*)p->env);
         if (sum < 0) {
             long long startLength = unk10 + 0x48;
             if (!unk10) startLength = 0x68;
             sum += (int)GASString_GetLength((long long*)startLength);
         }
     }
-    if (p->unk38 >= 2) {
+    if (p->argCount >= 2) {
         void* endArg = GASFnCall_Arg(object, 1);
-        endIndex = GASValue_ToNumber((Val*)endArg, (char*)p->unk30);
+        endIndex = GASValue_ToNumber((Val*)endArg, (char*)p->env);
         if (endIndex < 0) endIndex = 0;
     }
     long long sourceText = unk10 + 0x48;
     if (!unk10) sourceText = 0x68;
     long long substringNode;
     Struct_140db2240* substringText = (Struct_140db2240*)GASStringProto_StringSubstring_b40d0(&substringNode, (char*)sourceText, sum, endIndex);
-    GASValue* unk08 = (GASValue*)p->unk08;
+    GASValue* unk08 = (GASValue*)p->result;
     if (unk08->T >= 5) GASValue_DropRefs(unk08);
     unk08->T = 5;
     Struct_140db2510_result* result = (Struct_140db2510_result*)substringText->unk00;
     unk08->unk08 = result;
-    ++result->unk10;
+    ++result->refCount;
     Struct_140db2510_v13* substringHolder = (Struct_140db2510_v13*)substringNode;
-    if (--substringHolder->unk10 == 0)
+    if (--substringHolder->refCount == 0)
         return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)substringHolder);
     return (long long)result;
 }

@@ -7,15 +7,15 @@
 namespace {
 // Struct_1409177f0_unk08_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1409177f0_unk08_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int itemIndex;                 // 00  src: GUESS (medium)
+    unsigned int effectIndex;                 // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1409177f0_unk00_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409177f0_unk00_el_2 {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409177f0_unk00_el_2) == 0x10, "Struct_1409177f0_unk00_el_2 layout");
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1409177f0_unk00_el_2) == 0x10, "Struct_1409177f0_unk
 namespace {
 // Struct_1409177f0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409177f0_unk00_el {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409177f0_unk00_el) == 0x10, "Struct_1409177f0_unk00_el layout");
@@ -34,9 +34,9 @@ namespace {
 // Struct_1409177f0_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409177f0_v17 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1409177f0_v17) == 0x70, "Struct_1409177f0_v17 layout");
@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_1409177f0_v17) == 0x70, "Struct_1409177f0_v17 layout
 namespace {
 // Struct_1409177f0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409177f0_v13 {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int itemCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409177f0_v13) == 0x18, "Struct_1409177f0_v13 layout");
@@ -69,17 +69,17 @@ extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (
         char* unk08 = (char*)sortedArray->unk08;
         Struct_1409177f0_v13* itemSource = (Struct_1409177f0_v13*)*(char**)itemRef;
         unsigned int middleIndex = lowIndex + (unsigned int)((int)(highIndex - (int)lowIndex) >> 1);
-        unsigned int unk10 = itemSource->unk10;
-        unsigned int middleItem = ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->unk00;
+        unsigned int unk10 = itemSource->itemCount;
+        unsigned int middleItem = ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->itemIndex;
         char* middleMagicItem;
         if (middleItem >= unk10)
             middleMagicItem = nullptr;
         else
-            middleMagicItem = (char*)(*(long long*)((Struct_1409177f0_unk00_el*)itemSource->unk00)[(long long)middleItem].unk00);
+            middleMagicItem = (char*)(*(long long*)((Struct_1409177f0_unk00_el*)itemSource->items)[(long long)middleItem].entry);
         char* middleEffect;
-        if (middleMagicItem && (ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->unk04 < ((Struct_1409177f0_v17*)middleMagicItem)->unk68)) {
-            unsigned int idx = ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->unk04;
-            middleEffect = ((char**)(((Struct_1409177f0_v17*)middleMagicItem)->unk58))[(long long)idx];
+        if (middleMagicItem && (ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->effectIndex < ((Struct_1409177f0_v17*)middleMagicItem)->effectCount)) {
+            unsigned int idx = ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->effectIndex;
+            middleEffect = ((char**)(((Struct_1409177f0_v17*)middleMagicItem)->effects))[(long long)idx];
         } else {
             middleEffect = 0;
         }
@@ -87,10 +87,10 @@ extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (
         if (*itemEffectPtr >= unk10)
             insertedMagicItem = nullptr;
         else
-            insertedMagicItem = (char*)(*(long long*)((Struct_1409177f0_unk00_el_2*)itemSource->unk00)[(long long)*itemEffectPtr].unk00);
+            insertedMagicItem = (char*)(*(long long*)((Struct_1409177f0_unk00_el_2*)itemSource->items)[(long long)*itemEffectPtr].entry);
         char* insertedEffect;
-        if (insertedMagicItem && (itemEffectPtr[1] < ((Struct_1409177f0_v17*)insertedMagicItem)->unk68)) {
-            insertedEffect = ((char**)(((Struct_1409177f0_v17*)insertedMagicItem)->unk58))[(long long)itemEffectPtr[1]];
+        if (insertedMagicItem && (itemEffectPtr[1] < ((Struct_1409177f0_v17*)insertedMagicItem)->effectCount)) {
+            insertedEffect = ((char**)(((Struct_1409177f0_v17*)insertedMagicItem)->effects))[(long long)itemEffectPtr[1]];
         } else {
             insertedEffect = 0;
         }

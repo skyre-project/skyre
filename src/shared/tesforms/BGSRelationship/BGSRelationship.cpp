@@ -146,8 +146,8 @@ struct Struct_1403a4c00_node;
 namespace {
 // Struct_1403a4c00_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a4c00_bucketEntry {
-    unsigned long long unk00;           // 00
-    Struct_1403a4c00_node* unk08;       // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    Struct_1403a4c00_node* relationship;       // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a4c00_bucketEntry) == 0x18, "Struct_1403a4c00_bucketEntry layout");
@@ -157,10 +157,10 @@ namespace {
 struct Struct_1403a4c00_node {
     Struct_1403a4c00_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* firstActor;                        // 20  src: GUESS (low)
+    void* secondActor;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int level;  // 38  src: GUESS (low) (field of BGSRelationship)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1403a4c00_node) == 0x40, "Struct_1403a4c00_node layout");
@@ -606,21 +606,21 @@ void* BGSRelationship::FindOrCreateRelationship(BGSRelationship* rhs /* src: GUE
     bucketEntry = (Struct_1403a4c00_bucketEntry*)(((char*)g_BGSRelationship_ptr_2) + (unsigned long long)bucketIdx * 0x18ull);
     if (!bucketEntry->next)
         goto L11;
-    while (bucketEntry->unk00 != key) {
+    while (bucketEntry->key != key) {
         bucketEntry = (Struct_1403a4c00_bucketEntry*)bucketEntry->next;
         if ((char*)bucketEntry == g_BGSRelationship_ptr)
             goto L11;
     }
-    node = bucketEntry->unk08;
+    node = bucketEntry->relationship;
     if (!node)
         goto L11;
     if (mode != 4)
         goto L22;
     if (((TESFile * (*)(char* form, int n)) TESForm_GetFile)((char*)node /* src: GUESS (low) */, mode - 5)) {
-        node->unk38 &= 0x80000004u;
-        node->unk38 |= 4u;
+        node->level &= 0x80000004u;
+        node->level |= 4u;
         (*(void (**)(void*, int))(node->unk00)->unk50)(node, 2);
-        node->unk38 &= 0x7fffffffu;
+        node->level &= 0x7fffffffu;
         (*(void (**)(void*, int))(node->unk00)->unk50)(node, 2);
     } else {
         g_pTESDataHandler->ReleaseForm((TESForm*)node);  // src: GUESS (low)
@@ -642,14 +642,14 @@ L11:
             node = 0;
     }
     nodeSlot = (BGSRelationship*)node;
-    node->unk20 = this;
-    node->unk28 = rhs;
+    node->firstActor = this;
+    node->secondActor = rhs;
     ((void (*)(void* a, void* b, void* c, void* d))BSTScatterTable_u64_u64_InsertOrAssign_a53e0)(BGSRelationship_RelationshipMap, &keySave, &nodeSlot, &hashBits);
     g_pTESDataHandler->AddFormToDataHandler((BGSExplosion*)node);  // src: GUESS (low)
 
 L22:
-    node->unk38 &= 0x80000000u;
-    node->unk38 |= (unsigned)mode;
+    node->level &= 0x80000000u;
+    node->level |= (unsigned)mode;
     (*(void (**)(void*, int))(node->unk00)->unk50)(node, 2);
 
 done:

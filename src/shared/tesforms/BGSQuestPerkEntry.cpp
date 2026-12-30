@@ -13,8 +13,8 @@ namespace {
 // Struct_140395c00_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140395c00_cur {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x1];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk02[0x6];           // 02  src: SHAPE (embedded object: address only)
+    unsigned char nextByte[0x1];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char nextWord[0x6];           // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140395c00_cur) == 0x8, "Struct_140395c00_cur layout");
 }
@@ -94,39 +94,39 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile /* name src: FO4_PDB */) {
             reader.cur = next;
         }
         if (apFile->currentform.formVersion >= 0x2Bu) {
-            unsigned int* afterWord = (unsigned int*)&cur->unk02;  // src: GUESS (medium) (position after a word)
-            if ((unsigned long long)&cur->unk02 <= end) {
+            unsigned int* afterWord = (unsigned int*)&cur->nextWord;  // src: GUESS (medium) (position after a word)
+            if ((unsigned long long)&cur->nextWord <= end) {
                 bool zf = (reader.flip == 0);  // src: GUESS (low) (byte-order flag test)
                 self_->questStage = *(unsigned short*)cur;
                 if (!zf)
                     self_->questStage = _rotr16(self_->questStage, 8);
-                cur = (Struct_140395c00_cur*)&cur->unk02;
+                cur = (Struct_140395c00_cur*)&cur->nextWord;
                 reader.cur = afterWord;
             }
         } else {
-            unsigned int* afterFirstByte = (unsigned int*)&cur->unk01;  // src: GUESS (medium) (position after a byte)
-            if ((unsigned long long)&cur->unk01 <= end) {
+            unsigned int* afterFirstByte = (unsigned int*)&cur->nextByte;  // src: GUESS (medium) (position after a byte)
+            if ((unsigned long long)&cur->nextByte <= end) {
                 lastByte = *(char*)cur;
-                cur = (Struct_140395c00_cur*)&cur->unk01;
+                cur = (Struct_140395c00_cur*)&cur->nextByte;
                 reader.cur = afterFirstByte;
             }
             self_->questStage = (short)lastByte;
-            unsigned int* afterSecondByte = (unsigned int*)&cur->unk01;  // src: GUESS (medium) (position after a byte)
-            if ((unsigned long long)&cur->unk01 <= end) {
+            unsigned int* afterSecondByte = (unsigned int*)&cur->nextByte;  // src: GUESS (medium) (position after a byte)
+            if ((unsigned long long)&cur->nextByte <= end) {
                 lastByte = *(char*)cur;
-                cur = (Struct_140395c00_cur*)&cur->unk01;
+                cur = (Struct_140395c00_cur*)&cur->nextByte;
                 reader.cur = afterSecondByte;
             }
         }
-        unsigned int* afterThirdByte = (unsigned int*)&cur->unk01;  // src: GUESS (medium) (position after a byte)
-        if ((unsigned long long)&cur->unk01 <= end) {
+        unsigned int* afterThirdByte = (unsigned int*)&cur->nextByte;  // src: GUESS (medium) (position after a byte)
+        if ((unsigned long long)&cur->nextByte <= end) {
             lastByte = *(char*)cur;
-            cur = (Struct_140395c00_cur*)&cur->unk01;
+            cur = (Struct_140395c00_cur*)&cur->nextByte;
             reader.cur = afterThirdByte;
         }
-        if ((unsigned long long)&cur->unk01 <= end) {
+        if ((unsigned long long)&cur->nextByte <= end) {
             lastByte = *(char*)cur;
-            reader.cur = (unsigned int*)&cur->unk01;
+            reader.cur = (unsigned int*)&cur->nextByte;
         }
         TESFileChunkBuffer_dtor((void**)&reader);
     LABEL_25:

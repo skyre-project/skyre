@@ -5,17 +5,17 @@ namespace {
 // Struct_140984aa0_base: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140984aa0_base {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    unsigned char unk1C;                // 1C
+    float sortKey;                        // 18  src: GUESS (medium)
+    unsigned char isPriority;                // 1C  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140984aa0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140984aa0_list {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140984aa0_list) == 0x18, "Struct_140984aa0_list layout");
@@ -25,8 +25,8 @@ namespace {
 // Struct_140984aa0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140984aa0_cur {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    unsigned char unk1C;                // 1C
+    float sortKey;                        // 18  src: GUESS (medium)
+    unsigned char isPriority;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_140984aa0_cur) == 0x20, "Struct_140984aa0_cur layout");
@@ -51,35 +51,35 @@ extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (lo
         return result;
     lo = first;
     do {
-        base = (char*)list->unk00;
+        base = (char*)list->entries;
         i = lo;
         j = last;
         loOffset = 0x20LL * lo;
         if (lo >= last)
             goto LABEL_14;
     LABEL_4:
-        data = (char*)list->unk00;
+        data = (char*)list->entries;
         do {
-            pivotFlag = ((Struct_140984aa0_base*)((char*)base + loOffset))->unk1C;
+            pivotFlag = ((Struct_140984aa0_base*)((char*)base + loOffset))->isPriority;
             pivot = &((Struct_140984aa0_cur*)data)[j];
-            if (pivot->unk1C) {
+            if (pivot->isPriority) {
                 if (!pivotFlag)
                     goto LABEL_7;
             } else if (pivotFlag) {
                 goto LABEL_12;
             }
-            if (pivot->unk18 <= ((Struct_140984aa0_base*)((char*)base + loOffset))->unk18) {
+            if (pivot->sortKey <= ((Struct_140984aa0_base*)((char*)base + loOffset))->sortKey) {
                 while (1) {
                 LABEL_7:
                     cur = &((Struct_140984aa0_cur*)data)[i];
-                    if (cur->unk1C) {
+                    if (cur->isPriority) {
                         if (!pivotFlag)
                             goto LABEL_22;
                     } else if (pivotFlag) {
                         goto LABEL_24;
                     }
-                    curKey = cur->unk18;
-                    if (curKey >= ((Struct_140984aa0_base*)((char*)base + loOffset))->unk18 && curKey > ((Struct_140984aa0_base*)((char*)base + loOffset))->unk18) {
+                    curKey = cur->sortKey;
+                    if (curKey >= ((Struct_140984aa0_base*)((char*)base + loOffset))->sortKey && curKey > ((Struct_140984aa0_base*)((char*)base + loOffset))->sortKey) {
                     LABEL_24:
                         MemSwapViaTemp(cur, pivot, swapTmp, 0x20u);
                         goto LABEL_4;
@@ -93,12 +93,12 @@ extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (lo
             --j;
         } while (i < j);
     LABEL_13:
-        base = (char*)list->unk00;
+        base = (char*)list->entries;
     LABEL_14:
         MemSwapViaTemp(loOffset + base, base + 0x20LL * j, pivotSave, 0x20u);
         if (j)
             sub_140984aa0(list, unusedCtx, lo, j - 1);  // src: GUESS (low)
-        result = (unsigned)(list->unk10 - 1);  // count at list+0x10, minus one
+        result = (unsigned)(list->entryCount - 1);  // count at list+0x10, minus one
         if (j >= (unsigned)result)
             break;
         lo = j + 1;

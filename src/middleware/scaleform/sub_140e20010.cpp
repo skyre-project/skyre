@@ -10,7 +10,7 @@ namespace {
 // Struct_140e20010_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e20010_base_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e20010_base_2) == 0x28, "Struct_140e20010_base_2 layout");
 }
@@ -19,11 +19,11 @@ namespace {
 // Struct_140e20010_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e20010_base {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;  // 28
+    unsigned int handleType;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* resource;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e20010_base) == 0x38, "Struct_140e20010_base layout");
 }
@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_140e20010_base) == 0x38, "Struct_140e20010_base layo
 namespace {
 // Struct_140e20010_newTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e20010_newTable {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e20010_newTable) == 0x10, "Struct_140e20010_newTable layout");
 }
@@ -49,13 +49,13 @@ extern "C" void sub_140e20010(void** tableMember /* src: GUESS (low) */, int64_t
             uint64_t offset = 0;
             do {
                 Struct_140e20010_base* base = (Struct_140e20010_base*)((char*)(*tableMember) + offset);
-                if (base->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                    if (base->unk28 == 0) {
-                        void** ptr = (void**)base->unk30;
+                if (base->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
+                    if (base->handleType == 0) {
+                        void** ptr = (void**)base->resource;
                         if (ptr)
                             GFxResource_Release_07fb0(ptr);
                     }
-                    base->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                    base->nextInChain = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 offset += 0x28;
                 --count;
@@ -77,8 +77,8 @@ extern "C" void sub_140e20010(void** tableMember /* src: GUESS (low) */, int64_t
     int align = 2;
     Struct_140e20010_newTable* newTable = (Struct_140e20010_newTable*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapAddress, newCap * 0x28 + 0x10, &align);
 
-    newTable->unk00 = 0;
-    newTable->unk08 = newCap - 1;
+    newTable->entryCount = 0;
+    newTable->sizeMask = newCap - 1;
     if (newCap) {
         uint64_t offset = 0;
         uint64_t rem = newCap;
@@ -94,18 +94,18 @@ extern "C" void sub_140e20010(void** tableMember /* src: GUESS (low) */, int64_t
         uint64_t offset = 0;
         do {
             Struct_140e20010_base* base = (Struct_140e20010_base*)((char*)(*tableMember) + offset);
-            if (base->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+            if (base->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
                 uint64_t h = (uint8_t)((char*)base)[0x23];
                 h = h * 0x1003F + (uint8_t)((char*)base)[0x22];
                 h = h * 0x1003F + (uint8_t)((char*)base)[0x21];
                 h = h * 0x1003F + (uint8_t)((char*)base)[0x20] - 0x476F700348970FFBULL;
-                GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_add((long long*)&newTable, heapAddress, (char*)((Struct_140e20010_base_2*)base)->unk20, h);
-                if (base->unk28 == 0) {
-                    void** ptr = (void**)base->unk30;
+                GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_add((long long*)&newTable, heapAddress, (char*)((Struct_140e20010_base_2*)base)->key, h);
+                if (base->handleType == 0) {
+                    void** ptr = (void**)base->resource;
                     if (ptr)
                         GFxResource_Release_07fb0(ptr);
                 }
-                base->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                base->nextInChain = 0xFFFFFFFFFFFFFFFEULL;
             }
             offset += 0x28;
             --count;

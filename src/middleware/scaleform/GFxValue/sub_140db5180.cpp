@@ -10,7 +10,7 @@ namespace {
 // Struct_140db5180_unk2C0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db5180_unk2C0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db5180_unk2C0) == 0x10, "Struct_140db5180_unk2C0 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140db5180_v23: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db5180_v23 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db5180_v23) == 0x14, "Struct_140db5180_v23 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140db5180_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db5180_obj {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db5180_obj) == 0x10, "Struct_140db5180_obj layout");
 }
@@ -61,11 +61,11 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
     obj = (Struct_140db5180_obj*)*methodName;
     rbx = (Struct_140db5180*)rax->StringContext_pContext;
     if ((unsigned char)(char)rax->StringContext_SWFVersion <= 6) {
-        if (!obj->unk08) {
+        if (!obj->lowercaseNode) {
             GASString_ResolveLowercase_Impl((u64*)obj);
             obj = (Struct_140db5180_obj*)*methodName;
         }
-        z = ((Struct_140db5180_unk2C0*)rbx->unk2C0)->unk08 == (u64)obj->unk08;
+        z = ((Struct_140db5180_unk2C0*)rbx->unk2C0)->lowercaseNode == (u64)obj->lowercaseNode;
     } else {
         z = (char*)rbx->unk2C0 == (char*)obj;
     }
@@ -73,11 +73,11 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
         rax = fnCall->Env;
         rbx = (Struct_140db5180*)rax->StringContext_pContext;
         if ((unsigned char)(char)rax->StringContext_SWFVersion <= 6) {
-            if (!obj->unk08) {
+            if (!obj->lowercaseNode) {
                 GASString_ResolveLowercase_Impl((u64*)obj);
                 obj = (Struct_140db5180_obj*)*methodName;
             }
-            z = ((Struct_140db5180_unk2C0*)rbx->unk2C8)->unk08 == (u64)obj->unk08;
+            z = ((Struct_140db5180_unk2C0*)rbx->unk2C8)->lowercaseNode == (u64)obj->lowercaseNode;
         } else {
             z = (char*)rbx->unk2C8 == (char*)obj;
         }
@@ -104,9 +104,9 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
         f.v22 = 0;
         if ((f.v24 & 1) == 0) {
             if (f.v23) {
-                int unk10 = ((Struct_140db5180_v23*)f.v23)->unk10;
+                int unk10 = ((Struct_140db5180_v23*)f.v23)->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    ((Struct_140db5180_v23*)f.v23)->unk10 = unk10 - 1;
+                    ((Struct_140db5180_v23*)f.v23)->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal(f.v23);
                 }
             }
@@ -118,9 +118,9 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
     resultFlags = f.v24;
     if ((f.v24 & 2) == 0) {
         if (f.v22) {
-            int unk10 = ((Struct_140db5180_v23*)f.v22)->unk10;
+            int unk10 = ((Struct_140db5180_v23*)f.v22)->refCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                ((Struct_140db5180_v23*)f.v22)->unk10 = unk10 - 1;
+                ((Struct_140db5180_v23*)f.v22)->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(f.v22);
                 resultFlags = f.v24;
             }
@@ -129,9 +129,9 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
     f.v22 = 0;
     if ((resultFlags & 1) == 0) {
         if (f.v23) {
-            int unk10 = ((Struct_140db5180_v23*)f.v23)->unk10;
+            int unk10 = ((Struct_140db5180_v23*)f.v23)->refCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                ((Struct_140db5180_v23*)f.v23)->unk10 = unk10 - 1;
+                ((Struct_140db5180_v23*)f.v23)->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(f.v23);
             }
         }

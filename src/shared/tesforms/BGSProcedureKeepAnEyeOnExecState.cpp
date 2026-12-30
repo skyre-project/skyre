@@ -14,9 +14,9 @@ namespace {
 // Struct_1404764d0_refMap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404764d0_refMap {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     char* buckets;  // 1A0  src: GUESS (low)
 };
@@ -27,8 +27,8 @@ namespace {
 // Struct_1404764d0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404764d0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* creator;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404764d0_entry) == 0x18, "Struct_1404764d0_entry layout");
 }
@@ -176,14 +176,14 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadGameBuffer* stream /* src
             char* buckets = refMap->buckets;  // src: GUESS (low)
             if (buckets) {
                 // Bucket walk: match the stored key, then take the entry's handle.
-                Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->unk0C - 1) & hashKey));  // src: GUESS (low)
-                if (entry->unk10) {
+                Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->capacity - 1) & hashKey));  // src: GUESS (low)
+                if (entry->next) {
                     while (*(unsigned long long*)entry != scratch[0]) {
-                        entry = (Struct_1404764d0_entry*)*(char**)&entry->unk10;
-                        if ((char*)entry == refMap->unk18) goto L11;
+                        entry = (Struct_1404764d0_entry*)*(char**)&entry->next;
+                        if ((char*)entry == refMap->sentinel) goto L11;
                     }
                     {
-                        IBSTCreator* handle = (IBSTCreator*)entry->unk08;  // src: GUESS (low)
+                        IBSTCreator* handle = (IBSTCreator*)entry->creator;  // src: GUESS (low)
                         if (handle) resolvedRef = (char*)handle->CreateImpl();
                     }
                 }
@@ -205,14 +205,14 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadGameBuffer* stream /* src
             char* buckets = refMap->buckets;  // src: GUESS (low)
             if (buckets) {
                 // Bucket walk: match the stored key, then take the entry's handle.
-                Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->unk0C - 1) & hashKey));  // src: GUESS (low)
-                if (entry->unk10) {
+                Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->capacity - 1) & hashKey));  // src: GUESS (low)
+                if (entry->next) {
                     while (*(unsigned long long*)entry != scratch[0]) {
-                        entry = (Struct_1404764d0_entry*)*(char**)&entry->unk10;
-                        if ((char*)entry == refMap->unk18) goto L21;
+                        entry = (Struct_1404764d0_entry*)*(char**)&entry->next;
+                        if ((char*)entry == refMap->sentinel) goto L21;
                     }
                     {
-                        IBSTCreator* handle = (IBSTCreator*)entry->unk08;  // src: GUESS (low)
+                        IBSTCreator* handle = (IBSTCreator*)entry->creator;  // src: GUESS (low)
                         if (handle) resolvedRef = (char*)handle->CreateImpl();
                     }
                 }

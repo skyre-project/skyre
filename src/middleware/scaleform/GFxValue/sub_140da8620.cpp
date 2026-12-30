@@ -8,7 +8,7 @@ namespace {
 // Struct_140da8620_unkF0: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140da8620_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -16,9 +16,9 @@ namespace {
 // Struct_140da8620_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da8620_a3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char y[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char width[0x20];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char height[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da8620_a3) == 0x68, "Struct_140da8620_a3 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140da8620_tmp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da8620_tmp {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da8620_tmp) == 0x14, "Struct_140da8620_tmp layout");
 }
@@ -42,28 +42,28 @@ extern "C" long long sub_140da8620(GASEnvironment* environment /* src: GUESS (me
     Struct_140da8620_tmp* tmp;
     long long result;
 
-    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->unk4F8, "x", 1, 0);
-    ++tmp->unk10;
+    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->stringManager, "x", 1, 0);
+    ++tmp->refCount;
     (*(void (**)(void*, void*, void*, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &tmp, object);
-    if (--tmp->unk10 == 0)
+    if (--tmp->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)tmp);
 
-    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->unk4F8, "y", 1, 0);
-    ++tmp->unk10;
-    (*(void (**)(void*, void*, void*, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &tmp, &object->unk20);
-    if (--tmp->unk10 == 0)
+    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->stringManager, "y", 1, 0);
+    ++tmp->refCount;
+    (*(void (**)(void*, void*, void*, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &tmp, &object->y);
+    if (--tmp->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)tmp);
 
-    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->unk4F8, "width", 5, 0);
-    ++tmp->unk10;
-    (*(void (**)(void*, void*, void*, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &tmp, &object->unk40);
-    if (--tmp->unk10 == 0)
+    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->stringManager, "width", 5, 0);
+    ++tmp->refCount;
+    (*(void (**)(void*, void*, void*, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &tmp, &object->width);
+    if (--tmp->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)tmp);
 
-    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->unk4F8, "height", 6, 0);
-    ++tmp->unk10;
-    result = (*(long long (**)(void*, void*, void*, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &tmp, &object->unk60);
-    if (--tmp->unk10 == 0)
+    tmp = (Struct_140da8620_tmp*)GASStringManager_CreateConstStringNode(((Struct_140da8620_unkF0*)(*(char**)unkF0))->stringManager, "height", 6, 0);
+    ++tmp->refCount;
+    result = (*(long long (**)(void*, void*, void*, void*))(*(char**)unk20 + 0x58))(unk20, unkF0, &tmp, &object->height);
+    if (--tmp->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)tmp);
     return result;
 }

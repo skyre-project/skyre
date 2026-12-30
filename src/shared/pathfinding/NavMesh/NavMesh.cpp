@@ -563,8 +563,8 @@ namespace {
 // Struct_1404bb6a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bb6a0_slot {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
+    unsigned int navmeshId;                 // 04  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404bb6a0_slot) == 0x10, "Struct_1404bb6a0_slot layout");
@@ -573,7 +573,7 @@ namespace {
 // Struct_1404bb6a0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404bb6a0_rec {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* portalIds;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x2];
     unsigned short subCount;               // 22  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -1758,7 +1758,7 @@ unsigned long long NavMesh::FixPortalsFromTriangleRemoval(void* owner__p, unsign
             unsigned short subCount /* src: GUESS (medium) */ = rec->subCount;
             if (subCount) {
                 do {
-                    unsigned int* arr /* src: GUESS (medium) */ = (unsigned int*)rec->unk18;  // src: GUESS (confidence: low) (read off the code: arr -> unsigned int*)
+                    unsigned int* arr /* src: GUESS (medium) */ = (unsigned int*)rec->portalIds;  // src: GUESS (confidence: low) (read off the code: arr -> unsigned int*)
                     unsigned int formId /* src: GUESS (medium) */;
                     if (arr && j < subCount)
                         formId = arr[j];
@@ -1773,13 +1773,13 @@ unsigned long long NavMesh::FixPortalsFromTriangleRemoval(void* owner__p, unsign
                                     Struct_1404bb6a0_slot* slot /* src: GUESS (medium) */ = (Struct_1404bb6a0_slot*)(*(char**)(uintptr_t)0x68 + 12 * (unsigned short)k);
                                     char* formObj /* src: GUESS (low) */ = (char*)&owner->ptr->unk28;
                                     unsigned int formKey /* src: GUESS (low) */ = (*(unsigned int (**)(char*))(*(char**)formObj + 8))(formObj);
-                                    if (slot->unk04 == formKey) {
-                                        unsigned short slotIndex /* src: GUESS (medium) */ = slot->unk08;
+                                    if (slot->navmeshId == formKey) {
+                                        unsigned short slotIndex /* src: GUESS (medium) */ = slot->triangleIndex;
                                         if (slotIndex != 0xFFFF) {
                                             if (index == slotIndex) {
                                                 BSNavmesh_DeleteExtraEdgeInfo(0x28, k--);
                                             } else if ((unsigned int)slotIndex >= owner->ptr->unk60) {
-                                                slot->unk08 = index;
+                                                slot->triangleIndex = index;
                                             }
                                         }
                                     }

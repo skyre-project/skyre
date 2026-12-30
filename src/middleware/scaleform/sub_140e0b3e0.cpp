@@ -16,7 +16,7 @@ namespace {
 // Struct_140e0b3e0_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e0b3e0_x10 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* preprocessParams;  // 40  src: GUESS (low)
 };
 }
 
@@ -24,10 +24,10 @@ namespace {
 // Struct_140e0b3e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e0b3e0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned char unk20[0x28];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x348];         // 48  src: SHAPE (embedded object: address only)
-    int unk390;                         // 390
+    void* loadStates;                        // 18  src: GUESS (low)
+    unsigned char logBase[0x28];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char stream[0x348];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int loadState;                         // 390  src: GUESS (medium)
     unsigned char _pad_394[0x4];
 };
 static_assert(sizeof(Struct_140e0b3e0_self) == 0x398, "Struct_140e0b3e0_self layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_140e0b3e0_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e0b3e0_unk38 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* bindHeap;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0b3e0_unk38) == 0x40, "Struct_140e0b3e0_unk38 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140e0b3e0_stateObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0b3e0_stateObj {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
+    float shapeScale;                        // 18  src: GUESS (low)
     char unk1C;                         // 1C
     unsigned char _pad_1D[0x3];
 };
@@ -70,9 +70,9 @@ struct Struct_140e0b3e0_record {
     int RefCount;                          // 08
     unsigned char _pad_C[0x4];
     void* pLib;                        // 10
-    int unk18;                          // 18
+    int characterId;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0b3e0_record) == 0x28, "Struct_140e0b3e0_record layout");
 }
@@ -101,38 +101,38 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
     void* v9;
 
     packedRect = (unsigned short)GFxLoadProcess_ReadU16((char*)self);
-    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->unk20, str_ShapeLoaderId, (int)packedRect);
+    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->logBase, str_ShapeLoaderId, (int)packedRect);
 
-    record = (Struct_140e0b3e0_record*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)(((Struct_140e0b3e0_unk38*)self->unk38)->unk38) + 0x50))(
-        ((Struct_140e0b3e0_unk38*)self->unk38)->unk38, 0x98, 0);
+    record = (Struct_140e0b3e0_record*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)(((Struct_140e0b3e0_unk38*)self->unk38)->bindHeap) + 0x50))(
+        ((Struct_140e0b3e0_unk38*)self->unk38)->bindHeap, 0x98, 0);
     if (record) {
         record->pLib = 0;
         record->__vftable = GFxResource_vftable;
         record->RefCount = 1;
-        record->unk18 = 0x40000;
+        record->characterId = 0x40000;
         record->__vftable = DAT_141a3ce18;
-        GFxConstShapeWithStyles_ctor(&record->unk20);
+        GFxConstShapeWithStyles_ctor(&record->shape);
     } else {
         record = 0;
     }
 
     rectSource = (int*)self->unk3E8;
     if (!rectSource)
-        rectSource = (int*)((Struct_140e0b3e0_self*)self)->unk48;
-    GFxConstShapeWithStyles_Read(&record->unk20, self, params[0], params[2] + params[3] + rectSource[0x14] - rectSource[0x15] - rectSource[0x13], true);
+        rectSource = (int*)((Struct_140e0b3e0_self*)self)->stream;
+    GFxConstShapeWithStyles_Read(&record->shape, self, params[0], params[2] + params[3] + rectSource[0x14] - rectSource[0x15] - rectSource[0x13], true);
 
-    stateObj = (Struct_140e0b3e0_stateObj*)((Struct_140e0b3e0_x10*)(((Struct_140e0b3e0_unk18*)(((Struct_140e0b3e0_self*)self)->unk18))->unk10))->unk40;
+    stateObj = (Struct_140e0b3e0_stateObj*)((Struct_140e0b3e0_x10*)(((Struct_140e0b3e0_unk18*)(((Struct_140e0b3e0_self*)self)->loadStates))->unk10))->preprocessParams;
     if (stateObj) {
         sub_140e77d60(dispatchArgs, stateObj->unk1C != 0 ? 0x10u : 0u, 0xFFFFFFFFu, 0xFFFFFFFFu);
-        (*(void (**)(void*, float, void*))((Struct_140e0b3e0_unk00*)record->__vftable)->unk58)(record, stateObj->unk18, dispatchArgs);  // retail: movss xmm1,[rsi+0x18] (rsi = stateObj); v9 was never set
+        (*(void (**)(void*, float, void*))((Struct_140e0b3e0_unk00*)record->__vftable)->unk58)(record, stateObj->shapeScale, dispatchArgs);  // retail: movss xmm1,[rsi+0x18] (rsi = stateObj); v9 was never set
         if (dispatchArgs[2])
             RefCountImpl_Release(dispatchArgs[2]);
         dispatchArgs[0] = GFxState_vftable;
         GRefCountImplCore_dtor_f3100(dispatchArgs);
     }
 
-    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->unk20, str_boundRect);
-    if (!(((Struct_140e0b3e0_self*)self)->unk390)) {
+    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->logBase, str_boundRect);
+    if (!(((Struct_140e0b3e0_self*)self)->loadState)) {
         rectCopy = packedRect;
         GFxMovieDataDef_LoadTaskData_AddResource(self->unk38, &rectCopy, record);
     }

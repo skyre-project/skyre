@@ -21,8 +21,8 @@ namespace {
 // Struct_14136cc40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136cc40_v11 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136cc40_v11) == 0x10, "Struct_14136cc40_v11 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_14136cc40_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136cc40_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136cc40_v10) == 0xC, "Struct_14136cc40_v10 layout");
 }
@@ -62,7 +62,7 @@ struct Opaque_14136cc40_a4;
 namespace {
 // Struct_14136cc40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136cc40_a2 {
-    void* unk00;                        // 00
+    void* target;                        // 00  src: GUESS (medium)
     void* control;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136cc40_a2) == 0x10, "Struct_14136cc40_a2 layout");
@@ -71,11 +71,11 @@ static_assert(sizeof(Struct_14136cc40_a2) == 0x10, "Struct_14136cc40_a2 layout")
 namespace {
 // Struct_14136cc40_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136cc40_v8 {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x1];  // 20 only its address is used: extent unknown
+    unsigned char inlineText[0x1];  // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136cc40_v8) == 0x28, "Struct_14136cc40_v8 layout");
 }
@@ -137,18 +137,18 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
         Struct_14136cc40_v8* urlText = (Struct_14136cc40_v8*)&url;
         bnet_Url_AppendPath((char*)&url, pathSuffix);
 
-        void* unk00 = urlText->unk00;
+        void* unk00 = urlText->text;
         if (urlText->unk10 == unk00) {
-            unk00 = &urlText->unk20;
+            unk00 = &urlText->inlineText;
         }
 
         bnet_Request_ctor_d39a0(self, 10, unk00, 2, 0, 0);
         *(void**)self = vtbl_141af2bd8;
         JsonWriter_ctor_ffec0((char*)self->unk21FB8);
 
-        (((Struct_14136cc40_a1_3*)self)->unk23028) = body->unk00;
+        (((Struct_14136cc40_a1_3*)self)->unk23028) = body->target;
         (((Struct_14136cc40_a1_3*)self)->unk23030) = body->control;
-        body->unk00 = nullptr;
+        body->target = nullptr;
         body->control = nullptr;
         (((Struct_14136cc40_a1_3*)self)->unk23038) = nullptr;
 
@@ -164,10 +164,10 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
     SP sp = {nullptr, nullptr};
     Struct_14136cc40_v10* unk08 = (Struct_14136cc40_v10*)object->control;
     if (unk08) {
-        _InterlockedIncrement((volatile long*)&unk08->unk08);
+        _InterlockedIncrement((volatile long*)&unk08->useCount);
         unk08 = (Struct_14136cc40_v10*)object->control;
     }
-    sp.ptr = object->unk00;
+    sp.ptr = object->target;
     sp.ctrl = unk08;
 
     bnet_Request_AddSessionToken(self, sp, false);
@@ -176,9 +176,9 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
 
     Struct_14136cc40_v11* control = (Struct_14136cc40_v11*)object->control;
     if (control) {
-        if (_InterlockedExchangeAdd((volatile long*)&control->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&control->useCount, -1) == 1) {
             (**(void (***)(void*))control)(control);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
-            if (_InterlockedExchangeAdd((volatile long*)&control->unk0C, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&control->weakCount, -1) == 1) {
                 (*(void (**)(void*))(*(char**)control + 8))(control);
             }
         }

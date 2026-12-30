@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_1413bcc20_a1) == 0x23030, "Struct_1413bcc20_a1 layou
 namespace {
 // Struct_1413bcc20_span: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413bcc20_span {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bcc20_span) == 0x10, "Struct_1413bcc20_span layout");
 }
@@ -39,15 +39,15 @@ namespace {
 // Struct_1413bcc20_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413bcc20_dst {
     unsigned char _pad_0[0x98];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
-    unsigned char unkA0[0x8];           // A0
-    unsigned long long unkA8;           // A8
-    char unkB0;                         // B0
+    int status;                          // 98  src: GUESS (medium)
+    int code;                          // 9C  src: GUESS (medium)
+    unsigned char message[0x8];           // A0  src: GUESS (medium)
+    unsigned long long messageLength;           // A8  src: GUESS (medium)
+    char messageText;                         // B0  src: GUESS (medium)
     unsigned char _pad_B1[0x1FF];
-    unsigned char unk2B0[0x8];          // 2B0
-    unsigned long long unk2B8;          // 2B8
-    char unk2C0;                        // 2C0
+    unsigned char details[0x8];          // 2B0  src: GUESS (low)
+    unsigned long long detailsLength;          // 2B8  src: GUESS (low)
+    char detailsText;                        // 2C0  src: GUESS (low)
     unsigned char _pad_2C1[0x7];
 };
 static_assert(sizeof(Struct_1413bcc20_dst) == 0x2C8, "Struct_1413bcc20_dst layout");
@@ -107,8 +107,8 @@ extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* client /* src: GUESS (me
     accum.buf[0] = 0;
     u64 cur_len = 0;
 
-    const char* p = (const char*)span->unk00;
-    const char* end = p + span->unk08;
+    const char* p = (const char*)span->text;
+    const char* end = p + span->length;
     bool esc = false;
 
     if (p != end) {
@@ -161,18 +161,18 @@ extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* client /* src: GUESS (me
         TempRecord tmp(reply->status, reply->code, accum.buf, cur_len);
 
         Struct_1413bcc20_dst* dst = (Struct_1413bcc20_dst*)client->unk23028;
-        dst->unk98 = tmp.f0;
-        dst->unk9C = tmp.f4;
+        dst->status = tmp.f0;
+        dst->code = tmp.f4;
 
-        dst->unkA8 = 0;
-        dst->unkB0 = 0;
-        FixedString_Append_8baf0(&dst->unkA0, tmp.s1.s.buf, tmp.s1.s.len);
+        dst->messageLength = 0;
+        dst->messageText = 0;
+        FixedString_Append_8baf0(&dst->message, tmp.s1.s.buf, tmp.s1.s.len);
         tmp.s1.s.len = 0;
         tmp.s1.s.buf[0] = 0;
 
-        dst->unk2B8 = 0;
-        dst->unk2C0 = 0;
-        FixedString_Append_8baf0(&dst->unk2B0, tmp.s2.s.buf, tmp.s2.s.len);
+        dst->detailsLength = 0;
+        dst->detailsText = 0;
+        FixedString_Append_8baf0(&dst->details, tmp.s2.s.buf, tmp.s2.s.len);
     }
 
     Struct_1413bcc20_vtbl* vtbl = (Struct_1413bcc20_vtbl*)*(char**)client;

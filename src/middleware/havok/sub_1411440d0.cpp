@@ -16,7 +16,7 @@ namespace {
 // Struct_1411440d0_dstF: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411440d0_dstF {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int indexB;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411440d0_dstF) == 0x8, "Struct_1411440d0_dstF layout");
 }
@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_1411440d0_dstF) == 0x8, "Struct_1411440d0_dstF layou
 namespace {
 // Struct_1411440d0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411440d0_v {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411440d0_v) == 0x28, "Struct_1411440d0_v layout");
 }
@@ -35,11 +35,11 @@ namespace {
 // Struct_1411440d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411440d0_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* firstVertex;                        // 18  src: GUESS (medium)
     int vCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* firstFace;                        // 30  src: GUESS (medium)
+    int faceCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1411440d0_a1) == 0x40, "Struct_1411440d0_a1 layout");
@@ -50,11 +50,11 @@ namespace {
 struct Struct_1411440d0_f {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long vertexA;           // 10  src: GUESS (medium)
+    unsigned long long vertexB;           // 18  src: GUESS (medium)
+    unsigned long long vertexC;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x30];
-    int unk58;  // 58
+    int material;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1411440d0_f) == 0x60, "Struct_1411440d0_f layout");
@@ -80,7 +80,7 @@ extern "C" void* DAT_1420bce08;
 
 }  // namespace
 extern "C" void sub_1411440d0(Struct_1411440d0_a1* patch /* src: GUESS (medium) */, hkGeometry* geom /* src: GUESS (medium) */, bool flip /* src: GUESS (medium) */) {
-    if (patch->unk38 <= 0)
+    if (patch->faceCount <= 0)
         return;
 
     int cap1 = geom->vertices.capacityAndFlags & 0x3FFFFFFF;
@@ -95,7 +95,7 @@ extern "C" void sub_1411440d0(Struct_1411440d0_a1* patch /* src: GUESS (medium) 
     }
     geom->vertices.size += add1;
 
-    int add2 = patch->unk38;
+    int add2 = patch->faceCount;
     int64_t cnt2 = geom->triangles.size;
     int cap2 = geom->triangles.capacityAndFlags & 0x3FFFFFFF;
     __m128* dstV = &((__m128*)geom->vertices.data)[cnt1];
@@ -116,21 +116,21 @@ extern "C" void sub_1411440d0(Struct_1411440d0_a1* patch /* src: GUESS (medium) 
     map.count = 0;
     hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, &hkContainerHeapAllocator_s_alloc, vCount + 1);
 
-    for (Struct_1411440d0_v* v = (Struct_1411440d0_v*)patch->unk18; v; v = (Struct_1411440d0_v*)v->unk00) {
+    for (Struct_1411440d0_v* v = (Struct_1411440d0_v*)patch->firstVertex; v; v = (Struct_1411440d0_v*)v->next) {
         int idx = (map.count & 0x7FFFFFFF) + (int)cnt1;
         hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)v, (unsigned long long)(int64_t)idx);
-        *dstV++ = *(__m128*)&v->unk20;
+        *dstV++ = *(__m128*)&v->position;
     }
 
-    Struct_1411440d0_f* f = (Struct_1411440d0_f*)patch->unk30;
+    Struct_1411440d0_f* f = (Struct_1411440d0_f*)patch->firstFace;
     if (f) {
-        int32_t* p = &dstF->unk04;
+        int32_t* p = &dstF->indexB;
         do {
-            p[-1] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->unk10, ~0ULL);
-            p[0] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->unk18, ~0ULL);
-            int i2 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->unk20, ~0ULL);
+            p[-1] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->vertexA, ~0ULL);
+            p[0] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->vertexB, ~0ULL);
+            int i2 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->vertexC, ~0ULL);
             p[1] = i2;
-            p[2] = f->unk58;
+            p[2] = f->material;
             if (flip) {
                 int32_t t = p[0];
                 p[0] = i2;

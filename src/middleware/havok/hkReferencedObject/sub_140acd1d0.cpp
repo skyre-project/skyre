@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_140acd1d0_blk) == 0x88, "Struct_140acd1d0_blk layout
 namespace {
 // Struct_140acd1d0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acd1d0_e {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* splitName;                        // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140acd1d0_e) == 0x20, "Struct_140acd1d0_e layout");
@@ -91,8 +91,8 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
     Timers* t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140acd1d0_e* e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
-        e->unk00 = str_LthkbBehaviorGraphGenerate;
-        e->unk10 = str_StpreGenerate;
+        e->label = str_LthkbBehaviorGraphGenerate;
+        e->splitName = str_StpreGenerate;
         e->tsc = __rdtsc();
         t->cur = (char*)&e->unk18;
     }
@@ -160,18 +160,18 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
     t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
-        e->unk00 = str_StgenerateInternal;
+        e->label = str_StgenerateInternal;
         e->tsc = __rdtsc();
-        t->cur = (char*)&e->unk10;
+        t->cur = (char*)&e->splitName;
     }
     hkbBehaviorGraph_generateInternal(graph, &f, t);
 
     t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
-        e->unk00 = str_StpostGenerate;
+        e->label = str_StpostGenerate;
         e->tsc = __rdtsc();
-        t->cur = (char*)&e->unk10;
+        t->cur = (char*)&e->splitName;
     }
     sub_140acdd80((char*)graph, &f, t);
 
@@ -179,11 +179,11 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
     e = (Struct_140acd1d0_e*)t->cur;
     unsigned long long hi = 0;
     if ((char*)e < t->end) {
-        e->unk00 = str_lt;
+        e->label = str_lt;
         unsigned long long tsc = __rdtsc();
         hi = (tsc >> 32) << 32;
         e->tsc = tsc;
-        t->cur = (char*)&e->unk10;
+        t->cur = (char*)&e->splitName;
     }
     return hkLocalArray_void_dtor_d1920(&f, hi, t);
 }

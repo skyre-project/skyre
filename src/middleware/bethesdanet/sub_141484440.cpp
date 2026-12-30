@@ -8,14 +8,14 @@ struct Struct_141484440_a1 {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x1];
-    unsigned char unk11;  // 11
+    unsigned char isTerminated;  // 11  src: GUESS (medium)
     unsigned char _pad_12[0x26];
     long long unk38;  // 38
     unsigned char _pad_40[0x1050];
-    unsigned char unk1090[0x8];         // 1090  src: SHAPE (embedded object: address only)
-    long long unk1098;                  // 1098
-    long long unk10A0;                  // 10A0
-    unsigned char unk10A8[0x8];         // 10A8  src: SHAPE (embedded object: address only)
+    unsigned char jobQueues[0x8];         // 1090  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long callback;                  // 1098  src: GUESS (medium)
+    long long callbackDeleter;                  // 10A0  src: GUESS (medium)
+    unsigned char pendingOperation[0x8];         // 10A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141484440_a1) == 0x10B0, "Struct_141484440_a1 layout");
 }
@@ -37,16 +37,16 @@ struct CallbackPair {
 }  // namespace
 
 extern "C" void sub_141484440(Struct_141484440_a1* self /* src: GUESS (medium) */) {
-    if (self->unk11) {
-        if (!(uint8_t)bnet_AsyncOperationProxy_IsPending((char*)&self->unk10A8)) {
-            if (self->unk1098 != 0) {
+    if (self->isTerminated) {
+        if (!(uint8_t)bnet_AsyncOperationProxy_IsPending((char*)&self->pendingOperation)) {
+            if (self->callback != 0) {
                 self->unk38 = self->unk08;
                 CallbackPair pair;
-                pair.ptr = self->unk1098;
-                pair.deleter = (void (*)(long long))self->unk10A0;
-                self->unk1098 = 0;
-                self->unk10A0 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk1090, &pair.ptr);
+                pair.ptr = self->callback;
+                pair.deleter = (void (*)(long long))self->callbackDeleter;
+                self->callback = 0;
+                self->callbackDeleter = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueues, &pair.ptr);
             }
         }
     }

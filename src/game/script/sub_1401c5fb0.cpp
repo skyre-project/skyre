@@ -9,8 +9,8 @@ namespace {
 // Struct_1401c5fb0_home: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_1401c5fb0_home {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long item;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -18,8 +18,8 @@ namespace {
 // Struct_1401c5fb0_e: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1401c5fb0_e {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long item;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1401c5fb0_cand: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1401c5fb0_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,8 +35,8 @@ namespace {
 // Struct_1401c5fb0_freeSlot: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1401c5fb0_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long item;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_1401c5fb0_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1401c5fb0_prev {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_1401c5fb0_scan: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1401c5fb0_scan {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -77,14 +77,14 @@ extern "C" char sub_1401c5fb0(clib::BSTScatterTableBody* table /* src: GUESS (me
     {
         unsigned mask = table->capacity - 1;  // src: GUESS (high)
         u64* home = entries + 3ull * (hash & mask);  // src: GUESS (high)
-        if (((Struct_1401c5fb0_home*)home)->unk10) {
+        if (((Struct_1401c5fb0_home*)home)->next) {
             u64* e = home;  // src: GUESS (medium)
             do {
                 if (*e == *key) {
-                    ((Struct_1401c5fb0_e*)e)->unk08 = *value;
+                    ((Struct_1401c5fb0_e*)e)->item = *value;
                     return 1;
                 }
-                e = (u64*)((Struct_1401c5fb0_e*)e)->unk10;
+                e = (u64*)((Struct_1401c5fb0_e*)e)->next;
             } while (e != (u64*)table->sentinel);
             unsigned freeCount = table->free;  // src: GUESS (high)
             u64* freeSlot = 0;  // src: GUESS (high)
@@ -94,7 +94,7 @@ extern "C" char sub_1401c5fb0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 cur = mask & (cur - 1);
                 table->good = cur;
                 u64* cand = entries + 3ull * cur;  // src: GUESS (medium)
-                if (((Struct_1401c5fb0_cand*)cand)->unk10) cand = freeSlot;
+                if (((Struct_1401c5fb0_cand*)cand)->next) cand = freeSlot;
                 freeSlot = cand;
             } while (!freeSlot);
             table->free = freeCount - 1;
@@ -102,28 +102,28 @@ extern "C" char sub_1401c5fb0(clib::BSTScatterTableBody* table /* src: GUESS (me
             BSCRC32_CRC_8Bytes(&homeHash, *home);
             u64* homeOfOccupant = entries + 3ull * (homeHash & (table->capacity - 1));  // src: GUESS (medium)
             if (home == homeOfOccupant) {
-                u64 next = ((Struct_1401c5fb0_home*)home)->unk10;  // src: GUESS (medium)
+                u64 next = ((Struct_1401c5fb0_home*)home)->next;  // src: GUESS (medium)
                 BSFixedString_ctor_b1040(freeSlot, key);
-                ((Struct_1401c5fb0_freeSlot*)freeSlot)->unk08 = *value;
-                ((Struct_1401c5fb0_freeSlot*)freeSlot)->unk10 = next;
-                ((Struct_1401c5fb0_home*)home)->unk10 = (u64)freeSlot;
+                ((Struct_1401c5fb0_freeSlot*)freeSlot)->item = *value;
+                ((Struct_1401c5fb0_freeSlot*)freeSlot)->next = next;
+                ((Struct_1401c5fb0_home*)home)->next = (u64)freeSlot;
             } else {
                 u64* prev = homeOfOccupant;  // src: GUESS (medium)
-                for (u64* scan = (u64*)((Struct_1401c5fb0_prev*)prev)->unk10; scan != home; scan = (u64*)((Struct_1401c5fb0_scan*)scan)->unk10) prev = scan;  // src: GUESS (medium)
+                for (u64* scan = (u64*)((Struct_1401c5fb0_prev*)prev)->next; scan != home; scan = (u64*)((Struct_1401c5fb0_scan*)scan)->next) prev = scan;  // src: GUESS (medium)
                 freeSlot[0] = home[0];
-                ((Struct_1401c5fb0_freeSlot*)freeSlot)->unk08 = ((Struct_1401c5fb0_home*)home)->unk08;
-                ((Struct_1401c5fb0_freeSlot*)freeSlot)->unk10 = ((Struct_1401c5fb0_home*)home)->unk10;
-                ((Struct_1401c5fb0_prev*)prev)->unk10 = (u64)freeSlot;
+                ((Struct_1401c5fb0_freeSlot*)freeSlot)->item = ((Struct_1401c5fb0_home*)home)->item;
+                ((Struct_1401c5fb0_freeSlot*)freeSlot)->next = ((Struct_1401c5fb0_home*)home)->next;
+                ((Struct_1401c5fb0_prev*)prev)->next = (u64)freeSlot;
                 u64 sentinel = (u64)table->sentinel;  // src: GUESS (medium)
                 BSFixedString_ctor_b1040(home, key);
-                ((Struct_1401c5fb0_home*)home)->unk08 = *value;
-                ((Struct_1401c5fb0_home*)home)->unk10 = sentinel;
+                ((Struct_1401c5fb0_home*)home)->item = *value;
+                ((Struct_1401c5fb0_home*)home)->next = sentinel;
             }
         } else {
             u64 sentinel = (u64)table->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(home, key);
-            ((Struct_1401c5fb0_home*)home)->unk08 = *value;
-            ((Struct_1401c5fb0_home*)home)->unk10 = sentinel;
+            ((Struct_1401c5fb0_home*)home)->item = *value;
+            ((Struct_1401c5fb0_home*)home)->next = sentinel;
             --table->free;
         }
         return 1;

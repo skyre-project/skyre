@@ -120,7 +120,7 @@ static_assert(sizeof(Struct_14085e140_request) == 0x158, "Struct_14085e140_reque
 namespace {
 // Struct_14088f400_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088f400_request {
-    char* unk00;  // 00
+    char* _refCount;  // 00  src: GUESS (low) (field of CombatPathingRequest)
     unsigned char _pad_8[0x110];
     unsigned long long unk118;          // 118
     unsigned long long unk120;          // 120
@@ -328,7 +328,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_14088f400() {
     Struct_14088f400_request* request = (Struct_14088f400_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (medium)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
+        request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
         request->unk118 = 0;
         request->unk120 = 0;
         request->unk128 = 0;

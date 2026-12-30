@@ -25,7 +25,7 @@ namespace {
 // Struct_1415fe5b0_button3B: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe5b0_button3B {
     void* unk00;                        // 00
-    char unk08;                         // 08
+    char isActive;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415fe5b0_button3B) == 0x10, "Struct_1415fe5b0_button3B layout");
@@ -36,36 +36,36 @@ namespace {
 struct Struct_1415fe5b0_self {
     unsigned char _pad_0[0x6C];
     float prev;                        // 6C  src: GUESS (low)
-    float unk70;                        // 70
-    float unk74;                        // 74
-    int unk78;                          // 78
+    float startOffset;                        // 70  src: GUESS (medium)
+    float targetOffset;                        // 74  src: GUESS (medium)
+    int isAnimating;                          // 78  src: GUESS (low)
     float blend;                        // 7C  src: GUESS (low)
     long long unk80;                    // 80
-    float unk88;                        // 88
+    float rowHeight;                        // 88  src: GUESS (low)
     unsigned char _pad_8C[0xC];
-    long long unk98;                    // 98
-    long long unkA0;                    // A0
+    long long entriesBegin;                    // 98  src: GUESS (medium)
+    long long entriesEnd;                    // A0  src: GUESS (medium)
     unsigned char _pad_A8[0x8];
-    Struct_1415fe5b0_button3A* unkB0;  // B0
+    Struct_1415fe5b0_button3A* nextButton;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x8];
-    Struct_1415fe5b0_button3B* unkC0;  // C0
+    Struct_1415fe5b0_button3B* prevButton;  // C0  src: GUESS (low)
     unsigned char _pad_C8[0x28];
-    int unkF0;  // F0
+    int slotCount;  // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_1415fe5b0_self) == 0xF8, "Struct_1415fe5b0_self layout");
 }
 extern "C" char DAT_141b59cc8[];
 extern "C" void** sub_1415fe5b0(Struct_1415fe5b0_self* self /* src: GUESS (high) */, __int64 unusedArg /* src: GUESS (low) */) {
-    float clampedTarget = self->unk74 - 200.0f;  // src: GUESS (medium)
-    __int64 elementCount = (self->unkA0 - self->unk98) >> 2;  // src: GUESS (medium)
+    float clampedTarget = self->targetOffset - 200.0f;  // src: GUESS (medium)
+    __int64 elementCount = (self->entriesEnd - self->entriesBegin) >> 2;  // src: GUESS (medium)
     float countF = elementCount;  // src: GUESS (medium)
     // unsigned fixup for negative 64-bit counts
     if (elementCount < 0) countF = countF + 1.8446744e19f;
-    float shortfall = (float)self->unkF0 - countF;  // src: GUESS (medium)
-    float upperLimit = (2.3f - shortfall) * self->unk88;  // src: GUESS (medium)
+    float shortfall = (float)self->slotCount - countF;  // src: GUESS (medium)
+    float upperLimit = (2.3f - shortfall) * self->rowHeight;  // src: GUESS (medium)
     if (!(clampedTarget > upperLimit)) clampedTarget = upperLimit;
-    if (self->unk74 != clampedTarget) {
+    if (self->targetOffset != clampedTarget) {
         float prevValue = self->prev;  // src: GUESS (medium)
         float blend;  // src: GUESS (low)
         float storedPrev;  // src: GUESS (low)
@@ -78,23 +78,23 @@ extern "C" void** sub_1415fe5b0(Struct_1415fe5b0_self* self /* src: GUESS (high)
         }
         self->prev = storedPrev;
         self->unk80 = 0;
-        self->unk70 = prevValue;
-        self->unk74 = clampedTarget;
+        self->startOffset = prevValue;
+        self->targetOffset = clampedTarget;
         self->blend = blend;
-        self->unk78 = 1;
+        self->isAnimating = 1;
     }
-    Struct_1415fe5b0_button3A* button3A = self->unkB0;  // src: GUESS (medium)
+    Struct_1415fe5b0_button3A* button3A = self->nextButton;  // src: GUESS (medium)
     bool active = clampedTarget > upperLimit;  // src: GUESS (medium)
     if ((char*)button3A->unk00 == UI_Button3_vftable) {
         button3A->active = active;
     } else {
         (*(void (**)(void*, bool))(button3A->unk00)->unk28)(button3A, active);
     }
-    Struct_1415fe5b0_button3B* button3B = self->unkC0;  // src: GUESS (medium)
+    Struct_1415fe5b0_button3B* button3B = self->prevButton;  // src: GUESS (medium)
     void** vtbl = (void**)button3B->unk00;  // src: GUESS (medium)
     void** result = vtbl;
     if ((char*)button3B->unk00 == UI_Button3_vftable) {
-        button3B->unk08 = 1;
+        button3B->isActive = 1;
     } else {
         return ((void** (*)(void*, bool))result[5])(button3B, true);
     }

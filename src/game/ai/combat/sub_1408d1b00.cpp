@@ -12,7 +12,7 @@ namespace {
 // Struct_1408d1b00_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d1b00_unk6A0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContext[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d1b00_unk6A0) == 0x130, "Struct_1408d1b00_unk6A0 layout");
 }
@@ -44,8 +44,8 @@ namespace {
 // Struct_1408d1b00_ctxC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d1b00_ctxC {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    void* combatController;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d1b00_ctxC) == 0x30, "Struct_1408d1b00_ctxC layout");
 }
@@ -65,7 +65,7 @@ struct Struct_1408d1b00_src {
     unsigned char _pad_0[0x28];
     unsigned int keyLo;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* keyPtr;  // D0  src: GUESS (low)
 };
@@ -87,8 +87,8 @@ namespace {
 // Struct_1408d1b00_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d1b00_target {
     unsigned char _pad_0[0x18];
-    Struct_1408d1b00_target_unk18* unk18;  // 18
-    void* unk20;                           // 20
+    Struct_1408d1b00_target_unk18* shoutState;  // 18  src: GUESS (low)
+    void* shout;                           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d1b00_target) == 0x28, "Struct_1408d1b00_target layout");
 }
@@ -105,7 +105,7 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
     ByteBuffer_ReserveAdvance(base, entry, 0x28);  // src: GUESS (low)
     Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->unk08);  // src: GUESS (medium)
     Struct_1408d1b00_threadCtx* threadCtx = (Struct_1408d1b00_threadCtx*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->ctxB)->unk128);  // src: GUESS (medium)
+    __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->ctxB)->currentContext);  // src: GUESS (medium)
     unsigned key[6];  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)key, loaded);
     Struct_1408d1b00_ctxC* heldRef = 0;  // src: GUESS (medium)
@@ -117,14 +117,14 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
     // `v11 = *v11` handed sub_1408b3f80 a garbage node -> read of -1 in sub_1401536e0 on the dragon fight)
     Struct_1408b3f80* node = (Struct_1408b3f80*)(*(*resolver)((void*)lookupArg));  // src: GUESS (low)
     CombatBehaviorContextMagic_ctor(target, node);
-    target->unk20 = node->unk10;
-    if (target->unk18) {
+    target->shout = node->unk10;
+    if (target->shoutState) {
         Struct_1408d1b00_ctxB* ctxB = threadCtx->ctxB;  // src: GUESS (low)
         Struct_1408d1b00_ctxC* ctxC = ctxB->ctxC;  // src: GUESS (low)
-        Struct_1408d1b00_src* src = (Struct_1408d1b00_src*)ctxC->unk20;  // src: GUESS (low)
+        Struct_1408d1b00_src* src = (Struct_1408d1b00_src*)ctxC->combatController;  // src: GUESS (low)
         unsigned keyLo;  // src: GUESS (low)
         Actor* keyPtr;  // src: GUESS (low)
-        if (src->unkC8) {
+        if (src->cacheCount) {
             keyPtr = (Actor*)src->keyPtr;
             keyLo = 0;
         } else {
@@ -142,13 +142,13 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
         }
         outRef[1] = keyPtr;
         float baseValue = *(float*)fCombatShoutReleaseTime;  // src: GUESS (medium)
-        int scale = TESShout_GetHighestVariation(target->unk20);  // src: GUESS (medium)
-        target->unk18->unk98 = sub_1406d9310(keyPtr, scale) + baseValue;
-        target->unk18->unk3C |= 0x400u;
+        int scale = TESShout_GetHighestVariation(target->shout);  // src: GUESS (medium)
+        target->shoutState->unk98 = sub_1406d9310(keyPtr, scale) + baseValue;
+        target->shoutState->unk3C |= 0x400u;
         if (heldRef) {
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1);  // src: GUESS (medium)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (medium)
             if (((prevCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+                ((NiRefObject*)&heldRef->combatController)->DeleteThis();
         }
     }
     return entry;  // src: GUESS (low)

@@ -33,9 +33,9 @@ namespace {
 // Struct_140f5d220_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5d220_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int bytesWritten;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeProc;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5d220_stream) == 0x20, "Struct_140f5d220_stream layout");
 }
@@ -87,20 +87,20 @@ int NiBlendInterpolator__InterpArrayItem::SaveBinary(void* ctx__p) {
     int itemSize = 4;  // element size passed to the stream write; reused per field (src: GUESS (low))
     (*(void (**)(void*, void*))(ctx->unk00)->unk60)(ctx, record->interpolator);
     Struct_140f5d220_stream* stream = (Struct_140f5d220_stream*)ctx->stream;  // src: GUESS (medium) stream object at ctx+0x2a0
-    int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->weight, 4, &itemSize, 1);  // src: GUESS (low)
+    int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeProc))(stream, &record->weight, 4, &itemSize, 1);  // src: GUESS (low)
     itemSize = 4;
-    stream->unk08 += bytesWritten;
+    stream->bytesWritten += bytesWritten;
     stream = (Struct_140f5d220_stream*)ctx->stream;
-    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->normalizedWeight, 4, &itemSize, 1);
+    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeProc))(stream, &record->normalizedWeight, 4, &itemSize, 1);
     itemSize = 1;
-    stream->unk08 += bytesWritten;
+    stream->bytesWritten += bytesWritten;
     stream = (Struct_140f5d220_stream*)ctx->stream;
-    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->priority, 1, &itemSize, 1);
+    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeProc))(stream, &record->priority, 1, &itemSize, 1);
     itemSize = 4;
-    stream->unk08 += bytesWritten;
+    stream->bytesWritten += bytesWritten;
     stream = (Struct_140f5d220_stream*)ctx->stream;
-    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->easeSpinner, 4, &itemSize, 1);
-    stream->unk08 += bytesWritten;
+    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeProc))(stream, &record->easeSpinner, 4, &itemSize, 1);
+    stream->bytesWritten += bytesWritten;
     return bytesWritten;  // src: GUESS (low)
 }
 

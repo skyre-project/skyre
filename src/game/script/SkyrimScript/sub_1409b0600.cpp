@@ -7,8 +7,8 @@ namespace {
 // Struct_1409b0600_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b0600_elem {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* item;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b0600_elem) == 0x18, "Struct_1409b0600_elem layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_1409b0600_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b0600_base {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* item;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b0600_base) == 0x18, "Struct_1409b0600_base layout");
 }
@@ -27,11 +27,11 @@ namespace {
 // Struct_1409b0600_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b0600_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int goodIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b0600_self) == 0x28, "Struct_1409b0600_self layout");
 }
@@ -43,16 +43,16 @@ extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1409b0600(Struct_1409b0600_self* self /* src: GUESS (medium) */, long long (*callback)(void*, void*) /* src: GUESS (medium) */, bool clearTable /* src: GUESS (medium) */) {
     long long result = 0;
-    Struct_1409b0600_elem* elem = (Struct_1409b0600_elem*)self->unk20;  // src: GUESS (medium) element array base
+    Struct_1409b0600_elem* elem = (Struct_1409b0600_elem*)self->entries;  // src: GUESS (medium) element array base
     if (elem) {
-        int remaining = self->unk04;  // src: GUESS (medium) element count
+        int remaining = self->capacity;  // src: GUESS (medium) element count
         if (remaining) {
             do {
                 --remaining;
-                if (elem->unk10) {
-                    result = callback(elem, &elem->unk08);
-                    volatile int* refCounted = *(volatile int**)&elem->unk08;  // src: GUESS (medium) refcounted object
-                    elem->unk10 = 0;
+                if (elem->next) {
+                    result = callback(elem, &elem->item);
+                    volatile int* refCounted = *(volatile int**)&elem->item;  // src: GUESS (medium) refcounted object
+                    elem->next = 0;
                     if (refCounted) {
                         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)refCounted, -1);
                         if ((int)result == 1) {
@@ -63,23 +63,23 @@ extern "C" long long sub_1409b0600(Struct_1409b0600_self* self /* src: GUESS (me
                 }
                 ++elem;
             } while (remaining);
-            remaining = self->unk04;
+            remaining = self->capacity;
         }
         if (clearTable) {
             // clear the table under the global lock (MemoryManager::Deallocate)
-            Struct_1409b0600_base* base = (Struct_1409b0600_base*)self->unk20;  // src: GUESS (medium) table base to free
+            Struct_1409b0600_base* base = (Struct_1409b0600_base*)self->entries;  // src: GUESS (medium) table base to free
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(base, false);
-            self->unk04 = 0;
+            self->capacity = 0;
             remaining = 0;
-            self->unk20 = 0;
+            self->entries = 0;
         }
-        self->unk08 = remaining;
-        self->unk0C = remaining;
+        self->freeCount = remaining;
+        self->goodIndex = remaining;
     } else {
-        *(long long*)&self->unk04 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1409b0600_self)
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1409b0600_self)
+        self->goodIndex = 0;
     }
     return result;
 }

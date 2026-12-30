@@ -15,7 +15,7 @@ namespace {
 // Struct_140514e60_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514e60_holder {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514e60_holder) == 0x18, "Struct_140514e60_holder layout");
 }
@@ -39,12 +39,12 @@ struct Struct_140514e60_self {
     unsigned char _pad_0[0x40];
     void* table;                        // 40  src: GUESS (low)
     int capacity;                          // 48  src: GUESS (low)
-    int unk4C;                          // 4C
-    int unk50;                          // 50
+    int freeCount;                          // 4C  src: GUESS (medium)
+    int entryCount;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x8];
-    int unk5C;  // 5C
+    int lock;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0xC8];
-    unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
+    unsigned char pendingQueue[0x1];  // 128 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514e60_self) == 0x130, "Struct_140514e60_self layout");
 }
@@ -56,7 +56,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a
 
 extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* node /* src: GUESS (medium) (hash-set entry being retired) */, int depth /* src: GUESS (low) (passed on as a3+1 to the deferred path) */) {
     int state;  // src: GUESS (medium) (0 = done, 2 = checked, 3 = slot probing)
-    if (_InterlockedCompareExchange((volatile long*)&self->unk5C, 0x80000000, 0) != 0) goto fallback;
+    if (_InterlockedCompareExchange((volatile long*)&self->lock, 0x80000000, 0) != 0) goto fallback;
     state = 2;
     if (BGSBtrDB_DBTraits_IsReleasable(node, &node->unk28) &&
         _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
@@ -70,17 +70,17 @@ extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* nod
             if (!--cap) goto done;
         }
         tbl[idx] = g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry;
-        ++self->unk4C;
-        --self->unk50;
+        ++self->freeCount;
+        --self->entryCount;
         state = 0;
     done:
         _mm_mfence();
     }
-    self->unk5C = 0;  // release table lock
+    self->lock = 0;  // release table lock
     if (state &&
         (state != 3 || _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
     fallback:
-        BSResource_EntryQueue_Push_14ca0(&self->unk128, node, depth + 1);
+        BSResource_EntryQueue_Push_14ca0(&self->pendingQueue, node, depth + 1);
     } else {
         BGSTerrainChunk* payload = (BGSTerrainChunk*)node->unk28;  // src: GUESS (medium) (0x28-byte owned object)
         if (payload) {
@@ -91,13 +91,13 @@ extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* nod
         if (node) {
             Struct_140514e60_holder* holder = (Struct_140514e60_holder*)node->unk20;  // src: GUESS (medium) (refcounted holder, released via CAS -0x1000)
             if (holder) {
-                long o = *(volatile long*)&holder->unk10;  // src: GUESS (low) (current refcount word for CAS loop)
+                long o = *(volatile long*)&holder->refCount;  // src: GUESS (low) (current refcount word for CAS loop)
                 long p;  // src: GUESS (low) (expected value for CAS loop)
                 long nv;  // src: GUESS (low) (new refcount word)
                 do {
                     p = o;
                     nv = p - 0x1000;
-                    o = _InterlockedCompareExchange((volatile long*)&holder->unk10, nv, p);
+                    o = _InterlockedCompareExchange((volatile long*)&holder->refCount, nv, p);
                 } while (o != p);
                 if ((nv & 0xfffff000) == 0) ((PolymorphicObject*)holder)->DeletingDtor(1);
             }

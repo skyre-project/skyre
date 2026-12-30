@@ -14,14 +14,14 @@
 namespace {
 // Struct_140b9d340_m_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b9d340_m_data {
-    unsigned char unk00[0x30];  // 00
+    unsigned char surfaceVelocity[0x30];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140b9d340_m_data_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b9d340_m_data_b {
-    unsigned char unk00[0x10];  // 00
+    unsigned char velocity[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -38,8 +38,8 @@ namespace {
 // Struct_140b9d340_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9d340_a1_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x98];          // 20  src: SHAPE (embedded object: address only)
-    float unkB8;                        // B8
+    unsigned char listeners[0x98];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float maxSurfaceSpeed;                        // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9d340_a1_2) == 0xBC, "Struct_140b9d340_a1_2 layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_140b9d340_tlsProf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9d340_tlsProf {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9d340_tlsProf) == 0x20, "Struct_140b9d340_tlsProf layout");
 }
@@ -152,12 +152,12 @@ extern "C" uint32_t DAT_14325a8e0;
 extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (low) */, __m128* desiredMove /* src: GUESS (low) */, __m128* outResult /* src: GUESS (low) */, bhkCharacterPointCollector* pointHits /* src: GUESS (low) */) {
     hkpCharacterProxy* const self_ = (hkpCharacterProxy*)characterBody;
     Struct_140b9d340_tlsProf* tlsProf = (Struct_140b9d340_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b9d340_pCur* pCur = (Struct_140b9d340_pCur*)tlsProf->unk08;
-    if ((uint64_t)pCur < tlsProf->unk18) {
+    Struct_140b9d340_pCur* pCur = (Struct_140b9d340_pCur*)tlsProf->current;
+    if ((uint64_t)pCur < tlsProf->end) {
         *(void**)pCur = str_TtcheckSupport;
         uint64_t tsc = __rdtsc();
         pCur->tsc = tsc;
-        tlsProf->unk08 = (uint64_t)pCur + 0x10;
+        tlsProf->current = (uint64_t)pCur + 0x10;
     }
 
     if (*(uint8_t*)&self_->refreshManifoldInCheckSupport != 0) {
@@ -274,7 +274,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     __m128 zero = _mm_setzero_ps();
     input.m_position = zero;
     input.m_velocity = *desiredMove;
-    __m128 maxSurfVel = _mm_load_ss(&((Struct_140b9d340_a1_2*)characterBody)->unkB8);
+    __m128 maxSurfVel = _mm_load_ss(&((Struct_140b9d340_a1_2*)characterBody)->maxSurfaceSpeed);
     input.m_maxSurfaceVelocity = _mm_shuffle_ps(maxSurfVel, maxSurfVel, 0);
     input.m_up = *(__m128*)characterBody->up;
     input.m_deltaTime = 0x3C888889;
@@ -283,7 +283,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     input.m_numConstraints = count;
     output.m_planeInteractions = mem3;
 
-    hkpCharacterProxy_fireConstraintsProcessed((ahkpCharacterProxy*)characterBody, (__int64)((Struct_140b9d340_a1_2*)characterBody)->unk20, (__int64)&input);
+    hkpCharacterProxy_fireConstraintsProcessed((ahkpCharacterProxy*)characterBody, (__int64)((Struct_140b9d340_a1_2*)characterBody)->listeners, (__int64)&input);
 
     int newCount = input.m_numConstraints;
     int cap2 = arr2.m_capacityAndFlags & 0x3FFFFFFF;
@@ -323,9 +323,9 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
             off2 += 0x10;
             ++idx;
             off1 += 0x40;
-            __m128 v = *(__m128*)&((Struct_140b9d340_m_data*)((char*)arr1.m_data + off1))[-1].unk00[0];
-            *(__m128*)&((Struct_140b9d340_m_data_b*)((char*)arr2.m_data + off2))[-1].unk00[0] = v;
-            *(__m128*)&((Struct_140b9d340_m_data*)((char*)arr1.m_data + off1))[-1].unk00[0] = zero;
+            __m128 v = *(__m128*)&((Struct_140b9d340_m_data*)((char*)arr1.m_data + off1))[-1].surfaceVelocity[0];
+            *(__m128*)&((Struct_140b9d340_m_data_b*)((char*)arr2.m_data + off2))[-1].velocity[0] = v;
+            *(__m128*)&((Struct_140b9d340_m_data*)((char*)arr1.m_data + off1))[-1].surfaceVelocity[0] = zero;
         } while (idx < input.m_numConstraints);
     }
 
@@ -421,12 +421,12 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     ((Struct_140b9d340_a3*)outResult)->unk30 = 0;
 
     tlsProf = (Struct_140b9d340_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
-    pCur = (Struct_140b9d340_pCur*)tlsProf->unk08;
-    if ((uint64_t)pCur < tlsProf->unk18) {
+    pCur = (Struct_140b9d340_pCur*)tlsProf->current;
+    if ((uint64_t)pCur < tlsProf->end) {
         *(void**)pCur = str_Et;
         uint64_t tsc = __rdtsc();
         pCur->tsc = tsc;
-        tlsProf->unk08 = (uint64_t)pCur + 0x10;
+        tlsProf->current = (uint64_t)pCur + 0x10;
     }
 
     {

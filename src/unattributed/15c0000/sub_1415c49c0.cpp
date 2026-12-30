@@ -29,12 +29,12 @@ namespace {
 // Struct_1415c49c0_subB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c49c0_subB {
     Struct_1415c49c0_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char hasChild;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x57];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
+    void* child;                        // 60  src: GUESS (medium)
+    void* extraChild;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x1C];
-    char unk8C;  // 8C
+    char hasExtraChild;  // 8C  src: GUESS (low)
     unsigned char _pad_8D[0x3];
 };
 static_assert(sizeof(Struct_1415c49c0_subB) == 0x90, "Struct_1415c49c0_subB layout");
@@ -46,12 +46,12 @@ extern "C" long long sub_1415c49c0(Struct_1415c49c0_self* self /* src: GUESS (hi
     Struct_1415c49c0_subB* subA = self->subA;  // src: GUESS (medium) first ArrowScroller sub-object
     Fn teardownA = *(Fn*)(subA->unk00)->unk10;  // src: GUESS (medium) slot-2 teardown
     if ((char*)subA->unk00 == ArrowScroller_vftable) {
-        if (subA->unk8C) {
-            char* child = (char*)subA->unk68;  // src: GUESS (medium) nested sub-object
+        if (subA->hasExtraChild) {
+            char* child = (char*)subA->extraChild;  // src: GUESS (medium) nested sub-object
             (*(Fn*)(*(char**)child + 0x10))(child);
         }
-        if (subA->unk08) {
-            char* child = (char*)subA->unk60;  // src: GUESS (medium) nested sub-object
+        if (subA->hasChild) {
+            char* child = (char*)subA->child;  // src: GUESS (medium) nested sub-object
             (*(Fn*)(*(char**)child + 0x10))(child);
         }
     } else {
@@ -62,12 +62,12 @@ extern "C" long long sub_1415c49c0(Struct_1415c49c0_self* self /* src: GUESS (hi
     Fn teardownB = *(Fn*)(subB->unk00)->unk10;  // src: GUESS (medium) slot-2 teardown
     if ((char*)subB->unk00 != ArrowScroller_vftable)
         return teardownB(subB);  // src: GUESS (low)
-    if (subB->unk8C) {
-        char* child = (char*)subB->unk68;  // src: GUESS (medium) nested sub-object
+    if (subB->hasExtraChild) {
+        char* child = (char*)subB->extraChild;  // src: GUESS (medium) nested sub-object
         result = (*(Fn*)(*(char**)child + 0x10))(child);
     }
-    if (subB->unk08) {
-        char* child = (char*)subB->unk60;  // src: GUESS (medium) nested sub-object
+    if (subB->hasChild) {
+        char* child = (char*)subB->child;  // src: GUESS (medium) nested sub-object
         return (*(Fn*)(*(char**)child + 0x10))(child);
     }
     return result;

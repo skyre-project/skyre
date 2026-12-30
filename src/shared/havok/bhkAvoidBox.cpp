@@ -14,9 +14,9 @@ namespace {
 // Struct_14108eaa0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108eaa0_info {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float aabbMin;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float aabbMax;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108eaa0_info) == 0x44, "Struct_14108eaa0_info layout");
 }
@@ -25,11 +25,11 @@ namespace {
 // Struct_14108eaa0_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108eaa0_newObj {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (low) (field of hkAvoidBox)
     unsigned char _pad_A[0x126];
-    void* unk130;                       // 130
-    unsigned int unk138;                // 138
-    unsigned int unk13C;                // 13C
+    void* arrayStorage;                       // 130  src: GUESS (low)
+    unsigned int arrayCount;                // 138  src: GUESS (low)
+    unsigned int arrayCapacity;                // 13C  src: GUESS (low)
     unsigned int unk140;                // 140
     unsigned char _pad_144[0x4];
     void* unk148;  // 148
@@ -73,16 +73,16 @@ int bhkAvoidBox::Init(unsigned int* info /* src: GUESS (low) */) {
     _mm_storeu_ps((float*)&this->unk60, _mm_load_ps((const float*)kVec4_Zero_copy2));
     this->checkDistance = 0;
     this->disabled = 0;
-    _mm_storeu_ps((float*)&this->aabbMin, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->unk30));
-    _mm_storeu_ps((float*)&this->aabbMax, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->unk40));
+    _mm_storeu_ps((float*)&this->aabbMin, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->aabbMin));
+    _mm_storeu_ps((float*)&this->aabbMax, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->aabbMax));
     char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) per-thread allocator
     Struct_14108eaa0_newObj* newObj = (Struct_14108eaa0_newObj*)(*(void* (**)(void*, unsigned int))(*(char**)allocator + 8))(allocator, 0x1F0);  // src: GUESS (medium) newly allocated object
-    newObj->unk08 = 0x1F0;
-    hkpAabbPhantom_ctor_4e380((char*)newObj, &((Struct_14108eaa0_info*)info)->unk30, *info);
+    newObj->memSizeAndFlags = 0x1F0;
+    hkpAabbPhantom_ctor_4e380((char*)newObj, &((Struct_14108eaa0_info*)info)->aabbMin, *info);
     newObj->unk00 = hkAvoidBox_vftable;
-    newObj->unk130 = 0;
-    newObj->unk138 = 0;
-    newObj->unk13C = 0x80000000u;
+    newObj->arrayStorage = 0;
+    newObj->arrayCount = 0;
+    newObj->arrayCapacity = 0x80000000u;
     newObj->unk148 = 0;
     newObj->unk140 = 0;
     newObj->unk1E0 = 0x100;

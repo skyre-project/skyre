@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_14135f330_a4) == 0x10, "Struct_14135f330_a4 layout")
 namespace {
 // Struct_14135f330_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14135f330_v8 {
-    void* unk00;  // 00
+    void* urlString;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sentinelString;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x1];  // 20 only its address is used: extent unknown
+    unsigned char inlineBuffer[0x1];  // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135f330_v8) == 0x28, "Struct_14135f330_v8 layout");
 }
@@ -38,13 +38,13 @@ namespace {
 // Struct_14135f330_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14135f330_a3 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158;  // 158
+    unsigned char hasLanguage;  // 158  src: GUESS (medium)
     unsigned char _pad_159[0x207];
-    void* unk360;                       // 360
-    void* unk368;                       // 368
+    void* categoryBegin;                       // 360  src: GUESS (medium)
+    void* categoryEmptyMarker;                       // 368  src: GUESS (low)
     unsigned char _pad_370[0x8];
-    unsigned long long unk378;          // 378
-    unsigned char unk380[0x1];          // 380 only its address is used: extent unknown
+    unsigned long long categoryCount;          // 378  src: GUESS (medium)
+    unsigned char inlineCategories[0x1];          // 380 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135f330_a3) == 0x388, "Struct_14135f330_a3 layout");
 }
@@ -156,16 +156,16 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
     UrlBuilder url;
     Struct_14135f330_v8* urlResult = (Struct_14135f330_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/bookmark", (char*)query);
 
-    if (query->unk378 != 0) {
+    if (query->categoryCount != 0) {
         JsonWriter jw;
         bnet_QueryArray_Open(&jw);
-        char* cur = (char*)query->unk360;
+        char* cur = (char*)query->categoryBegin;
         char* end;
-        if (cur == (char*)query->unk368) {
-            cur = (char*)&query->unk380;
-            end = ((char*)&query->unk380) + (query->unk378 * 0x60);
+        if (cur == (char*)query->categoryEmptyMarker) {
+            cur = (char*)&query->inlineCategories;
+            end = ((char*)&query->inlineCategories) + (query->categoryCount * 0x60);
         } else {
-            end = cur + (query->unk378 * 0x60);
+            end = cur + (query->categoryCount * 0x60);
         }
         for (; cur != end; cur += 0x60) {
             ((void (*)(void*, void*, unsigned char))bnet_Url_AppendListItem)(&jw, cur + 0x10, kInt8_0_copy11);
@@ -174,9 +174,9 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
         bnet_Url_AppendQuery(&url, "categories", (long long*)&jw);
     }
 
-    char* strArg = (char*)urlResult->unk00;
-    if ((char*)urlResult->unk10 == strArg) {
-        strArg = (char*)&urlResult->unk20;
+    char* strArg = (char*)urlResult->urlString;
+    if ((char*)urlResult->sentinelString == strArg) {
+        strArg = (char*)&urlResult->inlineBuffer;
     }
     bnet_Request_ctor_d39a0(owner, 10, strArg, 0, 0, 0);
     *(void***)owner = vtbl_141af5fe0;
@@ -207,7 +207,7 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
     sessionPtr.ctrl = sessionCtrl;
     bnet_Request_AddSessionToken((Client*)owner, sessionPtr, false);
 
-    if (query->unk158 != 0) {
+    if (query->hasLanguage != 0) {
         long long langPtr[2] = {0, 0};
         CtrlBlock* langCtrl = clientPtr->ctrl;
         if (langCtrl) {

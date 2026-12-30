@@ -65,8 +65,8 @@ static_assert(sizeof(Struct_14018a9c0_record_unk00) == 0x80, "Struct_14018a9c0_r
 namespace {
 // Struct_14018a9c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018a9c0_record {
-    Struct_14018a9c0_record_unk00* unk00;  // 00
-    long long unk08;                       // 08
+    Struct_14018a9c0_record_unk00* arrowObject;  // 00  src: GUESS (low)
+    long long startTicks;                       // 08  src: GUESS (medium)
     unsigned long long source;             // 10  // src: FO4_PDB (confidence: medium) (ExtraAttachedArrows3D::DataItem::pSource)
 };
 static_assert(sizeof(Struct_14018a9c0_record) == 0x18, "Struct_14018a9c0_record layout");
@@ -274,7 +274,7 @@ void ExtraAttachedArrows3D__DataItem::SaveGame(BGSSaveGameBuffer* writer /* src:
     }
     bool ok = false;  // src: GUESS (medium) -- set when the handle lookup succeeds
     unsigned short status = 0;  // src: GUESS (medium) -- i16 status written first
-    if (record->unk00 != nullptr) {
+    if (record->arrowObject != nullptr) {
         Struct_14018a9c0_obj* obj = (Struct_14018a9c0_obj*)((void* (*)(void*))(*(const BGSSaveGameBuffer_vtbl**)writer)->GetActor)(writer);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         unsigned long long handle = 0;  // src: GUESS (medium)
         if (obj == nullptr) {
@@ -284,8 +284,8 @@ void ExtraAttachedArrows3D__DataItem::SaveGame(BGSSaveGameBuffer* writer /* src:
         } else {
             handle = ((unsigned long long (*)(void*))((((void**)obj->unk00))[0x380 / 8]))(obj);
         }
-        if (record->unk00 != nullptr && handle != 0) {
-            unsigned long long key = NiAVObject_GetCollisionObject(record->unk00->unk30);  // src: GUESS (medium)
+        if (record->arrowObject != nullptr && handle != 0) {
+            unsigned long long key = NiAVObject_GetCollisionObject(record->arrowObject->unk30);  // src: GUESS (medium)
             int result = GetCollisionObjectIndexInSceneGraph_23d10((BSFadeNode*)handle, key, true, true, true);  // src: GUESS (medium)
             ok = (-1 < result);
             status = result;
@@ -296,11 +296,11 @@ void ExtraAttachedArrows3D__DataItem::SaveGame(BGSSaveGameBuffer* writer /* src:
     }
     BGSSaveGameBuffer_SaveDataEndian(writer, &status, 2, 2, 0);
     if (ok) {
-        int ticks = (int)GetTickCount() - (int)record->unk08;  // src: GUESS (medium)
+        int ticks = (int)GetTickCount() - (int)record->startTicks;  // src: GUESS (medium)
         BGSSaveGameBuffer_SaveDataEndian(writer, &ticks, 4, 4, 0);
-        BGSSaveGameBuffer_SaveDataEndian(writer, &record->unk00->unk6C, 0xc, 4, 0);
-        BGSSaveGameBuffer_SaveData(writer, &record->unk00->unk48, 0x24, 0);
-        unsigned int field = record->unk00->unk78;  // src: GUESS (low)
+        BGSSaveGameBuffer_SaveDataEndian(writer, &record->arrowObject->unk6C, 0xc, 4, 0);
+        BGSSaveGameBuffer_SaveData(writer, &record->arrowObject->unk48, 0x24, 0);
+        unsigned int field = record->arrowObject->unk78;  // src: GUESS (low)
         BGSSaveGameBuffer_SaveDataEndian(writer, &field, 4, 4, 0);
     }
 }

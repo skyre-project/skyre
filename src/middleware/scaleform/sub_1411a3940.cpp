@@ -11,7 +11,7 @@ namespace {
 // Struct_1411a3940_in: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a3940_in {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a3940_in) == 0x18, "Struct_1411a3940_in layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1411a3940_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411a3940_unk08 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char textStart[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a3940_unk08) == 0x8, "Struct_1411a3940_unk08 layout");
 }
@@ -31,7 +31,7 @@ struct Struct_1411a3940_dst {
     int comp;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* kcopy;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* text;                        // 10  src: GUESS (medium)
     unsigned long long tlen;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a3940_dst) == 0x20, "Struct_1411a3940_dst layout");
@@ -41,12 +41,12 @@ namespace {
 // Struct_1411a3940_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a3940_info {
     unsigned char _pad_0[0x34];
-    int unk34;                          // 34
-    int unk38;                          // 38
+    int textCount;                          // 34  src: GUESS (medium)
+    int textCapacity;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* textChunks;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x94];
-    unsigned int unkDC;  // DC
+    unsigned int freeMask;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a3940_info) == 0xE0, "Struct_1411a3940_info layout");
 }
@@ -57,22 +57,22 @@ extern "C" void png_warning_a16f0(void*, const char*);  // 1411a16f0
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 extern "C" int sub_1411a3940(PngReadContext* png, Struct_1411a3940_info* info, Struct_1411a3940_in* in, int n) {
     if (png == 0 || info == 0 || n == 0) return 0;
-    int need = info->unk34 + n;
-    long long cap = info->unk38;
+    int need = info->textCount + n;
+    long long cap = info->textCapacity;
     if (need > (int)cap) {
-        void* old = info->unk40;
+        void* old = info->textChunks;
         if (old == 0) {
-            info->unk34 = 0;
-            info->unk38 = n + 8;
+            info->textCount = 0;
+            info->textCapacity = n + 8;
             void* nw = png_malloc_warn(png, (n + 8) << 5);
-            info->unk40 = nw;
+            info->textChunks = nw;
             if (nw == 0) return 1;
-            info->unkDC |= 0x4000;
+            info->freeMask |= 0x4000;
         } else {
             need += 8;
-            info->unk38 = need;
+            info->textCapacity = need;
             void* nw = png_malloc_warn(png, need << 5);
-            info->unk40 = nw;
+            info->textChunks = nw;
             if (nw == 0) {
                 png_free(png, old);
                 return 1;
@@ -83,9 +83,9 @@ extern "C" int sub_1411a3940(PngReadContext* png, Struct_1411a3940_info* info, S
     }
     long long i = 0;
     if (n > 0) {
-        char* src = (char*)&in->unk10;
+        char* src = (char*)&in->text;
         do {
-            Struct_1411a3940_dst* dst = &((Struct_1411a3940_dst*)info->unk40)[(long long)info->unk34];
+            Struct_1411a3940_dst* dst = &((Struct_1411a3940_dst*)info->textChunks)[(long long)info->textCount];
             char* key = F_(char*, src, -8);
             if (key != 0) {
                 size_t klen = -1;
@@ -107,11 +107,11 @@ extern "C" int sub_1411a3940(PngReadContext* png, Struct_1411a3940_info* info, S
                     if (kcopy == 0) return 1;
                     crt_memcpy(kcopy, F_(char*, src, -8), klen);
                     F_(char, *(char**)&dst->kcopy, klen) = 0;
-                    dst->unk10 = (char*)((Struct_1411a3940_unk08*)dst->kcopy)->unk01 + klen;
-                    if (tlen != 0) crt_memcpy(dst->unk10, F_(char*, src, 0), tlen);
-                    F_(char, *(char**)&dst->unk10, tlen) = 0;
+                    dst->text = (char*)((Struct_1411a3940_unk08*)dst->kcopy)->textStart + klen;
+                    if (tlen != 0) crt_memcpy(dst->text, F_(char*, src, 0), tlen);
+                    F_(char, *(char**)&dst->text, tlen) = 0;
                     dst->tlen = tlen;
-                    info->unk34 += 1;
+                    info->textCount += 1;
                 } else {
                     png_warning_a16f0(png, str_iTXtChunkNotSupported);
                 }

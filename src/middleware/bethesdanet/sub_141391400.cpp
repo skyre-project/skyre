@@ -16,7 +16,7 @@ namespace {
 // Struct_141391400_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141391400_v4 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141391400_v4) == 0x10, "Struct_141391400_v4 layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_141391400_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141391400_v5 {
     Struct_141391400_unk00* unk00;      // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141391400_v5) == 0x10, "Struct_141391400_v5 layout");
 }
@@ -35,15 +35,15 @@ namespace {
 // Struct_141391400_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141391400_a1 {
     unsigned char _pad_0[0x8];
-    Struct_141391400_v5* unk08;  // 08
+    Struct_141391400_v5* sourceControl;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_141391400_v4* unk18;         // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    Struct_141391400_v4* weakControl;         // 18  src: GUESS (medium)
+    void* textBuffer;                        // 20  src: GUESS (medium)
+    void* textEnd;                        // 28  src: GUESS (low)
+    void* textCapacity;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x48];
-    void* unk80;                        // 80
-    long long unk88;                    // 88
+    void* callback;                        // 80  src: GUESS (medium)
+    long long callbackDeleter;                    // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141391400_a1) == 0x90, "Struct_141391400_a1 layout");
 }
@@ -56,36 +56,36 @@ extern "C" long long sub_141391400(Struct_141391400_a1* self) {
     typedef void (*Fn2)(void*);
     long long result;
 
-    result = self->unk88;
+    result = self->callbackDeleter;
     if (result)
-        result = ((Fn1)result)(self->unk80);
-    self->unk80 = 0;
+        result = ((Fn1)result)(self->callback);
+    self->callback = 0;
 
-    void* unk20 = self->unk20;
+    void* unk20 = self->textBuffer;
     if (unk20) {
         if (*(void**)g_bnet_ModDetails_dtor_pItem) {
             Fn1 f = *(Fn1*)g_bnet_ModDetails_dtor_ptr;
             if (f)
                 result = f(unk20);
         }
-        self->unk20 = 0;
-        self->unk28 = 0;
-        self->unk30 = 0;
+        self->textBuffer = 0;
+        self->textEnd = 0;
+        self->textCapacity = 0;
     }
 
-    Struct_141391400_v4* unk18 = self->unk18;
+    Struct_141391400_v4* unk18 = self->weakControl;
     if (unk18) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk18->unk0C, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk18->weakCount, -1);
         if ((int)result == 1)
             (*(Fn2*)(*(char**)unk18 + 8))(unk18);
     }
 
-    Struct_141391400_v5* unk08 = self->unk08;
+    Struct_141391400_v5* unk08 = self->sourceControl;
     if (unk08) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk08->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk08->useCount, -1);
         if ((int)result == 1) {
             result = (*(Fn1*)unk08->unk00)(unk08);
-            if (_InterlockedExchangeAdd((volatile long*)&unk08->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&unk08->weakCount, -1) == 1)
                 (*(Fn2*)(unk08->unk00)->unk08)(unk08);
         }
     }

@@ -16,7 +16,7 @@ namespace {
 // Struct_1402e9b20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e9b20_unk00 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e9b20_unk00) == 0x18, "Struct_1402e9b20_unk00 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1402e9b20_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e9b20_n {
     unsigned char _pad_0[0x8];
-    Struct_1402e9b20_n* unk08;  // 08
+    Struct_1402e9b20_n* parentType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e9b20_n) == 0x10, "Struct_1402e9b20_n layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1402e9b20_kids: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e9b20_kids {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -95,11 +95,11 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
         if (colliderEntry) {
             Struct_1402e9b20* chain = (Struct_1402e9b20*)(colliderEntry->referencedObject ? (char*)colliderEntry->referencedObject + 0x20 : nullptr);  // src: GUESS (low)
             if (chain && chain->unk00) {
-                chain = (Struct_1402e9b20*)((Struct_1402e9b20_unk00*)chain->unk00)->unk10;
+                chain = (Struct_1402e9b20*)((Struct_1402e9b20_unk00*)chain->unk00)->shape;
                 if (chain) {
                     bool handled = false;
                     Struct_1402e9b20_n* n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->unk00)[2])(chain);  // src: GUESS (low)
-                    for (; n; n = n->unk08) {
+                    for (; n; n = n->parentType) {
                         if (n == (void*)bhkNiTriStripsShape_ms_RTTI) {
                             if (chain->unk10)
                                 hkNiTriStripsShape_setTransformAndUpdateAabb(chain->unk10, rec);  // src: GUESS (low)
@@ -109,7 +109,7 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
                     }
                     if (!handled) {
                         n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->unk00)[2])(chain);
-                        for (; n; n = n->unk08) {
+                        for (; n; n = n->parentType) {
                             if (n == (void*)bhkPackedNiTriStripsShape_ms_RTTI) {
                                 if (chain->unk10)
                                     hkPackedNiTriStripsShape_setTransformAndUpdateAabb(chain->unk10, rec);  // src: GUESS (low)
@@ -120,7 +120,7 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
                     }
                     if (!handled) {
                         n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->unk00)[2])(chain);
-                        for (; n; n = n->unk08) {
+                        for (; n; n = n->parentType) {
                             if (n == (void*)bhkBvTreeShape_ms_RTTI) {
                                 char* alt = (char*)sub_1402fa220(chain);  // src: GUESS (low)
                                 if (alt) {
@@ -143,7 +143,7 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
         unsigned long long count = kids->count;  // child count
         unsigned long long off = 0;  // byte offset into child pointer array
         do {
-            sub_1402e9b20(ctx, (NiAVObject*)(*(char**)((char*)kids->unk118 + off)));
+            sub_1402e9b20(ctx, (NiAVObject*)(*(char**)((char*)kids->children + off)));
             off += 8;
             count--;
         } while (count != 0);

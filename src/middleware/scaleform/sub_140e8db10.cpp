@@ -21,14 +21,14 @@ namespace {
 // Struct_140e8db10_ev: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e8db10_ev {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float y;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e8db10_curIndex_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e8db10_curIndex_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char point[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_140e8db10_a1) == 0x228, "Struct_140e8db10_a1 layout"
 namespace {
 // Struct_140e8db10_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8db10_v5 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long storage;           // 00  src: GUESS (medium)
+    unsigned long long itemCount;           // 08  src: GUESS (medium)
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8db10_v5) == 0x18, "Struct_140e8db10_v5 layout");
 }
@@ -80,13 +80,13 @@ extern "C" void sub_140e8db10(Struct_140e8db10* self) {
 
     Struct_140e8db10_v5* unk190 = (Struct_140e8db10_v5*)&self->unk190;
     unsigned long long unk1AC = (unsigned)(self->unk1AC + 1);
-    if (unk1AC > unk190->unk10) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk190->unk00);
+    if (unk1AC > unk190->capacity) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk190->storage);
         int tag = 0x85;
-        unk190->unk10 = unk1AC + 0x20;
-        unk190->unk00 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk190, 4 * (unk1AC + 0x20), &tag);
+        unk190->capacity = unk1AC + 0x20;
+        unk190->storage = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk190, 4 * (unk1AC + 0x20), &tag);
     }
-    unk190->unk08 = unk1AC;
+    unk190->itemCount = unk1AC;
     sub_140e8e180(self, self->unk1AC + 1, 1);
     self->unk200 = 0xF149F2CA;
     self->unk204 = 0xF149F2CA;
@@ -118,7 +118,7 @@ extern "C" void sub_140e8db10(Struct_140e8db10* self) {
             if (curEdgeIndex < unkE0) {
                 char* ev = (char*)self->unkD8;
                 do {
-                    if (curYTop < ((Struct_140e8db10_ev*)(((char**)ev)[curEdgeIndex]))->unk08) break;
+                    if (curYTop < ((Struct_140e8db10_ev*)(((char**)ev)[curEdgeIndex]))->y) break;
                     ++edgeIndex;
                     curEdgeIndex = edgeIndex;
                 } while ((unsigned long long)edgeIndex < unkE0);

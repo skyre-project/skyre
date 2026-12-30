@@ -12,7 +12,7 @@ namespace {
 struct Struct_14013faa0_p {
     void* unk00;                        // 00
     unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
+    void* sizer;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     char unk68;                         // 68
     unsigned char _pad_69[0xF];
@@ -23,7 +23,7 @@ struct Struct_14013faa0_p {
     unsigned char _pad_B9[0xF];
     void* unkC8;                        // C8
     unsigned long long unkD0;           // D0
-    void* unkD8;                        // D8
+    void* child;                        // D8  src: GUESS (medium)
     unsigned char _pad_E0[0x4];
     unsigned int unkE4;                 // E4
 };
@@ -56,9 +56,9 @@ extern "C" void* sub_14013faa0(void* self /* src: GUESS (medium) */, unsigned fr
     Struct_14013faa0_p* p = (Struct_14013faa0_p*)self;
     p->unk00 = &SearchPage_vftable;
     try {
-        Sizing_mpSizer_DeleteAllChildren(p->unk58);
+        Sizing_mpSizer_DeleteAllChildren(p->sizer);
 
-        void* child = p->unkD8;
+        void* child = p->child;
         if (child != 0) {
             void** vt = *(void***)child;
             ((PolymorphicObject*)child)->DeletingDtor(1);

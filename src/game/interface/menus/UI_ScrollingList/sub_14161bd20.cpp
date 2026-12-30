@@ -17,17 +17,17 @@ namespace {
 // Struct_14161bd20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161bd20_self {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int selectedIndex;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x14];
-    unsigned char unk98;                // 98
-    char unk99;                         // 99
+    unsigned char isHidden;                // 98  src: GUESS (low)
+    char hasHighlight;                         // 99  src: GUESS (low)
     unsigned char _pad_9A[0x6];
     void* items;                        // A0  src: GUESS (low)
-    long long unkA8;                    // A8
+    long long itemsEnd;                    // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x20];
     void* sizer;                        // D0  src: GUESS (low)
     float spacing;                        // D8  src: GUESS (low)
-    float unkDC;                        // DC
+    float topPadding;                        // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161bd20_self) == 0xE0, "Struct_14161bd20_self layout");
 }
@@ -37,13 +37,13 @@ namespace {
 struct Struct_14161bd20_sizer {
     Struct_14161bd20_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float positionX;                        // 0C  src: GUESS (low)
+    float positionY;                        // 10  src: GUESS (low)
     float avail;                        // 14  src: GUESS (low)
-    float unk18;                        // 18
+    float height;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long childrenStart;                    // 58  src: GUESS (medium)
+    long long childrenEnd;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161bd20_sizer) == 0x68, "Struct_14161bd20_sizer layout");
 }
@@ -69,32 +69,32 @@ extern "C" unsigned long long sub_14161bd20(Struct_14161bd20_self* self /* src: 
     float bottom;  // src: GUESS (low)
     float right;  // src: GUESS (low)
     float rect[4];  // src: GUESS (medium)
-    result = (unsigned long long)(long long)self->unk80;
+    result = (unsigned long long)(long long)self->selectedIndex;
     if ((int)result != -1) {
         items = (char*)self->items;
         index = result;
-        result = (self->unkA8 - (long long)self->items) >> 3;
+        result = (self->itemsEnd - (long long)self->items) >> 3;
         if (index < result) {
-            result = self->unk98;
+            result = self->isHidden;
             if (!(unsigned char)result)
                 goto LABEL_7;
-            if (self->unk99) {
+            if (self->hasHighlight) {
                 char* entry = *(char**)(items + 8 * index);  // src: GUESS (medium)
                 (*(void (**)(void*))(*(char**)entry + 0x10))(entry);
-                result = self->unk98;
+                result = self->isHidden;
             }
             if (!(unsigned char)result) {
             LABEL_7:
                 spacing = self->spacing;
-                itemRect = ((float**)self->items)[(long long)self->unk80];
+                itemRect = ((float**)self->items)[(long long)self->selectedIndex];
                 sizer = (Struct_14161bd20_sizer*)self->sizer;
                 avail = (itemRect[5] - itemRect[3]) - spacing;
-                count = (float)(unsigned int)((sizer->unk60 - sizer->unk58) >> 3);
+                count = (float)(unsigned int)((sizer->childrenEnd - sizer->childrenStart) >> 3);
                 rect[2] = avail;
                 totalGap = count * spacing;
                 itemSize = itemRect[6] - itemRect[4];
                 left = avail - totalGap;
-                top = itemSize - self->unkDC;
+                top = itemSize - self->topPadding;
                 bottom = itemSize + kFloat_93;
                 rect[0] = left;
                 right = top + kFloat_83;
@@ -102,10 +102,10 @@ extern "C" unsigned long long sub_14161bd20(Struct_14161bd20_self* self /* src: 
                 rect[1] = right;
                 // Sizer with a known vtable entry gets the rect fields written directly, then notified.
                 if ((char*)sizer->unk00 == Sizing_mpBoxSizer_vftable) {
-                    sizer->unk0C = left;
-                    sizer->unk10 = right;
+                    sizer->positionX = left;
+                    sizer->positionY = right;
                     sizer->avail = avail;
-                    sizer->unk18 = bottom;
+                    sizer->height = bottom;
                     (*(void (**)(void*, void*))(sizer->unk00)->unkB0)(sizer, Sizing_mpBoxSizer_vftable);
                 } else {
                     (*(void (**)(void*, void*))(sizer->unk00)->unk40)(sizer, rect);

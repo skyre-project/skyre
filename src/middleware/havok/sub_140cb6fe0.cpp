@@ -25,7 +25,7 @@ struct Struct_140cb6fe0_data_el {
 namespace {
 // Struct_140cb6fe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cb6fe0_a1 {
-    char unk00;  // 00
+    char succeeded;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140cb6fe0_a1) == 0x8, "Struct_140cb6fe0_a1 layout");
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140cb6fe0_a1) == 0x8, "Struct_140cb6fe0_a1 layout");
 namespace {
 // Struct_140cb6fe0_a8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cb6fe0_a8 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long parameters;                    // 00  src: GUESS (medium)
+    int parameterCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cb6fe0_a8) == 0x10, "Struct_140cb6fe0_a8 layout");
@@ -104,7 +104,7 @@ extern "C" char* sub_140cb6fe0(
     float solveTol /* src: GUESS (low) */,
     float tolerance /* src: GUESS (medium) */) {
     if (lastPt > lastSample) {
-        resultOut->unk00 = 0;
+        resultOut->succeeded = 0;
         return (char*)resultOut;
     }
 
@@ -126,7 +126,7 @@ extern "C" char* sub_140cb6fe0(
 
     for (intptr_t i = 1, row = 0; i < sampleEnd; ++i, ++row) {
         for (int j = 1; j < lastPoint; ++j) {
-            float t = ((float*)samplePack->unk00)[i];
+            float t = ((float*)samplePack->parameters)[i];
             float w = hkaNURBS_OneBasisFunction(degree, lastPoint + degree + 1, knots, j, t);
             hkSparseMatrix_addElement(initial, row, j - 1, w);
         }
@@ -164,11 +164,11 @@ extern "C" char* sub_140cb6fe0(
         intptr_t tOff = 4;
         for (int k = 0; k < lastSample - 1; ++k, off += 16, tOff += 4) {
             char* pts = (char*)*samples;
-            float t1 = *(float*)(samplePack->unk00 + tOff);
+            float t1 = *(float*)(samplePack->parameters + tOff);
             float wEnd = hkaNURBS_OneBasisFunction(degree, lastPoint + degree + 1, knots, lastPoint, t1);
             float* sEnd = (float*)times_double_const_hkaNURBS_ControlPoint(endScaled, floatInXmm(wEnd), pts + lastOff);
 
-            float t0 = *(float*)(samplePack->unk00 + tOff);
+            float t0 = *(float*)(samplePack->parameters + tOff);
             float wStart = hkaNURBS_OneBasisFunction(degree, lastPoint + degree + 1, knots, 0, t0);
             float* sStart = (float*)times_double_const_hkaNURBS_ControlPoint(startScaled, floatInXmm(wStart), pts);
 
@@ -182,7 +182,7 @@ extern "C" char* sub_140cb6fe0(
         hkaNURBS_ControlPoint_ctor(accumPt, 0.0f, 0.0f, 0.0f, 0.0f);
         if (lastSample > 1) {
             char* p = buf1 + 16;
-            float* tp = (float*)(samplePack->unk00 + 4);
+            float* tp = (float*)(samplePack->parameters + 4);
             int n = lastPoint + degree + 1;
             for (int k = 0; k < lastSample - 1; ++k, p += 16, ++tp) {
                 float w = hkaNURBS_OneBasisFunction(degree, n, knots, j, *tp);
@@ -197,7 +197,7 @@ extern "C" char* sub_140cb6fe0(
         }
     }
 
-    int degMinus1 = samplePack->unk08 - 1;
+    int degMinus1 = samplePack->parameterCount - 1;
     if (*hkaNURBS_IsWellPosed(posFlag, lastPoint, degree, knots, degMinus1, (__int64)samplePack, solveTol)) {
         unsigned int cols = hkaMatrix_float_Width(rightSide);
         unsigned int rows = hkaMatrix_float_Height(rightSide);
@@ -262,9 +262,9 @@ extern "C" char* sub_140cb6fe0(
             char checkOk[8];
             if (*hkaNURBS_IsCloseToPoints(checkOk, lastPoint, degree, &arr, (__int64)knots, lastSample, (__m128i**)samples, (__int64*)samplePack, tolerance)) {
                 sub_140cb9340(curveOut, (char*)&arr);
-                resultOut->unk00 = 1;
+                resultOut->succeeded = 1;
             } else {
-                resultOut->unk00 = 0;
+                resultOut->succeeded = 0;
             }
 
             arr.size = 0;
@@ -278,11 +278,11 @@ extern "C" char* sub_140cb6fe0(
             arr.capAndFlags = 0x80000000;
             arr.data = nullptr;
         } else {
-            resultOut->unk00 = 0;
+            resultOut->succeeded = 0;
         }
         hkaMatrix_float_dtor(solutionMat);
     } else {
-        resultOut->unk00 = 0;
+        resultOut->succeeded = 0;
     }
 
     if (cap1 >= 0) {

@@ -6,7 +6,7 @@ namespace {
 // Struct_140e17d70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e17d70_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -30,7 +30,7 @@ extern "C" char vtbl_141a3df30[];
 extern "C" char* sub_140e17d70(Struct_140e17d70_self* self /* src: GUESS (high) */) {
     *(void* volatile*)self = vtbl_1418ef390;
     *(void**)self = vtbl_141a3df30;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;

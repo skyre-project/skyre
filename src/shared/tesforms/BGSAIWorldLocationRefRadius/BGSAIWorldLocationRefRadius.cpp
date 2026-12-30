@@ -132,11 +132,11 @@ namespace {
 // Struct_140447f40_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140447f40_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char unk18;                // 18
+    unsigned int refHandle;                 // 08  src: GUESS (medium)
+    float radius;                        // 0C  src: GUESS (medium)
+    float height;                        // 10  src: GUESS (medium)
+    float angleTolerance;                        // 14  src: GUESS (medium)
+    unsigned char useDefaultRadius;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140447f40_record) == 0x20, "Struct_140447f40_record layout");
@@ -349,25 +349,25 @@ char* BGSAIWorldLocationRefRadius::Clone() {
         float unk0CCopy = this->radius;  // src: GUESS (low) (cached this->unk0C)
         BSTDerivedCreator* factory = (BSTDerivedCreator*)g_pAutoRegisterCreator;  // src: GUESS (medium) (record factory singleton)
         record = (Struct_140447f40_record*)factory->CreateImpl();
-        record->unk08 = *ref->GetHandle(&formIdOut);  // src: GUESS (low)
-        record->unk10 = (*(float*)&fAIMinLocationHeight) > unk10Copy ? (*(float*)&fAIMinLocationHeight) : unk10Copy;
-        record->unk18 = 1;
+        record->refHandle = *ref->GetHandle(&formIdOut);  // src: GUESS (low)
+        record->height = (*(float*)&fAIMinLocationHeight) > unk10Copy ? (*(float*)&fAIMinLocationHeight) : unk10Copy;
+        record->useDefaultRadius = 1;
         TESBoundObject* baseForm = ref->data.objectReference;  // src: GUESS (medium) (ref's base form, kind checked below)
         float refThreshold;  // src: GUESS (low) (kind-dependent threshold)
         if (baseForm == pXMarkerHeading || baseForm == pXMarker) {
-            record->unk0C = (*(float*)&fAIMarkerDestinationRadius) > unk0CCopy ? (*(float*)&fAIMarkerDestinationRadius) : unk0CCopy;
-            record->unk14 = (*(float*)&fHeadingMarkerAngleTolerance) * (*(float*)&kFloat_0p01745329);
+            record->radius = (*(float*)&fAIMarkerDestinationRadius) > unk0CCopy ? (*(float*)&fAIMarkerDestinationRadius) : unk0CCopy;
+            record->angleTolerance = (*(float*)&fHeadingMarkerAngleTolerance) * (*(float*)&kFloat_0p01745329);
             refThreshold = (*(float*)&fAIMarkerDestinationRadius);
         } else if (TESObjectREFR_IsFurniture_ffa40((char*)ref)) {
-            record->unk0C = (*(float*)&fAIFurnitureDestinationRadius) > unk0CCopy ? (*(float*)&fAIFurnitureDestinationRadius) : unk0CCopy;
-            record->unk14 = (*(float*)&fFurnitureMarkerAngleTolerance) * (*(float*)&kFloat_0p01745329);
+            record->radius = (*(float*)&fAIFurnitureDestinationRadius) > unk0CCopy ? (*(float*)&fAIFurnitureDestinationRadius) : unk0CCopy;
+            record->angleTolerance = (*(float*)&fFurnitureMarkerAngleTolerance) * (*(float*)&kFloat_0p01745329);
             refThreshold = (*(float*)&fAIFurnitureDestinationRadius);
         } else {
-            record->unk0C = (*(float*)&fAIDistanceRadiusMinLocation) > unk0CCopy ? (*(float*)&fAIDistanceRadiusMinLocation) : unk0CCopy;
-            record->unk14 = (*(float*)&fDefaultAngleTolerance) * (*(float*)&kFloat_0p01745329);
+            record->radius = (*(float*)&fAIDistanceRadiusMinLocation) > unk0CCopy ? (*(float*)&fAIDistanceRadiusMinLocation) : unk0CCopy;
+            record->angleTolerance = (*(float*)&fDefaultAngleTolerance) * (*(float*)&kFloat_0p01745329);
             refThreshold = (*(float*)&fAIDistanceRadiusMinLocation);
         }
-        record->unk18 = refThreshold >= unk0CCopy;
+        record->useDefaultRadius = refThreshold >= unk0CCopy;
     }
     // Release the ref: drop refcount and free through its vslot when it hits the low bits zero.
     if (ref && ((_InterlockedDecrement((volatile long*)&ref->_refCount)) & 0x3ff) == 0)

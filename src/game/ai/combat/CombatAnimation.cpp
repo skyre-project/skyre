@@ -17,7 +17,7 @@ namespace {
 // Struct_1408b9880_ctxSlot: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408b9880_ctxSlot {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_1408b9880_x158: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408b9880_x158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -183,7 +183,7 @@ namespace {
 // Struct_1408b9880_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9880_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b9880_unk158) == 0x28, "Struct_1408b9880_unk158 layout");
 }
@@ -191,8 +191,8 @@ namespace {
 // Struct_1408b9880_scriptCtx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9880_scriptCtx_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    char* unk158;                       // 158
+    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* behaviorController;                       // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b9880_scriptCtx_2) == 0x160, "Struct_1408b9880_scriptCtx_2 layout");
 }
@@ -218,13 +218,13 @@ struct Struct_1408b9880_refData2 {
     unsigned char _pad_0[0x8];
     Struct_1408b9880_refData2_unk08* unk08;  // 08
     unsigned char _pad_10[0x18];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (medium)
+    void* cachedTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b9880_refData2) == 0xE0, "Struct_1408b9880_refData2 layout");
 }
@@ -232,7 +232,7 @@ namespace {
 // Struct_1408b9880_scriptCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b9880_scriptCtx {
     unsigned char _pad_0[0x158];
-    void* unk158;  // 158
+    void* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b9880_scriptCtx) == 0x160, "Struct_1408b9880_scriptCtx layout");
 }
@@ -416,33 +416,33 @@ void CombatAnimation::ExecuteFromScript() {
     void** ctxSlot = &tlsBlock->unk6A0;  // src: GUESS (medium) slot holding the script context
     Struct_1408b9880_scriptCtx_2* scriptCtx = (Struct_1408b9880_scriptCtx_2*)*ctxSlot;  // src: GUESS (medium) script context pointer
 
-    ParamIter paramIter = *(ParamIter*)scriptCtx->unk128;  // src: GUESS (medium) argument iterator
+    ParamIter paramIter = *(ParamIter*)scriptCtx->currentContext;  // src: GUESS (medium) argument iterator
     Struct_1408b9880_argPtr* argPtr = (Struct_1408b9880_argPtr*)(paramIter.base ? (*paramIter.base + paramIter.offset) : nullptr);  // src: GUESS (medium) current argument
 
     if (argPtr->unk04 == 0) {
-        Struct_1408b9880_refData2* refData1 = (Struct_1408b9880_refData2*)((Struct_1408b9880_unk158*)scriptCtx->unk158)->unk20;  // src: GUESS (low) owner ref data
+        Struct_1408b9880_refData2* refData1 = (Struct_1408b9880_refData2*)((Struct_1408b9880_unk158*)scriptCtx->behaviorController)->combatController;  // src: GUESS (low) owner ref data
         HandleOrPtr ref1Src;  // src: GUESS (low) handle-or-pointer for first ref
-        if (refData1->unkC8) {
-            ref1Src.ptr = (char*)refData1->unkD0;
+        if (refData1->cacheCount) {
+            ref1Src.ptr = (char*)refData1->cachedAttacker;
             ref1Src.handle = 0;
         } else {
-            ref1Src.handle = refData1->unk28;
+            ref1Src.handle = refData1->attackerHandle;
             ref1Src.ptr = nullptr;
         }
         RefWrap ref1Wrap(ref1Src);  // src: GUESS (low) guard for first ref
         Actor* actor = (Actor*)ref1Wrap.ptr;  // src: GUESS (medium) first ref object
 
         if (Actor_IsAttackReady(actor)) {
-            Struct_1408b9880_refData2* refData2 = (Struct_1408b9880_refData2*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->unk158))->unk20;  // src: GUESS (low) owner ref data
+            Struct_1408b9880_refData2* refData2 = (Struct_1408b9880_refData2*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
             if (refData2->unk08->unk07) {
                 if (CombatBehaviorContextMelee_CheckAttackRange(argPtr)) {
-                    Struct_1408b9880_refData2* refData3 = (Struct_1408b9880_refData2*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->unk158))->unk20;  // src: GUESS (low) owner ref data
+                    Struct_1408b9880_refData2* refData3 = (Struct_1408b9880_refData2*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
                     HandleOrPtr ref2Src;  // src: GUESS (low) handle-or-pointer for second ref
-                    if (refData3->unkC8) {
-                        ref2Src.ptr = (char*)refData3->unkD8;
+                    if (refData3->cacheCount) {
+                        ref2Src.ptr = (char*)refData3->cachedTarget;
                         ref2Src.handle = 0;
                     } else {
-                        ref2Src.handle = refData3->unk2C;
+                        ref2Src.handle = refData3->targetHandle;
                         ref2Src.ptr = nullptr;
                     }
                     RefWrap ref2Wrap(ref2Src);  // src: GUESS (low) guard for second ref

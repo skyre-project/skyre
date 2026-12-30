@@ -342,18 +342,18 @@ struct SlotRef {
 namespace {
 // Struct_1407c17d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407c17d0_rec {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int attackerHandle;                 // 00  src: GUESS (medium)
+    unsigned int targetHandle;                 // 04  src: GUESS (medium)
+    unsigned int threatLevel;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    float unk18;                        // 18
+    unsigned long long updateTime;           // 10  src: GUESS (medium)
+    float threatDistance;                        // 18  src: GUESS (medium)
     unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int attackerLocationY;                 // 20  src: GUESS (low)
+    unsigned int attackerLocationZ;                 // 24  src: GUESS (low)
     unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int targetLocationY;                 // 2C  src: GUESS (low)
+    unsigned int targetLocationZ;                 // 30  src: GUESS (low)
     unsigned short unk34;               // 34
     unsigned char _pad_36[0x2];
 };
@@ -885,18 +885,18 @@ void SpectatorPackage::AddThreatFromObject(unsigned int* src /* src: GUESS (medi
     unsigned int recordIndex = this->threatInfoList.size;  // src: GUESS (medium), current record count
     ((char (*)(void* a, unsigned int n))BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize)(&this->threatInfoList, recordIndex + 1);  // grows the record array at +0x100
     Struct_1407c17d0_rec* rec = (Struct_1407c17d0_rec*)((char*)(*(void**)&this->threatInfoList) + ((unsigned long long)recordIndex << 6));  // 64-byte records (src: GUESS (low))
-    rec->unk00 = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
-    rec->unk04 = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
+    rec->attackerHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
+    rec->targetHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
     rec->unk34 = 0x100;
-    rec->unk10 = GetTickCount();
+    rec->updateTime = GetTickCount();
     rec->unk28 = src[0x15];
-    rec->unk2C = src[0x16];
-    rec->unk30 = src[0x17];
+    rec->targetLocationY = src[0x16];
+    rec->targetLocationZ = src[0x17];
     rec->unk1C = src[0x15];
-    rec->unk20 = src[0x16];
-    rec->unk24 = src[0x17];
-    rec->unk08 = 3;
-    rec->unk18 = fAISpectatorThreatDistExplosion;
+    rec->attackerLocationY = src[0x16];
+    rec->attackerLocationZ = src[0x17];
+    rec->threatLevel = 3;
+    rec->threatDistance = fAISpectatorThreatDistExplosion;
     return this->ComputeCenterPoint();
 }
 

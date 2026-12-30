@@ -28,7 +28,7 @@ namespace {
 // Struct_140631870_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140631870_entries_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char mappedValue[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140631870_entries_2) == 0x8, "Struct_140631870_entries_2 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140631870_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140631870_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char elementArray[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631870_obj) == 0x10, "Struct_140631870_obj layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140631870_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140631870_records {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631870_records) == 0x18, "Struct_140631870_records layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140631870_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140631870_entries {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631870_entries) == 0x10, "Struct_140631870_entries layout");
 }
@@ -60,15 +60,15 @@ namespace {
 // Struct_140631870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140631870_self {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int firstCapacity;                          // 0C  src: GUESS (medium)
+    int firstFreeCount;                          // 10  src: GUESS (medium)
+    int firstLastFreeIndex;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* entries;                        // 28  src: GUESS (low)
-    unsigned char unk30[0x3C];          // 30
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    unsigned char cellArrayMap[0x3C];          // 30  src: GUESS (medium)
+    int thirdCapacity;                          // 6C  src: GUESS (medium)
+    int thirdFreeCount;                          // 70  src: GUESS (medium)
+    int thirdLastFreeIndex;                          // 74  src: GUESS (medium)
     unsigned char _pad_78[0x10];
     void* records;  // 88  src: GUESS (low)
 };
@@ -284,23 +284,23 @@ namespace {
 // Struct_1406316e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406316e0_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char firstCapacity[0x8];           // 0C  src: GUESS (medium)
+    unsigned int firstLastFreeIndex;                 // 14  src: GUESS (low)
+    void* firstSentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long firstEntries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0xC];
-    unsigned char unk3C[0x8];           // 3C
-    unsigned int unk44;                 // 44
-    void* unk48;                        // 48
+    unsigned char secondCapacity[0x8];           // 3C  src: GUESS (medium)
+    unsigned int secondLastFreeIndex;                 // 44  src: GUESS (low)
+    void* secondSentinel;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    unsigned long long unk58;  // 58
+    unsigned long long secondEntries;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0xC];
-    unsigned char unk6C[0x8];           // 6C
-    unsigned int unk74;                 // 74
-    void* unk78;                        // 78
+    unsigned char thirdCapacity[0x8];           // 6C  src: GUESS (medium)
+    unsigned int thirdLastFreeIndex;                 // 74  src: GUESS (low)
+    void* thirdSentinel;                        // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    unsigned long long unk88;  // 88
+    unsigned long long thirdEntries;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406316e0_self) == 0x90, "Struct_1406316e0_self layout");
 }
@@ -423,50 +423,50 @@ long long BGSSaveLoadReferencesMap::Clear() {
         Struct_140631870_entries* entries = (Struct_140631870_entries*)self->entries;  // src: GUESS (medium)
         int count;  // src: GUESS (medium)
         if (entries) {
-            count = self->unk0C;
+            count = self->firstCapacity;
             if (count) {
                 do {
                     --count;
-                    if (entries->unk08) {
-                        BSTScatterTable_NoOpFunctor(entries, ((Struct_140631870_entries_2*)entries)->unk04);
-                        entries->unk08 = 0;
+                    if (entries->next) {
+                        BSTScatterTable_NoOpFunctor(entries, ((Struct_140631870_entries_2*)entries)->mappedValue);
+                        entries->next = 0;
                     }
                     ++entries;
                 } while (count);
-                count = self->unk0C;
+                count = self->firstCapacity;
             }
         } else {
-            self->unk0C = 0;
+            self->firstCapacity = 0;
             count = 0;
         }
-        self->unk10 = count;
-        self->unk14 = count;
-        retval = BGSCellNumericIDArrayMap_Clear(&self->unk30);  // src: GUESS (low)
+        self->firstFreeCount = count;
+        self->firstLastFreeIndex = count;
+        retval = BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);  // src: GUESS (low)
         Struct_140631870_records* records = (Struct_140631870_records*)self->records;  // src: GUESS (medium)
         if (records) {
-            int recordCount = self->unk6C;  // src: GUESS (medium)
+            int recordCount = self->thirdCapacity;  // src: GUESS (medium)
             if (recordCount) {
-                long long* rec = &records->unk10;  // src: GUESS (medium)
+                long long* rec = &records->next;  // src: GUESS (medium)
                 do {
                     --recordCount;
                     if (*rec) {
                         Struct_140631870_obj* obj = (Struct_140631870_obj*)rec[-1];  // src: GUESS (medium)
                         if (obj) {
                             BGSCellNumericIDArrayMap_Clear(obj);
-                            ElementArray_Clear(&obj->unk08);
+                            ElementArray_Clear(&obj->elementArray);
                             retval = ((long long (*)(void*, unsigned))operator_delete_sized)(obj, 0x30);
                         }
                         *rec = 0;
                     }
                     rec += 3;
                 } while (recordCount);
-                recordCount = self->unk6C;
+                recordCount = self->thirdCapacity;
             }
-            self->unk70 = recordCount;
-            self->unk74 = recordCount;
+            self->thirdFreeCount = recordCount;
+            self->thirdLastFreeIndex = recordCount;
         } else {
-            *(long long*)&self->unk6C = 0;
-            self->unk74 = 0;
+            *(long long*)&self->thirdCapacity = 0;
+            self->thirdLastFreeIndex = 0;
         }
     } catch (...) {
         throw;
@@ -629,18 +629,18 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(unsigned int formId /* src: 
 char* BGSSaveLoadReferencesMap::Init() {
     SKD_FN(1406316e0);
     Struct_1406316e0_self* self = (Struct_1406316e0_self*)this;
-    self->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-    (*(unsigned long long*)&self->unk0C) = 0;
-    self->unk14 = 0;
-    self->unk28 = 0;
-    self->unk48 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_11;
-    (*(unsigned long long*)&self->unk3C) = 0;
-    self->unk44 = 0;
-    self->unk58 = 0;
-    self->unk78 = g_BGSLoadFormBuffer_Init_data;
-    (*(unsigned long long*)&self->unk6C) = 0;
-    self->unk74 = 0;
-    self->unk88 = 0;
+    self->firstSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    (*(unsigned long long*)&self->firstCapacity) = 0;
+    self->firstLastFreeIndex = 0;
+    self->firstEntries = 0;
+    self->secondSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_11;
+    (*(unsigned long long*)&self->secondCapacity) = 0;
+    self->secondLastFreeIndex = 0;
+    self->secondEntries = 0;
+    self->thirdSentinel = g_BGSLoadFormBuffer_Init_data;
+    (*(unsigned long long*)&self->thirdCapacity) = 0;
+    self->thirdLastFreeIndex = 0;
+    self->thirdEntries = 0;
     return (char*)self;
 }
 

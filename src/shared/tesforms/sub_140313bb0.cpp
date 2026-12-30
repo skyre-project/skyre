@@ -17,8 +17,8 @@ namespace {
 // Struct_140313bb0_home: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140313bb0_home {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long mappedValue;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313bb0_home) == 0x18, "Struct_140313bb0_home layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140313bb0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313bb0_c {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313bb0_c) == 0x18, "Struct_140313bb0_c layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140313bb0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313bb0_i {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313bb0_i) == 0x18, "Struct_140313bb0_i layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140313bb0_realHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313bb0_realHome {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313bb0_realHome) == 0x18, "Struct_140313bb0_realHome layout");
 }
@@ -57,9 +57,9 @@ struct Struct_140313bb0_e;
 namespace {
 // Struct_140313bb0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313bb0_e {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long mappedValue;                    // 08  src: GUESS (medium)
     Struct_140313bb0_e* next;          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313bb0_e) == 0x18, "Struct_140313bb0_e layout");
@@ -83,11 +83,11 @@ extern "C" char sub_140313bb0(clib::BSTScatterTableBody* map /* src: GUESS (medi
     }
     unsigned mask = map->capacity - 1;  // src: GUESS (high) (capacity - 1, power-of-two mask)
     Struct_140313bb0_home* home = (Struct_140313bb0_home*)&((Struct_Holder_cap_el*)base)[(h & mask)];  // src: GUESS (high) (home bucket for key)
-    if (home->unk10) {
+    if (home->next) {
         Struct_140313bb0_e* e = (Struct_140313bb0_e*)&((Struct_Holder_cap_el*)base)[(h & (map->capacity - 1))];  // src: GUESS (high) (chain walker from home bucket)
         do {
-            if (e->unk00 == *key) {
-                e->unk08 = *val;
+            if (e->key == *key) {
+                e->mappedValue = *val;
                 return 1;
             }
             e = e->next;
@@ -102,7 +102,7 @@ extern "C" char sub_140313bb0(clib::BSTScatterTableBody* map /* src: GUESS (medi
             cur = mask & (cur - 1);
             map->good = cur;
             Struct_140313bb0_c* c = (Struct_140313bb0_c*)&((Struct_Holder_cap_el*)base)[cur];  // src: GUESS (medium) (candidate free entry)
-            if (c->unk10)
+            if (c->next)
                 c = (Struct_140313bb0_c*)slot;
             slot = (Struct_140313bb0_home*)c;
         } while (!slot);
@@ -110,30 +110,30 @@ extern "C" char sub_140313bb0(clib::BSTScatterTableBody* map /* src: GUESS (medi
         BSCRC32_CRC_4Bytes(&hash2, *(unsigned*)home);
         Struct_140313bb0_realHome* realHome = (Struct_140313bb0_realHome*)&((Struct_Holder_cap_el*)base)[(hash2 & (map->capacity - 1))];  // src: GUESS (medium) (true home bucket of colliding entry)
         if ((char*)home == (char*)realHome) {
-            long long nxt = home->unk10;  // src: GUESS (medium) (saved chain link of home entry)
+            long long nxt = home->next;  // src: GUESS (medium) (saved chain link of home entry)
             *(unsigned*)slot = *key;
-            slot->unk08 = *val;
-            slot->unk10 = nxt;
-            home->unk10 = (long long)slot;
+            slot->mappedValue = *val;
+            slot->next = nxt;
+            home->next = (long long)slot;
         } else {
             // Colliding entry is not in its own home: move it to the free slot and take its place.
-            Struct_140313bb0_i* i = (Struct_140313bb0_i*)realHome->unk10;  // src: GUESS (medium) (chain walker to find predecessor)
-            for (; (char*)i != (char*)home; i = (Struct_140313bb0_i*)i->unk10)
+            Struct_140313bb0_i* i = (Struct_140313bb0_i*)realHome->next;  // src: GUESS (medium) (chain walker to find predecessor)
+            for (; (char*)i != (char*)home; i = (Struct_140313bb0_i*)i->next)
                 realHome = (Struct_140313bb0_realHome*)i;
             ((long long*)slot)[0] = ((long long*)home)[0];
-            slot->unk08 = home->unk08;
-            slot->unk10 = home->unk10;
-            realHome->unk10 = (long long)slot;
+            slot->mappedValue = home->mappedValue;
+            slot->next = home->next;
+            realHome->next = (long long)slot;
             long long sent = (long long)map->sentinel;  // src: GUESS (medium) (end sentinel)
             *(unsigned*)home = *key;
-            home->unk08 = *val;
-            home->unk10 = sent;
+            home->mappedValue = *val;
+            home->next = sent;
         }
     } else {
         long long sent = (long long)map->sentinel;  // src: GUESS (medium) (end sentinel)
         *(unsigned*)home = *key;
-        home->unk08 = *val;
-        home->unk10 = sent;
+        home->mappedValue = *val;
+        home->next = sent;
         --*(int*)&map->free;
     }
     return 1;

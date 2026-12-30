@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140923670_unk00) == 0x28, "Struct_140923670_unk00 la
 namespace {
 // Struct_140923670_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140923670_ctx {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    int valueType;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* valueData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140923670_ctx) == 0x18, "Struct_140923670_ctx layout");
 }
@@ -28,9 +28,9 @@ namespace {
 struct Struct_140923670_self {
     Struct_140923670_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;                          // 0C
-    unsigned char unk10;                // 10
-    unsigned char unk11;                // 11
+    int filterFlag;                          // 0C  src: GUESS (medium)
+    unsigned char equipState;                // 10  src: GUESS (medium)
+    unsigned char isEnabled;                // 11  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140923670_self) == 0x18, "Struct_140923670_self layout");
@@ -64,26 +64,26 @@ extern "C" long long sub_140923670(Struct_140923670_self* entry /* src: GUESS (m
         Val v;
         v.ptr = 0;
         v.flags = 3;
-        v.d = self->unk0C;
-        GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_filterFlag, &v,
-                                           (ctx->unk08 & 0x8F) == 8);
+        v.d = self->filterFlag;
+        GFxValue_ObjectInterface_SetMember((void**)ctx->objectInterface, (char*)ctx->valueData, str_filterFlag, &v,
+                                           (ctx->valueType & 0x8F) == 8);
     }
     {
         Val v;
         v.ptr = 0;
         v.flags = 2;
-        v.b = self->unk11;
-        GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_enabled, &v,
-                                           (ctx->unk08 & 0x8F) == 8);
+        v.b = self->isEnabled;
+        GFxValue_ObjectInterface_SetMember((void**)ctx->objectInterface, (char*)ctx->valueData, str_enabled, &v,
+                                           (ctx->valueType & 0x8F) == 8);
     }
     {
         Val v;
         v.ptr = 0;
         v.flags = 3;
-        int t = self->unk10 != 0;
+        int t = self->equipState != 0;
         v.d = t;
-        GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_equipState, &v,
-                                           (ctx->unk08 & 0x8F) == 8);
+        GFxValue_ObjectInterface_SetMember((void**)ctx->objectInterface, (char*)ctx->valueData, str_equipState, &v,
+                                           (ctx->valueType & 0x8F) == 8);
     }
     return (*(long long (**)(void*, void*))(self->unk00)->unk20)(entry, context);
 }

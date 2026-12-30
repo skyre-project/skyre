@@ -13,7 +13,7 @@ namespace {
 // Struct_140b769a0_unk70_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b769a0_unk70_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char remainingEntities[0x8];  // 08  src: GUESS (low)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140b769a0_srcBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b769a0_srcBase {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char pivotInB[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -29,8 +29,8 @@ namespace {
 // Struct_140b769a0_v6_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b769a0_v6_2 {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    int unk78;                          // 78
+    void* entities;                        // 70  src: GUESS (medium)
+    int entityCount;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140b769a0_v6_2) == 0x80, "Struct_140b769a0_v6_2 layout");
@@ -40,9 +40,9 @@ namespace {
 // Struct_140b769a0_firstNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b769a0_firstNode {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int accumulatorOffset;  // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x74];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b769a0_firstNode) == 0x178, "Struct_140b769a0_firstNode layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_140b769a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b769a0_node {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int accumulatorOffset;  // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x74];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b769a0_node) == 0x178, "Struct_140b769a0_node layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140b769a0_v_r15_28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b769a0_v_r15_28 {
     unsigned char _pad_0[0xF8];
-    int unkF8;  // F8
+    int accumulatorOffset;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b769a0_v_r15_28) == 0xFC, "Struct_140b769a0_v_r15_28 layout");
 }
@@ -140,17 +140,17 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* chain /* src: GUESS (mediu
     ctx.m6 = _mm_setzero_ps();
 
     Struct_140b769a0_v_r15_28* v_r15_28 = (Struct_140b769a0_v_r15_28*)chainInst->entities[0];
-    int count = (((Struct_140b769a0_v6_2*)chainInst)->unk78) - 1;
+    int count = (((Struct_140b769a0_v6_2*)chainInst)->entityCount) - 1;
     float one = kFloat_1_copy10;
 
-    __int64 baseOff = (long long)constraintQueryIn->bodyA + (__int64)(-(v_r15_28->unkF8));
-    Struct_140b769a0_firstNode* firstNode = (Struct_140b769a0_firstNode*)*(long long*)(((Struct_140b769a0_v6_2*)chainInst)->unk70);
-    __int64 firstVal = baseOff + firstNode->unkF8;
+    __int64 baseOff = (long long)constraintQueryIn->bodyA + (__int64)(-(v_r15_28->accumulatorOffset));
+    Struct_140b769a0_firstNode* firstNode = (Struct_140b769a0_firstNode*)*(long long*)(((Struct_140b769a0_v6_2*)chainInst)->entities);
+    __int64 firstVal = baseOff + firstNode->accumulatorOffset;
 
     ctx.f24 = one;
     ctx.q38 = firstVal;
     arr.inplace[0] = (int)firstVal - (int)baseOff;
-    ctx.p48 = (__m128*)&firstNode->unk170;
+    ctx.p48 = (__m128*)&firstNode->transform;
     arr.size = 1;
     ctx.f20 = v_18;
 
@@ -162,8 +162,8 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* chain /* src: GUESS (mediu
         do {
             ctx.q30 = ctx.q38;
             ctx.p40 = ctx.p48;
-            Struct_140b769a0_node* node = (Struct_140b769a0_node*)((__int64*)((Struct_140b769a0_unk70_h*)(((Struct_140b769a0_v6_2*)chainInst)->unk70))->unk08)[i];
-            __int64 val = baseOff + node->unkF8;
+            Struct_140b769a0_node* node = (Struct_140b769a0_node*)((__int64*)((Struct_140b769a0_unk70_h*)(((Struct_140b769a0_v6_2*)chainInst)->entities))->remainingEntities)[i];
+            __int64 val = baseOff + node->accumulatorOffset;
             int relVal = (int)val - (int)baseOff;
             ctx.q38 = val;
 
@@ -175,7 +175,7 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* chain /* src: GUESS (mediu
                 *slot = relVal;
             }
             __m128* pPrev = ctx.p40;
-            __m128* pNext = (__m128*)&node->unk170;
+            __m128* pNext = (__m128*)&node->transform;
             ctx.p48 = pNext;
             arr.size++;
 
@@ -187,7 +187,7 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* chain /* src: GUESS (mediu
                     _mm_mul_ps(_mm_shuffle_ps(infoA, infoA, 0x00), pPrev[0])),
                 _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(infoA, infoA, 0xAA), pPrev[2]), pPrev[3]));
 
-            __m128 infoB = *(__m128*)&((Struct_140b769a0_srcBase*)((char*)srcBase + byteOff))->unk10[0];
+            __m128 infoB = *(__m128*)&((Struct_140b769a0_srcBase*)((char*)srcBase + byteOff))->pivotInB[0];
             __m128 t1 = _mm_add_ps(
                 _mm_add_ps(
                     _mm_mul_ps(_mm_shuffle_ps(infoB, infoB, 0x55), pNext[1]),

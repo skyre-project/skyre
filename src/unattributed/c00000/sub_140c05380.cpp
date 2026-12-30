@@ -7,7 +7,7 @@ namespace {
 // Struct_140c05380_record_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c05380_record_b {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float startCosine;  // 04  src: GUESS (low)
 };
 }
 
@@ -15,10 +15,10 @@ namespace {
 // Struct_140c05380_record: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c05380_record {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    float leadCosine;                        // 04  src: GUESS (medium)
+    float trailCosine;                        // 08  src: GUESS (medium)
+    int mirrorCosine;                          // 0C  src: GUESS (low)
+    int mirrorSine;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140c05380_record) == 0x18, "Struct_140c05380_record layout");
@@ -40,19 +40,19 @@ extern "C" void sub_140c05380(float lead /* src: GUESS (low) */, float trail /* 
     for (int i = 0; i < 0x1F; ++i) {  // src: GUESS (medium) 31 entries
         float angle = (float)i * scale - pi;  // src: GUESS (medium) sweep angle
         if (angle >= zero) {
-            ((Struct_140c05380_record_b*)record)[-1].unk04 = crt_cosf(angle);
+            ((Struct_140c05380_record_b*)record)[-1].startCosine = crt_cosf(angle);
             *(float*)record = crt_sinf(angle);
             float shifted = angle + lead;  // src: GUESS (low) angle advanced by lead
             float clampedA = shifted < pi ? shifted : pi;  // src: GUESS (low) clamp to pi
-            record->unk04 = crt_cosf(clampedA);
+            record->leadCosine = crt_cosf(clampedA);
             float edge = pi - trail;  // src: GUESS (low) trailing limit
             if (shifted >= pi - trail)
                 edge = shifted < pi ? shifted : pi;
-            record->unk08 = crt_cosf(edge);
-            record->unk0C = 0xBF800000;
-            record->unk10 = 0;
+            record->trailCosine = crt_cosf(edge);
+            record->mirrorCosine = 0xBF800000;
+            record->mirrorSine = 0;
         } else {
-            *(long long*)&((Struct_140c05380_record_b*)record)[-1].unk04 = 0x3F800000LL;
+            *(long long*)&((Struct_140c05380_record_b*)record)[-1].startCosine = 0x3F800000LL;
             float absAngle = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(angle), mask));  // src: GUESS (medium) |angle|
             float mirror = pi - absAngle;  // src: GUESS (low) mirrored angle
             float reach = mirror - lead;  // src: GUESS (low) mirrored angle minus lead
@@ -62,10 +62,10 @@ extern "C" void sub_140c05380(float lead /* src: GUESS (low) */, float trail /* 
             } else {
                 clampedB = trail;
             }
-            record->unk04 = crt_cosf(clampedB);
-            record->unk08 = crt_cosf(reach > zero ? reach : zero);
-            *(float*)&record->unk0C = crt_cosf(mirror);
-            *(float*)&record->unk10 = crt_sinf(mirror);
+            record->leadCosine = crt_cosf(clampedB);
+            record->trailCosine = crt_cosf(reach > zero ? reach : zero);
+            *(float*)&record->mirrorCosine = crt_cosf(mirror);
+            *(float*)&record->mirrorSine = crt_sinf(mirror);
         }
         ++record;
     }

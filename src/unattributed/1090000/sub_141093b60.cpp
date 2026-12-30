@@ -7,7 +7,7 @@ namespace {
 // Struct_141093b60_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141093b60_refObj {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* heightFieldCollection;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141093b60_refObj) == 0x38, "Struct_141093b60_refObj layout");
 }
@@ -21,11 +21,11 @@ struct Struct_141093b60_data {
     unsigned char _pad_0[0x20];
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    float unk28;                        // 28
+    float centerHeight;                        // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     float unk30;  // 30
     unsigned char _pad_34[0x34];
-    float unk68;  // 68
+    float halfHeight;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
     unsigned long long unk70;  // 70
 };
@@ -40,13 +40,13 @@ extern "C" unsigned long long sub_141093b60(bhkRefObject* self, Struct_14108a330
     unsigned long long result = bhkBvTreeShape_CopyCinfo(self, bounds);
     Struct_141093b60_refObj* refObj = (Struct_141093b60_refObj*)self->referencedObject;  // src: GUESS (low) (referencedObject, cast kept for raw offsets)
     if (refObj) {
-        Opaque_141093b60_subObj* subObj = (Opaque_141093b60_subObj*)refObj->unk30;  // src: GUESS (low) (sub-object pointer at +0x30)
+        Opaque_141093b60_subObj* subObj = (Opaque_141093b60_subObj*)refObj->heightFieldCollection;  // src: GUESS (low) (sub-object pointer at +0x30)
         if (subObj) {
             result = hkpTriSampledHeightFieldCollection_GetHeightfield((char*)subObj);
             if (result) {
                 Struct_141093b60_data* data = (Struct_141093b60_data*)result;  // src: GUESS (low) (record returned by sub_140b4a980)
-                bounds->unk2C = data->unk28 + data->unk68;
-                bounds->unk28 = data->unk28 - data->unk68;
+                bounds->unk2C = data->centerHeight + data->halfHeight;
+                bounds->unk28 = data->centerHeight - data->halfHeight;
                 _mm_storeu_ps((float*)&bounds->unk10, _mm_loadu_ps(&data->unk30));
                 bounds->unk20 = data->unk20;
                 bounds->unk24 = data->unk24;

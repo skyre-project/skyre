@@ -10,8 +10,8 @@
 namespace {
 // Struct_1403874b0_text: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403874b0_text {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long chars;           // 00  src: GUESS (low)
+    unsigned int length;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403874b0_text) == 0x10, "Struct_1403874b0_text layout");
@@ -19,21 +19,21 @@ static_assert(sizeof(Struct_1403874b0_text) == 0x10, "Struct_1403874b0_text layo
 namespace {
 // Struct_1403874b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403874b0_dst {
-    unsigned int unk00;  // 00
+    unsigned int variableID;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long storedValue;           // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
-    unsigned char unk18[0x1];  // 18 only its address is used: extent unknown
+    unsigned char nameString[0x1];  // 18 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403874b0_dst) == 0x20, "Struct_1403874b0_dst layout");
 }
 namespace {
 // Struct_1403874b0_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403874b0_in {
-    unsigned int unk00;  // 00
+    unsigned int variableID;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long storedValue;           // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
     void* text;  // 18  src: GUESS (low)
@@ -68,14 +68,14 @@ void* ScriptVariable::Construct_1403874b0(void* other__p) {
     try {
         Struct_1403874b0_dst* dst = self;  // src: GUESS (medium)
         Struct_1403874b0_in* in = other;  // src: GUESS (medium)
-        dst->unk00 = 0;
-        dst->unk08 = 0;
+        dst->variableID = 0;
+        dst->storedValue = 0;
         dst->unk10 = 0;
-        Struct_1403874b0_text* text = (Struct_1403874b0_text*)&dst->unk18;  // src: GUESS (medium)
-        text->unk00 = 0;
-        text->unk08 = 0;
-        dst->unk00 = in->unk00;
-        dst->unk08 = in->unk08;
+        Struct_1403874b0_text* text = (Struct_1403874b0_text*)&dst->nameString;  // src: GUESS (medium)
+        text->chars = 0;
+        text->length = 0;
+        dst->variableID = in->variableID;
+        dst->storedValue = in->storedValue;
         dst->unk10 = in->unk10;
         const char* srcText = (char*)in->text;  // src: GUESS (medium)
         const char* src = str_Empty_19;

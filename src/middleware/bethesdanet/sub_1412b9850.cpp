@@ -11,13 +11,13 @@ namespace {
 // Struct_1412b9850_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b9850_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* contentNames;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int contentNameCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x1C];
-    void* unk38;  // 38
+    void* entryTexts;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int entryTextCount;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1412b9850_a1) == 0x50, "Struct_1412b9850_a1 layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_1412b9850_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b9850_a2 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b9850_a2) == 0x40, "Struct_1412b9850_a2 layout");
 }
@@ -125,9 +125,9 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
         f.f570 = 0;
         f.f578 = 0;
 
-        unsigned int unk18 = self->unk18;
+        unsigned int unk18 = self->contentNameCount;
         if (unk18) {
-            const char** unk08 = (const char**)self->unk08;
+            const char** unk08 = (const char**)self->contentNames;
             const char** sourceEnd = unk08 + 2 * (size_t)unk18;
             if (unk08 != sourceEnd) {
                 const char** vec1_end = f.vec1_end;
@@ -153,9 +153,9 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
             }
         }
 
-        unsigned int unk48 = self->unk48;
+        unsigned int unk48 = self->entryTextCount;
         if (unk48) {
-            const char** unk38 = (const char**)self->unk38;
+            const char** unk38 = (const char**)self->entryTexts;
             const char** i = unk38 + 2 * (size_t)unk48;
             for (; unk38 != i; unk38 += 2) {
                 const char* entryText = str_Empty_19;
@@ -230,18 +230,18 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
                 *v18 = (uint64_t)vtbl_141ad47d8;
                 uint64_t* requestFunction = v18 + 9;
                 requestFunction[7] = 0;
-                uint64_t unk38 = object->unk38;
+                uint64_t unk38 = object->impl;
                 if (unk38) {
                     if (unk38 == (uint64_t)object) {
                         requestFunction[7] = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)unk38 + 8))(unk38, requestFunction);
-                        uint64_t copiedFunction = object->unk38;
+                        uint64_t copiedFunction = object->impl;
                         if (copiedFunction) {
                             (*(void (**)(uint64_t, bool))(*(uint64_t*)copiedFunction + 0x20))(copiedFunction, copiedFunction != (uint64_t)object);
-                            object->unk38 = 0;
+                            object->impl = 0;
                         }
                     } else {
                         requestFunction[7] = unk38;
-                        object->unk38 = 0;
+                        object->impl = 0;
                     }
                 }
             } else {
@@ -273,10 +273,10 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
         }
     }
 
-    uint64_t releasedFunction = object->unk38;
+    uint64_t releasedFunction = object->impl;
     if (releasedFunction) {
         (*(void (**)(uint64_t, bool))(*(uint64_t*)releasedFunction + 0x20))(releasedFunction, releasedFunction != (uint64_t)object);
-        object->unk38 = 0;
+        object->impl = 0;
     }
     return res_id;
 }

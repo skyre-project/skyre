@@ -11,7 +11,7 @@ namespace {
 // Struct_140ea0ae0_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea0ae0_unk90 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long activePrev;  // 28  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140ea0ae0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea0ae0_v9 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* slot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea0ae0_v9) == 0x18, "Struct_140ea0ae0_v9 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140ea0ae0_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea0ae0_v2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char slots[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea0ae0_v2) == 0x10, "Struct_140ea0ae0_v2 layout");
 }
@@ -39,10 +39,10 @@ extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea
     Struct_140e9ff40* unk38 = (Struct_140e9ff40*)slot->unk38;
     Struct_140ea0ae0* unk20 = slot->unk20;
     char isVertical = 1;
-    if ((char*)unk20 == (char*)((Struct_140ea0ae0_v2*)unk38)->unk08) {
+    if ((char*)unk20 == (char*)((Struct_140ea0ae0_v2*)unk38)->slots) {
         unk20 = slot->unk18;
         isVertical = 0;
-        if ((char*)unk20 == (char*)((Struct_140ea0ae0_v2*)unk38)->unk08)
+        if ((char*)unk20 == (char*)((Struct_140ea0ae0_v2*)unk38)->slots)
             return 0;
     }
     Struct_140ea2820* unk10 = unk20->unk10;
@@ -66,7 +66,7 @@ extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea
     if (unk10->unk00 || unk10->unk20 || unk10->unk2E != unk38->unk04 || ((unk28 = unk10->unk28, !isVertical) ? (isAdjacent = (unk28 + unk10->unk2C == unk42)) : (isAdjacent = (unk44 + unk42 == unk28)), !isAdjacent)) {
         neighbor->unk18 = unk10;
         neighbor->unk20 = 0;
-        ((Struct_140ea0ae0_v9*)neighbor)->unk10 = unk20;
+        ((Struct_140ea0ae0_v9*)neighbor)->slot = unk20;
         unsigned short w[4];
         w[0] = unk42;
         w[1] = unk38->unk02;
@@ -90,7 +90,7 @@ extern "C" Struct_140ea0ae0* sub_140ea0ae0(GFxGlyphSlotQueue* self, Struct_140ea
         unk20->unk40 = unk40 & 0xBFFF;
         *(unsigned long long*)&unk20->unk30 = (unsigned long long)self->unk90;
         *(unsigned long long*)&unk20->unk28 = (unsigned long long)&self->ActiveSlots;
-        ((Struct_140ea0ae0_unk90*)self->unk90)->unk28 = (unsigned long long)unk20;
+        ((Struct_140ea0ae0_unk90*)self->unk90)->activePrev = (unsigned long long)unk20;
         self->unk90 = unk20;
     }
     return unk20;

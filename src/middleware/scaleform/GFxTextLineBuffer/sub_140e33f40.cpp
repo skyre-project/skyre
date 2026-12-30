@@ -11,8 +11,8 @@ namespace {
 // Struct_140e33f40_rec: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140e33f40_rec {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short glyphBits;               // 04  src: GUESS (low)
+    unsigned short glyphFlags;               // 06  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e33f40_rec2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e33f40_rec2 {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short glyphFlags;  // 06  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140e33f40_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e33f40_self {
     unsigned char _pad_0[0x74];
-    unsigned int unk74;  // 74
+    unsigned int originalColor;  // 74  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140e33f40_newRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e33f40_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140e33f40_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e33f40_unk00 {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short glyphFlags;  // 06  src: GUESS (medium)
 };
 }
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
@@ -64,7 +64,7 @@ extern "C" void sub_140e33f40(Struct_140e087c0_1* self /* src: GUESS (high) */) 
     (*(void**)&self->unk88) = 0;
     char* rec = ((char*)self->unk00);  // src: GUESS (medium)
     if (rec != 0 && rec < ((char*)self->unk08)) {
-        unsigned short recFlags = ((Struct_140e33f40_rec*)rec)->unk06;  // src: GUESS (medium)
+        unsigned short recFlags = ((Struct_140e33f40_rec*)rec)->glyphFlags;  // src: GUESS (medium)
         if (((unsigned char)(recFlags >> 14)) & 1) {
             if (((unsigned char)(recFlags >> 13)) & 1) {
                 int* ref = *((int**)self->unk10);  // src: GUESS (medium)
@@ -74,31 +74,31 @@ extern "C" void sub_140e33f40(Struct_140e087c0_1* self /* src: GUESS (high) */) 
                 self->unk10 = ((char*)self->unk10) + 8;
             }
             char* rec2 = ((char*)self->unk00);  // src: GUESS (medium)
-            recFlags = ((Struct_140e33f40_rec2*)rec2)->unk06;
+            recFlags = ((Struct_140e33f40_rec2*)rec2)->glyphFlags;
             if (((unsigned char)(recFlags >> 12)) & 1) {
                 unsigned val = *((unsigned int*)self->unk10);  // src: GUESS (medium)
                 *(unsigned int*)&self->unk70 = val;
-                *(unsigned*)&((Struct_140e33f40_self*)self)->unk74 = val;
+                *(unsigned*)&((Struct_140e33f40_self*)self)->originalColor = val;
                 self->unk10 = (char*)(*(unsigned**)&self->unk10) + 8;
-                recFlags = ((Struct_140e33f40_rec2*)rec2)->unk06;
+                recFlags = ((Struct_140e33f40_rec2*)rec2)->glyphFlags;
             }
             if (((unsigned char)(recFlags >> 11)) & 1) {
                 char* newRef = *((char**)self->unk10);  // src: GUESS (medium)
-                if (newRef != 0) ((Struct_140e33f40_newRef*)newRef)->unk08 = ((Struct_140e33f40_newRef*)newRef)->unk08 + 1;
+                if (newRef != 0) ((Struct_140e33f40_newRef*)newRef)->refCount = ((Struct_140e33f40_newRef*)newRef)->refCount + 1;
                 if (((void*)self->unk88) != 0) GRefCountNTSImpl_Release(((void*)self->unk88));
                 (*(void**)&self->unk88) = newRef;
                 self->unk10 = ((char*)self->unk10) + 8;
             }
         }
-        bool bit10Set = (((unsigned char)(((Struct_140e33f40_unk00*)(*(char**)&self->unk00))->unk06 >> 10)) & 1) != 0;  // src: GUESS (medium)
+        bool bit10Set = (((unsigned char)(((Struct_140e33f40_unk00*)(*(char**)&self->unk00))->glyphFlags >> 10)) & 1) != 0;  // src: GUESS (medium)
         if (bit10Set) self->unk78 = *(unsigned int*)&self->unk70;
         *(unsigned int*)&self->unk90 = bit10Set;
         char ok = GHighlighterPosIterator_IsFinished(&self->unk18);  // src: GUESS (medium)
         rec = ((char*)self->unk00);
         if (ok == 0) {
-            unsigned val = *(unsigned*)&((Struct_140e33f40_self*)self)->unk74;  // src: GUESS (medium)
+            unsigned val = *(unsigned*)&((Struct_140e33f40_self*)self)->originalColor;  // src: GUESS (medium)
             *(unsigned int*)&self->unk70 = val;
-            if ((((Struct_140e33f40_rec*)rec)->unk04 & 0xf000) != 0 || ((*(unsigned char*)&((Struct_140e33f40_rec*)rec)->unk06 >> 3) & 1) != 0) {
+            if ((((Struct_140e33f40_rec*)rec)->glyphBits & 0xf000) != 0 || ((*(unsigned char*)&((Struct_140e33f40_rec*)rec)->glyphFlags >> 3) & 1) != 0) {
                 unsigned char flagByte = self->unk68;  // src: GUESS (medium)
                 if (flagByte & 0x10) {
                     val = self->unk60;
@@ -124,7 +124,7 @@ extern "C" void sub_140e33f40(Struct_140e087c0_1* self /* src: GUESS (high) */) 
                 self->unk78 = self->unk64;
                 return;
             }
-        } else if ((((Struct_140e33f40_rec*)rec)->unk06 >> 10) & 1) {
+        } else if ((((Struct_140e33f40_rec*)rec)->glyphFlags >> 10) & 1) {
             self->unk78 = *(unsigned int*)&self->unk70;
             *(unsigned int*)&self->unk90 = 1;
         }

@@ -9,8 +9,8 @@ namespace {
 // Struct_141361900_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141361900_dst_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x210];         // A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char message[0x210];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141361900_dst_2) == 0x2B8, "Struct_141361900_dst_2 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_141361900_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361900_dst {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
+    unsigned int status;                 // 98  src: GUESS (medium)
+    unsigned int code;                 // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141361900_dst) == 0xA0, "Struct_141361900_dst layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_141361900_dst1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361900_dst1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    char text;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141361900_dst1) == 0x18, "Struct_141361900_dst1 layout");
@@ -49,8 +49,8 @@ namespace {
 // Struct_141361900_dst2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141361900_dst2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    char text;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141361900_dst2) == 0x18, "Struct_141361900_dst2 layout");
@@ -61,8 +61,8 @@ static_assert(sizeof(Struct_141361900_dst2) == 0x18, "Struct_141361900_dst2 layo
 namespace {
 // Struct_141361900_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141361900_r {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141361900_r) == 0x10, "Struct_141361900_r layout");
 }
@@ -119,8 +119,8 @@ extern "C" int64_t sub_141361900(Struct_141361900_a1* client /* src: GUESS (medi
     decoded.buf[0] = 0;
     u64 curLen = 0;
 
-    const char* p = (const char*)r->unk00;
-    const char* end = p + r->unk08;
+    const char* p = (const char*)r->text;
+    const char* end = p + r->length;
     bool esc = false;
 
     if (p != end) {
@@ -169,19 +169,19 @@ extern "C" int64_t sub_141361900(Struct_141361900_a1* client /* src: GUESS (medi
         TokenEntry entry(v_c, v_10, decoded);
 
         Struct_141361900_dst* dst = (Struct_141361900_dst*)client->unk23028;
-        dst->unk98 = entry.f0;
-        dst->unk9C = entry.f4;
+        dst->status = entry.f0;
+        dst->code = entry.f4;
 
-        Struct_141361900_dst1* dst1 = (Struct_141361900_dst1*)((Struct_141361900_dst_2*)dst)->unkA0;
-        dst1->unk08 = 0;
-        dst1->unk10 = 0;
+        Struct_141361900_dst1* dst1 = (Struct_141361900_dst1*)((Struct_141361900_dst_2*)dst)->message;
+        dst1->length = 0;
+        dst1->text = 0;
         FixedString_Append_8baf0((char*)dst1, entry.s1.buf, entry.s1.len);
         entry.s1.len = 0;
         entry.s1.buf[0] = 0;
 
-        Struct_141361900_dst2* dst2 = (Struct_141361900_dst2*)((Struct_141361900_dst_2*)dst)->unk2B0;
-        dst2->unk08 = 0;
-        dst2->unk10 = 0;
+        Struct_141361900_dst2* dst2 = (Struct_141361900_dst2*)((Struct_141361900_dst_2*)dst)->details;
+        dst2->length = 0;
+        dst2->text = 0;
         FixedString_Append_8baf0((char*)dst2, entry.s2.buf, entry.s2.len);
     }
 

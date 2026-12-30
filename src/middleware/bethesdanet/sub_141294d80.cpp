@@ -9,12 +9,12 @@ namespace {
 // Struct_141294d80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141294d80_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char newestVersion[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* suf;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char versionText[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk68;           // 68
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
@@ -27,18 +27,18 @@ static_assert(sizeof(Struct_141294d80_a1) == 0xA8, "Struct_141294d80_a1 layout")
 namespace {
 // Struct_141294d80_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141294d80_a2 {
-    char* unk00;  // 00
+    char* contentIdChars;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x640];         // 20  src: SHAPE (embedded object: address only)
+    unsigned char contentIdBuffer[0x640];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* unk660;                       // 660
     unsigned char _pad_668[0x8];
     char* unk670;  // 670
     unsigned char _pad_678[0x8];
     unsigned char unk680[0xA4B8];       // 680  src: SHAPE (embedded object: address only)
     unsigned long long spanStart;         // AB38  src: GUESS (low)
-    unsigned long long unkAB40;         // AB40
+    unsigned long long spanEnd;         // AB40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141294d80_a2) == 0xAB48, "Struct_141294d80_a2 layout");
 }
@@ -116,7 +116,7 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) *
     Block8d8 blk;
 
     uint64_t spanStart = source->spanStart;
-    int64_t diff = source->unkAB40 - spanStart;
+    int64_t diff = source->spanEnd - spanStart;
     int64_t count = diff / 0x38;
 
     __m128i span;
@@ -124,12 +124,12 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) *
     span.m128i_i64[1] = count;
     _ReadWriteBarrier();
 
-    const char* s_id = source->unk00;
+    const char* s_id = source->contentIdChars;
     if ((const char*)source->unk10 == s_id) {
-        s_id = (char*)&source->unk20;
+        s_id = (char*)&source->contentIdBuffer;
     }
 
-    if (sub_141296820(self, &span, s_id, &self->unk40, &self->unk58, &blk)) {
+    if (sub_141296820(self, &span, s_id, &self->newestVersion, &self->versionText, &blk)) {
         const char* lastText = (blk.s2_cap != blk.s2_ptr) ? blk.s2_ptr : blk.s2_buf;
         BSString_Set_0d710((BSStr*)&self->unkA0, lastText, 0);
 
@@ -146,17 +146,17 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) *
             suf = &str_Empty_19;
         }
         const char* p0_fmt = ((char*)blk.s0_cap.m128i_u64[0] != blk.s0_ptr) ? blk.s0_ptr : blk.s0_buf;
-        FormatString_27190(&self->unk08, str_ckm, p0_fmt, suf);
+        FormatString_27190(&self->fileName, str_ckm, p0_fmt, suf);
     }
 
-    const char* s_id2 = source->unk00;
+    const char* s_id2 = source->contentIdChars;
     if ((const char*)source->unk10 == s_id2) {
-        s_id2 = (char*)&source->unk20;
+        s_id2 = (char*)&source->contentIdBuffer;
     }
     {
         Temp58 tmp;
         unsigned int* r = BSPlatform_ContentId_ctor_5b430((unsigned int*)&tmp, s_id2);
-        BSPlatform_ContentId_assign((int*)&self->unk18, (int*)r);
+        BSPlatform_ContentId_assign((int*)&self->contentId, (int*)r);
     }
 
     const char* s_tail = source->unk660;

@@ -14,7 +14,7 @@ namespace {
 // Struct_140be0f20_unk40: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140be0f20_unk40 {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* stringData;  // 98  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140be0f20_f58_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_f58_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char resourceHandle[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_f58_2) == 0x10, "Struct_140be0f20_f58_2 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140be0f20_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_g {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_g) == 0x200, "Struct_140be0f20_g layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140be0f20_hdl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_hdl {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_hdl) == 0x10, "Struct_140be0f20_hdl layout");
 }
@@ -49,9 +49,9 @@ namespace {
 // Struct_140be0f20_field50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be0f20_field50 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* character;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
-    char* unk40;  // 40
+    char* characterData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_field50) == 0x48, "Struct_140be0f20_field50 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140be0f20_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_v17 {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+    unsigned char behaviorName[0x8];  // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_v17) == 0xB0, "Struct_140be0f20_v17 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140be0f20_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_base {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int queueSelector;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be0f20_base) == 0x34, "Struct_140be0f20_base layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140be0f20_f40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_f40 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* stringData;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_f40) == 0xA0, "Struct_140be0f20_f40 layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140be0f20_f50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_f50 {
     unsigned char _pad_0[0x40];
-    Struct_140be0f20_f40* unk40;  // 40
+    Struct_140be0f20_f40* characterData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_f50) == 0x48, "Struct_140be0f20_f50 layout");
 }
@@ -104,8 +104,8 @@ static_assert(sizeof(Struct_140be0f20_v19) == 0x28, "Struct_140be0f20_v19 layout
 namespace {
 // Struct_140be0f20_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be0f20_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* character;                        // 00  src: GUESS (low)
+    void* resourceHandle;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be0f20_a2) == 0x10, "Struct_140be0f20_a2 layout");
 }
@@ -265,19 +265,19 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
 
         Struct_140be0f20_f50* f50 = (Struct_140be0f20_f50*)ser.field50;
         if (f50) {
-            Struct_140be0f20_f40* f40 = f50->unk40;
-            if (f40 && f40->unk98) {
+            Struct_140be0f20_f40* f40 = f50->characterData;
+            if (f40 && f40->stringData) {
                 LoaderGuard ldr2;
                 const char* s1 = buf1.c_str();
                 hkbProjectStringData* projStrings = desc->stringData;
-                Struct_140be0f20_v17* charRecord = (Struct_140be0f20_v17*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
+                Struct_140be0f20_v17* charRecord = (Struct_140be0f20_v17*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->characterData))->stringData;
                 if (charRecord) {
                     FixedBuf buf3;
                     BShkbUtils_BuildResourcePath(s1, (const void*)((uintptr_t)projStrings->characterPath._data & ~1ULL), buf3.buf);
                     Struct_140be0f20_v19* loadRecord = (Struct_140be0f20_v19*)ser.field50;
                     char* loadedRef = (char*)sub_140be6520(
                         (long long)buf3.c_str(),
-                        *(uintptr_t*)&charRecord->unkA8 & ~1ULL,
+                        *(uintptr_t*)&charRecord->behaviorName & ~1ULL,
                         (long long*)&ldr2.ldr,
                         (long long*)ser.data);
                     if (loadedRef)
@@ -291,7 +291,7 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
                 Struct_140be0f20_f58_2* f58_2 = (Struct_140be0f20_f58_2*)ldr2.ldr.field58;
                 bool has_f58 = (f58_2 != nullptr);
                 if (f58_2) {
-                    hkbHandlePointer_assign(&hdl_dst, (char**)&f58_2->unk08);
+                    hkbHandlePointer_assign(&hdl_dst, (char**)&f58_2->resourceHandle);
                     hdl = hdl_dst.p;
                 } else if (hdl) {
                     char* old_hdl = (char*)hdl;
@@ -301,19 +301,19 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
                 }
 
                 if (has_f58) {
-                    outHandle->unk00 = ((Struct_140be0f20_field50*)ser.field50)->unk20;
-                    void* old_a2_1 = outHandle->unk08;
+                    outHandle->character = ((Struct_140be0f20_field50*)ser.field50)->character;
+                    void* old_a2_1 = outHandle->resourceHandle;
                     if (hdl != old_a2_1) {
                         char* new_a2_1 = (char*)hdl;
                         hdl = nullptr;
                         hdl_dst.p = nullptr;
-                        outHandle->unk08 = new_a2_1;
+                        outHandle->resourceHandle = new_a2_1;
                         BSResource_DecRefAndRelease(old_a2_1);
                     }
                     res = true;
                 }
 
-                hkbCharacterStringData* charStrings = (hkbCharacterStringData*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
+                hkbCharacterStringData* charStrings = (hkbCharacterStringData*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->characterData))->stringData;
                 int idx = 0;
                 if (charStrings->animationNames.size > 0) {
                     uintptr_t offset = 0;
@@ -342,15 +342,15 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
 
     if (hdl) {
         Struct_140be0f20_g* g = (Struct_140be0f20_g*)BSResource_EntryDB_BShkbHkxDB_pInstance;
-        volatile long* rc = (volatile long*)&hdl->unk0C;
+        volatile long* rc = (volatile long*)&hdl->refCount;
         long refCount = *rc;
         for (;;) {
             long priorCount = refCount;
             if (refCount == 0x30000001) {
                 refCount = _InterlockedCompareExchange(rc, 0x40000000, 0x30000001);
                 if (refCount == 0x30000001) {
-                    Struct_140be0f20_base* base = (Struct_140be0f20_base*)&g->unk1F8;
-                    BSResource_EntryQueue_Push_c8620((char*)base, (long long)hdl_dst.p, base->unk30 + 1);
+                    Struct_140be0f20_base* base = (Struct_140be0f20_base*)&g->releaseQueue;
+                    BSResource_EntryQueue_Push_c8620((char*)base, (long long)hdl_dst.p, base->queueSelector + 1);
                     break;
                 }
             } else {

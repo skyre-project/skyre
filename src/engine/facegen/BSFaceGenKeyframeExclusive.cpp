@@ -11,7 +11,7 @@ namespace {
 // Struct_140430b50_keyframe2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140430b50_keyframe2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int keyframeType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140430b50_keyframe2) == 0xC, "Struct_140430b50_keyframe2 layout");
 }
@@ -97,7 +97,7 @@ char BSFaceGenKeyframeExclusive::Interpolate_140430b50(void* keyframe1 /* src: G
     if (!firstKey) return 0;
     if (!keyframe2) return 0;
     int keyframeType = firstKey->keyframeType;  // src: GUESS (low) type field at +8
-    if (keyframeType != ((Struct_140430b50_keyframe2*)keyframe2)->unk08) return 0;
+    if (keyframeType != ((Struct_140430b50_keyframe2*)keyframe2)->keyframeType) return 0;
     float weight;  // src: GUESS (medium) k clamped to [0,1]
     if (k >= 0.0f)
         weight = (k < 1.0f) ? k : 1.0f;

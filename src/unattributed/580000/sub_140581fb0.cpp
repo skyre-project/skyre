@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140581fb0_dstElem) == 0x10, "Struct_140581fb0_dstEle
 namespace {
 // Struct_140581fb0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140581fb0_src {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140581fb0_src) == 0x8, "Struct_140581fb0_src layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140581fb0_src) == 0x8, "Struct_140581fb0_src layout"
 namespace {
 // Struct_140581fb0_insertedElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140581fb0_insertedElem {
-    unsigned long long unk00;           // 00
+    unsigned long long text;           // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -36,8 +36,8 @@ namespace {
 // Struct_140581fb0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140581fb0_vec {
     unsigned long long buffer;           // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long end;           // 08  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140581fb0_vec) == 0x18, "Struct_140581fb0_vec layout");
 }
@@ -53,11 +53,11 @@ extern "C" char DAT_141b58020[];
 
 extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GUESS (high) */, char** pos /* src: GUESS (high) */, Struct_140581fb0_src* src /* src: GUESS (high) */) {
     long long insertByteOff = (long long)pos - (long long)vec->buffer;  // src: GUESS (medium) byte offset of insert point
-    unsigned long long oldCount = (long long)(vec->unk08 - vec->buffer) >> 4;  // src: GUESS (medium) element count
+    unsigned long long oldCount = (long long)(vec->end - vec->buffer) >> 4;  // src: GUESS (medium) element count
     if (oldCount == 0xFFFFFFFFFFFFFFFull)
         crt_Xlength_error_827b0(vec);
     unsigned long long newCount = oldCount + 1;  // src: GUESS (medium) count after insert
-    unsigned long long oldCap = (long long)(vec->unk10 - vec->buffer) >> 4;  // src: GUESS (medium) capacity in elements
+    unsigned long long oldCap = (long long)(vec->capacityEnd - vec->buffer) >> 4;  // src: GUESS (medium) capacity in elements
     u64 halfCap = oldCap >> 1;  // src: GUESS (medium) 1.5x growth step
     unsigned long long newCap;  // src: GUESS (medium) new capacity in elements
     if (oldCap <= 0xFFFFFFFFFFFFFFFull - halfCap) {
@@ -74,13 +74,13 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
     unsigned long long newBuffer = MemoryManager_AllocAligned_0ec50(allocBytes);  // src: GUESS (medium) new element storage
     unsigned long long insertBytes = (unsigned long long)insertByteOff & 0xFFFFFFFFFFFFFFF0ull;  // src: GUESS (medium) insert offset in new buffer
     Struct_140581fb0_insertedElem* insertedElem = (Struct_140581fb0_insertedElem*)(insertBytes + newBuffer);  // src: GUESS (medium) slot for the new element
-    insertedElem->unk00 = 0;
+    insertedElem->text = 0;
     insertedElem->unk08 = 0;
     char* srcStr = str_Empty_19;  // src: GUESS (medium) default empty string
-    if (src->unk00)
-        srcStr = (char*)src->unk00;
+    if (src->text)
+        srcStr = (char*)src->text;
     BSString_Set_0d710(insertedElem, srcStr, 0);
-    char** endPtr = (char**)vec->unk08;  // src: GUESS (medium) old end of elements
+    char** endPtr = (char**)vec->end;  // src: GUESS (medium) old end of elements
     if (pos == endPtr) {
         char** srcIt = (char**)vec->buffer;  // src: GUESS (medium) walks old elements
         Struct_140581fb0_dstElem* dstElem = (Struct_140581fb0_dstElem*)newBuffer;  // src: GUESS (medium) write cursor in new buffer
@@ -95,11 +95,11 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
         }
     } else {
         sub_140582720(vec, (void*)vec->buffer, pos, (void*)newBuffer);
-        sub_140582720(vec, pos, (void*)vec->unk08, &insertedElem->unk10);
+        sub_140582720(vec, pos, (void*)vec->end, &insertedElem->unk10);
     }
     unsigned long long* oldBuf = (unsigned long long*)vec->buffer;  // src: GUESS (medium) previous element storage
     if (oldBuf) {
-        unsigned long long* oldBufEnd = (unsigned long long*)vec->unk08;  // src: GUESS (medium) previous end of elements
+        unsigned long long* oldBufEnd = (unsigned long long*)vec->end;  // src: GUESS (medium) previous end of elements
         if (oldBuf != oldBufEnd) {
             do {
                 FreeBlockAndNull(oldBuf);
@@ -107,7 +107,7 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
             } while (oldBuf != oldBufEnd);
             oldBuf = (unsigned long long*)vec->buffer;
         }
-        if (((vec->unk10 - (unsigned long long)oldBuf) & 0xFFFFFFFFFFFFFFF0ull) >= 0x1000) {
+        if (((vec->capacityEnd - (unsigned long long)oldBuf) & 0xFFFFFFFFFFFFFFF0ull) >= 0x1000) {
             if ((unsigned long long)oldBuf - oldBuf[-1] - 8 > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
             oldBuf = (unsigned long long*)oldBuf[-1];
@@ -115,7 +115,7 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
         operator_delete_sized(oldBuf);
     }
     vec->buffer = newBuffer;
-    vec->unk08 = newBuffer + 0x10 * newCount;
-    vec->unk10 = newBuffer + newCapBytes;
+    vec->end = newBuffer + 0x10 * newCount;
+    vec->capacityEnd = newBuffer + newCapBytes;
     return insertBytes + vec->buffer;
 }

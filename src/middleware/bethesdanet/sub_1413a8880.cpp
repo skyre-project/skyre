@@ -8,15 +8,15 @@ struct Struct_1413a8880_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
-    unsigned char unk120[0x20];         // 120  src: SHAPE (embedded object: address only)
+    unsigned char observable[0x20];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk140;                       // 140
     unsigned char _pad_148[0x50];
-    void* unk198;                       // 198
-    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
-    void* unk1A8;                       // 1A8
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    void* callback;                       // 198  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* result;                       // 1A8  src: GUESS (low)
+    unsigned char resultDeleter[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a8880_self) == 0x1B8, "Struct_1413a8880_self layout");
 }
@@ -28,18 +28,18 @@ extern "C" char DAT_141b03500[];
 
 extern "C" void sub_1413a8880(Struct_1413a8880_self* self) {
     *(void**)self = bnet_Legal_AcceptDocumentRequest_vftable;
-    self->unk18 = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
-    char* p = (char*)&self->unk120;
+    self->jobCollectionVtable = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
+    char* p = (char*)&self->observable;
     *(void**)p = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
     bnet_Subscription_Detach(p);
-    void (*f)(void*) = *(void (**)(void*))(&self->unk1B0);
+    void (*f)(void*) = *(void (**)(void*))(&self->resultDeleter);
     if (f)
-        f(self->unk1A8);
-    self->unk1A8 = nullptr;
-    void (*g)(void*) = *(void (**)(void*))(&self->unk1A0);
+        f(self->result);
+    self->result = nullptr;
+    void (*g)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (g)
-        g(self->unk198);
-    self->unk198 = nullptr;
+        g(self->callback);
+    self->callback = nullptr;
     bnet_TokenUpgradeTask_dtor_a86b0((char*)self);
 }

@@ -9,7 +9,7 @@ struct Struct_1412f6440_a1 {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x70];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char params[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f6440_a1) == 0x88, "Struct_1412f6440_a1 layout");
 }
@@ -18,11 +18,11 @@ namespace {
 // Struct_1412f6440_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f6440_v3 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    char* unk18;                        // 18
+    void* begin;                        // 08  src: GUESS (low)
+    void* end;                        // 10  src: GUESS (low)
+    char* capacityEnd;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x1F8];         // 28  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x1F8];         // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk220;                       // 220
 };
 static_assert(sizeof(Struct_1412f6440_v3) == 0x228, "Struct_1412f6440_v3 layout");
@@ -40,22 +40,22 @@ extern "C" long long sub_1412f6440(Struct_1412f6440_a1* self /* src: GUESS (medi
     Struct_1412f6440_v3* response = (Struct_1412f6440_v3*)bnet_CallbackParams_CallbackParams_Copy(buf, other);
     void* librarySettings = bnet_GetLibrarySettings();
     if (sub_1412fe150((char*)librarySettings) || response->unk220) {
-        char* r8 = (char*)response->unk08;
-        if (response->unk18 == r8)
-            r8 = (char*)&response->unk28;
+        char* r8 = (char*)response->begin;
+        if (response->capacityEnd == r8)
+            r8 = (char*)&response->inlineBuffer;
         bnet_Library_AddEvent(6, response->unk220, r8);
     }
-    bnet_CallbackParams_ctor_f54c0(&self->unk80, response);
+    bnet_CallbackParams_ctor_f54c0(&self->params, response);
     long long result = (*(long long (**)(long long))(self->unk08 + 0x8))((long long)&self->unk08);
-    void* unk08 = response->unk08;
+    void* unk08 = response->begin;
     if (unk08) {
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 g_bnet_ModDetails_dtor_ptr(unk08);
         }
-        response->unk08 = 0;
-        response->unk10 = 0;
-        response->unk18 = 0;
+        response->begin = 0;
+        response->end = 0;
+        response->capacityEnd = 0;
         return 0;
     }
     return result;

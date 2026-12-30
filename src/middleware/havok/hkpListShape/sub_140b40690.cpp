@@ -14,7 +14,7 @@ namespace {
 // Struct_140b40690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b40690_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b40690_self) == 0x28, "Struct_140b40690_self layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140b40690_self) == 0x28, "Struct_140b40690_self layo
 namespace {
 // Struct_140b40690_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b40690_cur {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140b40690_cur) == 0x18, "Struct_140b40690_cur layout
 namespace {
 // Struct_140b40690_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b40690_curEnd {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -45,9 +45,9 @@ namespace {
 // Struct_140b40690_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b40690_tls {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b40690_tls) == 0x20, "Struct_140b40690_tls layout");
 }
@@ -68,12 +68,12 @@ struct CallCtx {
 
 extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* rayIn /* src: GUESS (medium) */, hkpCdBody* cdBody /* src: GUESS (medium) */, SpecificItemCollector* collector /* src: GUESS (medium) */) {
     Struct_140b40690_tls* tls = (Struct_140b40690_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b40690_cur* cur = (Struct_140b40690_cur*)tls->unk08;
-    if ((char*)cur < (char*)tls->unk18) {
-        *(const void**)&cur->unk00 = str_TtrcList;
+    Struct_140b40690_cur* cur = (Struct_140b40690_cur*)tls->timerCursor;
+    if ((char*)cur < (char*)tls->timerEnd) {
+        *(const void**)&cur->label = str_TtrcList;
         unsigned __int64 tsc = __rdtsc();
         cur->tsc = (unsigned int)tsc;
-        tls->unk08 = (char*)&cur->unk10;
+        tls->timerCursor = (char*)&cur->unk10;
     }
 
     unsigned int i = 0;
@@ -113,7 +113,7 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* rayIn /*
                 if (i >= 0x100 || (((unsigned int*)&self->enabledChildren[0])[((unsigned __int64)i >> 5)] & mask) != 0) {
                     hkpRayShapeCollectionFilter* filter = rayIn->rayShapeCollectionFilter;
                     char* res = ((char* (*)(void*, char*, char*, char*, char*, unsigned int))(*(hkpRayShapeCollectionFilter_vtbl**)filter)->isCollisionEnabled)(
-                        filter, &outBool, (char*)rayIn, (char*)self, (char*)((Struct_140b40690_self*)self)->unk20, i);
+                        filter, &outBool, (char*)rayIn, (char*)self, (char*)((Struct_140b40690_self*)self)->shapeContainer, i);
                     if (*res != 0) {
                         void* elem = *(void**)(offset + (char*)self->childInfo.data);
                         void* f10 = cdBody->motion;
@@ -132,11 +132,11 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* rayIn /*
     }
 
     Struct_140b40690_tls* tlsEnd = (Struct_140b40690_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b40690_curEnd* curEnd = (Struct_140b40690_curEnd*)tlsEnd->unk08;
-    if ((char*)curEnd < (char*)tlsEnd->unk18) {
-        *(const void**)&curEnd->unk00 = str_Et;
+    Struct_140b40690_curEnd* curEnd = (Struct_140b40690_curEnd*)tlsEnd->timerCursor;
+    if ((char*)curEnd < (char*)tlsEnd->timerEnd) {
+        *(const void**)&curEnd->label = str_Et;
         unsigned __int64 tsc = __rdtsc();
         curEnd->tsc = (unsigned int)tsc;
-        tlsEnd->unk08 = (char*)&curEnd->unk10;
+        tlsEnd->timerCursor = (char*)&curEnd->unk10;
     }
 }

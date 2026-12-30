@@ -33,9 +33,9 @@ namespace {
 // Struct_140221700_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221700_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char controllerFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x37];
-    Struct_140221700_unk48_el* unk48;   // 48
+    Struct_140221700_unk48_el* interpolators;   // 48  src: GUESS (medium)
     void* slots;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140221700_self) == 0x58, "Struct_140221700_self layout");
@@ -44,12 +44,12 @@ namespace {
 // Struct_140221700_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221700_node {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
+    float scale;                        // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x78];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140221700_node) == 0xF8, "Struct_140221700_node layout");
 }
@@ -81,12 +81,12 @@ namespace {
 // Struct_140221830_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140221830_node {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
+    float scale;                        // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x78];
-    unsigned int unkF4;  // F4
+    unsigned int nodeFlags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140221830_node) == 0xF8, "Struct_140221830_node layout");
 }
@@ -94,10 +94,10 @@ namespace {
 // Struct_140221830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221830_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char controllerFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x37];
-    Struct_140221830_unk48_el* unk48;   // 48
-    void* unk50;                        // 50
+    Struct_140221830_unk48_el* interpolators;   // 48  src: GUESS (medium)
+    void* targets;                        // 50  src: GUESS (medium)
     unsigned short count;               // 58  src: GUESS (low)
     unsigned char _pad_5A[0x6];
 };
@@ -120,10 +120,10 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
     Struct_140221700_node* node = (Struct_140221700_node*)slots[slotIndex];  // src: GUESS (medium) target node
     if (!node)
         return;
-    if (((node->unkF4 >> 1) & 1) == 0)
+    if (((node->nodeFlags >> 1) & 1) == 0)
         return;
 
-    Struct_140221700_entry* entry = (Struct_140221700_entry*)(self->unk48)[slotIndex].unk00;  // src: GUESS (medium) per-slot controller entry
+    Struct_140221700_entry* entry = (Struct_140221700_entry*)(self->interpolators)[slotIndex].unk00;  // src: GUESS (medium) per-slot controller entry
     typedef bool(__fastcall * VFunc128)(void*, float, void*, TransformData*);
     VFunc128 fn = *(VFunc128*)(entry->unk00)->unk128;  // src: GUESS (medium) query vfunc
     if (!fn(entry, deltaTime, node, &xform))
@@ -131,9 +131,9 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
 
     // DAT_1417f4248 is the sentinel value meaning "no update" for each channel
     if (xform.pos[0] != kFloat_NegMax) {
-        node->unk6C = xform.pos[0];
-        node->unk70 = xform.pos[1];
-        node->unk74 = xform.pos[2];
+        node->translateX = xform.pos[0];
+        node->translateY = xform.pos[1];
+        node->translateZ = xform.pos[2];
     }
     if (xform.rot[1] != kFloat_NegMax) {
         SetRotateFromQuaternion(node, xform.rot);
@@ -141,10 +141,10 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
     if (xform.scale != kFloat_NegMax) {
         __m128 scaleVec = _mm_set_ss(xform.scale);  // src: GUESS (medium) scalar lifted to SIMD for abs mask
         scaleVec = _mm_and_ps(scaleVec, kMask_AllA);
-        node->unk78 = _mm_cvtss_f32(scaleVec);
-    } else if (((self->unk10 >> 6) & 1) != 0) {
+        node->scale = _mm_cvtss_f32(scaleVec);
+    } else if (((self->controllerFlags >> 6) & 1) != 0) {
         // flag bit 6 at self+0x10: when set, a sentinel scale resets node scale to 1.0f
-        node->unk78 = 1.0f;  // 1.0f reset when flag set
+        node->scale = 1.0f;  // 1.0f reset when flag set
     }
 }
 
@@ -153,7 +153,7 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
 void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUnset /* src: GUESS (low) */) {
     SKD_FN(140221830);
     Struct_140221830_self* self /* src: GUESS (medium) */ = (Struct_140221830_self*)this;
-    if (((self->unk10 >> 3) & 1) == 0)
+    if (((self->controllerFlags >> 3) & 1) == 0)
         return;
     uint16_t count = self->count;  // src: GUESS (medium) active slot count
     if (!count)
@@ -174,18 +174,18 @@ void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUn
         ptrdiff_t i = 0;  // src: GUESS (medium) loop counter
         ptrdiff_t off = 0;  // src: GUESS (medium) byte offset of slot i (stride 0x48)
         do {
-            Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->unk50)[i];  // src: GUESS (medium) scene node in slot i
+            Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->targets)[i];  // src: GUESS (medium) scene node in slot i
             if (node) {
-                bool bit = ((node->unkF4 >> 1) & 1) != 0;  // src: GUESS (medium) node flag bit 1
+                bool bit = ((node->nodeFlags >> 1) & 1) != 0;  // src: GUESS (medium) node flag bit 1
                 if (wantUnset ? !bit : bit) {
-                    char* base = (char*)self->unk48;  // src: GUESS (medium) slot array
+                    char* base = (char*)self->interpolators;  // src: GUESS (medium) slot array
                     char* entry = base + 0x48LL * idx;  // src: GUESS (medium) per-slot state
                     VFunc128 fn = *(VFunc128*)(*(char**)(base + off) + 0x128);
                     if (fn(entry, dt, node, &xform)) {
                         if (xform.pos[0] != kFloat_NegMax) {
-                            node->unk6C = xform.pos[0];
-                            node->unk70 = xform.pos[1];
-                            node->unk74 = xform.pos[2];
+                            node->translateX = xform.pos[0];
+                            node->translateY = xform.pos[1];
+                            node->translateZ = xform.pos[2];
                         }
                         if (xform.rot[1] != kFloat_NegMax) {
                             ((void (*)(void* node /* src: GUESS (medium) */, const void* rot /* src: GUESS (medium) */))SetRotateFromQuaternion)(node, xform.rot);  // src: GUESS (low)
@@ -193,7 +193,7 @@ void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUn
                         if (xform.scale != kFloat_NegMax) {
                             __m128 v = _mm_set_ss(xform.scale);  // src: GUESS (low) scalar scale in lane 0
                             v = _mm_and_ps(v, kMask_AllA);
-                            node->unk78 = _mm_cvtss_f32(v);
+                            node->scale = _mm_cvtss_f32(v);
                         }
                     }
                 }
@@ -204,16 +204,16 @@ void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUn
         } while (i < last);
     }
 
-    Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->unk50)[idx];  // src: GUESS (medium) tail slot node
+    Struct_140221830_node* node = (Struct_140221830_node*)((void**)self->targets)[idx];  // src: GUESS (medium) tail slot node
     if (node) {
-        if (wantUnset || ((node->unkF4 >> 1) & 1) != 0) {
-            char* entry = (char*)(self->unk48)[idx].unk00;  // src: GUESS (medium) per-slot state
+        if (wantUnset || ((node->nodeFlags >> 1) & 1) != 0) {
+            char* entry = (char*)(self->interpolators)[idx].unk00;  // src: GUESS (medium) per-slot state
             VFunc128 fn = *(VFunc128*)(*(char**)entry + 0x128);
             if (fn(entry, dt, node, &xform)) {
                 if (xform.pos[0] != kFloat_NegMax) {
-                    node->unk6C = xform.pos[0];
-                    node->unk70 = xform.pos[1];
-                    node->unk74 = xform.pos[2];
+                    node->translateX = xform.pos[0];
+                    node->translateY = xform.pos[1];
+                    node->translateZ = xform.pos[2];
                 }
                 if (xform.rot[1] != kFloat_NegMax) {
                     ((void (*)(void* node /* src: GUESS (medium) */, const void* rot /* src: GUESS (medium) */))SetRotateFromQuaternion)(node, xform.rot);  // src: GUESS (low)
@@ -221,7 +221,7 @@ void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUn
                 if (xform.scale != kFloat_NegMax) {
                     __m128 v = _mm_set_ss(xform.scale);  // src: GUESS (low) scalar scale in lane 0
                     v = _mm_and_ps(v, kMask_AllA);
-                    node->unk78 = _mm_cvtss_f32(v);
+                    node->scale = _mm_cvtss_f32(v);
                 }
             }
         }

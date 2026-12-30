@@ -56,7 +56,7 @@ namespace {
 // Struct_140fe99a0_tri: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140fe99a0_tri {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // +0C
+    unsigned char pointB[0x4];  // +0C  src: GUESS (medium)
     unsigned char unk10[0x10];          // 10
     unsigned char unk20[0x8];           // 20
 };
@@ -786,7 +786,7 @@ bool BSOcclusionPlane::ViewerOnCorrectSide(float* point /* src: GUESS (medium) *
             ((void (*)())_invalid_parameter_noinfo)();
         }
 
-        ((void* (*)(void* param_1, void* param_2, void* param_3, void* param_4))NiPlane_ctor_f74f0)(plane, tri, (char*)&((Struct_140fe99a0_tri*)tri)->unk0C[0], (char*)&((Struct_140fe99a0_tri*)tri)->unk10[8]);
+        ((void* (*)(void* param_1, void* param_2, void* param_3, void* param_4))NiPlane_ctor_f74f0)(plane, tri, (char*)&((Struct_140fe99a0_tri*)tri)->pointB[0], (char*)&((Struct_140fe99a0_tri*)tri)->unk10[8]);
 
         float dist = ((plane[1] * point[1] + plane[0] * point[0]) + plane[2] * point[2]) - plane[3];  // src: GUESS (medium)
         result = dist < 0.0f;

@@ -38,10 +38,10 @@ namespace {
 // Struct_140f63840_outRec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f63840_outRec {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    unsigned char unk0C[0x10];          // 0C  src: SHAPE (embedded object: address only)
-    int unk1C;                          // 1C
+    int translateY;                          // 04  src: GUESS (low)
+    int translateZ;                          // 08  src: GUESS (low)
+    unsigned char rotation[0x10];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int scale;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f63840_outRec) == 0x20, "Struct_140f63840_outRec layout");
 }
@@ -342,10 +342,10 @@ unsigned int NiTransformInterpolator::Update1(float time /* src: GUESS (medium) 
     if (!this->pose) {
         if (time == this->lastTime) {
             *(int*)outRec = *(int*)&this->transformValueTranslate.x;
-            ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslate.y;
-            ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslate.z;
-            *(__m128i*)((Struct_140f63840_outRec*)outRec)->unk0C = *(__m128i*)&this->transformValueRotateW;
-            ((Struct_140f63840_outRec*)outRec)->unk1C = *(int*)&this->transformValueScale;
+            ((Struct_140f63840_outRec*)outRec)->translateY = *(int32_t*)&this->transformValueTranslate.y;
+            ((Struct_140f63840_outRec*)outRec)->translateZ = *(int32_t*)&this->transformValueTranslate.z;
+            *(__m128i*)((Struct_140f63840_outRec*)outRec)->rotation = *(__m128i*)&this->transformValueRotateW;
+            ((Struct_140f63840_outRec*)outRec)->scale = *(int*)&this->transformValueScale;
             if (this->transformValueScale != negmax || this->transformValueRotateX != negmax || this->transformValueTranslate.x != negmax) {
                 return 1;
             }
@@ -404,10 +404,10 @@ unsigned int NiTransformInterpolator::Update1(float time /* src: GUESS (medium) 
                 }
             }
             *(int*)outRec = *(int*)&this->transformValueTranslate.x;
-            ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslate.y;
-            ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslate.z;
-            *(__m128i*)((Struct_140f63840_outRec*)outRec)->unk0C = *(__m128i*)&this->transformValueRotateW;
-            ((Struct_140f63840_outRec*)outRec)->unk1C = *(int*)&this->transformValueScale;
+            ((Struct_140f63840_outRec*)outRec)->translateY = *(int32_t*)&this->transformValueTranslate.y;
+            ((Struct_140f63840_outRec*)outRec)->translateZ = *(int32_t*)&this->transformValueTranslate.z;
+            *(__m128i*)((Struct_140f63840_outRec*)outRec)->rotation = *(__m128i*)&this->transformValueRotateW;
+            ((Struct_140f63840_outRec*)outRec)->scale = *(int*)&this->transformValueScale;
             if (this->transformValueScale != negmax || this->transformValueRotateX != negmax || this->transformValueTranslate.x != negmax) {
                 this->lastTime = time;
                 return 1;
@@ -417,10 +417,10 @@ unsigned int NiTransformInterpolator::Update1(float time /* src: GUESS (medium) 
     }
     this->lastTime = time;
     *(int*)outRec = *(int*)&this->transformValueTranslate.x;
-    ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslate.y;
-    ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslate.z;
-    *(__m128i*)((Struct_140f63840_outRec*)outRec)->unk0C = *(__m128i*)&this->transformValueRotateW;
-    ((Struct_140f63840_outRec*)outRec)->unk1C = *(int*)&this->transformValueScale;
+    ((Struct_140f63840_outRec*)outRec)->translateY = *(int32_t*)&this->transformValueTranslate.y;
+    ((Struct_140f63840_outRec*)outRec)->translateZ = *(int32_t*)&this->transformValueTranslate.z;
+    *(__m128i*)((Struct_140f63840_outRec*)outRec)->rotation = *(__m128i*)&this->transformValueRotateW;
+    ((Struct_140f63840_outRec*)outRec)->scale = *(int*)&this->transformValueScale;
     return 1;
 }
 

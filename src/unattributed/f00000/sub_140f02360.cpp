@@ -19,8 +19,8 @@ namespace {
 // Struct_140f02360_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f02360_tbl {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    char* buckets;                        // 10  src: GUESS (medium)
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f02360_tbl) == 0x20, "Struct_140f02360_tbl layout");
@@ -43,9 +43,9 @@ namespace {
 // Struct_140f02360_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f02360_entry {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int key;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* mappedValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f02360_entry) == 0x18, "Struct_140f02360_entry layout");
 }
@@ -82,11 +82,11 @@ extern "C" long long* sub_140f02360() {
     unsigned bucketIdx = (*(unsigned (**)(unsigned int*, DWORD))(*(char**)tlsTable + 8))((unsigned int*)tlsTable, threadId);  // src: GUESS (medium) (hash of thread id)
     Struct_140f02360_entry* entry = (Struct_140f02360_entry*)*(char**)((char*)tlsTable->buckets + 8ULL * bucketIdx);  // src: GUESS (medium) (bucket head)
     if (entry) {
-        while (!(*(unsigned char (**)(unsigned int*, DWORD, unsigned))(*(char**)tlsTable + 0x10))((unsigned int*)tlsTable, threadId, entry->unk08)) {
+        while (!(*(unsigned char (**)(unsigned int*, DWORD, unsigned))(*(char**)tlsTable + 0x10))((unsigned int*)tlsTable, threadId, entry->key)) {
             entry = (Struct_140f02360_entry*)entry->next;
             if (!entry) goto L11;
         }
-        return (long long*)entry->unk10;
+        return (long long*)entry->mappedValue;
     }
 L11:
     // Not found for this thread: allocate a value record and insert it into the bucket.
@@ -100,21 +100,21 @@ L11:
     }
     Struct_140f02360_tbl* tbl = (Struct_140f02360_tbl*)tlsTable;  // src: GUESS (low) (alias of tlsTable)
     unsigned long long bucketOffset = 8ULL * (unsigned)(*(unsigned (**)(char*, DWORD))(*(char**)tbl + 8))((char*)tbl, threadId);  // src: GUESS (low) (byte offset of bucket)
-    Struct_140f02360_entry* entry2 = (Struct_140f02360_entry*)*(char**)(tbl->unk10 + bucketOffset);  // src: GUESS (low) (bucket head)
+    Struct_140f02360_entry* entry2 = (Struct_140f02360_entry*)*(char**)(tbl->buckets + bucketOffset);  // src: GUESS (low) (bucket head)
     if (entry2) {
-        while (!(*(unsigned char (**)(char*, DWORD, unsigned))(*(char**)tbl + 0x10))((char*)tbl, threadId, entry2->unk08)) {
+        while (!(*(unsigned char (**)(char*, DWORD, unsigned))(*(char**)tbl + 0x10))((char*)tbl, threadId, entry2->key)) {
             entry2 = (Struct_140f02360_entry*)entry2->next;
             if (!entry2) goto L20;
         }
-        entry2->unk10 = newEntry;
+        entry2->mappedValue = newEntry;
     } else {
     L20:
         char* node = (char*)(*(void* (**)(char*))(*(char**)tbl + 0x28))((char*)tbl);  // src: GUESS (medium) (new chain node)
         (*(void (**)(char*, char*, DWORD, long long*, unsigned long long))(*(char**)tbl + 0x18))(
             (char*)tbl, node, threadId, (long long*)newEntry, 0xFFFFFFFFFFFFFFFEULL);
-        *(char**)node = *(char**)(tbl->unk10 + bucketOffset);
-        *(char**)(tbl->unk10 + bucketOffset) = node;
-        ++tbl->unk18;
+        *(char**)node = *(char**)(tbl->buckets + bucketOffset);
+        *(char**)(tbl->buckets + bucketOffset) = node;
+        ++tbl->count;
     }
     return (long long*)newEntry;  // src: GUESS (low)
 }

@@ -11,20 +11,20 @@ struct alignas(16) Struct_14115dd90_node {
     __m128 boxMin;                      // 00  // src: GUESS (confidence: high) (first slab plane of the box test)
     __m128 boxMax;                      // 10  // src: GUESS (confidence: high) (second slab plane of the box test)
     union {
-        unsigned int unk20;             // 20  (both child indices together)
+        unsigned int childIndices;             // 20  (both child indices together)  src: GUESS (medium)
         unsigned short child[2];        // 20  // src: GUESS (confidence: medium) (passed to the node lookup)
         unsigned long long unk20q;      // 20
     };
-    unsigned short unk28;               // 28  bit 15 = leaf  // src: GUESS (confidence: medium)
-    unsigned short unk2A;               // 2A
+    unsigned short parentAndLeafFlag;               // 28  bit 15 = leaf  // src: GUESS (confidence: medium); name src: GUESS (medium)
+    unsigned short escapeIndex;               // 2A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14115dd90_node) == 0x30, "Struct_14115dd90_node layout");
-static_assert(offsetof(Struct_14115dd90_node, unk28) == 0x28, "Struct_14115dd90_node unk28");
+static_assert(offsetof(Struct_14115dd90_node, parentAndLeafFlag) == 0x28, "Struct_14115dd90_node unk28");
 
 // the tree; only the node storage at +0x20 is used; src: SHAPE (unk<offset>)
 struct Struct_14115dd90_tree {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20  node storage, given to sub_141135e70
+    void* nodeManager;  // 20  node storage, given to sub_141135e70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115dd90_tree) == 0x28, "Struct_14115dd90_tree layout");
 
@@ -41,11 +41,11 @@ struct Struct_14115dd90_command {
     void* buffer;                        // 30  result buffer  src: GUESS (low)
     int capacity;                          // 38  result capacity  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40;  // 40  use a fixed-buffer collector
+    unsigned char useFixedCollector;  // 40  use a fixed-buffer collector  src: GUESS (medium)
     unsigned char _pad_41[0xF];
 };
 static_assert(sizeof(Struct_14115dd90_command) == 0x50, "Struct_14115dd90_command layout");
-static_assert(offsetof(Struct_14115dd90_command, unk40) == 0x40, "Struct_14115dd90_command unk40");
+static_assert(offsetof(Struct_14115dd90_command, useFixedCollector) == 0x40, "Struct_14115dd90_command unk40");
 
 // a per-ray query slot; holds an embedded collector with a vtable at +0x10; src: SHAPE (unk<offset>)
 struct alignas(16) Struct_14115dd90_query {
@@ -63,12 +63,12 @@ static_assert(offsetof(Struct_14115dd90_query, unk90) == 0x90, "Struct_14115dd90
 // hkpFixedBufferRayHitCollector as built here; src: SHAPE (unk<offset>)
 struct Struct_14115dd90_fixedCollector {
     void** vtbl;                        // 00
-    float unk08;                        // 08  early out fraction
+    float earlyOutFraction;                        // 08  early out fraction  src: GUESS (medium)
     unsigned char _pad_0C[0x4];
-    void* unk10;                        // 10  output base
-    void* unk18;                        // 18  next free output
+    void* hitBuffer;                        // 10  output base  src: GUESS (medium)
+    void* nextFreeOutput;                        // 18  next free output  src: GUESS (medium)
     int capacity;                          // 20  capacity  src: GUESS (low)
-    int unk24;                          // 24  output count
+    int outputCount;                          // 24  output count  src: GUESS (medium)
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_14115dd90_fixedCollector) == 0x30, "Struct_14115dd90_fixedCollector layout");
@@ -112,10 +112,10 @@ static __forceinline bool RayHitsBox(__m128 boxMin, __m128 boxMax, const Struct_
 static __forceinline void CopyNode(Struct_14115dd90_node* dst, const Struct_14115dd90_node* src) {
     dst->boxMin = src->boxMin;
     dst->boxMax = src->boxMax;
-    dst->unk20 = src->unk20;
+    dst->childIndices = src->childIndices;
     dst->unk20q = src->unk20q;
-    dst->unk28 = src->unk28;
-    dst->unk2A = src->unk2A;
+    dst->parentAndLeafFlag = src->parentAndLeafFlag;
+    dst->escapeIndex = src->escapeIndex;
 }
 
 static __forceinline void* HitCollectorOf(Struct_14115dd90_query* query) {
@@ -147,7 +147,7 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
     *countB = 0;
     *countA = 0;
 
-    if (node->unk28 & 0x8000) {
+    if (node->parentAndLeafFlag & 0x8000) {
         // Leaf: cast every ray that reaches the box one by one.
         const __m128 boxMin = node->boxMin;
         const __m128 boxMax = node->boxMax;
@@ -180,17 +180,17 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
                 hkCpuWorldRayCastCollector_init(query, command, filter);
                 _mm_store_ps(query->unk90, _mm_set1_ps(fractions[idx]));
                 batchFraction[j] = fractions[idx];
-                if (command->unk40) {
+                if (command->useFixedCollector) {
                     Struct_14115dd90_fixedCollector* collector = &scratch[j];
                     if (collector) {
                         void* buffer = command->buffer;
                         const int capacity = command->capacity;
                         collector->vtbl = vtbl_141a987e8;
-                        collector->unk10 = buffer;
-                        collector->unk18 = buffer;
-                        collector->unk08 = 1.0f;
+                        collector->hitBuffer = buffer;
+                        collector->nextFreeOutput = buffer;
+                        collector->earlyOutFraction = 1.0f;
                         collector->capacity = capacity;
-                        collector->unk24 = 0;
+                        collector->outputCount = 0;
                         collector->unk28 = 0;
                     }
                     query->collector = collector;
@@ -220,8 +220,8 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
     }
 
     // Many rays: split them by the two child boxes.
-    Struct_14115dd90_node* first = (Struct_14115dd90_node*)hkAabbTreeNodeManager_getNode_Size48(&tree->unk20, node->child[0]);
-    Struct_14115dd90_node* second = (Struct_14115dd90_node*)hkAabbTreeNodeManager_getNode_Size48(&tree->unk20, node->child[1]);
+    Struct_14115dd90_node* first = (Struct_14115dd90_node*)hkAabbTreeNodeManager_getNode_Size48(&tree->nodeManager, node->child[0]);
+    Struct_14115dd90_node* second = (Struct_14115dd90_node*)hkAabbTreeNodeManager_getNode_Size48(&tree->nodeManager, node->child[1]);
     CopyNode(childA, first);
     CopyNode(childB, second);
     const __m128 minA = childA->boxMin;

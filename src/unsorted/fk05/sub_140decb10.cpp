@@ -12,8 +12,8 @@
 namespace {
 // Struct_140decb10_srcEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140decb10_srcEntry {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedValue;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140decb10_srcEntry) == 0x10, "Struct_140decb10_srcEntry layout");
@@ -71,7 +71,7 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
             __int64 oldTable = self->unk00;
             if (*(unsigned __int64*)(oldTable + byteOff + 0x10) != 0xFFFFFFFFFFFFFFFEULL) {
                 Struct_140decb10_srcEntry* srcEntry = (Struct_140decb10_srcEntry*)(oldTable + byteOff + 0x20);
-                unsigned __int64 strNode = srcEntry->unk00 & ~3ULL;
+                unsigned __int64 strNode = srcEntry->key & ~3ULL;
                 uint64_t h = GString_BernsteinHashFunctionCIS(
                     (const uint8_t*)(strNode + 0xC),
                     *(size_t*)strNode & 0x7FFFFFFFFFFFFFFFULL,
@@ -87,7 +87,7 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
                     unsigned __int64* dst = &tbl[slotOff];
                     tbl[slotOff + 2] = 0xFFFFFFFFFFFFFFFFULL;
                     GStringLH_CopyConstructHelper(dst + 4, srcEntry);
-                    *((unsigned int*)dst + 10) = srcEntry->unk08;
+                    *((unsigned int*)dst + 10) = srcEntry->mappedValue;
                 } else {
                     unsigned __int64 freeIdx = idx;
                     unsigned __int64 mask = tbl[1];
@@ -105,7 +105,7 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
                         GStringLH_CopyConstructHelper(freeSlot + 4, curSlot + 4);
                         *((unsigned int*)freeSlot + 10) = *((unsigned int*)curSlot + 10);
                         GString_assign_fd1f0(curSlot + 4, srcEntry);
-                        *((unsigned int*)curSlot + 10) = srcEntry->unk08;
+                        *((unsigned int*)curSlot + 10) = srcEntry->mappedValue;
                         tbl[slotOff + 2] = freeIdx;
                     } else {
                         Struct_140de83d0* prevLink = (Struct_140de83d0*)&tbl[natHash * 4 + 2];
@@ -121,13 +121,13 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) *
                         prevLink->unk00 = freeIdx;
                         srcEntry = (Struct_140decb10_srcEntry*)(oldTable + byteOff + 0x20);
                         GString_assign_fd1f0(curSlot + 4, srcEntry);
-                        *((unsigned int*)curSlot + 10) = srcEntry->unk08;
+                        *((unsigned int*)curSlot + 10) = srcEntry->mappedValue;
                         tbl[slotOff + 2] = 0xFFFFFFFFFFFFFFFFULL;
                     }
                 }
                 tbl[slotOff + 3] = idx;
 
-                unsigned __int64 node = srcEntry->unk00 & ~3ULL;
+                unsigned __int64 node = srcEntry->key & ~3ULL;
                 if (_InterlockedExchangeAdd((volatile long*)(node + 8), -1) == 1) {
                     void* a = GMemory_pGlobalHeap;
                     (*(void(__fastcall**)(void*, unsigned __int64))(*(char**)a + 0x60))(a, node);

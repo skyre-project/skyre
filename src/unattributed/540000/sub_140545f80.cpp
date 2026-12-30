@@ -11,16 +11,16 @@
 namespace {
 // Struct_140545f80_data_el_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140545f80_data_el_b {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int recordId;                 // 00  src: GUESS (medium)
+    unsigned int count;                 // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140545f80_scrapData_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140545f80_scrapData_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int recordId;                 // 00  src: GUESS (medium)
+    unsigned int count;                 // 04  src: GUESS (medium)
 };
 }
 
@@ -35,9 +35,9 @@ namespace {
 // Struct_140545f80_GroupData_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140545f80_GroupData_a1 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int capacity;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* groups;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545f80_GroupData_a1) == 0x28, "Struct_140545f80_GroupData_a1 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140545f80_IdData_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140545f80_IdData_a1 {
     unsigned char _pad_0[0x8];
-    unsigned* unk08;  // 08
+    unsigned* groupIds;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545f80_IdData_a1) == 0x10, "Struct_140545f80_IdData_a1 layout");
 }
@@ -54,8 +54,8 @@ static_assert(sizeof(Struct_140545f80_IdData_a1) == 0x10, "Struct_140545f80_IdDa
 namespace {
 // Struct_140545f80_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140545f80_data_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    unsigned int unk08;                 // 08
+    unsigned char fileHash[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int extensionHash;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545f80_data_el) == 0xC, "Struct_140545f80_data_el layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140545f80_grpCur_2: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140545f80_grpCur_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140545f80_grpCur_2) == 0x18, "Struct_140545f80_grpCur_2 layout");
@@ -74,9 +74,9 @@ namespace {
 // Struct_140545f80_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140545f80_elem {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545f80_elem) == 0x18, "Struct_140545f80_elem layout");
 }
@@ -85,9 +85,9 @@ namespace {
 // Struct_140545f80_grp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140545f80_grp {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545f80_grp) == 0x18, "Struct_140545f80_grp layout");
 }
@@ -95,9 +95,9 @@ static_assert(sizeof(Struct_140545f80_grp) == 0x18, "Struct_140545f80_grp layout
 namespace {
 // Struct_140545f80_grpCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140545f80_grpCur {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140545f80_grpCur) == 0x18, "Struct_140545f80_grpCur layout");
@@ -106,13 +106,13 @@ static_assert(sizeof(Struct_140545f80_grpCur) == 0x18, "Struct_140545f80_grpCur 
 namespace {
 // Struct_140545f80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140545f80_a1 {
-    unsigned int unk00;  // 00
+    unsigned int idCapacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned int unk10;  // 10
+    unsigned int idCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     int grpFlag;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x18];          // 20
+    unsigned char groups[0x18];          // 20  src: GUESS (medium)
     unsigned int groupCount;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
@@ -150,10 +150,10 @@ struct Functor {
     void* arr;
 };
 __forceinline unsigned* IdData(Struct_140545f80_IdData_a1* a1) {
-    return *(int*)a1 >= 0 ? a1->unk08 : (unsigned*)&a1->unk08;
+    return *(int*)a1 >= 0 ? a1->groupIds : (unsigned*)&a1->groupIds;
 }
 __forceinline char* GroupData(Struct_140545f80_GroupData_a1* a1) {
-    return *(int*)&a1->unk18 >= 0 ? *(char**)&a1->unk20 : (char*)&a1->unk20;
+    return *(int*)&a1->capacity >= 0 ? *(char**)&a1->groups : (char*)&a1->groups;
 }
 }  // namespace
 
@@ -168,7 +168,7 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
     unsigned rec = 0;  // src: GUESS (medium)
     if (scrapArray->size) {
         do {
-            unsigned recId = ((Struct_140545f80_data_el*)scrapArray->data)[rec].unk08;  // src: GUESS (medium)
+            unsigned recId = ((Struct_140545f80_data_el*)scrapArray->data)[rec].extensionHash;  // src: GUESS (medium)
             unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (medium)
             if (s.size) {
@@ -190,15 +190,15 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
                     found = true;
             }
             if (found) {
-                ++*(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[idx].unk04;
+                ++*(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[idx].count;
             } else {
                 Functor f = {vtbl_1417efb40, &s};  // src: GUESS (medium)
                 unsigned newIdx = BSTArrayBase_AddUninitialized(&s.size, &f, s.cap, 8);  // src: GUESS (medium)
                 f.vt = vtbl_1417e1408;
                 if (newIdx != 0xFFFFFFFFu) {
                     char* scrapData = s.data;  // src: GUESS (medium)
-                    *(unsigned*)&((Struct_140545f80_scrapData_el*)scrapData)[newIdx].unk00 = recId;
-                    *(unsigned*)&((Struct_140545f80_scrapData_el*)scrapData)[newIdx].unk04 = 1;
+                    *(unsigned*)&((Struct_140545f80_scrapData_el*)scrapData)[newIdx].recordId = recId;
+                    *(unsigned*)&((Struct_140545f80_scrapData_el*)scrapData)[newIdx].count = 1;
                 }
             }
             ++rec;
@@ -208,8 +208,8 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
     // resize the id array to the number of distinct ids
     unsigned idCount = s.size;  // src: GUESS (medium)
     unsigned newIdCount = s.size;  // src: GUESS (medium)
-    unsigned oldIdCount = table->unk10;  // src: GUESS (medium)
-    unsigned idCap = table->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium)
+    unsigned oldIdCount = table->idCount;  // src: GUESS (medium)
+    unsigned idCap = table->idCapacity & 0x7FFFFFFFu;  // src: GUESS (medium)
     bool setCount;
     if (!newIdCount || newIdCount == oldIdCount || newIdCount <= idCap) {
         setCount = true;
@@ -219,14 +219,14 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
         setCount = ok;
     }
     if (setCount)
-        table->unk10 = newIdCount;
+        table->idCount = newIdCount;
 
     unsigned groupCount = idCount;  // src: GUESS (medium)
     // resize the group array
     bool skipToFill = false;  // src: GUESS (low)
     if (!idCount) {
         int grpFlag = table->grpFlag;  // src: GUESS (medium)
-        char* base = (char*)&table->unk20;  // src: GUESS (medium)
+        char* base = (char*)&table->groups;  // src: GUESS (medium)
         Struct_140545f80_grpCur* grpData = (Struct_140545f80_grpCur*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
         if (grpData && table->groupCount) {
             Struct_140545f80_grpCur_2* grpCur = (Struct_140545f80_grpCur_2*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
@@ -234,9 +234,9 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
             do {
                 if (*(void**)grpCur) {
                     BSTArrayHeapAllocator_Deallocate((void**)grpCur);
-                    grpCur->unk10 = 0;
+                    grpCur->count = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&grpCur->unk10);
+                BSTArrayBase_dtor_e0ca0(&grpCur->count);
                 BSTArrayHeapAllocator_dtor(grpCur);
                 ++grpCur;
                 --remaining;
@@ -279,12 +279,12 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
     unsigned long long k = 0;  // src: GUESS (medium)
     if (idCount) {
         do {
-            IdData((Struct_140545f80_IdData_a1*)table)[k] = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].unk00;
+            IdData((Struct_140545f80_IdData_a1*)table)[k] = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].recordId;
             char* g = GroupData((Struct_140545f80_GroupData_a1*)table);  // src: GUESS (medium)
-            unsigned cnt = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].unk04;  // src: GUESS (medium)
+            unsigned cnt = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].count;  // src: GUESS (medium)
             Struct_140545f80_elem* elem = (Struct_140545f80_elem*)&((Struct_140545f80_140545f80_el*)g)[k];  // src: GUESS (medium)
             Functor f = {vtbl_1417e16e8, (char*)elem};  // src: GUESS (medium)
-            BSTArrayBase_SetAllocSize((unsigned*)&elem->unk10, &f, elem->unk08, cnt, 4);
+            BSTArrayBase_SetAllocSize((unsigned*)&elem->count, &f, elem->capacity, cnt, 4);
             f.vt = vtbl_1417e1408;
             k = (unsigned)(k + 1);
         } while ((unsigned)k < s.size);
@@ -292,9 +292,9 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
 
     // append each record's id (+0) to the slot list of its group
     for (unsigned long long i = 0; (unsigned)i < scrapArray->size; i = (unsigned)(i + 1)) {
-        unsigned* recPtr = (unsigned*)((Struct_140545f80_data_el*)scrapArray->data)[i].unk00;  // src: GUESS (medium)
+        unsigned* recPtr = (unsigned*)((Struct_140545f80_data_el*)scrapArray->data)[i].fileHash;  // src: GUESS (medium)
         unsigned slot = 0xFFFFFFFFu;  // src: GUESS (medium)
-        unsigned idTotal = table->unk10;  // src: GUESS (medium)
+        unsigned idTotal = table->idCount;  // src: GUESS (medium)
         for (unsigned long long j = 0; (unsigned)j < idTotal; j = (unsigned)(j + 1)) {
             if (slot != 0xFFFFFFFFu)
                 break;
@@ -307,7 +307,7 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
         char* g = GroupData((Struct_140545f80_GroupData_a1*)table);  // src: GUESS (medium)
         Struct_140545f80_grp* grp = (Struct_140545f80_grp*)&((Struct_140545f80_140545f80_el*)g)[slot];  // src: GUESS (medium)
         Functor f = {vtbl_1417e16e8, (char*)grp};  // src: GUESS (medium)
-        unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&grp->unk10, &f, grp->unk08, 4);  // src: GUESS (medium)
+        unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&grp->count, &f, grp->capacity, 4);  // src: GUESS (medium)
         f.vt = vtbl_1417e1408;
         ((unsigned*)(*(char**)grp))[pos] = recValue;
     }

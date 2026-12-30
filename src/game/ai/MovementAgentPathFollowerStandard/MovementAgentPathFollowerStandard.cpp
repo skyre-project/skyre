@@ -82,9 +82,9 @@ namespace {
 // Struct_1411ce3d0_path: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411ce3d0_path {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int virtualNodeCount;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x8];
-    int unk8C;  // 8C
+    int lastLoadedNodeIndex;  // 8C  src: GUESS (medium)
 };
 }
 
@@ -1542,7 +1542,7 @@ unsigned int MovementAgentPathFollowerStandard::QLastGoalReached() {
     bool ok = true;  // src: GUESS (medium)
     int state = (*(int*)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this*)this)[-1].unk00[0])->state);  // src: GUESS (medium)
     if (state) {
-        if (state != 0xC && (state != 0xA || (*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this*)this)[-1].unk00[0])->request) == 0 || (*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this*)this)[-1].unk00[0])->path) == 0 || ((Struct_1411ce3d0_pathingRequest*)(*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this_b*)this)[-1].unk00[0])->request))->unk90 <= 0.0f || ((Struct_1411ce3d0_path*)(*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this_b*)this)[-1].unk00[0])->path))->unk8C != ((Struct_1411ce3d0_path*)(*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this_b*)this)[-1].unk00[0])->path))->unk80 - 1)) {
+        if (state != 0xC && (state != 0xA || (*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this*)this)[-1].unk00[0])->request) == 0 || (*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this*)this)[-1].unk00[0])->path) == 0 || ((Struct_1411ce3d0_pathingRequest*)(*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this_b*)this)[-1].unk00[0])->request))->unk90 <= 0.0f || ((Struct_1411ce3d0_path*)(*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this_b*)this)[-1].unk00[0])->path))->lastLoadedNodeIndex != ((Struct_1411ce3d0_path*)(*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce3d0_this_b*)this)[-1].unk00[0])->path))->virtualNodeCount - 1)) {
             ok = false;
         }
     }

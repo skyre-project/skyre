@@ -59,7 +59,7 @@ namespace {
 // Struct_1405186a0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405186a0_unk18 {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long treeBlock;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405186a0_unk18) == 0x30, "Struct_1405186a0_unk18 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140519350_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140519350_unk00 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* content;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519350_unk00) == 0x30, "Struct_140519350_unk00 layout");
 }
@@ -88,9 +88,9 @@ namespace {
 // Struct_140519350_bodyB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519350_bodyB {
     unsigned char _pad_0[0x8];
-    Struct_140519350_unk08* unk08;  // 08
+    Struct_140519350_unk08* node;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x1];
-    unsigned char unk11;  // 11
+    unsigned char isAttached;  // 11  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140519350_bodyB) == 0x18, "Struct_140519350_bodyB layout");
@@ -100,7 +100,7 @@ namespace {
 // Struct_140519350_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519350_objA {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519350_objA) == 0x10, "Struct_140519350_objA layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140519350_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519350_objB {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519350_objB) == 0x10, "Struct_140519350_objB layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_140519350_linkC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519350_linkC {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519350_linkC) == 0xF8, "Struct_140519350_linkC layout");
 }
@@ -253,7 +253,7 @@ namespace {
 // Struct_1405186a0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405186a0_holder {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405186a0_holder) == 0x10, "Struct_1405186a0_holder layout");
 }
@@ -261,7 +261,7 @@ namespace {
 // Struct_1405186a0_holder3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405186a0_holder3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405186a0_holder3) == 0x10, "Struct_1405186a0_holder3 layout");
 }
@@ -390,7 +390,7 @@ namespace {
 // Struct_140519530_unk08_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140519530_unk08_2 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519530_unk08_2) == 0xF8, "Struct_140519530_unk08_2 layout");
 }
@@ -398,7 +398,7 @@ namespace {
 // Struct_140519530_child08: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519530_child08 {
     unsigned char _pad_0[0x21];
-    unsigned char unk21[0x7];  // 21  src: SHAPE (embedded object: address only)
+    unsigned char isAttached[0x7];  // 21  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519530_child08) == 0x28, "Struct_140519530_child08 layout");
 }
@@ -406,7 +406,7 @@ namespace {
 // Struct_140519530_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140519530_unk00 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* content;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519530_unk00) == 0x30, "Struct_140519530_unk00 layout");
 }
@@ -430,9 +430,9 @@ namespace {
 // Struct_140519530_child10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519530_child10 {
     unsigned char _pad_0[0x8];
-    Struct_140519530_unk08* unk08;  // 08
+    Struct_140519530_unk08* node;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x1];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char isAttached[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519530_child10) == 0x18, "Struct_140519530_child10 layout");
 }
@@ -440,7 +440,7 @@ namespace {
 // Struct_140519530_slot20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519530_slot20 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519530_slot20) == 0x10, "Struct_140519530_slot20 layout");
 }
@@ -448,7 +448,7 @@ namespace {
 // Struct_140519530_slot20Again: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519530_slot20Again {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* content;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519530_slot20Again) == 0x30, "Struct_140519530_slot20Again layout");
 }
@@ -456,7 +456,7 @@ namespace {
 // Struct_140519530_slot28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519530_slot28 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519530_slot28) == 0x10, "Struct_140519530_slot28 layout");
 }
@@ -464,7 +464,7 @@ namespace {
 // Struct_140519530_slot28Again: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519530_slot28Again {
     unsigned char _pad_0[0x28];
-    Struct_140519530_unk28* unk28;  // 28
+    Struct_140519530_unk28* content;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519530_slot28Again) == 0x30, "Struct_140519530_slot28Again layout");
 }
@@ -492,7 +492,7 @@ namespace {
 // Struct_140519810_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140519810_unk00 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* content;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519810_unk00) == 0x30, "Struct_140519810_unk00 layout");
 }
@@ -503,7 +503,7 @@ namespace {
 // Struct_140519810_slot2Target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519810_slot2Target {
     unsigned char _pad_0[0x8];
-    Struct_140519810_slot2Data* unk08;  // 08
+    Struct_140519810_slot2Data* node;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519810_slot2Target) == 0x10, "Struct_140519810_slot2Target layout");
 }
@@ -511,7 +511,7 @@ namespace {
 // Struct_140519810_slot2Data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519810_slot2Data {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519810_slot2Data) == 0xF8, "Struct_140519810_slot2Data layout");
 }
@@ -519,7 +519,7 @@ namespace {
 // Struct_140519810_slot3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519810_slot3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519810_slot3) == 0x10, "Struct_140519810_slot3 layout");
 }
@@ -720,7 +720,7 @@ long long BGSTerrainNode::Update() {
         Struct_140519350* linkA = (Struct_140519350*)this->chunkHandle.unk00;  // src: GUESS (medium)
         if (linkA) {
             if (((linkA->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
-                BGSTerrainChunk* bodyA = (BGSTerrainChunk*)((Struct_140519350_unk00*)this->chunkHandle.unk00)->unk28;  // src: GUESS (medium)
+                BGSTerrainChunk* bodyA = (BGSTerrainChunk*)((Struct_140519350_unk00*)this->chunkHandle.unk00)->content;  // src: GUESS (medium)
                 if (bodyA->attached)
                     BGSTerrainChunk_Hide((char*)bodyA);
             }
@@ -732,9 +732,9 @@ long long BGSTerrainNode::Update() {
             this->nodeState |= 0x10u;
         }
         Struct_140519350_objA* objA = (Struct_140519350_objA*)this->mapChunkHandle.unk00;  // src: GUESS (medium)
-        if (objA && (((objA->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0)) {
-            BGSTerrainChunk_Attach(((Struct_140519350_unk00*)this->mapChunkHandle.unk00)->unk28);
-            BGSTerrainChunk_Show(((Struct_140519350_unk00*)this->mapChunkHandle.unk00)->unk28);
+        if (objA && (((objA->stateRefCount & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0)) {
+            BGSTerrainChunk_Attach(((Struct_140519350_unk00*)this->mapChunkHandle.unk00)->content);
+            BGSTerrainChunk_Show(((Struct_140519350_unk00*)this->mapChunkHandle.unk00)->content);
         }
     }
     unsigned int stateFlags2 = this->nodeState;  // src: GUESS (medium)
@@ -743,9 +743,9 @@ long long BGSTerrainNode::Update() {
         Struct_140519810* linkB = (Struct_140519810*)this->blockHandle.unk00;  // src: GUESS (medium)
         if (linkB) {
             if (((linkB->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
-                Struct_140519350_bodyB* bodyB = (Struct_140519350_bodyB*)((Struct_140519350_unk00*)this->blockHandle.unk00)->unk28;  // src: GUESS (medium)
-                if (bodyB->unk11)
-                    (bodyB->unk08)->unkF4 |= 1u;
+                Struct_140519350_bodyB* bodyB = (Struct_140519350_bodyB*)((Struct_140519350_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (medium)
+                if (bodyB->isAttached)
+                    (bodyB->node)->unkF4 |= 1u;
             }
         }
     } else {
@@ -755,10 +755,10 @@ long long BGSTerrainNode::Update() {
             this->nodeState |= 0x100u;
         }
         Struct_140519350_objB* objB = (Struct_140519350_objB*)this->mapBlockHandle.unk00;  // src: GUESS (medium)
-        if (objB && (((objB->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0)) {
-            BGSDistantObjectBlock_Attach(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->unk28);
-            Struct_140519350_linkC* linkC = (Struct_140519350_linkC*)*(char**)(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->unk28 + 8);  // src: GUESS (medium)
-            linkC->unkF4 &= ~1u;
+        if (objB && (((objB->stateRefCount & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0)) {
+            BGSDistantObjectBlock_Attach(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content);
+            Struct_140519350_linkC* linkC = (Struct_140519350_linkC*)*(char**)(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content + 8);  // src: GUESS (medium)
+            linkC->flags &= ~1u;
         }
     }
     long long ret = (long long)this->manager;  // src: GUESS (medium)
@@ -1240,7 +1240,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
     if (aeDataToUnload & 1) {
         if ((self->nodeState & 0x7F800000u) <= 0x4000000u) {
             Struct_1405186a0_holder* holder = (Struct_1405186a0_holder*)*(char**)&self->chunkHandle;  // src: GUESS (low)
-            if (holder && (((holder->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+            if (holder && (((holder->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
                 ((BGSTerrainChunk*)((Struct_140517da0_unk08*)self->chunkHandle)->unk28)->Detach();
             }
         }
@@ -1255,7 +1255,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
 
     if (aeDataToUnload & 2) {
         Struct_1405186a0_holder* holder = (Struct_1405186a0_holder*)*(char**)&self->blockHandle;  // src: GUESS (low)
-        if (holder && (((holder->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+        if (holder && (((holder->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
             ((BGSDistantObjectBlock*)((Struct_140518070*)self->blockHandle)->unk28)->Detach();
         }
         char* holder2 = (char*)self->blockHandle;  // src: GUESS (low)
@@ -1270,7 +1270,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
     if (aeDataToUnload & 0x10) {
         if ((self->nodeState & 0x7F800000u) <= 0x4000000u) {
             Struct_1405186a0_holder* holder = (Struct_1405186a0_holder*)*(char**)&self->mapChunkHandle;  // src: GUESS (low)
-            if (holder && (((holder->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+            if (holder && (((holder->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
                 BGSTerrainChunk* chunk = (BGSTerrainChunk*)((Struct_140517da0_unk08*)self->mapChunkHandle)->unk28;  // src: GUESS (low)
                 if (*(char*)&chunk->attached != 0) {
                     chunk->Detach();
@@ -1284,7 +1284,7 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
         }
 
         Struct_1405186a0_holder3* holder3 = (Struct_1405186a0_holder3*)*(char**)&self->mapBlockHandle;  // src: GUESS (low)
-        if (holder3 && (((holder3->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+        if (holder3 && (((holder3->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
             BGSDistantObjectBlock* block = (BGSDistantObjectBlock*)((Struct_140517da0_unk08*)self->mapBlockHandle)->unk28;  // src: GUESS (low)
             if (*(char*)&block->attached != 0) {
                 block->Detach();
@@ -1299,8 +1299,8 @@ void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PD
 
     if (aeDataToUnload & 4) {
         Struct_1405186a0_holder* holder = (Struct_1405186a0_holder*)*(char**)&self->treeHandle;  // src: GUESS (low)
-        if (holder && (((holder->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-            ((void (*)(__int64 aw1))BGSDistantTreeBlock_Detach_Thunk)(((Struct_1405186a0_unk18*)self->treeHandle)->unk28);
+        if (holder && (((holder->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+            ((void (*)(__int64 aw1))BGSDistantTreeBlock_Detach_Thunk)(((Struct_1405186a0_unk18*)self->treeHandle)->treeBlock);
         }
         self->nodeState &= ~0xC00u;
         self->nodeState |= 0x200u;
@@ -1559,11 +1559,11 @@ long long BGSTerrainNode::LeaveMapMode() {
     if (((this->nodeState >> 0x15) & 0x3FCu) == g_BGSTerrainNode_int) {
         Struct_140519530_slot20* slot20 = (Struct_140519530_slot20*)this->mapChunkHandle.unk00;  // src: GUESS (low)
         if (slot20) {
-            if (((((slot20->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+            if (((((slot20->stateRefCount) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519530_slot20Again* slot20Again = (Struct_140519530_slot20Again*)this->mapChunkHandle.unk00;  // src: GUESS (low)
                 if ((char*)slot20Again != (char*)this->chunkHandle.unk00) {
-                    BGSTerrainChunk_Hide(slot20Again->unk28);
-                    BGSTerrainChunk_Detach(((Struct_140519530_unk00*)this->mapChunkHandle.unk00)->unk28);
+                    BGSTerrainChunk_Hide(slot20Again->content);
+                    BGSTerrainChunk_Detach(((Struct_140519530_unk00*)this->mapChunkHandle.unk00)->content);
                 }
             }
         }
@@ -1571,8 +1571,8 @@ long long BGSTerrainNode::LeaveMapMode() {
         Struct_140519350* slot08 = (Struct_140519350*)this->chunkHandle.unk00;  // src: GUESS (low)
         if (slot08) {
             if (((((slot08->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
-                Struct_140519530_child08* child08 = (Struct_140519530_child08*)((Struct_140519530_unk00*)this->chunkHandle.unk00)->unk28;  // src: GUESS (low)
-                if (*(char*)&child08->unk21)
+                Struct_140519530_child08* child08 = (Struct_140519530_child08*)((Struct_140519530_unk00*)this->chunkHandle.unk00)->content;  // src: GUESS (low)
+                if (*(char*)&child08->isAttached)
                     BGSTerrainChunk_Show((char*)child08);
             }
         }
@@ -1581,11 +1581,11 @@ long long BGSTerrainNode::LeaveMapMode() {
     if (((this->nodeState >> 0x15) & 0x3FCu) == g_BGSTerrainNode_int_2) {
         Struct_140519530_slot28* slot28 = (Struct_140519530_slot28*)this->mapBlockHandle.unk00;  // src: GUESS (low)
         if (slot28) {
-            if (((((slot28->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+            if (((((slot28->stateRefCount) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519530_slot28Again* slot28Again = (Struct_140519530_slot28Again*)this->mapBlockHandle.unk00;  // src: GUESS (low)
                 if ((char*)slot28Again != (char*)this->blockHandle.unk00) {
-                    ((Struct_140519530_unk08_2*)slot28Again->unk28->unk08)->unkF4 |= 1u;
-                    BGSDistantObjectBlock_Detach(((Struct_140519530_unk00*)this->mapBlockHandle.unk00)->unk28);
+                    ((Struct_140519530_unk08_2*)slot28Again->content->unk08)->flags |= 1u;
+                    BGSDistantObjectBlock_Detach(((Struct_140519530_unk00*)this->mapBlockHandle.unk00)->content);
                 }
             }
         }
@@ -1593,9 +1593,9 @@ long long BGSTerrainNode::LeaveMapMode() {
         Struct_140519810* slot10 = (Struct_140519810*)this->blockHandle.unk00;  // src: GUESS (low)
         if (slot10) {
             if (((((slot10->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
-                Struct_140519530_child10* child10 = (Struct_140519530_child10*)((Struct_140519530_unk00*)this->blockHandle.unk00)->unk28;  // src: GUESS (low)
-                if (*(char*)&child10->unk11)
-                    (child10->unk08)->unkF4 &= ~1u;
+                Struct_140519530_child10* child10 = (Struct_140519530_child10*)((Struct_140519530_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (low)
+                if (*(char*)&child10->isAttached)
+                    (child10->node)->unkF4 &= ~1u;
             }
         }
     }
@@ -1684,7 +1684,7 @@ long long BGSTerrainNode::PropagateFlagToChildren(unsigned char flag /* src: GUE
                     char* subObj = (char*)parentInfo->unk08;  // src: GUESS (low)
                     bool flagSet = !subObj || (*(subObj + 0xF4) & 1) != 0;  // src: GUESS (low)
                     if (flag == (unsigned char)flagSet) {
-                        char* parentChild = ((Struct_140519810_unk00*)this->chunkHandle.unk00)->unk28;  // src: GUESS (low)
+                        char* parentChild = ((Struct_140519810_unk00*)this->chunkHandle.unk00)->content;  // src: GUESS (low)
                         if (flag)
                             BGSTerrainChunk_Show(parentChild);
                         else
@@ -1696,23 +1696,23 @@ long long BGSTerrainNode::PropagateFlagToChildren(unsigned char flag /* src: GUE
         Struct_140519810* slot2 = (Struct_140519810*)this->blockHandle.unk00;  // src: GUESS (medium)
         if (slot2) {
             if ((((slot2->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
-                Struct_140519810_slot2Target* slot2Target = (Struct_140519810_slot2Target*)((Struct_140519810_unk00*)this->blockHandle.unk00)->unk28;  // src: GUESS (low)
+                Struct_140519810_slot2Target* slot2Target = (Struct_140519810_slot2Target*)((Struct_140519810_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (low)
                 if (slot2Target) {
-                    Struct_140519810_slot2Data* slot2Data = slot2Target->unk08;  // src: GUESS (low)
-                    unsigned flagsOld = slot2Data->unkF4;  // src: GUESS (low)
+                    Struct_140519810_slot2Data* slot2Data = slot2Target->node;  // src: GUESS (low)
+                    unsigned flagsOld = slot2Data->flags;  // src: GUESS (low)
                     unsigned flagsNew;  // src: GUESS (low)
                     if (flag)
                         flagsNew = flagsOld & 0xFFFFFFFEu;
                     else
                         flagsNew = flagsOld | 1u;
-                    slot2Data->unkF4 = flagsNew;
+                    slot2Data->flags = flagsNew;
                 }
             }
         }
         Struct_140519810_slot3* slot3 = (Struct_140519810_slot3*)this->treeHandle.unk00;  // src: GUESS (medium)
         if (slot3) {
-            if ((((slot3->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
-                char* slot3Target = ((Struct_140519810_unk00*)this->treeHandle.unk00)->unk28;  // src: GUESS (low)
+            if ((((slot3->stateRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+                char* slot3Target = ((Struct_140519810_unk00*)this->treeHandle.unk00)->content;  // src: GUESS (low)
                 if (slot3Target)
                     sub_14050bf50(slot3Target, flag ^ 1);
             }

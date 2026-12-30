@@ -8,10 +8,10 @@ namespace {
 // Struct_1413a32e0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a32e0_dst {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x4];           // 98  src: SHAPE (embedded object: address only)
-    unsigned char unk9C[0x4];           // 9C  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x210];         // A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char status[0x4];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char code[0x4];           // 9C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char message[0x210];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a32e0_dst) == 0x2B8, "Struct_1413a32e0_dst layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_1413a32e0_dst_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a32e0_dst_s1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char length[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char text[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a32e0_dst_s1) == 0x18, "Struct_1413a32e0_dst_s1 layout");
 }
@@ -30,8 +30,8 @@ namespace {
 // Struct_1413a32e0_dst_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a32e0_dst_s2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char length[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char text[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a32e0_dst_s2) == 0x18, "Struct_1413a32e0_dst_s2 layout");
 }
@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_1413a32e0_dst_s2) == 0x18, "Struct_1413a32e0_dst_s2 
 namespace {
 // Struct_1413a32e0_slice: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413a32e0_slice {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a32e0_slice) == 0x10, "Struct_1413a32e0_slice layout");
 }
@@ -104,8 +104,8 @@ extern "C" __int64 sub_1413a32e0(void* client /* src: GUESS (medium) */, HttpRes
     FixedStr512 accum;
     size_t cur_len = 0;
 
-    const char* p = reinterpret_cast<const char*>(slice->unk00);
-    const char* end = p + slice->unk08;
+    const char* p = reinterpret_cast<const char*>(slice->text);
+    const char* end = p + slice->length;
     bool esc = false;
 
     if (p != end) {
@@ -160,19 +160,19 @@ extern "C" __int64 sub_1413a32e0(void* client /* src: GUESS (medium) */, HttpRes
     EntryPair tmp(v_c, v_10, accum);
 
     Struct_1413a32e0_dst* dst = (Struct_1413a32e0_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(client) + 0x23028);
-    *(int*)&dst->unk98 = tmp.f0;
-    *(int*)&dst->unk9C = tmp.f4;
+    *(int*)&dst->status = tmp.f0;
+    *(int*)&dst->code = tmp.f4;
 
-    Struct_1413a32e0_dst_s1* dst_s1 = (Struct_1413a32e0_dst_s1*)&dst->unkA0;
-    *(uint64_t*)&dst_s1->unk08 = 0;
-    *(char*)&dst_s1->unk10 = 0;
+    Struct_1413a32e0_dst_s1* dst_s1 = (Struct_1413a32e0_dst_s1*)&dst->message;
+    *(uint64_t*)&dst_s1->length = 0;
+    *(char*)&dst_s1->text = 0;
     FixedString_Append_8baf0((char*)dst_s1, tmp.s1.buf, tmp.s1.len);
     tmp.s1.len = 0;
     tmp.s1.buf[0] = 0;
 
-    Struct_1413a32e0_dst_s2* dst_s2 = (Struct_1413a32e0_dst_s2*)&dst->unk2B0;
-    *(uint64_t*)&dst_s2->unk08 = 0;
-    *(char*)&dst_s2->unk10 = 0;
+    Struct_1413a32e0_dst_s2* dst_s2 = (Struct_1413a32e0_dst_s2*)&dst->details;
+    *(uint64_t*)&dst_s2->length = 0;
+    *(char*)&dst_s2->text = 0;
     FixedString_Append_8baf0((char*)dst_s2, tmp.s2.buf, tmp.s2.len);
 
     Struct_1413a32e0_vtbl* vtbl = (Struct_1413a32e0_vtbl*)*reinterpret_cast<void***>(client);

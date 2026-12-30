@@ -16,7 +16,7 @@ namespace {
 // Struct_14089f240_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089f240_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089f240_ptr_tls6a0) == 0x160, "Struct_14089f240_ptr_tls6a0 layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_14089f240_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089f240_slot {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int actorHandle;                 // 04  src: GUESS (medium)
+    void* nextSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089f240_slot) == 0x10, "Struct_14089f240_slot layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_14089f240_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089f240_actorRef {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x6];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_14089f240_actorRef) == 0x1C, "Struct_14089f240_actorRef layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_14089f240_nodeObjBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089f240_nodeObjBase {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int pathFlags;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_14089f240_nodeObjBase) == 0xD8, "Struct_14089f240_nodeObjBase layout");
@@ -52,9 +52,9 @@ static_assert(sizeof(Struct_14089f240_nodeObjBase) == 0xD8, "Struct_14089f240_no
 namespace {
 // Struct_14089f240_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089f240_entry {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long cell;           // 10  src: GUESS (medium)
     float radius;                        // 18  src: GUESS (low)
@@ -127,7 +127,7 @@ struct Pos {  // sub_1402f0b70 output (position + cell)
 void CombatBehaviorFleeToAlly::Enter() {
     SKD_FN(14089f240);
     s64* nodeData /* src: GUESS (high) */ = (s64*)this;
-    CombatThreadContext* combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);  // src: GUESS (medium)
+    CombatThreadContext* combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);  // src: GUESS (medium)
     char* attacker;  // src: GUESS (high)
     unsigned attackerHandle;  // src: GUESS (medium)
     if (combatCtl->useActorPointers) {
@@ -142,7 +142,7 @@ void CombatBehaviorFleeToAlly::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerHandle, &attackerRef);
         attacker = attackerRef;
     }
-    combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
+    combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
     Actor* target;  // src: GUESS (high) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned targetHandle;  // src: GUESS (medium)
     if (combatCtl->useActorPointers) {
@@ -177,19 +177,19 @@ void CombatBehaviorFleeToAlly::Enter() {
         if (tbl) {
             scanEnd = tbl + 0x10ull * highActors->unk14C;
             slot = (Struct_14089f240_slot*)tbl;
-            while ((char*)slot < scanEnd && !slot->unk08) ++slot;
+            while ((char*)slot < scanEnd && !slot->nextSlot) ++slot;
             end = tbl + 0x10ull * highActors->unk14C;
         }
         while ((char*)slot != end) {
-            unsigned actorHandle = slot ? slot->unk04 : 0;  // src: GUESS (medium)
+            unsigned actorHandle = slot ? slot->actorHandle : 0;  // src: GUESS (medium)
             do ++slot;
-            while ((char*)slot < scanEnd && !slot->unk08);
+            while ((char*)slot < scanEnd && !slot->nextSlot);
             Struct_14089f240_actorRef* actorRef = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&actorHandle, (char**)&actorRef);
-            if (actorRef && !(actorRef->unk10 & 0x820) && actorRef->unk1A == 0x3e &&
+            if (actorRef && !(actorRef->formFlags & 0x820) && actorRef->formType == 0x3e &&
                 !((TESObjectREFR*)actorRef)->IsDead(0) && (char*)actorRef != attacker &&
                 (char*)actorRef != (char*)target) {
-                Actor* actor = (Actor*)(actorRef->unk1A == 0x3e ? (char*)actorRef : 0);  // src: GUESS (medium)
+                Actor* actor = (Actor*)(actorRef->formType == 0x3e ? (char*)actorRef : 0);  // src: GUESS (medium)
                 char* avOwner = (char*)&static_cast<ActorValueOwner&>(*actor);  // src: GUESS (medium)
                 if (!actor->IsFleeing() && ((ActorValueOwner*)avOwner)->GetActorValue(1) > 0.0f) {
                     Pos actorPos;  // src: GUESS (medium)
@@ -200,7 +200,7 @@ void CombatBehaviorFleeToAlly::Enter() {
                     if (distSq >= minSq * minSq && !(distSq > maxSq * maxSq)) {
                         float targetDistSq = BGSWorldLocation_GetDistanceSquared(&targetPos.x, &actorPos.x);  // src: GUESS (medium)
                         if (!(BGSWorldLocation_GetDistanceSquared(&targetPos.x, &attackerPos.x) > targetDistSq) &&
-                            CombatController_CheckMovement(*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20), &actorPos, 0.0f) &&
+                            CombatController_CheckMovement(*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20), &actorPos, 0.0f) &&
                             (actor->IsHostileToActorWithThreshold(target, 0xff) || CombatManager_GetWanttoHelpGroup(*(void**)pCombatManager, actor, attacker)) &&
                             !actor->IsHostileToActorWithThreshold((Actor*)attacker, 0xff)) {
                             float boundPad = *(float*)fCombatFleeAllyRadius;  // src: GUESS (medium)
@@ -212,9 +212,9 @@ void CombatBehaviorFleeToAlly::Enter() {
                             functor.vt = vtbl_1417e1408;
                             if (index != 0xffffffffu) {
                                 Struct_14089f240_entry* entry = (Struct_14089f240_entry*)(list.data + 0x20ull * index);  // src: GUESS (medium)
-                                entry->unk00 = actorPos.x;
-                                entry->unk04 = actorPos.y;
-                                entry->unk08 = actorPos.z;
+                                entry->positionX = actorPos.x;
+                                entry->positionY = actorPos.y;
+                                entry->positionZ = actorPos.z;
                                 entry->cell = actorPos.cell;
                                 entry->radius = radius;
                             }
@@ -237,9 +237,9 @@ void CombatBehaviorFleeToAlly::Enter() {
             bool keepFlag = Actor_DoesSwim(attacker);  // src: GUESS (medium)
             Struct_14089f240_nodeObjBase* nodeObjBase = (Struct_14089f240_nodeObjBase*)newData->GetRequest();  // src: GUESS (medium)
             if (keepFlag)
-                nodeObjBase->unkD0 |= 0x20;
+                nodeObjBase->pathFlags |= 0x20;
             else
-                nodeObjBase->unkD0 &= ~0x20u;
+                nodeObjBase->pathFlags &= ~0x20u;
             unsigned fltMaxBits = 0x7f7fffffu;  // FLT_MAX  // src: GUESS (high)
             CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)(*nodeData), *(float*)&fltMaxBits);
             CombatPath_Start((long long*)(*nodeData));

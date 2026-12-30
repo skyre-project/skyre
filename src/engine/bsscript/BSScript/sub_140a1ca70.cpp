@@ -13,7 +13,7 @@ namespace {
 // Struct_140a1ca70_stopParams: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1ca70_stopParams {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1ca70_stopParams) == 0x10, "Struct_140a1ca70_stopParams layout");
 }
@@ -38,12 +38,12 @@ struct MemoryManager;
 namespace {
 // Struct_140a1ca70_stopFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a1ca70_stopFn {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSScript__NF_util__NativeFunctionBase)
     unsigned char _pad_8[0x20];
-    long long unk28;                       // 28
+    long long returnType;                       // 28  src: GUESS (medium)
     Struct_140a1ca70_stopFn_unk30* stopParams;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1ca70_stopFn) == 0x58, "Struct_140a1ca70_stopFn layout");
 }
@@ -85,11 +85,11 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
     long long tmp15;  // src: GUESS (low)
     if (playFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(playFn, str_Play, str_VisualEffect, 0, 3);
-        playFn->unk00 = BSScript_float_TESObjectREFR_Ptr_vftable;
-        playFn->unk50 = (void*)Papyrus_VisualEffect_Play;
+        playFn->_refCount = BSScript_float_TESObjectREFR_Ptr_vftable;
+        playFn->callback = (void*)Papyrus_VisualEffect_Play;
         int savedTag = *tlsTag;  // src: GUESS (low)
         *tlsTag = 0x14;
-        playFn->unk28 = 0;
+        playFn->returnType = 0;
         playFn->stopParams->unk08 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp14, (BSScript__IVirtualMachine*)*frame);
         tmp15 = 0;
         *(int*)&tmp15 = 4;
@@ -108,13 +108,13 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
     tmp15 = (long long)stopFn;
     if (stopFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(stopFn, str_Stop, str_VisualEffect, 0, 1);
-        stopFn->unk00 = BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_Ptr_vftable;
-        stopFn->unk50 = (void*)Papyrus_VisualEffect_Stop;
+        stopFn->_refCount = BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_Ptr_vftable;
+        stopFn->callback = (void*)Papyrus_VisualEffect_Stop;
         int savedTag2 = *tlsTag;  // src: GUESS (low)
         *tlsTag = 0x14;
-        stopFn->unk28 = 0;
+        stopFn->returnType = 0;
         Struct_140a1ca70_stopParams* stopParams = (Struct_140a1ca70_stopParams*)stopFn->stopParams;  // src: GUESS (low)
-        stopParams->unk08 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp16, (BSScript__IVirtualMachine*)*frame);
+        stopParams->paramType = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp16, (BSScript__IVirtualMachine*)*frame);
         *tlsTag = savedTag2;
     } else {
         stopFn = nullptr;

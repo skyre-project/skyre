@@ -30,12 +30,12 @@ struct Struct_1401b3290_nodeBase {
     void* notifyObj;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x40];
     void* cached;                        // C0  src: GUESS (low)
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
+    void* exteriorCells;                        // C8  src: GUESS (low)
+    void* interiorCells;                        // D0  src: GUESS (low)
     unsigned char _pad_D8[0x5C];
-    unsigned char unk134;  // 134
+    unsigned char isUnloaded;  // 134  src: GUESS (low)
     unsigned char _pad_135[0x13];
-    void* unk148;  // 148
+    void* worldSpace;  // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b3290_nodeBase) == 0x150, "Struct_1401b3290_nodeBase layout");
 }
@@ -53,8 +53,8 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
     Struct_1401b3290_nodeBase* nodeBase = (Struct_1401b3290_nodeBase*)node->nodeBase;  // src: GUESS (medium)
     Opaque_1401b3290_cached* cached = (Opaque_1401b3290_cached*)nodeBase->cached;  // src: GUESS (medium)
     if (cached != 0) {
-        if (nodeBase->unk148 != 0) {
-            TESWorldSpace_ClearPortalGraph(nodeBase->unk148);  // retail 0x1401b32ba: rcx = +0x148
+        if (nodeBase->worldSpace != 0) {
+            TESWorldSpace_ClearPortalGraph(nodeBase->worldSpace);  // retail 0x1401b32ba: rcx = +0x148
             cached = (Opaque_1401b3290_cached*)nodeBase->cached;
         }
         if (cached != 0 && g_pTESDataHandler != 0) {
@@ -68,13 +68,13 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
     if (g_TES_index != 0) {
         do {
             unsigned long long byteOffset = index * 8;  // src: GUESS (medium)
-            TESObjectCELL* entry = (TESObjectCELL*)*(char**)(byteOffset + (char*)nodeBase->unkD0);  // src: GUESS (medium)
+            TESObjectCELL* entry = (TESObjectCELL*)*(char**)(byteOffset + (char*)nodeBase->interiorCells);  // src: GUESS (medium)
             if (entry != 0 && (entry->cellState < 6 || 7 < entry->cellState) &&
                 ((entry->formFlags >> 0x15) & 1) == 0) {
                 char released = TESObjectCELL_IsReferenceListLocked(entry);  // src: GUESS (low)  // retail 0x1401b3330: rcx = the cell
                 if (released == 0) {
-                    TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, (TESObjectCELL*)*(void**)(byteOffset + (char*)nodeBase->unkD0));
-                    *(void**)(byteOffset + (char*)nodeBase->unkD0) = 0;
+                    TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, (TESObjectCELL*)*(void**)(byteOffset + (char*)nodeBase->interiorCells));
+                    *(void**)(byteOffset + (char*)nodeBase->interiorCells) = 0;
                 }
                 count = g_TES_index;
             }
@@ -84,7 +84,7 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
     }
     bool jumpToTail = false;  // src: GUESS (medium)
     if (0 < (int)count) {
-        void** cursor = (void**)nodeBase->unkD0;  // src: GUESS (medium)
+        void** cursor = (void**)nodeBase->interiorCells;  // src: GUESS (medium)
         index = 0;
         do {
             Opaque_1401b3290_slot* slot = (Opaque_1401b3290_slot*)*cursor;  // src: GUESS (low)
@@ -97,26 +97,26 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
         if (nextIndex != 0) jumpToTail = true;
     }
     if (!jumpToTail) {
-        if (nodeBase->unk148 != 0) {
-            TESWorldSpace_FreeLoadedWorldData(nodeBase->unk148);  // retail 0x1401b3399: rcx = +0x148
-            nodeBase->unk148 = 0;
+        if (nodeBase->worldSpace != 0) {
+            TESWorldSpace_FreeLoadedWorldData(nodeBase->worldSpace);  // retail 0x1401b3399: rcx = +0x148
+            nodeBase->worldSpace = 0;
         }
     }
     if (g_TES_int != 0) {
         u64 index2 = 0;  // src: GUESS (medium)
         do {
             unsigned long long byteOffset2 = index2 * 8;  // src: GUESS (medium)
-            char* entry2 = *(char**)(byteOffset2 + (char*)nodeBase->unkC8);  // src: GUESS (medium)
+            char* entry2 = *(char**)(byteOffset2 + (char*)nodeBase->exteriorCells);  // src: GUESS (medium)
             if (entry2 != 0 && (nodeBase->cached == 0 || entry2 != (char*)nodeBase->cached) &&
                 TESObjectCELL_IsReferenceListLocked(entry2) == 0) {  // retail 0x1401b33d1: rcx = the cell
-                TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, (TESObjectCELL*)*(void**)(byteOffset2 + (char*)nodeBase->unkC8));
-                *(void**)(byteOffset2 + (char*)nodeBase->unkC8) = 0;
+                TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, (TESObjectCELL*)*(void**)(byteOffset2 + (char*)nodeBase->exteriorCells));
+                *(void**)(byteOffset2 + (char*)nodeBase->exteriorCells) = 0;
             }
             nextIndex = (unsigned int)index2 + 1;
             index2 = nextIndex;
         } while (nextIndex < g_TES_int);
     }
-    nodeBase->unk134 = 1;
+    nodeBase->isUnloaded = 1;
     if (nodeBase->cached != 0 && BGSTerrainManager_pActiveManager != 0) {
         BGSTerrainManager_UnloadAll((BGSTerrainManager*)BGSTerrainManager_pActiveManager, 0, 0);
         return;

@@ -116,7 +116,7 @@ namespace {
 // Struct_14081d020_tlsIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14081d020_tlsIdx {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initThreadEpoch;  // 2A08  src: GUESS (medium)
 };
 }
 
@@ -124,7 +124,7 @@ namespace {
 // Struct_14081d020_pE0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14081d020_pE0 {
     unsigned char _pad_0[0x74];
-    float unk74;  // 74
+    float sightRadius;  // 74  src: GUESS (low) (field of BSPathingLOSGridMap)
 };
 }
 
@@ -1145,7 +1145,7 @@ static_assert(sizeof(Struct_14081a870_record) == 0x10, "Struct_14081a870_record 
 namespace {
 // Struct_14081aa10_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081aa10_items_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char targetRecord[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0xA0];
 };
 static_assert(sizeof(Struct_14081aa10_items_el) == 0xA8, "Struct_14081aa10_items_el layout");
@@ -1153,24 +1153,24 @@ static_assert(sizeof(Struct_14081aa10_items_el) == 0xA8, "Struct_14081aa10_items
 namespace {
 // Struct_14081aa10_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14081aa10_out {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* locationSpace;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081aa10_out) == 0x18, "Struct_14081aa10_out layout");
 }
 namespace {
 // Struct_14081aa10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14081aa10_entry {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int lastNoticedY;                 // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* lastNoticedSpace;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081aa10_entry) == 0x28, "Struct_14081aa10_entry layout");
 }
@@ -1270,7 +1270,7 @@ namespace {
 // Struct_14081d020_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081d020_ref2 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081d020_ref2) == 0x2C, "Struct_14081d020_ref2 layout");
 }
@@ -1278,7 +1278,7 @@ namespace {
 // Struct_14081d020_ref3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081d020_ref3 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081d020_ref3) == 0x2C, "Struct_14081d020_ref3 layout");
 }
@@ -1286,7 +1286,7 @@ namespace {
 // Struct_14081d020_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081d020_v34 {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (low) (field of BSPathingLOSGridMap)
 };
 static_assert(sizeof(Struct_14081d020_v34) == 0x84, "Struct_14081d020_v34 layout");
 }
@@ -1294,14 +1294,14 @@ namespace {
 // Struct_14081d020_v64: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081d020_v64 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081d020_v64) == 0xC, "Struct_14081d020_v64 layout");
 }
 namespace {
 // Struct_14081d020_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081d020_unk20_el {
-    unsigned int unk00;  // 00
+    unsigned int memberHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
 };
 static_assert(sizeof(Struct_14081d020_unk20_el) == 0xC, "Struct_14081d020_unk20_el layout");
@@ -1309,7 +1309,7 @@ static_assert(sizeof(Struct_14081d020_unk20_el) == 0xC, "Struct_14081d020_unk20_
 namespace {
 // Struct_14081d020_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081d020_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char pathingLocation[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_14081d020_data_el) == 0x30, "Struct_14081d020_data_el layout");
@@ -1326,7 +1326,7 @@ namespace {
 // Struct_14081d020_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081d020_refr {
     unsigned char _pad_0[0xA4];
-    unsigned char unkA4[0x4];  // A4  src: SHAPE (embedded object: address only)
+    unsigned char searchFlags[0x4];  // A4  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14081d020_refr) == 0xA8, "Struct_14081d020_refr layout");
 }
@@ -1334,7 +1334,7 @@ namespace {
 // Struct_14081d020_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081d020_p {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char flags;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14081d020_p) == 0x3, "Struct_14081d020_p layout");
 }
@@ -1343,9 +1343,9 @@ struct Opaque_14081d020_v63;
 namespace {
 // Struct_14081d020_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081d020_cur {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x88];
-    float unk8C;  // 8C
+    float lastSeenTime;  // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14081d020_cur) == 0x90, "Struct_14081d020_cur layout");
 }
@@ -1877,8 +1877,8 @@ namespace {
 // Struct_1408201b0_arr3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408201b0_arr3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char locationCapacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char locationCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408201b0_arr3) == 0x18, "Struct_1408201b0_arr3 layout");
 }
@@ -1886,8 +1886,8 @@ namespace {
 // Struct_1408201b0_arr4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408201b0_arr4 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char doorCapacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char doorCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408201b0_arr4) == 0x18, "Struct_1408201b0_arr4 layout");
 }
@@ -1895,7 +1895,7 @@ namespace {
 // Struct_1408201b0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408201b0_newObj {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingLOSGridMap)
 };
 static_assert(sizeof(Struct_1408201b0_newObj) == 0x88, "Struct_1408201b0_newObj layout");
 }
@@ -1903,7 +1903,7 @@ namespace {
 // Struct_1408201b0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408201b0_oldObj {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingLOSGridMap)
 };
 static_assert(sizeof(Struct_1408201b0_oldObj) == 0x88, "Struct_1408201b0_oldObj layout");
 }
@@ -1911,7 +1911,7 @@ namespace {
 // Struct_1408201b0_refr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408201b0_refr1 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1408201b0_refr1) == 0x30, "Struct_1408201b0_refr1 layout");
@@ -2917,16 +2917,16 @@ char CombatGroup::GetTargetLastNoticedLocation(Actor* key /* src: GUESS (medium)
     Struct_14081aa10_entry* entry;  // src: GUESS (medium)
     if (!entryCount) return 0;
     for (;;) {
-        entry = (Struct_14081aa10_entry*)((Struct_14081aa10_items_el*)table->items)[index].unk00;
-        if (entry->unk00 == *keyId) break;
+        entry = (Struct_14081aa10_entry*)((Struct_14081aa10_items_el*)table->items)[index].targetRecord;
+        if (entry->targetHandle == *keyId) break;
         if (++index >= entryCount) return 0;
     }
     // entry must have a non-null pointer at +0x20 to be usable
-    if (!entry || !entry->unk20) return 0;
-    out->unk00 = entry->unk10;
-    out->unk04 = entry->unk14;
-    out->unk08 = entry->unk18;
-    out->unk10 = entry->unk20;
+    if (!entry || !entry->lastNoticedSpace) return 0;
+    out->x = entry->unk10;
+    out->y = entry->lastNoticedY;
+    out->z = entry->unk18;
+    out->locationSpace = entry->lastNoticedSpace;
     return 1;
 }
 
@@ -3173,7 +3173,7 @@ void CombatGroup::UpdateSearch() {
                     uint64_t tlsIdx = _tls_index;
                     uint64_t* tlsArr = (uint64_t*)__readgsqword(0x58);
                     do {
-                        unsigned int memberHandle = ((Struct_14081d020_unk20_el*)group->memberArray.data)[(uint64_t)memberIndex].unk00;
+                        unsigned int memberHandle = ((Struct_14081d020_unk20_el*)group->memberArray.data)[(uint64_t)memberIndex].memberHandle;
                         char* ref1 = nullptr;
                         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&memberHandle, &ref1);
                         Struct_14081d020_v10* memberRef = (Struct_14081d020_v10*)ref1;
@@ -3185,7 +3185,7 @@ void CombatGroup::UpdateSearch() {
                             unsigned int* h3_ptr = ((TESObjectREFR*)memberRef)->GetHandle(&h3_tmp);
                             Struct_14081d020_ref3* ref3 = nullptr;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h3_ptr, (char**)&ref3);
-                            int epoch = ((Struct_14081d020_tlsIdx*)tlsArr[tlsIdx])->unk2A08;
+                            int epoch = ((Struct_14081d020_tlsIdx*)tlsArr[tlsIdx])->initThreadEpoch;
                             if (BookMenu_InitBook_guard > epoch) {
                                 crt_Init_thread_header(&BookMenu_InitBook_guard);
                                 if (BookMenu_InitBook_guard == -1) {
@@ -3198,12 +3198,12 @@ void CombatGroup::UpdateSearch() {
                             EventData evt;
                             evt.ref1 = (char*)ref3;
                             if (ref3) {
-                                _InterlockedIncrement((volatile long*)&ref3->unk28);
+                                _InterlockedIncrement((volatile long*)&ref3->refCount);
                                 evt.ref1 = (char*)ref3;
                             }
                             evt.ref2 = (char*)ref2;
                             if (ref2) {
-                                _InterlockedIncrement((volatile long*)&ref2->unk28);
+                                _InterlockedIncrement((volatile long*)&ref2->refCount);
                                 evt.ref2 = (char*)ref2;
                             }
                             evt.val = combatState;
@@ -3221,10 +3221,10 @@ void CombatGroup::UpdateSearch() {
         } else if (!flag && targetCount != 0) {
             unsigned int flaggedCount = 0;
             unsigned int activeCount = 0;
-            Struct_14081d020_p* p = (Struct_14081d020_p*)((Struct_14081d020_refr*)group->targetArray.data)->unkA4;
+            Struct_14081d020_p* p = (Struct_14081d020_p*)((Struct_14081d020_refr*)group->targetArray.data)->searchFlags;
             uint64_t rem = targetCount;
             do {
-                if ((p->unk02 >> 1) & 1) {
+                if ((p->flags >> 1) & 1) {
                     ++flaggedCount;
                 }
                 if (*(uint16_t*)p != 0) {
@@ -3304,12 +3304,12 @@ void CombatGroup::UpdateSearch() {
                                 BSTSmartPointer_assign_229b0((long long*)pE0, (long long)obj);
                             }
                             BSPathingLOSGridMap_Initialize((char*)*pE0, &pathLocation, group->searchRadius);
-                            ((Struct_14081d020_pE0*)(*pE0))->unk74 = fCombatSearchSightRadius;
+                            ((Struct_14081d020_pE0*)(*pE0))->sightRadius = fCombatSearchSightRadius;
                         }
                         BSPathingLocation_dtor_b6ab0(&pathLocation);
                     }
                     if (pathingCell) {
-                        if (_InterlockedExchangeAdd((volatile long*)&pathingCell->unk08, -1) == 1) {
+                        if (_InterlockedExchangeAdd((volatile long*)&pathingCell->refCount, -1) == 1) {
                             ((PolymorphicObject*)pathingCell)->DeletingDtor(1);
                         }
                     }
@@ -3319,7 +3319,7 @@ void CombatGroup::UpdateSearch() {
             Struct_14081d020_v34* staleGrid = (Struct_14081d020_v34*)*pE0;
             if (staleGrid) {
                 *pE0 = nullptr;
-                if (_InterlockedExchangeAdd((volatile long*)&staleGrid->unk80, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&staleGrid->refCount, -1) == 1) {
                     ((PolymorphicObject*)staleGrid)->DeletingDtor(1);
                 }
             }
@@ -3359,7 +3359,7 @@ void CombatGroup::UpdateSearch() {
                             unsigned int idx1 = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14081d020* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&arr1.size, &reserveAllocator, arr1.cap, 0x30);
                             reserveAllocator.vftbl = ((char*)vtbl_1417e1408);
                             if (idx1 != 0xFFFFFFFF) {
-                                BSPathingLocation_ctor_b6600(((Struct_14081d020_data_el*)arr1.data)[(uint64_t)idx1].unk00, &tmpObj);
+                                BSPathingLocation_ctor_b6600(((Struct_14081d020_data_el*)arr1.data)[(uint64_t)idx1].pathingLocation, &tmpObj);
                             }
                             float ang = ((Actor*)ref)->GetHeading(0);
                             while (ang < 0.0f) {
@@ -3427,14 +3427,14 @@ void CombatGroup::UpdateSearch() {
                     unsigned int target = *pId;
                     do {
                         Struct_14081d020_cur* cur = (Struct_14081d020_cur*)&((Struct_CombatGroup_targetArray_el*)base)[(uint64_t)idx];
-                        if (cur->unk00 == target) {
+                        if (cur->targetHandle == target) {
                             found = cur;
                             break;
                         }
                         ++idx;
                     } while (idx < group->targetArray.size);
                 }
-                int code = (found && found->unk8C != kFloat_NegMax) ? 0x38 : 0x37;
+                int code = (found && found->lastSeenTime != kFloat_NegMax) ? 0x38 : 0x37;
                 ((unsigned long long (*)(unsigned long long param_1, long long* param_2, unsigned long long param_3, int param_4, int param_5, char param_6, long long* param_7))CombatDialogueManager_StartDialogue_17110)((*(unsigned long long*)&pCombatDialogueManager), (long long*)randomMember, (unsigned long long)currentTarget, 5, code, 0, nullptr);
             }
             ReleaseRef20((char*)currentTarget);
@@ -4425,9 +4425,9 @@ after_arr2_resize:
         unsigned int count3 = stream->ReadVarCount();
         Struct_1408201b0_arr3* arr3 = (Struct_1408201b0_arr3*)&self->searchLocations;
         if (count3 != 0) {
-            unsigned int curSize = *(unsigned int*)&arr3->unk10;
+            unsigned int curSize = *(unsigned int*)&arr3->locationCount;
             if (count3 != curSize) {
-                unsigned int cap = *(unsigned int*)&arr3->unk08;
+                unsigned int cap = *(unsigned int*)&arr3->locationCapacity;
                 if (count3 > cap) {
                     bool ok;
                     if (cap == 0) {
@@ -4438,7 +4438,7 @@ after_arr2_resize:
                     if (!ok) {
                         goto after_arr3_resize;
                     }
-                    unsigned int oldSize = *(unsigned int*)&arr3->unk10;
+                    unsigned int oldSize = *(unsigned int*)&arr3->locationCount;
                     unsigned int diff = count3 - oldSize;
                     char* p = *reinterpret_cast<char**>(arr3) + (static_cast<size_t>(oldSize) << 5);
                     if (diff != 0) {
@@ -4471,7 +4471,7 @@ after_arr2_resize:
                 }
             }
         }
-        *(unsigned int*)&arr3->unk10 = count3;
+        *(unsigned int*)&arr3->locationCount = count3;
 
     after_arr3_resize:
         if (count3 != 0) {
@@ -4490,9 +4490,9 @@ after_arr2_resize:
         unsigned int count4 = stream->ReadVarCount();
         Struct_1408201b0_arr4* arr4 = (Struct_1408201b0_arr4*)&self->searchTeleportDoors;
         if (count4 != 0) {
-            unsigned int curSize = *(unsigned int*)&arr4->unk10;
+            unsigned int curSize = *(unsigned int*)&arr4->doorCount;
             if (count4 != curSize) {
-                unsigned int cap = *(unsigned int*)&arr4->unk08;
+                unsigned int cap = *(unsigned int*)&arr4->doorCapacity;
                 if (count4 > cap) {
                     bool ok;
                     if (cap == 0) {
@@ -4503,7 +4503,7 @@ after_arr2_resize:
                     if (!ok) {
                         goto after_arr4_resize;
                     }
-                    unsigned int oldSize = *(unsigned int*)&arr4->unk10;
+                    unsigned int oldSize = *(unsigned int*)&arr4->doorCount;
                     unsigned int diff = count4 - oldSize;
                     char* p = *reinterpret_cast<char**>(arr4) + oldSize * 0xcULL;
                     if (diff != 0) {
@@ -4532,7 +4532,7 @@ after_arr2_resize:
                 }
             }
         }
-        *(unsigned int*)&arr4->unk10 = count4;
+        *(unsigned int*)&arr4->doorCount = count4;
 
     after_arr4_resize:
         if (count4 != 0) {
@@ -4545,7 +4545,7 @@ after_arr2_resize:
                 TESForm* form1 = TESForm_GetFormByNumericID(key1);
                 Struct_1408201b0_refr1* refr1 = (Struct_1408201b0_refr1*)RTDynamicCast_a97da(form1, 0, desc_1420db9f8, desc_1420de278, 0);
                 unsigned int firstHandle;
-                if (!refr1 || (refr1->unk28 & 0x3ff) != 0) {
+                if (!refr1 || (refr1->refCount & 0x3ff) != 0) {
                     CreateRefHandle(&firstHandle, reinterpret_cast<long long>(refr1));
                 } else {
                     firstHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
@@ -4557,7 +4557,7 @@ after_arr2_resize:
                 TESForm* form2 = TESForm_GetFormByNumericID(key2);
                 Struct_1408201b0_refr1* refr2 = (Struct_1408201b0_refr1*)RTDynamicCast_a97da(form2, 0, desc_1420db9f8, desc_1420de278, 0);
                 unsigned int secondHandle;
-                if (!refr2 || (refr2->unk28 & 0x3ff) != 0) {
+                if (!refr2 || (refr2->refCount & 0x3ff) != 0) {
                     CreateRefHandle(&secondHandle, reinterpret_cast<long long>(refr2));
                 } else {
                     secondHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
@@ -4579,10 +4579,10 @@ after_arr2_resize:
             Struct_1408201b0_oldObj* oldObj = (Struct_1408201b0_oldObj*)*(char**)&self->pathingLOSGridMap;
             if ((char*)newObj != (char*)oldObj) {
                 if (newObj) {
-                    _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&newObj->unk80));
+                    _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&newObj->refCount));
                 }
                 *(char**)&self->pathingLOSGridMap = (char*)newObj;
-                if (oldObj && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>((char*)&oldObj->unk80), -1) == 1) {
+                if (oldObj && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>((char*)&oldObj->refCount), -1) == 1) {
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                 }
             }

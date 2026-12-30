@@ -11,7 +11,7 @@
 namespace {
 // Struct_140a844e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a844e0_a1 {
-    void* unk00;                        // 00
+    void* members;                        // 00  src: GUESS (medium)
     char type;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -22,10 +22,10 @@ namespace {
 // Struct_140a844e0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a844e0_v8 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long root;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    long long unk20;                    // 20
-    unsigned int unk28;                 // 28
+    long long keyString;                    // 20  src: GUESS (medium)
+    unsigned int policyAndLength;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a844e0_v8) == 0x30, "Struct_140a844e0_v8 layout");
@@ -34,14 +34,14 @@ static_assert(sizeof(Struct_140a844e0_v8) == 0x30, "Struct_140a844e0_v8 layout")
 namespace {
 // Struct_140a844e0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a844e0_v9 {
-    long long unk00;  // 00
+    long long left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long right;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    long long unk20;                    // 20
-    unsigned int unk28;                 // 28
+    long long keyString;                    // 20  src: GUESS (medium)
+    unsigned int policyAndLength;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a844e0_v9) == 0x30, "Struct_140a844e0_v9 layout");
@@ -61,26 +61,26 @@ extern "C" long long* sub_140a844e0(Struct_140a844e0_a1* self /* src: GUESS (med
     }
     int keyLength = end - key;
     unsigned keyStorage = 4 * keyLength;
-    long long** unk00 = (long long**)self->unk00;
-    Struct_140a844e0_v8* candidate = (Struct_140a844e0_v8*)*(long long*)self->unk00;
-    Struct_140a844e0_v9* unk08 = (Struct_140a844e0_v9*)candidate->unk08;
+    long long** unk00 = (long long**)self->members;
+    Struct_140a844e0_v8* candidate = (Struct_140a844e0_v8*)*(long long*)self->members;
+    Struct_140a844e0_v9* unk08 = (Struct_140a844e0_v9*)candidate->root;
     Struct_140a844e0_v8* headNode = candidate;
     bool cf;
-    if (!unk08->unk19) {
+    if (!unk08->isNil) {
         while (true) {
-            const void* unk20 = (const void*)unk08->unk20;
+            const void* unk20 = (const void*)unk08->keyString;
             if (!unk20) {
-                cf = unk08->unk28 < keyStorage;
+                cf = unk08->policyAndLength < keyStorage;
                 goto L12;
             }
-            unsigned nodeLength = unk08->unk28 >> 2;
+            unsigned nodeLength = unk08->policyAndLength >> 2;
             size_t size = keyLength & 0x3FFFFFFF;
             if ((keyLength & 0x3FFFFFFFu) >= nodeLength)
                 size = nodeLength;
             int order = memcmp(unk20, key, size);
             if (order < 0) {
             L14:
-                unk08 = (Struct_140a844e0_v9*)unk08->unk10;
+                unk08 = (Struct_140a844e0_v9*)unk08->right;
                 goto L15;
             }
             if (order <= 0) {
@@ -90,23 +90,23 @@ extern "C" long long* sub_140a844e0(Struct_140a844e0_a1* self /* src: GUESS (med
                     goto L14;
             }
             candidate = (Struct_140a844e0_v8*)unk08;
-            unk08 = (Struct_140a844e0_v9*)unk08->unk00;
+            unk08 = (Struct_140a844e0_v9*)unk08->left;
         L15:
-            if (unk08->unk19)
+            if (unk08->isNil)
                 break;
         }
     }
     if (candidate != headNode) {
         if (!key) {
-            cf = keyStorage < candidate->unk28;
+            cf = keyStorage < candidate->policyAndLength;
             goto L25;
         }
         unsigned searchLength = keyLength & 0x3FFFFFFF;
-        unsigned candidateLength = candidate->unk28 >> 2;
+        unsigned candidateLength = candidate->policyAndLength >> 2;
         size_t size = candidateLength;
         if (candidateLength >= searchLength)
             size = searchLength;
-        int reverseOrder = memcmp(key, (const void*)candidate->unk20, size);
+        int reverseOrder = memcmp(key, (const void*)candidate->keyString, size);
         if (reverseOrder >= 0) {
             if (reverseOrder > 0)
                 goto L27;

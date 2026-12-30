@@ -11,9 +11,9 @@ namespace {
 // Struct_140e00b00_slotBase: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140e00b00_slotBase {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned* unk20;  // 20
+    unsigned* textFormat;  // 20  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140e00b00_oldTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e00b00_oldTable {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00b00_oldTable) == 0x10, "Struct_140e00b00_oldTable layout");
 }
@@ -36,8 +36,8 @@ struct Opaque_140e00b00_ctx;
 namespace {
 // Struct_140e00b00_newTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e00b00_newTable {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00b00_newTable) == 0x10, "Struct_140e00b00_newTable layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140e00b00_newTable) == 0x10, "Struct_140e00b00_newTa
 namespace {
 // Struct_140e00b00_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e00b00_tbl {
-    Struct_140e00b00_newTable* unk00;  // 00
+    Struct_140e00b00_newTable* hashTable;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00b00_tbl) == 0x8, "Struct_140e00b00_tbl layout");
 }
@@ -91,8 +91,8 @@ extern "C" long long sub_140e00b00(Struct_140e00b00_tbl* tbl /* src: GUESS (medi
         }
         int allocFlags = 0x144;  // src: GUESS (medium) allocator flags
         Struct_140e00b00_newTable* newTable = (Struct_140e00b00_newTable*)((void* (*)(Heap*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, ctx, 0x18 * capacity + 0x10, &allocFlags);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        newTable->unk00 = 0;
-        newTable->unk08 = capacity - 1;
+        newTable->entryCount = 0;
+        newTable->sizeMask = capacity - 1;
         if (capacity) {
             u64 byteOff = 0;  // src: GUESS (medium) byte offset into slot array
             do {
@@ -101,44 +101,44 @@ extern "C" long long sub_140e00b00(Struct_140e00b00_tbl* tbl /* src: GUESS (medi
                 --capacity;
             } while (capacity);
         }
-        Struct_140e00b00_oldTable* oldTable = (Struct_140e00b00_oldTable*)tbl->unk00;  // src: GUESS (medium) previous table
+        Struct_140e00b00_oldTable* oldTable = (Struct_140e00b00_oldTable*)tbl->hashTable;  // src: GUESS (medium) previous table
         if (oldTable) {
             u64 byteOff = 0;  // src: GUESS (medium) byte offset into slot array
-            u64 remaining = oldTable->unk08 + 1;  // src: GUESS (medium) old slot count
+            u64 remaining = oldTable->sizeMask + 1;  // src: GUESS (medium) old slot count
             do {
-                char* slotBase = (char*)tbl->unk00;  // src: GUESS (medium) current table base
-                if (((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->unk10 != (u64)-2) {
-                    u64 hash = BSScaleformTextFormat_ComputeHash(&allocFlags, *(void**)&((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->unk20);  // src: GUESS (low) slot hash
+                char* slotBase = (char*)tbl->hashTable;  // src: GUESS (medium) current table base
+                if (((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->nextInChain != (u64)-2) {
+                    u64 hash = BSScaleformTextFormat_ComputeHash(&allocFlags, *(void**)&((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->textFormat);  // src: GUESS (low) slot hash
                     BSTScatterTable_Insert_fd240(&newTable, ctx, byteOff + slotBase + 0x20, hash);  // src: GUESS (low)
-                    dropObj(((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->unk20);
-                    ((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->unk10 = -2;
+                    dropObj(((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->textFormat);
+                    ((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->nextInChain = -2;
                 }
                 byteOff += 0x18;
                 --remaining;
             } while (remaining);
-            heapFree(tbl->unk00);
+            heapFree(tbl->hashTable);
         }
-        tbl->unk00 = newTable;
+        tbl->hashTable = newTable;
         newTable = 0;
         GHashSetBase_GFxTextFormatPtrWrapper_GFxTextFormat_Clear(&newTable);  // src: GUESS (low)
         return 0;
     }
 
-    Struct_140e00b00_oldTable* oldTable = (Struct_140e00b00_oldTable*)tbl->unk00;  // src: GUESS (medium) previous table
+    Struct_140e00b00_oldTable* oldTable = (Struct_140e00b00_oldTable*)tbl->hashTable;  // src: GUESS (medium) previous table
     if (oldTable) {
         u64 byteOff = 0;  // src: GUESS (medium) byte offset into slot array
-        u64 remaining = oldTable->unk08 + 1;  // src: GUESS (medium) old slot count
+        u64 remaining = oldTable->sizeMask + 1;  // src: GUESS (medium) old slot count
         do {
-            char* slotBase = (char*)tbl->unk00;  // src: GUESS (medium) current table base
-            if (((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->unk10 != (u64)-2) {
-                dropObj(((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->unk20);
-                ((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->unk10 = -2;
+            char* slotBase = (char*)tbl->hashTable;  // src: GUESS (medium) current table base
+            if (((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->nextInChain != (u64)-2) {
+                dropObj(((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->textFormat);
+                ((Struct_140e00b00_slotBase*)((char*)slotBase + byteOff))->nextInChain = -2;
             }
             byteOff += 0x18;
             --remaining;
         } while (remaining);
-        heapFree(tbl->unk00);
-        tbl->unk00 = 0;
+        heapFree(tbl->hashTable);
+        tbl->hashTable = 0;
     }
     return (long long)oldTable;
 }

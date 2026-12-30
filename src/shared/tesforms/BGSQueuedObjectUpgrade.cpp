@@ -10,7 +10,7 @@
 namespace {
 // Struct_14051b040_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051b040_base_el {
-    unsigned char unk00[0x50];  // 00
+    unsigned char quadData[0x50];  // 00  src: GUESS (low)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_14051b040_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051b040_slot {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* distantBlock;  // 28  src: GUESS (medium)
 };
 }
 
@@ -26,8 +26,8 @@ namespace {
 // Struct_14051b040_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051b040_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releaseCounter;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051b040_manager) == 0x22C, "Struct_14051b040_manager layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14051b040_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051b040_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051b040_entry) == 0x10, "Struct_14051b040_entry layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_14051b040_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051b040_obj {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* quads;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14051b040_obj) == 0x48, "Struct_14051b040_obj layout");
@@ -78,7 +78,7 @@ struct Struct_14051b040_quad {
     unsigned char _pad_0[0x10];
     void* ref;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14051b040_quad) == 0x48, "Struct_14051b040_quad layout");
@@ -157,14 +157,14 @@ namespace {
 // Struct_14051afa0_a1: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_14051afa0_a1 {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
+    char* firstEntry;                        // 18  src: GUESS (medium)
+    char* secondEntry;                        // 20  src: GUESS (medium)
+    char* thirdEntry;                        // 28  src: GUESS (medium)
     char* unk30;                        // 30
-    signed char unk38;                  // 38
-    signed char unk39;                  // 39
-    signed char unk3A;                  // 3A
-    signed char unk3B;                  // 3B
+    signed char isFirstEnabled;                  // 38  src: GUESS (medium)
+    signed char isSecondEnabled;                  // 39  src: GUESS (medium)
+    signed char isThirdEnabled;                  // 3A  src: GUESS (medium)
+    signed char isFourthEnabled;                  // 3B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051afa0_a1) == 0x40, "Struct_14051afa0_a1 layout");
 }
@@ -172,7 +172,7 @@ namespace {
 // Struct_14051afa0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051afa0_p {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051afa0_p) == 0x10, "Struct_14051afa0_p layout");
 }
@@ -216,11 +216,11 @@ char* BGSQueuedObjectUpgrade::Apply() {
     char** slot = (char**)(&this->newBlocks[0]);  // src: GUESS (medium)  // array of four entry refs
     do {
         Struct_14051b040_entry* entry = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
-        if (entry && (((entry->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+        if (entry && (((entry->stateRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
             Struct_14051b040_obj* owner = (Struct_14051b040_obj*)this->node;  // src: GUESS (medium)
-            char* base = (char*)owner->unk30;  // src: GUESS (medium)
+            char* base = (char*)owner->quads;  // src: GUESS (medium)
             Struct_14051b040_quad* quad = (Struct_14051b040_quad*)(base ? ((char*)&((Struct_14051b040_base_el*)base)[index]) : nullptr);  // src: GUESS (medium)
-            BGSDistantObjectBlock_Attach(((Struct_14051b040_slot*)(*slot))->unk28);
+            BGSDistantObjectBlock_Attach(((Struct_14051b040_slot*)(*slot))->distantBlock);
             Struct_14051b040_entry* newRef = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
             Struct_14051b040_entry* oldRef = (Struct_14051b040_entry*)quad->ref;  // src: GUESS (medium)
             if (newRef != oldRef) {
@@ -228,33 +228,33 @@ char* BGSQueuedObjectUpgrade::Apply() {
                 quad->ref = newRef;
                 if (oldRef) {
                     Struct_14051b040_manager* manager = (Struct_14051b040_manager*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (low)
-                    uint32_t observed = oldRef->unk0C;  // src: GUESS (medium)  // refcount/state word, CAS loop
+                    uint32_t observed = oldRef->stateRefCount;  // src: GUESS (medium)  // refcount/state word, CAS loop
                     for (;;) {
                         uint32_t prev = observed;  // src: GUESS (medium)
                         if (observed == 0x30000001u) {
-                            observed = _InterlockedCompareExchange((volatile long*)&oldRef->unk0C, 0x40000000, 0x30000001);
+                            observed = _InterlockedCompareExchange((volatile long*)&oldRef->stateRefCount, 0x40000000, 0x30000001);
                             if (observed == 0x30000001u) {
-                                BSResource_EntryQueue_Push((char*)&manager->unk1F8, (char*)oldRef, manager->unk228 + 1);
+                                BSResource_EntryQueue_Push((char*)&manager->releaseQueue, (char*)oldRef, manager->releaseCounter + 1);
                                 break;
                             }
                         } else {
-                            observed = _InterlockedCompareExchange((volatile long*)&oldRef->unk0C, observed - 1, observed);
+                            observed = _InterlockedCompareExchange((volatile long*)&oldRef->stateRefCount, observed - 1, observed);
                             if (observed == prev)
                                 break;
                         }
                     }
                 }
             }
-            quad->unk40 &= 0xFFFFFE9Fu;  // clear state bits, then set 0x80
-            quad->unk40 |= 0x80u;
+            quad->flags &= 0xFFFFFE9Fu;  // clear state bits, then set 0x80
+            quad->flags |= 0x80u;
         }
         ++index;
         ++slot;
     } while (index < 4);
     BGSTerrainNode_UnloadData((char*)this->node, 2);
     Struct_14051b040_obj* obj = (Struct_14051b040_obj*)this->node;  // src: GUESS (medium)
-    obj->unk40 &= 0xFFFFFE5Fu;  // clear state bits, then set 0x40
-    obj->unk40 |= 0x40u;
+    obj->flags &= 0xFFFFFE5Fu;  // clear state bits, then set 0x40
+    obj->flags |= 0x40u;
     return (char*)obj;  // src: GUESS (low)
 }
 
@@ -333,24 +333,24 @@ BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::DeletingDtor(unsigned int flags 
 bool BGSQueuedObjectUpgrade::QReady_14051afa0() {
     SKD_FN(14051afa0);
     Struct_14051afa0_a1* upgrade = (Struct_14051afa0_a1*)this;
-    if (upgrade->unk38) {
-        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk18;
-        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+    if (upgrade->isFirstEnabled) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->firstEntry;
+        if (!p || (((p->stateRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }
-    if (upgrade->unk39) {
-        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk20;
-        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+    if (upgrade->isSecondEnabled) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->secondEntry;
+        if (!p || (((p->stateRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }
-    if (upgrade->unk3A) {
-        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk28;
-        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+    if (upgrade->isThirdEnabled) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->thirdEntry;
+        if (!p || (((p->stateRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }
-    if (upgrade->unk3B) {
+    if (upgrade->isFourthEnabled) {
         const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk30;
-        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+        if (!p || (((p->stateRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }
     return true;

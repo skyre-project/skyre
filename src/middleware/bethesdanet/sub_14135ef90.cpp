@@ -9,15 +9,15 @@ namespace {
 // Struct_14135ef90_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135ef90_rec {
     unsigned char _pad_0[0x98];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
-    long long unkA8;                    // A8
-    char unkB0;                         // B0
+    int status;                          // 98  src: GUESS (medium)
+    int errorCode;                          // 9C  src: GUESS (medium)
+    unsigned char errorMessage[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long errorMessageLength;                    // A8  src: GUESS (medium)
+    char errorMessageChars;                         // B0  src: GUESS (medium)
     unsigned char _pad_B1[0x1FF];
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
-    long long unk2B8;                   // 2B8
-    char unk2C0;                        // 2C0
+    unsigned char errorDetail[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long errorDetailLength;                   // 2B8  src: GUESS (low)
+    char errorDetailChars;                        // 2C0  src: GUESS (low)
     unsigned char _pad_2C1[0x7];
 };
 static_assert(sizeof(Struct_14135ef90_rec) == 0x2C8, "Struct_14135ef90_rec layout");
@@ -120,16 +120,16 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* re
     nxt.len = 0;
     nxt.buf[0] = 0;
     Struct_14135ef90_rec* rec = (Struct_14135ef90_rec*)self->unk23028;
-    rec->unk98 = cur.v25;
-    rec->unk9C = cur.v26;
-    rec->unkA8 = 0;
-    rec->unkB0 = 0;
-    FixedString_Append_8baf0((char*)&rec->unkA0, cur.s.buf, cur.s.len);
+    rec->status = cur.v25;
+    rec->errorCode = cur.v26;
+    rec->errorMessageLength = 0;
+    rec->errorMessageChars = 0;
+    FixedString_Append_8baf0((char*)&rec->errorMessage, cur.s.buf, cur.s.len);
     cur.s.len = 0;
     cur.s.buf[0] = 0;
-    rec->unk2B8 = 0;
-    rec->unk2C0 = 0;
-    FixedString_Append_8baf0((char*)&rec->unk2B0, nxt.buf, nxt.len);
+    rec->errorDetailLength = 0;
+    rec->errorDetailChars = 0;
+    FixedString_Append_8baf0((char*)&rec->errorDetail, nxt.buf, nxt.len);
     void** vt = (void**)self->unk00;
     long long res = ((long long (*)(char*, unsigned, unsigned))vt[5])((char*)self, response->status, response->code);
     return ((long long (*)(char*, long long))vt[6])((char*)self, res);

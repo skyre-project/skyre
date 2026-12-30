@@ -19,7 +19,7 @@ namespace {
 // Struct_140d4c720_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4c720_unk08 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* textAllocator;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4c720_unk08) == 0x30, "Struct_140d4c720_unk08 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 struct Struct_140d4c720_a2 {
     Struct_140d4c720_unk00* unk00;  // 00
     unsigned char _pad_8[0x58];
-    unsigned long long unk60;  // 60
+    unsigned long long heapLimit;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4c720_a2) == 0x68, "Struct_140d4c720_a2 layout");
 }
@@ -40,7 +40,7 @@ extern "C" void GASRefCountCollector_ForceEmergencyCollect(void* self);  // 140d
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap, unsigned long long overLimit) {
     long long footprint = (*(long long (**)(void*))(heap->unk00)->unkA0)(heap);
-    unsigned long long unk60 = heap->unk60;
+    unsigned long long unk60 = heap->heapLimit;
     long long footprintBytes = footprint;
     float footprintNumber = footprint;
     if (footprint < 0)
@@ -58,14 +58,14 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
         unsigned long long unk10 = self->unk10;
         if (!unk10 || newLimit <= unk10) {
             (*(void (**)(void*, unsigned long long))(heap->unk00)->unk30)(heap, newLimit);
-            self->unk20 = heap->unk60;
+            self->unk20 = heap->heapLimit;
             return 1;
         }
     }
     GVClass_141a2e140* p = (GVClass_141a2e140*)self->unk08;
     if (p->unk28) {
         GFxTextAllocator_PurgeUnreferencedEntries((char*)p->unk28, true);
-        GFxTextAllocator_PurgeUnreferenced(((Struct_140d4c720_unk08*)self->unk08)->unk28, true);
+        GFxTextAllocator_PurgeUnreferenced(((Struct_140d4c720_unk08*)self->unk08)->textAllocator, true);
         p = (GVClass_141a2e140*)self->unk08;
     }
     GASRefCountCollector_ForceEmergencyCollect(p->unk18);
@@ -81,7 +81,7 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
             self->unk20 = unk20;
         }
         (*(void (**)(void*, unsigned long long))(heap->unk00)->unk30)(heap, unk20);
-        self->unk20 = heap->unk60;
+        self->unk20 = heap->heapLimit;
         return 1;
     }
     return 1;

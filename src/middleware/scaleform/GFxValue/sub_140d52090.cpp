@@ -9,7 +9,7 @@
 namespace {
 // Struct_140d52090_tbl_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d52090_tbl_el {
-    int unk00;                          // 00
+    int levelNumber;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d52090_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d52090_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextElements[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d52090_p) == 0x18, "Struct_140d52090_p layout");
 }
@@ -26,14 +26,14 @@ static_assert(sizeof(Struct_140d52090_p) == 0x18, "Struct_140d52090_p layout");
 namespace {
 // Struct_140d52090_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d52090_rec {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int bufferWidth;                          // 00  src: GUESS (low)
+    int bufferHeight;                          // 04  src: GUESS (low)
     long long unk08;                    // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int width;                          // 10  src: GUESS (low)
+    int height;                          // 14  src: GUESS (low)
     long long unk18;                    // 18
     long long unk20;                    // 20
-    int unk28;                          // 28
+    int scale;                          // 28  src: GUESS (low)
     unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d52090_rec) == 0x30, "Struct_140d52090_rec layout");
@@ -43,7 +43,7 @@ namespace {
 // Struct_140d52090_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d52090_cur {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* sharedStates;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d52090_cur) == 0x28, "Struct_140d52090_cur layout");
 }
@@ -99,13 +99,13 @@ extern "C" char sub_140d52090(GFxMovieRoot* self, unsigned int level, int* pspri
     if (count) {
         char* tbl = (char*)self->MovieLevels;
         for (;;) {
-            if (((Struct_140d52090_tbl_el*)tbl)[(unsigned long long)i].unk00 >= (int)level)
+            if (((Struct_140d52090_tbl_el*)tbl)[(unsigned long long)i].levelNumber >= (int)level)
                 break;
             ++i;
             if (i >= count)
                 goto insert;
         }
-        if (((Struct_140d52090_tbl_el*)tbl)[(unsigned long long)i].unk00 == (int)level)
+        if (((Struct_140d52090_tbl_el*)tbl)[(unsigned long long)i].levelNumber == (int)level)
             return 0;
     }
 insert:
@@ -117,7 +117,7 @@ insert:
     unsigned long long n = self->MovieLevels_Size;
     if (idx < n - 1) {
         Struct_140d52090_p* p = (Struct_140d52090_p*)((char*)self->MovieLevels + (idx << 4));
-        crt_memmove(&p->unk10, p, (n - idx) * 0x10 - 0x10);
+        crt_memmove(&p->nextElements, p, (n - idx) * 0x10 - 0x10);
     }
     Struct_140d52090_slot* slot = (Struct_140d52090_slot*)((char*)self->MovieLevels + (idx << 4));
     slot->level = level;
@@ -142,7 +142,7 @@ insert:
                 cur = (Struct_140d52090_cur*)self->pLevel0Def;
             }
         }
-        void* unk20 = cur->unk20;
+        void* unk20 = cur->sharedStates;
         GFxStateBagImpl* stateBag = self->pStateBag;
         if (unk20)
             RefCountImpl_AddRef(unk20);
@@ -160,15 +160,15 @@ insert:
             int unk04 = (*(VFnF*)((char*)*movieDef + 0x38))(movieDef);
             int unk00 = (*(VFnF*)((char*)*movieDef + 0x30))(movieDef);
             char rec[0x58];
-            ((Struct_140d52090_rec*)rec)->unk04 = unk04;
+            ((Struct_140d52090_rec*)rec)->bufferHeight = unk04;
             ((Struct_140d52090_rec*)rec)->unk08 = 0;
-            ((Struct_140d52090_rec*)rec)->unk10 = unk10;
-            ((Struct_140d52090_rec*)rec)->unk14 = unk14;
+            ((Struct_140d52090_rec*)rec)->width = unk10;
+            ((Struct_140d52090_rec*)rec)->height = unk14;
             *(long long*)((Struct_140d52090_rec*)rec)->unk2C = 0x3f800000;
             ((Struct_140d52090_rec*)rec)->unk20 = 0;
             ((Struct_140d52090_rec*)rec)->unk18 = 0;
-            ((Struct_140d52090_rec*)rec)->unk28 = 0x3f800000;
-            ((Struct_140d52090_rec*)rec)->unk00 = unk00;
+            ((Struct_140d52090_rec*)rec)->scale = 0x3f800000;
+            ((Struct_140d52090_rec*)rec)->bufferWidth = unk00;
             ((void (*)(GFxMovieRoot*, void*))(*(const GFxMovieRoot_vtbl**)self)->vf19)(self, rec);
         }
     }

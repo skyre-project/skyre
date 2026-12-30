@@ -20,7 +20,7 @@ struct Struct_1415c3780_arg;
 namespace {
 // Struct_1415c3780_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c3780_a3 {
-    Struct_1415c3780_arg* unk00;  // 00
+    Struct_1415c3780_arg* args;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c3780_a3) == 0x8, "Struct_1415c3780_a3 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1415c3780_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c3780_obj {
     unsigned char _pad_0[0xDF];
-    unsigned char unkDF;  // DF
+    unsigned char isDownloading;  // DF  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c3780_obj) == 0xE0, "Struct_1415c3780_obj layout");
 }
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_1415c3780_obj) == 0xE0, "Struct_1415c3780_obj layout
 namespace {
 // Struct_1415c3780_arg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c3780_arg {
-    int unk00;  // 00
+    int percent;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* contentId;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c3780_arg) == 0x10, "Struct_1415c3780_arg layout");
 }
@@ -50,10 +50,10 @@ struct Struct_1415c3780_a1 {
     unsigned char _pad_0[0x60];
     void* img;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x4];
-    float unk6C;                        // 6C
-    unsigned char unk70;                // 70
+    float barWidth;                        // 6C  src: GUESS (medium)
+    unsigned char hasProgress;                // 70  src: GUESS (low)
     unsigned char _pad_71[0x7];
-    void* unk78;  // 78
+    void* contentId;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c3780_a1) == 0x80, "Struct_1415c3780_a1 layout");
 }
@@ -63,10 +63,10 @@ namespace {
 struct Struct_1415c3780_img {
     Struct_1415c3780_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415c3780_img) == 0x20, "Struct_1415c3780_img layout");
@@ -129,10 +129,10 @@ struct Float4 {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) */, void* a2, Struct_1415c3780_a3* info /* src: GUESS (low) */) {
     (void)a2;
-    Struct_1415c3780_arg* arg = info->unk00;
-    int val = arg->unk00;
+    Struct_1415c3780_arg* arg = info->args;
+    int val = arg->percent;
 
-    BSStringGuard str((const char*)arg->unk08);
+    BSStringGuard str((const char*)arg->contentId);
 
     const char* def = str_Empty_19;
     const char* sdata = str.s.data;
@@ -149,9 +149,9 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) *
         obj = (Struct_1415c3780_obj*)FindMarketplaceItem_e2cc0(&tmp.s);
     }
 
-    if (obj && obj->unkDF != 0) {
+    if (obj && obj->isDownloading != 0) {
         const char* rhs = textOrNull ? textOrNull : def;
-        const char* lhs_ptr = (const char*)control->unk78;
+        const char* lhs_ptr = (const char*)control->contentId;
         const char* lhs = lhs_ptr ? lhs_ptr : def;
 
         bool match;
@@ -161,12 +161,12 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) *
             match = (lhs_ptr == nullptr);
 
         if (match) {
-            control->unk70 = 1;
+            control->hasProgress = 1;
             Struct_1415c3780_img* img = (Struct_1415c3780_img*)control->img;
-            float w = img->unk18;
-            float y = img->unk10;
-            float x = img->unk0C;
-            float z = x + ((control->unk6C - kFloat_6_copy2) * (float)val) * kFloat_0p01_copy3;
+            float w = img->bottom;
+            float y = img->top;
+            float x = img->left;
+            float z = x + ((control->barWidth - kFloat_6_copy2) * (float)val) * kFloat_0p01_copy3;
 
             Float4 rect;
             rect.x = x;
@@ -175,10 +175,10 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) *
             rect.w = w;
 
             if ((void**)img->unk00 == vtbl_141b59880) {
-                img->unk0C = x;
-                img->unk10 = y;
-                img->unk14 = z;
-                img->unk18 = w;
+                img->left = x;
+                img->top = y;
+                img->right = z;
+                img->bottom = w;
             } else {
                 (*(void (**)(void*, Float4*))(img->unk00)->unk40)(img, &rect);
             }

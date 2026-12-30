@@ -14,7 +14,7 @@ struct Struct_1414465e0_self {
     unsigned long long unk17B8;         // 17B8
     unsigned long long unk17C0;         // 17C0
     unsigned long long unk17C8;         // 17C8
-    unsigned long long unk17D0;         // 17D0
+    unsigned long long seed;         // 17D0  src: GUESS (low)
     unsigned char unk17D8;              // 17D8
     unsigned char _pad_17D9[0x7];
 };
@@ -32,9 +32,9 @@ extern "C" void* sub_1414465e0(void* document /* src: GUESS (medium) */, long lo
     self->unk17B8 = 0;
     self->unk17C0 = 0;
     self->unk17C8 = 0;
-    self->unk17D0 = 0;
+    self->seed = 0;
     self->unk17D8 = 0;
     _ReadWriteBarrier();
-    self->unk17D0 = *seed;
+    self->seed = *seed;
     return document;
 }

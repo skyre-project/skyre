@@ -12,7 +12,7 @@ namespace {
 // Struct_140e05020_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e05020_v10 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* imageInfo;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e05020_v10) == 0x20, "Struct_140e05020_v10 layout");
 }
@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140e05020_v10) == 0x20, "Struct_140e05020_v10 layout
 namespace {
 // Struct_140e05020_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e05020_a2 {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* texture;                        // 00  src: GUESS (medium)
+    float textureMatrix;                        // 08  src: GUESS (medium)
     float unk0C;                        // 0C
     float scaledScaleX;                        // 10  src: GUESS (low)
     float unk14;                        // 14
@@ -77,18 +77,18 @@ extern "C" char sub_140e05020(GFxFillStyle* self, Struct_140e05020_a2* ptexture,
         GFxResourcePtr_GFxImageResource_assign_03b80(&self->pImage, imageResource);
         GFxResource_Release_07fb0((void**)resource);
     }
-    void* unk18 = resource->unk18;
+    void* unk18 = resource->imageInfo;
     if (!unk18)
         return 0;
     void* unk00 = (*(void* (**)(void*, void*))(*(char**)unk18 + 0x18))(unk18, renderer);
     ptexture->unk20 = 1;
-    ptexture->unk00 = unk00;
+    ptexture->texture = unk00;
     ptexture->unk24 = 1;
-    GFxMatrix2D_SetIdentity(&ptexture->unk08);
+    GFxMatrix2D_SetIdentity(&ptexture->textureMatrix);
     bool zf = (self->Type == 0x10);
     float unk10 = ptexture->scaledScaleX;
     float scaledShearX = ptexture->scaledShearX * 0.000030517578f;
-    ptexture->unk08 = ptexture->unk08 * 0.000030517578f;
+    ptexture->textureMatrix = ptexture->textureMatrix * 0.000030517578f;
     float unk0C = ptexture->unk0C * 0.000030517578f;
     ptexture->scaledShearX = scaledShearX;
     float unk1C = ptexture->centeredTranslation;
@@ -113,12 +113,12 @@ extern "C" char sub_140e05020(GFxFillStyle* self, Struct_140e05020_a2* ptexture,
     Tmp23 inverseMatrix;
     GFxMatrix2D_SetIdentity(&inverseMatrix);
     GMatrix2D_SetInverse(&inverseMatrix, &blk);
-    GMatrix2D_Prepend(&ptexture->unk08, (const float*)&inverseMatrix);
+    GMatrix2D_Prepend(&ptexture->textureMatrix, (const float*)&inverseMatrix);
     inverseMatrix.a = scaleMultiplier;
     inverseMatrix.d = scaleMultiplier;
     inverseMatrix.b = 0;
     inverseMatrix.c = 0;
     inverseMatrix.e = 0;
-    GMatrix2D_Prepend(&ptexture->unk08, (const float*)&inverseMatrix);
+    GMatrix2D_Prepend(&ptexture->textureMatrix, (const float*)&inverseMatrix);
     return 1;
 }

@@ -43,9 +43,9 @@
 namespace {
 // Struct_1404db240_plVar1_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1404db240_plVar1_el {
-    unsigned int unk00;  // 00
+    unsigned int lastUsedTime;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void** unk08;  // 08
+    void** cell;  // 08  src: GUESS (medium)
 };
 }
 
@@ -105,8 +105,8 @@ namespace {
 // Struct_1404db240_piVar8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404db240_piVar8 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* cell;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404db240_piVar8) == 0x18, "Struct_1404db240_piVar8 layout");
 }
@@ -115,9 +115,9 @@ namespace {
 // Struct_1404db240_lVar12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404db240_lVar12 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* cell;                        // 08  src: GUESS (medium)
+    int keyLow;                          // 10  src: GUESS (low)
+    int keyHigh;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404db240_lVar12) == 0x18, "Struct_1404db240_lVar12 layout");
 }
@@ -178,7 +178,7 @@ namespace {
 // Struct_1404db240_local_78: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404db240_local_78 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404db240_local_78) == 0xC, "Struct_1404db240_local_78 layout");
 }
@@ -1437,17 +1437,17 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
     if (*(long long*)&this->loadedCells.entries != 0 &&
         (bucketNode = (Struct_1404db240_piVar8*)(*(long long*)&this->loadedCells.entries +
                                              (unsigned long long)((this->loadedCells.capacity - 1u) & local_res8[0]) * 0x18),
-         bucketNode->unk10 != 0)) {
+         bucketNode->next != 0)) {
         do {
             if (*(int*)bucketNode == arCellInfo[0] && ((int*)bucketNode)[1] == arCellInfo[1]) {
-                void** p = (void**)bucketNode->unk08;
+                void** p = (void**)bucketNode->cell;
                 if (p != 0) {
                     IncR(p);
                     cellEntry = p;
                 }
                 goto done;
             }
-            bucketNode = (Struct_1404db240_piVar8*)*(int**)&bucketNode->unk10;
+            bucketNode = (Struct_1404db240_piVar8*)*(int**)&bucketNode->next;
         } while ((int*)bucketNode != *(int**)&this->loadedCells.sentinel);
     }
 
@@ -1460,7 +1460,7 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
             if ((int)foundRecentIdx != -1) break;
             Struct_1404db240_puVar15* recentElem = (Struct_1404db240_puVar15*)&((Struct_1404db240_plVar1_el*)(*recentArray))[i];
             Struct_1404db240_lVar12* recentRef = recentElem->recentRef;
-            if (recentRef->unk10 == arCellInfo[0] && recentRef->unk14 == arCellInfo[1]) {
+            if (recentRef->keyLow == arCellInfo[0] && recentRef->keyHigh == arCellInfo[1]) {
                 foundRecentIdx = i;
                 uVar16 = 0xffffffff;
             } else {
@@ -1500,8 +1500,8 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
                 recentSlot->recentRef = newRecentRef;
                 if (newRecentRef != 0) {
                     IncR((void**)newRecentRef);
-                    int old = newRecentRef->unk08;
-                    _InterlockedExchangeAdd((long*)&newRecentRef->unk08, -1);
+                    int old = newRecentRef->refCount;
+                    _InterlockedExchangeAdd((long*)&newRecentRef->refCount, -1);
                     if (old == 1) {
                         ((PolymorphicObject*)newRecentRef)->DeletingDtor(1);
                         replacedRef = (void**)newRecentRef;
@@ -1509,17 +1509,17 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
                 }
             }
         } else {
-            *(unsigned*)&((Struct_1404db240_plVar1_el*)(*recentArray))[uVar16].unk00 = timeStamp;
+            *(unsigned*)&((Struct_1404db240_plVar1_el*)(*recentArray))[uVar16].lastUsedTime = timeStamp;
             Struct_1404db240_lVar12* recentRef = (Struct_1404db240_lVar12*)&((Struct_1404db240_plVar1_el*)(*recentArray))[uVar16];
-            replacedRef = (void**)recentRef->unk08;
+            replacedRef = (void**)recentRef->cell;
             if (cellEntry == replacedRef) goto done;
             IncR(cellEntry);
-            recentRef->unk08 = cellEntry;
+            recentRef->cell = cellEntry;
         }
         RelNiRef(replacedRef);
     } else {
-        *(unsigned*)&((Struct_1404db240_plVar1_el*)(*recentArray))[foundRecentIdx].unk00 = appTimer;
-        void** p = ((Struct_1404db240_plVar1_el*)(*recentArray))[foundRecentIdx].unk08;
+        *(unsigned*)&((Struct_1404db240_plVar1_el*)(*recentArray))[foundRecentIdx].lastUsedTime = appTimer;
+        void** p = ((Struct_1404db240_plVar1_el*)(*recentArray))[foundRecentIdx].cell;
         if (p != 0) {
             IncR(p);
             cellEntry = p;

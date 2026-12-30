@@ -9,7 +9,7 @@ namespace {
 // Struct_140b6f2f0_entA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6f2f0_entA {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6f2f0_entA) == 0x161, "Struct_140b6f2f0_entA layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b6f2f0_entB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6f2f0_entB {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6f2f0_entB) == 0x161, "Struct_140b6f2f0_entB layout");
 }
@@ -26,18 +26,18 @@ static_assert(sizeof(Struct_140b6f2f0_entB) == 0x161, "Struct_140b6f2f0_entB lay
 namespace {
 // Struct_140b6f2f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6f2f0_a2 {
-    float unk00;                        // 00
+    float timeStep;                        // 00  src: GUESS (medium)
     float unk04;                        // 04
     unsigned char _pad_8[0x8];
     void* entA;                        // 10  src: GUESS (low)
     void* entB;                        // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char contactPoint[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk38;                // 38
     unsigned char unk39;                // 39
-    unsigned char unk3A;                // 3A
+    unsigned char impulseLimitIndex;                // 3A  src: GUESS (low)
     unsigned char _pad_3B[0x35];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char solverState[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6f2f0_a2) == 0x78, "Struct_140b6f2f0_a2 layout");
 }
@@ -103,7 +103,7 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
     params.f3 = contact->unk04;
     params.f0 = str_Empty_11[idx0];
     uint32_t b39 = contact->unk39;
-    uint8_t b3a = contact->unk3A;
+    uint8_t b3a = contact->impulseLimitIndex;
     params.f1 = (float)(int)b39 * kFloat_0p0078125;
     if (b3a) {
         params.f2 = str_Empty_11[b3a];
@@ -111,13 +111,13 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
         params.f2 = kFloat_3p40282e38;
     }
 
-    char* solverState = (char*)&contact->unk70;
-    hkpSimpleCollisionResponse_SolveSingleContact(solverState, contact->unk00, &params, payload.w0, payload.w1, contact->unk20, &pair);
+    char* solverState = (char*)&contact->solverState;
+    hkpSimpleCollisionResponse_SolveSingleContact(solverState, contact->timeStep, &params, payload.w0, payload.w1, contact->unk20, &pair);
 
     if (params.flag != 0) {
         *(uint32_t*)&payload.w0 = 0x10002;
         payload.w1 = contact->unk20 + 0x78;
-        payload.w2 = (uint64_t)&contact->unk28;
+        payload.w2 = (uint64_t)&contact->contactPoint;
         payload.w3 = (uint64_t)solverState;
         return hkpWorldCallbackUtil_fireContactImpulseLimitBreached(self, (__int64)&payload, 1u);
     }
@@ -125,12 +125,12 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
     float distA = pair.vals[1];
     float distB = pair.vals[2];
     if (distA < 0.0f) {
-        uint8_t tA = entA->unk160 - 4;
+        uint8_t tA = entA->motionType - 4;
         if (distB < 0.0f) {
             if (tA > 1u) {
                 outList->data[outList->size++] = (char*)entA;
             }
-            uint8_t tB = entB->unk160 - 4;
+            uint8_t tB = entB->motionType - 4;
             if (tB > 1u) {
                 outList->data[outList->size++] = (char*)entB;
             }
@@ -148,7 +148,7 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
     }
 
     if (distB < 0.0f) {
-        uint8_t tB = entB->unk160 - 4;
+        uint8_t tB = entB->motionType - 4;
         int idx = outList->size;
         char** data = outList->data;
         if (tB > 1u) {
@@ -160,8 +160,8 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
         return (char)(uintptr_t)data;
     }
 
-    if ((uint8_t)(entA->unk160 - 4) > 1u &&
-        ((uint8_t)(entB->unk160 - 4) <= 1u || distA <= distB)) {
+    if ((uint8_t)(entA->motionType - 4) > 1u &&
+        ((uint8_t)(entB->motionType - 4) <= 1u || distA <= distB)) {
         char** data = outList->data;
         data[outList->size++] = (char*)entA;
         return (char)(uintptr_t)data;

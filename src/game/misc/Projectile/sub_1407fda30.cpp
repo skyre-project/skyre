@@ -26,7 +26,7 @@ namespace {
 // Struct_1407fda30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fda30_entry {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int hitRefHandle;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fda30_entry) == 0x1C, "Struct_1407fda30_entry layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1407fda30_r13_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fda30_r13_ptr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fda30_r13_ptr) == 0x28, "Struct_1407fda30_r13_ptr layout");
 }
@@ -44,10 +44,10 @@ namespace {
 // Struct_1407fda30_ray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fda30_ray {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
+    float hitFraction;                        // 40  src: GUESS (medium)
     unsigned int unk44;                 // 44
     unsigned char _pad_48[0x8];
-    unsigned int unk50;                 // 50
+    unsigned int shapeKeys;                 // 50  src: GUESS (medium)
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
@@ -56,7 +56,7 @@ struct Struct_1407fda30_ray {
     unsigned int unk68;                 // 68
     unsigned int unk6C;                 // 6C
     unsigned char _pad_70[0x10];
-    char* unk80;  // 80
+    char* hitBody;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x28];
     unsigned long long unkB0;           // B0
     unsigned long long unkB8;           // B8
@@ -68,7 +68,7 @@ namespace {
 // Struct_1407fda30_p40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fda30_p40 {
     unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
+    char* soundForm;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fda30_p40) == 0xC0, "Struct_1407fda30_p40 layout");
 }
@@ -83,7 +83,7 @@ struct Opaque_1407fda30_next;
 namespace {
 // Struct_1407fda30_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fda30_listNode {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fda30_listNode) == 0x10, "Struct_1407fda30_listNode layout");
@@ -214,14 +214,14 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
                     Struct_1407fda30_listNode* listNode = (Struct_1407fda30_listNode*)&self->impacts;
                     while (listNode) {
                         Opaque_1407fda30_next* next = (Opaque_1407fda30_next*)listNode->next;
-                        if (!next && !listNode->unk00) {
+                        if (!next && !listNode->item) {
                             break;
                         }
-                        Struct_1407fda30_entry* entry = (Struct_1407fda30_entry*)listNode->unk00;
+                        Struct_1407fda30_entry* entry = (Struct_1407fda30_entry*)listNode->item;
                         listNode = (Struct_1407fda30_listNode*)next;
 
                         RefGuard tempGuard;
-                        BSPointerHandleManagerInterface_GetSmartPointer(&entry->unk18, &tempGuard.p);
+                        BSPointerHandleManagerInterface_GetSmartPointer(&entry->hitRefHandle, &tempGuard.p);
                         if (tempGuard.p == (char*)ref) {
                             foundEntry = (Opaque_1407fda30_entry*)entry;
                         }
@@ -292,11 +292,11 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
                         result = node;
                     }
 
-                    ((Struct_1407fda30_ray*)ray)->unk40 = hit.fraction;
-                    ((Struct_1407fda30_ray*)ray)->unk80 = hit.body;
+                    ((Struct_1407fda30_ray*)ray)->hitFraction = hit.fraction;
+                    ((Struct_1407fda30_ray*)ray)->hitBody = hit.body;
                     ((Struct_1407fda30_ray*)ray)->unk44 = hit.pad4c;
                     _mm_storeu_ps((float*)ray + 12, hit.normal);
-                    ((Struct_1407fda30_ray*)ray)->unk50 = hit.shapeKeys[0];
+                    ((Struct_1407fda30_ray*)ray)->shapeKeys = hit.shapeKeys[0];
                     ((Struct_1407fda30_ray*)ray)->unk54 = hit.shapeKeys[1];
                     ((Struct_1407fda30_ray*)ray)->unk58 = hit.shapeKeys[2];
                     ((Struct_1407fda30_ray*)ray)->unk5C = hit.shapeKeys[3];
@@ -324,7 +324,7 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
     if (self) {
         TESBoundObject* baseObject = self->data.objectReference;
         if (baseObject) {
-            r13_ptr = (Struct_1407fda30_r13_ptr*)((Struct_1407fda30_p40*)baseObject)->unkB8;
+            r13_ptr = (Struct_1407fda30_r13_ptr*)((Struct_1407fda30_p40*)baseObject)->soundForm;
         }
     }
 
@@ -376,7 +376,7 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
 
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distY * distY + distX * distX + distZ * distZ)));
 
-            char* soundObj = (char*)&r13_ptr->unk20;
+            char* soundObj = (char*)&r13_ptr->soundDescriptor;
             typedef bool (*CheckDistFn)(char*, float);
             CheckDistFn checkDist = ((CheckDistFn)(*(const DistanceTest_vtbl**)soundObj)->IsWithin);  // class: GUESS (confidence: low) (placeholder: class not known)
             if (checkDist(soundObj, dist)) {

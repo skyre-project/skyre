@@ -15,7 +15,7 @@ namespace {
 // Struct_140d45c50_unk40_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d45c50_unk40_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* movieSprite;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d45c50_unk40_el) == 0x10, "Struct_140d45c50_unk40_el layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d45c50_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d45c50_unk68 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d45c50_unk68) == 0x20, "Struct_140d45c50_unk68 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140d45c50_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d45c50_v27 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d45c50_v27) == 0x38, "Struct_140d45c50_v27 layout");
 }
@@ -99,7 +99,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
     if (self->MovieLevels_Size == 0) return;
 
     for (;;) {
-        char* e = ((Struct_140d45c50_unk40_el*)self->MovieLevels)[innerIndex].unk08;
+        char* e = ((Struct_140d45c50_unk40_el*)self->MovieLevels)[innerIndex].movieSprite;
         if (((PFN_bool)vf(e, 0x20))(e)) break;
         ++innerIndex;
         if ((unsigned long long)innerIndex >= self->MovieLevels_Size) return;
@@ -133,7 +133,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
         ((PFN_begin)vf(unk68->unk18, 0x60))(unk68->unk18, &slot40, &self->Viewport_BufferWidth, self->VisibleFrameRect,
                                             self->VisibleFrameRect_Right, self->VisibleFrameRect_Top, self->VisibleFrameRect_Bottom);
 
-        char* unk18 = ((Struct_140d45c50_unk68*)(void*)S_->pRenderConfig)->unk18;
+        char* unk18 = ((Struct_140d45c50_unk68*)(void*)S_->pRenderConfig)->renderer;
         if (!self->pViewMatrix3D || !self->pPerspectiveMatrix3D) {
             alignas(16) char m1[0x40];
             alignas(16) char m2[0x40];
@@ -165,7 +165,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
         unsigned levelIndex = 0;
         if (self->MovieLevels_Size) {
             do {
-                char* e = ((Struct_140d45c50_unk40_el*)self->MovieLevels)[levelIndex].unk08;
+                char* e = ((Struct_140d45c50_unk40_el*)self->MovieLevels)[levelIndex].movieSprite;
                 ((PFN_set)vf(e, 0xE8))(e, S_);
                 ++levelIndex;
             } while ((unsigned long long)levelIndex < self->MovieLevels_Size);
@@ -182,11 +182,11 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
                 alignas(16) char childMatrix[0x40];
                 alignas(16) char matrix[0x20];
                 GFxMatrix2D_SetIdentity(matrix);
-                GFxCharacter_GetWorldMatrix_35960((char*)topmostCharacter->unk30, (unsigned*)matrix);
+                GFxCharacter_GetWorldMatrix_35960((char*)topmostCharacter->parent, (unsigned*)matrix);
                 GRenderer_Cxform_ctor(buffer);
-                GFxCharacter_GetWorldCxform((char*)topmostCharacter->unk30, buffer);
+                GFxCharacter_GetWorldCxform((char*)topmostCharacter->parent, buffer);
                 NiMatrix4_SetIdentity(childMatrix);
-                GFxCharacter_GetWorldMatrix3D(topmostCharacter->unk30, childMatrix);
+                GFxCharacter_GetWorldMatrix3D(topmostCharacter->parent, childMatrix);
                 *(void**)&S_->pParentMatrix3D = childMatrix;
                 *(void**)&S_->pParentMatrix = matrix;
                 *(void**)&S_->pParentCxform = buffer;
@@ -199,7 +199,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
         *(void**)&S_->pParentMatrix3D = s2;
         GFxMovieRoot_DisplayFocusRect(self, S_);
         {
-            char* o = ((Struct_140d45c50_unk68*)(void*)S_->pRenderConfig)->unk18;
+            char* o = ((Struct_140d45c50_unk68*)(void*)S_->pRenderConfig)->renderer;
             ((PFN_noarg)vf(o, 0x68))(o);
         }
         GFxMeshCacheManager_EndDisplay((void*)S_->pMeshCacheManager);

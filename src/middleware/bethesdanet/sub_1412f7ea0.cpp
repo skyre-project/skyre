@@ -6,20 +6,20 @@ namespace {
 // Struct_1412f7ea0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f7ea0_self {
     unsigned char _pad_0[0xB7C0];
-    unsigned char unkB7C0[0xE8];        // B7C0  src: SHAPE (embedded object: address only)
+    unsigned char primaryTasks[0xE8];        // B7C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unkB8A8;                      // B8A8
     unsigned char _pad_B8B0[0x8];
-    unsigned char unkB8B8[0x80];        // B8B8  src: SHAPE (embedded object: address only)
-    unsigned char unkB938[0x13D0];      // B938  src: SHAPE (embedded object: address only)
-    unsigned char unkCD08[0xB20];       // CD08  src: SHAPE (embedded object: address only)
-    unsigned char unkD828[0xE8];        // D828  src: SHAPE (embedded object: address only)
+    unsigned char primaryShards[0x80];        // B8B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char primaryThread[0x13D0];      // B938  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char items[0xB20];       // CD08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondaryTasks[0xE8];        // D828  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unkD910;                      // D910
     unsigned char _pad_D918[0x8];
-    unsigned char unkD920[0x80];        // D920  src: SHAPE (embedded object: address only)
-    unsigned char unkD9A0[0x30];        // D9A0  src: SHAPE (embedded object: address only)
+    unsigned char secondaryShards[0x80];        // D920  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondaryThread[0x30];        // D9A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* buffer;                      // D9D0  src: GUESS (low)
-    void* unkD9D8;                      // D9D8
-    void* unkD9E0;                      // D9E0
+    void* bufferEnd;                      // D9D8  src: GUESS (medium)
+    void* bufferCapacityEnd;                      // D9E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f7ea0_self) == 0xD9E8, "Struct_1412f7ea0_self layout");
 }
@@ -43,18 +43,18 @@ extern "C" void* sub_1412f7ea0(Struct_1412f7ea0_self* self) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
             self->buffer = nullptr;
-            self->unkD9D8 = nullptr;
-            self->unkD9E0 = nullptr;
+            self->bufferEnd = nullptr;
+            self->bufferCapacityEnd = nullptr;
         }
-        Thread_dtor(&self->unkD9A0);
-        CRT_EHVectorDestructorIterator(&self->unkD920, 0x40, 2, bnet_JobShard_dtor_f9f20);
+        Thread_dtor(&self->secondaryThread);
+        CRT_EHVectorDestructorIterator(&self->secondaryShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
         self->unkD910 = bnet_IProducerConsumerQueue_Job_vftable;
-        bnet_TaskList_dtor((void**)&self->unkD828);
-        bnet_FixedVector_dtor_f99b0(&self->unkCD08);
-        Thread_dtor(&self->unkB938);
-        CRT_EHVectorDestructorIterator(&self->unkB8B8, 0x40, 2, bnet_JobShard_dtor_f9f20);
+        bnet_TaskList_dtor((void**)&self->secondaryTasks);
+        bnet_FixedVector_dtor_f99b0(&self->items);
+        Thread_dtor(&self->primaryThread);
+        CRT_EHVectorDestructorIterator(&self->primaryShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
         self->unkB8A8 = bnet_IProducerConsumerQueue_Job_vftable;
-        bnet_TaskList_dtor((void**)&self->unkB7C0);
+        bnet_TaskList_dtor((void**)&self->primaryTasks);
         result = bnet_Network_dtor(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;

@@ -6,12 +6,12 @@ namespace {
 // Struct_141383340_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141383340_v3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int laneIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x70];          // 50  src: SHAPE (embedded object: address only)
-    unsigned long long unkC0;           // C0
+    unsigned char lanes[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char laneItems[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char upperLaneLock[0x70];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long peakCount;           // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141383340_v3) == 0xC8, "Struct_141383340_v3 layout");
 }
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_141383340_v3) == 0xC8, "Struct_141383340_v3 layout")
 namespace {
 // Struct_141383340_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141383340_v6 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long job;           // 00  src: GUESS (medium)
+    unsigned long long jobControl;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141383340_v6) == 0x10, "Struct_141383340_v6 layout");
 }
@@ -31,27 +31,27 @@ extern "C" void std_vector_Emplace_reallocate_f8870(void* vec, void* pos, void* 
 
 extern "C" unsigned long long sub_141383340(char* self /* src: GUESS (medium) */, unsigned long long* item /* src: GUESS (medium) */) {
     Struct_141383340_v3* priorityQueue = (Struct_141383340_v3*)(self + 0xC8LL * (long long)(*(int (**)(void*))(*(char**)*(void**)item + 8))(*(void**)item));
-    ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->unk10);
-    ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->unk50);
-    long long laneOffset = (long long)priorityQueue->unk08 << 6;
-    ((void (*)(void*))bnet_CriticalSection_Lock)(laneOffset + (char*)&priorityQueue->unk10);
-    char* laneVector = laneOffset + (char*)&priorityQueue->unk38;
+    ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->lanes);
+    ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->upperLaneLock);
+    long long laneOffset = (long long)priorityQueue->laneIndex << 6;
+    ((void (*)(void*))bnet_CriticalSection_Lock)(laneOffset + (char*)&priorityQueue->lanes);
+    char* laneVector = laneOffset + (char*)&priorityQueue->laneItems;
     unsigned long long* savedLaneVector = (unsigned long long*)laneVector;
     Struct_141383340_v6* object = (Struct_141383340_v6*)savedLaneVector[1];
     if (savedLaneVector[2] == (unsigned long long)object) {
         std_vector_Emplace_reallocate_f8870(laneVector, object, item);
     } else {
-        object->unk00 = item[0];
-        object->unk08 = item[1];
+        object->job = item[0];
+        object->jobControl = item[1];
         item[0] = 0;
         item[1] = 0;
         savedLaneVector[1] += 0x10;
     }
-    ((void (*)(void*))bnet_CriticalSection_Unlock)(laneOffset + (char*)&priorityQueue->unk10);
-    ((void (*)(void*))bnet_CriticalSection_Unlock)(&priorityQueue->unk50);
-    ((void (*)(void*))bnet_CriticalSection_Unlock)(&priorityQueue->unk10);
+    ((void (*)(void*))bnet_CriticalSection_Unlock)(laneOffset + (char*)&priorityQueue->lanes);
+    ((void (*)(void*))bnet_CriticalSection_Unlock)(&priorityQueue->upperLaneLock);
+    ((void (*)(void*))bnet_CriticalSection_Unlock)(&priorityQueue->lanes);
     unsigned long long result = bnet_TaskQueues_GetCount(priorityQueue);
-    if (priorityQueue->unkC0 < result)
-        priorityQueue->unkC0 = result;
+    if (priorityQueue->peakCount < result)
+        priorityQueue->peakCount = result;
     return result;
 }

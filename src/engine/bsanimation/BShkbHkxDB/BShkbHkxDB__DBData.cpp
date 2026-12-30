@@ -15,7 +15,7 @@ namespace {
 // Struct_140bc4590_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc4590_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCountAndFlags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc4590_p) == 0x18, "Struct_140bc4590_p layout");
 }
@@ -25,7 +25,7 @@ namespace {
 struct Struct_140bc4590_releaseNode {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCountAndFlags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc4590_releaseNode) == 0x18, "Struct_140bc4590_releaseNode layout");
 }
@@ -82,20 +82,20 @@ long long BShkbHkxDB__DBData::PlatformLoad_c4590(long long* srcHandle /* src: GU
     Struct_140bc4590_p* node = (Struct_140bc4590_p*)adaptor.p;  // src: GUESS (medium)
     if (adaptor.p) {
         // take a reference on the pinned node before building the adaptor
-        long refCount = *(volatile long*)((Struct_140bc4590_p*)adaptor.p)->unk10;  // src: GUESS (low)
+        long refCount = *(volatile long*)((Struct_140bc4590_p*)adaptor.p)->refCountAndFlags;  // src: GUESS (low)
         long prevCount;  // src: GUESS (low)
         do {
             prevCount = refCount;
-            refCount = _InterlockedCompareExchange((volatile long*)((Struct_140bc4590_p*)adaptor.p)->unk10, refCount + 0x1000, refCount);
+            refCount = _InterlockedCompareExchange((volatile long*)((Struct_140bc4590_p*)adaptor.p)->refCountAndFlags, refCount + 0x1000, refCount);
         } while (refCount != prevCount);
         node = (Struct_140bc4590_p*)adaptor.p;
     }
     adaptor.q = 0;
-    _m_prefetchw(node->unk10);
+    _m_prefetchw(node->refCountAndFlags);
     long refBits;  // src: GUESS (low)
     do {
-        refBits = *(volatile long*)node->unk10;
-    } while (refBits != _InterlockedCompareExchange((volatile long*)node->unk10, refBits | 0xE, refBits));
+        refBits = *(volatile long*)node->refCountAndFlags;
+    } while (refBits != _InterlockedCompareExchange((volatile long*)node->refCountAndFlags, refBits | 0xE, refBits));
     ((BSResource__StreamBase*)node)->DoOpen();
     {
         Stream stream(&adaptor);  // src: GUESS (medium)
@@ -103,20 +103,20 @@ long long BShkbHkxDB__DBData::PlatformLoad_c4590(long long* srcHandle /* src: GU
     }
     adaptor.vt = (void**)BShkbHkxDB_StreamAdaptor_vftable;
     void* node2 = adaptor.p;  // src: GUESS (medium)
-    _m_prefetchw(((Struct_140bc4590_p*)adaptor.p)->unk10);
+    _m_prefetchw(((Struct_140bc4590_p*)adaptor.p)->refCountAndFlags);
     long refBits2;  // src: GUESS (low)
     do {
-        refBits2 = *(volatile long*)((Struct_140bc4590_p*)adaptor.p)->unk10;
-    } while (refBits2 != _InterlockedCompareExchange((volatile long*)((Struct_140bc4590_p*)adaptor.p)->unk10, refBits2 & (long)0xFFFFFFF1, refBits2));
+        refBits2 = *(volatile long*)((Struct_140bc4590_p*)adaptor.p)->refCountAndFlags;
+    } while (refBits2 != _InterlockedCompareExchange((volatile long*)((Struct_140bc4590_p*)adaptor.p)->refCountAndFlags, refBits2 & (long)0xFFFFFFF1, refBits2));
     long long ret = ((long long (*)(void*))(*(const BSResource__StreamBase_vtbl**)node2)->DoClose)(node2);  // src: GUESS (low)
     Struct_140bc4590_releaseNode* releaseNode = (Struct_140bc4590_releaseNode*)adaptor.p;  // src: GUESS (medium)
     if (releaseNode) {
-        long count = *(volatile long*)&releaseNode->unk10;  // src: GUESS (low)
+        long count = *(volatile long*)&releaseNode->refCountAndFlags;  // src: GUESS (low)
         long prevCount2, nextCount;  // src: GUESS (low)
         do {
             prevCount2 = count;
             nextCount = count - 0x1000;
-            count = _InterlockedCompareExchange((volatile long*)&releaseNode->unk10, count - 0x1000, count);
+            count = _InterlockedCompareExchange((volatile long*)&releaseNode->refCountAndFlags, count - 0x1000, count);
         } while (count != prevCount2);
         ret = (unsigned int)count;
         if (((unsigned int)nextCount & 0xFFFFF000u) == 0)

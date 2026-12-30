@@ -21,10 +21,10 @@ namespace {
 // Struct_141061860_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141061860_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* storage;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char itemCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141061860_arr) == 0x20, "Struct_141061860_arr layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_141061860_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141061860_owner {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* userData;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141061860_owner) == 0x438, "Struct_141061860_owner layout");
 }
@@ -63,13 +63,13 @@ namespace {
 // Struct_141061860_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141061860_group {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0xE8];
-    void* unk100;                       // 100
+    void* masterConstraints;                       // 100  src: GUESS (low)
     unsigned short count;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x6];
-    void* unk110;                       // 110
-    int unk118;                         // 118
+    void* slaveConstraints;                       // 110  src: GUESS (low)
+    int slaveCount;                         // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
 };
 static_assert(sizeof(Struct_141061860_group) == 0x120, "Struct_141061860_group layout");
@@ -108,9 +108,9 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
 
     Struct_141061860_group* group = (Struct_141061860_group*)body->referencedObject;  // src: GUESS (low)
     if (!group) return 0;
-    Struct_141061860_owner* owner = (Struct_141061860_owner*)group->unk10;  // src: GUESS (medium)
+    Struct_141061860_owner* owner = (Struct_141061860_owner*)group->world;  // src: GUESS (medium)
     // owner's lock guards both arrays while they are scanned
-    Opaque_141061860_lock* lock = (Opaque_141061860_lock*)(owner ? (char*)owner->unk430 : 0);  // src: GUESS (high) passed to lock fn
+    Opaque_141061860_lock* lock = (Opaque_141061860_lock*)(owner ? (char*)owner->userData : 0);  // src: GUESS (high) passed to lock fn
     if (lock) bhkWorld_LockForRead((char*)lock);
 
     bool ok = true;  // src: GUESS (high)
@@ -120,12 +120,12 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
     while (index < count) {
         if (!ok) goto done;
         {
-            Struct_141061860_entry* entry = (Struct_141061860_entry*)*(char**)((char*)group->unk100 + offset);  // src: GUESS (medium)
+            Struct_141061860_entry* entry = (Struct_141061860_entry*)*(char**)((char*)group->masterConstraints + offset);  // src: GUESS (medium)
             char* ownerObj = entry->ownerObj;  // src: GUESS (low)
             if (vt58(ownerObj) == 0xb)
                 ok = true;
             else
-                ok = (*(unsigned char*)hkpConstraintInstance_isEnabled(*(void**)((char*)group->unk100 + offset), &scratch) == 0);
+                ok = (*(unsigned char*)hkpConstraintInstance_isEnabled(*(void**)((char*)group->masterConstraints + offset), &scratch) == 0);
         }
         ++index;
         offset += 0x40;
@@ -133,35 +133,35 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
     }
     if (!ok) goto done;
 
-    if (group->unk118 > 0) {
+    if (group->slaveCount > 0) {
         bool hit = false;  // src: GUESS (high)
         int iter = 0;  // src: GUESS (low)
         long long arrOff = 0;  // src: GUESS (low)
         do {
             if (hit) break;
             hit = false;
-            void* entry = *(void**)((char*)group->unk110 + arrOff);  // src: GUESS (low)
+            void* entry = *(void**)((char*)group->slaveConstraints + arrOff);  // src: GUESS (low)
             if (*(unsigned char*)hkpConstraintInstance_isEnabled(entry, &scratch) != 0) {
-                Struct_141061860_ee* ee = (Struct_141061860_ee*)*(char**)((char*)group->unk110 + arrOff);  // src: GUESS (low)
+                Struct_141061860_ee* ee = (Struct_141061860_ee*)*(char**)((char*)group->slaveConstraints + arrOff);  // src: GUESS (low)
                 char* ownerObj = (char*)ee->ownerObj;  // src: GUESS (low)
                 hit = (vt58(ownerObj) != 0xb);
             }
             ++iter;
             arrOff += 8;
-        } while (iter < group->unk118);
+        } while (iter < group->slaveCount);
         if (hit) {
             Struct_141061860_arr* arr = (Struct_141061860_arr*)(*list);  // src: GUESS (medium) array owner
             struct {
                 void* vt;
                 char* arr;
             } allocFn = {(void*)vtbl_1417efb40, (char*)arr};  // src: GUESS (low)
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk18, &allocFn, arr->unk10, 8);  // src: GUESS (medium)
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->itemCount, &allocFn, arr->capacity, 8);  // src: GUESS (medium)
             if (idx != 0xffffffffu)
-                ((char**)arr->unk08)[(unsigned long long)idx] = (char*)obj;
+                ((char**)arr->storage)[(unsigned long long)idx] = (char*)obj;
         }
     }
 done:
-    lock = (Opaque_141061860_lock*)(owner ? (char*)owner->unk430 : 0);
+    lock = (Opaque_141061860_lock*)(owner ? (char*)owner->userData : 0);
     if (lock) bhkWorld_UnlockForRead((char*)lock);
     return 0;
 }

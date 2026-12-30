@@ -108,16 +108,16 @@ namespace {
 // Struct_14086db90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086db90_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086db90_entry) == 0x18, "Struct_14086db90_entry layout");
 }
 namespace {
 // Struct_14086db90_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086db90_slotPtr {
-    void* unk00;  // 00
+    void* thread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086db90_slotPtr) == 0x8, "Struct_14086db90_slotPtr layout");
 }
@@ -127,8 +127,8 @@ namespace {
 // Struct_14086db90_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086db90_root {
     unsigned char _pad_0[0x138];
-    long long unk138;                   // 138
-    void* unk140;                       // 140
+    long long currentNode;                   // 138  src: GUESS (low)
+    void* startNode;                       // 140  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086db90_root) == 0x148, "Struct_14086db90_root layout");
 }
@@ -190,17 +190,17 @@ struct Functor {
 namespace {
 // Struct_14086e000_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086e000_cur {
-    void* unk00;  // 00
+    void* currentThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086e000_cur) == 0x8, "Struct_14086e000_cur layout");
 }
 namespace {
 // Struct_14086e000_nodeArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086e000_nodeArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* threads;                        // 00  src: GUESS (medium)
+    unsigned int threadCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int threadCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14086e000_nodeArray) == 0x18, "Struct_14086e000_nodeArray layout");
@@ -208,7 +208,7 @@ static_assert(sizeof(Struct_14086e000_nodeArray) == 0x18, "Struct_14086e000_node
 namespace {
 // Struct_14086e000_nodeList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086e000_nodeList {
-    void* unk00;  // 00
+    void* threads;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -589,7 +589,7 @@ long long CombatBehaviorController::Update() {
             Opaque_14086db90_srcArr* srcArr = (Opaque_14086db90_srcArr*)*(char**)&self->unk08;  // src: GUESS (medium)
             f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.p = (char*)entry;
-            unsigned slot = ((unsigned int (*)(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */))BSTArrayBase_AddUninitialized)(&entry->unk10, &f, entry->unk08, 8);  // src: GUESS (medium)
+            unsigned slot = ((unsigned int (*)(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */))BSTArrayBase_AddUninitialized)(&entry->count, &f, entry->capacity, 8);  // src: GUESS (medium)
             f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
             if (slot != 0xFFFFFFFFu)
                 ((char**)(*(char**)entry))[slot] = ((char**)srcArr)[i];
@@ -605,8 +605,8 @@ long long CombatBehaviorController::Update() {
     long long head = (long long)self->unk00;  // src: GUESS (medium)
     if (self->unk00) {
         Struct_14086db90_root* root = (Struct_14086db90_root*)self->unk00;  // src: GUESS (medium)
-        if (!root->unk138) {
-            char* src = (char*)root->unk140;  // src: GUESS (medium)
+        if (!root->currentNode) {
+            char* src = (char*)root->startNode;  // src: GUESS (medium)
             if (src) {
                 ((void (*)(CombatBehaviorNode* self /* src: GUESS (medium) */))CombatBehaviorController_Abort)((CombatBehaviorNode*)self);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -623,7 +623,7 @@ long long CombatBehaviorController::Update() {
                 if (slot2 != 0xFFFFFFFFu) {
                     Struct_14086db90_slotPtr* slotPtr = &((Struct_14086db90_slotPtr*)self->unk08)[slot2];  // src: GUESS (medium)
                     head = (long long)self->unk00;
-                    slotPtr->unk00 = (void*)head;
+                    slotPtr->thread = (void*)head;
                 }
             }
         }
@@ -701,11 +701,11 @@ void CombatBehaviorController::AddThreads(void* nodeList__p) {
     Struct_14086e000_nodeList* nodeList /* src: GUESS (medium) */ = (Struct_14086e000_nodeList*)nodeList__p;
     Struct_14086e000_cur* cur = (Struct_14086e000_cur*)&combat_tls6a0;  // src: GUESS (medium)
     unsigned currentIdx = 0xffffffffu;  // src: GUESS (medium)
-    if (cur->unk00) {
+    if (cur->currentThread) {
         unsigned n = nodeArr->threadArray.size;  // src: GUESS (medium)
         for (unsigned i = 0; i < n && currentIdx == 0xffffffffu; ++i) {  // src: GUESS (medium)
             currentIdx = i;
-            if (((char**)nodeArr->threadArray.data)[i] != (char*)cur->unk00)
+            if (((char**)nodeArr->threadArray.data)[i] != (char*)cur->currentThread)
                 currentIdx = 0xffffffffu;
         }
     }
@@ -714,24 +714,24 @@ void CombatBehaviorController::AddThreads(void* nodeList__p) {
         insertAfter = currentIdx;
     Struct_14086e000_nodeArray* nodeArray = (Struct_14086e000_nodeArray*)&nodeArr->threadArray.data;  // src: GUESS (medium)
     unsigned count = nodeList->count;  // src: GUESS (medium)
-    unsigned needed = count + nodeArray->unk10;  // src: GUESS (medium)
-    if (needed > nodeArray->unk08) {
+    unsigned needed = count + nodeArray->threadCount;  // src: GUESS (medium)
+    if (needed > nodeArray->threadCapacity) {
         Functor functor = {vtbl_1417e16e8, (char*)nodeArray};  // src: GUESS (low)
-        BSTArrayBase_SetAllocSize(&nodeArray->unk10, &functor, nodeArray->unk08, needed, 8);
+        BSTArrayBase_SetAllocSize(&nodeArray->threadCount, &functor, nodeArray->threadCapacity, needed, 8);
         count = nodeList->count;
     }
     for (unsigned i = 0; i < count;) {  // src: GUESS (medium)
-        void** srcData = (void**)nodeList->unk00;  // src: GUESS (medium)
+        void** srcData = (void**)nodeList->threads;  // src: GUESS (medium)
         unsigned idx = i + insertAfter + 1;  // src: GUESS (medium)
         Functor functor = {vtbl_1417e16e8, (char*)nodeArray};  // src: GUESS (low)
-        if (BSTArrayBase_InsertUninitialized(&nodeArray->unk10, &functor, nodeArray->unk00, nodeArray->unk08, idx, 8))
-            ((void**)nodeArray->unk00)[idx] = srcData[i];
+        if (BSTArrayBase_InsertUninitialized(&nodeArray->threadCount, &functor, nodeArray->threads, nodeArray->threadCapacity, idx, 8))
+            ((void**)nodeArray->threads)[idx] = srcData[i];
         ++i;
         count = nodeList->count;
     }
-    if (cur->unk00) {
+    if (cur->currentThread) {
         for (long long j = (long long)(int)(count - 1); j >= 0; --j)  // src: GUESS (medium)
-            ((void (*)(void* nodes /* src: GUESS (medium) */, void* node /* src: GUESS (medium) */))CombatBehaviorController_QueueThread)(nodeArr, ((void**)nodeList->unk00)[j]);
+            ((void (*)(void* nodes /* src: GUESS (medium) */, void* node /* src: GUESS (medium) */))CombatBehaviorController_QueueThread)(nodeArr, ((void**)nodeList->threads)[j]);
     }
 }
 

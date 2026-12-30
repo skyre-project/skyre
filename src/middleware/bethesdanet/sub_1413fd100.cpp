@@ -7,8 +7,8 @@ namespace {
 // Struct_1413fd100_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fd100_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* name;                        // 08  src: GUESS (low)
+    void* nameLength;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413fd100_a1) == 0x18, "Struct_1413fd100_a1 layout");
 }
@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_1413fd100_a1) == 0x18, "Struct_1413fd100_a1 layout")
 namespace {
 // Struct_1413fd100_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413fd100_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    unsigned char unk20[0x40];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x48];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unkA8[0x820];         // A8  src: SHAPE (embedded object: address only)
-    unsigned char unk8C8[0x8];          // 8C8  src: SHAPE (embedded object: address only)
-    unsigned char unk8D0[0x8];          // 8D0  src: SHAPE (embedded object: address only)
+    void* length;                        // 18  src: GUESS (medium)
+    unsigned char inlineText[0x40];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char etag[0x48];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char downloadUrl[0x820];         // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char creationTime[0x8];          // 8C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char size[0x8];          // 8D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413fd100_a2) == 0x8D8, "Struct_1413fd100_a2 layout");
 }
@@ -47,20 +47,20 @@ extern "C" void sub_1413fd100(Struct_1413fd100_a1* self /* src: GUESS (medium) *
     Fr stringContext = {"ConvertBinarySlotInfo", (void*)self, node, request};
     Fr sizeContext = {"ConvertBinarySlotInfo", (void*)self, node, request};
     Fr timeContext = {"ConvertBinarySlotInfo", (void*)self, node, request};
-    void* unk10 = self->unk10;
+    void* unk10 = self->nameLength;
     if (unk10) {
-        void* unk08 = self->unk08;
-        object->unk18 = 0;
-        *(char*)&object->unk20 = 0;
-        object->unk08 = object->unk00;
+        void* unk08 = self->name;
+        object->length = 0;
+        *(char*)&object->inlineText = 0;
+        object->end = object->begin;
         FixedString_Append_70cc0(object, unk08, unk10);
-        if (ReadJsonUInt64(&sizeContext, "size", &object->unk8D0, 0, false)) {
-            if (ReadJsonString_ee720(&stringContext, "etag", &object->unk60, 0, false) && ReadJsonTime(&timeContext, "ctime", &object->unk8C8, 0, false)) {
+        if (ReadJsonUInt64(&sizeContext, "size", &object->size, 0, false)) {
+            if (ReadJsonString_ee720(&stringContext, "etag", &object->etag, 0, false) && ReadJsonTime(&timeContext, "ctime", &object->creationTime, 0, false)) {
                 stringContext.n = 0;
                 stringContext.o = 0;
                 unsigned r = ((unsigned (*)(void*, const char*, void*))bnet_JsonNode_ReadStringView)(self, "download_url", &stringContext);
                 if (!r)
-                    bnet_UnescapeJsonText_7f030(&stringContext, &object->unkA8);
+                    bnet_UnescapeJsonText_7f030(&stringContext, &object->downloadUrl);
             }
         }
     }

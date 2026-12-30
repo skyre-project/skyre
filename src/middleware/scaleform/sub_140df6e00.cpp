@@ -10,7 +10,7 @@ namespace {
 // Struct_140df6e00_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df6e00_unk40 {
     unsigned char _pad_0[0x110];
-    char* unk110;  // 110
+    char* firstFont;  // 110  src: GUESS (medium)
 };
 }
 
@@ -58,9 +58,9 @@ namespace {
 // Struct_140df6e00_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df6e00_v11 {
     unsigned char _pad_0[0x8];
-    Struct_140df6e00_v12* unk08;  // 08
+    Struct_140df6e00_v12* font;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_140df6e00_v11* unk18;  // 18
+    Struct_140df6e00_v11* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df6e00_v11) == 0x20, "Struct_140df6e00_v11 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140df6e00_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df6e00_a3 {
     void* fontResource;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* resourceKey;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df6e00_a3) == 0x10, "Struct_140df6e00_a3 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 struct Struct_140df6e00_v12 {
     Struct_140df6e00_unk00* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df6e00_v12) == 0x20, "Struct_140df6e00_v12 layout");
 }
@@ -97,11 +97,11 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
         for (;;) {
             uint64_t savedIndex = index;
             Struct_140df6e00_v10* substituteDef = (Struct_140df6e00_v10*)((char**)plp->SubstituteFontMovieDefs)[savedIndex];
-            Struct_140df6e00_v11* unk18 = (Struct_140df6e00_v11*)((Struct_140df6e00_unk40*)(((Struct_140df6e00_unk18*)substituteDef->unk38->unk18)->unk40))->unk110;
+            Struct_140df6e00_v11* unk18 = (Struct_140df6e00_v11*)((Struct_140df6e00_unk40*)(((Struct_140df6e00_unk18*)substituteDef->unk38->unk18)->unk40))->firstFont;
             while (unk18) {
-                Struct_140df6e00_v12* unk08 = unk18->unk08;
+                Struct_140df6e00_v12* unk08 = unk18->font;
                 if ((*(unsigned int (**)(void*))(unk08->unk00)->unk70)(unk08)) {
-                    unsigned int unk1C = unk08->unk1C;
+                    unsigned int unk1C = unk08->fontFlags;
                     char* defName = (char*)(*(void* (**)(void*))(unk08->unk00)->unk78)(unk08);
                     unsigned int styleMask = 3;
                     if (unk1C & 0x300) styleMask = 0x303;
@@ -111,7 +111,7 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
                             goto found;
                     }
                 }
-                unk18 = unk18->unk18;
+                unk18 = unk18->next;
             }
             index++;
             if ((uint64_t)index >= (uint64_t)plp->unk88)
@@ -128,7 +128,7 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
         void* resourceMemory = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)pbindHeap + 0x50))(pbindHeap, 0x58u, 0u);
         void* fontResource;
         if (resourceMemory)
-            fontResource = GFxFontResource_ctor_17fb0(resourceMemory, hdata, pbindData->unk08);
+            fontResource = GFxFontResource_ctor_17fb0(resourceMemory, hdata, pbindData->resourceKey);
         else
             fontResource = 0;
         if (pbindData->fontResource)

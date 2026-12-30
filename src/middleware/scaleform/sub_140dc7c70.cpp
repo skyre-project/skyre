@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc7c70_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc7c70_unk18 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc7c70_unk18) == 0x10, "Struct_140dc7c70_unk18 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dc7c70_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc7c70_unk08 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc7c70_unk08) == 0x20, "Struct_140dc7c70_unk08 layout");
 }
@@ -31,7 +31,7 @@ struct Struct_140dc7c70_self {
     unsigned char _pad_0[0xD8];
     unsigned char unkD8[0x18];          // D8  src: SHAPE (embedded object: address only)
     unsigned char unkF0[0x18];          // F0  src: SHAPE (embedded object: address only)
-    Struct_140dc7c70_v4* unk108;        // 108
+    Struct_140dc7c70_v4* childArray;        // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc7c70_self) == 0x110, "Struct_140dc7c70_self layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140dc7c70_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc7c70_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long childCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc7c70_v4) == 0x10, "Struct_140dc7c70_v4 layout");
 }
@@ -53,20 +53,20 @@ extern "C" void sub_140dc7c70(void* object /* src: GUESS (low) */, GRefCountColl
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unkD8, (long long)prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unkF0, (long long)prcc);
-    Struct_140dc7c70_v4* unk108 = self->unk108;
+    Struct_140dc7c70_v4* unk108 = self->childArray;
     if (unk108) {
-        unsigned long long n = unk108->unk08;
+        unsigned long long n = unk108->childCount;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                Struct_140dc7b60* entryRef = (Struct_140dc7b60*)((char**)(*(char**)(self->unk108)))[i];
+                Struct_140dc7b60* entryRef = (Struct_140dc7b60*)((char**)(*(char**)(self->childArray)))[i];
                 if (entryRef) {
                     int ecx = ++*(int*)&entryRef->unk10;
                     if ((ecx & 0x70000000) != 0) {
                         unsigned int unk10 = (unsigned int)ecx & 0x8fffffffu;
                         entryRef->unk10 = unk10;
                         if ((unk10 & 0x8000000u) != 0) {
-                            ((Struct_140dc7c70_unk18*)entryRef->unk18)->unk08 = (char*)entryRef->unk08;
-                            ((Struct_140dc7c70_unk08*)entryRef->unk08)->unk18 = (char*)entryRef->unk18;
+                            ((Struct_140dc7c70_unk18*)entryRef->unk18)->next = (char*)entryRef->unk08;
+                            ((Struct_140dc7c70_unk08*)entryRef->unk08)->prev = (char*)entryRef->unk18;
                             entryRef->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
                             entryRef->unk08 = (char*)prcc->pLastPtr->pNext;
                             *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)entryRef;

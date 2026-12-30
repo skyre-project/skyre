@@ -65,8 +65,8 @@ namespace {
 // Struct_14044a880_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044a880_srcEntry {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char event[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSAttackData)
+    unsigned char data[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSAttackData)
 };
 static_assert(sizeof(Struct_14044a880_srcEntry) == 0x20, "Struct_14044a880_srcEntry layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_14044a880_srcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044a880_srcObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of BGSAttackData)
 };
 static_assert(sizeof(Struct_14044a880_srcObj) == 0xC, "Struct_14044a880_srcObj layout");
 }
@@ -114,8 +114,8 @@ namespace {
 // Struct_14044a880_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044a880_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* attackData;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044a880_cur) == 0x18, "Struct_14044a880_cur layout");
 }
@@ -592,7 +592,7 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
@@ -606,16 +606,16 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
         RefRel srcGuard(0);  // src: GUESS (low)
         Struct_14044a880_srcEntry* srcEntry = 0;  // src: GUESS (medium) (source entry object, addref'd)
         if (cur) {
-            Struct_14044a880_srcObj* srcObj = (Struct_14044a880_srcObj*)cur->unk08;  // src: GUESS (medium)
+            Struct_14044a880_srcObj* srcObj = (Struct_14044a880_srcObj*)cur->attackData;  // src: GUESS (medium)
             if (srcObj) {
-                _InterlockedIncrement((volatile long*)&srcObj->unk08);
+                _InterlockedIncrement((volatile long*)&srcObj->_refCount);
                 srcEntry = (Struct_14044a880_srcEntry*)srcObj;
                 srcGuard.p = (char*)srcObj;
             }
         }
         do {
             ++cur;
-        } while ((char*)cur < end && !cur->unk10);
+        } while ((char*)cur < end && !cur->next);
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         Struct_140449d80* mem = (Struct_140449d80*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (raw allocation)
@@ -624,9 +624,9 @@ void BGSAttackDataMap::Copy(Struct_14044a880* other /* src: GUESS (medium) */) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
         RefRel newGuard(((char*)newObj));  // src: GUESS (low)
-        BSFixedString_assign_b11e0((char**)&newObj->event, (char**)&srcEntry->unk10);
+        BSFixedString_assign_b11e0((char**)&newObj->event, (char**)&srcEntry->event);
         Struct_14044a880_dst* dst = (Struct_14044a880_dst*)&newObj->data;  // src: GUESS (medium)
-        Struct_14044a880_srcVal* srcVal = (Struct_14044a880_srcVal*)&srcEntry->unk18;  // src: GUESS (medium)
+        Struct_14044a880_srcVal* srcVal = (Struct_14044a880_srcVal*)&srcEntry->data;  // src: GUESS (medium)
         if (dst && srcVal) {
             __m128i copyBlockA = _mm_loadu_si128((__m128i*)srcVal);  // src: GUESS (low) (16-byte copy lane)
             _mm_storeu_si128((__m128i*)dst, copyBlockA);

@@ -28,7 +28,7 @@ namespace {
 // Struct_140fc9ec0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc9ec0_p {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* node;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9ec0_p) == 0x30, "Struct_140fc9ec0_p layout");
 }
@@ -37,11 +37,11 @@ namespace {
 // Struct_140fc9ec0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc9ec0_p_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x60];
-    float unk78;  // 78
+    float loadTime;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140fc9ec0_p_2) == 0x80, "Struct_140fc9ec0_p_2 layout");
@@ -71,9 +71,9 @@ static_assert(sizeof(Struct_140fc9ec0_ctxRef) == 0x8, "Struct_140fc9ec0_ctxRef l
 namespace {
 // Struct_140fc9ec0_logCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc9ec0_logCtx {
-    void* unk00;                        // 00
-    unsigned char unk08[0x184];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18C;                // 18C
+    void* stream;                        // 00  src: GUESS (medium)
+    unsigned char lineBuffer[0x184];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int minRefCount;                // 18C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9ec0_logCtx) == 0x190, "Struct_140fc9ec0_logCtx layout");
 }
@@ -81,8 +81,8 @@ static_assert(sizeof(Struct_140fc9ec0_logCtx) == 0x190, "Struct_140fc9ec0_logCtx
 namespace {
 // Struct_140fc9ec0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc9ec0_table {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
     int lockVal;  // 1C  src: GUESS (low)
 };
@@ -155,32 +155,32 @@ extern "C" void sub_140fc9ec0(Struct_140fc9ec0_table* table /* src: GUESS (mediu
     }
 
     unsigned int index = 0;  // src: GUESS (medium)
-    if (table->unk08 > 0) {
+    if (table->count > 0) {
         do {
-            char** arr = (char**)table->unk00;  // src: GUESS (medium)
+            char** arr = (char**)table->entries;  // src: GUESS (medium)
             Struct_140fc9ec0_entry* entry = (Struct_140fc9ec0_entry*)arr[index];  // src: GUESS (medium)
             if (entry && (char*)entry != (char*)&g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry) {
                 unsigned int state = entry->state;  // src: GUESS (medium)
                 if ((((state & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
-                    EntryPtr eGuard(((char**)table->unk00)[index]);  // src: GUESS (medium)
+                    EntryPtr eGuard(((char**)table->entries)[index]);  // src: GUESS (medium)
                     Struct_140fc9ec0_logCtx* logCtx = ctxRef->logContext;  // src: GUESS (medium)
-                    NodePtr nGuard(((Struct_140fc9ec0_p*)eGuard.p)->unk28);  // src: GUESS (medium)
+                    NodePtr nGuard(((Struct_140fc9ec0_p*)eGuard.p)->node);  // src: GUESS (medium)
 
-                    unsigned int refCount = ((Struct_140fc9ec0_p_2*)nGuard.p)->unk08;  // src: GUESS (medium)
-                    if (refCount > logCtx->unk18C) {
-                        const char* name = ((Struct_140fc9ec0_p_2*)nGuard.p)->unk10;  // src: GUESS (medium)
+                    unsigned int refCount = ((Struct_140fc9ec0_p_2*)nGuard.p)->refCount;  // src: GUESS (medium)
+                    if (refCount > logCtx->minRefCount) {
+                        const char* name = ((Struct_140fc9ec0_p_2*)nGuard.p)->name;  // src: GUESS (medium)
                         if (!name) {
                             name = "unnamed node";
                         }
-                        crt_sprintf_s_18990((char*)&logCtx->unk08, 0x184, "\t%4d\t%s\t%.02f\r\n", refCount, name, (double)((Struct_140fc9ec0_p_2*)nGuard.p)->unk78);
-                        if (logCtx->unk00) {
-                            NiBinaryStream_PutS(logCtx->unk00, &logCtx->unk08);
+                        crt_sprintf_s_18990((char*)&logCtx->lineBuffer, 0x184, "\t%4d\t%s\t%.02f\r\n", refCount, name, (double)((Struct_140fc9ec0_p_2*)nGuard.p)->loadTime);
+                        if (logCtx->stream) {
+                            NiBinaryStream_PutS(logCtx->stream, &logCtx->lineBuffer);
                         }
                     }
                 }
             }
             ++index;
-        } while (index < table->unk08);
+        } while (index < table->count);
     }
 
     _InterlockedDecrement((volatile long*)&table->lockVal);

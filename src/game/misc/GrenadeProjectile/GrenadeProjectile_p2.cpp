@@ -45,7 +45,7 @@ namespace {
 // Struct_1407ebe00_c0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ebe00_c0_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ebe00_c0_2) == 0x28, "Struct_1407ebe00_c0_2 layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_1407ebe00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ebe00_p {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ebe00_p) == 0x60, "Struct_1407ebe00_p layout");
 }
@@ -71,8 +71,8 @@ namespace {
 // Struct_1407ebe00_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ebe00_c1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x119];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk139;               // 139
+    unsigned char collidable[0x119];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char shapeKeyCount;               // 139  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ebe00_c1) == 0x13A, "Struct_1407ebe00_c1 layout");
 }
@@ -96,7 +96,7 @@ struct Struct_1407ebe00_contact {
     void* contactPts;                        // 28  src: GUESS (low)
     void* contactData;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* shapeKeys;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ebe00_contact) == 0x58, "Struct_1407ebe00_contact layout");
 }
@@ -107,9 +107,9 @@ struct Struct_1407ebe00_self {
     unsigned char _pad_8[0x38];
     Struct_1407ebe00_ownerInfo* ownerInfo;  // 40  src: GUESS (low)
     unsigned char _pad_48[0xE0];
-    unsigned int unk128;  // 128
+    unsigned int shooter;  // 128  src: GUESS (low) (field of GrenadeProjectile)
     unsigned char _pad_12C[0x1C];
-    void* unk148;  // 148
+    void* aimTargetHandle;  // 148  src: GUESS (low) (field of GrenadeProjectile)
     unsigned char _pad_150[0x58];
     float hitTime;  // 1A8  src: GUESS (low)
     unsigned char _pad_1AC[0x4];
@@ -255,7 +255,7 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
     SKD_FN(1407ebe00);
     Struct_1407ebe00_self* self /* src: GUESS (medium) */ = (Struct_1407ebe00_self*)this;
     Struct_1407ebe00_contact* contact /* src: GUESS (medium) */ = (Struct_1407ebe00_contact*)contact__p;
-    unsigned refHandle1 = self->unk128;  // src: GUESS (high) (handle fed to GetSmartPointer)
+    unsigned refHandle1 = self->shooter;  // src: GUESS (high) (handle fed to GetSmartPointer)
     RefPtr ownerRef;  // src: GUESS (medium) (ref resolved from self+0x128)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&refHandle1, &ownerRef.p);
 
@@ -299,18 +299,18 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
         norm.y *= neg;
         norm.z *= neg;
         Struct_1407ebe00_c0* bodyInfoA = contact->bodyInfoA;
-        contactInfo = (char*)((Struct_1407ebe00_c0_2*)bodyInfoA)->unk20;
+        contactInfo = (char*)((Struct_1407ebe00_c0_2*)bodyInfoA)->collidable;
         if (bodyInfoA->index > 0) {
-            shapeKey = *(unsigned int*)contact->unk50;
+            shapeKey = *(unsigned int*)contact->shapeKeys;
         }
     } else if (contactRefB.p && (*(uint64_t(__fastcall**)(char*))(*(uintptr_t*)contactRefB.p + 0x478))(contactRefB.p)) {
         targetRef = contactRefA.p;
         Struct_1407ebe00_c1* bodyInfoB = contact->bodyInfoB;
-        contactInfo = (char*)&bodyInfoB->unk20;
-        if (bodyInfoB->unk139 > 0) {
+        contactInfo = (char*)&bodyInfoB->collidable;
+        if (bodyInfoB->shapeKeyCount > 0) {
             Struct_1407ebe00_c0* bodyInfoA = contact->bodyInfoA;
             uint8_t idx = bodyInfoA->index;
-            shapeKey = ((unsigned int*)contact->unk50)[idx];
+            shapeKey = ((unsigned int*)contact->shapeKeys)[idx];
         }
     }
 
@@ -323,7 +323,7 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
             Struct_1410942c0* contactData = (Struct_1410942c0*)contact->contactData;
             contactData->unk13 |= 8;
         }
-        unsigned* pHandle2 = (unsigned int*)self->unk148;  // src: GUESS (medium) (handle pointer at self+0x148)
+        unsigned* pHandle2 = (unsigned int*)self->aimTargetHandle;  // src: GUESS (medium) (handle pointer at self+0x148)
         if (pHandle2 && *pHandle2) {
             unsigned trackedHandle = *pHandle2;  // src: GUESS (medium) (handle value)
             RefPtr currentRef;  // src: GUESS (medium) (ref currently tracked)
@@ -336,9 +336,9 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
                 float dy = pos.y;
                 float dz = pos.z;
                 if (currentRef.p) {
-                    dx -= ((Struct_1407ebe00_p*)currentRef.p)->unk54;
-                    dy -= ((Struct_1407ebe00_p*)currentRef.p)->unk58;
-                    dz -= ((Struct_1407ebe00_p*)currentRef.p)->unk5C;
+                    dx -= ((Struct_1407ebe00_p*)currentRef.p)->x;
+                    dy -= ((Struct_1407ebe00_p*)currentRef.p)->y;
+                    dz -= ((Struct_1407ebe00_p*)currentRef.p)->z;
                 }
                 float maxDist = fVATSGrenadeSuccessMaxDistance;
                 if ((dx * dx + dy * dy + dz * dz) <= (maxDist * maxDist)) {

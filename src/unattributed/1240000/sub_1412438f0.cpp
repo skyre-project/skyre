@@ -19,9 +19,9 @@ namespace {
 // Struct_1412438f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412438f0_owner {
     unsigned char _pad_0[0x8];
-    Struct_1412438f0_unk08_el* unk08;  // 08
+    Struct_1412438f0_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412438f0_owner) == 0x20, "Struct_1412438f0_owner layout");
@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_1412438f0_srcRec) == 0x24, "Struct_1412438f0_srcRec 
 namespace {
 // Struct_1412438f0_pathArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412438f0_pathArray {
-    Struct_1412438f0_owner* unk00;      // 00
-    long long unk08;                    // 08
+    Struct_1412438f0_owner* nodes;      // 00  src: GUESS (medium)
+    long long functor;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412438f0_pathArray) == 0x10, "Struct_1412438f0_pathArray layout");
 }
@@ -91,19 +91,19 @@ extern "C" unsigned char sub_1412438f0(Struct_1412438f0_pathArray* pathArray /* 
     char buf[104];  // src: GUESS (medium)
     Struct_1411b6ab0* converted = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(buf, &blk);  // src: GUESS (medium)
     float vec[4];  // src: GUESS (medium)
-    Struct_1412438f0_owner* owner = pathArray->unk00;  // src: GUESS (medium)
+    Struct_1412438f0_owner* owner = pathArray->nodes;  // src: GUESS (medium)
     vec[0] = dy * scale;
     vec[1] = dx * scale;
     vec[2] = zOffset;
     BSTArray_Add_42160(owner, converted, vec);
     // the last 0x48-byte node of the BSTArray at *pathArray (data +8, size +0x18). This read the array's allocator word (+0)
     // as the data pointer until 2026-11-11 -> a garbage location, wild write in sub_1411b6600 (guard heap, route.txt)
-    unsigned char ok = WaterNodeAndTangentModifyFunctor_call((void*)pathArray->unk08,  // src: GUESS (medium)
-                                                             (char*)&((Struct_1411b6f20*)((pathArray->unk00)->unk08))[(unsigned int)(pathArray->unk00->unk18 - 1)]);  // src: GUESS (medium) [retyped member Struct_1412438f0_owner: GUESS (confidence: low), read off the code]
+    unsigned char ok = WaterNodeAndTangentModifyFunctor_call((void*)pathArray->functor,  // src: GUESS (medium)
+                                                             (char*)&((Struct_1411b6f20*)((pathArray->nodes)->entries))[(unsigned int)(pathArray->nodes->count - 1)]);  // src: GUESS (medium) [retyped member Struct_1412438f0_owner: GUESS (confidence: low), read off the code]
     if (!ok) {
-        Struct_1412438f0_owner* arr = pathArray->unk00;  // src: GUESS (medium)
-        BSPathingNode_dtor((arr->unk08)[(unsigned int)(arr->unk18 - 1)].unk00);
-        --arr->unk18;
+        Struct_1412438f0_owner* arr = pathArray->nodes;  // src: GUESS (medium)
+        BSPathingNode_dtor((arr->entries)[(unsigned int)(arr->count - 1)].unk00);
+        --arr->count;
     }
     return ok;  // src: GUESS (low)
 }

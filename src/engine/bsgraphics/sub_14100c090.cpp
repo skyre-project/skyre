@@ -57,9 +57,9 @@ namespace {
 // Struct_14100c090_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100c090_reader {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long readFunction;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100c090_reader) == 0x18, "Struct_14100c090_reader layout");
 }
@@ -71,11 +71,11 @@ namespace {
 // Struct_14100c090_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100c090_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char indexBuffer[0x8];           // 08  src: GUESS (medium)
     unsigned long long vertexDesc;           // 10  src: GUESS (low)
     int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
+    int vertexDataSize;                          // 1C  src: GUESS (medium)
+    int refCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* vbInit;                        // 28  src: GUESS (low)
     void* ibInit;                        // 30  src: GUESS (low)
@@ -122,9 +122,9 @@ extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (me
 
     Struct_14100c090_record* record = (Struct_14100c090_record*)Alloc(0x38);  // src: GUESS (medium)
     record->vertexDesc = vertexDesc;
-    record->unk20 = 1;
+    record->refCount = 1;
     record->unk18 = -1;
-    record->unk1C = vertexCount * (int)((vertexDesc >> 2) & 0x3c);
+    record->vertexDataSize = vertexCount * (int)((vertexDesc >> 2) & 0x3c);
     record->vbInit = Alloc(vertexBytes);
     u64 indexBytes = 2 * indexCount;  // src: GUESS (medium)
     record->ibInit = Alloc(indexBytes);
@@ -132,7 +132,7 @@ extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (me
     unsigned info;  // src: GUESS (low) (in/out flag passed to the stream read)
     Struct_14100c090_reader* reader = stream->reader;  // src: GUESS (medium)
     info = 1;
-    reader->unk08 += (((StreamReadFn)reader->unk10))(reader, record->vbInit, vertexBytes, &info, 1);
+    reader->position += (((StreamReadFn)reader->readFunction))(reader, record->vbInit, vertexBytes, &info, 1);
 
     BufDesc vbDesc;  // src: GUESS (medium)
     vbDesc.ByteWidth = vertexBytes;
@@ -147,7 +147,7 @@ extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (me
 
     reader = stream->reader;
     info = 1;
-    reader->unk08 += (((StreamReadFn)reader->unk10))(reader, record->ibInit, 2 * indexCount, &info, 1);
+    reader->position += (((StreamReadFn)reader->readFunction))(reader, record->ibInit, 2 * indexCount, &info, 1);
 
     BufDesc ibDesc;  // src: GUESS (medium)
     ibDesc.ByteWidth = 2 * indexCount;
@@ -158,6 +158,6 @@ extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (me
     ibDesc.StructureByteStride = 0;
     Opaque_14100c090_ibInit* ibInit = (Opaque_14100c090_ibInit*)record->ibInit;  // src: GUESS (medium)
     device = resMgr->device;
-    (*(CreateBufferFn*)(device->unk00)->unk18)(device, &ibDesc, &ibInit, &record->unk08);
+    (*(CreateBufferFn*)(device->unk00)->unk18)(device, &ibDesc, &ibInit, &record->indexBuffer);
     return (char*)record;  // src: GUESS (low)
 }

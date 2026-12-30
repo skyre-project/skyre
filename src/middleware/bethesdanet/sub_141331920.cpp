@@ -9,9 +9,9 @@ namespace {
 // Struct_141331920_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141331920_self {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -54,7 +54,7 @@ extern "C" __int64* sub_141331920(__int64* out /* src: GUESS (medium) */, __int6
     unsigned char cleanupFlags;
     __int64 unk08;
     if (callable) {
-        movedPair = ((InvokeFn)(*(void***)callable)[2])((void*)callable, &s2, &self->unk18, 0x60, 0);
+        movedPair = ((InvokeFn)(*(void***)callable)[2])((void*)callable, &s2, &self->inlineStorage, 0x60, 0);
         cleanupFlags = 2;
         unk08 = *movedPair;
     } else {
@@ -63,8 +63,8 @@ extern "C" __int64* sub_141331920(__int64* out /* src: GUESS (medium) */, __int6
         cleanupFlags = 4;
         unk08 = 0;
     }
-    self->unk08 = unk08;
-    self->unk10 = movedPair[1];
+    self->callable = unk08;
+    self->destroyFn = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if (cleanupFlags & 4) {

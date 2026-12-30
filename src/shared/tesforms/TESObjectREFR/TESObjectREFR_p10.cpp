@@ -354,15 +354,15 @@ namespace {
 // Struct_1402ed6a0_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ed6a0_cinfo {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* shape;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    void* propertyData;                        // 18  src: GUESS (low)
+    int propertyCount;                          // 20  src: GUESS (low)
+    int capacityAndFlags;                          // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int filterInfo;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC8];
-    unsigned char unkFC;  // FC
+    unsigned char motionType;  // FC  src: GUESS (medium)
     unsigned char _pad_FD[0x3];
 };
 static_assert(sizeof(Struct_1402ed6a0_cinfo) == 0x100, "Struct_1402ed6a0_cinfo layout");
@@ -371,10 +371,10 @@ namespace {
 // Struct_1402ed6a0_callbackShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ed6a0_callbackShape {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int sizeAndRefCount;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     long long unk10;                    // 10
-    unsigned int unk18;                 // 18
+    unsigned int shapeType;                 // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_1402ed6a0_callbackShape) == 0x20, "Struct_1402ed6a0_callbackShape layout");
@@ -1343,9 +1343,9 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
         Struct_1402ed6a0_callbackShape* callbackShape = (Struct_1402ed6a0_callbackShape*)hkAlloc(0x20);  // src: GUESS (low)
         callbackShape->unk0C = 0;
         callbackShape->unk1C = 0;
-        callbackShape->unk08 = 0x1ffff;
+        callbackShape->sizeAndRefCount = 0x1ffff;
         callbackShape->unk10 = 0;
-        callbackShape->unk18 = 0x1e;
+        callbackShape->shapeType = 0x1e;
         callbackShape->unk00 = vtbl_141827db8;
         hkpBvShape* listMem = (hkpBvShape*)hkAlloc(0x38);  // src: GUESS (low)
         listMem->memSizeAndFlags = 0x38;
@@ -1355,8 +1355,8 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
 
     alignas(16) char cinfo[0x180];
     bhkRigidBodyCinfo_ctor(cinfo);
-    ((Struct_1402ed6a0_cinfo*)cinfo)->unk08 = shapeList;
-    ((Struct_1402ed6a0_cinfo*)cinfo)->unkFC = 5;
+    ((Struct_1402ed6a0_cinfo*)cinfo)->shape = shapeList;
+    ((Struct_1402ed6a0_cinfo*)cinfo)->motionType = 5;
     float rotation[4];  // src: GUESS (medium)
     NiQuaternion_FromRotation(rotation, (char*)this->Get3D2() + 0x48);
     __m128 position = _mm_set_ps(0.0f, ((float*)this)[0x17] * kFloat_0p0142875, ((float*)this)[0x16] * kFloat_0p0142875,  // src: GUESS (low)
@@ -1364,7 +1364,7 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     _mm_store_ps((float*)(cinfo + 0x50), position);
     _mm_store_ps((float*)(cinfo + 0x60), _mm_set_ps(rotation[0], rotation[3], rotation[2], rotation[1]));
     *(unsigned*)cinfo = 0x50015;
-    ((Struct_1402ed6a0_cinfo*)cinfo)->unk30 = 0x50015;
+    ((Struct_1402ed6a0_cinfo*)cinfo)->filterInfo = 0x50015;
 
     bhkRigidBody* body = (bhkRigidBody*)mmAlloc_1402ed6a0(0x40);  // src: GUESS (medium)
     if (body) {
@@ -1401,11 +1401,11 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     if (body)
         ((bhkSerializable*)body)->MoveToWorld(world);
     // inline ~hkArray of the cinfo's array member (+0x18 data, +0x20 size, +0x24 capacityAndFlags)
-    ((Struct_1402ed6a0_cinfo*)cinfo)->unk20 = 0;
-    int capacityAndFlags = ((Struct_1402ed6a0_cinfo*)cinfo)->unk24;  // src: GUESS (high)
+    ((Struct_1402ed6a0_cinfo*)cinfo)->propertyCount = 0;
+    int capacityAndFlags = ((Struct_1402ed6a0_cinfo*)cinfo)->capacityAndFlags;  // src: GUESS (high)
     if (capacityAndFlags >= 0) {
         typedef void (*Dealloc)(void*, void*, int);
-        (*(Dealloc*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, ((Struct_1402ed6a0_cinfo*)cinfo)->unk18, (capacityAndFlags & 0x3fffffff) * 8);
+        (*(Dealloc*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, ((Struct_1402ed6a0_cinfo*)cinfo)->propertyData, (capacityAndFlags & 0x3fffffff) * 8);
     }
 }
 

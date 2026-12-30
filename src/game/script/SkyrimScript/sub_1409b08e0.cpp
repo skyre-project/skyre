@@ -8,7 +8,7 @@ namespace {
 // Struct_1409b08e0_newVal: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b08e0_newVal {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b08e0_newVal) == 0xC, "Struct_1409b08e0_newVal layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1409b08e0_value_unk00) == 0x10, "Struct_1409b08e0_va
 namespace {
 // Struct_1409b08e0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b08e0_value {
-    Struct_1409b08e0_value_unk00* unk00;  // 00
+    Struct_1409b08e0_value_unk00* item;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b08e0_value) == 0x8, "Struct_1409b08e0_value layout");
 }
@@ -85,13 +85,13 @@ retry:
         do {
             if (node->key == *key) {
                 // existing key: swap in the new value, addref new, release old
-                newVal = (Opaque_1409b08e0_newVal*)value->unk00;
+                newVal = (Opaque_1409b08e0_newVal*)value->item;
                 oldVal = node->val;
                 if (newVal != oldVal) {
                     if (newVal)
-                        _InterlockedIncrement((long*)&((Struct_1409b08e0_newVal*)newVal)->unk08);
+                        _InterlockedIncrement((long*)&((Struct_1409b08e0_newVal*)newVal)->refCount);
                     node->val = newVal;
-                    if (oldVal && _InterlockedExchangeAdd((long*)&((Struct_1409b08e0_newVal*)oldVal)->unk08, -1) == 1)
+                    if (oldVal && _InterlockedExchangeAdd((long*)&((Struct_1409b08e0_newVal*)oldVal)->refCount, -1) == 1)
                         ((PolymorphicObject*)oldVal)->DeletingDtor(1);
                 }
                 return 1;
@@ -121,9 +121,9 @@ retry:
             // colliding entry sits in its home bucket: chain the new node from it
             savedNext = bucket->next;
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->val = value->unk00;
-            if (value->unk00)
-                _InterlockedIncrement((long*)&value->unk00->unk08);
+            freeSlot->val = value->item;
+            if (value->item)
+                _InterlockedIncrement((long*)&value->item->unk08);
             freeSlot->next = savedNext;
             bucket->next = freeSlot;
         } else {
@@ -134,18 +134,18 @@ retry:
             prevNode->next = freeSlot;
             savedHead = (Opaque_1409b08e0_savedHead*)map->sentinel;
             BSFixedString_ctor_b1040(bucket, key);
-            bucket->val = value->unk00;
-            if (value->unk00)
-                _InterlockedIncrement((long*)&value->unk00->unk08);
+            bucket->val = value->item;
+            if (value->item)
+                _InterlockedIncrement((long*)&value->item->unk08);
             bucket->next = (HNode*)savedHead;
         }
     } else {
     insertAtBucket:
         savedHead = (Opaque_1409b08e0_savedHead*)map->sentinel;
         BSFixedString_ctor_b1040(bucket, key);
-        bucket->val = value->unk00;
-        if (value->unk00)
-            _InterlockedIncrement((long*)&value->unk00->unk08);
+        bucket->val = value->item;
+        if (value->item)
+            _InterlockedIncrement((long*)&value->item->unk08);
         bucket->next = (HNode*)savedHead;
         --*(int*)&map->free;
     }

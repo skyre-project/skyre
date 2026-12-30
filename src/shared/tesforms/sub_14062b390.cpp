@@ -15,7 +15,7 @@ namespace {
 // Struct_14062b390_chain_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062b390_chain_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b390_chain_2) == 0x18, "Struct_14062b390_chain_2 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14062b390_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b390_cand {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b390_cand) == 0x18, "Struct_14062b390_cand layout");
 }
@@ -45,9 +45,9 @@ struct Struct_14062b390_chain;
 namespace {
 // Struct_14062b390_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b390_chain {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    Struct_14062b390_chain* unk10;      // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedName;           // 08  src: GUESS (medium)
+    Struct_14062b390_chain* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b390_chain) == 0x18, "Struct_14062b390_chain layout");
 }
@@ -62,9 +62,9 @@ struct Opaque_14062b390_value;
 namespace {
 // Struct_14062b390_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b390_bucket {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    Struct_14062b390_bucket* unk10;     // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned char mappedName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_14062b390_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b390_bucket) == 0x18, "Struct_14062b390_bucket layout");
 }
@@ -89,14 +89,14 @@ restart:
     }
     unsigned long long bucketIndex = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
     Struct_14062b390_bucket* bucket = (Struct_14062b390_bucket*)&((Struct_Holder_cap_el*)buckets)[bucketIndex];  // src: GUESS (medium)
-    if (bucket->unk10) {
+    if (bucket->next) {
         Struct_14062b390_chain* node = (Struct_14062b390_chain*)bucket;  // src: GUESS (medium)
         do {
             if (SaveCharacterID_Equal(node, key)) {
-                BSFixedString_assign_b11e0(&node->unk08, value);
+                BSFixedString_assign_b11e0(&node->mappedName, value);
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
         int freeCount = table->free;  // src: GUESS (medium)
         Struct_14062b390_chain* freeNode = nullptr;  // src: GUESS (medium)
@@ -108,37 +108,37 @@ restart:
             freeIdx = mask & (freeIdx - 1);
             table->good = freeIdx;
             Struct_14062b390_cand* cand = (Struct_14062b390_cand*)&((Struct_Holder_cap_el*)buckets)[(unsigned long long)freeIdx];  // src: GUESS (medium)
-            if (cand->unk10)
+            if (cand->next)
                 cand = (Struct_14062b390_cand*)freeNode;
             freeNode = (Struct_14062b390_chain*)cand;
         } while (!freeNode);
         table->free = freeCount - 1;
         unsigned hashOut[14];  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(hashOut, bucket->unk00);
+        BSCRC32_CRC_8Bytes(hashOut, bucket->key);
         Struct_14062b390_homeBucket* homeBucket = (Struct_14062b390_homeBucket*)&((Struct_Holder_cap_el*)buckets)[((unsigned long long)hashOut[0] & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
         if ((char*)bucket == (char*)homeBucket) {
-            Struct_14062b390_bucket* nextOfBucket = bucket->unk10;  // src: GUESS (medium)
-            freeNode->unk00 = *key;
-            BSFixedString_ctor_b1040(&freeNode->unk08, value);
-            *(void**)&freeNode->unk10 = nextOfBucket;
-            *(char**)&bucket->unk10 = (char*)freeNode;
+            Struct_14062b390_bucket* nextOfBucket = bucket->next;  // src: GUESS (medium)
+            freeNode->key = *key;
+            BSFixedString_ctor_b1040(&freeNode->mappedName, value);
+            *(void**)&freeNode->next = nextOfBucket;
+            *(char**)&bucket->next = (char*)freeNode;
         } else {
             Struct_14062b390_chain_2* chain;  // src: GUESS (medium)
-            for (chain = (Struct_14062b390_chain_2*)homeBucket->freeNode; (char*)chain != (char*)bucket; chain = (Struct_14062b390_chain_2*)chain->unk10)
+            for (chain = (Struct_14062b390_chain_2*)homeBucket->freeNode; (char*)chain != (char*)bucket; chain = (Struct_14062b390_chain_2*)chain->next)
                 homeBucket = (Struct_14062b390_homeBucket*)chain;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            *(void**)&freeNode->unk10 = bucket->unk10;
+            *(void**)&freeNode->next = bucket->next;
             homeBucket->freeNode = (char*)freeNode;
             void* oldHead = table->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = *key;
-            BSFixedString_ctor_b1040(&bucket->unk08, value);
-            *(void**)&bucket->unk10 = oldHead;
+            bucket->key = *key;
+            BSFixedString_ctor_b1040(&bucket->mappedName, value);
+            *(void**)&bucket->next = oldHead;
         }
     } else {
         void* oldHead = table->sentinel;  // src: GUESS (medium)
-        bucket->unk00 = *key;
-        BSFixedString_ctor_b1040(&bucket->unk08, value);
-        *(void**)&bucket->unk10 = oldHead;
+        bucket->key = *key;
+        BSFixedString_ctor_b1040(&bucket->mappedName, value);
+        *(void**)&bucket->next = oldHead;
         --*(int*)&table->free;
     }
     return 1;

@@ -7,10 +7,10 @@
 namespace {
 // Struct_140e9def0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9def0_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long size;                    // 00  src: GUESS (low)
+    long long pageCount;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long pages;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9def0_a1) == 0x20, "Struct_140e9def0_a1 layout");
 }
@@ -18,22 +18,22 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e9def0(Struct_140e9def0_a1* p) {
     Struct_140e9def0_a1* queue = p;
-    if (queue->unk08) {
-        long long* pagePtr = (long long*)queue->unk18 + (queue->unk08 - 1);
+    if (queue->pageCount) {
+        long long* pagePtr = (long long*)queue->pages + (queue->pageCount - 1);
         do {
-            --queue->unk08;
+            --queue->pageCount;
             GMemoryHeap* mgr = GMemory_pGlobalHeap;
             mgr->vtbl->Free(mgr, (void*)*pagePtr);
             pagePtr = pagePtr - 1;
-        } while (queue->unk08);
-        char* arr = (char*)queue->unk18;
-        queue->unk08 = -1;
+        } while (queue->pageCount);
+        char* arr = (char*)queue->pages;
+        queue->pageCount = -1;
         GMemoryHeap* mgr2 = GMemory_pGlobalHeap;
         mgr2->vtbl->Free(mgr2, arr);
     }
     queue->unk10 = 0;
-    queue->unk08 = 0;
-    queue->unk00 = 0;
-    queue->unk18 = 0;
+    queue->pageCount = 0;
+    queue->size = 0;
+    queue->pages = 0;
     return 0;
 }

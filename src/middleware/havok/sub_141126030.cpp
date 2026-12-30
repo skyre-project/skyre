@@ -8,10 +8,10 @@ namespace {
 // Struct_141126030_el: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141126030_el {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int resultsCapacity;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     long long baseKey;                    // 28  src: GUESS (low)
-    int unk30;                          // 30
+    int resultCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
 };
 static_assert(sizeof(Struct_141126030_el) == 0x40, "Struct_141126030_el layout");
@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_141126030_el) == 0x40, "Struct_141126030_el layout")
 namespace {
 // Struct_141126030_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141126030_c {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141126030_c) == 0x18, "Struct_141126030_c layout");
 }
@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_141126030_c) == 0x18, "Struct_141126030_c layout");
 namespace {
 // Struct_141126030_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141126030_c2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141126030_c2) == 0x18, "Struct_141126030_c2 layout");
 }
@@ -43,10 +43,10 @@ namespace {
 // Struct_141126030_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141126030_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* queries;                        // 38  src: GUESS (medium)
     int count;                          // 40  src: GUESS (low)
-    int unk44;                          // 44
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    int treeCount;                          // 44  src: GUESS (medium)
+    unsigned char trees[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141126030_a2) == 0x50, "Struct_141126030_a2 layout");
 }
@@ -55,9 +55,9 @@ namespace {
 // Struct_141126030_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141126030_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141126030_v) == 0x20, "Struct_141126030_v layout");
 }
@@ -66,9 +66,9 @@ namespace {
 // Struct_141126030_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141126030_v15 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141126030_v15) == 0x20, "Struct_141126030_v15 layout");
 }
@@ -83,44 +83,44 @@ struct Opaque_141126030_lpCriticalSection;  // src: SHAPE (opaque placeholder: t
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141126030(Opaque_141126030_lpCriticalSection* lpCriticalSection, Struct_141126030_a2* kdJob /* src: GUESS (medium) */) {
     Struct_141126030_v* v = (Struct_141126030_v*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141126030_c* c = (Struct_141126030_c*)v->unk08;
-    if ((unsigned long long)c < v->unk18) {
-        c->unk00 = str_TtCpuKdTreeAabb;
-        c->unk08 = __rdtsc();
-        v->unk08 = (unsigned long long)&c->unk10;
+    Struct_141126030_c* c = (Struct_141126030_c*)v->streamCursor;
+    if ((unsigned long long)c < v->streamEnd) {
+        c->timerName = str_TtCpuKdTreeAabb;
+        c->timeStamp = __rdtsc();
+        v->streamCursor = (unsigned long long)&c->nextCommand;
     }
     int cnt = kdJob->count;
-    Struct_141126030_el* el = (Struct_141126030_el*)kdJob->unk38;
+    Struct_141126030_el* el = (Struct_141126030_el*)kdJob->queries;
     if (cnt > 0) {
         unsigned long long n = (unsigned int)cnt;
         do {
             __int64 baseKey = el->baseKey;
             int treeIdx = 0;
-            unsigned int r14 = el->unk20;
-            el->unk30 = 0;
+            unsigned int r14 = el->resultsCapacity;
+            el->resultCount = 0;
             __int64 cursorKey = baseKey;
-            if (kdJob->unk44 > 0) {
-                void** treeSlot = (void**)&kdJob->unk48;
+            if (kdJob->treeCount > 0) {
+                void** treeSlot = (void**)&kdJob->trees;
                 do {
                     if (*treeSlot) {
                         int r = hkKdTreeAabbQueryUtils_queryAabbIterative(*treeSlot, el, &cursorKey, r14);
-                        el->unk30 += r;
+                        el->resultCount += r;
                         r14 -= (unsigned int)r;
                     }
                     ++treeIdx;
                     ++treeSlot;
-                } while (treeIdx < kdJob->unk44);
+                } while (treeIdx < kdJob->treeCount);
             }
             ++el;
             --n;
         } while (n);
     }
     Struct_141126030_v15* monitorTls = (Struct_141126030_v15*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141126030_c2* c2 = (Struct_141126030_c2*)monitorTls->unk08;
-    if ((unsigned long long)c2 < monitorTls->unk18) {
-        c2->unk00 = str_Et;
-        c2->unk08 = __rdtsc();
-        monitorTls->unk08 = (unsigned long long)&c2->unk10;
+    Struct_141126030_c2* c2 = (Struct_141126030_c2*)monitorTls->streamCursor;
+    if ((unsigned long long)c2 < monitorTls->streamEnd) {
+        c2->timerName = str_Et;
+        c2->timeStamp = __rdtsc();
+        monitorTls->streamCursor = (unsigned long long)&c2->nextCommand;
     }
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (char*)kdJob, (char*)kdJob, 0);
 }

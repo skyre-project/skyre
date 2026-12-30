@@ -16,7 +16,7 @@ namespace {
 // Struct_1409a7b90_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a7b90_v7 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* fullName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a7b90_v7) == 0x28, "Struct_1409a7b90_v7 layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_1409a7b90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a7b90_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* topics;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int topicCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409a7b90_a1) == 0x38, "Struct_1409a7b90_a1 layout");
@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_1409a7b90_a1) == 0x38, "Struct_1409a7b90_a1 layout")
 namespace {
 // Struct_1409a7b90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a7b90_a2 {
-    Struct_1409a7b90_unk00* unk00;      // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    Struct_1409a7b90_unk00* movieHolder;      // 00  src: GUESS (low)
+    void* entryList;                        // 08  src: GUESS (medium)
+    int nextIndex;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409a7b90_a2) == 0x18, "Struct_1409a7b90_a2 layout");
@@ -47,9 +47,9 @@ static_assert(sizeof(Struct_1409a7b90_a2) == 0x18, "Struct_1409a7b90_a2 layout")
 namespace {
 // Struct_1409a7b90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a7b90_p {
-    void* unk00;  // 00
+    void* objectInterface;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* valueData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a7b90_p) == 0x18, "Struct_1409a7b90_p layout");
 }
@@ -78,13 +78,13 @@ struct Ref {
 
 extern "C" __int64 sub_1409a7b90(Struct_1409a7b90_a1* topicList /* src: GUESS (medium) */, Struct_1409a7b90_a2* context /* src: GUESS (medium) */) {
     __int64 result = 0;
-    unsigned int unk30 = topicList->unk30;
+    unsigned int unk30 = topicList->topicCount;
     char** i = 0;
     if (unk30)
-        i = (char**)topicList->unk20;
+        i = (char**)topicList->topics;
     for (;; ++i) {
         if (unk30)
-            result = (long long)topicList->unk20 + 8 * (__int64)unk30;
+            result = (long long)topicList->topics + 8 * (__int64)unk30;
         else
             result = 0;
         if ((__int64)i == result)
@@ -96,9 +96,9 @@ extern "C" __int64 sub_1409a7b90(Struct_1409a7b90_a1* topicList /* src: GUESS (m
         t.v12 = 0;
         r.v14 = 0;
         r.v15 = 0;
-        char* obj = context->unk00->unk20;
+        char* obj = context->movieHolder->unk20;
         (*(void (**)(char*, __int64*, void*, void*, int))(*(char**)obj + 0x68))(obj, &r.v14, 0, 0, 0);
-        __int64 topicName = (*(__int64 (**)(char*))(topicForm->unk20 + 0x28))((char*)&topicForm->unk20);
+        __int64 topicName = (*(__int64 (**)(char*))(topicForm->fullName + 0x28))((char*)&topicForm->fullName);
         if ((t.v12 & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));
             t.v11 = 0;
@@ -106,9 +106,9 @@ extern "C" __int64 sub_1409a7b90(Struct_1409a7b90_a1* topicList /* src: GUESS (m
         t.v12 = 4;
         t.v13 = *(double*)&topicName;
         GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, str_text, &t.v11, (r.v15 & 0x8f) == 8);
-        int unk10 = context->unk10;
+        int unk10 = context->nextIndex;
         double topicIndex = (double)(unsigned int)unk10;
-        context->unk10 = unk10 + 1;
+        context->nextIndex = unk10 + 1;
         if ((t.v12 & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));
             t.v11 = 0;
@@ -116,13 +116,13 @@ extern "C" __int64 sub_1409a7b90(Struct_1409a7b90_a1* topicList /* src: GUESS (m
         t.v12 = 3;
         t.v13 = topicIndex;
         GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, str_index, &t.v11, (r.v15 & 0x8f) == 8);
-        Struct_1409a7b90_p* p = (Struct_1409a7b90_p*)context->unk08;
-        GFxValue_ObjectInterface_PushBack((void**)p->unk00, (char*)p->unk10, &r.v14);
+        Struct_1409a7b90_p* p = (Struct_1409a7b90_p*)context->entryList;
+        GFxValue_ObjectInterface_PushBack((void**)p->objectInterface, (char*)p->valueData, &r.v14);
         if ((t.v12 & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));
             t.v11 = 0;
         }
-        unk30 = topicList->unk30;
+        unk30 = topicList->topicCount;
     }
     return result;
 }

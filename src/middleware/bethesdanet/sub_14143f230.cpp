@@ -8,7 +8,7 @@ namespace {
 // Struct_14143f230_r_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14143f230_r_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143f230_r_2) == 0x28, "Struct_14143f230_r_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14143f230_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14143f230_r {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long textOwner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14143f230_r) == 0x18, "Struct_14143f230_r layout");
 }
@@ -25,18 +25,18 @@ static_assert(sizeof(Struct_14143f230_r) == 0x18, "Struct_14143f230_r layout");
 namespace {
 // Struct_14143f230_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143f230_a3 {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long categoryId;           // 00  src: GUESS (medium)
+    unsigned char hasCategoryId;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    char* unk10;  // 10
+    char* categoryAlias;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* categoryAliasOwner;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x40];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk70;                // 70
+    unsigned char inlineCategoryAlias[0x40];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasCategoryAlias;                // 70  src: GUESS (medium)
     unsigned char _pad_71[0x7];
-    int unk78;                          // 78
-    unsigned char unk7C;                // 7C
+    int depth;                          // 78  src: GUESS (medium)
+    unsigned char hasDepth;                // 7C  src: GUESS (medium)
     unsigned char _pad_7D[0x3];
 };
 static_assert(sizeof(Struct_14143f230_a3) == 0x80, "Struct_14143f230_a3 layout");
@@ -71,25 +71,25 @@ extern "C" void* sub_14143f230(void* unusedArg /* src: GUESS (low) */, void* url
     int flag = 0;
     bnet_Url_ctor(urlOut, str_catalogCategoryChildren, 0, 0, flag);
     flag = 1;
-    if (options->unk70) {
-        char* unk10 = options->unk10;
-        if (options->unk20 == unk10)
-            unk10 = (char*)&options->unk30;
+    if (options->hasCategoryAlias) {
+        char* unk10 = options->categoryAlias;
+        if (options->categoryAliasOwner == unk10)
+            unk10 = (char*)&options->inlineCategoryAlias;
         bnet_Url_AppendParameter(urlOut, str_categoryAlias, unk10);
-    } else if (options->unk08) {
+    } else if (options->hasCategoryId) {
         StrBuf g;
-        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%llu", options->unk00);
+        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%llu", options->categoryId);
         char* unk20 = *(char**)r;
-        if (r->unk10 == *(unsigned long long*)r)
-            unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;
+        if (r->textOwner == *(unsigned long long*)r)
+            unk20 = (char*)((Struct_14143f230_r_2*)r)->inlineText;
         bnet_Url_AppendParameter(urlOut, str_categoryId, unk20);
     }
-    if (options->unk7C) {
+    if (options->hasDepth) {
         StrBuf g;
-        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%d", options->unk78);
+        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%d", options->depth);
         char* unk20 = *(char**)r;
-        if (r->unk10 == *(unsigned long long*)r)
-            unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;
+        if (r->textOwner == *(unsigned long long*)r)
+            unk20 = (char*)((Struct_14143f230_r_2*)r)->inlineText;
         bnet_Url_AppendParameter(urlOut, str_depth, unk20);
     }
     return urlOut;

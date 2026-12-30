@@ -34,10 +34,10 @@ namespace {
 // Struct_140acc340_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140acc340_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;                        // 58
-    long long unk60;                    // 60
+    char* node;                        // 58  src: GUESS (medium)
+    long long behavior;                    // 60  src: GUESS (medium)
     unsigned char _pad_68[0x20];
-    signed char unk88;  // 88
+    signed char isActivated;  // 88  src: GUESS (medium)
 };
 }
 
@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_140acc490_record) == 0xB, "Struct_140acc490_record l
 namespace {
 // Struct_140acc5e0_activeNodes_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140acc5e0_activeNodes_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char nodeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140acc5e0_activeNodes_el) == 0x10, "Struct_140acc5e0_activeNodes_el layout");
@@ -366,9 +366,9 @@ void hkbBehaviorGraph::Deactivate(hkbContext* evalContext /* src: FO4_PDB */) {
         s64 entryOffset = 0;  // src: GUESS (medium)
         do {
             Struct_140acbb50* nodeList = this->activeNodes;  // src: GUESS (medium)
-            hkbNode* entry = (hkbNode*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->unk58;  // src: GUESS (medium)
-            if (((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->unk88) {
-                Struct_140acc340_entryCtx* entryCtx = (Struct_140acc340_entryCtx*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->unk60;  // src: GUESS (low)
+            hkbNode* entry = (hkbNode*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->node;  // src: GUESS (medium)
+            if (((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->isActivated) {
+                Struct_140acc340_entryCtx* entryCtx = (Struct_140acc340_entryCtx*)((Struct_140acc340_unk00*)((char*)nodeList->unk00 + entryOffset))->behavior;  // src: GUESS (low)
                 *(long long*)&evalContext->behavior = (long long)entryCtx;
                 ctxData->unk18 = entryCtx->unkB8;
                 ctxData->unk20 = 1;
@@ -439,7 +439,7 @@ void hkbBehaviorGraph::calcContentStatistics(char* ar /* src: GUESS (high) */) {
             ((hkStatisticsCollector*)ar)->addChunk(3, (const char*)("activeNodes"), nodeArray->unk00, 0x90 * nodeArray->unk08, nodeArrayId);
         }
         for (int i = 0; i < this->activeNodes->unk08; ++i) {  // src: GUESS (high)
-            hkStatisticsCollector_addNormalChunk(ar, "activeNodes", ((Struct_140acc5e0_activeNodes_el*)this->activeNodes)[(long long)i].unk00, 0x90, 0);
+            hkStatisticsCollector_addNormalChunk(ar, "activeNodes", ((Struct_140acc5e0_activeNodes_el*)this->activeNodes)[(long long)i].nodeInfo, 0x90, 0);
         }
         Struct_140acbb50* templateMap = (Struct_140acbb50*)this->activeNodeTemplateToIndexMap.unk00;  // src: GUESS (medium)
         unsigned templateMapSize = sub_140aa68c0((char*)templateMap);  // src: GUESS (medium)

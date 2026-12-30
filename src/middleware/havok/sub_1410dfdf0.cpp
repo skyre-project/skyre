@@ -10,7 +10,7 @@ namespace {
 // Struct_1410dfdf0_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dfdf0_a3 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* bodyA;  // 18  src: GUESS (medium)
 };
 }
 
@@ -20,10 +20,10 @@ struct Struct_1410dfdf0_v5 {
     unsigned char _pad_0[0x20];
     char* bodyRec;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x148];
-    unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk180[0x10];         // 180  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x10];         // 190  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char axisX[0x10];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char axisY[0x10];         // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char axisZ[0x10];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char position[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dfdf0_v5) == 0x1A8, "Struct_1410dfdf0_v5 layout");
 }
@@ -32,12 +32,12 @@ namespace {
 // Struct_1410dfdf0_v11: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dfdf0_v11 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dfdf0_v11) == 0x48, "Struct_1410dfdf0_v11 layout");
 }
@@ -56,8 +56,8 @@ namespace {
 struct Struct_1410dfdf0_obj {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;                 // 0C
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    float unk1C;                        // 1C
+    unsigned char normal[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float distance;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dfdf0_obj) == 0x20, "Struct_1410dfdf0_obj layout");
 }
@@ -86,13 +86,13 @@ extern "C" void sub_1410dfdf0(void* a1, hkpCharacterRigidBody* charBody /* src: 
     Struct_1410dfdf0_v5* charRec = (Struct_1410dfdf0_v5*)*(char**)&charBody->character;
     float one = *(float*)kFloat_1_copy10;
     // [*entryRef + 0x18] == charRec + 0x20
-    float sgnOne = (((Struct_1410dfdf0_a3*)(*entryRef))->unk18 == (char*)&charRec->bodyRec) ? one : *(float*)kFloat_Neg1;
+    float sgnOne = (((Struct_1410dfdf0_a3*)(*entryRef))->bodyA == (char*)&charRec->bodyRec) ? one : *(float*)kFloat_Neg1;
     __m128 signFactor = _mm_set_ss(sgnOne);
     Struct_1410dfdf0_v11* bodyRec = (Struct_1410dfdf0_v11*)charRec->bodyRec;
-    if (bodyRec->unk18 != 5) return;
+    if (bodyRec->shapeType != 5) return;
 
-    __m128 A = *(__m128*)bodyRec->unk30;
-    __m128 B = *(__m128*)bodyRec->unk40;
+    __m128 A = *(__m128*)bodyRec->vertexA;
+    __m128 B = *(__m128*)bodyRec->vertexB;
     long long count = pointIds->count;
     __m128 midPoint = _mm_mul_ps(splat0(_mm_load_ps((float*)hkQuadRealHalf)), _mm_add_ps(A, B));
     __m128 d = _mm_sub_ps(midPoint, A);
@@ -103,7 +103,7 @@ extern "C" void sub_1410dfdf0(void* a1, hkpCharacterRigidBody* charBody /* src: 
     float len = sqrtf(s);
     float dot0 = hsum3(_mm_mul_ps(axisVec, *(__m128*)&charBody->up));
     float inv = one / len;
-    float heightLimit = fabsf(dot0) + charBody->unweldingHeightOffsetFactor * bodyRec->unk20;
+    float heightLimit = fabsf(dot0) + charBody->unweldingHeightOffsetFactor * bodyRec->radius;
     __m128 unitAxis = _mm_mul_ps(axisVec, splat0(_mm_set_ss(inv)));
     // note: retail multiplies A-midPoint (axisVec) by 1/len
     if (count <= 0) return;
@@ -113,14 +113,14 @@ extern "C" void sub_1410dfdf0(void* a1, hkpCharacterRigidBody* charBody /* src: 
         unsigned short idx = ((unsigned short*)*(char**)pointIds)[i];
         Struct_1410dfdf0_obj* obj = (Struct_1410dfdf0_obj*)(char*)contactMgr->getContactPoint(idx);
         if (!obj) continue;
-        float negr = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(bodyRec->unk20), _mm_set_ss(sign)));
-        if (!(negr < obj->unk1C)) continue;
+        float negr = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(bodyRec->radius), _mm_set_ss(sign)));
+        if (!(negr < obj->distance)) continue;
         if ((obj->unk0C & 0xc0ffffffu) == 0x8df4a7u) continue;
 
-        __m128 frameX = *(__m128*)charRec->unk190;
-        __m128 frameY = *(__m128*)charRec->unk170;
-        __m128 frameZ = *(__m128*)charRec->unk180;
-        __m128 frameOrigin = *(__m128*)charRec->unk1A0;
+        __m128 frameX = *(__m128*)charRec->axisZ;
+        __m128 frameY = *(__m128*)charRec->axisX;
+        __m128 frameZ = *(__m128*)charRec->axisY;
+        __m128 frameOrigin = *(__m128*)charRec->position;
         __m128 pos = *(__m128*)obj;
         __m128 frameYZ = _mm_unpacklo_ps(frameY, frameZ);
         __m128 localPos = _mm_sub_ps(pos, frameOrigin);
@@ -156,7 +156,7 @@ extern "C" void sub_1410dfdf0(void* a1, hkpCharacterRigidBody* charBody /* src: 
         __m128 invLen = _mm_mul_ps(_mm_sub_ps(_mm_load_ps((float*)kVec4_3), _mm_mul_ps(_mm_mul_ps(distSqVec, rsqGuess), rsqGuess)),
                                 _mm_mul_ps(rsqGuess, _mm_load_ps((float*)hkQuadRealHalf)));
         __m128 unweldDelta = _mm_mul_ps(_mm_mul_ps(pointDelta, splat0(invLen)), splat0(signFactor));
-        __m128 old = *(__m128*)&obj->unk10;
-        *(__m128*)&obj->unk10 = _mm_shuffle_ps(unweldDelta, _mm_unpackhi_ps(unweldDelta, old), 0xC4);
+        __m128 old = *(__m128*)&obj->normal;
+        *(__m128*)&obj->normal = _mm_shuffle_ps(unweldDelta, _mm_unpackhi_ps(unweldDelta, old), 0xC4);
     }
 }

@@ -21,10 +21,10 @@ namespace {
 // Struct_140f573e0_unk20: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140f573e0_unk20 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float weight;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float easeSpinner;                        // 14  src: GUESS (medium)
+    float updateTime;                        // 18  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140f573e0_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f573e0_cur {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float time;  // 14  src: GUESS (medium)
 };
 }
 
@@ -67,14 +67,14 @@ namespace {
 // Struct_140f573e0_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f573e0_blk {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char blendFlags;  // 18  src: GUESS (medium)
     unsigned char _pad_19[0x1];
-    char unk1A;                         // 1A
-    unsigned char unk1B;                // 1B
+    char interpCount;                         // 1A  src: GUESS (medium)
+    unsigned char singleIndex;                // 1B  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* items;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0xC];
-    float unk34;                        // 34
+    float singleTime;                        // 34  src: GUESS (medium)
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
     unsigned int unk40;                 // 40
@@ -470,14 +470,14 @@ afterSwitch:
             Struct_140f573e0_blk* blk = ent->blk;  // src: GUESS (medium) controlled block
             if (blk != 0) {
                 unsigned char idx = ent->index;  // src: GUESS (low) block index
-                if (blk->unk1A == 1 && idx == blk->unk1B) {
-                    blk->unk34 = u;
+                if (blk->interpCount == 1 && idx == blk->singleIndex) {
+                    blk->singleTime = u;
                 } else {
                     unsigned long long o = (unsigned long long)idx * 0x20;  // src: GUESS (low) entry offset
-                    ((Struct_140f573e0_unk20*)((char*)blk->unk20 + o))->unk18 = u;
-                    ((Struct_140f573e0_unk20*)((char*)blk->unk20 + o))->unk08 = ratioB;
-                    ((Struct_140f573e0_unk20*)((char*)blk->unk20 + o))->unk14 = ratioA;
-                    blk->unk18 = blk->unk18 | 4;
+                    ((Struct_140f573e0_unk20*)((char*)blk->items + o))->updateTime = u;
+                    ((Struct_140f573e0_unk20*)((char*)blk->items + o))->weight = ratioB;
+                    ((Struct_140f573e0_unk20*)((char*)blk->items + o))->easeSpinner = ratioA;
+                    blk->blendFlags = blk->blendFlags | 4;
                     blk->unk38 = kSentinelBits;
                     blk->unk3C = kSentinelBits;
                     blk->unk40 = kSentinelBits;
@@ -498,7 +498,7 @@ afterSwitch:
         if ((int)cur < (int)this->numNotes) {
             do {
                 char** list = (char**)this->animNotes.unk00;  // src: GUESS (medium) text-key list
-                if (!(tm > ((Struct_140f573e0_cur*)list[cur])->unk14)) return;
+                if (!(tm > ((Struct_140f573e0_cur*)list[cur])->time)) return;
                 this->curAnimNIdx = cur;
                 BSAnimNoteListener_Update((char*)this->owner->listener, list[cur]);
                 cur = cur + 1;

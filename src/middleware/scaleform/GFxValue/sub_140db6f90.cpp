@@ -9,7 +9,7 @@ namespace {
 // Struct_140db6f90_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140db6f90_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ struct Struct_140db6f90_self {
     unsigned char _pad_0[0x8];
     void* resultSlot;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x20];
-    void* unk30;  // 30
+    void* env;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db6f90_self) == 0x38, "Struct_140db6f90_self layout");
 }
@@ -60,7 +60,7 @@ namespace {
 struct Struct_140db6f90_v6 {
     unsigned char T;  // 00
     unsigned char _pad_1[0x7];
-    double unk08;  // 08
+    double number;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db6f90_v6) == 0x10, "Struct_140db6f90_v6 layout");
 }
@@ -82,7 +82,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium) */) {
     Struct_140db6f90_self* self = fnCall;
-    Struct_140db6f90_obj* obj = (Struct_140db6f90_obj*)((char* (*)(char*))(void*)&GASEnvironment_GetMovieRoot)((char*)self->unk30);
+    Struct_140db6f90_obj* obj = (Struct_140db6f90_obj*)((char* (*)(char*))(void*)&GASEnvironment_GetMovieRoot)((char*)self->env);
     Struct_140db6f90_v4* testStream = (Struct_140db6f90_v4*)(*(char* (**)(char*, int))(obj->unk10 + 0x18))((char*)&obj->unk10, 0x24);
     int randomText;
     unsigned long long stringBuffer[2];
@@ -93,7 +93,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
             GString_ctor_fc9d0(stringBuffer);
             (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk08)(testStream, str_random, stringBuffer);
             randomText = strtoul_a98f4((const char*)((stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), 0, 10);
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db6f90_xFFFFFFFFFFFFFFFCull*)(stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db6f90_xFFFFFFFFFFFFFFFCull*)(stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull));
         } else {
             randomText = RandomCMWCNext();
@@ -110,7 +110,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
     unsigned char result = randomText;
     if (resultSlot->T >= 5u)
         GASValue_DropRefs((unsigned char*)resultSlot);
-    resultSlot->unk08 = (double)(long long)(unsigned int)randomText / 4294967295.0;
+    resultSlot->number = (double)(long long)(unsigned int)randomText / 4294967295.0;
     resultSlot->T = 3;
     return (char)result;
 }

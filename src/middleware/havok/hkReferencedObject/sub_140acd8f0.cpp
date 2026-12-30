@@ -24,7 +24,7 @@ namespace {
 // Struct_140acd8f0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acd8f0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int nodeCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acd8f0_arr) == 0xC, "Struct_140acd8f0_arr layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140acd8f0_p40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acd8f0_p40 {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* nodeClones;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acd8f0_p40) == 0xA0, "Struct_140acd8f0_p40 layout");
 }
@@ -51,15 +51,15 @@ namespace {
 // Struct_140acd8f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acd8f0_a2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* nodeOutputs;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
     Struct_140acd8f0_a2_unk40* cloneState;   // 40  src: GUESS (low)
-    void* unk48;                        // 48
+    void* behaviorContext;                        // 48  src: GUESS (low)
     void* pOut;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
     void* buffer;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    float unk70;  // 70
+    float timestep;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140acd8f0_a2) == 0x78, "Struct_140acd8f0_a2 layout");
@@ -69,11 +69,11 @@ namespace {
 // Struct_140acd8f0_outObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acd8f0_outObj {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0xAC];
-    short unkB4;  // B4
+    short dataOffset;  // B4  src: GUESS (medium)
     unsigned char _pad_B6[0x2];
-    unsigned int unkB8;  // B8
+    unsigned int weight;  // B8  src: GUESS (low)
     unsigned char _pad_BC[0x4];
 };
 static_assert(sizeof(Struct_140acd8f0_outObj) == 0xC0, "Struct_140acd8f0_outObj layout");
@@ -135,10 +135,10 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
 
     if (atRoot) {
         TimerSplit("StCopyVariablesToMembers", hkMonitorStream_m_instance);
-        hkbBehaviorGraph_copyVariablesToMembersRoot(self, (char*)context->unk48, false);
+        hkbBehaviorGraph_copyVariablesToMembersRoot(self, (char*)context->behaviorContext, false);
 
         TimerSplit("StUpdateActiveNodes", hkMonitorStream_m_instance);
-        hkbBehaviorGraph_updateActiveNodes((Graph*)self, (Ctx*)context->unk48, nullptr);
+        hkbBehaviorGraph_updateActiveNodes((Graph*)self, (Ctx*)context->behaviorContext, nullptr);
     }
 
     TimerSplit("StInitializeAttributes", hkMonitorStream_m_instance);
@@ -149,12 +149,12 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
         if (count > 0) {
             char** pOut = (char**)context->pOut;
             Struct_140acd8f0_outObj* outObj = (Struct_140acd8f0_outObj*)*pOut;
-            if (outObj->unk04 > 10) {
+            if (outObj->trackCount > 10) {
                 hkString_memCpy(
-                    (char*)outObj + outObj->unkB4,
+                    (char*)outObj + outObj->dataOffset,
                     (char*)attrInfo->attributeDefaults.data,
                     (char*)(uintptr_t)(unsigned int)(count * 4));
-                outObj->unkB8 = 0x3F800000;
+                outObj->weight = 0x3F800000;
             }
         }
     }
@@ -163,8 +163,8 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
 
     if (flag) {
         Struct_140acd8f0_p40* cloneState = (Struct_140acd8f0_p40*)context->cloneState;
-        Struct_140acd8f0_arr* arr = (Struct_140acd8f0_arr*)cloneState->unk98;
-        int64_t idx = arr->unk08 - 1;
+        Struct_140acd8f0_arr* arr = (Struct_140acd8f0_arr*)cloneState->nodeClones;
+        int64_t idx = arr->nodeCount - 1;
         if (idx >= 0) {
             for (; idx >= 0; --idx) {
                 TimerBeginList("Ltfor each node", "Stcompute isGen", hkMonitorStream_m_instance);
@@ -178,7 +178,7 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
 
                     TimerSplit("Stinsert into map", hkMonitorStream_m_instance);
 
-                    ((void**)context->unk20)[idx] = context->pOut;
+                    ((void**)context->nodeOutputs)[idx] = context->pOut;
 
                     TimerSplit("StcanRecycleOutput", hkMonitorStream_m_instance);
 
@@ -194,7 +194,7 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
         }
     }
 
-    if (context->unk70 > 0.0f) {
+    if (context->timestep > 0.0f) {
         TimerSplit("StcomputeTimestepForActiveNodes", hkMonitorStream_m_instance);
 
         Struct_140acbb50* nodeSet = self->activeNodes;
@@ -202,7 +202,7 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
         hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* buf = hkMemoryRouter_easyAlloc((void**)tlsMem->heap, count * 4);
         context->buffer = buf;
-        hkbBehaviorGraph_computeTimestepForActiveNodes(self, context->unk70, buf);
+        hkbBehaviorGraph_computeTimestepForActiveNodes(self, context->timestep, buf);
     }
 
     TimerSplit("lt", hkMonitorStream_m_instance);

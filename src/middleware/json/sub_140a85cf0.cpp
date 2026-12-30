@@ -10,7 +10,7 @@ namespace {
 // Struct_140a85cf0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a85cf0_node {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int policyAndLength;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a85cf0_node) == 0x2C, "Struct_140a85cf0_node layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140a85cf0_node) == 0x2C, "Struct_140a85cf0_node layo
 namespace {
 // Struct_140a85cf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85cf0_a1 {
-    void* unk00;                        // 00
+    void* members;                        // 00  src: GUESS (medium)
     char type;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140a85cf0_a1) == 0x10, "Struct_140a85cf0_a1 layout")
 namespace {
 // Struct_140a85cf0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85cf0_a2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long begin;           // 00  src: GUESS (medium)
+    unsigned long long end;           // 08  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a85cf0_a2) == 0x18, "Struct_140a85cf0_a2 layout");
 }
@@ -40,9 +40,9 @@ namespace {
 struct Struct_140a85cf0_i {
     unsigned char _pad_0[0x8];
     void* next;                        // 08  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* right;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    unsigned char unk19;  // 19
+    unsigned char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140a85cf0_i) == 0x20, "Struct_140a85cf0_i layout");
@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_140a85cf0_i) == 0x20, "Struct_140a85cf0_i layout");
 namespace {
 // Struct_140a85cf0_j: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85cf0_j {
-    void* unk00;  // 00
+    void* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
-    unsigned char unk19;  // 19
+    unsigned char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140a85cf0_j) == 0x20, "Struct_140a85cf0_j layout");
@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_140a85cf0_j) == 0x20, "Struct_140a85cf0_j layout");
 namespace {
 // Struct_140a85cf0_right: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85cf0_right {
-    void* unk00;  // 00
+    void* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
-    unsigned char unk19;  // 19
+    unsigned char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140a85cf0_right) == 0x20, "Struct_140a85cf0_right layout");
@@ -110,20 +110,20 @@ extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* self /* src: G
             abort();
         }
         unsigned long long vec[3] = {0, 0, 0};
-        unsigned long long n = ((unsigned long long*)self->unk00)[1];
+        unsigned long long n = ((unsigned long long*)self->members)[1];
         if (n) {
             if (n > 0x7FFFFFFFFFFFFFFULL)
                 std_vector_Xlength_0ef10();
             std_vector_std_string_Reallocate(vec, n);
         }
-        char** head = *(char***)self->unk00;
+        char** head = *(char***)self->members;
         Struct_140a85cf0_node* node = (Struct_140a85cf0_node*)head[0];
         while ((char**)node != head) {
             Str tmp;
             tmp.size = 0;
             tmp.cap = 0xF;
             *(char*)&tmp = 0;
-            std_string_assign_0d1b0(&tmp, ((char**)node)[4], node->unk28 >> 2);
+            std_string_assign_0d1b0(&tmp, ((char**)node)[4], node->policyAndLength >> 2);
             if (vec[2] == vec[1]) {
                 std_vector_std_string_Emplace_reallocate_0e5e0(vec, (void*)vec[1], &tmp);
             } else {
@@ -137,10 +137,10 @@ extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* self /* src: G
                 vec[1] += 0x20;
             }
             Struct_140a85cf0_right* right = (Struct_140a85cf0_right*)((char**)node)[2];
-            if (right->unk19) {
+            if (right->isNil) {
                 Struct_140a85cf0_i* i = (Struct_140a85cf0_i*)((char**)node)[1];
-                while (!i->unk19) {
-                    if ((char**)node != (char**)i->unk10)
+                while (!i->isNil) {
+                    if ((char**)node != (char**)i->right)
                         break;
                     node = (Struct_140a85cf0_node*)i;
                     i = (Struct_140a85cf0_i*)i->next;
@@ -148,17 +148,17 @@ extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* self /* src: G
                 node = (Struct_140a85cf0_node*)i;
             } else {
                 node = (Struct_140a85cf0_node*)right;
-                for (Struct_140a85cf0_j* j = (Struct_140a85cf0_j*)right->unk00; !j->unk19; j = (Struct_140a85cf0_j*)j->unk00)
+                for (Struct_140a85cf0_j* j = (Struct_140a85cf0_j*)right->left; !j->isNil; j = (Struct_140a85cf0_j*)j->left)
                     node = (Struct_140a85cf0_node*)j;
             }
         }
-        a2->unk00 = vec[0];
-        a2->unk08 = vec[1];
-        a2->unk10 = vec[2];
+        a2->begin = vec[0];
+        a2->end = vec[1];
+        a2->capacityEnd = vec[2];
     } else {
-        a2->unk00 = 0;
-        a2->unk08 = 0;
-        a2->unk10 = 0;
+        a2->begin = 0;
+        a2->end = 0;
+        a2->capacityEnd = 0;
     }
     return (unsigned long long*)a2;
 }

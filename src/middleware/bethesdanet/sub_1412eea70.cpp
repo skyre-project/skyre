@@ -9,8 +9,8 @@ namespace {
 // Struct_1412eea70_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412eea70_d {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (low)
+    unsigned char chars;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1412eea70_d) == 0x18, "Struct_1412eea70_d layout");
@@ -48,14 +48,14 @@ extern "C" void* sub_1412eea70(Struct_1412eea70_self* self, Struct_1412eea70_src
     self->unk00 = src->unk00;
     self->unk04 = src->unk04;
     Struct_1412eea70_d* d = (Struct_1412eea70_d*)&self->unk08;
-    d->unk08 = 0;
-    d->unk10 = 0;
+    d->length = 0;
+    d->chars = 0;
     FixedString_Append_8baf0(d, &src->unk18, src->unk10);
     src->unk10 = 0;
     src->unk18 = 0;
     d = (Struct_1412eea70_d*)&self->unk218;
-    d->unk08 = 0;
-    d->unk10 = 0;
+    d->length = 0;
+    d->chars = 0;
     FixedString_Append_8baf0(d, &src->unk228, src->unk220);
     src->unk220 = 0;
     src->unk228 = 0;

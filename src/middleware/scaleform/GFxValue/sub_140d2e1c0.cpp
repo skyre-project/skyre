@@ -24,7 +24,7 @@ namespace {
 // Struct_140d2e1c0_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e1c0_v27 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2e1c0_v27) == 0x14, "Struct_140d2e1c0_v27 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d2e1c0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e1c0_v28 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2e1c0_v28) == 0x14, "Struct_140d2e1c0_v28 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d2e1c0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e1c0_v13 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2e1c0_v13) == 0x14, "Struct_140d2e1c0_v13 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140d2e1c0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e1c0_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2e1c0_v14) == 0x14, "Struct_140d2e1c0_v14 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140d2e1c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e1c0_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2e1c0_v16) == 0x14, "Struct_140d2e1c0_v16 layout");
 }
@@ -78,9 +78,9 @@ namespace {
 // Struct_140d2e1c0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2e1c0_v11 {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x58];
-    char unk558;  // 558
+    char extensionsState;  // 558  src: GUESS (medium)
     unsigned char _pad_559[0x7];
 };
 static_assert(sizeof(Struct_140d2e1c0_v11) == 0x560, "Struct_140d2e1c0_v11 layout");
@@ -113,32 +113,32 @@ extern "C" char sub_140d2e1c0(GASGlobalObject* self, GASEnvironment* environment
     if (node == (long long)globalContext->unk248) {
         *(char*)&((Struct_GASGlobalObject_unk48*)self->unk48)->unk558 = (GASValue_ToBool((char*)value, (char*)environment) == 0) + 1;
         Struct_140d2e1c0_v11* unk48 = (Struct_140d2e1c0_v11*)self->unk48;
-        long long* unk4F8 = (long long*)unk48->unk4F8;
+        long long* unk4F8 = (long long*)unk48->stringManager;
         Struct_140d2e1c0_v27* constStringNode;
         Struct_140d2e1c0_v28* versionNameNode;
         Value propertyValue;
-        if (unk48->unk558 == 1) {
+        if (unk48->extensionsState == 1) {
             Struct_140d2e1c0_v13* ptr = (Struct_140d2e1c0_v13*)GASStringManager_CreateConstStringNode(unk4F8, "3.3.92", 6u, 0);
             *(char*)&constStringNode = 0;
-            ++ptr->unk10;
+            ++ptr->refCount;
             propertyValue.ptr = (long long)ptr;
             propertyValue.type = 5;
-            ++ptr->unk10;
+            ++ptr->refCount;
             versionNameNode = (Struct_140d2e1c0_v28*)GASStringManager_CreateConstStringNode(*(long long**)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager, "gfxVersion", 0xAu, 0);
-            ++versionNameNode->unk10;
+            ++versionNameNode->refCount;
             (*(VSet5*)(*(long long*)self + 0x50))((long long*)self, (char*)&environment->StringContext_pContext, (long long*)&versionNameNode, &propertyValue, (long long*)&constStringNode);
             Struct_140d2e1c0_v14* releasedVersion = (Struct_140d2e1c0_v14*)versionNameNode;
-            if (--releasedVersion->unk10 == 0)
+            if (--releasedVersion->refCount == 0)
                 GASStringNode_ReleaseNode((long long)releasedVersion);
             GASValue_dtor(&propertyValue);
-            if (--ptr->unk10 == 0)
+            if (--ptr->refCount == 0)
                 GASStringNode_ReleaseNode((long long)ptr);
         } else {
             constStringNode = (Struct_140d2e1c0_v27*)GASStringManager_CreateConstStringNode(unk4F8, "gfxVersion", 0xAu, 0);
-            ++constStringNode->unk10;
+            ++constStringNode->refCount;
             (*(VSet3*)(*(long long*)self + 0x30))((long long*)self, (char*)&environment->StringContext_pContext, (long long*)&constStringNode);
             Struct_140d2e1c0_v16* releasedConstant = (Struct_140d2e1c0_v16*)constStringNode;
-            if (--releasedConstant->unk10 == 0)
+            if (--releasedConstant->refCount == 0)
                 GASStringNode_ReleaseNode((long long)releasedConstant);
         }
         propertyValue.type = 0xA;

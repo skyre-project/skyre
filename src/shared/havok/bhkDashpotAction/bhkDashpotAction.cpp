@@ -111,12 +111,12 @@ namespace {
 // Struct_1410bd5b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bd5b0_obj {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float pivotA;  // 40  src: GUESS (low)
     unsigned char _pad_44[0xC];
-    float unk50;  // 50
+    float pivotB;  // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float strength;                        // 60  src: GUESS (low)
+    float damping;                        // 64  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bd5b0_obj) == 0x68, "Struct_1410bd5b0_obj layout");
 }
@@ -124,19 +124,19 @@ namespace {
 // Struct_1410bd5b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bd5b0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entityA;                        // 08  src: GUESS (medium)
+    void* entityB;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float pivotAx;                        // 20  src: GUESS (low)
+    float pivotAy;                        // 24  src: GUESS (low)
+    float pivotAz;                        // 28  src: GUESS (low)
+    float pivotAw;                        // 2C  src: GUESS (low)
+    float pivotBx;                        // 30  src: GUESS (low)
+    float pivotBy;                        // 34  src: GUESS (low)
+    float pivotBz;                        // 38  src: GUESS (low)
+    float pivotBw;                        // 3C  src: GUESS (low)
+    float strength;                        // 40  src: GUESS (low)
+    float damping;                        // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bd5b0_a2) == 0x48, "Struct_1410bd5b0_a2 layout");
 }
@@ -389,23 +389,23 @@ void bhkDashpotAction::Init_1410bd5b0(void* a2__p) {
     Struct_1410bd5b0_a2* info = (Struct_1410bd5b0_a2*)a2__p;
     TagScope_1410bd5b0 scope(0x31);
 
-    HkObj* obj = new HkObj(info->unk08, info->unk10, nullptr);
+    HkObj* obj = new HkObj(info->entityA, info->entityB, nullptr);
 
     __m128 vHigh = _mm_set_ps(
-        info->unk3C,
-        info->unk38,
-        info->unk34,
-        info->unk30);
+        info->pivotBw,
+        info->pivotBz,
+        info->pivotBy,
+        info->pivotBx);
     __m128 vLow = _mm_set_ps(
-        info->unk2C,
-        info->unk28,
-        info->unk24,
-        info->unk20);
+        info->pivotAw,
+        info->pivotAz,
+        info->pivotAy,
+        info->pivotAx);
 
-    _mm_storeu_ps(&((Struct_1410bd5b0_obj*)obj)->unk40, vLow);
-    _mm_storeu_ps(&((Struct_1410bd5b0_obj*)obj)->unk50, vHigh);
-    ((Struct_1410bd5b0_obj*)obj)->unk60 = info->unk40;
-    ((Struct_1410bd5b0_obj*)obj)->unk64 = info->unk44;
+    _mm_storeu_ps(&((Struct_1410bd5b0_obj*)obj)->pivotA, vLow);
+    _mm_storeu_ps(&((Struct_1410bd5b0_obj*)obj)->pivotB, vHigh);
+    ((Struct_1410bd5b0_obj*)obj)->strength = info->strength;
+    ((Struct_1410bd5b0_obj*)obj)->damping = info->damping;
 
     this->SetReferencedObject((hkReferencedObject*)obj);
     hkReferencedObject_RemoveReference((hkReferencedObject*)obj);

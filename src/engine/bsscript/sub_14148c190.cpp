@@ -15,9 +15,9 @@ namespace {
 // Struct_14148c190_cursor_end: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148c190_cursor_end {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* scriptPair;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c190_cursor_end) == 0x20, "Struct_14148c190_cursor_end layout");
 }
@@ -32,10 +32,10 @@ namespace {
 // Struct_14148c190_array_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c190_array_holder {
     unsigned char _pad_0[0x8];
-    Struct_14148c190_dst_record* unk08;  // 08
-    unsigned int unk10;                  // 10
+    Struct_14148c190_dst_record* entries;  // 08  src: GUESS (medium)
+    unsigned int capacity;                  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c190_array_holder) == 0x20, "Struct_14148c190_array_holder layout");
 }
@@ -52,8 +52,8 @@ static_assert(sizeof(Struct_14148c190_dst_record) == 0x10, "Struct_14148c190_dst
 namespace {
 // Struct_14148c190_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148c190_out {
-    Struct_14148c190_array_holder* unk00;  // 00
-    char unk08;                            // 08
+    Struct_14148c190_array_holder* outputArray;  // 00  src: GUESS (medium)
+    char includeAll;                            // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14148c190_out) == 0x10, "Struct_14148c190_out layout");
@@ -63,9 +63,9 @@ namespace {
 // Struct_14148c190_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14148c190_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c190_table) == 0x28, "Struct_14148c190_table layout");
 }
@@ -96,20 +96,20 @@ extern "C" long long sub_14148c190(Struct_14148c190_table* table /* src: GUESS (
     table_end_copy = nullptr;
     cursor_end = nullptr;
     entries_end = nullptr;
-    first_entry = (char*)table->unk20;
+    first_entry = (char*)table->entries;
     if (first_entry) {
-        entries_end = (char*)&((Struct_14148c190_first_entry_el*)first_entry)[table->unk04];
+        entries_end = (char*)&((Struct_14148c190_first_entry_el*)first_entry)[table->capacity];
         found = 0;
         cursor_end = (Struct_14148c190_cursor_end*)first_entry;
         do {
             if ((char*)cursor_end >= entries_end)
                 break;
-            if (cursor_end->unk18)
+            if (cursor_end->next)
                 found = 1;
             else
                 ++cursor_end;
         } while (!found);
-        table_end_copy = (char*)&((Struct_14148c190_first_entry_el*)first_entry)[table->unk04];
+        table_end_copy = (char*)&((Struct_14148c190_first_entry_el*)first_entry)[table->capacity];
     }
     if ((char*)cursor_end == table_end_copy)
         return 1;
@@ -118,16 +118,16 @@ extern "C" long long sub_14148c190(Struct_14148c190_table* table /* src: GUESS (
     do {
         saved_tls_value = *tls_slot;
         *tls_slot = 0x18;
-        if ((unsigned)BSScript_MergedBoundScript_GetDiffType(&cursor_end->unk08) != 3 || out->unk08) {
-            array_holder = out->unk00;
+        if ((unsigned)BSScript_MergedBoundScript_GetDiffType(&cursor_end->scriptPair) != 3 || out->includeAll) {
+            array_holder = out->outputArray;
             functor[0] = (long long)vtbl_1417efb40;
             functor[1] = (long long)array_holder;
-            slot_index = BSTArrayBase_AddUninitialized(&array_holder->unk18, functor, array_holder->unk10, 0x10);
+            slot_index = BSTArrayBase_AddUninitialized(&array_holder->count, functor, array_holder->capacity, 0x10);
             functor[0] = (long long)vtbl_1417e1408;
             if (slot_index != 0xFFFFFFFFu) {
-                dst_record = &array_holder->unk08[slot_index];
-                dst_record->unk00 = cursor_end->unk08;
-                ref_first = (volatile long*)cursor_end->unk08;
+                dst_record = &array_holder->entries[slot_index];
+                dst_record->unk00 = cursor_end->scriptPair;
+                ref_first = (volatile long*)cursor_end->scriptPair;
                 if (ref_first)
                     _InterlockedIncrement(ref_first);
                 dst_record->unk08 = cursor_end->unk10;
@@ -139,7 +139,7 @@ extern "C" long long sub_14148c190(Struct_14148c190_table* table /* src: GUESS (
         *tls_slot = saved_tls_value;
         do {
             ++cursor_end;
-        } while ((char*)cursor_end < entries_end && !cursor_end->unk18);
+        } while ((char*)cursor_end < entries_end && !cursor_end->next);
     } while ((char*)cursor_end != table_end_copy);
     return 1;
 }

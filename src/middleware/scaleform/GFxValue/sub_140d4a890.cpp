@@ -8,7 +8,7 @@ namespace {
 // Struct_140d4a890_q_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4a890_q_2 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char screenToWorld[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4a890_q_2) == 0x118, "Struct_140d4a890_q_2 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_140d4a890_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4a890_q {
     unsigned char _pad_0[0x120];
-    void* unk120;                       // 120
-    void* unk128;                       // 128
+    void* perspectiveMatrix;                       // 120  src: GUESS (medium)
+    void* viewMatrix;                       // 128  src: GUESS (medium)
     void* viewBuffer;                       // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4a890_q) == 0x138, "Struct_140d4a890_q layout");
@@ -41,9 +41,9 @@ struct Struct_140d4a890_obj {
     unsigned char _pad_8[0x28];
     void* pParent;  // 30
     unsigned char _pad_38[0x28];
-    float unk60;  // 60
+    float translateX;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x8];
-    float unk6C;  // 6C
+    float translateY;  // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4a890_obj) == 0x70, "Struct_140d4a890_obj layout");
 }
@@ -52,8 +52,8 @@ namespace {
 // Struct_140d4a890_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4a890_p {
     unsigned char _pad_0[0x9C8];
-    float unk9C8;                       // 9C8
-    float unk9CC;                       // 9CC
+    float mouseX;                       // 9C8  src: GUESS (medium)
+    float mouseY;                       // 9CC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4a890_p) == 0x9D0, "Struct_140d4a890_p layout");
 }
@@ -65,8 +65,8 @@ struct Struct_140d4a890_self {
     void* pCharacter;                        // 00
     bool LockCenter;                         // 08
     unsigned char _pad_9[0x13];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float offsetX;                        // 1C  src: GUESS (medium)
+    float offsetY;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140d4a890_self) == 0x28, "Struct_140d4a890_self layout");
@@ -107,8 +107,8 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
             matrix[5] = b;
         }
         Struct_140d4a890_p* p = (Struct_140d4a890_p*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
-        float y = p->unk9CC;
-        float x = p->unk9C8;
+        float y = p->mouseY;
+        float x = p->mouseX;
         point[0] = x;
         point[1] = y;
         GMatrix2D_TransformByInverse(matrix, ptOut, point);
@@ -117,11 +117,11 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
             GMatrix3D* rbx = GFxCharacter_GetView3D(obj, true);
             if (r14) {
                 Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
-                q->unk120 = r14;
+                q->perspectiveMatrix = r14;
             }
             if (rbx) {
                 Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
-                q->unk128 = rbx;
+                q->viewMatrix = rbx;
             }
             void* in2 = obj->pParent;
             NiMatrix4_SetIdentity(viewBuf);
@@ -129,11 +129,11 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
             Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
             q->viewBuffer = viewBuf;
             q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
-            GScreenToWorld_GetWorldPoint(((Struct_140d4a890_q_2*)q)->unk110, ptOut);
+            GScreenToWorld_GetWorldPoint(((Struct_140d4a890_q_2*)q)->screenToWorld, ptOut);
         }
-        float ry = obj->unk6C;
-        float rx = obj->unk60;
-        self->unk1C = rx - ptOut[0];
-        self->unk20 = ry - ptOut[1];
+        float ry = obj->translateY;
+        float rx = obj->translateX;
+        self->offsetX = rx - ptOut[0];
+        self->offsetY = ry - ptOut[1];
     }
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1408bad30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bad30_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bad30_unk158) == 0x28, "Struct_1408bad30_unk158 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408bad30_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bad30_ptr {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bad30_ptr) == 0xCC, "Struct_1408bad30_ptr layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1408bad30_ptr) == 0xCC, "Struct_1408bad30_ptr layout
 namespace {
 // Struct_1408bad30_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bad30_rsi {
-    Struct_1408bad30_unk00* unk00;  // 00
+    Struct_1408bad30_unk00* thread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bad30_rsi) == 0x8, "Struct_1408bad30_rsi layout");
 }
@@ -44,11 +44,11 @@ namespace {
 // Struct_1408bad30_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bad30_v1 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int selfHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int hasDirectSelf;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
-    Struct_1408bad30_ptr* unkD0;  // D0
+    Struct_1408bad30_ptr* directSelf;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bad30_v1) == 0xD8, "Struct_1408bad30_v1 layout");
 }
@@ -90,15 +90,15 @@ struct Data128 {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bad30() {
     Struct_1408bad30_rsi* rsi = (Struct_1408bad30_rsi*)&tls_slot_tls6a0;
-    Struct_1408bad30_v1* state = (Struct_1408bad30_v1*)((Struct_1408bad30_unk158*)rsi->unk00->unk158)->unk20;
+    Struct_1408bad30_v1* state = (Struct_1408bad30_v1*)((Struct_1408bad30_unk158*)rsi->thread->unk158)->context;
 
     Struct_1408bad30_ptr* ptr = nullptr;
     unsigned handle;
-    if (state->unkC8 != 0) {
-        ptr = state->unkD0;
+    if (state->hasDirectSelf != 0) {
+        ptr = state->directSelf;
         handle = 0;
     } else {
-        handle = state->unk28;
+        handle = state->selfHandle;
     }
 
     HandlePair hp;
@@ -115,13 +115,13 @@ extern "C" void sub_1408bad30() {
     }
     hp.ptr = (char*)ptr;
 
-    if ((ptr->unkC8 & 0xB0000000u) == 0) {
-        Data128 d = *(Data128*)(rsi->unk00)->unk128;
+    if ((ptr->stateFlags & 0xB0000000u) == 0) {
+        Data128 d = *(Data128*)(rsi->thread)->unk128;
         char* arg = nullptr;
         if (d.base != nullptr) {
             arg = *d.base + d.offset;
         }
         CombatBehaviorContextMelee_FinishedAttack(arg);
-        CombatBehaviorThread_Ascend(rsi->unk00);
+        CombatBehaviorThread_Ascend(rsi->thread);
     }
 }

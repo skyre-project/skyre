@@ -7,7 +7,7 @@ namespace {
 // Struct_140dc3d50_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc3d50_o {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc3d50_o) == 0x18, "Struct_140dc3d50_o layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_140dc3d50_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc3d50_a3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc3d50_a3) == 0x18, "Struct_140dc3d50_a3 layout");
@@ -78,13 +78,13 @@ extern "C" char* sub_140dc3d50(Struct_140dc3d50_a1* self, long long* stringConte
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)
-        pprototype->unk10 = (pprototype->unk10 + 1) & 0x8FFFFFFF;
+        pprototype->refCount = (pprototype->refCount + 1) & 0x8FFFFFFF;
     {
         Struct_140dc3d50_o* o = (Struct_140dc3d50_o*)self->pProto;
         if (o) {
-            unsigned int c = o->unk10;
+            unsigned int c = o->refCount;
             if (c & 0x3FFFFFF) {
-                o->unk10 = c - 1;
+                o->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)o);
             }
         }

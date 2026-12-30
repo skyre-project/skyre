@@ -460,7 +460,7 @@ namespace {
 // Struct_1407f9e80_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f9e80_v11 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407f9e80_v11) == 0x10, "Struct_1407f9e80_v11 layout");
@@ -469,7 +469,7 @@ namespace {
 // Struct_1407f9e80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f9e80_a1 {
     unsigned char _pad_0[0x1D0];
-    float unk1D0;  // 1D0
+    float scale;  // 1D0  src: GUESS (low) (field of Projectile)
 };
 static_assert(sizeof(Struct_1407f9e80_a1) == 0x1D4, "Struct_1407f9e80_a1 layout");
 }
@@ -486,9 +486,9 @@ namespace {
 struct Struct_1407f9e80_v3 {
     Struct_1407f9e80_unk00* unk00;  // 00
     unsigned char _pad_8[0x70];
-    float unk78;  // 78
+    float scale;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x78];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1407f9e80_v3) == 0xF8, "Struct_1407f9e80_v3 layout");
 }
@@ -1398,9 +1398,9 @@ long long Projectile::Init3D() {
     if (!root)
         return 0;
     {
-        __m128 m = _mm_load_ss(&((Struct_1407f9e80_a1*)self)->unk1D0);
+        __m128 m = _mm_load_ss(&((Struct_1407f9e80_a1*)self)->scale);
         __m128 r = _mm_and_ps(m, _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)));
-        root->unk78 = _mm_cvtss_f32(r);
+        root->scale = _mm_cvtss_f32(r);
     }
     modelObject = self->Get3D2();
     if (modelObject) {
@@ -1412,7 +1412,7 @@ long long Projectile::Init3D() {
         (*(__m128i*)&(*(unsigned char(*)[16])(&modelObject->local.rotate.entry[1][1]))) = *(__m128i*)((char*)&out + 0x10);
         *(int*)&modelObject->local.rotate.entry[2][2] = *(int*)((char*)&out + 0x20);
     }
-    root->unkF4 &= ~2u;
+    root->flags &= ~2u;
     if ((*(long long (**)(char*))(root->unk00)->unk18)((char*)root)) {
         fadeHost = (BSFadeNode*)(*(long long (**)(char*))(root->unk00)->unk18)((char*)root);
         if (TESObjectREFR_HasAddonFlags(fadeHost)) {
@@ -1425,7 +1425,7 @@ long long Projectile::Init3D() {
     if (!(unsigned char)result)
         NiTimeController_StartAnimations((char*)root);
     if (graphManager) {
-        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&graphManager->unk08, -1);
+        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&graphManager->refCount, -1);
         if ((int)result == 1)
             return (long long)((PolymorphicObject*)graphManager)->DeletingDtor(1);
     }

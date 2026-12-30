@@ -13,7 +13,7 @@ namespace {
 // Struct_141210960_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210960_ownedRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141210960_ownedRef) == 0x10, "Struct_141210960_ownedRef layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_141210960_slotArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210960_slotArray {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141210960_slotArray) == 0x10, "Struct_141210960_slotArray layout");
 }
@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_141210960_slotArray) == 0x10, "Struct_141210960_slot
 namespace {
 // Struct_141210960_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210960_recursiveLock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141210960_recursiveLock) == 0x8, "Struct_141210960_recursiveLock layout");
 }
@@ -42,8 +42,8 @@ namespace {
 struct Struct_141210960_slot {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* refObject;                        // 08  src: GUESS (medium)
+    int spinLock;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141210960_slot) == 0x18, "Struct_141210960_slot layout");
@@ -63,21 +63,21 @@ extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium)
     for (; slotIndex < self->unk20; ++slotIndex) {
         // Each slot is 0x50 bytes; its spin lock is at +0x10 of the slot's record.
         Struct_141210960_slot* slot = (Struct_141210960_slot*)((Struct_141210960_unk10_el*)self->unk10)[(unsigned long long)slotIndex].unk48;  // src: GUESS (medium)
-        while (_InterlockedCompareExchange((volatile long*)&slot->unk10, -1, 0));
+        while (_InterlockedCompareExchange((volatile long*)&slot->spinLock, -1, 0));
         slot->unk00 = 0;
-        Struct_141210960_ownedRef* ownedRef = (Struct_141210960_ownedRef*)slot->unk08;  // src: GUESS (medium)
+        Struct_141210960_ownedRef* ownedRef = (Struct_141210960_ownedRef*)slot->refObject;  // src: GUESS (medium)
         if (ownedRef) {
-            slot->unk08 = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&ownedRef->unk08, -1) == 1)
+            slot->refObject = 0;
+            if (_InterlockedExchangeAdd((volatile long*)&ownedRef->refCount, -1) == 1)
                 ((PolymorphicObject*)ownedRef)->DeletingDtor(1);
         }
-        _InterlockedExchange((volatile long*)&slot->unk10, 1);
+        _InterlockedExchange((volatile long*)&slot->spinLock, 1);
     }
     Struct_141210960_slotArray* slotArray = (Struct_141210960_slotArray*)*(char**)&self->unk10;  // src: GUESS (medium)
     if (slotArray) {
         unsigned int slotCount = self->unk20;  // src: GUESS (medium)
         if (slotCount) {
-            char* slotEntry = (char*)&slotArray->unk08;  // src: GUESS (medium)
+            char* slotEntry = (char*)&slotArray->location;  // src: GUESS (medium)
             u64 remaining = slotCount;  // src: GUESS (medium)
             do {
                 BSPathingLocation_dtor_b6ab0(slotEntry);
@@ -91,13 +91,13 @@ extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium)
     if (recursiveLock) {
         _mm_lfence();
         // Release the recursive lock only when the caller's thread owns it.
-        if ((unsigned long)recursiveLock->unk00 == GetCurrentThreadId()) {
-            if ((long)recursiveLock->unk04 == 1) {
-                recursiveLock->unk00 = 0;
+        if ((unsigned long)recursiveLock->owningThread == GetCurrentThreadId()) {
+            if ((long)recursiveLock->lockCount == 1) {
+                recursiveLock->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&recursiveLock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&recursiveLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&recursiveLock->unk04);
+                _InterlockedDecrement((volatile long*)&recursiveLock->lockCount);
             }
         }
     }

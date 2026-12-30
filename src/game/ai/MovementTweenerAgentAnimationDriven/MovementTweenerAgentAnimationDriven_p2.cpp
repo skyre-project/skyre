@@ -15,11 +15,11 @@ namespace {
 // Struct_1407aae50_Identity_outDelta: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1407aae50_Identity_outDelta {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char rotation[0x8];           // 0C  src: GUESS (medium)
     unsigned char unk14[0x8];           // 14
     unsigned char unk1C[0x8];           // 1C
     unsigned char unk24[0x8];           // 24
-    unsigned int unk2C;                 // 2C
+    unsigned int rotationZZ;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407aae50_Identity_outDelta) == 0x30, "Struct_1407aae50_Identity_outDelta layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1407aae50_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407aae50_state_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int actorHandle;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407aae50_state_2) == 0x1C, "Struct_1407aae50_state_2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1407aae50_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407aae50_ctx {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float deltaScale;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407aae50_ctx) == 0x20, "Struct_1407aae50_ctx layout");
 }
@@ -68,11 +68,11 @@ inline void ReleaseObj(char* obj /* src: GUESS (medium) */) {
 }
 // Writes the identity rotation at outDelta+0xC (the 3x3 part of the delta).
 inline void Identity(Struct_1407aae50_Identity_outDelta* outDelta /* src: GUESS (medium) */) {
-    *(unsigned long long*)&outDelta->unk0C[0] = 0x3F800000ull;
+    *(unsigned long long*)&outDelta->rotation[0] = 0x3F800000ull;
     *(unsigned long long*)&outDelta->unk14[0] = 0;
     *(unsigned long long*)&outDelta->unk1C[0] = 0x3F800000ull;
     *(unsigned long long*)&outDelta->unk24[0] = 0;
-    outDelta->unk2C = 0x3F800000u;
+    outDelta->rotationZZ = 0x3F800000u;
 }
 }
 
@@ -93,7 +93,7 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
     outDelta->unk08 = NiPoint3_ZERO[2];
     Identity((Struct_1407aae50_Identity_outDelta*)outDelta);
     char* actor = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->unk18, &actor);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->actorHandle, &actor);
     if (actor) {
         float vec[3];  // src: GUESS (medium)
         vec[0] = NiPoint3_ZERO[0];
@@ -101,7 +101,7 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
         vec[2] = NiPoint3_ZERO[2];
         bool hasDelta = false;  // src: GUESS (medium)
         if ((((Character*)actor)->boolFlags >> 8 & 1) &&
-            AnimationSystemUtils_GetDeltaTransform(actor, ((Struct_1407aae50_ctx*)ctx)->unk1C, (float*)outDelta, vec, &hasDelta)) {  // src: GUESS (confidence: medium) (read off the code: member Character)
+            AnimationSystemUtils_GetDeltaTransform(actor, ((Struct_1407aae50_ctx*)ctx)->deltaScale, (float*)outDelta, vec, &hasDelta)) {  // src: GUESS (confidence: medium) (read off the code: member Character)
             if (bApplyPitchToExtractedMotion_Animation) {
                 bhkCharacterController* ctrl = (bhkCharacterController*)Actor_GetCharController(actor);  // src: GUESS (medium)
                 float ang = ctrl ? ctrl->pitchAngle : 0.0f;  // src: GUESS (medium)
@@ -136,7 +136,7 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
         }
         if ((int)state->_refCount == 1 && !hasDelta) {
             Actor* next = 0;  // src: GUESS (low) [retyped next -> Actor: GUESS (confidence: medium), read off the code]
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->unk18, (char**)&next);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->actorHandle, (char**)&next);
             if (next) {
                 Actor_FreezeGraphLocomotionChannel((char*)next, 0);
                 state->_refCount = 2;

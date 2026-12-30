@@ -9,7 +9,7 @@ namespace {
 // Struct_140bcc4b0_unk50: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcc4b0_unk50 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long characterData;  // 20  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140bcc4b0_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcc4b0_unk30 {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long skeleton;  // 40  src: GUESS (medium)
 };
 }
 
@@ -59,9 +59,9 @@ namespace {
 // Struct_140bcc4b0_x20: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcc4b0_x20 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int trackCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x2C];
-    int unk60;  // 60
+    int handIkCount;  // 60  src: GUESS (medium)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_140bcc4b0_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcc4b0_x40 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int poseCount;  // 30  src: GUESS (medium)
 };
 }
 
@@ -77,7 +77,7 @@ namespace {
 // Struct_140bcc4b0_x40_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcc4b0_x40_b {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int poseCount;  // 30  src: GUESS (medium)
 };
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -139,18 +139,18 @@ extern "C" void sub_140bcc4b0(BShkbAnimationGraph* self) {
     long long* secondOutput = (long long*)self->generatorOutputs[1];
     if (secondOutput)
         Destroy(secondOutput);
-    int trackCount = ((Struct_140bcc4b0_x20*)(((Struct_140bcc4b0_unk50*)self->characterInstance.unk50)->unk20))->unk30;
+    int trackCount = ((Struct_140bcc4b0_x20*)(((Struct_140bcc4b0_unk50*)self->characterInstance.unk50)->characterData))->trackCount;
     int numPoses;
     if (self->characterInstance.unk30 && hkbRagdollDriver_getRagdoll((long long)self->characterInstance.unk30)) {
         if (self->characterInstance.unk30)
-            numPoses = ((Struct_140bcc4b0_x40*)(((Struct_140bcc4b0_unk30*)(hkbRagdollDriver_getRagdoll((long long)self->characterInstance.unk30)))->unk40))->unk30;
+            numPoses = ((Struct_140bcc4b0_x40*)(((Struct_140bcc4b0_unk30*)(hkbRagdollDriver_getRagdoll((long long)self->characterInstance.unk30)))->skeleton))->poseCount;
         else
-            numPoses = ((Struct_140bcc4b0_x40_b*)(*(long long*)0x40))->unk30;
+            numPoses = ((Struct_140bcc4b0_x40_b*)(*(long long*)0x40))->poseCount;
     } else {
         numPoses = 0;
     }
     int numAttributes = hkbBehaviorGraph_getNumAttributes(self->behaviorGraph);
-    int numHandIks = ((Struct_140bcc4b0_x20*)(((Struct_140bcc4b0_unk50*)self->characterInstance.unk50)->unk20))->unk60;
+    int numHandIks = ((Struct_140bcc4b0_x20*)(((Struct_140bcc4b0_unk50*)self->characterInstance.unk50)->characterData))->handIkCount;
     self->generatorOutputs[0] = new Obj16(trackCount, numPoses, numAttributes, 0, 0x15, numHandIks);
     self->generatorOutputs[1] = new Obj16(trackCount, numPoses, numAttributes, 0, 0x15, numHandIks);
     long long* firstLayer = (long long*)self->generatorOutputs[0];

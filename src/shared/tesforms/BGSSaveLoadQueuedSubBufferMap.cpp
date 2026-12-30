@@ -109,8 +109,8 @@ namespace {
 // Struct_140638cb0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140638cb0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* mappedValue;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140638cb0_entry) == 0x18, "Struct_140638cb0_entry layout");
 }
@@ -118,11 +118,11 @@ namespace {
 // Struct_140638cb0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140638cb0_rec {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    int capacity;                          // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140638cb0_rec) == 0x30, "Struct_140638cb0_rec layout");
 }
@@ -274,25 +274,25 @@ void BGSSaveLoadQueuedSubBufferMap::LoadQueuedSubBuffers(int idx /* src: GUESS (
     char* base /* src: GUESS (medium) */ = (char*)this;
     int index = idx;  // src: GUESS (medium) -- passed by address to the teardown call
     Struct_140638cb0_rec* rec = &((Struct_140638cb0_rec*)base)[(long long)idx];  // src: GUESS (medium) -- 0x30-byte record
-    Struct_140638cb0_entry* entry = (Struct_140638cb0_entry*)*(char**)&rec->unk28;  // src: GUESS (medium) -- entry array at +0x28
+    Struct_140638cb0_entry* entry = (Struct_140638cb0_entry*)*(char**)&rec->entries;  // src: GUESS (medium) -- entry array at +0x28
     if (entry != 0) {
-        int count = rec->unk0C;  // src: GUESS (medium) -- entry count
+        int count = rec->capacity;  // src: GUESS (medium) -- entry count
         unsigned keep = 0;  // src: GUESS (medium) -- surviving entry count
         if (count != 0) {
             do {
                 count--;
-                if (entry->unk10 != 0) {
-                    TESForm_ProcessQueuedLoad(&index, *(void**)entry, entry->unk08);
-                    entry->unk10 = 0;
+                if (entry->next != 0) {
+                    TESForm_ProcessQueuedLoad(&index, *(void**)entry, entry->mappedValue);
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count != 0);
-            keep = rec->unk0C;
+            keep = rec->capacity;
         }
-        rec->unk10 = keep;
-        rec->unk14 = keep;
+        rec->freeCount = keep;
+        rec->lastFreeIndex = keep;
         return;
     }
-    *(long long*)&rec->unk0C = 0;
-    *(int*)&rec->unk14 = 0;
+    *(long long*)&rec->capacity = 0;
+    *(int*)&rec->lastFreeIndex = 0;
 }

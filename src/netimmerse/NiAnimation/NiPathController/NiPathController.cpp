@@ -33,9 +33,9 @@ namespace {
 // Struct_140f82620_outStream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f82620_outStream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int bytesWritten;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char writeProc[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f82620_outStream) == 0x20, "Struct_140f82620_outStream layout");
 }
@@ -411,36 +411,36 @@ void NiPathController::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     sizeTag = 2;
     {
         Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->unk18)(outStream, &this->pathFlags, 2, &sizeTag, 1);  // src: GUESS (medium)
+        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->pathFlags, 2, &sizeTag, 1);  // src: GUESS (medium)
         sizeTag = 4;
         outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->unk08 += written;
+        outStream->bytesWritten += written;
     }
     {
         Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->unk18)(outStream, &this->bankDir, 4, &sizeTag, 1);  // src: GUESS (medium)
+        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->bankDir, 4, &sizeTag, 1);  // src: GUESS (medium)
         sizeTag = 4;
         outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->unk08 += written;
+        outStream->bytesWritten += written;
     }
     {
         Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->unk18)(outStream, &this->maxBankAngle, 4, &sizeTag, 1);  // src: GUESS (medium)
+        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->maxBankAngle, 4, &sizeTag, 1);  // src: GUESS (medium)
         sizeTag = 4;
         outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->unk08 += written;
+        outStream->bytesWritten += written;
     }
     {
         Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->unk18)(outStream, &this->smoothing, 4, &sizeTag, 1);  // src: GUESS (medium)
+        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->smoothing, 4, &sizeTag, 1);  // src: GUESS (medium)
         sizeTag = 2;
         outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;
-        outStream->unk08 += written;
+        outStream->bytesWritten += written;
     }
     {
         Struct_140f82620_outStream* outStream = (Struct_140f82620_outStream*)*(void**)&kStream->oStr;  // src: GUESS (medium)
-        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->unk18)(outStream, &this->followAxis, 2, &sizeTag, 1);  // src: GUESS (medium)
-        outStream->unk08 += written;
+        int written = (*(int (**)(void*, void*, long long, int*, int))outStream->writeProc)(outStream, &this->followAxis, 2, &sizeTag, 1);  // src: GUESS (medium)
+        outStream->bytesWritten += written;
     }
 
     // Tail: link IDs for the two object pointers (vtbl slot 0x0C = SaveLinkID).

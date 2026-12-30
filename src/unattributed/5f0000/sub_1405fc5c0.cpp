@@ -20,7 +20,7 @@ struct Struct_1405fc5c0_self {
     unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
     char* entryBegin;                       // 120  src: GUESS (low)
     char* entryEnd;                       // 128  src: GUESS (low)
-    unsigned long long unk130;          // 130
+    unsigned long long capacityEnd;          // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fc5c0_self) == 0x138, "Struct_1405fc5c0_self layout");
 }
@@ -74,10 +74,10 @@ extern "C" void sub_1405fc5c0(Struct_1405fc5c0_self* self /* src: GUESS (high) *
             } while (entryBegin != entryEnd);
             entryBegin = self->entryBegin;
         }
-        free_buf(entryBegin, (self->unk130 - (unsigned long long)entryBegin) & ~0x3Full);
+        free_buf(entryBegin, (self->capacityEnd - (unsigned long long)entryBegin) & ~0x3Full);
         self->entryBegin = 0;
         self->entryEnd = 0;
-        self->unk130 = 0;
+        self->capacityEnd = 0;
     }
     FreeBlockAndNull(&self->unk100);
     FreeBlockAndNull(&self->unkD0);

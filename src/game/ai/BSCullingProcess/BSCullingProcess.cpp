@@ -54,7 +54,7 @@ namespace {
 // Struct_14065e610_g_tes: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14065e610_g_tes {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0;  // A0
+    unsigned char flags;  // A0  src: GUESS (low) (field of TESWorldSpace)
 };
 }
 
@@ -71,7 +71,7 @@ namespace {
 // Struct_140fed6e0_queueData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fed6e0_queueData_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xFFF0];        // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0xFFF0];        // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk10000[0x10010];    // 10000  src: SHAPE (embedded object: address only)
     unsigned char unk20010[0x8];        // 20010  src: SHAPE (embedded object: address only)
 };
@@ -413,7 +413,7 @@ namespace {
 // Struct_14065e610_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e610_v50 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065e610_v50) == 0xC, "Struct_14065e610_v50 layout");
 }
@@ -421,10 +421,10 @@ namespace {
 // Struct_14065e610_v56: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e610_v56 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x130];         // 08  src: SHAPE (embedded object: address only)
-    void* unk138;                       // 138
+    unsigned char refCount[0x130];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* portalList;                       // 138  src: GUESS (low)
     unsigned char _pad_140[0x8];
-    unsigned int unk148;  // 148
+    unsigned int portalCount;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_14065e610_v56) == 0x150, "Struct_14065e610_v56 layout");
@@ -432,7 +432,7 @@ static_assert(sizeof(Struct_14065e610_v56) == 0x150, "Struct_14065e610_v56 layou
 namespace {
 // Struct_14065e610_v49: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e610_v49 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065e610_v49) == 0x8, "Struct_14065e610_v49 layout");
 }
@@ -454,16 +454,16 @@ namespace {
 // Struct_14065e610_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e610_v25 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_14065e610_v25) == 0xF8, "Struct_14065e610_v25 layout");
 }
 namespace {
 // Struct_14065e610_v52: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14065e610_v52 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14065e610_v52) == 0x18, "Struct_14065e610_v52 layout");
@@ -584,7 +584,7 @@ BSCullingProcess* BSCullingProcess::Construct(long long owner /* src: GUESS (med
                 break;
         }
 
-        queueData = (Struct_140fed6e0_queueData*)((Struct_140fed6e0_queueData_2*)queueData)->unk10;
+        queueData = (Struct_140fed6e0_queueData*)((Struct_140fed6e0_queueData_2*)queueData)->nextEntry;
         --slotCount;
     } while (slotCount);
 
@@ -1073,7 +1073,7 @@ void BSCullingProcess::GatherRenderableRoots() {
     }
 
     unsigned char visibleUnbound = *(unsigned char*)&portalEntry->visibleUnboundSpace;  // src: GUESS (medium) unbound-space flag
-    bool hasRoomCull = TES_GetWorldSpace((char*)g_tes) && (((Struct_14065e610_g_tes*)(TES_GetWorldSpace((char*)g_tes)))->unkA0 & 0x40) != 0;  // src: GUESS (low) room-cull gate
+    bool hasRoomCull = TES_GetWorldSpace((char*)g_tes) && (((Struct_14065e610_g_tes*)(TES_GetWorldSpace((char*)g_tes)))->flags & 0x40) != 0;  // src: GUESS (low) room-cull gate
     Opaque_14065e610_slot3* slot3;  // src: GUESS (low) fourth child of world root
     if (Count((char*)worldRoot) > 3)
         slot3 = (Opaque_14065e610_slot3*)Child((char*)worldRoot, 3);
@@ -1088,9 +1088,9 @@ void BSCullingProcess::GatherRenderableRoots() {
         Struct_14065e610_v50* waterRoot = (Struct_14065e610_v50*)TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);
         unsigned slotIndex = PushSlot((char*)rootQueue, (char*)waterRoot);
         if (slotIndex != 0xFFFFFFFFu) {
-            ((char**)rootQueue->unk00)[slotIndex] = (char*)waterRoot;
+            ((char**)rootQueue->entries)[slotIndex] = (char*)waterRoot;
             if (waterRoot)
-                _InterlockedIncrement((volatile long*)&waterRoot->unk08);
+                _InterlockedIncrement((volatile long*)&waterRoot->refCount);
         }
     } else if (g_tes->interiorCell) {
         unsigned slotCount = Count((char*)slot3Node);
@@ -1111,7 +1111,7 @@ void BSCullingProcess::GatherRenderableRoots() {
             Struct_14065e610_v25* interiorNode = (Struct_14065e610_v25*)AsNode((char*)node);
             if (interiorNode) {
                 if (!Culled((char*)interiorNode)) {
-                    interiorNode->unkF4 |= 0x4000000u;
+                    interiorNode->flags |= 0x4000000u;
                     unsigned index = 0;
                     if (Count((char*)interiorNode)) {
                         do {
@@ -1148,7 +1148,7 @@ void BSCullingProcess::GatherRenderableRoots() {
                     Struct_14065e610_v25* slotNode = (Struct_14065e610_v25*)AsNode((char*)avObject);
                     if (slotNode) {
                         if (!Culled((char*)slotNode)) {
-                            slotNode->unkF4 |= 0x4000000u;
+                            slotNode->flags |= 0x4000000u;
                             if (index >= 2) {
                                 unsigned innerIndex = 0;
                                 if (Count((char*)slotNode)) {
@@ -1215,11 +1215,11 @@ void BSCullingProcess::GatherRenderableRoots() {
             multiBoundRoomAccumList = 0;
         if (multiBoundRoomAccumList) {
             unsigned long long* unk00 = 0;
-            if (multiBoundRoomAccumList->unk10)
-                unk00 = (unsigned long long*)multiBoundRoomAccumList->unk00;
+            if (multiBoundRoomAccumList->count)
+                unk00 = (unsigned long long*)multiBoundRoomAccumList->entries;
             while (1) {
-                unsigned long long unk10 = multiBoundRoomAccumList->unk10;
-                unsigned long long* arrayEnd = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->unk00)[unk10]) : 0;
+                unsigned long long unk10 = multiBoundRoomAccumList->count;
+                unsigned long long* arrayEnd = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->entries)[unk10]) : 0;
                 if (unk00 == arrayEnd)
                     break;
                 Struct_14065e610_v56* object = (Struct_14065e610_v56*)*unk00;
@@ -1228,12 +1228,12 @@ void BSCullingProcess::GatherRenderableRoots() {
                         Struct_14065e610_v49* queueSlot = (Struct_14065e610_v49*)NextSlot(queueIdx);
                         unsigned pushIndex = PushSlot((char*)queueSlot, (char*)object);
                         if (pushIndex != 0xFFFFFFFFu) {
-                            ((char**)queueSlot->unk00)[pushIndex] = (char*)object;
-                            _InterlockedIncrement((volatile long*)&object->unk08);
+                            ((char**)queueSlot->entries)[pushIndex] = (char*)object;
+                            _InterlockedIncrement((volatile long*)&object->refCount);
                         }
                     }
-                    if (object->unk148) {
-                        unsigned long long* unk138 = (unsigned long long*)object->unk138;
+                    if (object->portalCount) {
+                        unsigned long long* unk138 = (unsigned long long*)object->portalList;
                         if (unk138) {
                             do {
                                 unsigned long long* portalSlot = unk138 + 2;

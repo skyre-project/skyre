@@ -7,22 +7,22 @@ namespace {
 // Struct_141087720_a1: the fields this code uses; src: SHAPE (16 accesses, class not known)
 struct Struct_141087720_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x4];           // 30
-    unsigned char unk34[0x4];           // 34
-    unsigned char unk38[0x4];           // 38
-    unsigned char unk3C[0x4];           // 3C
-    unsigned char unk40[0x4];           // 40
-    unsigned char unk44[0x4];           // 44
-    unsigned char unk48[0x4];           // 48
-    unsigned char unk4C[0x4];           // 4C
-    unsigned char unk50[0x4];           // 50
-    unsigned char unk54[0x4];           // 54
-    unsigned char unk58[0x4];           // 58
-    unsigned char unk5C[0x4];           // 5C
-    unsigned char unk60[0x4];           // 60
-    unsigned char unk64[0x4];           // 64
-    unsigned char unk68[0x4];           // 68
-    unsigned char unk6C[0x8];           // 6C
+    unsigned char rotXx[0x4];           // 30  src: GUESS (medium)
+    unsigned char rotXy[0x4];           // 34  src: GUESS (medium)
+    unsigned char rotXz[0x4];           // 38  src: GUESS (medium)
+    unsigned char rotXw[0x4];           // 3C  src: GUESS (medium)
+    unsigned char rotYx[0x4];           // 40  src: GUESS (medium)
+    unsigned char rotYy[0x4];           // 44  src: GUESS (medium)
+    unsigned char rotYz[0x4];           // 48  src: GUESS (medium)
+    unsigned char rotYw[0x4];           // 4C  src: GUESS (medium)
+    unsigned char rotZx[0x4];           // 50  src: GUESS (medium)
+    unsigned char rotZy[0x4];           // 54  src: GUESS (medium)
+    unsigned char rotZz[0x4];           // 58  src: GUESS (medium)
+    unsigned char rotZw[0x4];           // 5C  src: GUESS (medium)
+    unsigned char posX[0x4];           // 60  src: GUESS (medium)
+    unsigned char posY[0x4];           // 64  src: GUESS (medium)
+    unsigned char posZ[0x4];           // 68  src: GUESS (medium)
+    unsigned char posW[0x8];           // 6C  src: GUESS (medium)
 };
 }
 struct HavokCachedTransform;
@@ -52,21 +52,21 @@ extern "C" __m128* sub_141087720(bhkRefObject* self, char* out /* src: GUESS (me
         row1 = fallback1;
         row0 = fallback0;
     }
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk30[0], row0);
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk34[0], _mm_shuffle_ps(row0, row0, 0x55));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk38[0], _mm_shuffle_ps(row0, row0, 0xAA));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk3C[0], _mm_shuffle_ps(row0, row0, 0xFF));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk44[0], _mm_shuffle_ps(row1, row1, 0x55));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk48[0], _mm_shuffle_ps(row1, row1, 0xAA));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk40[0], row1);
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk4C[0], _mm_shuffle_ps(row1, row1, 0xFF));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk54[0], _mm_shuffle_ps(row2, row2, 0x55));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk58[0], _mm_shuffle_ps(row2, row2, 0xAA));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk50[0], row2);
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk5C[0], _mm_shuffle_ps(row2, row2, 0xFF));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk60[0], row3);
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk6C[0], _mm_shuffle_ps(row3, row3, 0xFF));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk64[0], _mm_shuffle_ps(row3, row3, 0x55));
-    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->unk68[0], _mm_shuffle_ps(row3, row3, 0xAA));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotXx[0], row0);
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotXy[0], _mm_shuffle_ps(row0, row0, 0x55));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotXz[0], _mm_shuffle_ps(row0, row0, 0xAA));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotXw[0], _mm_shuffle_ps(row0, row0, 0xFF));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotYy[0], _mm_shuffle_ps(row1, row1, 0x55));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotYz[0], _mm_shuffle_ps(row1, row1, 0xAA));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotYx[0], row1);
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotYw[0], _mm_shuffle_ps(row1, row1, 0xFF));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotZy[0], _mm_shuffle_ps(row2, row2, 0x55));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotZz[0], _mm_shuffle_ps(row2, row2, 0xAA));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotZx[0], row2);
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->rotZw[0], _mm_shuffle_ps(row2, row2, 0xFF));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->posX[0], row3);
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->posW[0], _mm_shuffle_ps(row3, row3, 0xFF));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->posY[0], _mm_shuffle_ps(row3, row3, 0x55));
+    _mm_store_ss((float*)&((Struct_141087720_a1*)out)->posZ[0], _mm_shuffle_ps(row3, row3, 0xAA));
     return rows;  // src: GUESS (low)
 }

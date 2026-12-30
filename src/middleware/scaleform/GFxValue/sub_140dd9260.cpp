@@ -10,9 +10,9 @@ namespace {
 // Struct_140dd9260_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd9260_v39 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd9260_v39) == 0x1C, "Struct_140dd9260_v39 layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140dd9260_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd9260_v6 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
-    unsigned char unkF8;                // F8
+    unsigned char StringContext_pContext[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASEnvironment)
+    unsigned char StringContext_SWFVersion;                // F8  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140dd9260_v6) == 0xF9, "Struct_140dd9260_v6 layout");
 }
@@ -31,8 +31,8 @@ namespace {
 // Struct_140dd9260_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd9260_v7 {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0xD0];        // 2510  src: SHAPE (embedded object: address only)
-    unsigned int unk25E0;               // 25E0
+    unsigned char ActionQueue[0xD0];        // 2510  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieRoot)
+    unsigned int Flags;               // 25E0  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140dd9260_v7) == 0x25E4, "Struct_140dd9260_v7 layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140dd9260_v7) == 0x25E4, "Struct_140dd9260_v7 layout
 namespace {
 // Struct_140dd9260_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd9260_a2 {
-    unsigned int unk00;  // 00
+    unsigned int eventId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned short keyCode;               // 08  src: GUESS (medium)
     unsigned char asciiCode;                // 0A  src: GUESS (medium)
@@ -74,20 +74,20 @@ extern "C" bool GFxMovieRoot_IsKeyboardFocused(char* movieRoot, void* buttonChar
 extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* object /* src: GUESS (low) */, uint32_t* modifierFlags /* src: GUESS (low) */) {
     Struct_140dd9260_v6* environment = (Struct_140dd9260_v6*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
     Struct_140dd9260_v39* keyString;
-    GASValueProperty_delete_27890(object, (unsigned long long*)&keyString, (char**)&environment->unkF0);
+    GASValueProperty_delete_27890(object, (unsigned long long*)&keyString, (char**)&environment->StringContext_pContext);
     Struct_140dd9260_v7* movieRoot = (Struct_140dd9260_v7*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
 
-    if (keyString->unk18 > 0) {
-        uint32_t keyType = object->unk00 - 0x40;
+    if (keyString->length > 0) {
+        uint32_t keyType = object->eventId - 0x40;
         char buffer[32];
         buffer[0] = 0;
         if ((keyType & 0xFFFFFFBF) == 0) {
             char* subObj = (char*)&self->unk98;
             if ((*(bool (**)(char*, char*, unsigned long long*, char*))(*(uint64_t*)subObj + 0x58))(
-                    subObj, (char*)&environment->unkF0, (unsigned long long*)&keyString, buffer)) {
-                if (environment->unkF8 >= 6u &&
+                    subObj, (char*)&environment->StringContext_pContext, (unsigned long long*)&keyString, buffer)) {
+                if (environment->StringContext_SWFVersion >= 6u &&
                     GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->controllerIndex)) {
-                    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
+                    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->ActionQueue, 4);
                     if (actionEntry) {
                         __m128i keyPayload = _mm_loadu_si128((const __m128i*)object);
                         actionEntry->unk08 = 2;
@@ -108,7 +108,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
         GASValue_dtor(buffer);
     }
 
-    if (object->unk00 == 0x40) {
+    if (object->eventId == 0x40) {
         if ((*modifierFlags & 0x10000) == 0) {
             EventObj ev1;
             ev1.keyCode = object->keyCode;
@@ -124,7 +124,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
             if (unk08 == 0xD || unk08 == 0x20) {
                 bool proceed = ((bool (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->IsFocusRectEnabled)((char*)self);
                 if (!proceed) {
-                    uint32_t maskedBits = (movieRoot->unk25E0 >> 0x1A) & 3;
+                    uint32_t maskedBits = (movieRoot->Flags >> 0x1A) & 3;
                     if (maskedBits == 3)
                         maskedBits = 0xFFFFFFFF;
                     if (maskedBits == 1)
@@ -157,7 +157,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
     }
 
     Obj* stringRef = (Obj*)keyString;
-    if ((keyString->unk10)-- == 1)
+    if ((keyString->refCount)-- == 1)
         GASStringNode_ReleaseNode(stringRef);
 
     return true;

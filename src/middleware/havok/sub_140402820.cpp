@@ -39,7 +39,7 @@ namespace {
 // Struct_140402820_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140402820_j {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* havokBody;  // 10  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140402820_p20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140402820_p20 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* userData;  // 10  src: GUESS (medium)
 };
 }
 
@@ -55,7 +55,7 @@ namespace {
 // Struct_140402820_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140402820_cell {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char extraDataList[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_cell) == 0x50, "Struct_140402820_cell layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140402820_d2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140402820_d2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_d2) == 0x28, "Struct_140402820_d2 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140402820_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140402820_v8 {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* userData;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_v8) == 0x438, "Struct_140402820_v8 layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140402820_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140402820_child {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* havokBody;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_child) == 0x18, "Struct_140402820_child layout");
 }
@@ -91,9 +91,9 @@ namespace {
 // Struct_140402820_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140402820_data {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* world;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x1C];
-    unsigned char unk44[0x4];  // 44  src: SHAPE (embedded object: address only)
+    unsigned char broadPhaseHandle[0x4];  // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_data) == 0x48, "Struct_140402820_data layout");
 }
@@ -102,9 +102,9 @@ namespace {
 // Struct_140402820_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140402820_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* world;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x1C];
-    unsigned char unk44[0x4];  // 44  src: SHAPE (embedded object: address only)
+    unsigned char broadPhaseHandle[0x4];  // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_entry) == 0x48, "Struct_140402820_entry layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_140402820_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140402820_inner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_inner) == 0x18, "Struct_140402820_inner layout");
 }
@@ -201,7 +201,7 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* targetCell /* src: GUESS 
     char* subObj = nullptr;
     if ((*(unsigned char*)&targetCell->cellFlags & 1) != 0 ||
         ((subObj = (char*)targetCell->worldSpace) != nullptr && TESWorldSpace_TestFlagsBit4(subObj))) {
-        WorldLockGuard guard(((Struct_140402820_v8*)world)->unk430);
+        WorldLockGuard guard(((Struct_140402820_v8*)world)->userData);
         hkpSimulationIsland* listObj = world->fixedIsland;
         int count = listObj->entities.unk08;
         if (count > 0) {
@@ -209,9 +209,9 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* targetCell /* src: GUESS 
             uintptr_t offset = 0;
             do {
                 Struct_140402820_entry* entry = (Struct_140402820_entry*)*(char**)((char*)listObj->entities.unk00 + offset);
-                if (entry->unk20) {
+                if (entry->world) {
                     char* mgr = (char*)world->broadPhase;
-                    ((hkpBroadPhase*)mgr)->getAabb((char*)&entry->unk44, &localBounds);
+                    ((hkpBroadPhase*)mgr)->getAabb((char*)&entry->broadPhaseHandle, &localBounds);
                     maxBound = _mm_max_ps(maxBound, localBounds.maxv);
                     minBound = _mm_min_ps(minBound, localBounds.minv);
                     minCopy = minBound;
@@ -230,26 +230,26 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* targetCell /* src: GUESS 
                     char** cellPtr = (char**)GridCellArray_Get((char*)grid, (char*)(uintptr_t)y, (char*)(uintptr_t)x);
                     Struct_140402820_cell* cell = (Struct_140402820_cell*)*cellPtr;
                     if (cell) {
-                        CellMopp* node = (CellMopp*)ExtraDataList_GetCellHfCollision(&cell->unk48);
+                        CellMopp* node = (CellMopp*)ExtraDataList_GetCellHfCollision(&cell->extraDataList);
                         unsigned int numChildren = node->rigidBodySlotCount;
                         for (unsigned int j = 0; j < numChildren; ++j) {
                             Struct_140402820_child* child = (Struct_140402820_child*)((char**)node->rigidBodyEntries)[j];
-                            Struct_140402820_data* data = (Struct_140402820_data*)child->unk10;
-                            if (data->unk20) {
+                            Struct_140402820_data* data = (Struct_140402820_data*)child->havokBody;
+                            if (data->world) {
                                 if ((*(char*(__fastcall**)(char*))(*(char**)child + 0x138))((char*)child)) {
                                     {
                                         WorldLockGuard guard(ahkpWorld_GetUserData(world));
                                         char* mgr = (char*)world->broadPhase;
-                                        ((hkpBroadPhase*)mgr)->getAabb((char*)&data->unk44, &localBounds);
+                                        ((hkpBroadPhase*)mgr)->getAabb((char*)&data->broadPhaseHandle, &localBounds);
                                         guard.Unlock();
                                     }
                                 } else {
                                     char* child2 = ((char**)node->rigidBodyEntries)[j];
                                     (*(void(__fastcall**)(char*, char*))(*(char**)child2 + 0x1d0))(child2, buf);
-                                    Struct_140402820_d2* d2 = (Struct_140402820_d2*)((Struct_140402820_j*)(((char**)node->rigidBodyEntries)[j]))->unk10;
-                                    char* p20 = d2 ? (char*)&d2->unk20 : nullptr;
-                                    Struct_140402820_inner* inner = (Struct_140402820_inner*)((p20 && *(char**)p20) ? ((Struct_140402820_p20*)(*(char**)p20))->unk10 : nullptr);
-                                    char* shape = inner->unk10;
+                                    Struct_140402820_d2* d2 = (Struct_140402820_d2*)((Struct_140402820_j*)(((char**)node->rigidBodyEntries)[j]))->havokBody;
+                                    char* p20 = d2 ? (char*)&d2->shape : nullptr;
+                                    Struct_140402820_inner* inner = (Struct_140402820_inner*)((p20 && *(char**)p20) ? ((Struct_140402820_p20*)(*(char**)p20))->userData : nullptr);
+                                    char* shape = inner->shape;
                                     (*(void(__fastcall**)(char*, char*, float, BoundsPair*))(*(char**)shape + 0x38))(
                                         shape, buf, scale, &localBounds);
                                 }

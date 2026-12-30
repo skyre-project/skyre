@@ -17,16 +17,16 @@ namespace {
 // Struct_140e17dd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17dd0_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned char unk28[0x18];          // 28
     void* unk40;                        // 40
-    unsigned int unk48;                 // 48
+    unsigned int secondRefCount;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
-    void* unk50;  // 50
+    void* sharedState;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x10];
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -43,7 +43,7 @@ extern "C" void* sub_140e17dd0(Struct_140e17dd0_self* self) {
     self->unk00 = vtbl_1418ef390;
     _ReadWriteBarrier();
     self->unk00 = vtbl_141a3e080;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
@@ -56,8 +56,8 @@ extern "C" void* sub_140e17dd0(Struct_140e17dd0_self* self) {
     self->unk40 = vtbl_1418ef390;
     _ReadWriteBarrier();
     self->unk40 = vtbl_141a3e078;
-    self->unk48 = 1;
-    self->unk50 = sub28;
+    self->secondRefCount = 1;
+    self->sharedState = sub28;
 
     self->unk68 = 0;
     self->unk70 = 0;
