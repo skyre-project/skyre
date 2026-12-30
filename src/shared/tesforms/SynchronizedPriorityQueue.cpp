@@ -7,5 +7,5 @@
 // sub_14019cf10: Atomically increments the 32-bit reference count at +0x14.
 void SynchronizedPriorityQueue::IncRefCount() {
     SKD_FN(14019cf10);
-    _InterlockedIncrement((volatile long*)&this->unk14);
+    _InterlockedIncrement((volatile long*)&this->entryCount);
 }

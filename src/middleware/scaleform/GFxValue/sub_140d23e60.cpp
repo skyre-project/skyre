@@ -39,7 +39,7 @@ extern "C" long long GRefCountNTSImpl_Release(void* rcx);  // 140cf3270
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d23e60(GASDoAction* self, GFxSprite* sprite) {
     char* result = (char*)((long long (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
-    Struct_140d23e60_v5* unk08 = (Struct_140d23e60_v5*)self->unk08;
+    Struct_140d23e60_v5* unk08 = (Struct_140d23e60_v5*)self->actionBuffer;
     if (unk08 && unk08->length && *(unsigned char*)unk08->actions) {
         Struct_140d23e60_r* r = (Struct_140d23e60_r*)result;
         Struct_140d23e60_p* p = (Struct_140d23e60_p*)r->globalContext;
@@ -47,7 +47,7 @@ extern "C" long long sub_140d23e60(GASDoAction* self, GFxSprite* sprite) {
         void* allocMem = (*(void* (**)(void*, int))(*(char**)o + 0x50))(o, 0x40);
         GASActionBuffer* actionBuffer;
         if (allocMem)
-            actionBuffer = GASActionBuffer_ctor(allocMem, &r->globalContext, self->unk08);
+            actionBuffer = GASActionBuffer_ctor(allocMem, &r->globalContext, self->actionBuffer);
         else
             actionBuffer = 0;
         result = (char*)(GFxSprite_AddActionBuffer(sprite, actionBuffer, 4));

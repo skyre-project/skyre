@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140ab59e0_unk00_el) == 0x18, "Struct_140ab59e0_unk00
 }
 extern "C" long long sub_140ab59e0(Struct_140ab59a0* self, int iterator /* src: GUESS (medium) */) {
     int r = iterator + 1;
-    int n = self->unk0C;
+    int n = self->hashMask;
     if (r <= n) {
         long long position = r;
-        long long* p = (long long*)((Struct_140ab59e0_unk00_el*)self->unk00)[r].unk00;
+        long long* p = (long long*)((Struct_140ab59e0_unk00_el*)self->entries)[r].unk00;
         do {
             if (*p != -1LL)
                 break;

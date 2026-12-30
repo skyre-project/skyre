@@ -57,8 +57,8 @@ extern "C" void sub_140fc5de0(Struct_140fc49c0* self) {
     crt_memcpy(buf.p, ((Struct_140fc5de0_self*)(*((char**)self)))->unk08, (u64)n * 8);
     Node* kept = 0;  // src: GUESS (medium)
     u32 count = 0;  // src: GUESS (medium)
-    while (Node* nd = ((Node*)self->unk38)) {  // src: GUESS (medium)
-        self->unk38 = nd->next;
+    while (Node* nd = ((Node*)self->head)) {  // src: GUESS (medium)
+        self->head = nd->next;
         u32 i = 0;  // src: GUESS (medium)
         for (; i < n; ++i)
             if (nd == buf.p[i]) break;
@@ -72,6 +72,6 @@ extern "C" void sub_140fc5de0(Struct_140fc49c0* self) {
         ((void (*)(char*, void*))(*(const QueueItemOwner_vtbl**)(*((char**)self)))->FreeItem)(*((char**)self), nd->item);  // class: GUESS (confidence: low) (placeholder: class not known)
         delete nd;
     }
-    self->unk38 = kept;
+    self->head = kept;
     ((Struct_140fc49c0*)((char**)self))->unk40 = count;
 }

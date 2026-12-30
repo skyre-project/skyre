@@ -85,7 +85,7 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
     Rec& rec1 = found.rec;
     BSPlatform_ContentId_ctor_5ac80(&A);
     BSPlatform_ContentVersion_ctor(&rec1, 0, 0, 0);
-    if (sub_140a6d1e0(self->unk08, keyInfo->contentName, &A)) {
+    if (sub_140a6d1e0(self->contentProvider, keyInfo->contentName, &A)) {
         T B;  // src: GUESS (low)
         Rec rec2;  // src: GUESS (low)
         copyT(B, A);
@@ -115,8 +115,8 @@ extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium)
             Rec* recPtr = (Rec*)Rec_ctor_e7ac0(&recCopy, &rec2);  // src: GUESS (low)
             T* idPtr = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
             bool al = false;  // src: GUESS (low)
-            if (self->unk08)
-                al = sub_140a6dba0(self->unk08, keyInfo->contentName);
+            if (self->contentProvider)
+                al = sub_140a6dba0(self->contentProvider, keyInfo->contentName);
             AddOrUpdateInstalledContent((const char*)keyInfo->contentName, (const char*)keyInfo->unk08, idPtr, recPtr, ((Struct_140a6aac0_self*)self)->unk10, al, forceFlag);
         }
         FreeBlockAndNull_Member08(&rec2);

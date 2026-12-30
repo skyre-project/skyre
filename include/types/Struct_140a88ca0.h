@@ -15,7 +15,7 @@ struct Struct_140a88ca0 {
     uint64_t unk18;                           // 18
     uint64_t unk20;                           // 20
     unsigned char _pad_28[0x48];
-    void* unk70;                              // 70
+    void* documentBegin;                      // 70  // src: GUESS (confidence: medium) (subtracted from token positions to get their offset)
     void* unk78;                              // 78
     void* unk80;                              // 80
     void* unk88;                              // 88
@@ -37,7 +37,7 @@ static_assert(offsetof(Struct_140a88ca0, unk08) == 0x08, "Struct_140a88ca0 layou
 static_assert(offsetof(Struct_140a88ca0, unk10) == 0x10, "Struct_140a88ca0 layout");
 static_assert(offsetof(Struct_140a88ca0, unk18) == 0x18, "Struct_140a88ca0 layout");
 static_assert(offsetof(Struct_140a88ca0, unk20) == 0x20, "Struct_140a88ca0 layout");
-static_assert(offsetof(Struct_140a88ca0, unk70) == 0x70, "Struct_140a88ca0 layout");
+static_assert(offsetof(Struct_140a88ca0, documentBegin) == 0x70, "Struct_140a88ca0 layout");
 static_assert(offsetof(Struct_140a88ca0, unk78) == 0x78, "Struct_140a88ca0 layout");
 static_assert(offsetof(Struct_140a88ca0, unk80) == 0x80, "Struct_140a88ca0 layout");
 static_assert(offsetof(Struct_140a88ca0, unk88) == 0x88, "Struct_140a88ca0 layout");

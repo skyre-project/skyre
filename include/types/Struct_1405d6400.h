@@ -11,10 +11,10 @@
 struct Struct_1406d5c60;
 
 struct Struct_1405d6400 {
-    void* unk00;                              // 00
+    void* enchantedItem;                      // 00  // src: GUESS (confidence: medium) (item whose enchantment is asked for)
     Struct_1406d5c60* unk08;                  // 08
 };
 
 static_assert(sizeof(Struct_1405d6400) == 0x10, "Struct_1405d6400 layout");
-static_assert(offsetof(Struct_1405d6400, unk00) == 0x00, "Struct_1405d6400 layout");
+static_assert(offsetof(Struct_1405d6400, enchantedItem) == 0x00, "Struct_1405d6400 layout");
 static_assert(offsetof(Struct_1405d6400, unk08) == 0x08, "Struct_1405d6400 layout");

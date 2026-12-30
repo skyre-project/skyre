@@ -39,7 +39,7 @@ extern "C" __int64 sub_140d79300(Struct_140d271d0* self, Struct_140d79230* out /
     char redChannel = *(char*)(redPosition + (char*)self->buffer);
     self->bufferPosition = redPosition + 1;
     out->unk00 = redChannel;
-    out->unk03 = 0xFF;
+    out->alpha = 0xFF;
 
     unsigned int alphaPosition = self->bufferPosition;
     int fourthBytesLeft = self->bufferedSize - (int)alphaPosition;
@@ -51,6 +51,6 @@ extern "C" __int64 sub_140d79300(Struct_140d271d0* self, Struct_140d79230* out /
     char alphaChannel = *(char*)(alphaPosition + (char*)self->buffer);
     s64 result = alphaPosition + 1;
     self->bufferPosition = result;
-    out->unk03 = alphaChannel;
+    out->alpha = alphaChannel;
     return result;
 }

@@ -120,7 +120,7 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
         Struct_140815060* target = (Struct_140815060*)*coverBase;
         float dz = ptr1->data.location.z - target->unk74;
         float dy = ptr1->data.location.y - target->unk70;
-        float dx = ptr1->data.location.x - target->unk6C;
+        float dx = ptr1->data.location.x - target->locationX;
         float distSq = (dx * dx + dy * dy) + dz * dz;
 
         float minDist = 0.0f;

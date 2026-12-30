@@ -34,14 +34,14 @@ extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a
     int unk52 = 0;
     unsigned int result = 0;
     bool found = false;
-    if (self->unk18 && (unsigned short)self->unk50 == 0 && (unsigned short)self->unk52 == 0) {
+    if (self->font && (unsigned short)self->unk50 == 0 && (unsigned short)self->unk52 == 0) {
         bool firstOk = false;
         for (char* p = upperLetters; *p; ++p) {
-            char* font = (char*)self->unk18;
+            char* font = (char*)self->font;
             float glyphBounds[4] = {0.0f, 0.0f, 0.0f, 0.0f};
             unsigned int idx = ((unsigned int (*)(void*, unsigned int))(*(void***)font)[0x18 / 8])(font, (unsigned char)*p);
             if (idx != 0xffffffffu) {
-                char* f2 = (char*)self->unk18;
+                char* f2 = (char*)self->font;
                 ((void (*)(void*, unsigned int, float*))(*(void***)f2)[0x60 / 8])(f2, idx, glyphBounds);
                 unk52 = -glyphBounds[1];
                 if ((short)unk52) {
@@ -52,11 +52,11 @@ extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a
         }
         if (firstOk) {
             for (char* p = lowerLetters; *p; ++p) {
-                char* font = (char*)self->unk18;
+                char* font = (char*)self->font;
                 float glyphBounds[4] = {0.0f, 0.0f, 0.0f, 0.0f};
                 unsigned int idx = ((unsigned int (*)(void*, unsigned int))(*(void***)font)[0x18 / 8])(font, (unsigned char)*p);
                 if (idx != 0xffffffffu) {
-                    char* f2 = (char*)self->unk18;
+                    char* f2 = (char*)self->font;
                     ((void (*)(void*, unsigned int, float*))(*(void***)f2)[0x60 / 8])(f2, idx, glyphBounds);
                     result = (unsigned int)(int)(-glyphBounds[1]);
                     if ((short)result) {
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a
     }
     if (!found) {
         if (log) {
-            Struct_140e1f620_v14* unk18 = (Struct_140e1f620_v14*)self->unk18;
+            Struct_140e1f620_v14* unk18 = (Struct_140e1f620_v14*)self->font;
             const char* boldText = "";
             const char* italicText = "";
             if (unk18->fontFlags & 1)

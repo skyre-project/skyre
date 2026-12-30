@@ -116,9 +116,9 @@ MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::Construct() {
 // velocity, written to output +0x10..+0x18). dt == 0 writes the global zero vector.
 void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src: GUESS (high) */) {
     SKD_FN(14122b6a0);
-    Struct_14122b6a0_in* in = (Struct_14122b6a0_in*)io->unk00;  // src: GUESS (high)
+    Struct_14122b6a0_in* in = (Struct_14122b6a0_in*)io->input;  // src: GUESS (high)
     if (in->deltaTime == 0.0f) {
-        Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->unk08;  // src: GUESS (high)
+        Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->output;  // src: GUESS (high)
         out->angularVelocityX = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->x;
         out->angularVelocityY = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->y;
         out->angularVelocityZ = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->z;
@@ -143,7 +143,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
         float p = ((GetFloatFn)(*(const IMovementState_vtbl**)owner)->DoGetMovementSpeed)(owner);  // src: GUESS (medium)
         gain = Clamp01(p / range) * 9.0f;
     }
-    float t = Clamp01(gain * ((Struct_14122b6a0_unk00*)io->unk00)->deltaTime);  // src: GUESS (medium)
+    float t = Clamp01(gain * ((Struct_14122b6a0_unk00*)io->input)->deltaTime);  // src: GUESS (medium)
     float dot = currentQuat[0] * desiredQuat[0] + currentQuat[1] * desiredQuat[1] + currentQuat[2] * desiredQuat[2] + currentQuat[3] * desiredQuat[3];  // src: GUESS (high)
     float sign = 1.0f;  // src: GUESS (high)
     if (dot < 0.0f) sign = -1.0f;
@@ -197,10 +197,10 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     O[2] = M[3] * Rh + M[0] * Rg + M[6] * Ri;
     O[5] = M[4] * Rh + M[1] * Rg + M[7] * Ri;
     O[8] = M[5] * Rh + M[2] * Rg + M[8] * Ri;
-    Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->unk08;  // src: GUESS (high)
+    Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->output;  // src: GUESS (high)
     NiMatrix3_ToEulerAnglesZXY(O, &out->angularVelocityZ, &out->angularVelocityX, &out->angularVelocityY);
-    out = (Struct_14122b6a0_out*)io->unk08;
-    float idt = 1.0f / ((Struct_14122b6a0_unk00*)io->unk00)->deltaTime;  // src: GUESS (high)
+    out = (Struct_14122b6a0_out*)io->output;
+    float idt = 1.0f / ((Struct_14122b6a0_unk00*)io->input)->deltaTime;  // src: GUESS (high)
     out->angularVelocityX = idt * out->angularVelocityX;
     out->angularVelocityY = idt * out->angularVelocityY;
     out->angularVelocityZ = idt * out->angularVelocityZ;

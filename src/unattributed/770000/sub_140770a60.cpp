@@ -97,7 +97,7 @@ extern "C" void sub_140770a60(Struct_140770a60* self /* src: GUESS (medium) */, 
     }
     // remove the pointer from the array at +0x30 (size at +0x40)
     unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
-    unsigned n = self->unk40;  // src: GUESS (medium)
+    unsigned n = self->entryCount;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (low)
     if (n) {
         while (found == 0xFFFFFFFFu) {
@@ -112,7 +112,7 @@ extern "C" void sub_140770a60(Struct_140770a60* self /* src: GUESS (medium) */, 
         unsigned cnt = 1;  // src: GUESS (medium)
         if (tail < cnt)
             cnt = tail;
-        BSTArrayBase_MoveItems(&self->unk40, self->unk30, found, n - cnt, cnt, 8);
-        --*(int*)&self->unk40;
+        BSTArrayBase_MoveItems(&self->entryCount, self->unk30, found, n - cnt, cnt, 8);
+        --*(int*)&self->entryCount;
     }
 }

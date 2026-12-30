@@ -17,8 +17,8 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GVClass_141a3f640* sub_140e55870(GVClass_141a3f640* self, char flags) {
     *(void**)self = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_20;
-    self->unk88 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
-    GASPrototypeBase_dtor((Rec*)&self->unk88);
+    self->prototypeBase = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
+    GASPrototypeBase_dtor((Rec*)&self->prototypeBase);
     GFxTextStyleManager_dtor(&self->unk68);
     GASObject_dtor((char*)self);
     if (flags & 1) {

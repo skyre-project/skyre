@@ -13,7 +13,7 @@ struct Struct_14118daa0 {
     void* unk38;                              // 38
     void* unk40;                              // 40
     unsigned char _pad_48[0x8];
-    void* unk50;                              // 50
+    void* renderTargetView;                   // 50  // src: GUESS (confidence: medium) (its address is passed when render targets are set)
     void* unk58;                              // 58
     uint32_t unk60;                           // 60
     uint32_t unk64;                           // 64
@@ -24,7 +24,7 @@ struct Struct_14118daa0 {
 static_assert(sizeof(Struct_14118daa0) == 0x70, "Struct_14118daa0 layout");
 static_assert(offsetof(Struct_14118daa0, unk38) == 0x38, "Struct_14118daa0 layout");
 static_assert(offsetof(Struct_14118daa0, unk40) == 0x40, "Struct_14118daa0 layout");
-static_assert(offsetof(Struct_14118daa0, unk50) == 0x50, "Struct_14118daa0 layout");
+static_assert(offsetof(Struct_14118daa0, renderTargetView) == 0x50, "Struct_14118daa0 layout");
 static_assert(offsetof(Struct_14118daa0, unk58) == 0x58, "Struct_14118daa0 layout");
 static_assert(offsetof(Struct_14118daa0, unk60) == 0x60, "Struct_14118daa0 layout");
 static_assert(offsetof(Struct_14118daa0, unk64) == 0x64, "Struct_14118daa0 layout");

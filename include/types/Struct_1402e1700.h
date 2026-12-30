@@ -10,7 +10,7 @@
 
 
 struct Struct_1402e1700 {
-    uint8_t unk00;                            // 00  std::uint8_t
+    uint8_t saveFlags;                        // 00  std::uint8_t  // src: GUESS (confidence: medium) (bits collected about the physics state to be saved)
     unsigned char _pad_1[0x3];
     int32_t unk04;                            // 04  std::int32_t
     int32_t unk08;                            // 08  std::int32_t
@@ -21,7 +21,7 @@ struct Struct_1402e1700 {
 };
 
 static_assert(sizeof(Struct_1402e1700) == 0x28, "Struct_1402e1700 layout");
-static_assert(offsetof(Struct_1402e1700, unk00) == 0x00, "Struct_1402e1700 layout");
+static_assert(offsetof(Struct_1402e1700, saveFlags) == 0x00, "Struct_1402e1700 layout");
 static_assert(offsetof(Struct_1402e1700, unk04) == 0x04, "Struct_1402e1700 layout");
 static_assert(offsetof(Struct_1402e1700, unk08) == 0x08, "Struct_1402e1700 layout");
 static_assert(offsetof(Struct_1402e1700, unk0C) == 0x0C, "Struct_1402e1700 layout");

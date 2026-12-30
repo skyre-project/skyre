@@ -24,7 +24,7 @@ struct _A0xd9af04ff__StatsStarSelectorPC {
     int32_t unk18;                            // 18  std::int32_t
     unsigned char _pad_1C[0x4];
     void* camera;                             // 20  // src: GUESS (confidence: medium) (dereferenced and passed as the camera to NiCamera WorldPtToScreenPt)
-    float unk28;                              // 28
+    float cursorPosX;                         // 28  // src: GUESS (confidence: medium) (subtracted from the star's screen x to get the distance)
     float cursorPosY;                         // 2C  // src: GUESS (confidence: medium) (set by StatsMenu from the cursor height; subtracted from the projected star y)
     float closestDistance;                    // 30  // src: GUESS (confidence: high) (starts at float max, lowered to the screen distance of each nearer star)
     uint8_t unk34;                            // 34  std::uint8_t
@@ -38,7 +38,7 @@ static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, currentTreeActorValue)
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk14) == 0x14, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk18) == 0x18, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, camera) == 0x20, "_A0xd9af04ff__StatsStarSelectorPC layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk28) == 0x28, "_A0xd9af04ff__StatsStarSelectorPC layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, cursorPosX) == 0x28, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, cursorPosY) == 0x2C, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, closestDistance) == 0x30, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk34) == 0x34, "_A0xd9af04ff__StatsStarSelectorPC layout");

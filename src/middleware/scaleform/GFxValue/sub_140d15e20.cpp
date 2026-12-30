@@ -75,7 +75,7 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
     self->unkA8 = 0;
     self->unkB0 = 0;
     self->unkB8 = 0;
-    self->unkC0 = unk10;
+    self->functionName = unk10;
     refCount = unk10->refCount;
     unk10->refCount = refCount;
     if (!refCount)

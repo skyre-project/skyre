@@ -52,7 +52,7 @@ struct hkDataClassNative : public hkDataClassImpl {
     // flat union member was: const hkDataClassNative_vtbl* vtbl;           // classhdr: vtable access
 
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* classRegistry;                      // 18  // src: GUESS (confidence: medium) (asked for a class by the parent's name, holds include option)
 };
 
 static_assert(sizeof(hkDataClassNative) == 0x20, "hkDataClassNative layout");
@@ -60,4 +60,4 @@ static_assert(offsetof(hkDataClassNative, memSize) == 0x08, "hkDataClassNative l
 static_assert(offsetof(hkDataClassNative, externalCount) == 0x0A, "hkDataClassNative layout");
 static_assert(offsetof(hkDataClassNative, count) == 0x0C, "hkDataClassNative layout");
 static_assert(offsetof(hkDataClassNative, unk10) == 0x10, "hkDataClassNative layout");
-static_assert(offsetof(hkDataClassNative, unk18) == 0x18, "hkDataClassNative layout");
+static_assert(offsetof(hkDataClassNative, classRegistry) == 0x18, "hkDataClassNative layout");

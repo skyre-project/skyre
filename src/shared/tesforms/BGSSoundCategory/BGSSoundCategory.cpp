@@ -447,7 +447,7 @@ int BGSSoundCategory::GetCategoryAttenuation_140329980() {
     SKD_FN(140329980);
     BGSSoundCategory* self = (BGSSoundCategory*)((char*)this - 0x30);  // `this` is the BSISoundCategory part  // raw offsets kept: header layout does not match these accesses
     // flag bits 0-1 set: return the fixed default of 4000
-    if ((*(unsigned char*)&self->unk48 & 3) != 0)
+    if ((*(unsigned char*)&self->stateFlags & 3) != 0)
         return 0xFA0;
     Struct_140329980_parent* parent = (Struct_140329980_parent*)(*(void**)(uint32_t*)&self->parentCategory);  // src: GUESS (medium)
     short parentAttenuation;  // src: GUESS (low)
@@ -470,7 +470,7 @@ int BGSSoundCategory::GetCategoryAttenuation_140329980() {
 bool BGSSoundCategory::CategoryPaused_1403299f0() {
     SKD_FN(1403299f0);
     BGSSoundCategory* categoryData = (BGSSoundCategory*)((char*)this - 0x30);  // `this` is the BSISoundCategory part
-    if (!((*(unsigned char*)&categoryData->unk48 >> 1) & 1)) {
+    if (!((*(unsigned char*)&categoryData->stateFlags >> 1) & 1)) {
         Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)(*(void**)(uint32_t*)&categoryData->parentCategory);
         if (!p)
             return false;

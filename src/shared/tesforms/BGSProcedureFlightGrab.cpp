@@ -462,7 +462,7 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
     unsigned flags = slot->flags;  // src: GUESS (medium) (entry flags)
     if ((flags & 0x4000000) == 0 || (flags & 0x3f00000) != hi ||
         ((slot->ptr[2] >> 11) != idx)) {
-        char* found = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (void*)args->params->unk10);  // src: GUESS (medium) (lookup result)
+        char* found = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (void*)args->params->packageData);  // src: GUESS (medium) (lookup result)
         if (found) {
             char* iface = found - 8;  // src: GUESS (medium) (interface base)
             if (found != (char*)8) {
@@ -651,7 +651,7 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                     unsigned targetRefHandle;
                     ((Struct_14046da20_procObj*)procObj)->targetHandle = *((TESObjectREFR*)handleGuard.p)->GetHandle(&targetRefHandle);  // src: GUESS (low)
 
-                    Struct_14046da20_v23* indexedEntryResolved = (Struct_14046da20_v23*)((char* (*)(char* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1, *(void**)&args->params->unk10);
+                    Struct_14046da20_v23* indexedEntryResolved = (Struct_14046da20_v23*)((char* (*)(char* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1, *(void**)&args->params->packageData);
                     uint8_t flag = 0;
                     if (indexedEntryResolved) {
                         flag = (indexedEntryResolved->flags >> 1) & 1;

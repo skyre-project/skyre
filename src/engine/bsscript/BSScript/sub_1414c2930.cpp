@@ -15,7 +15,7 @@ extern "C" long long sub_1414c2930(Struct_1414c6ff0* self, u64* nodeSlot /* src:
     if (node) {
         int childCount = node->unk68;  // src: GUESS (medium)
         if (childCount) {
-            unsigned long long child = (unsigned long long)&node->unk30;  // src: GUESS (medium)
+            unsigned long long child = (unsigned long long)&node->next;  // src: GUESS (medium)
             do {
                 sub_1414c2930(self, (u64*)child, a3, isDestroying);
                 BSScript_Object_ReleaseHeld((void**)(child - 0x30));  // BSScript::Object::ReleaseHeld
@@ -29,9 +29,9 @@ extern "C" long long sub_1414c2930(Struct_1414c6ff0* self, u64* nodeSlot /* src:
             self->unk0C -= 6;
         } else {
             // push the node onto the list head at self+0x18
-            node->unk30 = self->unk18;
+            node->next = self->freeHead;
             node->unk68 = 0;
-            self->unk18 = node;
+            self->freeHead = node;
         }
         *nodeSlot = 0;
         return 0;

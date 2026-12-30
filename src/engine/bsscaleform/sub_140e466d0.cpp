@@ -15,17 +15,17 @@ static_assert(sizeof(Struct_140e466d0_rec) == 0x10, "Struct_140e466d0_rec layout
 extern "C" long long* GFxTextParagraph_FormatRunIterator_times(void* p);  // 140e3b9a0: SpanCursor::Reset
 extern "C" void* sub_140e466d0(Struct_140e3b9a0* self /* src: GUESS (medium) cursor object */, long long targetPos /* src: GUESS (medium) target value */) {
     GFxTextSpanRecord* entry = (GFxTextSpanRecord*)self->fallbackRun;  // src: GUESS (low)
-    if (self->position < entry->unk08) {
+    if (self->position < entry->textLength) {
         unsigned long long cur;  // src: GUESS (medium) running accumulated value
         do {
             entry = (GFxTextSpanRecord*)GFxTextParagraph_FormatRunIterator_times(self);  // SpanCursor::Reset; src: GUESS (low)
-            if (*(long long*)&entry->unk08 >= targetPos)
+            if (*(long long*)&entry->textLength >= targetPos)
                 break;
             long long index = self->runIndex;  // src: GUESS (medium) index into entry table
             if (index < 0 || (unsigned long long)index >= *(unsigned long long*)((char*)self->runs + 8)) {
                 // past the end of the table: clamp to the sentinel entry
                 entry = (GFxTextSpanRecord*)self->fallbackRun;
-                cur = entry->unk08;
+                cur = entry->textLength;
                 self->position = cur;
             } else {
                 long long entryOff = 3 * index;  // 24-byte entries
@@ -46,7 +46,7 @@ extern "C" void* sub_140e466d0(Struct_140e3b9a0* self /* src: GUESS (medium) cur
                     entry = (GFxTextSpanRecord*)self->fallbackRun;
                 }
             }
-        } while (cur < entry->unk08);
+        } while (cur < entry->textLength);
     }
     return entry;  // src: GUESS (low)
 }

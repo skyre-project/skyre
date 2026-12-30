@@ -545,7 +545,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         }
 
         Struct_140996740* rootData = (Struct_140996740*)TESWorldSpace_GetWorldMapData(this->worldSpace);  // src: GUESS (medium)
-        float angle = rootData->unk18 * kFloat_0p01745329;  // src: GUESS (medium)
+        float angle = rootData->northRotation * kFloat_0p01745329;  // src: GUESS (medium)
         __m128 sinCos = sincosf_a8050(angle);  // src: GUESS (medium)
 
         __m128 cosVal = _mm_shuffle_ps(sinCos, sinCos, 1);  // src: GUESS (medium)

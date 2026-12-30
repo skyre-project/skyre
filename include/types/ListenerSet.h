@@ -20,7 +20,7 @@ struct ListenerSet {
     unsigned char _pad_8[0x8];
     uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_14[0x3C];
-    uint8_t unk50;                            // 50  std::uint8_t
+    uint8_t isNotifying;                      // 50  std::uint8_t  // src: GUESS (confidence: low) (when set the removal is queued instead of done at once)
     unsigned char _pad_51[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -30,4 +30,4 @@ struct ListenerSet {
 static_assert(sizeof(ListenerSet) == 0x58, "ListenerSet layout");
 static_assert(offsetof(ListenerSet, listeners) == 0x00, "ListenerSet layout");
 static_assert(offsetof(ListenerSet, count) == 0x10, "ListenerSet layout");
-static_assert(offsetof(ListenerSet, unk50) == 0x50, "ListenerSet layout");
+static_assert(offsetof(ListenerSet, isNotifying) == 0x50, "ListenerSet layout");

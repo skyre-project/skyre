@@ -27,7 +27,7 @@ void ControlMap::SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */) {
     char** it = (char**)&self->controlMap;  // src: GUESS (medium) entry list begin (+0x60)
     char** end = (char**)&self->linkedMappings.capacity;  // src: GUESS (medium) entry list end (+0xF0)
     if (it == end) {
-        (*(int*)&self->unk12C) = keyBase;
+        (*(int*)&self->gamePadType) = keyBase;
         return;
     }
     do {
@@ -40,7 +40,7 @@ void ControlMap::SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */) {
                 int* keyPtr = first + 2;  // src: GUESS (medium) key field of each element
                 do {
                     s64 idx = 0;  // src: GUESS (medium) search index into key table
-                    int* probe = &Table_BSInputDevice_RemapKeyTable[(*(int*)&self->unk12C)];  // src: GUESS (low) search cursor
+                    int* probe = &Table_BSInputDevice_RemapKeyTable[(*(int*)&self->gamePadType)];  // src: GUESS (low) search cursor
                     while (*probe != *keyPtr) {
                         ++idx;
                         probe += 2;
@@ -59,5 +59,5 @@ void ControlMap::SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */) {
             QuickSortArray24(&entry->unk30, &cmp, 0, count - 1);
         ++it;
     } while (it != end);
-    (*(int*)&self->unk12C) = keyBase;
+    (*(int*)&self->gamePadType) = keyBase;
 }

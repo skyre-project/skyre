@@ -323,7 +323,7 @@ void TESWeatherList::CopyComponent(Struct_14030a1c0* srcList /* src: GUESS (medi
                 Struct_14030a1c0_srcNode* tail = (Struct_14030a1c0_srcNode*)self;  // src: GUESS (medium)
                 while (walk) {
                     tail = (Struct_14030a1c0_srcNode*)walk;
-                    walk = walk->unk08;
+                    walk = walk->next;
                 }
                 if (tail->weatherEntry) {
                     if (MemoryManager_Instance_uiinitFence != 2)
@@ -359,8 +359,8 @@ __int64* TESWeatherList::FlushList() {
     // Second list: detach each entry, release the current head, then free the entry.
     Struct_14030a310* cur = (Struct_14030a310*)*(__int64*)&self->dataHeader.flags;  // src: GUESS (medium)
     while (cur) {
-        ret = (__int64*)&cur->unk08;
-        cur = cur->unk08;
+        ret = (__int64*)&cur->next;
+        cur = cur->next;
         *ret = 0;
         Struct_14030a310* listHead = (Struct_14030a310*)*(__int64*)&self->dataHeader.flags;  // src: GUESS (low)
         if (listHead) {

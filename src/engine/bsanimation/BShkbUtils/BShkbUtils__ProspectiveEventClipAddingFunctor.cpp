@@ -201,16 +201,16 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
                         do {
                             Struct_140be3ac0_cand* cand = (Struct_140be3ac0_cand*)&((Struct_140be3ac0_data_el*)candidates.data)[j];  // src: GUESS (medium) inner candidate
                             if (cand->stateMachine) {
-                                char* savedParent = (char*)((Struct_140be3ac0*)cursor)->unk08;  // src: GUESS (low) [retyped cursor -> Struct_140be3ac0: GUESS (confidence: low), read off the code]
+                                char* savedParent = (char*)((Struct_140be3ac0*)cursor)->parentOverride;  // src: GUESS (low) [retyped cursor -> Struct_140be3ac0: GUESS (confidence: low), read off the code]
                                 char* newParent = savedParent;  // src: GUESS (low)
                                 if (cand->parentOverride)
                                     newParent = (char*)cand->parentOverride;
-                                ((Struct_140be3ac0*)cursor)->unk08 = newParent;
+                                ((Struct_140be3ac0*)cursor)->parentOverride = newParent;
                                 ((Struct_140be3ac0_d*)(&key.d))->stateId = cand->stateId;
                                 char childHit = ((char (*)(char*, char*, void*, void*, void*))(*(const BShkbUtils__ProspectiveEventClipAddingFunctor_vtbl**)this)->operator___6)((char*)this, cursor, cand->stateMachine, &key, leafSink);  // src: GUESS (low)
                                 if (childHit || anyHit)
                                     anyHit = 1;
-                                ((Struct_140be3ac0*)cursor)->unk08 = savedParent;
+                                ((Struct_140be3ac0*)cursor)->parentOverride = savedParent;
                                 count = candidates.size;
                             }
                             j = (unsigned)(j + 1);

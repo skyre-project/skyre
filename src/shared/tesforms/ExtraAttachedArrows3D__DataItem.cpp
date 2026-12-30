@@ -452,7 +452,7 @@ long long ExtraAttachedArrows3D__DataItem::Release() {
         if ((int)result == 1)
             result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
     }
-    self->unk08 = 0;
+    self->startTime = 0;
     self->source = nullptr;
     return result;
 }

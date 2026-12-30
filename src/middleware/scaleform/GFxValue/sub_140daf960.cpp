@@ -11,7 +11,7 @@ extern "C" void sub_140daf960(GASPointObject* pointObject /* src: GUESS (high) *
     };
     Loc loc;
     char flag;
-    char* obj = (char*)&pointObject->unk20;
+    char* obj = (char*)&pointObject->objectInterface;
     char* p = (char*)&(void*)env->StringContext_pContext;
     char* vt = *(char**)obj;
     loc.v = *pos;

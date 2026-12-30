@@ -868,7 +868,7 @@ void CombatState::Destruct_140855b10() noexcept {
 __int64 CombatState::DoInitialUpdate() {
     SKD_FN(140855b90);
     Struct_1406c6e80* self /* src: GUESS (medium) */ = (Struct_1406c6e80*)this;
-    Struct_140855b90_child* child = (Struct_140855b90_child*)self->unk98;  // src: GUESS (medium)
+    Struct_140855b90_child* child = (Struct_140855b90_child*)self->combatController;  // src: GUESS (medium)
     Struct_140855b90_target* target;  // src: GUESS (medium)
     int handleId;  // src: GUESS (medium)
     char* resolved = 0;  // src: GUESS (medium)
@@ -1244,12 +1244,12 @@ char CombatState::UpdateDetection(Actor* target /* src: GUESS (medium) */, Detec
     SKD_FN(140857030);
     Struct_1406c6e80* self /* src: GUESS (medium) */ = (Struct_1406c6e80*)this;
     unsigned keyOut;  // src: GUESS (medium) out-param of sub_140687400
-    int expectedKey = ((Struct_140857030_unk98*)self->unk98)->targetHandle;  // src: GUESS (medium) key stored in the +0x98 object
+    int expectedKey = ((Struct_140857030_unk98*)self->combatController)->targetHandle;  // src: GUESS (medium) key stored in the +0x98 object
     unsigned* found = ((Actor*)target)->GetActorHandle(&keyOut);  // src: GUESS (medium) lookup result pointer
     uintptr_t ret = (uintptr_t)found;  // src: GUESS (low) return value holder
     if ((int)*found == expectedKey) {
         keyOut = 0;
-        ((bool (*)(void* p, Actor* a2, void* out, void* p4, void* p5, void* p6))CombatGroup_GetTargetDetectionData)(*(void**)(self->unk98), target, &keyOut, &self->unk20[0], &self->unk07, &self->unk06);
+        ((bool (*)(void* p, Actor* a2, void* out, void* p4, void* p5, void* p6))CombatGroup_GetTargetDetectionData)(*(void**)(self->combatController), target, &keyOut, &self->unk20[0], &self->unk07, &self->unk06);
         self->unk05 = (int)keyOut > 0;
         self->unk08 = 0;
         ret = ((char)record->has360LOS == 0);
@@ -1268,7 +1268,7 @@ char CombatState::UpdateDetection(Actor* target /* src: GUESS (medium) */, Detec
                 ret = *(unsigned int*)&record->lastSeenLocation.z;
                 self->unk18 = ret;
             }
-            Actor* owner = (Actor*)self->unk98;  // src: GUESS (medium) object whose flag gates the refresh call
+            Actor* owner = (Actor*)self->combatController;  // src: GUESS (medium) object whose flag gates the refresh call
             if (((char*)&owner->data.objectReference)[3])
                 ((void (*)(void* self, char v))CombatController_SetInactive)(owner, 0);
         }
@@ -1488,7 +1488,7 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
     SKD_FN(140856190);
     Struct_1406c6e80* self /* src: GUESS (medium) */ = (Struct_1406c6e80*)this;
     // self+0x98 holds a handle whose owner must pass the check before registering
-    if (!CombatController_IsFleeing(self->unk98))
+    if (!CombatController_IsFleeing(self->combatController))
         return;
     TESBoundObject* baseForm = ref->data.objectReference;  // src: GUESS (medium)
     // only forms of type 0x1D (formType byte at 0x1A) are registered
@@ -1497,7 +1497,7 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
     if (!((uintptr_t (*)(char*))TESObjectREFR_GetTeleport)((char*)ref))
         return;
 
-    Struct_140856190_manager* manager = ((Struct_140856190_unk98*)self->unk98)->blackboard;  // src: GUESS (medium)
+    Struct_140856190_manager* manager = ((Struct_140856190_unk98*)self->combatController)->blackboard;  // src: GUESS (medium)
     Opaque_140856190_targetKey* targetKey = (Opaque_140856190_targetKey*)&g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp;  // src: GUESS (medium) (address of the static key)
     float initVal = AITimer_fTimer;  // src: GUESS (medium) (-FLT_MAX initial value)
     unsigned hash;  // src: GUESS (medium) (hash of targetKey, filled by sub_140ce25f0)

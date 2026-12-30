@@ -29,14 +29,14 @@ BSEventNotifyControl ItemCraftedToMiscStatHandler::ProcessEvent(ItemCrafted__Eve
         } else {
             switch ((unsigned char)form->formType) {
             case 0x1A:
-                if (state->unk08) {
+                if (state->isNewItem) {
                     MiscStatManager_Increment(TESTrackedEvents_strArmorMade, 1);
                 } else {
                     MiscStatManager_Increment(TESTrackedEvents_strArmorImproved, 0);
                 }
                 break;
             case 0x29:
-                MiscStatManager_Increment(!state->unk08 ? TESTrackedEvents_strWeaponsImproved : TESTrackedEvents_strWeaponsMade, state->unk08 != 0);
+                MiscStatManager_Increment(!state->isNewItem ? TESTrackedEvents_strWeaponsImproved : TESTrackedEvents_strWeaponsMade, state->isNewItem != 0);
                 break;
             case 0x2E:
                 MiscStatManager_Increment(((MagicItem*)form)->IsPoison() ? TESTrackedEvents_strPoisonsMixed : TESTrackedEvents_strPotionsMixed, 1);

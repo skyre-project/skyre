@@ -44,7 +44,7 @@ extern "C" unsigned sub_140ed6c60(unsigned long long* self, unsigned* state, voi
         *state |= ioResult;
         BSSystemFileAsyncFunctor_Wait(&asyncFn, true);
         u64 bytesRead = asyncFn.bytes;  // src: GUESS (high)
-        out->unk00 = bytesRead;
+        out->bytesRead = bytesRead;
         *self += bytesRead;
         switch (asyncFn.state) {
         case 0: break;

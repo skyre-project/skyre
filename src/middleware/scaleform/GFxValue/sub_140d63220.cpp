@@ -51,7 +51,7 @@ extern "C" char sub_140d63220(GFxSprite* self) {
         buffer[0] = tabFlags;
         Struct_140d63220_v11* constStringNode = (Struct_140d63220_v11*)GASStringManager_CreateConstStringNode(((Struct_140d63220_unk258*)self->ASEnvironment_StringContext_pContext)->unk4F8, "tabEnabled", 10, 0);
         ++constStringNode->unk10;
-        char memberFound = (*(char (**)(char*, char*, unsigned long long**, char*))((Struct_140d63220_unk20*)proto->unk20)->unk58)((char*)&proto->unk20, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
+        char memberFound = (*(char (**)(char*, char*, unsigned long long**, char*))((Struct_140d63220_unk20*)proto->objectInterface)->unk58)((char*)&proto->objectInterface, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
         if (--constStringNode->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)constStringNode);
         if (memberFound && buffer[0] && buffer[0] != 0xA) {

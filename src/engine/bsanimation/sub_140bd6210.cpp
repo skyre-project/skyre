@@ -67,7 +67,7 @@ extern "C" char sub_140bd6210(clib::BSTScatterTableBody* self, uint64_t* key /* 
         }
         uint32_t bucketMask = self->capacity - 1;  // src: GUESS (medium) (capacity - 1)
         Struct_140bd6210* bucket = (Struct_140bd6210*)(buckets + 0xA8ULL * (keyHash & bucketMask));  // src: GUESS (medium) (home bucket)
-        if (bucket->unkA0 == nullptr) {
+        if (bucket->next == nullptr) {
             // Home bucket is empty: place the new node directly.
             ScatterTable_Entry_ctor(bucket, (uint64_t)self->sentinel, key, val);
             --self->free;
@@ -108,8 +108,8 @@ extern "C" char sub_140bd6210(clib::BSTScatterTableBody* self, uint64_t* key /* 
         Struct_140bd6210_homeBucket* homeBucket = (Struct_140bd6210_homeBucket*)(buckets + 0xA8ULL * (headHashOut & (self->capacity - 1)));  // src: GUESS (medium) (occupant's home bucket)
         if ((char*)bucket == (char*)homeBucket) {
             // Occupant is in its own home bucket: new node goes into the free slot, chained after it.
-            ScatterTable_Entry_ctor(freeSlot, (uint64_t)bucket->unkA0, key, val);
-            *(char**)&bucket->unkA0 = freeSlot;
+            ScatterTable_Entry_ctor(freeSlot, (uint64_t)bucket->next, key, val);
+            *(char**)&bucket->next = freeSlot;
         } else {
             // Occupant is displaced: find its predecessor, move it to the free slot, then insert the new node.
             for (Struct_140bd6210_walker* walker = (Struct_140bd6210_walker*)homeBucket->next; (char*)walker != (char*)bucket; walker = (Struct_140bd6210_walker*)walker->next)  // src: GUESS (medium) (chain walker)

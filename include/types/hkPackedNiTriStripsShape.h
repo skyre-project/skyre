@@ -44,7 +44,7 @@ struct hkPackedNiTriStripsShape : public hkpShapeCollection {
     // flat union member was: const hkPackedNiTriStripsShape_vtbl* vtbl;    // classhdr: vtable access
 
     unsigned char _pad_30[0x48];
-    void* unk78;                              // 78
+    void* meshData;                           // 78  // src: GUESS (confidence: medium) (holds triangle count and the table of sub parts)
     unsigned char unk80[0x10];                // 80
     float unk90;                              // 90
     unsigned char _pad_94[0x4];
@@ -58,6 +58,6 @@ static_assert(offsetof(hkPackedNiTriStripsShape, type) == 0x18, "hkPackedNiTriSt
 // inherit.py: base hkpShapeContainer at 0x20 (was offsetof(hkPackedNiTriStripsShape, __vftable_hkpShapeContainer_); `inherit.py verify` checks it)
 static_assert(offsetof(hkPackedNiTriStripsShape, disableWelding) == 0x28, "hkPackedNiTriStripsShape layout");
 static_assert(offsetof(hkPackedNiTriStripsShape, collectionType) == 0x29, "hkPackedNiTriStripsShape layout");
-static_assert(offsetof(hkPackedNiTriStripsShape, unk78) == 0x78, "hkPackedNiTriStripsShape layout");
+static_assert(offsetof(hkPackedNiTriStripsShape, meshData) == 0x78, "hkPackedNiTriStripsShape layout");
 static_assert(offsetof(hkPackedNiTriStripsShape, unk80) == 0x80, "hkPackedNiTriStripsShape layout");
 static_assert(offsetof(hkPackedNiTriStripsShape, unk90) == 0x90, "hkPackedNiTriStripsShape layout");

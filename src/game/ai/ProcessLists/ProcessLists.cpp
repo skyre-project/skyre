@@ -2601,7 +2601,7 @@ int ProcessLists::ForHighProcessArray(Struct_1407ef290* filter /* src: GUESS (lo
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)((unsigned*)this->highActorHandles.data + i, &refPtr);
         TESObjectREFR* refr = refPtr;  // src: GUESS (medium) handle target
         if (refr) {
-            Actor* excluded = (Actor*)(filter->unk00);  // src: GUESS (medium) entry skipped by identity/hostility test
+            Actor* excluded = (Actor*)(filter->excludedActor);  // src: GUESS (medium) entry skipped by identity/hostility test
             if (((char*)refr) != (char*)excluded) {
                 if (!excluded || Actor_GetHostileToActor((Actor*)refr, excluded)) {
                     Struct_1407ef290_origin* origin = (Struct_1407ef290_origin*)*(char**)&filter->unk08;  // src: GUESS (medium) reference point for distance
@@ -2618,8 +2618,8 @@ int ProcessLists::ForHighProcessArray(Struct_1407ef290* filter /* src: GUESS (lo
                                 long long callBuf[13];  // src: GUESS (low) 0x68-byte scratch buffer
                                 NonActorMagicCaster_ctor_d8d20(callBuf);
                                 char* dispatch;  // src: GUESS (low) object whose vfunc is invoked
-                                if (filter->unk00)
-                                    dispatch = ((char* (*)(char*, int))(*(const TESObjectREFR_vtbl**)((char*)filter->unk00))->GetMagicCaster)((char*)filter->unk00, 3);  // class: GUESS (confidence: medium) (read, not recorded)
+                                if (filter->excludedActor)
+                                    dispatch = ((char* (*)(char*, int))(*(const TESObjectREFR_vtbl**)((char*)filter->excludedActor))->GetMagicCaster)((char*)filter->excludedActor, 3);  // class: GUESS (confidence: medium) (read, not recorded)
                                 else
                                     dispatch = (char*)((Struct_1407ef290_callBuf*)callBuf)->magicCaster;  // retail lea rcx,[rsp+0x60]: the caster sub-object of callBuf (rsp+0x50; sub_1405d8d20 sets its vtable at +0x10)
                                 ((void (*)(char*, void*, long long, char*, float, char, float, long long))(*(const MagicCaster_vtbl**)dispatch)->CastSpellImmediate)(dispatch, target, 0, (char*)refr, 1.0f, 0, ((Struct_1407ef290_unk08*)filter->unk08)->magnitudeOverride, 0);  // class: GUESS (confidence: medium) (read, not recorded)

@@ -11,8 +11,8 @@
 
 struct Struct_1401f6f50 {
     unsigned char _pad_0[0x10];
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t attachKey;                       // 10  std::uint64_t  // src: GUESS (confidence: medium) (hashed and compared to find the entry in the attach map)
 };
 
 static_assert(sizeof(Struct_1401f6f50) == 0x18, "Struct_1401f6f50 layout");
-static_assert(offsetof(Struct_1401f6f50, unk10) == 0x10, "Struct_1401f6f50 layout");
+static_assert(offsetof(Struct_1401f6f50, attachKey) == 0x10, "Struct_1401f6f50 layout");

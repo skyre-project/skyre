@@ -17,7 +17,7 @@ struct Struct_140f22760 {
     unsigned char _pad_30[0x18];
     void* unk48;                              // 48
     unsigned char _pad_50[0x10];
-    void* unk60;                              // 60
+    void* worldVertices;                      // 60  // src: GUESS (confidence: medium) (created when missing, then updated before the test)
 };
 
 static_assert(sizeof(Struct_140f22760) == 0x68, "Struct_140f22760 layout");
@@ -25,4 +25,4 @@ static_assert(offsetof(Struct_140f22760, unk24) == 0x24, "Struct_140f22760 layou
 static_assert(offsetof(Struct_140f22760, unk28) == 0x28, "Struct_140f22760 layout");
 static_assert(offsetof(Struct_140f22760, unk2C) == 0x2C, "Struct_140f22760 layout");
 static_assert(offsetof(Struct_140f22760, unk48) == 0x48, "Struct_140f22760 layout");
-static_assert(offsetof(Struct_140f22760, unk60) == 0x60, "Struct_140f22760 layout");
+static_assert(offsetof(Struct_140f22760, worldVertices) == 0x60, "Struct_140f22760 layout");

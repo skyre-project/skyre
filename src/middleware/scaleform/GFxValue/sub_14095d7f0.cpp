@@ -132,11 +132,11 @@ extern "C" void sub_14095d7f0() {
 
     CallbackObj* cb = new CallbackObj();
     Struct_14095d7f0* owner = (Struct_14095d7f0*)g_pMessageBoxData;
-    CallbackObj* oldCb = (CallbackObj*)owner->unk40;
+    CallbackObj* oldCb = (CallbackObj*)owner->callback;
     if (cb != oldCb) {
         if (cb)
             _InterlockedIncrement(&cb->refCount);
-        owner->unk40 = cb;
+        owner->callback = cb;
         if (oldCb) {
             if (_InterlockedExchangeAdd(&oldCb->refCount, -1) == 1)
                 (**(void (**)(void*, int))oldCb->vftable)(oldCb, 1);

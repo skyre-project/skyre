@@ -39,7 +39,7 @@ extern "C" int* GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(void*, void*);  
 extern "C" void GEvent_SetEvent(void*);  // 140d76740
 extern "C" void sub_140d08160(GFxResourceLib__ResourceSlot* self, Struct_140d08160_res* res) {
     GFxResourceWeakLib* owner = self->pLib;
-    EnterCriticalSection(&owner->unk18);
+    EnterCriticalSection(&owner->lock);
     _InterlockedExchangeAdd((long*)&res->refCount, 1);
     self->pResource = res;
     self->State = 1;
@@ -50,5 +50,5 @@ extern "C" void sub_140d08160(GFxResourceLib__ResourceSlot* self, Struct_140d081
         res->pLib = self->pLib;
         GEvent_SetEvent(((Struct_140d08160_unk10*)self)->resolveEvent);
     }
-    LeaveCriticalSection(&owner->unk18);
+    LeaveCriticalSection(&owner->lock);
 }

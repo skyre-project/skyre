@@ -19,7 +19,7 @@ struct GParagraph {
     uint64_t unk20;                          // 20
     uint64_t unk28;                          // 28
     uint64_t unk30;                          // 30
-    uint64_t unk38;                          // 38
+    uint64_t startIndex;                     // 38  // src: GUESS (confidence: medium) (added to a run's index to get its position in the text)
     uint32_t uniqueID;                       // 40  // src: GUESS (confidence: medium) (assigned from an incrementing counter in the constructor context)
     uint16_t unk44;                          // 44
 };

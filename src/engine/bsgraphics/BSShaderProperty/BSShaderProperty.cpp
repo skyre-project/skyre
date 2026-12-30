@@ -338,7 +338,7 @@ void* BSShaderProperty::DestroyMembers() {
         if (_InterlockedExchangeAdd(effectRef, -1) == 1) {
             Struct_1414e7640* block = (Struct_1414e7640*)this->effectData; // src: GUESS (medium)
             if (block) {
-                Opaque_1414e7640_member* member = (Opaque_1414e7640_member*)(block->unk20); // src: GUESS (low)
+                Opaque_1414e7640_member* member = (Opaque_1414e7640_member*)(block->effectTexture); // src: GUESS (low)
                 if (member) releaseRef(member);
                 member = (Opaque_1414e7640_member*)(block->unk18);
                 if (member) releaseRef(member);

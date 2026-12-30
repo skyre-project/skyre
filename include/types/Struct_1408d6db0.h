@@ -12,9 +12,9 @@
 struct Struct_1408d6db0 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x4];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t stackSize;                       // 0C  std::uint32_t  // src: GUESS (confidence: medium) (used size of the stack, lowered when an entry is popped)
 };
 
 static_assert(sizeof(Struct_1408d6db0) == 0x10, "Struct_1408d6db0 layout");
 static_assert(offsetof(Struct_1408d6db0, unk00) == 0x00, "Struct_1408d6db0 layout");
-static_assert(offsetof(Struct_1408d6db0, unk0C) == 0x0C, "Struct_1408d6db0 layout");
+static_assert(offsetof(Struct_1408d6db0, stackSize) == 0x0C, "Struct_1408d6db0 layout");

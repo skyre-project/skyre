@@ -11,11 +11,11 @@
 
 struct Struct_140ad5030 {
     unsigned char _pad_0[0x50];
-    void* unk50;                              // 50
+    void* characterSetup;                     // 50  // src: GUESS (confidence: low) (leads to the character data with foot setup)
     unsigned char _pad_58[0x30];
     void* unk88;                              // 88
 };
 
 static_assert(sizeof(Struct_140ad5030) == 0x90, "Struct_140ad5030 layout");
-static_assert(offsetof(Struct_140ad5030, unk50) == 0x50, "Struct_140ad5030 layout");
+static_assert(offsetof(Struct_140ad5030, characterSetup) == 0x50, "Struct_140ad5030 layout");
 static_assert(offsetof(Struct_140ad5030, unk88) == 0x88, "Struct_140ad5030 layout");

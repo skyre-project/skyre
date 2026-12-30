@@ -25,7 +25,7 @@ extern "C" GFxDrawingContext* sub_140e06900(GFxDrawingContext* self) {
         imageTag = GFxShapeWithStyles_ctor_249e0(imageTag, 0x1ff0);
     *(void**)&self->Shapes = imageTag;
     sub_140e247a0((char*)&self->PathPacker_Fill0);
-    GFxFillStyle_ctor_037f0((char*)&self->unk60);
+    GFxFillStyle_ctor_037f0((char*)&self->fillStyle);
     sub_140e03a20((char*)&self->LineStyle);
     *(uint16_t*)&self->NewShapeFlag = 0;
     return self;

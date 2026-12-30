@@ -18,7 +18,7 @@ extern "C" long long sub_14050e210(unsigned long long arenaBase /* src: GUESS (m
                 BSFixedString_Release((clib::BSFixedString*)&((BSResourceCacheSlot*)blockAddr)->payload);
                 unsigned int spinCount = 0;  // src: GUESS (medium)
                 // pick a slot by bumping a shared counter, then CAS-claim it
-                unsigned long long slotAddr = arenaBase + 8ULL * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)arenaBase)->unk8000, 1);  // src: GUESS (medium)
+                unsigned long long slotAddr = arenaBase + 8ULL * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)arenaBase)->freeSlotIndex, 1);  // src: GUESS (medium)
                 for (owner = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slotAddr)->freeBlocks, blockAddr, 0);
                      owner;
                      owner = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slotAddr)->freeBlocks, blockAddr, 0)) {

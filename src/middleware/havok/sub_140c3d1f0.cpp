@@ -12,12 +12,12 @@ extern "C" void hkNativePackfileUtils_unload(void*, int);  // 140c3cda0
 extern "C" void** sub_140c3d1f0(LOCALNAMESPACE__hkNativeResource* self) {
     self->unk00 = hkNativeResource_vftable;
     if (self->contents) {
-        hkNativePackfileUtils_unload(self->dataData, self->unk18);
+        hkNativePackfileUtils_unload(self->dataData, self->dataSize);
         self->contents = 0;
         self->contentsTypeName = 0;
     }
     int unk1C = self->unk1C;
-    self->unk18 = 0;
+    self->dataSize = 0;
     if (unk1C >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->dataData, (unsigned)unk1C & 0x3fffffffu);
     self->dataData = 0;

@@ -145,15 +145,15 @@ extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* owner /* src: GUESS (medium) 
 
     Struct_140dc7aa0* o = (Struct_140dc7aa0*)owner->prototype;
     if (o != 0) {
-        unsigned uv = (int)o->unk10 - 1;
-        o->unk10 = uv;
+        unsigned uv = (int)o->refCountAndFlags - 1;
+        o->refCountAndFlags = uv;
         if ((uv >> 0x1b & 1) == 0) {
             *(void**)&o->unk18 = (void*)((GRefCountBaseGC_323*)(*(long long*)&collector->pLastPtr->pRCC))->pPrev;
             *(void**)&o->unk08 = *(void**)(long long*)&collector->pLastPtr->pNext;
             *(long long*)(void**)&((GRefCountBaseGC_323*)(*(long long*)&collector->pLastPtr->pRCC))->pPrev = (long long)o;
             *(long long*)&collector->pLastPtr->pNext = (long long)o;
             collector->pLastPtr = (GRefCountBaseGC_323*)o;
-            o->unk10 = o->unk10 | 0x8000000;
+            o->refCountAndFlags = o->refCountAndFlags | 0x8000000;
         }
     }
 }

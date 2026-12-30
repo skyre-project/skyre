@@ -85,7 +85,7 @@ extern "C" long long sub_14092df60(FavoritesMenu* self, long long equipContext /
                     }
                 }
                 UIUtils_PlayMenuSound_920a0(str_UIFavorite);
-                self->unk71 = 1;
+                self->isRefreshPending = 1;
                 SendUIMessage_SendInventoryUpdateMessage((char*)g_pPlayer, 0);
             }
         }

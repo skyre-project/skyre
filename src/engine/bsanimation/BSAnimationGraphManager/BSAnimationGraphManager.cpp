@@ -1624,7 +1624,7 @@ unsigned char BSAnimationGraphManager::AddDependentManager(void* ctx /* src: GUE
 char BSAnimationGraphManager::RemoveDependentManager(void* other /* src: GUESS (low) */, void* src /* src: GUESS (low) */) {
     SKD_FN(140bc0fc0);
     Struct_140bc0e70* srcArr = (Struct_140bc0e70*)src;  // src: GUESS (confidence: low) (read off the code: src -> Struct_140bc0e70)
-    int srcCount = srcArr->unk10;  // src: GUESS (medium)
+    int srcCount = srcArr->entryCount;  // src: GUESS (medium)
     int selfCount = this->boundChannels.size;  // src: GUESS (medium)
     // ONE 0x28 scrap array (retail rsp0-0x30): head outArr + size block sizeBlock at +0x18 (rsp0-0x18); sub_140bc1ef0 reads
     // and grows the size at +0x18

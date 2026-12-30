@@ -63,7 +63,7 @@ extern "C" char* sub_140e474a0(GFxTextDocView* self, void* doc, GFxFontManager* 
     GFxTextLineBuffer_ctor(&self->LineBuffer_Lines);
     *(void**)&self->ViewRect = nullptr;
     self->ViewRect_Right = nullptr;
-    self->unk178 = 0;
+    self->revision = 0;
     self->pEditorKit = nullptr;
     self->Filter = GRefCountImplCore_vftable;
     self->Filter_RefCount = 1;

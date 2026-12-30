@@ -10,10 +10,10 @@
 
 
 struct Struct_14060a410 {
-    void* unk00;                              // 00
+    void* fileName;                           // 00  // src: GUESS (confidence: medium) (name checked on disk and looked up as plugin file)
     void* unk08;                              // 08
 };
 
 static_assert(sizeof(Struct_14060a410) == 0x10, "Struct_14060a410 layout");
-static_assert(offsetof(Struct_14060a410, unk00) == 0x00, "Struct_14060a410 layout");
+static_assert(offsetof(Struct_14060a410, fileName) == 0x00, "Struct_14060a410 layout");
 static_assert(offsetof(Struct_14060a410, unk08) == 0x08, "Struct_14060a410 layout");

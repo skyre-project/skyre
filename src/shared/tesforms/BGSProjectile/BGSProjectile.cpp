@@ -676,12 +676,12 @@ long long BGSProjectile::QueueModelsImpl(void* queueCollection /* src: GUESS (lo
     TESModel* ptrA = (TESModel*)(((char*)this) - 0x28);  // src: GUESS (low)
     if (!baseMinus68)
         ptrA = 0;
-    TESModelDB_TESQueuedHandles_AddRequest(vecA->unk00, ptrA, &rec0);
+    TESModelDB_TESQueuedHandles_AddRequest(vecA->queuedHandles, ptrA, &rec0);
     rec0 = 3;
     rec1 = 3;
     rec2 = 0x1010001;
     Struct_1401a83d0* vecB = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
-    TESModelDB_TESQueuedHandles_AddRequest(vecB->unk00, &this->data_80.tracerChance, &rec0);
+    TESModelDB_TESQueuedHandles_AddRequest(vecB->queuedHandles, &this->data_80.tracerChance, &rec0);
     Struct_140266630_subObj* subObj = (Struct_140266630_subObj*)this->model.data;  // src: GUESS (low)
     if (subObj)
         return (*(long long (**)(void*, void*, unsigned int, void*))(subObj->unk80)->unk20)(

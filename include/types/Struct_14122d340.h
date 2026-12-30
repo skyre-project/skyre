@@ -12,7 +12,7 @@
 struct Struct_14122d340 {
     uint32_t unk00;                           // 00  std::uint32_t
     unsigned char _pad_4[0x4];
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t obstacleCapacity;                 // 08  std::int32_t  // src: GUESS (confidence: low) (header of a small array: sign picks the storage inside the object)
     unsigned char _pad_C[0x4];
     uint8_t unk10[672];                       // 10  std::uint8_t [0x2A0]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint32_t unk2B0;                          // 2B0  std::uint32_t
@@ -26,7 +26,7 @@ struct Struct_14122d340 {
 
 static_assert(sizeof(Struct_14122d340) == 0x2F8, "Struct_14122d340 layout");
 static_assert(offsetof(Struct_14122d340, unk00) == 0x00, "Struct_14122d340 layout");
-static_assert(offsetof(Struct_14122d340, unk08) == 0x08, "Struct_14122d340 layout");
+static_assert(offsetof(Struct_14122d340, obstacleCapacity) == 0x08, "Struct_14122d340 layout");
 static_assert(offsetof(Struct_14122d340, unk10) == 0x10, "Struct_14122d340 layout");
 static_assert(offsetof(Struct_14122d340, unk2B0) == 0x2B0, "Struct_14122d340 layout");
 static_assert(offsetof(Struct_14122d340, result) == 0x2B8, "Struct_14122d340 layout");

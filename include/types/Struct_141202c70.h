@@ -25,7 +25,7 @@ struct Struct_141202c70 {
     uint32_t unk64;                           // 64  std::uint32_t
     uint32_t unk68;                           // 68  std::uint32_t
     float unk6C;                              // 6C
-    uint32_t unk70;                           // 70  std::uint32_t
+    uint32_t refCount;                        // 70  std::uint32_t  // src: GUESS (confidence: medium) (raised on copy, map is destroyed when it reaches zero)
     unsigned char _pad_74[0x4];
 };
 
@@ -41,4 +41,4 @@ static_assert(offsetof(Struct_141202c70, unk60) == 0x60, "Struct_141202c70 layou
 static_assert(offsetof(Struct_141202c70, unk64) == 0x64, "Struct_141202c70 layout");
 static_assert(offsetof(Struct_141202c70, unk68) == 0x68, "Struct_141202c70 layout");
 static_assert(offsetof(Struct_141202c70, unk6C) == 0x6C, "Struct_141202c70 layout");
-static_assert(offsetof(Struct_141202c70, unk70) == 0x70, "Struct_141202c70 layout");
+static_assert(offsetof(Struct_141202c70, refCount) == 0x70, "Struct_141202c70 layout");

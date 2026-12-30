@@ -61,13 +61,13 @@ extern "C" unsigned int sub_140ece880(unsigned int key /* src: GUESS (medium) */
             while (entry->key != key) {
                 prevEntry = (Struct_140ece880_prevEntry*)entry;
                 entry = (Struct_140ece880_entry*)entry->next;
-                if ((char*)entry == (char*)table->unk28)  // sentinel reached: key absent
+                if ((char*)entry == (char*)table->endMarker)  // sentinel reached: key absent
                     goto done;
             }
             *outValue = entry->mappedItem;
             found = 1;
             Struct_140ece880_nextEntry* nextEntry = (Struct_140ece880_nextEntry*)entry->next;  // src: GUESS (medium) chain successor
-            char* sentinel = (char*)table->unk28;  // src: GUESS (medium) end-of-chain sentinel
+            char* sentinel = (char*)table->endMarker;  // src: GUESS (medium) end-of-chain sentinel
             if ((char*)nextEntry == sentinel) {
                 if (prevEntry)
                     prevEntry->sentinel = sentinel;

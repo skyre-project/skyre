@@ -23,8 +23,8 @@ extern "C" void sub_140918650(Struct_1409177f0* self, unsigned int* item, long l
     unsigned int idx = BSTArray_FindInsertPlace_ByFloat(self, item, sortKey, &flag);
     if (idx != 0xFFFFFFFF) {
         ScrapAllocFunctor fn(((char*)self));
-        if (BSTArrayBase_InsertUninitialized(&self->unk18, &fn.vftable, (char*)self->unk08, self->unk10, idx, 8)) {
-            unsigned int* dst = (unsigned int*)(&((unsigned long long*)self->unk08)[idx]);
+        if (BSTArrayBase_InsertUninitialized(&self->unk18, &fn.vftable, (char*)self->entries, self->unk10, idx, 8)) {
+            unsigned int* dst = (unsigned int*)(&((unsigned long long*)self->entries)[idx]);
             dst[0] = item[0];
             dst[1] = item[1];
         }

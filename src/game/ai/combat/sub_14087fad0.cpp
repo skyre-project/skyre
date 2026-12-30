@@ -117,7 +117,7 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
 
     char* refA;  // src: GUESS (medium)
     unsigned handleA;  // src: GUESS (medium)
-    if (ctxA->unkC8 != 0) {
+    if (ctxA->cacheCount != 0) {
         refA = (char*)ctxA->unkD0;
         handleA = 0;
     } else {
@@ -139,7 +139,7 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
     Struct_14087fad0* ctxB = (Struct_14087fad0*)((Struct_14087fad0_unk158*)tlsBase->unk158)->combatController;  // src: GUESS (low)
     Character* refB;  // src: GUESS (medium) [retyped refB -> Character: GUESS (confidence: medium), read off the code]
     unsigned handleB;  // src: GUESS (medium)
-    if (ctxB->unkC8 != 0) {
+    if (ctxB->cacheCount != 0) {
         refB = (Character*)ctxB->unkD8;
         handleB = 0;
     } else {

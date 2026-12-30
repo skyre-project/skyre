@@ -19,7 +19,7 @@ extern "C" int hkString_strCmp(char* a, char* b);  // 140aa58f0
 
 extern "C" int sub_140b27a20(hkbClosestLocalFrameCollector* self, hkLocalFrame* frame /* src: LE_MAP */, float distance) {
     long long unk00 = (long long)frame->getName();
-    Struct_140b27a20_v6* unk80 = (Struct_140b27a20_v6*)self->unk80;
+    Struct_140b27a20_v6* unk80 = (Struct_140b27a20_v6*)self->namePattern;
     char* groupName = (char*)unk00;
     if (unk80) {
         unk00 = unk80->unk00;
@@ -28,13 +28,13 @@ extern "C" int sub_140b27a20(hkbClosestLocalFrameCollector* self, hkLocalFrame* 
                 if (!groupName)
                     return unk00;
                 int patternLength = hkString_strLen((char*)unk80);
-                unsigned char* v9 = (unsigned char*)self->unk80;
+                unsigned char* v9 = (unsigned char*)self->namePattern;
                 int savedLength = patternLength;
                 if (*v9 == 0x2A || v9[patternLength - 1] == 0x2A) {
                     unk00 = hkString_strLen(groupName);
                     if ((int)unk00 < savedLength - 1)
                         return unk00;
-                    Struct_140b27a20_v6* pattern = (Struct_140b27a20_v6*)self->unk80;
+                    Struct_140b27a20_v6* pattern = (Struct_140b27a20_v6*)self->namePattern;
                     if (pattern->unk00 == 0x2A)
                         unk00 = hkString_strCmp(groupName + ((int)unk00 - savedLength + 1), (char*)&pattern->unk01);
                     else

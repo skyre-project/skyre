@@ -21,7 +21,7 @@ extern "C" bool sub_1415e56b0(Struct_1415e56b0* self /* src: GUESS (high) */, in
     u64 rowIdx = 0;  // src: GUESS (medium) -- row index
     if (self->unk88 != 0) {
         do {
-            long long rowsArr = (long long)self->unk78;  // src: GUESS (medium) -- rows array
+            long long rowsArr = (long long)self->sizers;  // src: GUESS (medium) -- rows array
             long long rowOff = rowIdx * 8;  // src: GUESS (low) -- byte offset of row rowIdx
             unsigned long long childIdx = 0;  // src: GUESS (medium) -- child index within row
             Struct_1415e56b0_row* row = (Struct_1415e56b0_row*)*(long long**)(rowOff + rowsArr);  // src: GUESS (medium) -- current row
@@ -46,7 +46,7 @@ extern "C" bool sub_1415e56b0(Struct_1415e56b0* self /* src: GUESS (high) */, in
                         }
                         visibleSeen = visibleSeen + 1;
                     }
-                    rowsArr = (long long)self->unk78;
+                    rowsArr = (long long)self->sizers;
                     unsigned nextJ = (int)childIdx + 1;  // src: GUESS (low) -- next child index
                     childIdx = nextJ;
                 } while ((unsigned)childIdx < (unsigned)((*(long long*)(*(long long*)(rowOff + rowsArr) + 0x60) - *(long long*)(*(long long*)(rowOff + rowsArr) + 0x58)) >> 3));

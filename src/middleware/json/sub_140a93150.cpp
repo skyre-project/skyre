@@ -51,7 +51,7 @@ extern "C" void sub_140a93150(Struct_140a93150_self* writer /* src: GUESS (high)
     unsigned long long cookie = security_cookie ^ (unsigned long long)&cookie;
     Struct_140a93150_self* self = writer;
     Struct_140a873a0* comments = node->unk10;
-    if (comments && comments->unk00) {
+    if (comments && comments->commentBefore) {
         if ((self->styleFlags & 2) == 0) {
             void* stream = std_write_78a60(self->outputStream, 0xA);
             unsigned long long length = self->length;
@@ -64,7 +64,7 @@ extern "C" void sub_140a93150(Struct_140a93150_self* writer /* src: GUESS (high)
         StrTmp s;
         char* text;
         size_t textLength;
-        if (comments && (text = (char*)comments->unk00) != nullptr) {
+        if (comments && (text = (char*)comments->commentBefore) != nullptr) {
             *(__m128i*)&s.size = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
             s.u.sso[0] = 0;
             textLength = 0;

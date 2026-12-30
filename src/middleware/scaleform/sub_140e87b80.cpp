@@ -29,16 +29,16 @@ extern "C" long long sub_140e87b80(Struct_140e87b80_a1* self, unsigned int first
     spill[1] = secondVertex;
     unsigned long long vertexPair = *(unsigned long long*)spill;
     Struct_140e87b80* unk78 = (Struct_140e87b80*)&self->triangles;
-    unsigned long long unk00 = unk78->unk00;
+    unsigned long long unk00 = unk78->triangleCount;
     unsigned long long page = unk00 >> 8;
     if (page >= self->trianglePageCount) {
         GArrayPaged_AllocPage_87c70(unk78, page);
-        unk00 = unk78->unk00;
+        unk00 = unk78->triangleCount;
     }
     unsigned long long wordIndex = 3ULL * (unsigned char)unk00;
     char* result = ((char**)unk78->unk18)[page];
     ((Struct_140e87b80_result*)(&((unsigned int*)result)[wordIndex]))->firstPair = vertexPair;
     ((Struct_140e87b80_result*)(&((unsigned int*)result)[wordIndex]))->thirdVertex = thirdVertex;
-    ++unk78->unk00;
+    ++unk78->triangleCount;
     return (long long)result;
 }

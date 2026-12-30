@@ -83,7 +83,7 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* self /* src: GUESS (medium) *
             do {
                 Struct_140a87520_child1* child1 = (Struct_140a87520_child1*)Json_Value_at_7d920(container, index);
                 Struct_140a873a0* comments = (Struct_140a873a0*)child1->comments;
-                if ((comments && comments->unk00 != 0) ||
+                if ((comments && comments->commentBefore != 0) ||
                     (comments && comments->unk08 != 0) ||
                     (comments && comments->unk10 != 0)) {
                     isMultiLine = true;

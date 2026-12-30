@@ -2385,7 +2385,7 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                         haveEntry = true;
                         Struct_1403d17c0* entryArr = (Struct_1403d17c0*)e->val;  // src: GUESS (medium) per-key value array
                         sub_1403d17c0((char*)key, entryArr, g_PlayerCharacter_RefreshQuestTargets_data, *(unsigned char*)&this->playerFlags.escaping >> 7);
-                        if (entryArr->unk10 == 0) {
+                        if (entryArr->entryCount == 0) {
                             unsigned entryHash;
                             BSCRC32_CRC_8Bytes(&entryHash, key);
                             char* chainEntries = (char*)this->questTargets.entries;
@@ -2430,9 +2430,9 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                             }
                             if (entryArr->unk00) {
                                 BSTArrayHeapAllocator_Deallocate((void**)entryArr);
-                                entryArr->unk10 = 0;
+                                entryArr->entryCount = 0;
                             }
-                            BSTArrayBase_dtor_e0ca0(&entryArr->unk10);
+                            BSTArrayBase_dtor_e0ca0(&entryArr->entryCount);
                             BSTArrayHeapAllocator_dtor(entryArr);
                             operator_delete_sized(entryArr, 0x18);
                         }
@@ -3028,7 +3028,7 @@ char PlayerCharacter::GoToInteriorPrison() {
         TESObjectREFR* subRef = subObj->crimeData.factionJailMarker;  // src: GUESS (low)
         if (subRef) {
             DoorTeleportData* refData = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)subRef);  // src: GUESS (medium)
-            unsigned handle = refData->unk00;  // src: GUESS (medium)
+            unsigned handle = refData->linkedDoor;  // src: GUESS (medium)
             Struct_14075a180_smartPtr* smartPtr = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00:
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);

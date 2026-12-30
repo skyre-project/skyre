@@ -10,9 +10,9 @@
 
 struct Struct_140a92fa0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* outputStream;                       // 08  // src: GUESS (confidence: medium) (characters and line breaks are written to it)
     unsigned char _pad_10[0x18];
-    void* unk28;                              // 28
+    void* indentText;                         // 28  // src: GUESS (confidence: medium) (string written after a line break before a comment)
     unsigned char _pad_30[0x8];
     uint64_t unk38;                           // 38
     uint64_t unk40;                           // 40
@@ -26,8 +26,8 @@ struct Struct_140a92fa0 {
 };
 
 static_assert(sizeof(Struct_140a92fa0) == 0xE0, "Struct_140a92fa0 layout");
-static_assert(offsetof(Struct_140a92fa0, unk08) == 0x08, "Struct_140a92fa0 layout");
-static_assert(offsetof(Struct_140a92fa0, unk28) == 0x28, "Struct_140a92fa0 layout");
+static_assert(offsetof(Struct_140a92fa0, outputStream) == 0x08, "Struct_140a92fa0 layout");
+static_assert(offsetof(Struct_140a92fa0, indentText) == 0x28, "Struct_140a92fa0 layout");
 static_assert(offsetof(Struct_140a92fa0, unk38) == 0x38, "Struct_140a92fa0 layout");
 static_assert(offsetof(Struct_140a92fa0, unk40) == 0x40, "Struct_140a92fa0 layout");
 static_assert(offsetof(Struct_140a92fa0, unk60) == 0x60, "Struct_140a92fa0 layout");

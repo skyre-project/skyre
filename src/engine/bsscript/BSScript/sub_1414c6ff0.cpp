@@ -54,10 +54,10 @@ struct TreeRelease_1414c6ff0 : TreeAllocator_1414c6ff0 {
         self->unk0C -= 6;
     }
     self->unk10 = 0;
-    Struct_1414c2930* node = self->unk18;  // src: GUESS (medium) (free-list head at +0x18)
+    Struct_1414c2930* node = self->freeHead;  // src: GUESS (medium) (free-list head at +0x18)
     while (node) {
         Struct_1414c2930* cur = node;  // src: GUESS (medium) (current free-list entry)
-        node = node->unk30;
+        node = node->next;
         DeallocateFromScrapHeap(self, cur);
     }
     self->unk08 = 0;

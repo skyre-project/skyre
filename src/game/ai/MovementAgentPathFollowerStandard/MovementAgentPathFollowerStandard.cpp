@@ -1174,7 +1174,7 @@ inline void copy3(float* dst, const int* src) {
 inline void build_seg(float* seg, char* pts, unsigned i) {
     char* p0 = (char*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[i];
     char* p1 = (char*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[(unsigned)(i + 1)];
-    BSPathingSpline_SetKeys(seg, (float*)p0, (float*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)p0)->unk38, (float*)p1, (float*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)p1)->unk38);
+    BSPathingSpline_SetKeys(seg, (float*)p0, (float*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)p0)->tangent, (float*)p1, (float*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)p1)->tangent);
 }
 }
 extern "C" unsigned DAT_1420d3fc0;

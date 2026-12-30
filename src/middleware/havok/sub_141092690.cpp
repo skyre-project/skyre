@@ -114,7 +114,7 @@ struct HkAllocObj {
 
 extern "C" void sub_141092690(hkPrismaticConstraintCinfo* cinfoIn /* src: GUESS (medium) */, char* dataOut /* src: GUESS (medium) */, Struct_141092690_a3* cloneOpts /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    Struct_141092690_src* src = (Struct_141092690_src*)cinfoIn->unk08;
+    Struct_141092690_src* src = (Struct_141092690_src*)cinfoIn->constraintData;
     Struct_141092690_dst* dst = (Struct_141092690_dst*)dataOut;
     if (!dataOut) {
         dst = (Struct_141092690_dst*)(new HkAllocObj());

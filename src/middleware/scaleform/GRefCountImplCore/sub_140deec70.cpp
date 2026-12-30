@@ -37,7 +37,7 @@ extern "C" GImageInfoBase* GFxFillStyle_GetImageInfo(void* p, GFxDisplayContext*
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /* src: GUESS (medium) */, void* style /* src: GUESS (medium) */, void* mtx /* src: GUESS (medium) */) {
-    if (s->unk148) {
+    if (s->sliceCount) {
         GImageInfoBase* imageInfo = GFxFillStyle_GetImageInfo(style, context);
         if (imageInfo) {
             void* textureHandle = imageInfo->vtbl->GetTexture(imageInfo, *(void**)(((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->unk18));
@@ -57,7 +57,7 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
                 unsigned idx = 0;
                 float i = rectTop / (float)reloadedHeight;
                 float lastV;
-                while (idx < s->unk148) {
+                while (idx < s->sliceCount) {
                     unsigned sliceOffset = 9 * idx;
                     float scaledLeftU = scaleU * ARRAY_ELEMENT(Struct_140deec70_140deec70_el, s, idx)->unk14;
                     idx = idx + 1;
@@ -73,7 +73,7 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
             }
             char* X = ((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->unk18;
             (*(void (**)(void*, void*, unsigned, unsigned, unsigned, void*, void*, long long))(*(char**)X + 0x130))(
-                X, ((Struct_140deec70_s*)s)->unk04, s->unk148, 0u, s->unk148, textureHandle, mtx, 0LL);
+                X, ((Struct_140deec70_s*)s)->unk04, s->sliceCount, 0u, s->sliceCount, textureHandle, mtx, 0LL);
         }
     }
 }

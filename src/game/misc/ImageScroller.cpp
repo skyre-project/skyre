@@ -139,7 +139,7 @@ void ImageScroller::Draw() {
         (*(void (**)(void*, Rect4*))(*(uintptr_t*)&img + 0x40))(&img, &r);
 
         Struct_1416264e0* scrollMetrics = (Struct_1416264e0*)this->viewport;  // src: GUESS (medium) child of unk20
-        float val = scrollMetrics->unk14 * 2;  // src: GUESS (low) layout value
+        float val = scrollMetrics->viewportHeight * 2;  // src: GUESS (low) layout value
         *(uint64_t*)((char*)&img + 0xC) = 0;
         *(float*)((char*)&img + 0x14) = kFloat_3840;
         *(float*)((char*)&img + 0x18) = val;
@@ -197,18 +197,18 @@ char ImageScroller::GetItemAtPoint(float* point /* src: GUESS (medium) */, Struc
     Struct_1415c4db0_child* child = (Struct_1415c4db0_child*)*(char**)((char*)(*(void**)&this->images) + 8ull * this->selectedIndex);  // src: GUESS (medium)
     if (this->showsSingleImage) {
         out->unk00 = child->unk58;
-        out->unk0C = this->selectedIndex;
+        out->itemIndex = this->selectedIndex;
         return 1;
     }
     if ((*(unsigned char (**)(void*, float*, void*))(child->unk00)->unk20)(child, point, out)) {
-        out->unk0C = this->selectedIndex;
+        out->itemIndex = this->selectedIndex;
         return 1;
     }
     for (unsigned index = 0; index < (unsigned)this->images.size; ++index) {
         if ((unsigned)this->selectedIndex != index) {
             char* entry = *(char**)((char*)(*(void**)&this->images) + 8ull * index);  // src: GUESS (medium)
             if ((*(unsigned char (**)(void*, float*, void*))(*(char**)entry + 0x20))(entry, point, out)) {
-                out->unk0C = index;
+                out->itemIndex = index;
                 return 1;
             }
         }

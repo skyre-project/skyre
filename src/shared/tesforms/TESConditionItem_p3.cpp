@@ -44,7 +44,7 @@ void TESConditionItem::Load(TESFile* apFile /* name src: FO4_PDB */) {
     frame.q1 = 0;
     frame.d4 = 0;
     sub_1404a8390(&frame, apFile);
-    *(unsigned short*)&out->unk18 = frame.w;
+    *(unsigned short*)&out->functionIndex = frame.w;
     out->unk20 = frame.q0;
     out->unk28 = frame.q1;
     ((char*)&out->unk30)[1] = frame.b8;
@@ -55,23 +55,23 @@ void TESConditionItem::Load(TESFile* apFile /* name src: FO4_PDB */) {
     frame.q0 = 0;
     frame.q1 = 0;
     sub_1404a7200(&frame.w);
-    if (sub_1404a8e90(&out->unk18, nullptr)) {
+    if (sub_1404a8e90(&out->functionIndex, nullptr)) {
         // first sub-block (0x31534943) is optional
         out->unk20 = 0;
         if (apFile->NextChunk()) {
             if (apFile->GetCurrentSubRecordType() == 0x31534943 && apFile->actualChunkSize) {
                 apFile->ReadData(frame.buf, 0x104u);
-                TESParameters_SetParameter(&out->unk18, 0, frame.buf);
+                TESParameters_SetParameter(&out->functionIndex, 0, frame.buf);
             }
         }
     }
-    if (sub_1404a8e90(&out->unk18, (char*)1)) {
+    if (sub_1404a8e90(&out->functionIndex, (char*)1)) {
         // second sub-block (0x32534943) is optional
         out->unk28 = 0;
         if (apFile->NextChunk()) {
             if (apFile->GetCurrentSubRecordType() == 0x32534943 && apFile->actualChunkSize > 1u) {
                 apFile->ReadData(frame.buf, 0x104u);
-                TESParameters_SetParameter(&out->unk18, 1, frame.buf);
+                TESParameters_SetParameter(&out->functionIndex, 1, frame.buf);
             }
         }
     }

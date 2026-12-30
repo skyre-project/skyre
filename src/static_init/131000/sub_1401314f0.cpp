@@ -22,7 +22,7 @@ extern "C" char* std_vector_function_Emplace_reallocate(void* v, char* where, co
 
 // Vector-style append of a 0x40-byte record: tail-insert if at end, else fill slot via vfunc on val+0x38 and bump begin.
 extern "C" void sub_1401314f0(Struct_140131480* self, Struct_1401314f0_a2* val /* src: GUESS (medium) */) {
-    Struct_1401314f0_p* p = (Struct_1401314f0_p*)*(char**)&self->unk08;
+    Struct_1401314f0_p* p = (Struct_1401314f0_p*)*(char**)&self->end;
     if (*(char**)&self->unk10 == (char*)p) {
         std_vector_function_Emplace_reallocate((void*)self, (char*)p, val);
         return;
@@ -31,5 +31,5 @@ extern "C" void sub_1401314f0(Struct_140131480* self, Struct_1401314f0_a2* val /
     void** unk38 = (void**)val->unk38;
     if (unk38)
         p->unk38 = (*(void* (**)(void*, void*))(*(char**)unk38))(unk38, p);
-    *(char**)&self->unk08 += 0x40;
+    *(char**)&self->end += 0x40;
 }

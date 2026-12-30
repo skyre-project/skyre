@@ -1022,7 +1022,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
                         *(void**)aabbPhantom = vtbl_141827460;
                         aabbPhantom->Init((unsigned*)aabbCinfo);
                         ++bhkAabbPhantom_iCount;
-                        aabbPhantom->unk28 = 0;
+                        aabbPhantom->phantomFlags = 0;
                     }
                     BSTSmartPointer_assign_f8720(&this->loadedData->triggerPhantom, aabbPhantom);
                     FreeArr((int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->entryCount, (int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->capacity, (void*)((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->entries);
@@ -1091,11 +1091,11 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
             ++bhkPhantom_iCount;
             *(void**)shapePhantom = vtbl_1418286a8;
             ++bhkShapePhantom_iCount;
-            shapePhantom->unk28 = 0;
+            shapePhantom->phantomFlags = 0;
             *(void**)shapePhantom = vtbl_141828848;
             bhkSimpleShapePhantom_Init(shapePhantom, shapeCinfo);
             ++bhkSimpleShapePhantom_iCount;
-            shapePhantom->unk28 = 0;
+            shapePhantom->phantomFlags = 0;
         }
         // 3x4 column transform from the row-major 3x3 + translation
         alignas(16) float xform4x4[16];  // src: GUESS (medium)

@@ -108,8 +108,8 @@ extern "C" void sub_140930a00(char* ctx /* src: GUESS (low) */, Struct_140913eb0
 
     unsigned int tmpHandle;
     unsigned int handle;
-    if (changes->unk08) {
-        handle = *TESObjectREFR_GetHandle_f60c0(static_cast<char*>(changes->unk08), &tmpHandle);
+    if (changes->owner) {
+        handle = *TESObjectREFR_GetHandle_f60c0(static_cast<char*>(changes->owner), &tmpHandle);
     } else {
         handle = BSUntypedPointerHandle_16_10_hNull;
     }

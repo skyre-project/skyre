@@ -909,7 +909,7 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
 
     if (applyNow != 0) {
         Struct_1405466d0* r = (Struct_1405466d0*)sub_14019b980(collection);
-        BShkbHkxDB_QueuedHandles_SetCallback((long long)r->unk00, ((long long*)this), (void*)QueuedReference_DoTaskFinishedWork);
+        BShkbHkxDB_QueuedHandles_SetCallback((long long)r->queuedHandles, ((long long*)this), (void*)QueuedReference_DoTaskFinishedWork);
     }
 
     // ONE BSScrapArray as retail lays it out: ScrapHeap +0, data +8, capacity +0x10, size +0x18 (the size

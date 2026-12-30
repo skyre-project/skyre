@@ -215,7 +215,7 @@ LABEL_12:
 
     Struct_14118daa0* r9_ptr = (Struct_14118daa0*)self->renderTarget;
     char* ctx1 = (char*)self->deviceContext;
-    ((void (*)(char*, uint32_t, char*, uint64_t))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&r9_ptr->unk50, (uint64_t)r9_ptr->unk58);
+    ((void (*)(char*, uint32_t, char*, uint64_t))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&r9_ptr->renderTargetView, (uint64_t)r9_ptr->unk58);
 
     char* ctx2 = (char*)self->deviceContext;
     ((void (*)(char*, uint64_t, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, (uint64_t)self->currentStencilState, self->stencilReference);

@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140e6caa0_v6) == 0x10, "Struct_140e6caa0_v6 layout")
 }
 // Conditional virtual dispatch on this->+8 followed by lock-free refcount release of this->+8 and null store.
 extern "C" long long sub_140e6caa0(GImageInfo__GTexture__ChangeHandler* self, long long prenderer, int changeType) {
-    char* unk08 = (char*)self->unk08;
-    long long* texturePtr = (long long*)&self->unk08;
+    char* unk08 = (char*)self->texture;
+    long long* texturePtr = (long long*)&self->texture;
     long long result = 0;
     if (unk08 && (changeType == 2 || (changeType == 1 && self->unk18 == nullptr))) {
         char* p = (char*)self;

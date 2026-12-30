@@ -10,7 +10,7 @@ struct TESForm;
 
 struct ItemCrafted__Event {
     TESForm* item;                            // 00
-    bool unk08;                               // 08
+    bool isNewItem;                           // 08  // src: GUESS (confidence: medium) (true counts the item as made, false as improved)
     bool unk09;                               // 09
     bool unk0A;                               // 0A
     uint8_t pad0B;                            // 0B  std::uint8_t
@@ -19,7 +19,7 @@ struct ItemCrafted__Event {
 
 static_assert(sizeof(ItemCrafted__Event) == 0x10, "ItemCrafted__Event layout");
 static_assert(offsetof(ItemCrafted__Event, item) == 0x00, "ItemCrafted__Event layout");
-static_assert(offsetof(ItemCrafted__Event, unk08) == 0x08, "ItemCrafted__Event layout");
+static_assert(offsetof(ItemCrafted__Event, isNewItem) == 0x08, "ItemCrafted__Event layout");
 static_assert(offsetof(ItemCrafted__Event, unk09) == 0x09, "ItemCrafted__Event layout");
 static_assert(offsetof(ItemCrafted__Event, unk0A) == 0x0A, "ItemCrafted__Event layout");
 static_assert(offsetof(ItemCrafted__Event, pad0B) == 0x0B, "ItemCrafted__Event layout");

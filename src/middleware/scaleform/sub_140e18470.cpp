@@ -26,8 +26,8 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e18470(Struct_140e18470_b* dest /* src: GUESS (medium) */, Struct_140e17a90* object /* src: GUESS (low) */) {
     Struct_140e18470_b* b = dest;
-    Struct_140e18470* unk08 = object->unk08;
-    b->resourceId = *(unsigned*)object->unk00;
+    Struct_140e18470* unk08 = object->binding;
+    b->resourceId = *(unsigned*)object->resourceId;
     if (unk08->handleType == 0) {
         Opaque_140e18470_v4* resource = (Opaque_140e18470_v4*)(unk08->resource);
         if (resource)

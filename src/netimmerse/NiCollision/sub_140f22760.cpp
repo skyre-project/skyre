@@ -34,7 +34,7 @@ extern "C" __int64 sub_140f22760(float f /* src: GUESS (low) */, Struct_140f2276
     // Lazily initialise each sub-object when its slot at +0x60 is still empty.
     if (!subA->worldVertices)
         NiCollisionData_CreateWorldVertices(subA);
-    if (!subB->unk60)
+    if (!subB->worldVertices)
         NiCollisionData_CreateWorldVertices(subB);
     NiCollisionData_UpdateWorldVertices(subA);
     NiCollisionData_UpdateWorldVertices(subB);

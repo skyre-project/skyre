@@ -22,7 +22,7 @@ struct ScaleformTextEditState {
     unsigned char _pad_60[0x8];
     uint32_t unk68;                           // 68  std::uint32_t
     unsigned char _pad_6C[0x1C];
-    uint16_t unk88;                           // 88  std::uint16_t
+    uint16_t stateFlags;                      // 88  std::uint16_t  // src: GUESS (confidence: medium) (bits tested and set while editing)
     unsigned char _pad_8A[0x6];
 };
 
@@ -32,4 +32,4 @@ static_assert(offsetof(ScaleformTextEditState, cursorPos) == 0x30, "ScaleformTex
 static_assert(offsetof(ScaleformTextEditState, unk50) == 0x50, "ScaleformTextEditState layout");
 static_assert(offsetof(ScaleformTextEditState, unk58) == 0x58, "ScaleformTextEditState layout");
 static_assert(offsetof(ScaleformTextEditState, unk68) == 0x68, "ScaleformTextEditState layout");
-static_assert(offsetof(ScaleformTextEditState, unk88) == 0x88, "ScaleformTextEditState layout");
+static_assert(offsetof(ScaleformTextEditState, stateFlags) == 0x88, "ScaleformTextEditState layout");

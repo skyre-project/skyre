@@ -100,7 +100,7 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
     char* curSelf = 0;
     void** holder;
     long long idx;
-    void** unk18 = (void**)&self->unk18;
+    void** unk18 = (void**)&self->members;
     Struct_140d14930_tbl* tbl = (Struct_140d14930_tbl*)*unk18;
     if (tbl) {
         unsigned long long mask = tbl->mask;

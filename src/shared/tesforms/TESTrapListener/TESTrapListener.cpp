@@ -383,7 +383,7 @@ unsigned TESTrapListener::FindByKey(unsigned* key /* src: GUESS (medium) */) {
     TrapListenerNode* n = this->triggerHead;  // src: GUESS (medium) chain node cursor
     unsigned k = *key;  // src: GUESS (high) key value read once before the walk
     while (n) {
-        if ((unsigned int)n->trapId == k) return n->unk30;
+        if ((unsigned int)n->trapId == k) return n->targetCount;
         n = n->next;
     }
     return 0;
@@ -637,7 +637,7 @@ char TESTrapListener::MatchesTriggerTypeForHandle(int* handleIn /* src: GUESS (m
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&formId, (char**)&rec);
     int typeCode = rec->typeCode;  // src: GUESS (low)
     release_ref((char*)rec);
-    int cnt = node->unk30;  // src: GUESS (medium)
+    int cnt = node->targetCount;  // src: GUESS (medium)
     if (cnt > 0) {
         int* p = (int*)node->unk28;  // src: GUESS (medium)
         for (int i = 0; i < cnt; ++i, p += 2) {  // src: GUESS (low)

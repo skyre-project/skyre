@@ -298,9 +298,9 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
     if (!imageState) {
         float scaleY, scaleX;
         bool haveRaster = false;
-        if (savedShape->unk39) {
+        if (savedShape->designSize) {
             ((void (*)(void*, void*, float))VT(savedShape, 0x30))(savedShape, ((Struct_140ea11b0_a1*)self)->shape, 10.0f);  // retail +5f0 movss xmm2, [10.0]
-            scaleY = (float)(unsigned int)subpixelSize / (float)(unsigned int)(0x140 * savedShape->unk39);
+            scaleY = (float)(unsigned int)subpixelSize / (float)(unsigned int)(0x140 * savedShape->designSize);
             scaleX = (float)(unsigned int)shiftedBits * scaleY;
         } else {
             int upperTop = 0;

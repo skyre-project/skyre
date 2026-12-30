@@ -1914,9 +1914,9 @@ void TESObjectREFR::ReleaseDistantDeferredObjects() {
                             g_RemoveFromGlobalSimpleList_data = 0;
                             return;
                         }
-                        g_RemoveFromGlobalSimpleList_ptr = entry->unk08;
+                        g_RemoveFromGlobalSimpleList_ptr = entry->next;
                         g_RemoveFromGlobalSimpleList_data = entry->unk00;
-                        entry->unk08 = 0;
+                        entry->next = 0;
                         BSSimpleList_Clear_7f6b0((long long*)entry, 0, 0);
                         released = (long long)entry;
                     } else {

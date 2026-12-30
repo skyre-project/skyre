@@ -160,11 +160,11 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         do {
             long long argSlot = GASFnCall_Arg(fnCall, innerIndex);
             Struct_140d0f0b0* environment = (Struct_140d0f0b0*)fnCall->Env;
-            *(unsigned long long*)&environment->unk10 += 0x20;
-            unsigned long long unk10 = environment->unk10;
+            *(unsigned long long*)&environment->stackTop += 0x20;
+            unsigned long long unk10 = environment->stackTop;
             if (unk10 >= environment->unk20) {
-                GASPagedStack_GASValue_32_PushPage(&environment->unk10);
-                unk10 = environment->unk10;
+                GASPagedStack_GASValue_32_PushPage(&environment->stackTop);
+                unk10 = environment->stackTop;
             }
             GASValue_ctor_0b700((char*)unk10, (char*)argSlot);
             --innerIndex;
@@ -174,7 +174,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
     value.b[0] = 0;
     if (thisFunctionRef_Function) {
         Struct_140d0f0b0* environment = (Struct_140d0f0b0*)fnCall->Env;
-        int firstArgument = ((long long)((long long)environment->unk10 - (long long)environment->unk18) >> 5) +
+        int firstArgument = ((long long)((long long)environment->stackTop - (long long)environment->unk18) >> 5) +
                             0x20 * environment->unk38 - 0x20;
         Params p;
         initParams(p, &value, (void*)interfaceRef, environment, count, firstArgument);
@@ -212,7 +212,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         if (calledFunction)
             calledFunction->refCount = (calledFunction->refCount + 1) & 0x8fffffff;
         Struct_140d0f0b0* environment = (Struct_140d0f0b0*)fnCall->Env;
-        int nextArgument = ((long long)((long long)environment->unk10 - (long long)environment->unk18) >> 5) +
+        int nextArgument = ((long long)((long long)environment->stackTop - (long long)environment->unk18) >> 5) +
                            0x20 * environment->unk38 - 0x20;
         Params p;
         initParams(p, &value, (void*)interfaceRef, environment, count, nextArgument);

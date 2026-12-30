@@ -38,8 +38,8 @@ extern "C" void sub_140d310b0(GFxSprite* sprite /* src: GUESS (high) */, GFxMovi
         } while (cur);
 
         if (cur) {
-            sprite->pPlayNextOpt = cur->unkC0;
-            cur->unkC0 = sprite;
+            sprite->pPlayNextOpt = cur->playNext;
+            cur->playNext = sprite;
             sprite->stateFlags |= 0x80000u;
             movieRoot->Flags |= 0x400u;
             return;

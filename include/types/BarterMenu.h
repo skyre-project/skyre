@@ -46,7 +46,7 @@ struct BarterMenu : public IMenu {
     ItemCard* itemCard;                       // 38
     BottomBar* bottomBar;                     // 40
     clib::GFxValue root;                      // 48  GFxValue
-    uint64_t unk60;                           // 60  std::uint64_t
+    uint64_t selectedItem;                    // 60  std::uint64_t  // src: GUESS (confidence: low) (start of the search record used to find the selected item)
     uint64_t unk68;                           // 68  std::uint64_t
     uint64_t unk70;                           // 70  std::uint64_t
     uint8_t unk78;                            // 78  std::uint8_t
@@ -93,7 +93,7 @@ static_assert(offsetof(BarterMenu, itemList) == 0x30, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, itemCard) == 0x38, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, bottomBar) == 0x40, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, root) == 0x48, "BarterMenu layout");
-static_assert(offsetof(BarterMenu, unk60) == 0x60, "BarterMenu layout");
+static_assert(offsetof(BarterMenu, selectedItem) == 0x60, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, unk68) == 0x68, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, unk70) == 0x70, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, unk78) == 0x78, "BarterMenu layout");

@@ -78,7 +78,7 @@ extern "C" long long sub_1406df550(Struct_1406de5c0* equipCtx /* src: GUESS (med
         actor->SetSelectedPower(0);
         if (!bsa72_tls680 && ((char*)actor) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);
     }
-    if (equipCtx->unk01 && refreshHands) {
+    if (equipCtx->isReequipAllowed && refreshHands) {
         SpellItem* handA = (SpellItem*)PlayerCharacter_GetLastOneHandItem(g_pPlayer, 0);  // src: GUESS (low)
         SpellItem* handB = (SpellItem*)PlayerCharacter_GetLastOneHandItem(g_pPlayer, (void*)1);  // src: GUESS (low)
         PlayerCharacter_SetLastOneHandItem(g_pPlayer, 0, 0);

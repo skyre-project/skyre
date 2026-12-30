@@ -11,9 +11,9 @@
 
 struct Struct_1403cb8b0 {
     int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t usedTypesMask;                    // 08  std::int64_t  // src: GUESS (confidence: medium) (points to bits of the head part types already added)
 };
 
 static_assert(sizeof(Struct_1403cb8b0) == 0x10, "Struct_1403cb8b0 layout");
 static_assert(offsetof(Struct_1403cb8b0, unk00) == 0x00, "Struct_1403cb8b0 layout");
-static_assert(offsetof(Struct_1403cb8b0, unk08) == 0x08, "Struct_1403cb8b0 layout");
+static_assert(offsetof(Struct_1403cb8b0, usedTypesMask) == 0x08, "Struct_1403cb8b0 layout");

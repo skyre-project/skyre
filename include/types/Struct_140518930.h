@@ -11,7 +11,7 @@
 
 struct Struct_140518930 {
     unsigned char _pad_0[0x40];
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t nodeFlags;                       // 40  std::uint32_t  // src: GUESS (confidence: medium) (bits telling whether the terrain node lies in the loaded range)
     unsigned char _pad_44[0x4];
     int16_t unk48;                            // 48  std::int16_t
     int16_t unk4A;                            // 4A  std::int16_t
@@ -19,6 +19,6 @@ struct Struct_140518930 {
 };
 
 static_assert(sizeof(Struct_140518930) == 0x50, "Struct_140518930 layout");
-static_assert(offsetof(Struct_140518930, unk40) == 0x40, "Struct_140518930 layout");
+static_assert(offsetof(Struct_140518930, nodeFlags) == 0x40, "Struct_140518930 layout");
 static_assert(offsetof(Struct_140518930, unk48) == 0x48, "Struct_140518930 layout");
 static_assert(offsetof(Struct_140518930, unk4A) == 0x4A, "Struct_140518930 layout");

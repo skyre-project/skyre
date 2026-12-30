@@ -9,7 +9,7 @@ extern "C" GASTextFormatObject* GASTextFormatObject_ctor(void* a, GASEnvironment
 
 extern "C" GASObject* sub_140dc8a10(GASTextFormatCtorFunction* ctx /* src: GUESS (low) */, GASEnvironment* task /* src: GUESS (medium) */) {
     Struct_140d16ab0* subsystem = (Struct_140d16ab0*)(*(int64_t*)&task->StringContext_pContext);  // src: GUESS (low)
-    void* manager = subsystem->unk520;  // src: GUESS (low)
+    void* manager = subsystem->heap;  // src: GUESS (low)
     void* fetched = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)manager + 0x50))(manager, 0xD0u, 0u);  // src: GUESS (low)
     if (fetched)
         return (GASObject*)GASTextFormatObject_ctor(fetched, task);  // src: GUESS (low)

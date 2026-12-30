@@ -75,7 +75,7 @@ extern "C" void sub_140a00040(BSScript__Internal__VirtualMachine* self /* src: G
         } else {
             // attach the node to the first free slot, then clear the flag
             for (node = (Struct_1407309b0*)found->unk08; node; node = (Struct_1407309b0*)node->unk08) {
-                nodeObj = (BaseExtraList*)node->unk00;
+                nodeObj = (BaseExtraList*)node->extraList;
                 if (!nodeObj || !slotFree) break;
                 if (ExtraDataList_IsWorn(nodeObj, 1, 0)) {
                     ExtraCannotWear_ctor(nodeObj, setFlag);

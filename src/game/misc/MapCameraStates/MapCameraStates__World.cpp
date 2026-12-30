@@ -490,7 +490,7 @@ void MapCameraStates__World::Update_140997a50() {
     float* world = (float*)mapMgr->world;  // src: GUESS (medium) worldspace, float bounds at 0x70..0x73
     if (TESCamera_GetCameraRoot((char*)mapMgr, (void**)&camGuard.p) && world) {
         Struct_140996740* northData = (Struct_140996740*)TESWorldSpace_GetWorldMapData(world);  // src: GUESS (low) heading source
-        float pitchRel = *(float*)(((char*)this) + 0x54) - (northData->unk18 * 0.017453292f);  // src: GUESS (medium) degrees->radians
+        float pitchRel = *(float*)(((char*)this) + 0x54) - (northData->northRotation * 0.017453292f);  // src: GUESS (medium) degrees->radians
         float yaw = *(float*)(((char*)this) + 0x50);  // src: GUESS (medium) yaw
         TESCamera* mgr = (TESCamera*)*(char**)(((char*)this) + 0x10);
         float dYaw = dt * mgr->rotationInput.unk00;

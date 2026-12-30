@@ -18,7 +18,7 @@ extern "C" void GFxAmpViewStats_SetMovieDef(void* a, void* b);  // 140deb9d0
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 
 extern "C" GFxMovieRoot* sub_140d7eb40(GFxMovieDefImpl* self, Struct_140d51380* memContext /* src: GUESS (medium) */, bool initFirstFrame) {
-    void* obj = memContext->unk10;
+    void* obj = memContext->heap;
     void* rootMemory = (*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x2bf0, 0);
     if (!rootMemory)
         return 0;

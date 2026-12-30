@@ -21,8 +21,8 @@ extern "C" char DAT_141a35c08[];
 extern "C" void** sub_140dbfbf0(GASMouse* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, environment);
     ((void**)self)[0] = GASMouse_vftable;
-    self->unk20 = GASMouse_vftable_GASObjectInterface;
+    self->objectInterface = GASMouse_vftable_GASObjectInterface;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x1b);
-    (*(void (**)(void*, char*, void*))((Struct_140dbfbf0_unk20*)self->unk20)->unk68)(&self->unk20, (char*)&environment->StringContext_pContext, (void*)prototype);
+    (*(void (**)(void*, char*, void*))((Struct_140dbfbf0_unk20*)self->objectInterface)->unk68)(&self->objectInterface, (char*)&environment->StringContext_pContext, (void*)prototype);
     return (void**)self;
 }

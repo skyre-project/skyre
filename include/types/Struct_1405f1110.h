@@ -10,10 +10,10 @@
 
 
 struct Struct_1405f1110 {
-    void* unk00;                              // 00
+    void* dialogue;                           // 00  // src: GUESS (confidence: medium) (dialogue entry held by the list node)
     Struct_1405f1110* unk08;                  // 08
 };
 
 static_assert(sizeof(Struct_1405f1110) == 0x10, "Struct_1405f1110 layout");
-static_assert(offsetof(Struct_1405f1110, unk00) == 0x00, "Struct_1405f1110 layout");
+static_assert(offsetof(Struct_1405f1110, dialogue) == 0x00, "Struct_1405f1110 layout");
 static_assert(offsetof(Struct_1405f1110, unk08) == 0x08, "Struct_1405f1110 layout");

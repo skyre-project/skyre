@@ -39,7 +39,7 @@ extern "C" float DAT_14331cef0[];
 // Updates light flicker/pulse animation state and shadow node registration (sub_140274be0).
 void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (medium) */, float timer /* src: GUESS (medium) */) {
     SKD_FN(140274be0);
-    LightFlickerState* state = stateSlot->unk00;  // src: GUESS (medium)
+    LightFlickerState* state = stateSlot->flickerState;  // src: GUESS (medium)
     if (timer >= 0.0f) {
         float prev = state->fade;
         state->fade = timer;
@@ -81,7 +81,7 @@ void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */
             float movement = movementAmplitude * sampleX * sampleY * 0.5f;
             if (movement + movementAmplitude <= 0.0f)
                 movement = 0.0f;
-            LightFlickerState* node = stateSlot->unk00;
+            LightFlickerState* node = stateSlot->flickerState;
             node->localTranslate.y = movement * sampleY;
             node->localTranslate.z = movement * g_TESObjectLIGH_Update_data[idx2];
             node->localTranslate.x = movement * sampleX;
@@ -96,7 +96,7 @@ void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */
             float clamped = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(raw), _mm_set_ss(1.0f)), _mm_set_ss(-1.0f)));
             if (owner) {
                 baseFade = owner->GetFade(baseFade);
-                node = stateSlot->unk00;
+                node = stateSlot->flickerState;
             }
             node->fade = (half100 * clamped + (1.0f - half100)) * baseFade;
         } else {
@@ -115,7 +115,7 @@ void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */
             float fadeLevel = this->fade;
             if (owner) {
                 fadeLevel = owner->GetFade(fadeLevel);
-                state = stateSlot->unk00;
+                state = stateSlot->flickerState;
             }
             int idx = (int)(newPhase * 81.487328f) & 0x1FF;
             float curveSample = g_UpdateBranchAnimations_Impl_data[idx];
@@ -129,7 +129,7 @@ void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */
     }
 
     bool ok = TaskQueueInterface_ShouldUseTaskQueue();
-    NiPointLight* cur = (NiPointLight*)(stateSlot->unk00);  // src: GUESS (medium)
+    NiPointLight* cur = (NiPointLight*)(stateSlot->flickerState);  // src: GUESS (medium)
     if (ok) {
         TaskQueueInterface_QueueUpdateNiObject(TaskQueueInterface_pInstance, cur);
     } else {

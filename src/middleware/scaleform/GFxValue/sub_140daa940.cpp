@@ -8,7 +8,7 @@ extern "C" void* GASTransformObject_ctor(void* a, GASEnvironment* b, void*);  //
 
 extern "C" GASObject* sub_140daa940(GASTransformCtorFunction* a1, GASEnvironment* self) {
     Struct_140da29b0* p = (Struct_140da29b0*)(*(int64_t*)&self->StringContext_pContext);
-    void* obj = p->unk520;
+    void* obj = p->heap;
     void* r = (*(void* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0x90, 0);
     if (r)
         return (GASObject*)GASTransformObject_ctor(r, self, 0);

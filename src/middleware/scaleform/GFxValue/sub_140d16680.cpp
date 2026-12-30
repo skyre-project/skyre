@@ -32,7 +32,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a287b8* sub_140d16680(GVClass_141a287b8* self, char flags) {
     Struct_140d16680_rcx* rcx = (Struct_140d16680_rcx*)((Struct_140d16680_self*)self)->unk68;
     *(void**)self = GASPrototype_GASObject_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASObject_GASEnvironment_vftable_20;
+    self->objectInterface = GASPrototype_GASObject_GASEnvironment_vftable_20;
     rcx->unk00 = GASPrototype_GASObject_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)rcx);
     GASObject_dtor((char*)self);

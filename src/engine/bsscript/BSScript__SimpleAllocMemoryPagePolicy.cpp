@@ -125,9 +125,9 @@ unsigned int BSScript__SimpleAllocMemoryPagePolicy::Allocate(unsigned int reques
     }
     this->currentMemorySize += size;
     overage = this->currentMemorySize - this->maxAllocatedMemory;
-    if (this->unk24 > overage)
-        overage = this->unk24;
-    this->unk24 = overage;
+    if (this->maxMemoryOverage > overage)
+        overage = this->maxMemoryOverage;
+    this->maxMemoryOverage = overage;
 
 LABEL_15:
     // release the spin-lock record if this thread owns it

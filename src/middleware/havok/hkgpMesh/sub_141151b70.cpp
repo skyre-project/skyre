@@ -46,7 +46,7 @@ extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUES
     __m128 supportPoint;
 
     {
-        char* obj = self->unk18;
+        char* obj = self->supportShape;
         (*(void (**)(void*, void*, void*))(*(char**)obj + 0x10))(obj, &planeNormal, &supportPoint);
     }
     __m128 supportProduct = _mm_mul_ps(unk20[4], supportPoint);
@@ -55,7 +55,7 @@ extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUES
         return 1.0f;
 
     {
-        char* obj = self->unk18;
+        char* obj = self->supportShape;
         (*(void (**)(void*, void*, void*))(*(char**)obj + 0x10))(obj, &negatedNormal, &supportPoint);
     }
     __m128 oppositeProduct = _mm_mul_ps(unk20[4], supportPoint);
@@ -65,7 +65,7 @@ extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUES
 
     char* unk10 = self->unk10;
     long long unk29 = self->unk29;
-    char* unk18 = self->unk18;
+    char* unk18 = self->supportShape;
     void* planeCollector[2];
     planeCollector[0] = hkgpMesh_TriangleShape_vftable;
     planeCollector[1] = unk20;

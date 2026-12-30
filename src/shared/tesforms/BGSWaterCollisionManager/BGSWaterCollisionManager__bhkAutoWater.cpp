@@ -163,7 +163,7 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
     ++bhkPhantom_iCount;
     *(void**)this = vtbl_141827460;
     ++bhkAabbPhantom_iCount;
-    this->unk28 = 0;
+    this->phantomFlags = 0;
     *(void**)this = vtbl_1418e44c8;
 
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)

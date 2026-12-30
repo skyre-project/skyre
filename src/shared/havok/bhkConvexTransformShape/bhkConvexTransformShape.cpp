@@ -302,7 +302,7 @@ long long bhkConvexTransformShape::UpdateChildShape(NiStream* param2 /* src: GUE
     if (refObj) {
         Struct_141090af0* child = (Struct_141090af0*)((Struct_1410acad0_refObj*)refObj)->unk30;  // src: GUESS (low)
         if (child) {
-            char* target = (char*)child->unk10;  // src: GUESS (low)
+            char* target = (char*)child->wrapper;  // src: GUESS (low)
             if (target)
                 (*(void (**)(void*))(*(char**)target + 0xd0))(target);
         }
@@ -320,7 +320,7 @@ long long bhkConvexTransformShape::SaveBinary_1410acb20(NiStream* stream /* src:
     if (referenced) {
         Struct_141090af0* inner = (Struct_141090af0*)((Struct_1410acb20_referenced*)referenced)->unk30;  // src: GUESS (low)
         if (inner)
-            refObj = (NiObject*)inner->unk10;
+            refObj = (NiObject*)inner->wrapper;
     }
     stream->SaveLinkID(refObj);
     Opaque_1410acb20_recordOut* recordOut = 0;  // src: GUESS (low) (out-param of vtbl+0x178)

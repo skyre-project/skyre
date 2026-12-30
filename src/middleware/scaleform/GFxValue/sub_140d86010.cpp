@@ -103,11 +103,11 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
     if (asCharacter) {
         GString_ctor_fc9d0(&ppath);
         GFxASCharacter_GetAbsolutePath(asCharacter, &ppath);
-        index = GHashSetBase_findIndex(&self->unk68, &ppath);
+        index = GHashSetBase_findIndex(&self->progressByPath, &ppath);
         if (index < 0)
             descNode = 0;
         else
-            descNode = (long long)self->unk68 + 0x20 * (index + 1);
+            descNode = (long long)self->progressByPath + 0x20 * (index + 1);
         entry = (Struct_140d86010_v12*)(descNode + 8);
         if (!descNode)
             entry = 0;
@@ -122,7 +122,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
             key = GString_BernsteinHashFunctionCIS((ppath & 0xFFFFFFFFFFFFFFFCull) + 0xC,
                                                    *(unsigned long long*)(ppath & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull,
                                                    0x1505);
-            GHashSetBase_Add_84fb0(&self->unk68, &self->unk68, pmemAddr, key);
+            GHashSetBase_Add_84fb0(&self->progressByPath, &self->progressByPath, pmemAddr, key);
         }
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d86010_xFFFFFFFFFFFFFFFCull*)(ppath & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCull));

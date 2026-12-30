@@ -10,12 +10,12 @@
 
 struct Struct_140deec70 {
     unsigned char _pad_0[0x148];
-    uint32_t unk148;                          // 148
+    uint32_t sliceCount;                      // 148  // src: GUESS (confidence: medium) (loop limit over the slices whose texture coordinates are scaled)
     uint32_t unk14C;                          // 14C
     void* unk150;                             // 150
 };
 
 static_assert(sizeof(Struct_140deec70) == 0x158, "Struct_140deec70 layout");
-static_assert(offsetof(Struct_140deec70, unk148) == 0x148, "Struct_140deec70 layout");
+static_assert(offsetof(Struct_140deec70, sliceCount) == 0x148, "Struct_140deec70 layout");
 static_assert(offsetof(Struct_140deec70, unk14C) == 0x14C, "Struct_140deec70 layout");
 static_assert(offsetof(Struct_140deec70, unk150) == 0x150, "Struct_140deec70 layout");

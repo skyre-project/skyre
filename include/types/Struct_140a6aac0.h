@@ -11,8 +11,8 @@
 
 struct Struct_140a6aac0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* contentProvider;                    // 08  // src: GUESS (confidence: low) (asked to look up a content id by key)
 };
 
 static_assert(sizeof(Struct_140a6aac0) == 0x10, "Struct_140a6aac0 layout");
-static_assert(offsetof(Struct_140a6aac0, unk08) == 0x08, "Struct_140a6aac0 layout");
+static_assert(offsetof(Struct_140a6aac0, contentProvider) == 0x08, "Struct_140a6aac0 layout");

@@ -89,7 +89,7 @@ extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src:
             NiCamera_WorldPtToScreenPt(*(void**)self->camera,
                                        (const NiPoint3*)&target->sceneNode->unkA0,
                                        &posX, &posY, kFloat_1em5);
-            if (csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->unk28) * (posX - self->unk28)) < self->closestDistance) {
+            if (csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->cursorPosX) * (posX - self->cursorPosX)) < self->closestDistance) {
                 Struct_140982f20_newRef* newRef = (Struct_140982f20_newRef*)refSlot->ref;  // src: GUESS (medium)
                 Struct_140982f20_oldRef* oldRef = (Struct_140982f20_oldRef*)self->selectedStar;  // src: GUESS (medium)
                 // Swap the held ref: addref the new one, release the old one (refcount at +0x20).
@@ -101,7 +101,7 @@ extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src:
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                 }
                 // Store the new screen-space distance as the stored threshold value.
-                self->closestDistance = csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->unk28) * (posX - self->unk28));
+                self->closestDistance = csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->cursorPosX) * (posX - self->cursorPosX));
             }
         }
     }

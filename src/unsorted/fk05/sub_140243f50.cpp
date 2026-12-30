@@ -89,7 +89,7 @@ extern "C" bool sub_140243f50(Struct_140243f50* matrix /* src: GUESS (low) */, S
         return ok;
 
     unsigned int cols = hasExtraColumns ? (columnCount + 0x11) : columnCount;
-    unsigned int bufSize = (matrix->unk00 * cols) * 4 + 0xD;
+    unsigned int bufSize = (matrix->rowCount * cols) * 4 + 0xD;
     unsigned int outSize = bufSize;
 
     ChunkHeader hdr;
@@ -107,7 +107,7 @@ extern "C" bool sub_140243f50(Struct_140243f50* matrix /* src: GUESS (low) */, S
     *ptr = 2;
     char* cur = ptr + 5;
     if (cur <= end) {
-        *(unsigned int*)((Struct_140243f50_ptr*)ptr)->rowCount = matrix->unk00;
+        *(unsigned int*)((Struct_140243f50_ptr*)ptr)->rowCount = matrix->rowCount;
         Struct_140243f50_next* next = (Struct_140243f50_next*)(cur + 4);
         if ((char*)next <= end) {
             *(unsigned int*)cur = matrix->unk04;
@@ -118,7 +118,7 @@ extern "C" bool sub_140243f50(Struct_140243f50* matrix /* src: GUESS (low) */, S
                 unsigned int strideElems = matrix->unk20 ? (rowCount + 0x11) : rowCount;
                 unsigned int unpackedAcc = 0;
                 unsigned int i = 0;
-                if (matrix->unk00 > 0) {
+                if (matrix->rowCount > 0) {
                     size_t rowBytes = (int)(strideElems * 4);
                     while (true) {
                         char* afterRow = cur + rowBytes;
@@ -127,7 +127,7 @@ extern "C" bool sub_140243f50(Struct_140243f50* matrix /* src: GUESS (low) */, S
                         char** rows = (char**)matrix->unk10;
                         memcpy(cur, rows[i], rowBytes);
                         cur = afterRow;
-                        if (++i >= matrix->unk00)
+                        if (++i >= matrix->rowCount)
                             break;
                     }
                 }

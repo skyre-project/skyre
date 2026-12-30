@@ -90,7 +90,7 @@ extern "C" void sub_140ca3ca0(hkxVertexBuffer* dstBuf /* src: GUESS (low) */, St
     int32_t counts[257];
     hkString_memSet((char*)counts, nullptr, (char*)(uintptr_t)0x404);
 
-    if (dstStart >= (int32_t)dstBuf->data.numVerts || srcStart >= (int32_t)srcBuf->unk60)
+    if (dstStart >= (int32_t)dstBuf->data.numVerts || srcStart >= (int32_t)srcBuf->vertexCount)
         return;
 
     if (same) {

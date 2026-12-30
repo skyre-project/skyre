@@ -11,9 +11,9 @@
 
 struct Struct_140d8e400 {
     unsigned char _pad_0[0x8];
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t refCount;                         // 08  std::int32_t  // src: GUESS (confidence: medium) (raised by one whenever the format record is copied)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_140d8e400) == 0x10, "Struct_140d8e400 layout");
-static_assert(offsetof(Struct_140d8e400, unk08) == 0x08, "Struct_140d8e400 layout");
+static_assert(offsetof(Struct_140d8e400, refCount) == 0x08, "Struct_140d8e400 layout");

@@ -135,11 +135,11 @@ void Scaleform__Render__Text__Highlighter::Add(GFxTextHighlightDesc* range /* sr
 bool Scaleform__Render__Text__Highlighter::HasUnderlineHighlight() {
     SKD_FN(140e77090);
     Struct_140e77090* highlighter = (Struct_140e77090*)this;
-    uint8_t state = highlighter->unk31;
+    uint8_t state = highlighter->underlineState;
     if (!state) {
         uint64_t count = highlighter->unk08;
         size_t idx = 0;
-        highlighter->unk31 = 0xFF;
+        highlighter->underlineState = 0xFF;
         state = 0xFF;
         if (count) {
             uint8_t* ptr = (uint8_t*)((uintptr_t)highlighter->unk00 + 0x38);
@@ -151,7 +151,7 @@ bool Scaleform__Render__Text__Highlighter::HasUnderlineHighlight() {
                     return state == 1;
                 }
             }
-            highlighter->unk31 = 1;
+            highlighter->underlineState = 1;
             state = 1;
         }
     }

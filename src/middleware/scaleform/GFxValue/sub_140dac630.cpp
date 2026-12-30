@@ -19,7 +19,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_140dac630(GASBitmapData* self, char flags) {
     GASBitmapData* p = self;
     (*(void**)p) = GASBitmapData_vftable;
-    p->unk20 = GASBitmapData_vftable_GASObjectInterface;
+    p->objectInterface = GASBitmapData_vftable_GASObjectInterface;
     Opaque_140dac630_v4* movieDef = (Opaque_140dac630_v4*)(p->pMovieDef);
     if (movieDef)
         GFxResource_Release_07fb0((void**)movieDef);

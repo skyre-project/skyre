@@ -17,7 +17,7 @@ struct Struct_1414db3c0 {
     void* setFunction;                        // 18  // src: FO4_PDB (confidence: medium) BSScript::UnlinkedTypes::Property::pSetFunction (old: unk18)
     uint8_t autoVar[8];                       // 20  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) BSScript::UnlinkedTypes::Property::sAutoVar (old: unk20)
     uint8_t docString[8];                     // 28  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) BSScript::UnlinkedTypes::Property::sDocString (old: unk28)
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t userFlags;                       // 30  std::uint32_t  // src: GUESS (confidence: medium) (exchanged with the user flags of the other property)
     unsigned char _pad_34[0x4];
 };
 
@@ -28,4 +28,4 @@ static_assert(offsetof(Struct_1414db3c0, getFunction) == 0x10, "Struct_1414db3c0
 static_assert(offsetof(Struct_1414db3c0, setFunction) == 0x18, "Struct_1414db3c0 layout");
 static_assert(offsetof(Struct_1414db3c0, autoVar) == 0x20, "Struct_1414db3c0 layout");
 static_assert(offsetof(Struct_1414db3c0, docString) == 0x28, "Struct_1414db3c0 layout");
-static_assert(offsetof(Struct_1414db3c0, unk30) == 0x30, "Struct_1414db3c0 layout");
+static_assert(offsetof(Struct_1414db3c0, userFlags) == 0x30, "Struct_1414db3c0 layout");

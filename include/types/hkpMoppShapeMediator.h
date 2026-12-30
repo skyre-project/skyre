@@ -43,7 +43,7 @@ struct hkpMoppShapeMediator : public hkpMoppMediator {
 
     // flat union member was: const hkpMoppShapeMediator_vtbl* vtbl;        // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* shapeContainer;                     // 10  // src: GUESS (confidence: medium) (container given to the constructor, asked for child shapes)
     int32_t unk18;                            // 18
     unsigned char _pad_1C[0x4];
 };
@@ -51,5 +51,5 @@ struct hkpMoppShapeMediator : public hkpMoppMediator {
 static_assert(sizeof(hkpMoppShapeMediator) == 0x20, "hkpMoppShapeMediator layout");
 static_assert(offsetof(hkpMoppShapeMediator, memSizeAndFlags) == 0x08, "hkpMoppShapeMediator layout");
 static_assert(offsetof(hkpMoppShapeMediator, referenceCount) == 0x0A, "hkpMoppShapeMediator layout");
-static_assert(offsetof(hkpMoppShapeMediator, unk10) == 0x10, "hkpMoppShapeMediator layout");
+static_assert(offsetof(hkpMoppShapeMediator, shapeContainer) == 0x10, "hkpMoppShapeMediator layout");
 static_assert(offsetof(hkpMoppShapeMediator, unk18) == 0x18, "hkpMoppShapeMediator layout");

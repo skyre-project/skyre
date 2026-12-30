@@ -28,7 +28,7 @@ struct Json__StreamWriterBuilder : public Json__StreamWriter__Factory {
 
     // flat union member was: const Json__StreamWriterBuilder_vtbl* vtbl;   // classhdr: vtable access
 
-    uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
+    uint8_t settings[8];                      // 08  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (embedded value holding the writer options by name)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
     uint64_t unk18;                           // 18  std::uint64_t
@@ -37,7 +37,7 @@ struct Json__StreamWriterBuilder : public Json__StreamWriter__Factory {
 };
 
 static_assert(sizeof(Json__StreamWriterBuilder) == 0x30, "Json__StreamWriterBuilder layout");
-static_assert(offsetof(Json__StreamWriterBuilder, unk08) == 0x08, "Json__StreamWriterBuilder layout");
+static_assert(offsetof(Json__StreamWriterBuilder, settings) == 0x08, "Json__StreamWriterBuilder layout");
 static_assert(offsetof(Json__StreamWriterBuilder, unk10) == 0x10, "Json__StreamWriterBuilder layout");
 static_assert(offsetof(Json__StreamWriterBuilder, unk18) == 0x18, "Json__StreamWriterBuilder layout");
 static_assert(offsetof(Json__StreamWriterBuilder, unk20) == 0x20, "Json__StreamWriterBuilder layout");

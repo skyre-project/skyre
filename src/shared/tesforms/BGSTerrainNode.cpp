@@ -719,7 +719,7 @@ long long BGSTerrainNode::Update() {
     if (slotA != g_BGSTerrainNode_int || (stateFlags & 0x10) != 0) {
         Struct_140519350* linkA = (Struct_140519350*)this->chunkHandle.unk00;  // src: GUESS (medium)
         if (linkA) {
-            if (((linkA->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
+            if (((linkA->refCountAndState & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
                 BGSTerrainChunk* bodyA = (BGSTerrainChunk*)((Struct_140519350_unk00*)this->chunkHandle.unk00)->content;  // src: GUESS (medium)
                 if (bodyA->attached)
                     BGSTerrainChunk_Hide((char*)bodyA);
@@ -742,7 +742,7 @@ long long BGSTerrainNode::Update() {
     if (slotB != g_BGSTerrainNode_int_2 || (stateFlags2 & 0x100) != 0) {
         Struct_140519810* linkB = (Struct_140519810*)this->blockHandle.unk00;  // src: GUESS (medium)
         if (linkB) {
-            if (((linkB->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
+            if (((linkB->refCountAndState & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
                 Struct_140519350_bodyB* bodyB = (Struct_140519350_bodyB*)((Struct_140519350_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (medium)
                 if (bodyB->isAttached)
                     (bodyB->node)->unkF4 |= 1u;
@@ -1570,7 +1570,7 @@ long long BGSTerrainNode::LeaveMapMode() {
     } else {
         Struct_140519350* slot08 = (Struct_140519350*)this->chunkHandle.unk00;  // src: GUESS (low)
         if (slot08) {
-            if (((((slot08->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+            if (((((slot08->refCountAndState) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519530_child08* child08 = (Struct_140519530_child08*)((Struct_140519530_unk00*)this->chunkHandle.unk00)->content;  // src: GUESS (low)
                 if (*(char*)&child08->isAttached)
                     BGSTerrainChunk_Show((char*)child08);
@@ -1592,7 +1592,7 @@ long long BGSTerrainNode::LeaveMapMode() {
     } else {
         Struct_140519810* slot10 = (Struct_140519810*)this->blockHandle.unk00;  // src: GUESS (low)
         if (slot10) {
-            if (((((slot10->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+            if (((((slot10->refCountAndState) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519530_child10* child10 = (Struct_140519530_child10*)((Struct_140519530_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (low)
                 if (*(char*)&child10->isAttached)
                     (child10->node)->unkF4 &= ~1u;
@@ -1680,7 +1680,7 @@ long long BGSTerrainNode::PropagateFlagToChildren(unsigned char flag /* src: GUE
         if (parent) {
             Struct_140519530* parentInfo = parent->mapBlockHandle;  // src: GUESS (low)
             if (parentInfo) {
-                if ((((parent->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+                if ((((parent->refCountAndState & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                     char* subObj = (char*)parentInfo->unk08;  // src: GUESS (low)
                     bool flagSet = !subObj || (*(subObj + 0xF4) & 1) != 0;  // src: GUESS (low)
                     if (flag == (unsigned char)flagSet) {
@@ -1695,7 +1695,7 @@ long long BGSTerrainNode::PropagateFlagToChildren(unsigned char flag /* src: GUE
         }
         Struct_140519810* slot2 = (Struct_140519810*)this->blockHandle.unk00;  // src: GUESS (medium)
         if (slot2) {
-            if ((((slot2->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+            if ((((slot2->refCountAndState & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519810_slot2Target* slot2Target = (Struct_140519810_slot2Target*)((Struct_140519810_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (low)
                 if (slot2Target) {
                     Struct_140519810_slot2Data* slot2Data = slot2Target->node;  // src: GUESS (low)
@@ -1893,7 +1893,7 @@ char BGSTerrainNode::Destruct_140517800() {
 void BGSTerrainNode::CheckIntersectsLoadedRange() {
     SKD_FN(140518930);
     Struct_140518930* rec /* src: GUESS (low) */ = (Struct_140518930*)this;
-    unsigned int flags = rec->unk40;  // src: GUESS (medium)
+    unsigned int flags = rec->nodeFlags;  // src: GUESS (medium)
     unsigned int spanScaled = (flags >> 0x15) & 0x3fc;  // src: GUESS (low)
     int spanA = (*(int*)&g_BGSTerrainNode_int_3);  // src: GUESS (medium)
     unsigned int halfSpan = (unsigned int)spanA >> 1;  // src: GUESS (medium)
@@ -1911,7 +1911,7 @@ void BGSTerrainNode::CheckIntersectsLoadedRange() {
         flags |= 0x4000;
     else
         flags &= 0xFFFFBFFF;
-    rec->unk40 = flags;
+    rec->nodeFlags = flags;
 
     // Second test repeats the same window check with the other span global, setting bit 15.
     spanA = (*(int*)&g_BGSTerrainNode_int_4);
@@ -1928,7 +1928,7 @@ void BGSTerrainNode::CheckIntersectsLoadedRange() {
         flags |= 0x8000;
     else
         flags &= 0xFFFF7FFF;
-    rec->unk40 = flags;
+    rec->nodeFlags = flags;
 }
 
 // sub_140518a30  name: BGSTerrainNode::GetPointIsInNode  // src: FO4_PDB (order: between 1405188b0 and 140518ad0; position, no other candidate close, 2 direct neighbours paired; FO4 size 138, here 139)

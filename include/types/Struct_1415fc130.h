@@ -11,8 +11,8 @@
 struct Struct_14161d870;
 
 struct Struct_1415fc130 {
-    Struct_14161d870* unk00;                  // 00
+    Struct_14161d870* firstSizer;             // 00  // src: GUESS (confidence: medium) (first entry of the sizer array, made visible)
 };
 
 static_assert(sizeof(Struct_1415fc130) == 0x8, "Struct_1415fc130 layout");
-static_assert(offsetof(Struct_1415fc130, unk00) == 0x00, "Struct_1415fc130 layout");
+static_assert(offsetof(Struct_1415fc130, firstSizer) == 0x00, "Struct_1415fc130 layout");

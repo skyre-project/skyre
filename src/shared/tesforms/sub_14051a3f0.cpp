@@ -36,7 +36,7 @@ extern "C" char* DAT_1431fd0e8;
 extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smart-pointer slot */, Struct_14051a3f0_srcSlot* srcSlot /* src: GUESS (high) */) {
     Struct_1405152e0* p = (Struct_1405152e0*)srcSlot->unk00;  // src: GUESS (medium) object being copied
     if (p)
-        _InterlockedIncrement((volatile long*)&p->unk0C);
+        _InterlockedIncrement((volatile long*)&p->refCountAndState);
     Struct_1405152e0* old = (Struct_1405152e0*)*dst;  // src: GUESS (medium) previous value, released below
     if (p != old) {
         *dst = (char*)p;
@@ -46,18 +46,18 @@ extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smar
     if (!p)
         return;
     Struct_14051a3f0_mgr* mgr = (Struct_14051a3f0_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium) manager whose list receives queued objects
-    long cur = p->unk0C;  // src: GUESS (medium) current reference count
+    long cur = p->refCountAndState;  // src: GUESS (medium) current reference count
     long seen;  // src: GUESS (medium) count observed before a compare-exchange
     do {
         for (;;) {
             seen = cur;
             if (cur == 0x30000001)
                 break;
-            cur = _InterlockedCompareExchange((volatile long*)&p->unk0C, cur - 1, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&p->refCountAndState, cur - 1, cur);
             if (cur == seen)
                 return;
         }
-        cur = _InterlockedCompareExchange((volatile long*)&p->unk0C, 0x40000000, 0x30000001);
+        cur = _InterlockedCompareExchange((volatile long*)&p->refCountAndState, 0x40000000, 0x30000001);
     } while (cur != 0x30000001);
     BSResource_EntryQueue_Push_14ca0(&mgr->unk1F8, p, mgr->unk228 + 1);
 }

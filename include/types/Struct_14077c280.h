@@ -12,11 +12,11 @@
 struct Struct_14077c280 {
     uint64_t unk00;                           // 00  std::uint64_t
     uint64_t unk08;                           // 08  std::uint64_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t iterationCount;                  // 10  std::uint32_t  // src: GUESS (confidence: medium) (counts to ten, then the timer is checked and it restarts)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_14077c280) == 0x18, "Struct_14077c280 layout");
 static_assert(offsetof(Struct_14077c280, unk00) == 0x00, "Struct_14077c280 layout");
 static_assert(offsetof(Struct_14077c280, unk08) == 0x08, "Struct_14077c280 layout");
-static_assert(offsetof(Struct_14077c280, unk10) == 0x10, "Struct_14077c280 layout");
+static_assert(offsetof(Struct_14077c280, iterationCount) == 0x10, "Struct_14077c280 layout");

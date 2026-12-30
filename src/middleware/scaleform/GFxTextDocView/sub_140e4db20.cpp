@@ -61,10 +61,10 @@ extern "C" int sub_140e4db20(GFxTextDocView* self /* src: GUESS (medium) */) {
         self->RTFlags = (char)((char)self->RTFlags & 0xfc);
     }
     short revision = self->FormatCounter;  // src: GUESS (medium) current row-list revision
-    if ((short)self->unk178 != revision) {
+    if ((short)self->revision != revision) {
         if (*(int*)&self->LineBuffer_Lines_Size == 0) {
             self->MaxVScroll = 0;
-            self->unk178 = revision;
+            self->revision = revision;
             return 0;
         }
         unsigned lastIndex = *(int*)&self->LineBuffer_Lines_Size - 1;  // src: GUESS (medium) index of last row
@@ -103,12 +103,12 @@ extern "C" int sub_140e4db20(GFxTextDocView* self /* src: GUESS (medium) */) {
                 }
                 skipCount = *(int*)&self->LineBuffer_Lines_Size - skipCount;
                 self->MaxVScroll = skipCount;  // cache the result against the current revision
-                self->unk178 = revision;
+                self->revision = revision;
                 return skipCount;  // src: GUESS (low)
             }
         }
         self->MaxVScroll = 0;
-        self->unk178 = revision;
+        self->revision = revision;
         return self->MaxVScroll;
     }
     return self->MaxVScroll;

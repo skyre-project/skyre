@@ -39,7 +39,7 @@ extern "C" int* sub_140e470f0(GFxHashTableRef* table /* src: GUESS (medium) */, 
     Struct_140e503e0* hdr = table->buckets;  // src: GUESS (medium) header: [0]=count, [1]=bucket mask
     unsigned long long newBucketCount;  // src: GUESS (low)
     if (hdr) {
-        unsigned long long bucketMask = hdr->unk08;  // src: GUESS (medium)
+        unsigned long long bucketMask = hdr->sizeMask;  // src: GUESS (medium)
         // grow when load factor exceeds 5/4
         if (5ULL * hdr->unk00 <= (unsigned long long)(4 * bucketMask + 4))
             goto L6;
@@ -49,7 +49,7 @@ extern "C" int* sub_140e470f0(GFxHashTableRef* table /* src: GUESS (medium) */, 
     }
     GFxHashTable_Resize(table, heap, newBucketCount);
 L6:;
-    unsigned long long bucket = table->buckets->unk08 & hash;  // src: GUESS (medium)
+    unsigned long long bucket = table->buckets->sizeMask & hash;  // src: GUESS (medium)
     ++*(unsigned long long*)table->buckets;
     Struct_140e503e0* buckets = table->buckets;  // src: GUESS (medium)
     unsigned long long slotKey = ((Struct_140e470f0_buckets_el*)buckets)[bucket].chainNext;  // src: GUESS (medium)
@@ -67,7 +67,7 @@ L6:;
         }
         slot->fontHandle = (unsigned long long)result;
     } else {
-        unsigned long long bucketMask = buckets->unk08;  // src: GUESS (medium)
+        unsigned long long bucketMask = buckets->sizeMask;  // src: GUESS (medium)
         unsigned long long probe = bucket;  // src: GUESS (medium)
         // linear probe for the next free slot
         do {

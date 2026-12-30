@@ -191,7 +191,7 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
             bool grown = capacity ? BSTArrayHeapAllocator_Reallocate((void**)markersBase, count, oldCount, 0, 0, 0x14)  // src: GUESS (low)
                                   : BSTArrayHeapAllocator_Allocate((void**)markersBase, count, 0x14);
             if (grown) {
-                oldCount = markersBase->unk10;
+                oldCount = markersBase->markerCount;
                 BSFurnitureMarkerNode_InitMarkerRange((char*)markersBase, oldCount, newCount - oldCount);
             } else {
                 store = false;
@@ -201,7 +201,7 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
         }
     }
     if (store)
-        markersBase->unk10 = newCount;
+        markersBase->markerCount = newCount;
     // hosts2 fix: the NiPoint3 the loader reads into must be ONE 12-byte object (it was 3 separate floats: y/z of
     // every furniture marker came out as the defaults and the read wrote past v17)
     float pos[3] = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};  // src: GUESS (medium)

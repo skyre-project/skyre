@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140d80be0_out) == 0x10, "Struct_140d80be0_out layout
 
 // sub_140d80be0: copy 12-byte table entry [idx] (qword+dword) into out; locks CS when table count < 2.
 extern "C" void* sub_140d80be0(GVClass_141a2ddb8* self, Struct_140d80be0_out* out, int idx) {
-    Struct_140d80640* unk40 = (Struct_140d80640*)self->unk40;
+    Struct_140d80640* unk40 = (Struct_140d80640*)self->loadTaskData;
     long long entryOffset = 2LL * idx;
     if (unk40->unkD4 < 2) {
         EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d80be0_v3*)unk40)->lock);

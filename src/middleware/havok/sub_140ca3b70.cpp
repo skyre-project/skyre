@@ -26,12 +26,12 @@ extern "C" char sub_140ca3b70(hkxVertexBuffer* self, Struct_140ca3b70* other, ch
     result = hkxVertexDescription_equals((char*)&self->desc.decls.data, (char*)((Struct_140ca3b70_a2*)other)->unk78);
     curResult = result;
     if (resize)
-        result = hkxVertexBuffer_setNumVertices(self, other->unk60, (char*)&self->desc.decls.data);
+        result = hkxVertexBuffer_setNumVertices(self, other->vertexCount, (char*)&self->desc.decls.data);
     if (curResult) {
         unk60 = self->data.numVerts;
         unk74 = self->data.uint8Stride;
-        if (other->unk60 < unk60)
-            unk60 = other->unk60;
+        if (other->vertexCount < unk60)
+            unk60 = other->vertexCount;
         if (unk74)
             hkString_memCpy((char*)self->data.uint8Data.data, (char*)other->unk50, (char*)(unsigned long long)(unk60 * unk74));
         unk70 = self->data.uint16Stride;
@@ -47,7 +47,7 @@ extern "C" char sub_140ca3b70(hkxVertexBuffer* self, Struct_140ca3b70* other, ch
         if (unk64)
             hkString_memCpy((char*)self->data.vectorData.data, (char*)other->unk10, (char*)(unsigned long long)(unk60 * unk64));
     } else {
-        for (i = 0; i < other->unk60; ++i)
+        for (i = 0; i < other->vertexCount; ++i)
             result = hkxVertexBuffer_copyVertex(self, other, i, i);
     }
     return result;

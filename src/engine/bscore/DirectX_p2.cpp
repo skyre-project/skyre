@@ -176,10 +176,10 @@ int DirectX::SaveToTGAMemory(Struct_1410250e0* self /* src: GUESS (medium) */, v
     unsigned long long dataSize;  // src: GUESS (medium)
     if (packedMode != 0) {
         rowStride = 3ULL * *(unsigned long long*)self;
-        dataSize = self->unk08 * rowStride;
+        dataSize = self->height * rowStride;
         dataBytes = dataSize;
     } else {
-        DirectX_ComputePitch(self->unk10, *(unsigned long long*)self, self->unk08, &rowStride, &dataBytes, 0);
+        DirectX_ComputePitch(self->unk10, *(unsigned long long*)self, self->height, &rowStride, &dataBytes, 0);
         dataSize = dataBytes;
     }
     status = MemoryManager_AllocAligned16(outBuf, dataSize + 0x12);  // src: GUESS (low)
@@ -202,7 +202,7 @@ int DirectX::SaveToTGAMemory(Struct_1410250e0* self /* src: GUESS (medium) */, v
     int* srcRow = (int*)self->unk28;  // src: GUESS (medium)
     unsigned char* dstRow = (unsigned char*)&outPtr->pixels;  // src: GUESS (medium)
     u64 rowIndex = 0;  // src: GUESS (medium)
-    if (self->unk08) {
+    if (self->height) {
         unsigned long long pixelCount = self->unk18;  // src: GUESS (low)
         do {
             int* srcCursor = srcRow;  // src: GUESS (medium)
@@ -235,7 +235,7 @@ int DirectX::SaveToTGAMemory(Struct_1410250e0* self /* src: GUESS (medium) */, v
             ++rowIndex;
             dstRow += rowStride;
             srcRow = (int*)((char*)srcRow + pixelCount);
-        } while (rowIndex < self->unk08);
+        } while (rowIndex < self->height);
     }
     return 0;
 }

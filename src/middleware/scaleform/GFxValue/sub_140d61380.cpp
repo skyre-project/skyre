@@ -315,12 +315,12 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         asMovieClipObj->proto = nullptr;
 
         int ok = 0;
-        if (environment && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x20))(
-                      (char*)&pcharacter->ASMovieClipObj->unk20, (char*)environment, memberName, (unsigned char*)resultSlot)) {
+        if (environment && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->objectInterface) + 0x20))(
+                      (char*)&pcharacter->ASMovieClipObj->objectInterface, (char*)environment, memberName, (unsigned char*)resultSlot)) {
             ok = 1;
         } else if (globalScope) {
-            if ((*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x58))(
-                    (char*)&pcharacter->ASMovieClipObj->unk20, globalScope, memberName, (unsigned char*)resultSlot)) {
+            if ((*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->objectInterface) + 0x58))(
+                    (char*)&pcharacter->ASMovieClipObj->objectInterface, globalScope, memberName, (unsigned char*)resultSlot)) {
                 ok = 1;
             }
         }

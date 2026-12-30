@@ -21,10 +21,10 @@ struct GVClass_141a2d440_vtbl {
 static_assert(sizeof(GVClass_141a2d440_vtbl) == 0x28, "GVClass_141a2d440 vtable");
 
 struct GVClass_141a2d440 : public GWaitable {
-    void* unk18;                              // 18
+    void* acquireInterface;                   // 18  // src: GUESS (confidence: medium) (embedded second base used to acquire the waitable)
     void* unk20;                              // 20
 };
 
 static_assert(sizeof(GVClass_141a2d440) == 0x28, "GVClass_141a2d440 layout");
-static_assert(offsetof(GVClass_141a2d440, unk18) == 0x18, "GVClass_141a2d440 layout");
+static_assert(offsetof(GVClass_141a2d440, acquireInterface) == 0x18, "GVClass_141a2d440 layout");
 static_assert(offsetof(GVClass_141a2d440, unk20) == 0x20, "GVClass_141a2d440 layout");

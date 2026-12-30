@@ -11,10 +11,10 @@
 
 struct Struct_1403f7720 {
     unsigned char _pad_0[0x10];
-    Struct_1403f7720* unk10;                  // 10
+    Struct_1403f7720* next;                   // 10  // src: GUESS (confidence: medium) (link followed while searching the list of zones)
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(Struct_1403f7720) == 0x20, "Struct_1403f7720 layout");
-static_assert(offsetof(Struct_1403f7720, unk10) == 0x10, "Struct_1403f7720 layout");
+static_assert(offsetof(Struct_1403f7720, next) == 0x10, "Struct_1403f7720 layout");
 static_assert(offsetof(Struct_1403f7720, unk18) == 0x18, "Struct_1403f7720 layout");

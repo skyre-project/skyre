@@ -68,7 +68,7 @@ long long BSImagespaceShaderWaterFlow::InitShaderConstants() {
         sub_141555120(textureHandle, 0);
     }
     Struct_141010290* waterTable = (Struct_141010290*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (medium)
-    char* tableKey = (char*)waterTable->unk30;  // src: GUESS (low)
+    char* tableKey = (char*)waterTable->constantBuffer;  // src: GUESS (low)
     if (tableKey) {
         Opaque_1415866b0_floatTable* floatTable;  // src: GUESS (medium)
         // vfunc 0x70 returns the float table for this key
@@ -90,13 +90,13 @@ long long BSImagespaceShaderWaterFlow::InitShaderConstants() {
     setf((char*)waterTable, 0x47, 0, g_BSImagespaceShaderWaterFlow_float_5);
     setf((char*)waterTable, 0x48, 0, g_BSImagespaceShaderWaterFlow_float_7);
     setf((char*)waterTable, 0x48, 4, g_BSImagespaceShaderWaterFlow_SetupGeometry_float_2);
-    char* releasedKey = (char*)waterTable->unk30;  // src: GUESS (low)
+    char* releasedKey = (char*)waterTable->constantBuffer;  // src: GUESS (low)
     if (releasedKey)
         // vfunc 0x78 releases the table fetched above
         ((void (*)(void*, void*, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, releasedKey, 0);
     // vfunc 0x80 is the tail call
     return ((long long (*)(void*, int, int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(
-        BSGraphics_pContext, 2, 1, &waterTable->unk30);
+        BSGraphics_pContext, 2, 1, &waterTable->constantBuffer);
 }
 
 // sub_141586860  name: BSImagespaceShaderWaterFlow::RestoreGeometry  // src: GUESS (confidence: high) (by vtable slot: slot 0x7 of BSShader; 4 of 4 other sourced functions in this slot have the name)

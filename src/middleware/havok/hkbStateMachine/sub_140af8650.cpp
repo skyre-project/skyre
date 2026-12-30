@@ -46,7 +46,7 @@ extern "C" void sub_140af8650(Struct_140af8650* self, float timestep, Struct_140
                 long long flagsData = *flags;
                 if ((((Struct_140af8650_unk10*)(offset + unk10))->transitionFlags & 2) != 0 && ((Struct_140af8650_offset*)((char*)offset + unk10))->initiateEnterEventId == -1 && ((Struct_140af8650_offset*)((char*)offset + unk10))->initiateExitEventId == -1) {
                     float initiateStart;
-                    if ((self->unkF0 + timestep) < ((Struct_140af8650_offset*)((char*)offset + unk10))->initiateStartTime || ((initiateStart = ((Struct_140af8650_offset*)((char*)offset + unk10))->initiateEndTime), initiateStart > 0.0f) && self->unkF0 > initiateStart) {
+                    if ((self->currentTime + timestep) < ((Struct_140af8650_offset*)((char*)offset + unk10))->initiateStartTime || ((initiateStart = ((Struct_140af8650_offset*)((char*)offset + unk10))->initiateEndTime), initiateStart > 0.0f) && self->currentTime > initiateStart) {
                         *((unsigned char*)(index + flagsData)) &= (unsigned char)~2u;
                     } else {
                         *((unsigned char*)(index + flagsData)) |= 2u;
@@ -54,7 +54,7 @@ extern "C" void sub_140af8650(Struct_140af8650* self, float timestep, Struct_140
                 }
                 if ((((Struct_140af8650_unk10*)(offset + unk10))->transitionFlags & 1) != 0 && *(int*)((char*)offset + unk10) == -1 && ((Struct_140af8650_offset*)((char*)offset + unk10))->triggerExitEventId == -1) {
                     float triggerStart;
-                    if ((self->unkF0 + timestep) < ((Struct_140af8650_offset*)((char*)offset + unk10))->triggerStartTime || ((triggerStart = ((Struct_140af8650_offset*)((char*)offset + unk10))->triggerEndTime), triggerStart > 0.0f) && self->unkF0 > triggerStart) {
+                    if ((self->currentTime + timestep) < ((Struct_140af8650_offset*)((char*)offset + unk10))->triggerStartTime || ((triggerStart = ((Struct_140af8650_offset*)((char*)offset + unk10))->triggerEndTime), triggerStart > 0.0f) && self->currentTime > triggerStart) {
                         *((unsigned char*)(index + flagsData)) &= (unsigned char)~1u;
                     } else {
                         *((unsigned char*)(index + flagsData)) |= 1u;

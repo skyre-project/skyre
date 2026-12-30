@@ -156,7 +156,7 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* src /* src: GUESS (medi
     if (ctorFunction) {
         GASCFunctionObject_ctor_16080((void**)ctorFunction, (void**)&stringContext, (void*)GASNumberCtorFunction_GlobalCtor);
         ((unsigned long long*)ctorFunction)[0] = (unsigned long long)DAT_141a33ae0;
-        ctorFunction->unk20 = DAT_141a33b68;
+        ctorFunction->objectInterface = DAT_141a33b68;
         if (GASNumberConstTable[0].name) {
             unsigned long long i = 0;
             ConstEnt* e = GASNumberConstTable;
@@ -172,7 +172,7 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* src /* src: GUESS (medi
                 while (s[len]);
                 Struct_140db5370_v33* constStringNode = (Struct_140db5370_v33*)GASStringManager_CreateConstStringNode((char*)stringContext.p[0x9F], s, len, 0);
                 ++constStringNode->refCount;
-                (*(IfaceFn*)((char*)ctorFunction->unk20 + 0x50))(&ctorFunction->unk20, &stringContext, &constStringNode, &n, &mode);
+                (*(IfaceFn*)((char*)ctorFunction->objectInterface + 0x50))(&ctorFunction->objectInterface, &stringContext, &constStringNode, &n, &mode);
                 int* rc = &constStringNode->refCount;
                 if ((*rc)-- == 1)
                     GASStringNode_ReleaseNode(constStringNode);

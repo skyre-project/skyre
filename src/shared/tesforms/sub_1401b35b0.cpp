@@ -42,7 +42,7 @@ extern "C" long long sub_1401b35b0(Struct_1401b35b0_self* self /* src: GUESS (me
     void* allocCtx[4];  // src: GUESS (low)
     if (item) {
         // extra ref held while the item sits in the array
-        _InterlockedIncrement((volatile long*)&item->unk28);
+        _InterlockedIncrement((volatile long*)&item->refCount);
         if ((void*)item->unk40 == self->unk00) {
             container = (Struct_1401b35b0_container*)*(char**)self->unk08;
             allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -52,13 +52,13 @@ extern "C" long long sub_1401b35b0(Struct_1401b35b0_self* self /* src: GUESS (me
             if (index != 0xFFFFFFFFu) {
                 Opaque_1401b35b0_items* items = (Opaque_1401b35b0_items*)container->items;  // src: GUESS (medium)
                 ((void**)items)[index] = item;
-                _InterlockedIncrement((volatile long*)&item->unk28);
+                _InterlockedIncrement((volatile long*)&item->refCount);
                 ((void**)items)[index] = item;
             }
         }
     }
     // release the caller's ref; destroy when the count hits a multiple of 0x400
-    if (item && ((_InterlockedExchangeAdd((volatile long*)&item->unk28, -1) - 1) & 0x3FF) == 0)
+    if (item && ((_InterlockedExchangeAdd((volatile long*)&item->refCount, -1) - 1) & 0x3FF) == 0)
         ((NiRefObject*)&item->unk20)->DeleteThis();
     return 1;
 }

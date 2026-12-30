@@ -107,7 +107,7 @@ extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
     if (!ptObj)
         return;
 
-    char* asObj = (char*)&ptObj->unk20;
+    char* asObj = (char*)&ptObj->objectInterface;
     int objType = (*reinterpret_cast<int (**)(char*)>(*reinterpret_cast<char**>(asObj) + 0x10))(asObj);
     if (objType != 0x10)
         return;
@@ -122,7 +122,7 @@ extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
         reinterpret_cast<__int64>(ptProps));
 
     Struct_140d5f5e0* env = (Struct_140d5f5e0*)call->Env;
-    Struct_140da1da0* gctx = env->unkF0;
+    Struct_140da1da0* gctx = env->stringContext;
     void* heap = gctx->unk520;
     GVClass_141a327d8* mem = (GVClass_141a327d8*)(*reinterpret_cast<void** (**)(void*, size_t, __int64)>(*reinterpret_cast<char**>(heap) + 0x50))(
         heap, 0x68, 0);  // src: GUESS (confidence: low) (read off the code: mem -> GVClass_141a327d8)

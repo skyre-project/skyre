@@ -556,7 +556,7 @@ bool Actor::IsTargetInAggroRadius(TESObjectREFR* other /* src: GUESS (medium) */
                 x = (PackageProcedureNodeState*)&process->currentPackage;
                 if (process->currentPackage.package == nullptr) x = 0;
                 if (((unsigned char*)&this->boolFlags)[2] & 1) x = (PackageProcedureNodeState*)AIProcess_GetActorPackage(process);
-                if (x && ((*(unsigned char*)&x->unk28 >> 6) & 1) == 0) return false;
+                if (x && ((*(unsigned char*)&x->procedureFlags >> 6) & 1) == 0) return false;
             }
             unsigned radius = 0;  // src: GUESS (medium)
             if (slot == 3) {

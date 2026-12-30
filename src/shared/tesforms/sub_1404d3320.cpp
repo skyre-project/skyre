@@ -191,7 +191,7 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
 
         Opaque_1404d3320_table1* table1 = (Opaque_1404d3320_table1*)firstHolder.p;  // src: GUESS (medium)
         if (table1) {
-            unsigned count1 = taskData->unk80;
+            unsigned count1 = taskData->obstacleCount;
             Struct_1404d3320_arr1* arr1 = (Struct_1404d3320_arr1*)scrapTables->obstacles;
             unsigned* sizePtr1 = (unsigned*)&arr1->count;
             unsigned cap1 = arr1->capacity;
@@ -204,7 +204,7 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
             if (count1) {
                 uintptr_t off = 0;
                 for (unsigned i = 0; i < count1; ++i, off += 0x18) {
-                    char* entries1 = (char*)taskData->unk70;  // src: GUESS (medium)
+                    char* entries1 = (char*)taskData->obstacles;  // src: GUESS (medium)
                     unsigned short idx = ((Struct_1404d3320_entries1*)((char*)entries1 + off))->entryIndex;
                     if (IsEntryValid((Struct_1404d3320_IsEntryValid_tableObj*)table1, idx)) {
                         sub_1404d1540((char*)scrapTables->obstacles, (char*)&((Struct_ObstacleTaskData_unk70_el*)entries1)[(uintptr_t)i], (char*)&firstHolder.p);

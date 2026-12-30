@@ -33,7 +33,7 @@ extern "C" void sub_1411a2fc0(char* png, Struct_1411a2fc0* info, char* name, uns
                 memcpy(dst, prof, len);
                 png_free_data(png, info, 0x10, 0);
                 info->unkDC = info->unkDC | 0x10;
-                info->unk08 = info->unk08 | 0x1000;
+                info->validChunks = info->validChunks | 0x1000;
                 info->unk100 = len;
                 info->unkF0 = nm;
                 info->unkF8 = dst;

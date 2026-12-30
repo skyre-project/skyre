@@ -56,7 +56,7 @@ struct GFxTextDocView {
     int32_t TextHeight;                       // 16C  // src: SCALEFORM_SDK +0x16C (old: unk16C)
     unsigned char _pad_170[0x4];
     int32_t MaxVScroll;                       // 174  // src: SCALEFORM_SDK +0x174 (old: unk174)
-    uint16_t unk178;                          // 178
+    uint16_t revision;                        // 178  // src: GUESS (confidence: medium) (document revision the scroll limits were computed for)
     unsigned char _pad_17A[0x6];
     GFxTextEditorKit* pEditorKit;             // 180  // src: SCALEFORM_SDK (type)
     void* Filter;                             // 188  // src: SCALEFORM_SDK +0x188 (old: unk188)
@@ -112,7 +112,7 @@ static_assert(offsetof(GFxTextDocView, ViewRect_Right) == 0x160, "GFxTextDocView
 static_assert(offsetof(GFxTextDocView, TextWidth) == 0x168, "GFxTextDocView layout");
 static_assert(offsetof(GFxTextDocView, TextHeight) == 0x16C, "GFxTextDocView layout");
 static_assert(offsetof(GFxTextDocView, MaxVScroll) == 0x174, "GFxTextDocView layout");
-static_assert(offsetof(GFxTextDocView, unk178) == 0x178, "GFxTextDocView layout");
+static_assert(offsetof(GFxTextDocView, revision) == 0x178, "GFxTextDocView layout");
 static_assert(offsetof(GFxTextDocView, pEditorKit) == 0x180, "GFxTextDocView layout");
 static_assert(offsetof(GFxTextDocView, Filter) == 0x188, "GFxTextDocView layout");
 static_assert(offsetof(GFxTextDocView, Filter_RefCount) == 0x190, "GFxTextDocView layout");

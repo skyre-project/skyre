@@ -9,8 +9,8 @@ extern "C" long long sub_140e198c0(long long** table /* src: GUESS (medium) */, 
     Struct_140e1fa70* p = (Struct_140e1fa70*)*table;
     if (!p)
         return (long long)GHashSetBase_UInt16Pair_SetRawCapacity(table, heapOwner, 8);
-    unsigned long long mask = p->unk08;
-    unsigned long long count = p->unk00;
+    unsigned long long mask = p->sizeMask;
+    unsigned long long count = p->entryCount;
     if (count * 5 > mask * 4 + 4)
         return (long long)GHashSetBase_UInt16Pair_SetRawCapacity(table, heapOwner, mask * 2 + 2);
     return count;

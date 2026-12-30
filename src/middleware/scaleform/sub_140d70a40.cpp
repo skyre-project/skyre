@@ -25,19 +25,19 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" GVClass_141a2d290* sub_140d70a40(GVClass_141a2d290* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    Struct_140d70a40_arr* arr = (Struct_140d70a40_arr*)self->unk20;
+    Struct_140d70a40_arr* arr = (Struct_140d70a40_arr*)self->textsByNumber;
     if (arr) {
         long long n = arr->unk08 + 1;
         long long off = 0;
         do {
-            char* p = (char*)self->unk20;
+            char* p = (char*)self->textsByNumber;
             if (((Struct_140d70a40_p*)((char*)p + off))->unk10 != -2)
                 *(long long*)(p + off + 0x10) = -2;
             off += 0x28;
             --n;
         } while (n);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk20);
-        self->unk20 = 0;
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->textsByNumber);
+        self->textsByNumber = 0;
     }
     ((void**)self)[0] = GFmtResource_vftable;
     if (flags & 1)

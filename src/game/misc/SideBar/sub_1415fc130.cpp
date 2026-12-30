@@ -61,8 +61,8 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
 
     Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)self->bottomBar);
     entryRef = (Struct_1415fc130*)*(long long***)&((Struct_1415fc130_unk58*)self->bottomBar)->sizers;
-    entryObj = entryRef->unk00;
-    entryVtbl = (Struct_141611f30*)*(long long*)entryRef->unk00;
+    entryObj = entryRef->firstSizer;
+    entryVtbl = (Struct_141611f30*)*(long long*)entryRef->firstSizer;
     entryReleaseFn = (void (*)(void*, long long))entryVtbl->unk98;
     if ((char*)entryVtbl == Sizing_mpBoxSizer_vftable)
         (((void (*)(void*, float, float, int, int, int))entryVtbl->unk70))(entryObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)

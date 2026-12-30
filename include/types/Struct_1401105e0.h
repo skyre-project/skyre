@@ -12,11 +12,11 @@
 struct Struct_1401105e0 {
     uint64_t unk00;                           // 00  std::uint64_t
     unsigned char _pad_8[0x8];
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t length;                          // 10  std::uint64_t  // src: GUESS (confidence: medium) (length of the key text in the comparison)
     uint64_t unk18;                           // 18  std::uint64_t
 };
 
 static_assert(sizeof(Struct_1401105e0) == 0x20, "Struct_1401105e0 layout");
 static_assert(offsetof(Struct_1401105e0, unk00) == 0x00, "Struct_1401105e0 layout");
-static_assert(offsetof(Struct_1401105e0, unk10) == 0x10, "Struct_1401105e0 layout");
+static_assert(offsetof(Struct_1401105e0, length) == 0x10, "Struct_1401105e0 layout");
 static_assert(offsetof(Struct_1401105e0, unk18) == 0x18, "Struct_1401105e0 layout");

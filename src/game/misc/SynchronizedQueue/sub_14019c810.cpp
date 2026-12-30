@@ -5,5 +5,5 @@
 
 extern "C" void sub_14019c810(SynchronizedPriorityQueue* self /* src: GUESS (high) */) {
     // Interlocked so the count stays correct across threads.
-    _InterlockedDecrement((volatile long*)&self->unk14);
+    _InterlockedDecrement((volatile long*)&self->entryCount);
 }

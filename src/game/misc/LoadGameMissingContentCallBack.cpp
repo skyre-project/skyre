@@ -66,7 +66,7 @@ void** LoadGameMissingContentCallBack::Destruct() {
     SKD_FN(14062c290);
     // derived vtable while the held object is released
     *(char**)this = LoadGameMissingContentCallBack_vftable;
-    char* owned = (char*)this->unk10;  // src: GUESS (low)
+    char* owned = (char*)this->callback;  // src: GUESS (low)
     if (owned) {
         // slot 0 with arg 1: destroy and free the held object (guess from call shape)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
@@ -95,7 +95,7 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
         bgs__saveload__LoadRequest* alloc = (bgs__saveload__LoadRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) [retyped alloc -> bgs__saveload__LoadRequest: GUESS (confidence: medium), read off the code]
         allocSlot = alloc;
         if (alloc)
-            alloc = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(alloc, &this->unk10, this->unk18, true, false);
+            alloc = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(alloc, &this->callback, this->unk18, true, false);
         loadRequest = alloc;
         if (loadRequest) {
             _InterlockedIncrement((volatile long*)((Struct_14062cd70_v7*)loadRequest)->refCount);
@@ -128,7 +128,7 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
 LoadGameMissingContentCallBack* LoadGameMissingContentCallBack::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14062e0a0);
     *(void**)this = LoadGameMissingContentCallBack_vftable;
-    void** releasable = (void**)this->unk10;  // src: GUESS (medium) (member at +0x10, released first)
+    void** releasable = (void**)this->callback;  // src: GUESS (medium) (member at +0x10, released first)
     if (releasable)
         ((PolymorphicObject*)releasable)->DeletingDtor(1);
     *(void**)this = IMessageBoxCallback_vftable;

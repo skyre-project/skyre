@@ -45,7 +45,7 @@ __forceinline Point3 NearestToTriangle(Struct_1405695b0* simplex, Point3* points
 
 extern "C" char sub_1405695b0(Struct_1405695b0* simplex /* src: GUESS (high) */, float* direction /* src: GUESS (high) */) {
     Point3* const points = (Point3*)simplex->unk08;
-    const int count = simplex->unk18;
+    const int count = simplex->pointCount;
     const Point3 newest = points[count - 1], toOrigin = -newest;
     Point3& result = *(Point3*)direction;
     if (count == 2) {

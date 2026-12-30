@@ -11,7 +11,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a3aaa8* sub_140de3400(GVClass_141a3aaa8* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     *(void**)self = GASBevelFilterObject_vftable;
-    self->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
+    self->objectInterface = GASBevelFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

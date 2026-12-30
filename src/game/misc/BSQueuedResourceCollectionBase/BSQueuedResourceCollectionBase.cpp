@@ -100,7 +100,7 @@ BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase::Construct_140fc8
     (*(void**)this) = BSQueuedResourceCollectionBase_vftable;
     (*(void**)&static_cast<BSResource__IEntryDB__PostFlushNotify&>(*this)) = BSQueuedResourceCollectionBase_vftable_BSResource_IEntryDB_PostFlushNotify;
     this->busyCount = 0;
-    this->unk54 = 0x100;
+    this->isTaskPending = 0x100;
     return this;
 }
 
@@ -190,9 +190,9 @@ long long BSQueuedResourceCollectionBase::SubmitPendingTask() {
     SKD_FN(140fc8640);
     // vtbl slot 0x0D (+0x68) is called first; its return value is kept
     long long result = ((long long (*)(BSQueuedResourceCollectionBase*))(*(const BSQueuedResourceCollectionBase_vtbl**)this)->DoOnCollectionFinished)(this);  // src: GUESS (medium)
-    if (*(char*)&this->unk54) {  // one-shot flag at +0x54 (inside _pad_54)
+    if (*(char*)&this->isTaskPending) {  // one-shot flag at +0x54 (inside _pad_54)
         result = BSTaskManager_RemoveTask(pIOManager, this);
-        *(char*)&this->unk54 = 0;
+        *(char*)&this->isTaskPending = 0;
     }
     return result;
 }
@@ -221,7 +221,7 @@ void BSQueuedResourceCollectionBase::DoOnChildrenFinished() {
             _mm_mfence();
             if (ok) {
                 _mm_mfence();
-                *(bool*)&this->unk54 = (state == 1);  // src: GUESS (medium)
+                *(bool*)&this->isTaskPending = (state == 1);  // src: GUESS (medium)
             }
         }
     }

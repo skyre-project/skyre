@@ -1619,7 +1619,7 @@ int TES::AddMultiBoundsToDebugLines(void* ctx__p) {
         // Reset per-room flag at +0x40 on every room in the portal graph's list.
         Struct_1401a9f10* portalGraph /* src: GUESS (medium) */ = (Struct_1401a9f10*)*(char**)&g_pMainShadowSceneNode->portalGraph;
         if (portalGraph) {
-            void** node /* src: GUESS (low) */ = (void**)portalGraph->unk10;
+            void** node /* src: GUESS (low) */ = (void**)portalGraph->roomsHead;
             if (node) {
                 do {
                     void** slot /* src: GUESS (low) */ = node + 2;

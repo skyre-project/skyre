@@ -58,7 +58,7 @@ extern "C" unsigned char sub_1409af850(Struct_1409af850* self /* src: GUESS (med
     Struct_1409af850_streamBase* streamBase = (Struct_1409af850_streamBase*)stream;  // src: GUESS (medium)
 
     BSAutoLock_BSSpinLock_ctor(&guardLock, &self->unk10[0]);
-    value = self->unk24 - self->unk28;
+    value = self->capacity - self->unk28;
     if (streamBase->swapBytes)
         value = _byteswap_ulong(value);
     if (streamBase->useStreamBuffer && streamBase->buffer) {

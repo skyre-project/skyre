@@ -26,7 +26,7 @@ extern "C" void* sub_140df7540(GFxLoadStates* loadStates /* src: GUESS (high) */
     GString_ctor_fc9d0(&loadStates->RelativePath);
     loadStates->ThreadedLoading = 0;
     loadStates->SubstituteFontMovieDefs = 0;
-    loadStates->unk88 = 0;
+    loadStates->substituteFontMovieCount = 0;
     loadStates->unk90 = 0;
     return loadStates;
 }

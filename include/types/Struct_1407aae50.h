@@ -11,8 +11,8 @@
 
 struct Struct_1407aae50 {
     float unk00;                              // 00
-    float unk04;                              // 04
-    float unk08;                              // 08
+    float y;                                  // 04  // src: GUESS (confidence: medium) (second part of the zero vector)
+    float z;                                  // 08  // src: GUESS (confidence: medium) (third part of the zero vector)
     float unk0C;                              // 0C
     float unk10;                              // 10
     float unk14;                              // 14
@@ -25,8 +25,8 @@ struct Struct_1407aae50 {
 
 static_assert(sizeof(Struct_1407aae50) == 0x30, "Struct_1407aae50 layout");
 static_assert(offsetof(Struct_1407aae50, unk00) == 0x00, "Struct_1407aae50 layout");
-static_assert(offsetof(Struct_1407aae50, unk04) == 0x04, "Struct_1407aae50 layout");
-static_assert(offsetof(Struct_1407aae50, unk08) == 0x08, "Struct_1407aae50 layout");
+static_assert(offsetof(Struct_1407aae50, y) == 0x04, "Struct_1407aae50 layout");
+static_assert(offsetof(Struct_1407aae50, z) == 0x08, "Struct_1407aae50 layout");
 static_assert(offsetof(Struct_1407aae50, unk0C) == 0x0C, "Struct_1407aae50 layout");
 static_assert(offsetof(Struct_1407aae50, unk10) == 0x10, "Struct_1407aae50 layout");
 static_assert(offsetof(Struct_1407aae50, unk14) == 0x14, "Struct_1407aae50 layout");

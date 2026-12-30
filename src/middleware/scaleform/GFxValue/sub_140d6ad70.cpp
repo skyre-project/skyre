@@ -17,7 +17,7 @@ extern "C" GASArraySortFunctor* sub_140d6ad70(GASArraySortFunctor* self, GASArra
     Struct_140d6ad70* reloadedFunc_Function = (Struct_140d6ad70*)arraySortFunctor->Func_Function;
     *(void**)&func_Function->objectInterface = reloadedFunc_Function;
     if (reloadedFunc_Function)
-        reloadedFunc_Function->unk10 = (reloadedFunc_Function->unk10 + 1) & 0x8fffffff;
+        reloadedFunc_Function->refCount = (reloadedFunc_Function->refCount + 1) & 0x8fffffff;
     func_Function->value = 0;
     Opaque_140d6ad70_v6* localFrame = (Opaque_140d6ad70_v6*)arraySortFunctor->Func_LocalFrame;
     if (localFrame)

@@ -19,7 +19,7 @@ struct Struct_140ee4420 {
     unsigned char _pad_2DC[0x4];
     uint32_t unk2E0;                          // 2E0  std::uint32_t
     unsigned char _pad_2E4[0xC];
-    void* unk2F0;                             // 2F0
+    void* loadThread;                         // 2F0  // src: GUESS (confidence: medium) (thread created to run the background load procedure)
     void* unk2F8;                             // 2F8
     uint32_t unk300;                          // 300  std::uint32_t
     unsigned char _pad_304[0x4];
@@ -30,6 +30,6 @@ static_assert(offsetof(Struct_140ee4420, unk108) == 0x108, "Struct_140ee4420 lay
 static_assert(offsetof(Struct_140ee4420, unk298) == 0x298, "Struct_140ee4420 layout");
 static_assert(offsetof(Struct_140ee4420, unk2D8) == 0x2D8, "Struct_140ee4420 layout");
 static_assert(offsetof(Struct_140ee4420, unk2E0) == 0x2E0, "Struct_140ee4420 layout");
-static_assert(offsetof(Struct_140ee4420, unk2F0) == 0x2F0, "Struct_140ee4420 layout");
+static_assert(offsetof(Struct_140ee4420, loadThread) == 0x2F0, "Struct_140ee4420 layout");
 static_assert(offsetof(Struct_140ee4420, unk2F8) == 0x2F8, "Struct_140ee4420 layout");
 static_assert(offsetof(Struct_140ee4420, unk300) == 0x300, "Struct_140ee4420 layout");

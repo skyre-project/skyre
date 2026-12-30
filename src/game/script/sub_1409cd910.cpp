@@ -58,7 +58,7 @@ extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low)
     Struct_1409cd910_entry* entry /* src: GUESS (medium) */ = (Struct_1409cd910_entry*)*(char**)&self->unk40;
     unsigned count /* src: GUESS (medium) */;
     if (entry) {
-        count = self->unk24;
+        count = self->capacity;
         if (count) {
             do {
                 --count;
@@ -77,10 +77,10 @@ extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low)
                 }
                 ++entry;
             } while (count);
-            count = self->unk24;
+            count = self->capacity;
         }
     } else {
-        self->unk24 = 0;
+        self->capacity = 0;
         count = 0;
     }
     self->unk28 = count;

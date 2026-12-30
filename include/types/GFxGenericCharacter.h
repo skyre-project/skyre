@@ -69,7 +69,7 @@ struct GFxGenericCharacter {
     const GFxGenericCharacter_vtbl* vtbl;
     };
     unsigned char _pad_8[0x10];
-    void* unk18;                              // 18
+    void* logInterface;                       // 18  // src: GUESS (confidence: medium) (embedded second base used for logging)
     unsigned char _pad_20[0x10];
     void* pParent;                            // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
     unsigned char _pad_38[0x38];
@@ -84,7 +84,7 @@ struct GFxGenericCharacter {
 
 static_assert(sizeof(GFxGenericCharacter) == 0xA0, "GFxGenericCharacter layout");
 static_assert(offsetof(GFxGenericCharacter, __vftable) == 0x00, "GFxGenericCharacter layout");
-static_assert(offsetof(GFxGenericCharacter, unk18) == 0x18, "GFxGenericCharacter layout");
+static_assert(offsetof(GFxGenericCharacter, logInterface) == 0x18, "GFxGenericCharacter layout");
 static_assert(offsetof(GFxGenericCharacter, pParent) == 0x30, "GFxGenericCharacter layout");
 static_assert(offsetof(GFxGenericCharacter, pMatrix3D_1) == 0x70, "GFxGenericCharacter layout");
 static_assert(offsetof(GFxGenericCharacter, pPerspectiveMatrix3D) == 0x78, "GFxGenericCharacter layout");

@@ -174,7 +174,7 @@ void ExtraGroupConstraint::ConfigureConstraint(TESObjectREFR* rec /* src: GUESS 
                 }
             } else {
                 Struct_14018c870* grpRec = (Struct_14018c870*)Actor_GetCollisionFilter(groupOwner, &rootA);  // src: GUESS (low)
-                groupId = grpRec->unk02;
+                groupId = grpRec->collisionGroup;
             }
         }
 

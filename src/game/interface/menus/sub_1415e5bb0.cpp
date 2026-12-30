@@ -36,7 +36,7 @@ typedef unsigned long long u64;
 extern "C" bool sub_1415e5bb0(Struct_1415e56b0* self, Opaque_1415e5bb0_arg* arg) {
     unsigned index, slot;  // src: GUESS (medium) index into owner's child list, owner slot
     if (!I_bottomBar_FindNthVisibleChild(self, (int)arg, &index, &slot)) return false;
-    Struct_1415e5bb0_owner* owner = (Struct_1415e5bb0_owner*)((char**)self->unk78)[slot];  // src: GUESS (high) slot owner object
+    Struct_1415e5bb0_owner* owner = (Struct_1415e5bb0_owner*)((char**)self->sizers)[slot];  // src: GUESS (high) slot owner object
     Struct_1415e5bb0_child* child;  // src: GUESS (medium) resolved child element
     if ((char*)owner->unk00 == vtbl_141b5a398) {
         // Sizing::mpBoxSizer: read child array directly instead of calling GetChild

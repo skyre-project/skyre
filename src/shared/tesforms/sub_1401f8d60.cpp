@@ -33,12 +33,12 @@ extern "C" long long sub_1401f8d60(Struct_1401f8d60* self, TESForm* form /* src:
         if (status) {
             if (!TESObjectREFR_GetPermanentlyPersistent((TESObjectREFR*)status) || (status = 2, (refPtr[0x18] & 2) != 0))  // src: GUESS (low)
                 status = 4;
-            self->unk30 |= (int)status;
+            self->constructFlags |= (int)status;
         } else if (form->formType == 0x49) {
-            self->unk30 |= 4;
+            self->constructFlags |= 4;
         }
     } else {
-        self->unk30 |= 6;
+        self->constructFlags |= 6;
     }
     return status;  // src: GUESS (low)
 }

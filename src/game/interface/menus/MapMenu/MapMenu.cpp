@@ -1104,9 +1104,9 @@ MapMenu* MapMenu::Construct() {
     this->cameraPickDirection.x = NiPoint3_ZERO;
     this->cameraPickDirection.y = g_HighProcessData_ctor_float;
     this->cameraPickDirection.z = g_HighProcessData_ctor_float_2;
-    this->unk30574.soundID = 0xFFFFFFFF;
-    *(uint8_t*)&this->unk30574.assumeSuccess = 0;
-    *(uint64_t*)&this->unk30574.state = 0;
+    this->loopSoundHandle.soundID = 0xFFFFFFFF;
+    *(uint8_t*)&this->loopSoundHandle.assumeSuccess = 0;
+    *(uint64_t*)&this->loopSoundHandle.state = 0;
     ((Struct_14099ac90_this*)this)->unk30584 = 0;
     *(uint32_t*)((Struct_14099ac90_this*)this)->unk30589 = 0x1000000;
     *(uint32_t*)&this->hasPlayerMapPosition = 0x10000;
@@ -1168,9 +1168,9 @@ MapMenu* MapMenu::Construct() {
     if (loopSoundForm) {
         Obj140ccb320* o = (Obj140ccb320*)((Struct_14099ac90_s87*)loopSoundForm)->soundDescriptor;
         BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-        mgr->GetSoundHandle((int*)&this->unk30574, o, 0);
+        mgr->GetSoundHandle((int*)&this->loopSoundHandle, o, 0);
         unsigned short fadeTime = BSAudioUtil_ClampFadeTimeSeconds(fMapLoopFadeTimeSeconds_MapMenu);
-        BSSoundHandle_FadeInPlay((unsigned int*)&this->unk30574, fadeTime);
+        BSSoundHandle_FadeInPlay((unsigned int*)&this->loopSoundHandle, fadeTime);
     }
 
     return this;

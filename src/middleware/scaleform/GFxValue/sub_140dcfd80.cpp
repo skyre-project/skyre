@@ -18,7 +18,7 @@ extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(char* self);  // 1
 // sub_140dcfd80: set vptr and +0x20 slot, init sub-object at +0x68, tail-call sub_140d116d0.
 extern "C" void sub_140dcfd80(GASStyleSheetObject* self) {
     *(void**)self = GASTextSnapshotObject_vftable;
-    self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
+    self->objectInterface = GASTextSnapshotObject_vftable_GASObjectInterface;
     GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfd80_self*)self)->unk68);
     GASObject_dtor((char*)self);
 }

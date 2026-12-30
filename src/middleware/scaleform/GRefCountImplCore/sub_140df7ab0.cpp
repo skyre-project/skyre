@@ -18,7 +18,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140df7ab0(GFxLoadStates* self) {
     ((void**)self)[0] = GFxLoadStates_vftable;
-    size_t unk88 = (size_t)self->unk88;
+    size_t unk88 = (size_t)self->substituteFontMovieCount;
     void** substituteFont = (void**)self->SubstituteFontMovieDefs + (unk88 - 1);
     void** substituteFontMovieDefs = (void**)self->SubstituteFontMovieDefs;
     if (unk88) {

@@ -9,5 +9,5 @@ struct Struct_14020b8d0_a0 {
     unsigned char unk600[0x2A00];       // 600
     unsigned char unk3000[0x3000];      // 3000
     unsigned char unk6000[0x2000];      // 6000
-    unsigned char unk8000[0x8];         // 8000
+    unsigned char freeSlotIndex[0x8];   // 8000  // src: GUESS (confidence: medium) (atomically advanced to pick the ring slot for a freed block)
 };

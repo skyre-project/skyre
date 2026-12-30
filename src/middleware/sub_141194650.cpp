@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141194650_a1) == 0x40, "Struct_141194650_a1 layout")
 extern "C" long long GHeapFreeBin_VisitUnused(void*, void*, long long, unsigned int);  // 141192510
 
 extern "C" long long sub_141194650(GHeapAllocEngine* self, char* visitor) {
-    Struct_141193e00* unk660 = (Struct_141193e00*)self->unk660;
+    Struct_141193e00* unk660 = (Struct_141193e00*)self->firstSegment;
     char* i = (char*)&self->SegmentList;
     while ((char*)unk660 != i) {
         (*(void (**)(char*, unsigned int, long long, long long, unsigned long long))(*(char**)visitor + 8))(

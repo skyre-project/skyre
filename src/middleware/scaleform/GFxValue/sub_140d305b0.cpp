@@ -15,6 +15,6 @@ extern "C" GFxGenericCharacter* sub_140d305b0(GFxGenericCharacter* self, Opaque_
     GFxCharacter_ctor(self, pparent, &characterId);
     *(void**)&self->pDef = pdef;
     *(char**)self = DAT_141a2a278;
-    self->unk18 = DAT_141a2a400;
+    self->logInterface = DAT_141a2a400;
     return self;
 }

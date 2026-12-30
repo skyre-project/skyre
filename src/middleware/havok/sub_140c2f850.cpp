@@ -38,7 +38,7 @@ extern "C" float** sub_140c2f850(float*** self /* src: GUESS (medium) */, int64_
 
     uint32_t unk08 = cache->dimA;
     float* shapeA = **self;
-    uint32_t vertexCounts = (cache->unk0A);
+    uint32_t vertexCounts = (cache->maxDimensions);
     float* shapeB = *self[1];
     ctx.v15 = cache->dimB;
     *(uint64_t*)&ctx.v18_lo = 0;

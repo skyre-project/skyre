@@ -11,8 +11,8 @@
 
 struct Struct_140261400 {
     unsigned char _pad_0[0x60];
-    void* unk60;                              // 60
+    void* decalTextureSet;                    // 60  // src: GUESS (confidence: medium) (returned as the decal texture set of the impact)
 };
 
 static_assert(sizeof(Struct_140261400) == 0x68, "Struct_140261400 layout");
-static_assert(offsetof(Struct_140261400, unk60) == 0x60, "Struct_140261400 layout");
+static_assert(offsetof(Struct_140261400, decalTextureSet) == 0x60, "Struct_140261400 layout");

@@ -16,7 +16,7 @@ extern "C" long long sub_140dfef80(GFxTextFormatRecord* self /* src: GUESS (high
     if (((self->presentMask) >> 9 & 1) != 0) {
         Struct_140d8e400* owner = self->imageDesc;  // src: GUESS (medium)
         if (owner != 0)
-            ++(owner->unk08);
+            ++(owner->refCount);
         ownerRef = (long long)owner;
         if (owner != 0)
             GRefCountNTSImpl_Release((long long)owner);

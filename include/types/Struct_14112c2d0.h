@@ -11,7 +11,7 @@
 struct Struct_14112c2d0 {
     unsigned char _pad_0[0x18];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* codeGenerator;                      // 20  // src: GUESS (confidence: medium) (object that receives the generated commands)
     unsigned char _pad_28[0x8];
     int32_t unk30;                            // 30
     unsigned char _pad_34[0x8];
@@ -25,7 +25,7 @@ struct Struct_14112c2d0 {
 
 static_assert(sizeof(Struct_14112c2d0) == 0x98, "Struct_14112c2d0 layout");
 static_assert(offsetof(Struct_14112c2d0, unk18) == 0x18, "Struct_14112c2d0 layout");
-static_assert(offsetof(Struct_14112c2d0, unk20) == 0x20, "Struct_14112c2d0 layout");
+static_assert(offsetof(Struct_14112c2d0, codeGenerator) == 0x20, "Struct_14112c2d0 layout");
 static_assert(offsetof(Struct_14112c2d0, unk30) == 0x30, "Struct_14112c2d0 layout");
 static_assert(offsetof(Struct_14112c2d0, unk3C) == 0x3C, "Struct_14112c2d0 layout");
 static_assert(offsetof(Struct_14112c2d0, unk40) == 0x40, "Struct_14112c2d0 layout");

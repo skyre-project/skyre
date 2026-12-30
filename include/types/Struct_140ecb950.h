@@ -12,10 +12,10 @@
 struct Struct_140ecb950 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x8];
-    char unk10;                               // 10
+    char stateFlags;                          // 10  // src: GUESS (confidence: medium) (bit tested before reading, low bits cleared on close)
     unsigned char _pad_11[0x7];
 };
 
 static_assert(sizeof(Struct_140ecb950) == 0x18, "Struct_140ecb950 layout");
 static_assert(offsetof(Struct_140ecb950, unk00) == 0x00, "Struct_140ecb950 layout");
-static_assert(offsetof(Struct_140ecb950, unk10) == 0x10, "Struct_140ecb950 layout");
+static_assert(offsetof(Struct_140ecb950, stateFlags) == 0x10, "Struct_140ecb950 layout");

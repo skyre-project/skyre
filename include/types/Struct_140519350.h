@@ -12,11 +12,11 @@ struct Struct_140519530;
 
 struct Struct_140519350 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t refCountAndState;                // 0C  std::uint32_t  // src: GUESS (confidence: medium) (high bits hold the load state tested before use)
     unsigned char _pad_10[0x18];
     Struct_140519530* mapBlockHandle;         // 28  // src: FO4_PDB (confidence: high) BGSTerrainNode::MapBlockHandle (old: unk28)
 };
 
 static_assert(sizeof(Struct_140519350) == 0x30, "Struct_140519350 layout");
-static_assert(offsetof(Struct_140519350, unk0C) == 0x0C, "Struct_140519350 layout");
+static_assert(offsetof(Struct_140519350, refCountAndState) == 0x0C, "Struct_140519350 layout");
 static_assert(offsetof(Struct_140519350, mapBlockHandle) == 0x28, "Struct_140519350 layout");

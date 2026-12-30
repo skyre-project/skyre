@@ -60,7 +60,7 @@ struct BSQueuedResourceCollectionBase : public QueuedFile, public BSResource__IE
     // flat union member was: const BSQueuedResourceCollectionBase_vtbl* vtbl; // classhdr: vtable access
 
     int32_t busyCount;                        // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
-    uint16_t unk54;                           // 54  std::uint16_t
+    uint16_t isTaskPending;                   // 54  std::uint16_t  // src: GUESS (confidence: low) (when set the task is removed from the task manager and it is cleared)
     unsigned char _pad_56[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -85,4 +85,4 @@ static_assert(offsetof(BSQueuedResourceCollectionBase, additionalParents) == 0x3
 static_assert(offsetof(BSQueuedResourceCollectionBase, state) == 0x40, "BSQueuedResourceCollectionBase layout");
 static_assert(offsetof(BSQueuedResourceCollectionBase, next) == 0x48, "BSQueuedResourceCollectionBase layout");
 static_assert(offsetof(BSQueuedResourceCollectionBase, busyCount) == 0x50, "BSQueuedResourceCollectionBase layout");
-static_assert(offsetof(BSQueuedResourceCollectionBase, unk54) == 0x54, "BSQueuedResourceCollectionBase layout");
+static_assert(offsetof(BSQueuedResourceCollectionBase, isTaskPending) == 0x54, "BSQueuedResourceCollectionBase layout");

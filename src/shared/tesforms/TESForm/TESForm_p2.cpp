@@ -959,7 +959,7 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* sr
             Struct_140310ea0* other = (Struct_140310ea0*)*cur;  // src: GUESS (medium) candidate object
             if (other) {
                 __int64 chainRoot = other->unk158;  // src: GUESS (medium)
-                if (chainRoot && (other->unkA2 & 4) == 0)
+                if (chainRoot && (other->parentUseFlags & 4) == 0)
                     chainRoot = 0;
                 if (chainRoot == (__int64)form) {
                     TESObjectCELL* otherHandle = (TESObjectCELL*)other->unk88;  // src: GUESS (medium)

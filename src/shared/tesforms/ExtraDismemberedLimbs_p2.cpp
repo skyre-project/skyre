@@ -90,9 +90,9 @@ void ExtraDismemberedLimbs::Dismember(void* graph__p, unsigned long long sinkId 
     TagScope tag(0x61);
 
     // Skip if this sink id is already registered (bit set in owner's mask at +0x10).
-    if ((owner->unk10 >> ((unsigned)sinkId & 0x1f) & 1) == 0) {
-        owner->unk10 =
-            owner->unk10 | (unsigned short)(1 << ((unsigned)sinkId & 0x1f));
+    if ((owner->dismemberedLimbsMask >> ((unsigned)sinkId & 0x1f) & 1) == 0) {
+        owner->dismemberedLimbsMask =
+            owner->dismemberedLimbsMask | (unsigned short)(1 << ((unsigned)sinkId & 0x1f));
 
         TESForm* entry = (TESForm*)MMAlloc(0x20);  // src: GUESS (medium)
         if (entry != 0) {

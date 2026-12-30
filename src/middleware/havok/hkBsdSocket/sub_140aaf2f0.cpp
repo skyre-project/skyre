@@ -15,7 +15,7 @@ extern "C" char str_1419bf174[];
 
 extern "C" Struct_140aaf000* sub_140aaf2f0(Struct_140aaf000* self, Struct_140aaf2f0_a2* object /* src: GUESS (low) */) {
     void* s = object->unk00;
-    char* obj = (char*)self->unk10;
+    char* obj = (char*)self->stream;
     if (s) {
         (*(void (**)(void*, void*, unsigned int))(*(char**)obj + 0x20))(
             obj, s, object->unk08 - 1);

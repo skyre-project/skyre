@@ -11,8 +11,8 @@
 
 struct Struct_140f20e00 {
     unsigned char _pad_0[0x34];
-    uint32_t unk34;                           // 34  std::uint32_t
+    uint32_t collisionType;                   // 34  std::uint32_t  // src: GUESS (confidence: medium) (compared with fixed kinds to choose the collision test)
 };
 
 static_assert(sizeof(Struct_140f20e00) == 0x38, "Struct_140f20e00 layout");
-static_assert(offsetof(Struct_140f20e00, unk34) == 0x34, "Struct_140f20e00 layout");
+static_assert(offsetof(Struct_140f20e00, collisionType) == 0x34, "Struct_140f20e00 layout");

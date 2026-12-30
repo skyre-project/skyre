@@ -57,11 +57,11 @@ void BSResourceNiBinaryStream::dtor() {
     if (bufObj != 0) {
         if ((*(unsigned char*)&bufObj->unk30 & 2) != 0) {
             unsigned long long flushEnd = (long long)bufObj->unk18;  // src: GUESS (medium) dirty window end
-            if ((unsigned long long)bufObj->unk08 < flushEnd && flushEnd <= (unsigned long long)bufObj->unk10) {
+            if ((unsigned long long)bufObj->position < flushEnd && flushEnd <= (unsigned long long)bufObj->unk10) {
                 long long ioResult = 0;  // src: GUESS (low) out-param of owner flush vfunc
                 Struct_140f014c0_owner* owner = (Struct_140f014c0_owner*)bufObj->unk00;  // src: GUESS (medium) owner of the window
                 if ((owner->flags & 1) != 0) {
-                    ((VF)(*(const BSResource__Stream_vtbl**)((long long*)owner))->DoWrite)((long long*)owner, (long long)bufObj->unk28, flushEnd - (long long)bufObj->unk08, &ioResult);  // class: GUESS (confidence: medium) (read, not recorded)
+                    ((VF)(*(const BSResource__Stream_vtbl**)((long long*)owner))->DoWrite)((long long*)owner, (long long)bufObj->unk28, flushEnd - (long long)bufObj->position, &ioResult);  // class: GUESS (confidence: medium) (read, not recorded)
                     bufObj = this->buffer;
                 }
             }

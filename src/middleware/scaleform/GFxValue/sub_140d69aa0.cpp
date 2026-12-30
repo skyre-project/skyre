@@ -72,7 +72,7 @@ extern "C" void sub_140d69aa0(long long self /* src: GUESS (medium) */, long lon
     GASFunctionRefBase_ForEachChild_GC_15c20(((Struct_140d69aa0_p*)p)->unkB8, collector);
     Struct_140d69aa0* r8 = (Struct_140d69aa0*)p->unkD0;
     if (r8) {
-        unsigned long long cnt = r8->unk08;
+        unsigned long long cnt = r8->entryCount;
         if (cnt) {
             unsigned long long j = 0;
             do {

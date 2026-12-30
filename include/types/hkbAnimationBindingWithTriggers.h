@@ -30,7 +30,7 @@ struct hkbAnimationBindingWithTriggers : public hkReferencedObject {
     // flat union member was: const hkbAnimationBindingWithTriggers_vtbl* vtbl; // classhdr: vtable access
 
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* triggers;                           // 18  // src: GUESS (confidence: medium) (array storage freed in the destructor)
     int32_t unk20;                            // 20
     int32_t unk24;                            // 24
 };
@@ -39,6 +39,6 @@ static_assert(sizeof(hkbAnimationBindingWithTriggers) == 0x28, "hkbAnimationBind
 static_assert(offsetof(hkbAnimationBindingWithTriggers, memSizeAndFlags) == 0x08, "hkbAnimationBindingWithTriggers layout");
 static_assert(offsetof(hkbAnimationBindingWithTriggers, referenceCount) == 0x0A, "hkbAnimationBindingWithTriggers layout");
 static_assert(offsetof(hkbAnimationBindingWithTriggers, unk10) == 0x10, "hkbAnimationBindingWithTriggers layout");
-static_assert(offsetof(hkbAnimationBindingWithTriggers, unk18) == 0x18, "hkbAnimationBindingWithTriggers layout");
+static_assert(offsetof(hkbAnimationBindingWithTriggers, triggers) == 0x18, "hkbAnimationBindingWithTriggers layout");
 static_assert(offsetof(hkbAnimationBindingWithTriggers, unk20) == 0x20, "hkbAnimationBindingWithTriggers layout");
 static_assert(offsetof(hkbAnimationBindingWithTriggers, unk24) == 0x24, "hkbAnimationBindingWithTriggers layout");

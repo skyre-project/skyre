@@ -11,7 +11,7 @@ extern "C" float DAT_1420a45e0;
 extern "C" bool sub_140868fc0(Struct_140261290* self /* src: GUESS (medium) */) {
     bool result = false;  // src: GUESS (high)
     if (self) {
-        float value = self->unkCC;  // src: GUESS (low)
+        float value = self->damage;  // src: GUESS (low)
         if (value >= fDangerousProjectileExplosionDamage) {
             float scale = BGSExplosion_GetOuterRadius((BGSExplosion*)self);  // src: GUESS (low)
             if (CombatFormulas_CalcExplosionPower(scale, value, fDangerousProjectileExplosionDamage) >= fDangerousProjectileExplosionRadius)

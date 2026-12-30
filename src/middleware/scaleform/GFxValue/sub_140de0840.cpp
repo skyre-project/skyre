@@ -23,7 +23,7 @@ extern "C" GVClass_141a3a248* sub_140de0840(GASGlowFilterCtorFunction* a1, GASEn
     if (v) {
         GASBitmapFilterObject_ctor(v, (char*)environment, 2, 2);
         *(void**)v = GASGlowFilterObject_vftable;
-        v->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
+        v->objectInterface = GASGlowFilterObject_vftable_GASObjectInterface;
         return v;
     }
     return v;

@@ -87,9 +87,9 @@ const char* InstanceDataParserFunc::GetAliasText(const char* secondaryKey /* src
             unsigned typeKey = typeInfo->aliasID;  // src: GUESS (medium) record id
             Struct_14039a790* table = ctx->textData;  // src: GUESS (medium) lookup table
             resultForm = nullptr;
-            unsigned tableCount = table->unk18;  // src: GUESS (medium) entry count
+            unsigned tableCount = table->entryCount;  // src: GUESS (medium) entry count
             if (tableCount) {
-                unsigned* entry = (unsigned int*)table->unk08;  // src: GUESS (medium) first entry
+                unsigned* entry = (unsigned int*)table->entries;  // src: GUESS (medium) first entry
                 unsigned* entryEnd = entry + 2 * tableCount;  // src: GUESS (low)
                 while (entry != entryEnd) {
                     if (*entry == typeKey) {
@@ -108,10 +108,10 @@ const char* InstanceDataParserFunc::GetAliasText(const char* secondaryKey /* src
             result = resultForm;
         unsigned flags = *(unsigned*)ctx->textData;  // src: GUESS (low) flags from table
         long long recordData = sub_1402fb870(typeInfo);  // src: GUESS (low) record payload
-        ExtraTextDisplayData_ParseDisplayName((DialogueResponseEntry*)&ctx->unk10, (const BGSMessage*)recordData, (const TESBoundObject*)result, (const TESQuest*)ctx->quest, flags);
+        ExtraTextDisplayData_ParseDisplayName((DialogueResponseEntry*)&ctx->resultText, (const BGSMessage*)recordData, (const TESBoundObject*)result, (const TESQuest*)ctx->quest, flags);
         result = str_Empty_19;
-        if (ctx->unk10)
-            result = (const char*)ctx->unk10;
+        if (ctx->resultText)
+            result = (const char*)ctx->resultText;
     }
     if (resultForm && !result) {
         BSFixedString_ctor_b0f90(&secondaryKeyStr, secondaryKey);
@@ -146,9 +146,9 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
             int entryKey1 = entry1->aliasID;  // src: GUESS (medium)
             Struct_14039a790* list1 = handles->textData;  // src: GUESS (medium)
             Struct_14039a950_found1* found1 = 0;  // src: GUESS (medium)
-            unsigned count1 = list1->unk18;  // src: GUESS (medium)
+            unsigned count1 = list1->entryCount;  // src: GUESS (medium)
             if (count1) {
-                int* cur1 = (int*)list1->unk08;  // src: GUESS (medium)
+                int* cur1 = (int*)list1->entries;  // src: GUESS (medium)
                 int* end1 = &cur1[2 * count1];  // src: GUESS (medium)
                 if (cur1 != end1) {
                     while (*cur1 != entryKey1) {
@@ -176,9 +176,9 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
             int entryKey2 = entry2->aliasID;  // src: GUESS (medium)
             Struct_14039a790* list2 = handles->textData;  // src: GUESS (medium)
             Struct_14039a950_found2* found2 = 0;  // src: GUESS (medium)
-            unsigned count2 = list2->unk18;  // src: GUESS (medium)
+            unsigned count2 = list2->entryCount;  // src: GUESS (medium)
             if (count2) {
-                int* cur2 = (int*)list2->unk08;  // src: GUESS (medium)
+                int* cur2 = (int*)list2->entries;  // src: GUESS (medium)
                 int* end2 = &cur2[2 * count2];  // src: GUESS (medium)
                 if (cur2 != end2) {
                     while (*cur2 != entryKey2) {

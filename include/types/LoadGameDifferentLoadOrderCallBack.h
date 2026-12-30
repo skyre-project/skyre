@@ -28,7 +28,7 @@ struct LoadGameDifferentLoadOrderCallBack : public IMessageBoxCallback {
 
     // flat union member was: const LoadGameDifferentLoadOrderCallBack_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* callback;                           // 10  // src: GUESS (confidence: medium) (owned callback handed over to the load request)
     int32_t unk18;                            // 18  std::int32_t
     unsigned char _pad_1C[0x4];
 
@@ -40,5 +40,5 @@ struct LoadGameDifferentLoadOrderCallBack : public IMessageBoxCallback {
 static_assert(sizeof(LoadGameDifferentLoadOrderCallBack) == 0x20, "LoadGameDifferentLoadOrderCallBack layout");
 static_assert(offsetof(LoadGameDifferentLoadOrderCallBack, _refCount) == 0x08, "LoadGameDifferentLoadOrderCallBack layout");
 static_assert(offsetof(LoadGameDifferentLoadOrderCallBack, pad0C) == 0x0C, "LoadGameDifferentLoadOrderCallBack layout");
-static_assert(offsetof(LoadGameDifferentLoadOrderCallBack, unk10) == 0x10, "LoadGameDifferentLoadOrderCallBack layout");
+static_assert(offsetof(LoadGameDifferentLoadOrderCallBack, callback) == 0x10, "LoadGameDifferentLoadOrderCallBack layout");
 static_assert(offsetof(LoadGameDifferentLoadOrderCallBack, unk18) == 0x18, "LoadGameDifferentLoadOrderCallBack layout");

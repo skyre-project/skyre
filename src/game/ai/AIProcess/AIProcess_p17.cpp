@@ -4354,7 +4354,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                 this->itemBeingUsed = found->item;
                 Struct_14072c6b0* p = found->extraLists;
                 if (p)
-                    extra = (ExtraDataList*)p->unk00;
+                    extra = (ExtraDataList*)p->extraList;
             }
             Actor_Eat(actor, (char*)this->itemBeingUsed, (char*)extra);
             AIProcess_SetCurrentActionComplete(this, true);

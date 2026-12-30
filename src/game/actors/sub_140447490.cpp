@@ -60,7 +60,7 @@ extern "C" unsigned sub_140447490(Struct_1404473d0* self /* src: GUESS (medium) 
                 float deltaX = ref->data.location.x - origin[0];  // src: GUESS (medium) X offset
                 float distSq = deltaY * deltaY + deltaX * deltaX;  // src: GUESS (medium) squared XY distance
                 if (!(distSq > self->unk44) &&
-                    (!self->unk20 || distSq < self->unk48) &&
+                    (!self->currentGuard || distSq < self->unk48) &&
                     (!(self->unk30) || !TESObjectREFR_IsAnOwner((TESObjectREFR*)self->guardedRef, ref, 1, 0)) &&
                     Actor_IsHostileToActorWithThreshold((Actor*)self->actor, ref, 1)) {
                     (*(void**)&self->unk18) = ref;  // accepted: store the candidate in the context

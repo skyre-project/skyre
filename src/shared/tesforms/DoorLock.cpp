@@ -158,7 +158,7 @@ char* DoorLock::Construct_140267860(TESObjectREFR* ref /* src: GUESS (medium) */
     SKD_FN(140267860);
     DoorLock* out /* src: GUESS (medium) */ = (DoorLock*)this;
     // Record fields are written at the offsets below (0x48 bytes total).
-    out->unk00 = 0;
+    out->lockDataLevel = 0;
     (*(unsigned long long*)&out->lockDataKey) = 0;
     out->lockDataFlags = 0;
     *(unsigned long long*)((Struct_140267860_out_2*)out)->unk14 = 0;
@@ -171,7 +171,7 @@ char* DoorLock::Construct_140267860(TESObjectREFR* ref /* src: GUESS (medium) */
     REFR_LOCK* srcRecord = (REFR_LOCK*)ref->GetLock();  // src: GUESS (medium)
     if (srcRecord) {
         (*(unsigned long long*)&out->lockDataKey) = (unsigned long long)srcRecord->key;
-        out->unk00 = srcRecord->baseLevel;
+        out->lockDataLevel = srcRecord->baseLevel;
         out->lockDataFlags = srcRecord->flags;
     } else {
         *(unsigned long long*)out = 0;
@@ -198,7 +198,7 @@ void* DoorLock::SetFromDoorRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     Struct_140267920_lockData* lockData = (Struct_140267920_lockData*)ref->GetLock();  // GetLock; src: GUESS (medium)
     if (lockData) {
         out->lockDataKey = lockData->lockDataKey;
-        out->unk00 = lockData->unk00;
+        out->lockDataLevel = lockData->unk00;
         out->lockDataFlags = lockData->lockDataFlags;
     } else {
         *(void**)out = 0;
@@ -362,7 +362,7 @@ bool DoorLock::CanActorIgnoreDoorLock_140267d70(Struct_140268000* handle /* src:
     SKD_FN(140267d70);
     Struct_140267d70* self /* src: GUESS (medium) */ = (Struct_140267d70*)this;
     // Flag bit 0 clear, or no +0x8 value under strict mode: treat as valid.
-    if ((self->unk10 & 1) == 0 ||
+    if ((self->lockDataFlags & 1) == 0 ||
         (self->unk08 == 0 && strict))
         return true;
     // Cached pointer at +0x20 vs handle; sub_1402bb860 is IsFormValidForCellTarget.
@@ -393,17 +393,17 @@ char DoorLock::CanActorUnlockDoorLock(Struct_140267e80* target /* src: GUESS (me
     Struct_140267d70* obj /* src: GUESS (medium) */ = (Struct_140267d70*)this;
     Struct_140267920* const self_ = (Struct_140267920*)obj;
     *outFlag = 0;
-    if (!(obj->unk10 & 1))
+    if (!(obj->lockDataFlags & 1))
         return 1;
-    if ((void*)self_->unk20 != 0 && *(unsigned long long*)target != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) && (((void*)self_->unk28 == 0 && DoorLock_IsAnOwner_68000(obj, target, true)) || (void*)self_->unk30 == 0 || (void*)self_->unk28 != 0) && TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)(*(void**)&self_->unk20), *(void**)target)) {
-        TESObjectCELL* linked = (TESObjectCELL*)*(void**)&self_->unk28;  // src: GUESS (medium) second ref slot
+    if ((void*)self_->unk20 != 0 && *(unsigned long long*)target != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) && (((void*)self_->teleportDoorCell == 0 && DoorLock_IsAnOwner_68000(obj, target, true)) || (void*)self_->unk30 == 0 || (void*)self_->teleportDoorCell != 0) && TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)(*(void**)&self_->unk20), *(void**)target)) {
+        TESObjectCELL* linked = (TESObjectCELL*)*(void**)&self_->teleportDoorCell;  // src: GUESS (medium) second ref slot
         if (!linked || !linked->GetOwner() || TESObjectCELL_IsActorBaseCellOwner(linked, *(void**)target))
             return 1;
     } else {
         if (DoorLock_IsAnOwner_68000(obj, target, true) || (target->unk23 && target->unk22 && (int)obj->unk00 < iLockLevelMaxImpossible))
             return 1;
     }
-    if (!(obj->unk10 & 1))
+    if (!(obj->lockDataFlags & 1))
         return 1;
     unsigned long long key = self_->unk08;  // src: GUESS (medium) key matched against target lists
     if (key) {

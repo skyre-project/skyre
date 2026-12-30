@@ -10,12 +10,12 @@
 
 
 struct Struct_140fee650 {
-    void* unk00;                              // 00
+    void* elements;                           // 00  // src: GUESS (confidence: medium) (array storage of the scene objects to cull)
     unsigned char _pad_8[0x8];
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140fee650) == 0x18, "Struct_140fee650 layout");
-static_assert(offsetof(Struct_140fee650, unk00) == 0x00, "Struct_140fee650 layout");
+static_assert(offsetof(Struct_140fee650, elements) == 0x00, "Struct_140fee650 layout");
 static_assert(offsetof(Struct_140fee650, unk10) == 0x10, "Struct_140fee650 layout");

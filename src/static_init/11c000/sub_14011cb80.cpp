@@ -7,10 +7,10 @@ extern "C" char* MarketplaceContent_ctor(char* self, const char* src);  // 14011
 
 extern "C" char* sub_14011cb80(char* contents /* src: GUESS (medium) */, const char* source /* src: GUESS (medium) */) {
     Struct_14011cb40* const self_ = (Struct_14011cb40*)contents;
-    char* cur = *(char**)&self_->unk08;
+    char* cur = *(char**)&self_->end;
     if (*(char**)&self_->unk10 != cur) {
         char* result = MarketplaceContent_ctor(cur, source);
-        self_->unk08 += 0x170;
+        self_->end += 0x170;
         return result;
     }
     return vector_Emplace_reallocate_1de30((Vec*)contents, cur, source);

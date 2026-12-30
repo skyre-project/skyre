@@ -11,7 +11,7 @@
 
 struct Struct_14095b130 {
     unsigned char _pad_0[0x20];
-    void* unk20;                              // 20
+    void* arguments;                          // 20  // src: GUESS (confidence: medium) (array of script call arguments)
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
     int32_t unk30;                            // 30  std::int32_t
@@ -19,6 +19,6 @@ struct Struct_14095b130 {
 };
 
 static_assert(sizeof(Struct_14095b130) == 0x38, "Struct_14095b130 layout");
-static_assert(offsetof(Struct_14095b130, unk20) == 0x20, "Struct_14095b130 layout");
+static_assert(offsetof(Struct_14095b130, arguments) == 0x20, "Struct_14095b130 layout");
 static_assert(offsetof(Struct_14095b130, unk28) == 0x28, "Struct_14095b130 layout");
 static_assert(offsetof(Struct_14095b130, unk30) == 0x30, "Struct_14095b130 layout");

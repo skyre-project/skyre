@@ -18,7 +18,7 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out /* src: GUESS (low) */, cons
 extern "C" unsigned int sub_1409a0db0(Struct_14040d030* self /* src: GUESS (high) */, const char* str /* src: GUESS (medium) */) {
     char* node;  // src: GUESS (medium)
     Struct_14040e8b0* head = (Struct_14040e8b0*)self->lastBlock;  // src: GUESS (medium)
-    if (!head || (node = (char*)self->nextSlot) == (char*)&head->unk100) {
+    if (!head || (node = (char*)self->nextSlot) == (char*)&head->nodesEnd) {
         node = (char*)self->freeBlocks;  // reuse a node from the free list if one exists
         if (node)
             self->freeBlocks = ((Struct_1409a0db0_node*)node)->nextBlock;

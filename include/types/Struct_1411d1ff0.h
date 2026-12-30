@@ -14,7 +14,7 @@ struct Struct_1411d1ff0 {
     int32_t unk04;                            // 04  std::int32_t
     int32_t unk08;                            // 08  std::int32_t
     int32_t unk0C;                            // 0C  std::int32_t
-    float unk10;                              // 10
+    float heading;                            // 10  // src: GUESS (confidence: medium) (takes the heading computed from the path node direction)
     float unk14;                              // 14
 };
 
@@ -23,5 +23,5 @@ static_assert(offsetof(Struct_1411d1ff0, type) == 0x00, "Struct_1411d1ff0 layout
 static_assert(offsetof(Struct_1411d1ff0, unk04) == 0x04, "Struct_1411d1ff0 layout");
 static_assert(offsetof(Struct_1411d1ff0, unk08) == 0x08, "Struct_1411d1ff0 layout");
 static_assert(offsetof(Struct_1411d1ff0, unk0C) == 0x0C, "Struct_1411d1ff0 layout");
-static_assert(offsetof(Struct_1411d1ff0, unk10) == 0x10, "Struct_1411d1ff0 layout");
+static_assert(offsetof(Struct_1411d1ff0, heading) == 0x10, "Struct_1411d1ff0 layout");
 static_assert(offsetof(Struct_1411d1ff0, unk14) == 0x14, "Struct_1411d1ff0 layout");

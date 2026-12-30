@@ -32,7 +32,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
     long long* formIdData = (long long*)&listOwner->unk158;  // src: GUESS (medium) (BSTArray data)
 
     int foundIdx = -1;  // src: GUESS (high)
-    if (listOwner->unk168 != 0) {
+    if (listOwner->entryCount != 0) {
         unsigned idx = 0;  // src: GUESS (high)
         do {
             if (((int*)(*formIdData))[(unsigned long long)idx] == formKey[0]) {
@@ -40,7 +40,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
                 break;
             }
             idx = idx + 1;
-        } while (idx < listOwner->unk168);
+        } while (idx < listOwner->entryCount);
     }
 
     if (foundIdx == -1 && actor->currentProcess != nullptr) {
@@ -55,7 +55,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
             void* vt;
             long long* arr;
         } functor = {vtbl_1417e16e8, formIdData};
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&listOwner->unk168, &functor, listOwner->unk160, 4);  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&listOwner->entryCount, &functor, listOwner->unk160, 4);  // src: GUESS (medium)
         if (newIdx != 0xffffffff)
             ((int*)(*formIdData))[(unsigned long long)newIdx] = formKey[0];
         actor->boolBits |= 0x200;

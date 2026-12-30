@@ -19,7 +19,7 @@ struct Struct_140efc040 {
     unsigned char _pad_120[0x8];
     void* unk128;                             // 128
     unsigned char _pad_130[0x8];
-    void* unk138;                             // 138
+    void* rendererData;                       // 138  // src: GUESS (confidence: medium) (takes the renderer data of the copied geometry)
     void* unk140;                             // 140
     int64_t unk148;                           // 148  std::int64_t
     unsigned char _pad_150[0x8];
@@ -35,7 +35,7 @@ static_assert(offsetof(Struct_140efc040, unk114) == 0x114, "Struct_140efc040 lay
 static_assert(offsetof(Struct_140efc040, unk118) == 0x118, "Struct_140efc040 layout");
 static_assert(offsetof(Struct_140efc040, unk11C) == 0x11C, "Struct_140efc040 layout");
 static_assert(offsetof(Struct_140efc040, unk128) == 0x128, "Struct_140efc040 layout");
-static_assert(offsetof(Struct_140efc040, unk138) == 0x138, "Struct_140efc040 layout");
+static_assert(offsetof(Struct_140efc040, rendererData) == 0x138, "Struct_140efc040 layout");
 static_assert(offsetof(Struct_140efc040, unk140) == 0x140, "Struct_140efc040 layout");
 static_assert(offsetof(Struct_140efc040, unk148) == 0x148, "Struct_140efc040 layout");
 static_assert(offsetof(Struct_140efc040, unk158) == 0x158, "Struct_140efc040 layout");

@@ -116,9 +116,9 @@ void CombatInventory::PeriodicUpdate() {
     SKD_FN(140824260);
     CombatInventory* self /* src: GUESS (medium) */ = this;
     // Dirty flag: reset the pending state before the update pass
-    if (self->unk1C4) {
+    if (self->isUpdateNeeded) {
         CombatInventory_UpdateInventory(self);
-        self->unk1C4 = 0;
+        self->isUpdateNeeded = 0;
         self->updateTimer.targetTime = -1.0f;
     }
 

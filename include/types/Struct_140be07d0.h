@@ -10,14 +10,14 @@
 
 struct Struct_140be07d0 {
     int64_t unk00;                            // 00
-    int64_t unk08;                            // 08
-    int64_t unk10;                            // 10
+    int64_t next;                             // 08  // src: GUESS (confidence: medium) (followed to the next node of the hash chain)
+    int64_t key;                              // 10  // src: GUESS (confidence: medium) (compared with the key searched for)
     unsigned char _pad_18[0x2E8];
     int64_t unk300;                           // 300
 };
 
 static_assert(sizeof(Struct_140be07d0) == 0x308, "Struct_140be07d0 layout");
 static_assert(offsetof(Struct_140be07d0, unk00) == 0x00, "Struct_140be07d0 layout");
-static_assert(offsetof(Struct_140be07d0, unk08) == 0x08, "Struct_140be07d0 layout");
-static_assert(offsetof(Struct_140be07d0, unk10) == 0x10, "Struct_140be07d0 layout");
+static_assert(offsetof(Struct_140be07d0, next) == 0x08, "Struct_140be07d0 layout");
+static_assert(offsetof(Struct_140be07d0, key) == 0x10, "Struct_140be07d0 layout");
 static_assert(offsetof(Struct_140be07d0, unk300) == 0x300, "Struct_140be07d0 layout");

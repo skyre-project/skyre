@@ -12,10 +12,10 @@
 struct Struct_1404059c0 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x10];
-    uint8_t unk18;                            // 18  std::uint8_t
+    uint8_t havokFlags;                       // 18  std::uint8_t  // src: GUESS (confidence: medium) (bits telling whether the model has physics and may be a ragdoll)
     unsigned char _pad_19[0x7];
 };
 
 static_assert(sizeof(Struct_1404059c0) == 0x20, "Struct_1404059c0 layout");
 static_assert(offsetof(Struct_1404059c0, unk00) == 0x00, "Struct_1404059c0 layout");
-static_assert(offsetof(Struct_1404059c0, unk18) == 0x18, "Struct_1404059c0 layout");
+static_assert(offsetof(Struct_1404059c0, havokFlags) == 0x18, "Struct_1404059c0 layout");

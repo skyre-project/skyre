@@ -24,10 +24,10 @@ ExtraLinkedRefChildren* ExtraLinkedRefChildren::DeletingDtor(unsigned int freeFl
     char* slot;  // src: GUESS (low)
     if (entry) {
         BSTSmallArrayHeapAllocatorCore_Deallocate((char*)&this->linkedChildren);  // src: GUESS (low)
-        slot = (char*)&this->unk28;
-        this->unk28 = 0;
+        slot = (char*)&this->linkedChildCount;
+        this->linkedChildCount = 0;
     } else {
-        slot = (char*)&this->unk28;
+        slot = (char*)&this->linkedChildCount;
     }
     BSTArrayBase_dtor_e0ca0(slot);
     (*(void**)this) = BSExtraData_vftable;

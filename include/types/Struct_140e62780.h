@@ -11,7 +11,7 @@
 struct Struct_140e62780 {
     unsigned char _pad_0[0x4];
     float unk04;                              // 04
-    uint64_t unk08;                           // 08
+    uint64_t vertexCount;                     // 08  // src: GUESS (confidence: medium) (number of path vertices, high part picks the block)
     uint64_t unk10;                           // 10
     unsigned char _pad_18[0x8];
     void* unk20;                              // 20
@@ -21,7 +21,7 @@ struct Struct_140e62780 {
 
 static_assert(sizeof(Struct_140e62780) == 0x50, "Struct_140e62780 layout");
 static_assert(offsetof(Struct_140e62780, unk04) == 0x04, "Struct_140e62780 layout");
-static_assert(offsetof(Struct_140e62780, unk08) == 0x08, "Struct_140e62780 layout");
+static_assert(offsetof(Struct_140e62780, vertexCount) == 0x08, "Struct_140e62780 layout");
 static_assert(offsetof(Struct_140e62780, unk10) == 0x10, "Struct_140e62780 layout");
 static_assert(offsetof(Struct_140e62780, unk20) == 0x20, "Struct_140e62780 layout");
 static_assert(offsetof(Struct_140e62780, unk48) == 0x48, "Struct_140e62780 layout");

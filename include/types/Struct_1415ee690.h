@@ -18,7 +18,7 @@ struct Struct_1415ee690 {
     void* unkE0;                              // E0
     uint32_t unkE8;                           // E8  std::uint32_t
     unsigned char _pad_EC[0x4];
-    uint32_t unkF0;                           // F0  std::uint32_t
+    uint32_t childCount;                      // F0  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over the array of child widgets)
     unsigned char _pad_F4[0x4];
 };
 
@@ -27,4 +27,4 @@ static_assert(offsetof(Struct_1415ee690, unkB0) == 0xB0, "Struct_1415ee690 layou
 static_assert(offsetof(Struct_1415ee690, unkC0) == 0xC0, "Struct_1415ee690 layout");
 static_assert(offsetof(Struct_1415ee690, unkE0) == 0xE0, "Struct_1415ee690 layout");
 static_assert(offsetof(Struct_1415ee690, unkE8) == 0xE8, "Struct_1415ee690 layout");
-static_assert(offsetof(Struct_1415ee690, unkF0) == 0xF0, "Struct_1415ee690 layout");
+static_assert(offsetof(Struct_1415ee690, childCount) == 0xF0, "Struct_1415ee690 layout");

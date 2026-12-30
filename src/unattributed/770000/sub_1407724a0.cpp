@@ -4,12 +4,12 @@
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_1407724a0(Struct_1407724a0* self /* src: GUESS (high) */, int removeIndex /* src: GUESS (low) */, unsigned removeCount /* src: GUESS (medium) */) {
-    int arraySize = self->unk10;  // src: GUESS (medium)
+    int arraySize = self->entryCount;  // src: GUESS (medium)
     unsigned moveCount = removeCount;  // src: GUESS (medium)
     unsigned remaining = (unsigned)(arraySize - removeIndex) - removeCount;  // src: GUESS (medium)
     // Clamp the move to the remaining range.
     if (remaining < removeCount)
         moveCount = remaining;
-    BSTArrayBase_MoveItems(&self->unk10, self->unk00, removeIndex, arraySize - (int)moveCount, moveCount, 8);
-    *(unsigned int*)&self->unk10 -= removeCount;
+    BSTArrayBase_MoveItems(&self->entryCount, self->unk00, removeIndex, arraySize - (int)moveCount, moveCount, 8);
+    *(unsigned int*)&self->entryCount -= removeCount;
 }

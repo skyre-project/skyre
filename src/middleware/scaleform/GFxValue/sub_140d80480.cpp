@@ -10,7 +10,7 @@
 extern "C" char DAT_141a2e158[];
 extern "C" void* sub_140d80480(GFxMovieDefImpl* self) {
     Struct_140d7bd60* imageHeapData = (Struct_140d7bd60*)*(char**)&self->pBindData->pDataDef->pData;
-    void* result = imageHeapData->unk40;
+    void* result = imageHeapData->imageHeap;
     if (!result) {
         char* unk38 = (char*)imageHeapData->unk38;
         long long ctx[8];
@@ -23,10 +23,10 @@ extern "C" void* sub_140d80480(GFxMovieDefImpl* self) {
         ctx[7] = 0;
         void* newHeap = (*(void* (**)(void*, const char*, void*, void*, int))(*(char**)unk38 + 0x20))(
             unk38, str_Images, ctx, nullptr, 4);
-        void* unk40 = imageHeapData->unk40;
+        void* unk40 = imageHeapData->imageHeap;
         if (unk40)
             (*(void (**)(void*))(*(char**)unk40 + 0x40))(unk40);
-        imageHeapData->unk40 = newHeap;
+        imageHeapData->imageHeap = newHeap;
         return newHeap;
     }
     return result;

@@ -84,14 +84,14 @@ extern "C" void sub_1415f8750(LoadOrder* self /* src: GUESS (medium) */, Struct_
         for (;;) {
             // Compare names case-insensitively; a missing name falls back to the empty-name sentinel.
             const char* targetName /* src: GUESS (medium) */ = str_Empty_19;
-            char* srcName /* src: GUESS (medium) */ = (char*)src->unk80;
+            char* srcName /* src: GUESS (medium) */ = (char*)src->name;
             Struct_1415f8750_entry* entry /* src: GUESS (medium) */ = (Struct_1415f8750_entry*)((char**)list->entries.data)[index];
             Struct_1415f8750_entryData* entryData /* src: GUESS (medium) */ = entry->entryData;
             if (entryData->targetName)
                 targetName = entryData->targetName;
             const char* cmpName /* src: GUESS (medium) */ = str_Empty_19;
             if (srcName)
-                cmpName = (const char*)src->unk80;
+                cmpName = (const char*)src->name;
             if (targetName ? _stricmp(cmpName, targetName) == 0 : srcName == 0)
                 break;
             index = index + 1;

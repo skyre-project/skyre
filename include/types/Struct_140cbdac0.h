@@ -10,7 +10,7 @@
 
 struct Struct_140cbdac0 {
     void* unk00;                              // 00
-    int32_t unk08;                            // 08
+    int32_t entryCount;                       // 08  // src: GUESS (confidence: medium) (index of the next entry, raised after it is written)
     int32_t unk0C;                            // 0C
     unsigned char _pad_10[0xC];
     int32_t unk1C;                            // 1C
@@ -18,6 +18,6 @@ struct Struct_140cbdac0 {
 
 static_assert(sizeof(Struct_140cbdac0) == 0x20, "Struct_140cbdac0 layout");
 static_assert(offsetof(Struct_140cbdac0, unk00) == 0x00, "Struct_140cbdac0 layout");
-static_assert(offsetof(Struct_140cbdac0, unk08) == 0x08, "Struct_140cbdac0 layout");
+static_assert(offsetof(Struct_140cbdac0, entryCount) == 0x08, "Struct_140cbdac0 layout");
 static_assert(offsetof(Struct_140cbdac0, unk0C) == 0x0C, "Struct_140cbdac0 layout");
 static_assert(offsetof(Struct_140cbdac0, unk1C) == 0x1C, "Struct_140cbdac0 layout");

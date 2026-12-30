@@ -10,10 +10,10 @@
 
 
 struct Struct_14038bca0 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t item;                             // 00  std::int64_t  // src: GUESS (confidence: medium) (content of the list head, receives each body part)
     int64_t unk08;                            // 08  std::int64_t
 };
 
 static_assert(sizeof(Struct_14038bca0) == 0x10, "Struct_14038bca0 layout");
-static_assert(offsetof(Struct_14038bca0, unk00) == 0x00, "Struct_14038bca0 layout");
+static_assert(offsetof(Struct_14038bca0, item) == 0x00, "Struct_14038bca0 layout");
 static_assert(offsetof(Struct_14038bca0, unk08) == 0x08, "Struct_14038bca0 layout");

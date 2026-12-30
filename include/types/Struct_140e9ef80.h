@@ -12,7 +12,7 @@
 struct Struct_140e9ef80 {
     Struct_140e9ef80* unk00;                  // 00
     uint64_t unk08;                           // 08  std::uint64_t
-    void* unk10;                              // 10
+    void* textureSlot;                        // 10  // src: GUESS (confidence: low) (slot in the used list that knows its texture index)
     void* unk18;                              // 18
     unsigned char _pad_20[0x8];
     uint16_t unk28;                           // 28  std::uint16_t
@@ -30,7 +30,7 @@ struct Struct_140e9ef80 {
 static_assert(sizeof(Struct_140e9ef80) == 0x58, "Struct_140e9ef80 layout");
 static_assert(offsetof(Struct_140e9ef80, unk00) == 0x00, "Struct_140e9ef80 layout");
 static_assert(offsetof(Struct_140e9ef80, unk08) == 0x08, "Struct_140e9ef80 layout");
-static_assert(offsetof(Struct_140e9ef80, unk10) == 0x10, "Struct_140e9ef80 layout");
+static_assert(offsetof(Struct_140e9ef80, textureSlot) == 0x10, "Struct_140e9ef80 layout");
 static_assert(offsetof(Struct_140e9ef80, unk18) == 0x18, "Struct_140e9ef80 layout");
 static_assert(offsetof(Struct_140e9ef80, unk28) == 0x28, "Struct_140e9ef80 layout");
 static_assert(offsetof(Struct_140e9ef80, unk2A) == 0x2A, "Struct_140e9ef80 layout");

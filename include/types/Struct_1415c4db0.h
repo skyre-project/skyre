@@ -12,9 +12,9 @@
 struct Struct_1415c4db0 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x4];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t itemIndex;                       // 0C  std::uint32_t  // src: GUESS (confidence: medium) (receives the index of the picture that was hit)
 };
 
 static_assert(sizeof(Struct_1415c4db0) == 0x10, "Struct_1415c4db0 layout");
 static_assert(offsetof(Struct_1415c4db0, unk00) == 0x00, "Struct_1415c4db0 layout");
-static_assert(offsetof(Struct_1415c4db0, unk0C) == 0x0C, "Struct_1415c4db0 layout");
+static_assert(offsetof(Struct_1415c4db0, itemIndex) == 0x0C, "Struct_1415c4db0 layout");

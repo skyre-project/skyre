@@ -28,7 +28,7 @@ struct GatherSpellsFunctor {
     void* unk10;                              // 10
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t spellCount;                       // 20  std::int32_t  // src: GUESS (confidence: medium) (size of the array each spell is appended to)
     unsigned char _pad_24[0x4];
 };
 
@@ -36,4 +36,4 @@ static_assert(sizeof(GatherSpellsFunctor) == 0x28, "GatherSpellsFunctor layout")
 static_assert(offsetof(GatherSpellsFunctor, unk08) == 0x08, "GatherSpellsFunctor layout");
 static_assert(offsetof(GatherSpellsFunctor, unk10) == 0x10, "GatherSpellsFunctor layout");
 static_assert(offsetof(GatherSpellsFunctor, unk18) == 0x18, "GatherSpellsFunctor layout");
-static_assert(offsetof(GatherSpellsFunctor, unk20) == 0x20, "GatherSpellsFunctor layout");
+static_assert(offsetof(GatherSpellsFunctor, spellCount) == 0x20, "GatherSpellsFunctor layout");

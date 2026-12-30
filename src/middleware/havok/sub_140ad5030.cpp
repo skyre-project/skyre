@@ -160,7 +160,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
     __m128 zero = _mm_setzero_ps();
     Struct_140ad5030* character = (Struct_140ad5030*)(*owner);
     int64_t legCounter = numLegs;
-    __m128* footIkInfo = *(__m128**)&((Struct_140ad5030_unk50*)character->unk50)->characterData;
+    __m128* footIkInfo = *(__m128**)&((Struct_140ad5030_unk50*)character->characterSetup)->characterData;
     __m128 forwardAxis = footIkInfo[5];
     Struct_140ad5030_v16* raycastInfo = (Struct_140ad5030_v16*)footIkInfo[8].m128_u64[1];
 
@@ -338,7 +338,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
             lifo4->stack.cur = current;
         }
     } else {
-        __m128* unk10 = (__m128*)self->unk10;
+        __m128* unk10 = (__m128*)self->groundNormals;
         __m128 heelSum = unk10[1];
         if (legCounter > 1) {
             __m128* cursor = unk10 + 4;

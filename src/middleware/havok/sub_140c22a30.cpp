@@ -23,7 +23,7 @@ extern "C" __m128* sub_140c22a30(const __m128* posA, const __m128* posB, Struct_
     const float eps = kFloat_1p192093em7;
     for (int i = 3; i; --i, ++axis, row += 3) {
         float damping = *(const float*)&in->unk24;
-        float tau = *(const float*)&in->unk20;
+        float tau = *(const float*)&in->tau;
         row[-1] = *axis;
         __m128 e = *axis;
         __m128 rA = _mm_sub_ps(*posA, accA[7]);

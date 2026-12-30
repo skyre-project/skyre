@@ -104,7 +104,7 @@ __int64 BSResourceNiBinaryStream::Read(__int64 dest /* src: GUESS (low) */, unsi
         *(long long*)&this->streamPos += outCount;
     } else {
         Struct_140f012f0* stream = (Struct_140f012f0*)this->stream;  // src: GUESS (high)
-        if ((*(char*)&stream->unk10 & 1) == 0) {
+        if ((*(char*)&stream->streamFlags & 1) == 0) {
             (*(void(__fastcall**)(char*, __int64, unsigned int, __int64*))((long long)stream->unk00 + 0x30))((char*)stream, dest, count, &outCount);
             bytesDone = outCount;
         }
@@ -127,7 +127,7 @@ long long BSResourceNiBinaryStream::Read_140f018a0(long long dest /* src: GUESS 
     } else {
         // stream object only advances when its flag byte at +0x10 is set
         Struct_140f012f0* stream = (Struct_140f012f0*)this->stream;
-        if (*(char*)&stream->unk10 & 1) {
+        if (*(char*)&stream->streamFlags & 1) {
             (*(void (**)(void*, long long, unsigned int, long long*))((Struct_140f018a0_unk00*)stream->unk00)->unk38)(stream, dest, flags, &advanced);
             bytesDone = advanced;
         }

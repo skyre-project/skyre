@@ -76,7 +76,7 @@ struct QueuedHelmet {
     unsigned char _pad_68[0x288];
     clib::BSTArray<void> unk2F0;              // 2F0  BSTArray<void>
     BipedAnim* bipedAnim;                     // 308  (retail code: BipedAnim)  // src: EXE +0x308 (old: unk308)
-    uint8_t unk310[336];                      // 310  std::uint8_t [0x150]
+    uint8_t partModelHandles[336];            // 310  std::uint8_t [0x150]  // src: GUESS (confidence: low) (one counted handle per body slot, attached together with the cloned node)
     uint8_t clonedPartNodes[336];             // 460  std::uint8_t [0x150]  // src: GUESS (confidence: medium) (per-slot cloned helmet nodes that PostProcess attaches to the biped)
     uint32_t actorHandle;                     // 5B0  std::uint32_t  // src: GUESS (confidence: high) (copied from the biped's actor handle and resolved to the reference)
     unsigned char _pad_5B4[0x4];
@@ -104,6 +104,6 @@ static_assert(offsetof(QueuedHelmet, resourceArrayCapacity) == 0x58, "QueuedHelm
 static_assert(offsetof(QueuedHelmet, resourceArrayData) == 0x60, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, unk2F0) == 0x2F0, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, bipedAnim) == 0x308, "QueuedHelmet layout");
-static_assert(offsetof(QueuedHelmet, unk310) == 0x310, "QueuedHelmet layout");
+static_assert(offsetof(QueuedHelmet, partModelHandles) == 0x310, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, clonedPartNodes) == 0x460, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, actorHandle) == 0x5B0, "QueuedHelmet layout");

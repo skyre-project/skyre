@@ -36,13 +36,13 @@ void ArrowScroller::sub_1415ebed0(Struct_1415ebed0* fn__p) {
     Struct_1415ebed0* fn /* src: GUESS (medium) */ = fn__p;
     Callable c;  // src: GUESS (medium)
     c.ptr = 0;
-    Struct_1415ebed0_impl* impl = (Struct_1415ebed0_impl*)fn->unk38;  // src: GUESS (medium)
+    Struct_1415ebed0_impl* impl = (Struct_1415ebed0_impl*)fn->callbackImpl;  // src: GUESS (medium)
     if (impl != 0) c.ptr = ((void* (*)(void*, void*))(((void**)impl->unk00))[0])(impl, c.buf);
     UI_Button3_AddCallback(this->button, &c);
-    impl = (Struct_1415ebed0_impl*)fn->unk38;
+    impl = (Struct_1415ebed0_impl*)fn->callbackImpl;
     if (impl != 0) {
         // impl == fn means the callable is stored inline in fn, so it must not be freed
         ((void (*)(void*, bool))(((void**)impl->unk00))[0x20 / 8])(impl, (void**)impl != (void**)fn);
-        fn->unk38 = 0;
+        fn->callbackImpl = 0;
     }
 }

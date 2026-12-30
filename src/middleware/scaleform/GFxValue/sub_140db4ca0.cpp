@@ -17,6 +17,6 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" long long sub_140db4ca0(GASNumberObject* self, Struct_140db4ca0_a2* environment) {
     char* unkF0 = (char*)&environment->unkF0;
     unsigned long long prototype = GASGlobalContext_GetPrototype(environment->unkF0, 4);
-    char* obj = (char*)&self->unk20;
+    char* obj = (char*)&self->objectInterface;
     return (*(long long (**)(void*, void*, unsigned long long))(*(char**)obj + 0x68))(obj, unkF0, prototype);
 }

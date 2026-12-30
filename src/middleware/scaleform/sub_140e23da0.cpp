@@ -336,7 +336,7 @@ loopend:
 label71:
     GFxShapeBase_AddShapeToMesh((char*)self, meshSet, em, renderInfo, scale9GridInfo);
     GCompoundShape_ctor(em);
-    if (scale9GridInfo && scale9GridInfo->unk170) {
+    if (scale9GridInfo && scale9GridInfo->imgAdjustmentCount) {
         GFxScale9GridInfo_ComputeImgAdjustMatrices(scale9GridInfo);
         GFxMeshSet_SetImgAdjustMatrices(meshSet, (long long*)&scale9GridInfo->ImgAdjustments);
     }

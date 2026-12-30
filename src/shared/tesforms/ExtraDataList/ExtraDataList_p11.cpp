@@ -660,7 +660,7 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
             if ((g_ExtraDataList_InitLoadGame_int_2 & refr->changeFlags) != 0) {
                 ExtraPlayerCrimeList* listenerList = (ExtraPlayerCrimeList*)self->GetExtraByType(0x34);  // src: GUESS (medium)
                 if (listenerList) {
-                    for (Struct_140181c40* it = (Struct_140181c40*)listenerList->crimes; it; it = it->unk08) {  // src: GUESS (medium)
+                    for (Struct_140181c40* it = (Struct_140181c40*)listenerList->crimes; it; it = it->next) {  // src: GUESS (medium)
                         Opaque_140178f70_listener* listener = (Opaque_140178f70_listener*)it->unk00;  // src: GUESS (medium)
                         if (listener) {
                             unsigned handle2;  // src: GUESS (low)

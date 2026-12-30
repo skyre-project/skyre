@@ -69,8 +69,8 @@ extern "C" uint16_t* sub_140e17770(long long* object /* src: GUESS (low) */, lon
     Struct_140e1fa70* tableData = (Struct_140e1fa70*)*object;
     long long newCapacity;
     if (*object) {
-        unsigned long long unk08 = tableData->unk08;
-        if (5ULL * (unsigned long long)tableData->unk00 <= (unsigned long long)(4 * unk08 + 4))
+        unsigned long long unk08 = tableData->sizeMask;
+        if (5ULL * (unsigned long long)tableData->entryCount <= (unsigned long long)(4 * unk08 + 4))
             goto L6;
         newCapacity = 2 * unk08 + 2;
     } else {
@@ -80,8 +80,8 @@ extern "C" uint16_t* sub_140e17770(long long* object /* src: GUESS (low) */, lon
 L6:;
     {
         Struct_140e1fa70* base = (Struct_140e1fa70*)*object;
-        unsigned long long maskedBits = (unsigned long long)base->unk08 & hashValue;
-        ++*(unsigned long long*)&base->unk00;
+        unsigned long long maskedBits = (unsigned long long)base->sizeMask & hashValue;
+        ++*(unsigned long long*)&base->entryCount;
         Struct_140e17770_b2* b2 = (Struct_140e17770_b2*)*object;
         Struct_140e17770_v12* element = &((Struct_140e17770_v12*)b2)[maskedBits + 1];
         unsigned long long unk00 = element->freeIndex;

@@ -301,7 +301,7 @@ void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCa
     g_BSCullingProcess_pBSCullingProcess = queueOwner;
     unsigned int count = objectArray->unk10;  // src: GUESS (low)
     if (!count) return;
-    Struct_140fee650_elements* elements = (Struct_140fee650_elements*)objectArray->unk00;  // src: GUESS (low)
+    Struct_140fee650_elements* elements = (Struct_140fee650_elements*)objectArray->elements;  // src: GUESS (low)
     if (!skipHidden || (elements->sceneObject->unkF4 & 1) == 0) {
         // vtbl slot 0x17 = Process2(this, camera, scene, visibleSet)
         this->Process2(camera, (NiAVObject*)elements->sceneObject, 0);
@@ -312,7 +312,7 @@ void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCa
             unsigned long long off = 8;  // src: GUESS (low)
             unsigned long long cnt = count - 1;  // src: GUESS (low)
             do {
-                NiAVObject* element = *(NiAVObject**)((char*)objectArray->unk00 + off);  // src: GUESS (medium) [retyped element -> NiAVObject: GUESS (confidence: medium), read off the code]
+                NiAVObject* element = *(NiAVObject**)((char*)objectArray->elements + off);  // src: GUESS (medium) [retyped element -> NiAVObject: GUESS (confidence: medium), read off the code]
                 if (!skipHidden || (*(unsigned char*)&element->flags & 1) == 0)
                     BSJobs_JobList_AddJob((char**)g_BSCullingProcess_data, (void*)sub_140feeb10, element);
                 off += 8;
@@ -325,7 +325,7 @@ void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCa
         unsigned long long off = 8;  // src: GUESS (low)
         unsigned long long cnt = count - 1;  // src: GUESS (low)
         do {
-            NiAVObject* element = *(NiAVObject**)((char*)objectArray->unk00 + off);  // src: GUESS (medium)
+            NiAVObject* element = *(NiAVObject**)((char*)objectArray->elements + off);  // src: GUESS (medium)
             if (!skipHidden || (*(unsigned char*)&element->flags & 1) == 0) {
                 // vtbl slot 0x16 = Process1(this, object, arg2)
                 this->Process1(element, -1);

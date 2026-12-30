@@ -11,8 +11,8 @@
 
 struct Struct_14030a310 {
     unsigned char _pad_0[0x8];
-    Struct_14030a310* unk08;                  // 08
+    Struct_14030a310* next;                   // 08  // src: GUESS (confidence: medium) (link followed and cleared while walking the weather list)
 };
 
 static_assert(sizeof(Struct_14030a310) == 0x10, "Struct_14030a310 layout");
-static_assert(offsetof(Struct_14030a310, unk08) == 0x08, "Struct_14030a310 layout");
+static_assert(offsetof(Struct_14030a310, next) == 0x08, "Struct_14030a310 layout");

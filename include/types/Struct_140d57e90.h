@@ -15,7 +15,7 @@ struct Struct_140d57e90 {
     int32_t unk38;                            // 38  std::int32_t
     unsigned char _pad_3C[0xAC];
     void* unkE8;                              // E8
-    Struct_140d67b60* unkF0;                  // F0
+    Struct_140d67b60* stringContext;          // F0  // src: GUESS (confidence: medium) (string context of the environment, passed when members are set)
     uint8_t unkF8;                            // F8  std::uint8_t
     unsigned char _pad_F9[0x7];
 };
@@ -23,5 +23,5 @@ struct Struct_140d57e90 {
 static_assert(sizeof(Struct_140d57e90) == 0x100, "Struct_140d57e90 layout");
 static_assert(offsetof(Struct_140d57e90, unk38) == 0x38, "Struct_140d57e90 layout");
 static_assert(offsetof(Struct_140d57e90, unkE8) == 0xE8, "Struct_140d57e90 layout");
-static_assert(offsetof(Struct_140d57e90, unkF0) == 0xF0, "Struct_140d57e90 layout");
+static_assert(offsetof(Struct_140d57e90, stringContext) == 0xF0, "Struct_140d57e90 layout");
 static_assert(offsetof(Struct_140d57e90, unkF8) == 0xF8, "Struct_140d57e90 layout");

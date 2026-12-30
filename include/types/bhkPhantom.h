@@ -104,7 +104,7 @@ struct bhkPhantom : public bhkWorldObject {
 
     // flat union member was: const bhkPhantom_vtbl* vtbl;                  // classhdr: vtable access
 
-    uint8_t unk28;                            // 28  std::uint8_t
+    uint8_t phantomFlags;                     // 28  std::uint8_t  // src: GUESS (confidence: medium) (bits, one marks the phantom as waiting to be added)
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -119,4 +119,4 @@ static_assert(offsetof(bhkPhantom, unk0C) == 0x0C, "bhkPhantom layout");
 static_assert(offsetof(bhkPhantom, referencedObject) == 0x10, "bhkPhantom layout");
 static_assert(offsetof(bhkPhantom, serializable) == 0x18, "bhkPhantom layout");
 static_assert(offsetof(bhkPhantom, world) == 0x20, "bhkPhantom layout");
-static_assert(offsetof(bhkPhantom, unk28) == 0x28, "bhkPhantom layout");
+static_assert(offsetof(bhkPhantom, phantomFlags) == 0x28, "bhkPhantom layout");

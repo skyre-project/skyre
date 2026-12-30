@@ -11,9 +11,9 @@
 
 struct Struct_14037bca0 {
     unsigned char _pad_0[0x8];
-    char unk08;                               // 08
+    char isEnabled;                           // 08  // src: GUESS (confidence: medium) (toggled by the console command that prints on or off)
     unsigned char _pad_9[0x7];
 };
 
 static_assert(sizeof(Struct_14037bca0) == 0x10, "Struct_14037bca0 layout");
-static_assert(offsetof(Struct_14037bca0, unk08) == 0x08, "Struct_14037bca0 layout");
+static_assert(offsetof(Struct_14037bca0, isEnabled) == 0x08, "Struct_14037bca0 layout");

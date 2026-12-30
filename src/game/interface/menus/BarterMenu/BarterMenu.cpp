@@ -645,7 +645,7 @@ BarterMenu* BarterMenu::Construct() {
     this->bottomBar = nullptr;
     this->root.objectInterface = nullptr;
     this->root.type = 0;
-    this->unk60 = 0;
+    this->selectedItem = 0;
     this->unk68 = 0;
     this->unk70 = 0;
     this->unk78 = 0;
@@ -1155,7 +1155,7 @@ BarterMenu* BarterMenu::Create() {
         self->bottomBar = 0;
         self->root.objectInterface = 0;
         self->root.type = 0;
-        *(void**)&self->unk60 = 0;
+        *(void**)&self->selectedItem = 0;
         *(void**)&self->unk68 = 0;
         *(void**)&self->unk70 = 0;
         self->unk78 = 0;
@@ -1205,8 +1205,8 @@ void BarterMenu::UpdateItem3D() {
         if (((Struct_140901360_unk28*)state)->unk10) {
             Struct_140901360* item = (Struct_140901360*)ItemList_GetSelectedItem((ItemList*)owner->unk30);  // src: GUESS (low)
             if (item) {
-                if (item->unk08)
-                    Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, (InventoryEntryData*)item->unk08);  // retail rdx = item->+8
+                if (item->inventoryEntry)
+                    Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, (InventoryEntryData*)item->inventoryEntry);  // retail rdx = item->+8
             }
         } else {
             g_pInventory3DManager->UnloadInventoryItem();

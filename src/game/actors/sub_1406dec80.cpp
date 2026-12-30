@@ -122,7 +122,7 @@ extern "C" void sub_1406dec80(EquipManager* self, Actor* actor, TESForm* form, E
         if (actor == TESObjectREFR_pPlayerRefr)
             UIUtils_PlayMenuSound_920a0("UIMagicSelect");
     }
-    const bool putBack = self->unk01 != 0;
+    const bool putBack = self->isReequipAllowed != 0;
     SlotInProgress() = nullptr;
     if (putBack && remembered && slot) {
         BGSEquipSlot* otherSlot = slot == BGSEquipSlot_GetLeftHandSlot() ? BGSEquipSlot_GetRightHandSlot() : BGSEquipSlot_GetLeftHandSlot();

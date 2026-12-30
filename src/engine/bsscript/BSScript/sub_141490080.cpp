@@ -60,7 +60,7 @@ extern "C" unsigned char sub_141490080(Struct_141490200* pool /* src: GUESS (med
         }
         node2->keyCount = 1;
         *(void**)&node2->next = head;
-        node2->unk00 = outFirst;
+        node2->firstKey = outFirst;
         node2->unk38 = outSecond;
         pool->head = node2;
     }

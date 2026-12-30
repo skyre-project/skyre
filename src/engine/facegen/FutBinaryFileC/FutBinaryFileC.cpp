@@ -344,7 +344,7 @@ char FutBinaryFileC::openForOverwrite(Struct_1415a0260* a_fname /* name src: FO4
     FutBinaryFileC* self = this;  // src: GUESS (high) (object the function works on)
     ((void (*)(void*))(*(const FutBinaryFileC_vtbl**)(self))->close)(this);
     const char* pathStr = (const char*)a_fname;  // src: GUESS (medium) (inline buffer vs heap pointer)
-    if (a_fname->unk18 >= 0x10)
+    if (a_fname->capacity >= 0x10)
         pathStr = (const char*)a_fname->unk00;
     void* file = fopen(pathStr, "wb");  // src: GUESS (high) (fopen result)
     self->fptr = file;
@@ -356,7 +356,7 @@ char FutBinaryFileC::openForOverwrite(Struct_1415a0260* a_fname /* name src: FO4
         if (((char (*)(void*, void*, unsigned int, int))(*(const FutBinaryFileC_vtbl**)(self))->writeHeader)(this, data, size, 1)) {
             if ((long long*)&this->fname != (long long*)a_fname) {
                 const void* src = a_fname;  // src: GUESS (medium) (source string data for assign)
-                if (a_fname->unk18 >= 0x10)
+                if (a_fname->capacity >= 0x10)
                     src = a_fname->unk00;
                 std_string_assign_0d1b0(&this->fname, src, a_fname->unk10);
             }

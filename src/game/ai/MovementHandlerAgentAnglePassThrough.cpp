@@ -67,8 +67,8 @@ void* MovementHandlerAgentAnglePassThrough::UpdateSmallDelta(Struct_14122c2a0* d
     out.a = 0;
     out.b = 0.0f;
     (*(void (**)(void*, void*))(*(char**)subObj + 0x20))(subObj, &out);
-    ((Struct_14122c2a0_unk08*)dst->unk08)->angleDeltaZ = MovementUtils_ComputeRotationFromDelta(out.b, ((Struct_14122c2a0_unk00*)dst->unk00)->angleZ, ((Struct_14122c2a0_unk00*)dst->unk00)->deltaTime);
-    float scaled = MovementUtils_ComputeRotationFromDelta(*(float*)&out.a, ((Struct_14122c2a0_unk00*)dst->unk00)->angleX, ((Struct_14122c2a0_unk00*)dst->unk00)->deltaTime);  // src: GUESS (low) scaled value stored at +0x10
+    ((Struct_14122c2a0_unk08*)dst->unk08)->angleDeltaZ = MovementUtils_ComputeRotationFromDelta(out.b, ((Struct_14122c2a0_unk00*)dst->input)->angleZ, ((Struct_14122c2a0_unk00*)dst->input)->deltaTime);
+    float scaled = MovementUtils_ComputeRotationFromDelta(*(float*)&out.a, ((Struct_14122c2a0_unk00*)dst->input)->angleX, ((Struct_14122c2a0_unk00*)dst->input)->deltaTime);  // src: GUESS (low) scaled value stored at +0x10
     Struct_14122c2a0_target* target = (Struct_14122c2a0_target*)dst->unk08;  // src: GUESS (medium) second slot of dst, written at +0x10
     target->scaled = scaled;
     return target;  // src: GUESS (low)

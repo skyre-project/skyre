@@ -211,7 +211,7 @@ void CombatPathT_Generic_Flank_Flank_Ref::SaveGame_140894ac0(BGSSaveGameBuffer* 
         }
     }
     CombatPathingGoalPolicyFindTargetLocation_SaveGame((char*)&this->unk40, (char*)stream);  // retail lea rcx,[rsi+0x40] (was a1 + 8: lost QWORD scale)
-    CombatObject_Save(stream, (VObj*)*(char**)&this->unk70);
+    CombatObject_Save(stream, (VObj*)*(char**)&this->flankingData);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->searchPolicy, stream);
     CombatObject_Save(stream, (VObj*)*(char**)&this->searchPolicyTargetSearch);
     CombatObject_Save(stream, (VObj*)*(char**)&this->searchPolicyFlankingData);
@@ -329,8 +329,8 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
             _InterlockedIncrement((volatile long*)&ref60->refCount);
         request->targetLocationSearch = ref60;
         request->unk140 = (void*)this->unk68;
-        request->unk148 = (void*)this->unk70;
-        ref70 = (Struct_140894dc0_ref70*)*(char**)&this->unk70;
+        request->unk148 = (void*)this->flankingData;
+        ref70 = (Struct_140894dc0_ref70*)*(char**)&this->flankingData;
         if (ref70)
             _InterlockedIncrement((volatile long*)&ref70->refCount);
         request->unk148 = ref70;

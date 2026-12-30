@@ -220,15 +220,15 @@ extern "C" void sub_1410d4ee0(void* a1, void** entities, unsigned int numEntitie
         ts1->cur = (char*)&c1->nextRecord;
     }
 
-    Struct_1410d4ee0_bp* bp = (Struct_1410d4ee0_bp*)sim->unk88;
+    Struct_1410d4ee0_bp* bp = (Struct_1410d4ee0_bp*)sim->broadPhase;
     if (bp->criticalSection)
         sub_140c1efb0((char*)bp);
 
-    bp = (Struct_1410d4ee0_bp*)sim->unk88;
+    bp = (Struct_1410d4ee0_bp*)sim->broadPhase;
     (*(void (**)(char*, void*, void*, unsigned int, PairArr*, PairArr*))(*(char**)bp + 0x60))(
         (char*)bp, handles, aabbs, numEntities, added, removed);
 
-    bp = (Struct_1410d4ee0_bp*)sim->unk88;
+    bp = (Struct_1410d4ee0_bp*)sim->broadPhase;
     if (bp->criticalSection)
         sub_140c1efd0((char*)bp);
 

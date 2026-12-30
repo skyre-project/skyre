@@ -29,7 +29,7 @@ static inline void msvc_free_block(char* p, size_t n) {
 
 extern "C" void* std_vector_T_Emplace_reallocate_34660(char* v, void** where, void** val);  // 140134660
 extern "C" void** sub_140134150(Struct_140134150* self, void** out, void** where, void** val) {
-    void** end = *(void***)&self->unk08;
+    void** end = *(void***)&self->end;
     if (*(void***)&self->unk10 == end) {
         *out = std_vector_T_Emplace_reallocate_34660((char*)self, where, val);
         return out;
@@ -37,12 +37,12 @@ extern "C" void** sub_140134150(Struct_140134150* self, void** out, void** where
     void* x = *val;
     if (where == end) {
         *end = x;
-        *(char**)&self->unk08 += 8;
+        *(char**)&self->end += 8;
         *out = where;
         return out;
     }
     end[0] = end[-1];
-    *(char**)&self->unk08 += 8;
+    *(char**)&self->end += 8;
     size_t sz = (size_t)((char*)end - 8 - (char*)where);
     memmove((char*)end - sz, where, sz);
     *where = x;

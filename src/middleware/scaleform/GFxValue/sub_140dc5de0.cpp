@@ -101,9 +101,9 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
     if (selectionCtorFunction) {
         GASCFunctionObject_ctor_16080((void**)selectionCtorFunction, (void**)&stringContext, (void*)GASSelectionCtorFunction_GlobalCtor);
         *(void**)selectionCtorFunction = DAT_141a36a40;
-        selectionCtorFunction->unk20 = DAT_141a36ac8;
-        GASAsBroadcaster_InitializeInstance_b95c0((long long*)&stringContext, &selectionCtorFunction->unk20);
-        GASNameFunction_AddConstMembers(&selectionCtorFunction->unk20, (long long*)&stringContext, (long long*)DAT_141a365f0, 7);
+        selectionCtorFunction->objectInterface = DAT_141a36ac8;
+        GASAsBroadcaster_InitializeInstance_b95c0((long long*)&stringContext, &selectionCtorFunction->objectInterface);
+        GASNameFunction_AddConstMembers(&selectionCtorFunction->objectInterface, (long long*)&stringContext, (long long*)DAT_141a365f0, 7);
     } else {
         selectionCtorFunction = 0;
     }

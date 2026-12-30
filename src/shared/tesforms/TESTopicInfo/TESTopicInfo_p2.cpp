@@ -184,9 +184,9 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
                     } else {
                         Struct_1403f3300* tail = (Struct_1403f3300*)*apList;  // src: GUESS (medium) list tail
                         if (tail) {
-                            for (Struct_1403f3300* j = tail->unk40; j; j = j->unk40)
+                            for (Struct_1403f3300* j = tail->next; j; j = j->next)
                                 tail = j;
-                            *(char**)&tail->unk40 = newNode;
+                            *(char**)&tail->next = newNode;
                         } else {
                             *apList = newNode;
                         }

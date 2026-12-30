@@ -282,9 +282,9 @@ void TESRegionList::Clear() {
         Struct_1401b6a70* head = this->next;  // src: GUESS (medium) second list pointer at +0x10
         if (head) {
             // unlink head from both lists before tearing it down
-            this->next = head->unk08;
+            this->next = head->next;
             *(char**)&this->_listHead = (char*)head->unk00;
-            head->unk08 = 0;
+            head->next = 0;
             ClearSimpleListNodes(head, 0, 0);
             ((void (*)(void*, int))operator_delete_sized)(head, 0x10);
         } else {

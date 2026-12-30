@@ -137,7 +137,7 @@ extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int x
         idx.data = nullptr;
         idx.size = 0;
         idx.capFlags = 0x80000000;
-        int n = cfg->unk30;
+        int n = cfg->vertexCount;
         int want = (int)base + n;
         int cap = outBuf->vertexCapacity & 0x3fffffff;
         if (cap < want) {
@@ -196,7 +196,7 @@ extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int x
         map.data = nullptr;
         map.size = 0;
         map.capFlags = -1;
-        int n = cfg->unk30;
+        int n = cfg->vertexCount;
         int want = (int)base + n;
         int cap = outBuf->vertexCapacity & 0x3fffffff;
         if (cap < want) {

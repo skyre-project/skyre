@@ -656,7 +656,7 @@ bool Actor::GetHostileToActor(Actor* other) {
         } else {
             PackageProcedureNodeState* procTarget = (PackageProcedureNodeState*)(process->currentPackage.package ? (char*)&process->currentPackage : 0);  // src: GUESS (medium) (current target of the process)
             if (((unsigned char*)&this->boolFlags)[2] & 1) procTarget = (PackageProcedureNodeState*)AIProcess_GetActorPackage(process);
-            if (!procTarget || ((*(unsigned char*)&procTarget->unk28 >> 6) & 1)) isHostile = true;
+            if (!procTarget || ((*(unsigned char*)&procTarget->procedureFlags >> 6) & 1)) isHostile = true;
         }
     }
     return isHostile;  // src: GUESS (low)

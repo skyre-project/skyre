@@ -48,7 +48,7 @@ bool CombatMagicItemData::GatherData() {
     SKD_FN(140832b20);
     Struct_140832b20* s = this->combatController;  // src: GUESS (low) (sub-object at unk18)
     Handle attackerHandle;  // src: GUESS (low) (handle pair for first slot)
-    if (s->unkC8) {
+    if (s->cacheCount) {
         attackerHandle.p = (char*)s->unkD0;
         attackerHandle.id = 0;
     } else {
@@ -73,7 +73,7 @@ bool CombatMagicItemData::GatherData() {
 
     s = this->combatController;
     Handle targetHandle;  // src: GUESS (low) (handle pair for second slot)
-    if (s->unkC8) {
+    if (s->cacheCount) {
         targetHandle.p = (char*)s->unkD8;
         targetHandle.id = 0;
     } else {

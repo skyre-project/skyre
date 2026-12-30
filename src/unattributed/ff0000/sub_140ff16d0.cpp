@@ -10,7 +10,7 @@ extern "C" bool sub_140ff16d0(Struct_140ff1660* arr /* src: GUESS (medium) */, u
     bool ok = true;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)
     if (newCount == 0) goto store;
-    count = self->unk10;
+    count = self->markerCount;
     if (newCount == count) goto store;
     {
         unsigned cap = self->unk08;  // src: GUESS (medium) (capacity field at +0x8)
@@ -21,7 +21,7 @@ extern "C" bool sub_140ff16d0(Struct_140ff1660* arr /* src: GUESS (medium) */, u
                 ok = BSTArrayHeapAllocator_Allocate(arr, newCount, cap + 0x14);  // src: GUESS (low)
             if (!ok)
                 return ok;  // src: GUESS (low)
-            count = self->unk10;
+            count = self->markerCount;
             goto grow;
         }
     }
@@ -29,6 +29,6 @@ extern "C" bool sub_140ff16d0(Struct_140ff1660* arr /* src: GUESS (medium) */, u
 grow:
     BSFurnitureMarkerNode_InitMarkerRange(arr, count, newCount - count);
 store:
-    self->unk10 = newCount;
+    self->markerCount = newCount;
     return ok;  // src: GUESS (low)
 }

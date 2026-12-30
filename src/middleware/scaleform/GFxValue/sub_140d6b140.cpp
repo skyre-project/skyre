@@ -20,9 +20,9 @@ extern "C" char sub_140d6b140(GASArraySortFunctor* functor /* src: GUESS (low) *
     if (!(f & 2)) {
         Struct_140d6ad70* p = (Struct_140d6ad70*)functor->Func_Function;
         if (p) {
-            int c = p->unk10;
+            int c = p->refCount;
             if (c & 0x3ffffff) {
-                p->unk10 = c - 1;
+                p->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                 v = functor->Func_Flags;
             }

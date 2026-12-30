@@ -10,10 +10,10 @@
 
 
 struct Struct_140d11ae0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* name;                               // 00  // src: GUESS (confidence: medium) (points at the member name stored in the entry)
+    void* memberValue;                        // 08  // src: GUESS (confidence: medium) (points at the script value stored in the entry)
 };
 
 static_assert(sizeof(Struct_140d11ae0) == 0x10, "Struct_140d11ae0 layout");
-static_assert(offsetof(Struct_140d11ae0, unk00) == 0x00, "Struct_140d11ae0 layout");
-static_assert(offsetof(Struct_140d11ae0, unk08) == 0x08, "Struct_140d11ae0 layout");
+static_assert(offsetof(Struct_140d11ae0, name) == 0x00, "Struct_140d11ae0 layout");
+static_assert(offsetof(Struct_140d11ae0, memberValue) == 0x08, "Struct_140d11ae0 layout");

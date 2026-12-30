@@ -76,7 +76,7 @@ extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long
 extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long long* stringContext /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080((void**)self, (void**)stringContext, (void*)GASArrayCtorFunction_GlobalCtor);
     ((void**)self)[0] = DAT_141a2c950;
-    self->unk20 = DAT_141a2c9d8;
+    self->objectInterface = DAT_141a2c9d8;
     const char* flagName = *(const char**)GASArray_SortFlagTable;
     if (flagName) {
         size_t i = 0;
@@ -95,8 +95,8 @@ extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long lo
             } while (flagName[n]);
             Struct_140d6a930_v15* constStringNode = (Struct_140d6a930_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->stringManager, flagName, n, 0);
             ++constStringNode->refCount;
-            (*(unsigned char (**)(char*, long long*, long long*, char*, unsigned char*))((Struct_140d6a930_unk20*)self->unk20)->unk50)(
-                (char*)&self->unk20, stringContext, (long long*)&constStringNode, (char*)propertyBuffer, (unsigned char*)&propertyFlags);
+            (*(unsigned char (**)(char*, long long*, long long*, char*, unsigned char*))((Struct_140d6a930_unk20*)self->objectInterface)->unk50)(
+                (char*)&self->objectInterface, stringContext, (long long*)&constStringNode, (char*)propertyBuffer, (unsigned char*)&propertyFlags);
             if (--constStringNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             GASValue_dtor((char*)propertyBuffer);

@@ -70,16 +70,16 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
         char propertyFlags = 0;
         (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->objectInterface)->unk50)(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->unkF0,
-            (long long)environment->unkF0 + 0x418,
+            (char*)&environment->stringContext,
+            (long long)environment->stringContext + 0x418,
             g_StaticInit_CachedDoublePair_byte,
             &propertyFlags);
         (void)unk20;
-        Struct_140d67b60* unkF0 = environment->unkF0;
+        Struct_140d67b60* unkF0 = environment->stringContext;
         propertyFlags = 0;
         (*(void (**)(char*, char*, long long, char*, char*))((Struct_140dada00_unk20*)pointObject->objectInterface)->unk50)(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->unkF0,
+            (char*)&environment->stringContext,
             (long long)unkF0 + 0x420,
             g_StaticInit_CachedDoublePair_byte_2,
             &propertyFlags);

@@ -35,9 +35,9 @@ struct GVClass_141a2d290 {
     const GVClass_141a2d290_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* textsByNumber;                      // 20  // src: GUESS (confidence: medium) (hash table from the parsed number to its text)
 };
 
 static_assert(sizeof(GVClass_141a2d290) == 0x28, "GVClass_141a2d290 layout");
 static_assert(offsetof(GVClass_141a2d290, __vftable) == 0x00, "GVClass_141a2d290 layout");
-static_assert(offsetof(GVClass_141a2d290, unk20) == 0x20, "GVClass_141a2d290 layout");
+static_assert(offsetof(GVClass_141a2d290, textsByNumber) == 0x20, "GVClass_141a2d290 layout");

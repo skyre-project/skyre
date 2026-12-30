@@ -10,7 +10,7 @@
 
 struct Struct_141151fd0 {
     unsigned char _pad_0[0xC00];
-    void* unkC00;                             // C00
+    void* freeList;                           // C00  // src: GUESS (confidence: medium) (head of the free elements of the pool block)
     void* unkC08;                             // C08
     void* unkC10;                             // C10
     int32_t unkC18;                           // C18
@@ -18,7 +18,7 @@ struct Struct_141151fd0 {
 };
 
 static_assert(sizeof(Struct_141151fd0) == 0xC20, "Struct_141151fd0 layout");
-static_assert(offsetof(Struct_141151fd0, unkC00) == 0xC00, "Struct_141151fd0 layout");
+static_assert(offsetof(Struct_141151fd0, freeList) == 0xC00, "Struct_141151fd0 layout");
 static_assert(offsetof(Struct_141151fd0, unkC08) == 0xC08, "Struct_141151fd0 layout");
 static_assert(offsetof(Struct_141151fd0, unkC10) == 0xC10, "Struct_141151fd0 layout");
 static_assert(offsetof(Struct_141151fd0, unkC18) == 0xC18, "Struct_141151fd0 layout");

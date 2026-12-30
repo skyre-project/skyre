@@ -14,7 +14,7 @@ struct UnlinkedTypes__Property {
     unsigned char unk08[0x8];                // 08
     char* unk10;                             // 10
     char* unk18;                             // 18
-    unsigned char unk20[0x8];                // 20
+    unsigned char autoVar[0x8];              // 20  // src: GUESS (confidence: low) (string cleared first, then assigned to the type string)
     unsigned char unk28[0x8];                // 28
     uint32_t unk30;                          // 30
 };

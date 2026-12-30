@@ -270,7 +270,7 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
     Struct_1409666f0_outXform* outXform;  // src: GUESS (low)
     handle = (Struct_140965490*)*(char**)&this->loadScreenModelHandle.entry;
     delta = angleDelta;
-    if (handle && ((((handle->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+    if (handle && ((((handle->refCountAndState) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
         curAngle = this->angleZ;
         deltaNotPositive = angleDelta <= 0.0f;
         angleDeg = (curAngle + angleDelta) * 57.295776f;

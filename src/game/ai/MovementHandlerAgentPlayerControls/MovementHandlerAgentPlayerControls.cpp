@@ -780,7 +780,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         BSTArrayBase_dtor_e0ca0(&steerOut.size);
     }
 
-    Struct_1407a3fd0_out* out = (Struct_1407a3fd0_out*)io->unk08;  // src: GUESS (medium)
+    Struct_1407a3fd0_out* out = (Struct_1407a3fd0_out*)io->output;  // src: GUESS (medium)
     out->unk00 = NiPoint3_ZERO;
     out->unk04 = g_HighProcessData_ctor_float;
     out->unk08 = g_HighProcessData_ctor_float_2;
@@ -792,11 +792,11 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
     if (mode == 0) {
         if (!(speed > 5.0f))
             speed = 0.0f;
-        ((Struct_1407a3fd0_unk08*)io->unk08)->speed = speed;
+        ((Struct_1407a3fd0_unk08*)io->output)->speed = speed;
     }
     if (mode == 0 || mode == 1) {
-        ((Struct_1407a3fd0_unk08_b*)io->unk08)->heading = heading;
-        ((Struct_1407a3fd0_unk08*)io->unk08)->rotationSpeedZ = outScale;
+        ((Struct_1407a3fd0_unk08_b*)io->output)->heading = heading;
+        ((Struct_1407a3fd0_unk08*)io->output)->rotationSpeedZ = outScale;
     }
 }
 

@@ -12,9 +12,9 @@
 struct Struct_14040e8b0 {
     int64_t unk00;                            // 00  std::int64_t
     unsigned char _pad_8[0xF8];
-    void* unk100;                             // 100
+    void* nodesEnd;                           // 100  // src: GUESS (confidence: medium) (its address marks the end of the nodes in the block)
 };
 
 static_assert(sizeof(Struct_14040e8b0) == 0x108, "Struct_14040e8b0 layout");
 static_assert(offsetof(Struct_14040e8b0, unk00) == 0x00, "Struct_14040e8b0 layout");
-static_assert(offsetof(Struct_14040e8b0, unk100) == 0x100, "Struct_14040e8b0 layout");
+static_assert(offsetof(Struct_14040e8b0, nodesEnd) == 0x100, "Struct_14040e8b0 layout");

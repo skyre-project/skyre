@@ -290,7 +290,7 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
                 if (newObj) INCR(newObj);
                 *(volatile int**)&this->messageQueue = &newObj->refCount;
                 if (oldObj && XADDL(oldObj, -1) == 1) {
-                    ReleaseRefCountedArrayElements((int*)&oldObj->unk08);
+                    ReleaseRefCountedArrayElements((int*)&oldObj->messages);
                     operator_delete_sized((void*)oldObj, 0x30);
                 }
             }

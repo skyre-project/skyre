@@ -434,7 +434,7 @@ __forceinline float RoundedUp(float x) {
 }
 
 __forceinline int SkillLevel(const HitData* hit) {
-    const int level = (int)RoundedUp(hit->unk6C * 0.1f);  // src: GUESS (low) (that the field is a skill here)
+    const int level = (int)RoundedUp(hit->skillLevel * 0.1f);  // src: GUESS (low) (that the field is a skill here)
     return level <= 1 ? level : level - 1;
 }
 
@@ -636,7 +636,7 @@ void HitData::InitializeHitData(char* aggr /* src: GUESS (high) attacker ref */,
         char* w;  // src: GUESS (medium) chosen weapon
         if (!weapon || (w = *weapon, ((TESObjectWEAP*)w)->formType != 0x29)) w = pUnarmed;
         (*(char**)&this->weapon) = w;
-        this->unk6C = 1.0f;
+        this->skillLevel = 1.0f;
         fl.f.b17 = dual;
     } else {
         fl.all |= 0x4000;
@@ -726,7 +726,7 @@ void HitData::InitializeExplosionData(TESObjectREFR* refA /* src: GUESS (low) */
         this->target = *((Actor*)refB)->GetActorHandle(&scratch);
     this->weapon = source->weaponSource;
     // 0x3F800000 is the bit pattern of 1.0f
-    this->unk6C = 1.0f;
+    this->skillLevel = 1.0f;
     unsigned* srcPtr = source->GetHandle(&scratch);  // src: GUESS (low)
     this->totalDamage = value;
     this->sourceRef = *srcPtr;
@@ -1282,7 +1282,7 @@ void* HitData::Construct_1407ef7d0() {
     *(uint64_t*)&((HitData*)self)->reflectedDamage = 0;
     (*(unsigned int*)&self->pushBack) = 0;
     self->equipIndex = 0;
-    (*(unsigned int*)&self->unk6C) = 0x3F800000u;
+    (*(unsigned int*)&self->skillLevel) = 0x3F800000u;
     (*(unsigned long long*)&self->sneakAttackBonus) = 0x3F800000uLL;
     return self;
 }

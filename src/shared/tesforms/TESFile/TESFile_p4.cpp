@@ -1700,11 +1700,11 @@ void TESFile::PushRecordAndNotify(void* record__p) {
                     Struct_1401cc930* extra = (Struct_1401cc930*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) secondary link node
                     if (extra) {
                         extra->unk00 = this->grouplist;
-                        extra->unk08 = 0;
+                        extra->next = 0;
                     } else {
                         extra = nullptr;
                     }
-                    *(void**)&extra->unk08 = (void*)this->grouplistNext;
+                    *(void**)&extra->next = (void*)this->grouplistNext;
                     *(void**)&this->grouplistNext = extra;
                 }
                 this->grouplist = node;

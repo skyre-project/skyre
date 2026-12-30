@@ -164,7 +164,7 @@ extern "C" void sub_140a6ae80(Struct_140a6aac0* ctx /* src: GUESS (low) */, Inpu
     Item& resItem = *(Item*)result.id.bytes;  // src: GUESS (medium)
     RecObj& emptyRec = result.rec;            // the record that belongs to the found ID
 
-    if (sub_140a6d1e0(ctx->unk08, args->p0, &resItem.a)) {
+    if (sub_140a6d1e0(ctx->contentProvider, args->p0, &resItem.a)) {
         recObj = emptyRec;
         Item probe2(item);  // src: GUESS (medium)
         if (!BSPlatform_ContentId_IsSet_AndRelease(&probe2.a)) {

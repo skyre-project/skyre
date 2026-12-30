@@ -77,8 +77,8 @@ struct RecLockGuard {
 // Looks up a cached entry by key under a recursive lock; fills two out-slots, returns found flag.
 extern "C" bool sub_1409b40a0(Struct_1409b40a0* self /* src: GUESS (high) */, unsigned key /* src: GUESS (high) */,
                               Opaque_1409b40a0_outValueSlot* outValueSlot /* src: GUESS (medium) */, Opaque_1409b40a0_outResultSlot* outResultSlot /* src: GUESS (medium) */) {
-    BSRecursiveLock_Lock(&self->unkA0, 0);
-    RecLockGuard guard = {(char*)&self->unkA0};  // src: GUESS (medium) lock guard, released on return
+    BSRecursiveLock_Lock(&self->lock, 0);
+    RecLockGuard guard = {(char*)&self->lock};  // src: GUESS (medium) lock guard, released on return
     Struct_1409b40a0_entry* entry = 0;  // src: GUESS (medium) cache entry holding a refcount
     unsigned keyHash;  // src: GUESS (medium) hash of key
     unsigned char found = 0;  // src: GUESS (high) lookup success flag

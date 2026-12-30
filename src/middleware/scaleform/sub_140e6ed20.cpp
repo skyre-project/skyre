@@ -159,10 +159,10 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
         pkg->cache = (long long)cache;
         pkg->batchData = (long long)NewPayload((char*)a2);
         Struct_140e708c0* head = (Struct_140e708c0*)((long long*)cache + 0x10);
-        pkg->next = head->unk00;
+        pkg->next = head->next;
         pkg->prev = (long long)head;
-        ((long long*)head->unk00)[1] = (long long)pkg;
-        head->unk00 = (long long)pkg;
+        ((long long*)head->next)[1] = (long long)pkg;
+        head->next = (long long)pkg;
     } else {
         Struct_140e6ed20* payload = (Struct_140e6ed20*)pkg->batchData;
         if (payload) {

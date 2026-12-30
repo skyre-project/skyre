@@ -12,8 +12,8 @@ extern "C" bool sub_140e69920(GImage* self, GImage* image) {
     if (self->MipMapCount != image->MipMapCount) return false;
     size_t dataSize = self->DataSize;
     if ((unsigned int)dataSize != image->DataSize) return false;
-    unsigned long long unk38 = (((unsigned long long)self->unk38));
-    if (unk38 != (((unsigned long long)image->unk38))) return false;
+    unsigned long long unk38 = (((unsigned long long)self->colorMapSize));
+    if (unk38 != (((unsigned long long)image->colorMapSize))) return false;
     const void* data = self->pData;
     if (!data)
         return image->pData == nullptr;

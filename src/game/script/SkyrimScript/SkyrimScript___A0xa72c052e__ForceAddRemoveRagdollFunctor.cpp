@@ -222,9 +222,9 @@ char SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::SaveBoolValue(cha
         if (*(stream + 0x18) && ((Struct_140a43b40_stream*)stream)->unk10) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1)) {
                 Struct_140a23420* buf = (Struct_140a23420*)((Struct_140a43b40_stream*)stream)->unk10;  // src: GUESS (medium) buffer owned by the stream
-                Struct_140a43b40* dst = buf->unk10;  // src: GUESS (medium) write position
+                Struct_140a43b40* dst = buf->writePosition;  // src: GUESS (medium) write position
                 dst->unk00 = flag;
-                (*(unsigned long long*)&buf->unk10)++;  // src: GUESS (medium) advance write position by one byte
+                (*(unsigned long long*)&buf->writePosition)++;  // src: GUESS (medium) advance write position by one byte
                 return 1;
             }
         } else if (!((BSStorage*)stream)->Write(1, (const void*)&flag)) {  // vtable slot 0x28 / 8 = 5: fallback append

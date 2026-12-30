@@ -55,7 +55,7 @@ extern "C" char* DAT_143230778;
 extern "C" char* DAT_1431a42f8;
 
 extern "C" __int64 sub_140a670e0(Struct_140a670e0_outState* outState /* src: GUESS (low) */, Struct_140a670e0* request /* src: GUESS (medium) */) {
-    Struct_140a67280* keyStr = request->unk08;  // src: GUESS (high) request+8 holds the hex string
+    Struct_140a67280* keyStr = request->userEvent;  // src: GUESS (high) request+8 holds the hex string
     int digit = keyStr->unk00 - 0x30;  // src: GUESS (low) leading digit of the string
     TESShout* found = 0;  // src: GUESS (medium) matching record [retyped found -> TESShout: GUESS (confidence: medium), read off the code]
     unsigned hexKey = strtoul((char*)((Struct_140a670e0_keyStr*)keyStr)->hexFormId, 0, 0x10);  // src: GUESS (high) parse after 2-char prefix

@@ -61,7 +61,7 @@ struct FixedStr {
 
 extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUESS (medium) */) {
     (void)a1;
-    const Struct_140a67280* str = userEvent->unk08;
+    const Struct_140a67280* str = userEvent->userEvent;
     if (!str || !str->unk00)
         return;
 
@@ -99,13 +99,13 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
         }
     }
 
-    unsigned char key = GetUserEventIndex(&userEvent->unk08);
+    unsigned char key = GetUserEventIndex(&userEvent->userEvent);
     bool handled = false;
 
     if (!g_pMenuControls[0x81] && (((Struct_140a67280_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x908) == 0x908) {
         if (key == 0xFF) {
             char buf[0x40] = {0};
-            strcpy_s(buf, 0x40, (const char*)userEvent->unk08);
+            strcpy_s(buf, 0x40, (const char*)userEvent->userEvent);
             char* sep = crt_strchr_a97e0(buf, '|');
             *sep = 0;
             FixedStr leftStr(buf);

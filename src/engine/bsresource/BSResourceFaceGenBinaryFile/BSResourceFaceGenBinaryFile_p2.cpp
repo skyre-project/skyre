@@ -73,7 +73,7 @@ unsigned char BSResourceFaceGenBinaryFile::openForRead(unsigned long long* srcNa
     long long* name = (long long*)this + 1;  // src: GUESS (medium) file name string at this+8
     if (name != (long long*)srcName) {
         const void* src = srcName;  // src: GUESS (low) source buffer
-        if (((Struct_1415a0260*)srcName)->unk18 >= 0x10)
+        if (((Struct_1415a0260*)srcName)->capacity >= 0x10)
             src = (const void*)srcName[0];
         std_string_assign_0d1b0(name, src, ((Struct_1415a0260*)srcName)->unk10);
     }

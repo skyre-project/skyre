@@ -60,7 +60,7 @@ struct BSSystemMonitor {
     unsigned char _pad_8C0F4[0x4];
     unsigned int unk8C0F8;              // 8C0F8
     unsigned char _pad_8C0FC[0x4];
-    unsigned char unk8C100[0x4010];     // 8C100  src: SHAPE (its address only)
+    unsigned char memOpMessageQueue[0x4010]; // 8C100  src: SHAPE (its address only)  // src: GUESS (confidence: medium) (lockless queue asked for the next message entry)
     bool sendMemOpMessages;                  // 90110  // src: FO4_PDB (confidence: high) BSSystemMonitor::bSendMemOpMessages (same message case: sets both events and the memory thread priority)
     bool unk90111;                           // 90111
 };

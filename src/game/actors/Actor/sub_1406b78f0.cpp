@@ -38,7 +38,7 @@ extern "C" long long sub_1406b78f0(Struct_1406b78f0_list* list /* src: GUESS (lo
                 dispatchArgs[1] = 3;
                 dispatchArgs[2] = 0x1010001;
                 Struct_1401a83d0* handler = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(ctx->data);  // src: GUESS (low)
-                TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)handler->unk00, resolved, dispatchArgs);
+                TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)handler->queuedHandles, resolved, dispatchArgs);
             }
         }
         ++cur;

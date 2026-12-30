@@ -15,11 +15,11 @@ struct Struct_140fa2320 {
     unsigned char _pad_B1[0xF];
     void* unkC0;                              // C0
     unsigned char _pad_C8[0x2];
-    uint16_t unkCA;                           // CA  std::uint16_t
+    uint16_t meshCount;                       // CA  std::uint16_t  // src: GUESS (confidence: medium) (loop limit over the meshes and their pools)
     unsigned char _pad_CC[0x4];
 };
 
 static_assert(sizeof(Struct_140fa2320) == 0xD0, "Struct_140fa2320 layout");
 static_assert(offsetof(Struct_140fa2320, unkB0) == 0xB0, "Struct_140fa2320 layout");
 static_assert(offsetof(Struct_140fa2320, unkC0) == 0xC0, "Struct_140fa2320 layout");
-static_assert(offsetof(Struct_140fa2320, unkCA) == 0xCA, "Struct_140fa2320 layout");
+static_assert(offsetof(Struct_140fa2320, meshCount) == 0xCA, "Struct_140fa2320 layout");

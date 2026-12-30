@@ -64,7 +64,7 @@ void* Scaleform__Render__Text__GFxLineCursor::GFxLineCursor_140e472c0() {
 float* Scaleform__Render__Text__GFxLineCursor::TrackFontParams(Struct_140e50360* owner /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(140e50360);
     float* maxima /* src: GUESS (medium) */ = (float*)this;
-    float* record = (float*)owner->unk18;  // sub-record holding the scale factors (src: GUESS (low))
+    float* record = (float*)owner->font;  // sub-record holding the scale factors (src: GUESS (low))
     float scaleX = record[4];  // src: GUESS (medium)
     float scaleY = record[5];  // src: GUESS (medium)
     if (scaleX == 0.0f)

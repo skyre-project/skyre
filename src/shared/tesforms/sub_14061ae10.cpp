@@ -43,7 +43,7 @@ extern "C" void* sub_14061ae10(Struct_14061a820* self /* src: GUESS (medium) */)
         *(int*)&self->unk0C -= 4;
     }
     self->unk10 = 0;
-    Struct_14061ae10_node* node = (Struct_14061ae10_node*)*(char**)&self->unk18;  // src: GUESS (medium)
+    Struct_14061ae10_node* node = (Struct_14061ae10_node*)*(char**)&self->freeHead;  // src: GUESS (medium)
     while (node) {
         char* next = node->next;  // src: GUESS (medium) link to following node
         DeallocateFromScrapHeap(self, node);

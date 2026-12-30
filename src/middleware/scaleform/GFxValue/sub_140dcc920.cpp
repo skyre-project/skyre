@@ -14,10 +14,10 @@ extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  //
 extern "C" void** sub_140dcc920(GASSharedObject* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = DAT_141a37768;
-    self->unk20 = DAT_141a377b0;
+    self->objectInterface = DAT_141a377b0;
     GString_ctor_fc9d0(&self->Name);
     GString_ctor_fc9d0(&self->LocalPath);
     Opaque_140dcc920_r* r = (Opaque_140dcc920_r*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x2c);
-    GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)r);
+    GASObject_Set_proto(&self->objectInterface, (long long*)&environment->StringContext_pContext, (char*)r);
     return (void**)self;
 }

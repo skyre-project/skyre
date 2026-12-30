@@ -10,8 +10,8 @@
 
 struct Struct_140a7c090 {
     int64_t unk00;                            // 00
-    int64_t unk08;                            // 08
-    int64_t unk10;                            // 10
+    int64_t blocks;                           // 08  // src: GUESS (confidence: medium) (table of pointers, each freed, then the table itself)
+    int64_t blockCount;                       // 10  // src: GUESS (confidence: medium) (number of pointers in the table, times eight is its size)
     int64_t unk18;                            // 18
     int64_t unk20;                            // 20
     void* unk28;                              // 28
@@ -29,8 +29,8 @@ struct Struct_140a7c090 {
 
 static_assert(sizeof(Struct_140a7c090) == 0xB8, "Struct_140a7c090 layout");
 static_assert(offsetof(Struct_140a7c090, unk00) == 0x00, "Struct_140a7c090 layout");
-static_assert(offsetof(Struct_140a7c090, unk08) == 0x08, "Struct_140a7c090 layout");
-static_assert(offsetof(Struct_140a7c090, unk10) == 0x10, "Struct_140a7c090 layout");
+static_assert(offsetof(Struct_140a7c090, blocks) == 0x08, "Struct_140a7c090 layout");
+static_assert(offsetof(Struct_140a7c090, blockCount) == 0x10, "Struct_140a7c090 layout");
 static_assert(offsetof(Struct_140a7c090, unk18) == 0x18, "Struct_140a7c090 layout");
 static_assert(offsetof(Struct_140a7c090, unk20) == 0x20, "Struct_140a7c090 layout");
 static_assert(offsetof(Struct_140a7c090, unk28) == 0x28, "Struct_140a7c090 layout");

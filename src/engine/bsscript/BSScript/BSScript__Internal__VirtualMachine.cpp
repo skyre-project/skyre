@@ -2889,7 +2889,7 @@ bool BSScript__Internal__VirtualMachine::DispatchPropertyCall(bool isGetter /* s
     bool res = false;  // src: GUESS (medium)
     Struct_1414b40e0* obj = (Struct_1414b40e0*)*objHandle;  // src: GUESS (medium)
     if (obj) {
-        ObjTypePtr typePtr((volatile long*)obj->unk08);  // src: GUESS (medium)
+        ObjTypePtr typePtr((volatile long*)obj->typeInfo);  // src: GUESS (medium)
         TagScope_1414bdbe0 tagScope(0x14);  // src: GUESS (medium)
         ScrapArray_1414bdbe0 args;  // src: GUESS (medium)
         if ((*(bool (**)(void*, ScrapArray_1414bdbe0*))(*(void***)argSource + 1))(argSource, &args)) {

@@ -429,7 +429,7 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
     try {
         switch (msgType) {
         case 0: {
-            char* args = (char*)params->unk20;  // src: GUESS (medium) -- args array
+            char* args = (char*)params->arguments;  // src: GUESS (medium) -- args array
             assignGlobal(g_MainMenu_dtor_57fd0_data, args);
             assignGlobal(g_MainMenu_dtor_57fd0_data_2, args + 0x18);
             {
@@ -446,7 +446,7 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
                 menuObj = ((Struct_14095b130_self*)self)[-1].unk00;
             }
             char* ownerArg = menuObj;  // src: GUESS (low)
-            return SetMessageOfTheDayReceiver((char*)params->unk20, (void**)&ownerArg);
+            return SetMessageOfTheDayReceiver((char*)params->arguments, (void**)&ownerArg);
         }
         case 2: {
             ControlMap_SetTextEntryMode(ControlMap_pInstance, 1);
@@ -457,7 +457,7 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
             *(unsigned short*)&m.b0 = 0;
             unsigned argCount = params->unk28;  // src: GUESS (medium)
             if (argCount) {
-                GFxCallArgList* firstEntry = (GFxCallArgList*)params->unk20;  // src: GUESS (medium)
+                GFxCallArgList* firstEntry = (GFxCallArgList*)params->arguments;  // src: GUESS (medium)
                 unsigned arg0Flags = firstEntry->count;  // src: GUESS (medium)
                 if ((arg0Flags & 0x8F) == 4) {
                     if ((arg0Flags & 0x40) != 0)
@@ -467,7 +467,7 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
                 }
             }
             if (argCount >= 2) {
-                GFxCallArgList* secondEntry = (GFxCallArgList*)params->unk20;  // src: GUESS (medium)
+                GFxCallArgList* secondEntry = (GFxCallArgList*)params->arguments;  // src: GUESS (medium)
                 if ((secondEntry->unk20 & 0x8F) == 2) m.b1 = secondEntry->flags;
             }
             m.flags = 0x40;

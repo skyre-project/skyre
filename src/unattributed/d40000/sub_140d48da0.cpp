@@ -44,7 +44,7 @@ extern "C" char DAT_141a2ac58[];
 extern "C" long long sub_140d48da0(GFxMovieRoot* owner /* src: GUESS (medium) */) {
     Struct_140d48da0* holder = (Struct_140d48da0*)owner->MemContext;  // src: GUESS (medium) owner's +0x28 holder
     // Allocate only when the holder's child slot is still empty.
-    if (!holder->unk28) {
+    if (!holder->textAllocator) {
         char* factory = (char*)owner->pHeap;  // src: GUESS (medium) object whose vtable allocates the child
         Struct_140d48da0_created* created = (Struct_140d48da0_created*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)factory)->Alloc_A)(factory, 0x88, 0);  // src: GUESS (medium) allocation result
         if (created) {
@@ -72,11 +72,11 @@ extern "C" long long sub_140d48da0(GFxMovieRoot* owner /* src: GUESS (medium) */
             created = 0;
         }
         Struct_140d48da0* holder2 = (Struct_140d48da0*)owner->MemContext;  // src: GUESS (medium) re-read holder after allocation
-        void* previous = holder2->unk28;  // src: GUESS (medium) previously stored child
+        void* previous = holder2->textAllocator;  // src: GUESS (medium) previously stored child
         if (previous)
             GRefCountNTSImpl_Release(previous);
-        holder2->unk28 = created;
+        holder2->textAllocator = created;
         holder = (Struct_140d48da0*)owner->MemContext;
     }
-    return (long long)holder->unk28;
+    return (long long)holder->textAllocator;
 }

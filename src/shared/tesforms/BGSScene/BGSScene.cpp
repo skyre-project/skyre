@@ -1179,14 +1179,14 @@ void BGSScene::Update() {
             this->isPaused = 1;
         }
     } else if (this->isScriptCallbackReceived) {
-        if (!this->isRandomScene && !this->isPausedForCombat && !this->isPausedForPlayerDialogue && !this->unkB8)
+        if (!this->isRandomScene && !this->isPausedForCombat && !this->isPausedForPlayerDialogue && !this->isPausedForOutsideAction)
             this->isPaused = 0;
         this->isScriptCallbackReceived = 0;
     } else if (this->isPaused) {
         if (this->isPausedForPlayerDialogue) {
             if (!*(uint8_t*)&MenuTopicManager_pInstance->menuOpen) {
                 this->isPausedForPlayerDialogue = 0;
-                if (!this->isPausedForCombat && !this->unkB8 && !this->isRandomScene) {
+                if (!this->isPausedForCombat && !this->isPausedForOutsideAction && !this->isRandomScene) {
                     this->isPaused = 0;
                     this->ProcessActions_1403a9420();
                 }
@@ -1393,7 +1393,7 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* oth
         *(short*)&bytes->isScriptCallbackReceived = 0;
         if (bytes->isRandomScene != 0) (*(int*)&fAnotherRandomSceneTimer) = 0;
         *(short*)&bytes->isPausedForCombat = 0;
-        bytes->unkB8 = 0;
+        bytes->isPausedForOutsideAction = 0;
         *(char*)&bytes->isPlaying = 0;
         if ((bytes->flags >> 1 & 1) != 0) TESQuest_SetEnabled_d0390((long long)this->parentQuest, 0);
     }
@@ -1734,7 +1734,7 @@ void BGSScene::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) save stream/
     buf->SaveDataEndian(&this->isRandomScene, 1);
     buf->SaveDataEndian(&this->isPausedForCombat, 1);
     buf->SaveDataEndian(&this->isPausedForPlayerDialogue, 1);
-    buf->SaveDataEndian(&this->unkB8, 1);
+    buf->SaveDataEndian(&this->isPausedForOutsideAction, 1);
 }
 
 // sub_1403a8eb0  name: BGSScene::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
@@ -1795,7 +1795,7 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */) {
     stream->LoadDataEndian(&this->isRandomScene, 1);
     stream->LoadDataEndian(&this->isPausedForCombat, 1);
     stream->LoadDataEndian(&this->isPausedForPlayerDialogue, 1);
-    stream->LoadDataEndian(&this->unkB8, 1);
+    stream->LoadDataEndian(&this->isPausedForOutsideAction, 1);
 }
 
 // sub_1403a9170  name: BGSScene::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
@@ -1823,7 +1823,7 @@ void BGSScene::Revert(BGSLoadFormBuffer* buf /* src: COMMONLIB (Revert arg a_buf
         fAnotherRandomSceneTimer = 0.0f;
     *(unsigned short*)&this->isScriptCallbackReceived = 0;
     *(unsigned short*)&this->isPausedForCombat = 0;
-    this->unkB8 = 0;
+    this->isPausedForOutsideAction = 0;
 }
 
 // sub_1403a9250  name: BGSScene::InitLoadGame  // src: COMMONLIB (vtable slot 0x10: void InitLoadGame(BGSLoadFormBuffer* a_buf) override)

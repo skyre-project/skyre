@@ -14,7 +14,7 @@ struct Struct_140af8650 {
     unsigned char _pad_98[0x8];
     void* unkA0;                              // A0
     unsigned char _pad_A8[0x48];
-    float unkF0;                              // F0
+    float currentTime;                        // F0  // src: GUESS (confidence: medium) (plus the time step it is compared with the interval start time)
     unsigned char _pad_F4[0xE];
     uint16_t unk102;                          // 102
     unsigned char _pad_104[0x4];
@@ -23,5 +23,5 @@ struct Struct_140af8650 {
 static_assert(sizeof(Struct_140af8650) == 0x108, "Struct_140af8650 layout");
 static_assert(offsetof(Struct_140af8650, unk90) == 0x90, "Struct_140af8650 layout");
 static_assert(offsetof(Struct_140af8650, unkA0) == 0xA0, "Struct_140af8650 layout");
-static_assert(offsetof(Struct_140af8650, unkF0) == 0xF0, "Struct_140af8650 layout");
+static_assert(offsetof(Struct_140af8650, currentTime) == 0xF0, "Struct_140af8650 layout");
 static_assert(offsetof(Struct_140af8650, unk102) == 0x102, "Struct_140af8650 layout");

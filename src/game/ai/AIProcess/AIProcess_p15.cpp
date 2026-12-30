@@ -1872,7 +1872,7 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
                         ExtraDataList* extraInfo = nullptr;
                         Struct_14072c6b0* itemInfo = furnitureItem->extraLists;
                         if (itemInfo)
-                            extraInfo = (ExtraDataList*)itemInfo->unk00;
+                            extraInfo = (ExtraDataList*)itemInfo->extraList;
                         Actor_Eat(subjectActor, furnitureItem->item, extraInfo);
                         this->AddToProcedureIndexRunning(subjectActor, 1);
                     }

@@ -11,8 +11,8 @@
 
 struct Struct_140519810 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t refCountAndState;                // 0C  std::uint32_t  // src: GUESS (confidence: medium) (high bits hold the load state tested before use)
 };
 
 static_assert(sizeof(Struct_140519810) == 0x10, "Struct_140519810 layout");
-static_assert(offsetof(Struct_140519810, unk0C) == 0x0C, "Struct_140519810 layout");
+static_assert(offsetof(Struct_140519810, refCountAndState) == 0x0C, "Struct_140519810 layout");

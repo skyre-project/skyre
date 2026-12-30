@@ -514,7 +514,7 @@ void MagicMenu::DisabledItemSelect(FxDelegateArgs* self /* src: GUESS (medium) *
     Struct_140953010* resolved = (Struct_140953010*)MagicItemList_GetSelectedItem(*(void**)((char*)self->_handler + 0x30));  // src: GUESS (medium)
     Struct_140953660_typeData* typeData;  // src: GUESS (medium)
     if (resolved)
-        typeData = (Struct_140953660_typeData*)resolved->unk18;
+        typeData = (Struct_140953660_typeData*)resolved->magicForm;
     else
         typeData = 0;
     unsigned char typeCode = typeData->typeCode;  // src: GUESS (medium)
@@ -638,7 +638,7 @@ void MagicMenu::ShowShoutFail() {
     if (node) {
         Struct_140953010* owner = (Struct_140953010*)MagicItemList_GetSelectedItem(node->unk30);  // src: GUESS (medium)
         Struct_1409536f0_ownerRecord* target = 0;  // src: GUESS (medium)
-        char* ownerRecord = owner ? (char*)owner->unk18 : 0;  // src: GUESS (medium)
+        char* ownerRecord = owner ? (char*)owner->magicForm : 0;  // src: GUESS (medium)
         if (((TESShout*)ownerRecord)->formType == 0x77) {
             if (Actor_GetCurrentVoiceState(g_pPlayer)) {
                 SendHUDMessage_ShowHUDMessage(sFailShouting, 0, true);
@@ -648,7 +648,7 @@ void MagicMenu::ShowShoutFail() {
         } else {
             Struct_140953010* targetOwner = (Struct_140953010*)MagicItemList_GetSelectedItem(*(void**)((char*)self->_handler + 0x30));  // src: GUESS (medium)
             if (targetOwner)
-                target = (Struct_1409536f0_ownerRecord*)targetOwner->unk18;
+                target = (Struct_1409536f0_ownerRecord*)targetOwner->magicForm;
             unsigned char targetKind = target->targetKind;  // src: GUESS (medium)
             char* text;  // src: GUESS (medium)
             if (targetKind == 0x16) {

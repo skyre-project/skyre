@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140d6e480_cur) == 0x18, "Struct_140d6e480_cur layout
 }
 
 extern "C" void sub_140d6e480(GRenderer* s) {
-    char* node = (char*)s->unk18;
+    char* node = (char*)s->eventHandlers;
     if (!node)
         return;
     char* sent = (char*)&s->unk08;

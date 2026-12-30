@@ -72,7 +72,7 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium)
     char* legSetup = ((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)owner + 0x50)))->characterData))->legSetup;
 
     if ((int)count == 2) {
-        Struct_140ad4da0_p* p = (Struct_140ad4da0_p*)character->unk10;
+        Struct_140ad4da0_p* p = (Struct_140ad4da0_p*)character->groundNormals;
         __m128 sum = _mm_add_ps(*(__m128*)&p->secondPoint, *(__m128*)&p->firstPoint);
         __m128 sq = _mm_mul_ps(sum, sum);
         __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
@@ -110,7 +110,7 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium)
         intptr_t off = 0;
         __m128* dst = buf;
         do {
-            char* base = (char*)character->unk10;
+            char* base = (char*)character->groundNormals;
             ++dst;
             off += 0x30;
             dst[-1] = *(__m128*)(base + off - 0x30);

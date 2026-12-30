@@ -1379,7 +1379,7 @@ long long TESObjectWEAP::SetNumProjectiles(unsigned int key /* src: GUESS (low) 
     if (impactDataSet) {
         Struct_140261400* subRecord = (Struct_140261400*)impactDataSet->GetImpactData(key);  // src: GUESS (low)
         if (subRecord)
-            return (long long)subRecord->unk60;
+            return (long long)subRecord->decalTextureSet;
     }
     return 0;
 }

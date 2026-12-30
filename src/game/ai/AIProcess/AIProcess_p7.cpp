@@ -2094,7 +2094,7 @@ L45d:
         if (s != 0) characterBody = (char*)s->GetBodyImpl();
     }
     char filterBuffer[4];
-    unsigned variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(obj, filterBuffer)))->unk02;  // src: GUESS (medium) -- u16 variant key
+    unsigned variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(obj, filterBuffer)))->collisionGroup;  // src: GUESS (medium) -- u16 variant key
     if (wornFlag == 0) {
         if (targetOk && (long long)((TESObjectREFR*)form)->Get3D2() != 0) {  // class: RECORDED (receiver seen in the original game)
             BSFadeNode* formNode = (BSFadeNode*)((TESObjectREFR*)form)->Get3D2();  // class: RECORDED (receiver seen in the original game)
@@ -2123,7 +2123,7 @@ L45d:
     } else {
         char* shapeObject = 0;
         if ((form->formType) == FormType::kActorCharacter) shapeObject = (char*)form;
-        variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(shapeObject, filterBuffer)))->unk02;
+        variantKey = ((Struct_14018c870*)(Actor_GetCollisionFilter(shapeObject, filterBuffer)))->collisionGroup;
     }
     if (node != 0) RagdollFurnitureListener_AddListenerToScene(g_pRagdollFurnitureListener, node);
     rec.a = 0;

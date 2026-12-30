@@ -10,9 +10,9 @@ extern "C" unsigned long long hkClass_getParent_b16d0(char* a);  // 140ab16d0
 extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65710(hkDataClassNative* nativeCls /* src: GUESS (medium) */) {
     unsigned long long result = hkClass_getParent_b16d0((char*)nativeCls->unk10);
     if (result) {
-        char* vt = *(char**)(nativeCls->unk18);
+        char* vt = *(char**)(nativeCls->classRegistry);
         unsigned long long parentName = hkClass_getName((char*)result);
-        return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(nativeCls->unk18, parentName));
+        return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(nativeCls->classRegistry, parentName));
     }
     return (hkDataClassImpl*)result;
 }

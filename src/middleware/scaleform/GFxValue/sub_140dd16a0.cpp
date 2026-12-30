@@ -21,8 +21,8 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" void** sub_140dd16a0(GASIme* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
     ((void**)self)[0] = GASIme_vftable;
-    self->unk20 = GASIme_vftable_GASObjectInterface;
+    self->objectInterface = GASIme_vftable_GASObjectInterface;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x16);
-    (*(void (**)(void*, char*, unsigned long long))((Struct_140dd16a0_unk20*)self->unk20)->unk68)(&self->unk20, (char*)&environment->StringContext_pContext, prototype);
+    (*(void (**)(void*, char*, unsigned long long))((Struct_140dd16a0_unk20*)self->objectInterface)->unk68)(&self->objectInterface, (char*)&environment->StringContext_pContext, prototype);
     return (void**)self;
 }

@@ -37,7 +37,7 @@ struct Struct_14081d020 {
     unsigned char _pad_11C[0x4];
     uint64_t unk120;                          // 120  std::uint64_t
     unsigned char _pad_128[0x8];
-    uint32_t unk130;                          // 130  std::uint32_t
+    uint32_t searchLocationCount;             // 130  std::uint32_t  // src: GUESS (confidence: medium) (size of the search location array, lowered when one expires)
     unsigned char _pad_134[0x4];
     uint64_t unk138;                          // 138  std::uint64_t
     unsigned char _pad_140[0x8];
@@ -66,7 +66,7 @@ static_assert(offsetof(Struct_14081d020, unk108) == 0x108, "Struct_14081d020 lay
 static_assert(offsetof(Struct_14081d020, unk110) == 0x110, "Struct_14081d020 layout");
 static_assert(offsetof(Struct_14081d020, unk118) == 0x118, "Struct_14081d020 layout");
 static_assert(offsetof(Struct_14081d020, unk120) == 0x120, "Struct_14081d020 layout");
-static_assert(offsetof(Struct_14081d020, unk130) == 0x130, "Struct_14081d020 layout");
+static_assert(offsetof(Struct_14081d020, searchLocationCount) == 0x130, "Struct_14081d020 layout");
 static_assert(offsetof(Struct_14081d020, unk138) == 0x138, "Struct_14081d020 layout");
 static_assert(offsetof(Struct_14081d020, unk148) == 0x148, "Struct_14081d020 layout");
 static_assert(offsetof(Struct_14081d020, unk150) == 0x150, "Struct_14081d020 layout");

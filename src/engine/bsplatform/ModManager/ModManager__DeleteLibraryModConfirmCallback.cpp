@@ -13,8 +13,8 @@ ModManager__DeleteLibraryModConfirmCallback* ModManager__DeleteLibraryModConfirm
     try {
         // release owned member only when flag 0x40 is set in unk18
         if ((this->unk18 & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->unk10, &this->unk10, this->unk20);
-            this->unk10 = 0;
+            GFxValue_ObjectInterface_ObjectRelease(this->objectInterface, &this->objectInterface, this->unk20);
+            this->objectInterface = 0;
         }
         *(void**)this = IMessageBoxCallback_vftable;
         // bit 0 of the flags requests delete(this, 0x28)

@@ -10,10 +10,10 @@
 
 
 struct Struct_1407309b0 {
-    void* unk00;                              // 00
+    void* extraList;                          // 00  // src: GUESS (confidence: medium) (extra data list held by the list node)
     int64_t unk08;                            // 08  std::int64_t
 };
 
 static_assert(sizeof(Struct_1407309b0) == 0x10, "Struct_1407309b0 layout");
-static_assert(offsetof(Struct_1407309b0, unk00) == 0x00, "Struct_1407309b0 layout");
+static_assert(offsetof(Struct_1407309b0, extraList) == 0x00, "Struct_1407309b0 layout");
 static_assert(offsetof(Struct_1407309b0, unk08) == 0x08, "Struct_1407309b0 layout");

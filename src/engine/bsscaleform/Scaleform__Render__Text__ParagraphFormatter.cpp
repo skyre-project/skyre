@@ -1319,20 +1319,20 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
             float advanceWidth = 0.0f;
 
             if (runChar == newlineChar || !runChar) {
-                void* fontFace = unk30->unk18;
+                void* fontFace = unk30->font;
                 uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)fontFace)->GetGlyphIndex)(fontFace, 0x20);  // class: GUESS (confidence: low) (placeholder: class not known)
                 ((ScaleformTextLayoutContext*)this)->glyphIndex = unk6D4;
-                void* f18_2 = ((ScaleformTextLayoutContext*)this)->currentFont->unk18;
+                void* f18_2 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
                 float adv = ((float(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18_2)->GetAdvance)(f18_2, unk6D4) * 0.5f;  // class: GUESS (confidence: low) (placeholder: class not known)
                 advanceWidth = adv * ((ScaleformTextLayoutContext*)this)->fontScale;
             } else if (runChar == 9) {
                 ((ScaleformTextLayoutContext*)this)->glyphIndex = 0xFFFFFFFF;
                 advanceWidth = 0.0f;
             } else {
-                void* fontFace = unk30->unk18;
+                void* fontFace = unk30->font;
                 uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint16_t))(*(const FontFace_vtbl**)fontFace)->GetGlyphIndex)(fontFace, runChar);  // class: GUESS (confidence: low) (placeholder: class not known)
                 ((ScaleformTextLayoutContext*)this)->glyphIndex = unk6D4;
-                if (unk6D4 == 0xFFFFFFFF && ((ScaleformTextLayoutContext*)this)->unkB10 && ((uint8_t)((ScaleformTextLayoutContext*)this)->docView->unk1C8 & 0x10) == 0) {
+                if (unk6D4 == 0xFFFFFFFF && ((ScaleformTextLayoutContext*)this)->unkB10 && ((uint8_t)((ScaleformTextLayoutContext*)this)->docView->viewFlags & 0x10) == 0) {
                     struct {
                         int v156;
                         int pad;
@@ -1379,9 +1379,9 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                     }
                     layoutFlags = pendingFlags;
                     uint64_t fontInfoStr = 0;
-                    void* f18_3 = ((ScaleformTextLayoutContext*)this)->currentFont->unk18;
+                    void* f18_3 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
                     ((void(__fastcall*)(void*, uint64_t*))(*(const FontFace_vtbl**)f18_3)->Slot_11)(f18_3, &fontInfoStr);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    void* f18_4 = ((ScaleformTextLayoutContext*)this)->currentFont->unk18;
+                    void* f18_4 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
                     int glyphTotal = ((int(__fastcall*)(void*))(*(const FontFace_vtbl**)f18_4)->Slot_0E)(f18_4);  // class: GUESS (confidence: low) (placeholder: class not known)
                     const char* searchLog = logObj.v157[0] ? logObj.v157[0] : str_Empty_19;
                     uint64_t rangesText = fontInfoStr & ~3ULL;
@@ -1398,7 +1398,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                         glyphTotal,
                         (const char*)(rangesText + 0xC),
                         searchLog);
-                    *(uint8_t*)&((ScaleformTextLayoutContext*)this)->docView->unk1C8 |= 0x10u;
+                    *(uint8_t*)&((ScaleformTextLayoutContext*)this)->docView->viewFlags |= 0x10u;
                     {
                         uint64_t p = fontInfoStr & ~3ULL;
                         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
@@ -1414,7 +1414,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                     sub_140cfd1d0((char*)logObj.v157);
                     unk6D4 = ((ScaleformTextLayoutContext*)this)->glyphIndex;
                 }
-                void* f18_5 = ((ScaleformTextLayoutContext*)this)->currentFont->unk18;
+                void* f18_5 = ((ScaleformTextLayoutContext*)this)->currentFont->font;
                 // (fix 2026-10-27: no "* 0.5f" here. Retail halves only the newline/end-of-text advance (half a
                 // space, the branch above); a normal glyph's advance goes straight to the font scale at +0x6d0
                 // (asm 0x140e4ad53 -> JMP 0x140e4ad97). The extra 0.5 halved every advance: squashed menu text.)
@@ -1529,7 +1529,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                     int unk6D4 = ((ScaleformTextLayoutContext*)this)->glyphIndex;
                     if (unk6D4 >= 0) {
                         float glyphRect[4] = {0, 0, 0, 0};
-                        void* f18_b = ((ScaleformTextLayoutContext*)this)->currentFont->unk18;
+                        void* f18_b = ((ScaleformTextLayoutContext*)this)->currentFont->font;
                         ((void(__fastcall*)(void*, int, float*))(*(const FontFace_vtbl**)f18_b)->GetGlyphBounds)(f18_b, unk6D4, glyphRect);  // class: GUESS (confidence: low) (placeholder: class not known)
                         if (glyphRect[0] >= glyphRect[2] || glyphRect[1] >= glyphRect[3])
                             glyphSlot[3] |= 0x200u;
@@ -1672,7 +1672,7 @@ float Scaleform__Render__Text__ParagraphFormatter::GetActualFontSize() {
     }
 
     Struct_140e49d30* head = self->docView;  // src: GUESS (low)
-    if (((uint8_t)head->unk1C8 & 4) != 0) {
+    if (((uint8_t)head->viewFlags & 4) != 0) {
         scale *= (float)(head->unk1C2) / 20.0f;
     }
 

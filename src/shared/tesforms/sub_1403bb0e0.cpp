@@ -29,7 +29,7 @@ struct Functor {
 }
 
 extern "C" void sub_1403bb0e0(Struct_1403b96d0* src /* src: GUESS (medium) */, clib::BSScrapArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned srcCount = src->unk18;  // src: GUESS (medium) source array size
+    unsigned srcCount = src->entryCount;  // src: GUESS (medium) source array size
     unsigned dstCapacity = dst->capacity;  // src: GUESS (medium) dst array capacity
     unsigned requiredSize = srcCount + dst->size;  // src: GUESS (medium) required size after append
     if (requiredSize > dstCapacity) {
@@ -38,7 +38,7 @@ extern "C" void sub_1403bb0e0(Struct_1403b96d0* src /* src: GUESS (medium) */, c
         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         f.owner = dst;
         BSTArrayBase_SetAllocSize(&dst->size, &f, dstCapacity, requiredSize, 8);
-        srcCount = src->unk18;
+        srcCount = src->entryCount;
     }
     if (srcCount) {
         unsigned i = 0;  // src: GUESS (high) loop index over src entries
@@ -54,6 +54,6 @@ extern "C" void sub_1403bb0e0(Struct_1403b96d0* src /* src: GUESS (medium) */, c
                     BSFixedString_ctor_b1040(&((unsigned long long*)dst->data)[slot], (void*)formString);
             }
             ++i;
-        } while (i < src->unk18);
+        } while (i < src->entryCount);
     }
 }

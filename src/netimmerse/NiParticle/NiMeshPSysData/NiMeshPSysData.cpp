@@ -770,7 +770,7 @@ NiMeshPSysData* NiMeshPSysData::DeletingDtor(unsigned int deleteFlags /* src: GU
 long long NiMeshPSysData::FillPool(unsigned int slot /* src: GUESS (medium) */, NiObject* owner /* src: GUESS (low) */) {
     SKD_FN(140fa2320);
     Struct_140fa2320* self /* src: GUESS (medium) */ = (Struct_140fa2320*)this;
-    long long count = self->unkCA;  // src: GUESS (medium)
+    long long count = self->meshCount;  // src: GUESS (medium)
     if (slot < (unsigned int)count) {
         char** slotTable = (char**)self->unkC0;  // src: GUESS (medium)
         Struct_140fa2320_entry* entry = (Struct_140fa2320_entry*)slotTable[slot];  // src: GUESS (medium)

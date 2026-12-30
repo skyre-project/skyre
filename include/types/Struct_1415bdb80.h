@@ -46,7 +46,7 @@ struct Struct_1415bdb80 {
     unsigned char _pad_E8[0x18];
     int64_t unk100;                           // 100  std::int64_t
     int64_t unk108;                           // 108  std::int64_t
-    void* unk110;                             // 110
+    void* entriesBegin;                       // 110  // src: GUESS (confidence: medium) (start of the pointer vector, end is reset to it)
     int64_t unk118;                           // 118  std::int64_t
     int64_t unk120;                           // 120  std::int64_t
     int64_t unk128;                           // 128  std::int64_t
@@ -83,7 +83,7 @@ static_assert(offsetof(Struct_1415bdb80, unkDF) == 0xDF, "Struct_1415bdb80 layou
 static_assert(offsetof(Struct_1415bdb80, unkE7) == 0xE7, "Struct_1415bdb80 layout");
 static_assert(offsetof(Struct_1415bdb80, unk100) == 0x100, "Struct_1415bdb80 layout");
 static_assert(offsetof(Struct_1415bdb80, unk108) == 0x108, "Struct_1415bdb80 layout");
-static_assert(offsetof(Struct_1415bdb80, unk110) == 0x110, "Struct_1415bdb80 layout");
+static_assert(offsetof(Struct_1415bdb80, entriesBegin) == 0x110, "Struct_1415bdb80 layout");
 static_assert(offsetof(Struct_1415bdb80, unk118) == 0x118, "Struct_1415bdb80 layout");
 static_assert(offsetof(Struct_1415bdb80, unk120) == 0x120, "Struct_1415bdb80 layout");
 static_assert(offsetof(Struct_1415bdb80, unk128) == 0x128, "Struct_1415bdb80 layout");

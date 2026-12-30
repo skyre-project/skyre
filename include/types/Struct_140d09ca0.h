@@ -11,8 +11,8 @@
 
 struct Struct_140d09ca0 {
     unsigned char _pad_0[0x8];
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t sizeMask;                        // 08  std::uint64_t  // src: GUESS (confidence: medium) (table size minus one, masks the string hash)
 };
 
 static_assert(sizeof(Struct_140d09ca0) == 0x10, "Struct_140d09ca0 layout");
-static_assert(offsetof(Struct_140d09ca0, unk08) == 0x08, "Struct_140d09ca0 layout");
+static_assert(offsetof(Struct_140d09ca0, sizeMask) == 0x08, "Struct_140d09ca0 layout");

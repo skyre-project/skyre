@@ -756,7 +756,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         } else if (unk18 == (void*)strHolder->xButton.data) {
             Struct_140953010* selectedItem = (Struct_140953010*)MagicItemList_GetSelectedItem((char*)this->itemList);
             if (selectedItem) {
-                TESForm* form = (TESForm*)selectedItem->unk18;
+                TESForm* form = (TESForm*)selectedItem->magicForm;
                 if (form && form->formType == 0x77) {
                     int highestKnownVariation = TESShout_GetHighestKnownVariation((char*)form);
                     bool hasKnownVariant = false;

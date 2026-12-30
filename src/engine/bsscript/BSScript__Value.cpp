@@ -42,7 +42,7 @@ char* BSScript__Value::Value(void* src__p) {
     RefHolder h = {0, 0};  // src: GUESS (medium) scoped owner of the extra reference
     Struct_1414b40e0* srcHandle = src->unk00;  // src: GUESS (medium) value read from *src
     if (srcHandle) {
-        volatile long* ctrlBlock = (volatile long*)srcHandle->unk08;  // src: GUESS (medium) control block at +8
+        volatile long* ctrlBlock = (volatile long*)srcHandle->typeInfo;  // src: GUESS (medium) control block at +8
         if (ctrlBlock) {
             h.rc = ctrlBlock;
             _InterlockedIncrement(ctrlBlock);

@@ -21,7 +21,7 @@ struct GImageInfo__GTexture__ChangeHandler {
     void* __vftable;                          // 00
     const GImageInfo__GTexture__ChangeHandler_vtbl* vtbl;
     };
-    void* unk08;                              // 08
+    void* texture;                            // 08  // src: GUESS (confidence: medium) (texture the handler reacts for, its slot is updated)
     uint32_t unk10;                           // 10
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
@@ -29,6 +29,6 @@ struct GImageInfo__GTexture__ChangeHandler {
 
 static_assert(sizeof(GImageInfo__GTexture__ChangeHandler) == 0x20, "GImageInfo__GTexture__ChangeHandler layout");
 static_assert(offsetof(GImageInfo__GTexture__ChangeHandler, __vftable) == 0x00, "GImageInfo__GTexture__ChangeHandler layout");
-static_assert(offsetof(GImageInfo__GTexture__ChangeHandler, unk08) == 0x08, "GImageInfo__GTexture__ChangeHandler layout");
+static_assert(offsetof(GImageInfo__GTexture__ChangeHandler, texture) == 0x08, "GImageInfo__GTexture__ChangeHandler layout");
 static_assert(offsetof(GImageInfo__GTexture__ChangeHandler, unk10) == 0x10, "GImageInfo__GTexture__ChangeHandler layout");
 static_assert(offsetof(GImageInfo__GTexture__ChangeHandler, unk18) == 0x18, "GImageInfo__GTexture__ChangeHandler layout");

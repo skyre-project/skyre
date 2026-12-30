@@ -912,10 +912,10 @@ long long CombatNavmeshSearchT::Destruct_140860940() {
     char* slot;  // src: GUESS (medium)
     if (self->waypointArrayData) {
         ((void (*)(void* arr))BSScrapArrayAllocator_Deallocate)(&self->waypointArray);
-        slot = (char*)&self->unk1C8[0];  // src: GUESS (confidence: medium) (read off the code: member none)
-        *(int*)&self->unk1C8[0] = 0;
+        slot = (char*)&self->waypointCount[0];  // src: GUESS (confidence: medium) (read off the code: member none)
+        *(int*)&self->waypointCount[0] = 0;
     } else {
-        slot = (char*)&self->unk1C8[0];
+        slot = (char*)&self->waypointCount[0];
     }
     ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(slot);
 

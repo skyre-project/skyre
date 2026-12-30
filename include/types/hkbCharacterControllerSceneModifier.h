@@ -32,8 +32,8 @@ struct hkbCharacterControllerSceneModifier : public hkbSceneModifier {
 
     // flat union member was: const hkbCharacterControllerSceneModifier_vtbl* vtbl; // classhdr: vtable access
 
-    hkpWorld* unk10;                          // 10
-    void* unk18;                              // 18
+    hkpWorld* physicsWorld;                   // 10  // src: GUESS (confidence: medium) (physics world being stepped, nothing happens without it)
+    void* stepCallback;                       // 18  // src: GUESS (confidence: medium) (called with world and time step instead of the default step)
     uint8_t unk20;                            // 20
     unsigned char _pad_21[0x7];
 };
@@ -41,6 +41,6 @@ struct hkbCharacterControllerSceneModifier : public hkbSceneModifier {
 static_assert(sizeof(hkbCharacterControllerSceneModifier) == 0x28, "hkbCharacterControllerSceneModifier layout");
 static_assert(offsetof(hkbCharacterControllerSceneModifier, memSizeAndFlags) == 0x08, "hkbCharacterControllerSceneModifier layout");
 static_assert(offsetof(hkbCharacterControllerSceneModifier, referenceCount) == 0x0A, "hkbCharacterControllerSceneModifier layout");
-static_assert(offsetof(hkbCharacterControllerSceneModifier, unk10) == 0x10, "hkbCharacterControllerSceneModifier layout");
-static_assert(offsetof(hkbCharacterControllerSceneModifier, unk18) == 0x18, "hkbCharacterControllerSceneModifier layout");
+static_assert(offsetof(hkbCharacterControllerSceneModifier, physicsWorld) == 0x10, "hkbCharacterControllerSceneModifier layout");
+static_assert(offsetof(hkbCharacterControllerSceneModifier, stepCallback) == 0x18, "hkbCharacterControllerSceneModifier layout");
 static_assert(offsetof(hkbCharacterControllerSceneModifier, unk20) == 0x20, "hkbCharacterControllerSceneModifier layout");

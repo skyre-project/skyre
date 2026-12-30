@@ -2388,7 +2388,7 @@ bool TESForm::CheckSuspicionsVsForm(Actor* other) {
 bool TESForm::FormToSoundDescriptor(Struct_140559d00* outPtr /* src: GUESS (medium) */) {
     SKD_FN(140559d00);
     char* result = 0;  // src: GUESS (medium)
-    outPtr->unk00 = 0;
+    outPtr->soundDescriptor = 0;
     if (this) {
         char kind = this->formType;  // src: GUESS (medium)
         if (kind == 0xF) {
@@ -2400,10 +2400,10 @@ bool TESForm::FormToSoundDescriptor(Struct_140559d00* outPtr /* src: GUESS (medi
             if (!subObj)
                 subPtr = 0;
             result = subPtr;
-            outPtr->unk00 = subPtr;
+            outPtr->soundDescriptor = subPtr;
         } else if (kind == (char)0x80) {
             result = (char*)((Struct_140559d00_this*)this)->unk20;
-            outPtr->unk00 = ((Struct_140559d00_this*)this)->unk20;
+            outPtr->soundDescriptor = ((Struct_140559d00_this*)this)->unk20;
         }
     }
     return result != 0;

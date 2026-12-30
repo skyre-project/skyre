@@ -116,4 +116,4 @@ static_assert(offsetof(BGSWaterCollisionManager__bhkAutoWater, unk0C) == 0x0C, "
 static_assert(offsetof(BGSWaterCollisionManager__bhkAutoWater, referencedObject) == 0x10, "BGSWaterCollisionManager__bhkAutoWater layout");
 static_assert(offsetof(BGSWaterCollisionManager__bhkAutoWater, serializable) == 0x18, "BGSWaterCollisionManager__bhkAutoWater layout");
 static_assert(offsetof(BGSWaterCollisionManager__bhkAutoWater, world) == 0x20, "BGSWaterCollisionManager__bhkAutoWater layout");
-static_assert(offsetof(BGSWaterCollisionManager__bhkAutoWater, unk28) == 0x28, "BGSWaterCollisionManager__bhkAutoWater layout");
+static_assert(offsetof(BGSWaterCollisionManager__bhkAutoWater, phantomFlags) == 0x28, "BGSWaterCollisionManager__bhkAutoWater layout");

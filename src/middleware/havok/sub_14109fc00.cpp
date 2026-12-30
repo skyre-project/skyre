@@ -27,7 +27,7 @@ typedef unsigned int (*AccumFn)(void*, void*, unsigned int, unsigned int, unsign
 
 extern "C" unsigned int* sub_14109fc00(hkHingeConstraintCinfo* self /* src: GUESS (medium) */, NiStream* stream) {
     hkConstraintCinfo_LoadBinary(self, stream);
-    Struct_14109fc00_v4* unk08 = (Struct_14109fc00_v4*)self->unk08;
+    Struct_14109fc00_v4* unk08 = (Struct_14109fc00_v4*)self->constraintData;
     NiBinaryStream* text = stream->iStr;
     text->_absoluteCurrentPos += ((AccumFn)(text->_readFn))(text, &unk08->firstTransform, 0x40, 0, 0);
     NiBinaryStream* reloadedText = stream->iStr;

@@ -24,22 +24,22 @@ struct Node {
 }
 
 extern "C" void sub_1401c9200(u64* list /* src: GUESS (high) */, DelFn del /* src: GUESS (high) */, Opaque_1401c9200_arg* arg /* src: GUESS (high) */) throw(...) {
-    u64 node = ((Struct_1401cbaf0*)list)->unk08;  // src: GUESS (medium)
+    u64 node = ((Struct_1401cbaf0*)list)->next;  // src: GUESS (medium)
     if (node != 0) {
         do {
             u64* link = (u64*)(node + 8);  // src: GUESS (medium)
             node = *link;
             *link = 0;
             if (del != 0) {
-                del((void*)((Struct_1401cbaf0*)list)->unk08, arg);
+                del((void*)((Struct_1401cbaf0*)list)->next, arg);
             } else {
-                Node* n = (Node*)((Struct_1401cbaf0*)list)->unk08;  // src: GUESS (medium)
+                Node* n = (Node*)((Struct_1401cbaf0*)list)->next;  // src: GUESS (medium)
                 if (n) {
                     n->~Node();
                     Node::operator delete(n);
                 }
             }
-            ((Struct_1401cbaf0*)list)->unk08 = node;
+            ((Struct_1401cbaf0*)list)->next = node;
         } while (node != 0);
         *list = 0;
     } else {

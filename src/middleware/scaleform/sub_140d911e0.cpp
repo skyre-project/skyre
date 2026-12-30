@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140d911e0_entry) == 0x10, "Struct_140d911e0_entry la
 extern "C" long long FindNearestRangeIndex(void*, long long, long long);  // 140d91640
 
 extern "C" void sub_140d911e0(Struct_140d911e0* table /* src: GUESS (medium) */, long long start /* src: GUESS (medium) */, long long delta /* src: GUESS (medium) */) {
-    long long count = table->unk08;  // src: GUESS (medium)
+    long long count = table->rangeCount;  // src: GUESS (medium)
     if (count) {
         long long found = FindNearestRangeIndex(table, start, delta);  // src: GUESS (medium)
         Struct_140d911e0_entry* entry = 0;  // src: GUESS (medium)
@@ -39,7 +39,7 @@ extern "C" void sub_140d911e0(Struct_140d911e0* table /* src: GUESS (medium) */,
             // extend the entry when the range touches or overlaps it
             if ((start >= entryStart && (entryLength = entry->length, start <= entryLength + entryStart - 1)) || (entryLength = entry->length, entryLength + entryStart == start)) {
                 entry->length = entryLength + delta;
-                count = table->unk08;
+                count = table->rangeCount;
             }
         }
         long long next = index + 1;  // src: GUESS (medium)
@@ -49,7 +49,7 @@ extern "C" void sub_140d911e0(Struct_140d911e0* table /* src: GUESS (medium) */,
         // add delta to every entry from the next index onward
         while (next >= 0 && (unsigned long long)next < (unsigned long long)count) {
             *(long long*)((char*)table->unk00 + byteOffset) += delta;
-            count = table->unk08;
+            count = table->rangeCount;
             if (next < count) {
                 ++next;
                 byteOffset += 0x20;

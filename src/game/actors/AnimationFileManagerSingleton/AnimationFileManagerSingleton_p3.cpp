@@ -181,10 +181,10 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int ctorFlags /* src: G
     Opaque_140be7410_c* c /* src: GUESS (low) */ = (Opaque_140be7410_c*)c__p;
     TagScope tag(0x3a);  // src: GUESS (medium)
     SP sp;  // src: GUESS (medium)
-    if (src->unk18 > 0) {
+    if (src->count > 0) {
         Opaque_140be7410_rawMem* rawMem = (Opaque_140be7410_rawMem*)mmAlloc(0x68);  // src: GUESS (high)
         Obj* entry = rawMem ? (Obj*)BSAnimationSetRequest_ctor(rawMem, ctorFlags, src, b,  // src: GUESS (medium)
-                                                               limited && src->unk18 <= uiMaxPermanentSetSize_Animation, c)
+                                                               limited && src->count <= uiMaxPermanentSetSize_Animation, c)
                             : nullptr;  // src: GUESS (high)
         sp = entry;
         BSAnimationSetRequest_IsCompleted(sp.p);

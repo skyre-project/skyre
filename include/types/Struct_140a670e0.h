@@ -12,10 +12,10 @@ struct Struct_140a67280;
 
 struct Struct_140a670e0 {
     unsigned char _pad_0[0x8];
-    Struct_140a67280* unk08;                  // 08
+    Struct_140a67280* userEvent;              // 08  // src: GUESS (confidence: medium) (name string of the input event, its first letter is read)
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(Struct_140a670e0) == 0x18, "Struct_140a670e0 layout");
-static_assert(offsetof(Struct_140a670e0, unk08) == 0x08, "Struct_140a670e0 layout");
+static_assert(offsetof(Struct_140a670e0, userEvent) == 0x08, "Struct_140a670e0 layout");
 static_assert(offsetof(Struct_140a670e0, unk10) == 0x10, "Struct_140a670e0 layout");

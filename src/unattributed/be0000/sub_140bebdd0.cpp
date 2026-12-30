@@ -24,8 +24,8 @@ extern "C" void sub_140bec720(void* self);
 extern "C" void sub_140bebdd0(Struct_140bebdd0* self) {
     long long elementBuf = (long long)self->unk00;  // src: GUESS (medium) -- element buffer of the array at +0
     if (elementBuf != 0) {
-        if (self->unk10 != 0) {
-            unsigned long long remaining = self->unk10;  // src: GUESS (high) -- element count at +0x10
+        if (self->entryCount != 0) {
+            unsigned long long remaining = self->entryCount;  // src: GUESS (high) -- element count at +0x10
             do {
                 // destroy each 0x10-byte element
                 BSFixedString_Release((void*)elementBuf);
@@ -34,7 +34,7 @@ extern "C" void sub_140bebdd0(Struct_140bebdd0* self) {
             } while (remaining != 0);
         }
         BSTArrayHeapAllocator_Deallocate(self);
-        self->unk10 = 0;
+        self->entryCount = 0;
     }
     long long* refObj = (long long*)self->unk28;  // src: GUESS (medium) -- ref-counted object at +0x28
     if (refObj != 0) {

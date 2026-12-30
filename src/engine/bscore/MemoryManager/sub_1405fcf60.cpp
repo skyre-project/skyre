@@ -46,19 +46,19 @@ extern "C" Struct_1405f7250* sub_1405fcf60(int id /* src: GUESS (medium) */, con
         node->unk30 = payload;
         node->unk38 = 0;
         node->unk40 = 0;
-        node->unk48 = 0;
+        node->next = 0;
     } else {
         node = 0;
     }
     // Append to the tail of the list at *head (link field at +0x48).
     Struct_1405f7250* cur = head->unk00;  // src: GUESS (high)
     if (cur) {
-        Struct_1405f7250* nxt = cur->unk48;  // src: GUESS (high)
+        Struct_1405f7250* nxt = cur->next;  // src: GUESS (high)
         while (nxt) {
             cur = nxt;
-            nxt = cur->unk48;
+            nxt = cur->next;
         }
-        cur->unk48 = node;
+        cur->next = node;
     } else {
         head->unk00 = node;
     }

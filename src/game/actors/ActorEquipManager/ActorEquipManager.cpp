@@ -232,8 +232,8 @@ extern "C" void Actor_EquipObject_de040(void* a, Actor* b, void* c, ActorEquipCa
 void ActorEquipManager::EquipObject(Actor* target /* src: GUESS (low) */, Struct_1406c93b0* listHead /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, long long resultRef /* src: GUESS (low) */) {
     SKD_FN(1406dc220);
     Struct_1406de5c0* ctx /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
-    if (target != 0 && listHead != 0 && listHead->unk00 != nullptr) {
-        if (resultRef == 0) resultRef = ActorEquipManager_GetDesiredEquipSlot(ctx, target, listHead->unk00);  // retail 0x1406dc24f: rcx=ctx, rdx=target, r8=*listHead (callee reads +0x1a)
+    if (target != 0 && listHead != 0 && listHead->item != nullptr) {
+        if (resultRef == 0) resultRef = ActorEquipManager_GetDesiredEquipSlot(ctx, target, listHead->item);  // retail 0x1406dc24f: rcx=ctx, rdx=target, r8=*listHead (callee reads +0x1a)
         Node* node = (Node*)listHead->unk08;  // src: GUESS (high)
         long long found = 0;  // src: GUESS (medium)
         // walk the list until the first entry that passes the filter
@@ -249,7 +249,7 @@ void ActorEquipManager::EquipObject(Actor* target /* src: GUESS (low) */, Struct
         rec.x = found;
         rec.d = flags;
         rec.e = resultRef;
-        ActorEquipManager_EquipItemInternal(ctx, target, (long long)listHead->unk00, &rec);
+        ActorEquipManager_EquipItemInternal(ctx, target, (long long)listHead->item, &rec);
     }
 }
 
@@ -569,7 +569,7 @@ void ActorEquipManager::UnequipSummonedWeapon(Actor* actorHandle /* src: GUESS (
 void ActorEquipManager::ToggleEquipItem(Actor* eventSource /* src: GUESS (low) */, Struct_1406dd100* ev /* src: GUESS (medium) */, long long hand /* src: GUESS (low) */, bool twoHanded /* src: GUESS (low) */) {
     SKD_FN(1406dd100);
     Struct_1406de5c0* manager /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
-    TESForm* form = (TESForm*)ev->unk00;  // src: GUESS (medium)
+    TESForm* form = (TESForm*)ev->item;  // src: GUESS (medium)
     BaseExtraList* primaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))InventoryEntryData_GetWornExtra)((long long*)ev, 1);  // src: GUESS (low)
     BaseExtraList* secondaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))InventoryEntryData_GetWornExtra)((long long*)ev, 0);  // src: GUESS (low) [retyped secondaryItem -> BaseExtraList: GUESS (confidence: low), read off the code]
     int ammoCount;  // src: GUESS (low)
@@ -838,7 +838,7 @@ long long ActorEquipManager::FinishEquipItem(Actor* actor /* src: GUESS (medium)
         }
         if (!bsa72_tls680 && ((char*)actor) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);
     }
-    if (ctx->unk01 && refreshHands) {
+    if (ctx->isReequipAllowed && refreshHands) {
         SpellItem* leftEntry = (SpellItem*)PlayerCharacter_GetLastOneHandItem(g_pPlayer, 0);  // src: GUESS (low)
         SpellItem* rightEntry = (SpellItem*)PlayerCharacter_GetLastOneHandItem(g_pPlayer, 1);  // src: GUESS (low)
         PlayerCharacter_SetLastOneHandItem(g_pPlayer, 0, 0);
@@ -929,7 +929,7 @@ void ActorEquipManager::ProcessEquipChange(Actor* actor /* src: GUESS (medium) *
     }
 
     Actor_EquipObject_de040(equipCtx, actor, item, cache);
-    if (equipCtx->unk01 && dispatchHook) {
+    if (equipCtx->isReequipAllowed && dispatchHook) {
         SpellItem* listA = (SpellItem*)((char* (*)(PlayerCharacter* a, void* b))PlayerCharacter_GetLastOneHandItem)(g_pPlayer, nullptr);  // src: GUESS (low)
         SpellItem* listB = (SpellItem*)((char* (*)(PlayerCharacter* a, void* b))PlayerCharacter_GetLastOneHandItem)(g_pPlayer, (char*)1);  // src: GUESS (low)
         PlayerCharacter_SetLastOneHandItem(g_pPlayer, 0, 0);

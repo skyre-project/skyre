@@ -90,14 +90,14 @@ BSLines* BSLines::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) *
 __int64 BSLines::CopyMembers_141570b30(Struct_140efc040* dst /* src: GUESS (low) */, NiCloningProcess* extra /* src: GUESS (low) */) {
     SKD_FN(141570b30);
     BSGeometry_CopyMembers(this, dst, extra);
-    if (dst->unk138)  // rdx = the old buffer (retail)
-        (*(void (**)(void*, void*))(*(char**)IRendererResourceManager_pInstance + 0x28))(IRendererResourceManager_pInstance, dst->unk138);
+    if (dst->rendererData)  // rdx = the old buffer (retail)
+        (*(void (**)(void*, void*))(*(char**)IRendererResourceManager_pInstance + 0x28))(IRendererResourceManager_pInstance, dst->rendererData);
     BSGeometryRendererData* buffer = this->rendererData;  // src: GUESS (medium)
     if (buffer) {
         (*(void (**)(void*, void*))(*(char**)IRendererResourceManager_pInstance + 0x20))(IRendererResourceManager_pInstance, buffer);  // rdx = the new buffer
         buffer = this->rendererData;
     }
-    dst->unk138 = buffer;
+    dst->rendererData = buffer;
     dst->unk158 = this->lineCount;
     unsigned short word = this->vertexCount;  // src: GUESS (medium)
     dst->unk15A = word;

@@ -160,7 +160,7 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
 
     if (dispatch) {
         Struct_1405466d0* resolved = (Struct_1405466d0*)sub_14019b980(&coll);  // src: GUESS (low) (resolved queue target)
-        BShkbHkxDB_QueuedHandles_SetCallback((char*)resolved->unk00, (char*)this->arg, (char*)this->callback);
+        BShkbHkxDB_QueuedHandles_SetCallback((char*)resolved->queuedHandles, (char*)this->arg, (char*)this->callback);
     } else {
         typedef void (*CbFn)(void*, long long);  // src: GUESS (medium) (resource callback signature)
         CbFn callback = (CbFn)this->callback;  // src: GUESS (medium) (resource callback slot)

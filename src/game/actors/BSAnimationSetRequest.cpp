@@ -19,7 +19,7 @@ unsigned* BSAnimationSetRequest::Construct_140be99d0(unsigned initValue /* src: 
     *(unsigned*)self = 0;
     BSTArray_T_ctor((unsigned*)self + 2, source);
     // reserve the array with the capacity stored in the source object
-    BSTArray_CtorWithCapacity((unsigned*)self + 8, source->unk18);
+    BSTArray_CtorWithCapacity((unsigned*)self + 8, source->count);
     ((unsigned*)self)[0xe] = initValue;
     self->callback = ownerPtr;
     self->unk48 = 0;

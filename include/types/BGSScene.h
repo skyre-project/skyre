@@ -122,7 +122,7 @@ struct BGSScene : public TESForm {
     uint8_t isRandomScene;                    // B5  std::uint8_t  // src: GUESS (confidence: high) (set for AIDA story event scenes; gates the random scene timer and UpdateRandomScene)
     uint8_t isPausedForCombat;                // B6  std::uint8_t  // src: GUESS (confidence: medium) (set by outside actor action 1, sent when the actor is in combat)
     uint8_t isPausedForPlayerDialogue;        // B7  std::uint8_t  // src: GUESS (confidence: medium) (set by outside actor action 2 talking to player, cleared when the menu closes)
-    uint8_t unkB8;                            // B8  std::uint8_t
+    uint8_t isPausedForOutsideAction;         // B8  std::uint8_t  // src: GUESS (confidence: low) (third outside actor pause flag, keeps the scene paused like its neighbours)
     unsigned char _pad_B9[0x3];
     uint32_t startPhase;                      // BC  std::uint32_t  // src: FO4_PDB +0xBC (old: unkBC)
     float aiWalkAwayTimerForConversation;     // C0  // src: EXE +0xC0 (old: unkC0)
@@ -192,7 +192,7 @@ static_assert(offsetof(BGSScene, isStopPending) == 0xB4, "BGSScene layout");
 static_assert(offsetof(BGSScene, isRandomScene) == 0xB5, "BGSScene layout");
 static_assert(offsetof(BGSScene, isPausedForCombat) == 0xB6, "BGSScene layout");
 static_assert(offsetof(BGSScene, isPausedForPlayerDialogue) == 0xB7, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB8) == 0xB8, "BGSScene layout");
+static_assert(offsetof(BGSScene, isPausedForOutsideAction) == 0xB8, "BGSScene layout");
 static_assert(offsetof(BGSScene, startPhase) == 0xBC, "BGSScene layout");
 static_assert(offsetof(BGSScene, aiWalkAwayTimerForConversation) == 0xC0, "BGSScene layout");
 static_assert(offsetof(BGSScene, padC4) == 0xC4, "BGSScene layout");

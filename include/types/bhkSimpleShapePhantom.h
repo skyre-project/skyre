@@ -130,4 +130,4 @@ static_assert(offsetof(bhkSimpleShapePhantom, unk0C) == 0x0C, "bhkSimpleShapePha
 static_assert(offsetof(bhkSimpleShapePhantom, referencedObject) == 0x10, "bhkSimpleShapePhantom layout");
 static_assert(offsetof(bhkSimpleShapePhantom, serializable) == 0x18, "bhkSimpleShapePhantom layout");
 static_assert(offsetof(bhkSimpleShapePhantom, world) == 0x20, "bhkSimpleShapePhantom layout");
-static_assert(offsetof(bhkSimpleShapePhantom, unk28) == 0x28, "bhkSimpleShapePhantom layout");
+static_assert(offsetof(bhkSimpleShapePhantom, phantomFlags) == 0x28, "bhkSimpleShapePhantom layout");

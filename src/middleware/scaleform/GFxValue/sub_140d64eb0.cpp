@@ -18,8 +18,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" unsigned long long sub_140d64eb0(GFxTimelineSnapshot* self /* src: GUESS (medium) */, unsigned long long idx /* src: GUESS (low) */) {
     Struct_140d64eb0* element = (Struct_140d64eb0*)((unsigned long long*)self->sortedElements)[idx];
-    ((unsigned long long*)element->unk00)[1] = (unsigned long long)element->unk08;
-    ((unsigned long long*)element->unk08)[0] = (unsigned long long)element->unk00;
+    ((unsigned long long*)element->nextFree)[1] = (unsigned long long)element->unk08;
+    ((unsigned long long*)element->unk08)[0] = (unsigned long long)element->nextFree;
     unsigned long long unk30 = self->sortedElementCount;
     if (unk30 == 1) {
         if (self->unk38 & 0xFFFFFFFFFFFFFFFEULL) {
@@ -36,7 +36,7 @@ extern "C" unsigned long long sub_140d64eb0(GFxTimelineSnapshot* self /* src: GU
         --*(unsigned long long*)&self->sortedElementCount;
     }
     unsigned long long result = (unsigned long long)self->freeElements;
-    *(unsigned long long*)&element->unk00 = result;
+    *(unsigned long long*)&element->nextFree = result;
     self->freeElements = element;
     return result;
 }

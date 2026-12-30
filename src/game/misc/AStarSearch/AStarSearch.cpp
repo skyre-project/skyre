@@ -182,7 +182,7 @@ long long AStarSearch::Destruct_1404e5920() {
     cleanupTarget = (char*)&this->connectedNodesSize;
   }
   EHCALL(BSTArrayBase_dtor_e0ca0(cleanupTarget));
-  EHCALL(ReleaseSlotArray_e5b10((char*)this->unk48));
+  EHCALL(ReleaseSlotArray_e5b10((char*)this->nodeMap));
   return BSScrapHeap_Clear(&this->nodeHeap);
 }
 
@@ -236,7 +236,7 @@ long long AStarSearch::Destruct_1404e91f0() {
             this->connectedNodesCount = 0;
         }
         BSTArrayBase_dtor_e0ca0(&this->connectedNodesCount);
-        BSTArray_ClearAndFree_e93e0(this->unk48);
+        BSTArray_ClearAndFree_e93e0(this->nodeMap);
         return BSSmallBlockAllocator_Reset_e92b0(&this->nodeHeap);
     } catch (...) {
         throw;
@@ -257,7 +257,7 @@ void AStarSearch::Destruct_1404ebaa0() {
         this->connectedNodesCount = 0;
     }
     try { BSTArrayBase_dtor_e0ca0(&this->connectedNodesCount); } catch (...) { throw; }
-    try { EntryArray_Clear((char*)this->unk48); } catch (...) { throw; }
+    try { EntryArray_Clear((char*)this->nodeMap); } catch (...) { throw; }
     BSSmallBlockAllocator_Reset_ebca0(&this->nodeHeap);
 }
 
@@ -321,7 +321,7 @@ long long AStarSearch::Destruct_1411c9260() {
             static_cast<BSNavmeshInfoSearch*>(this)->connectionCount = 0;
         }
         BSTArrayBase_dtor_e0ca0(&static_cast<BSNavmeshInfoSearch*>(this)->connectionCount);
-        ClearCountedArray_c9460(this->unk48);
+        ClearCountedArray_c9460(this->nodeMap);
     } catch (...) {
         throw;
     }
@@ -351,6 +351,6 @@ long long AStarSearch::Destruct_14123dab0() {
         *openCount = 0;
     }
     EHCALL(BSTArrayBase_dtor_e0ca0(openCount));
-    EHCALL(ClearEntryTable((char*)this->unk48));
+    EHCALL(ClearEntryTable((char*)this->nodeMap));
     return sub_14123dd40(&this->nodeHeap);
 }

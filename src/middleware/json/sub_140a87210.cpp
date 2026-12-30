@@ -65,7 +65,7 @@ extern "C" bool sub_140a87210(Json__BuiltStyledStreamWriter* self /* src: GUESS 
             do {
                 Struct_140a87210_item* item = (Struct_140a87210_item*)Json_Value_at_7d920(container, itemIndex);
                 Struct_140a873a0* unk10 = (Struct_140a873a0*)item->comments;
-                if ((unk10 && unk10->unk00) || (unk10 && unk10->unk08) || (unk10 && unk10->unk10))
+                if ((unk10 && unk10->commentBefore) || (unk10 && unk10->unk08) || (unk10 && unk10->unk10))
                     result = true;
                 long long itemValue = Json_Value_at_7d920(container, itemIndex);
                 Json_BuiltStyledStreamWriter_writeValue_93840(self, (char*)itemValue);

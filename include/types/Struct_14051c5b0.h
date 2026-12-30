@@ -12,10 +12,10 @@
 struct Struct_14051c5b0 {
     unsigned char _pad_0[0x38];
     int64_t unk38;                            // 38  std::int64_t
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t nodeFlags;                       // 40  std::uint32_t  // src: GUESS (confidence: medium) (bits telling the load progress of the node)
     unsigned char _pad_44[0x4];
 };
 
 static_assert(sizeof(Struct_14051c5b0) == 0x48, "Struct_14051c5b0 layout");
 static_assert(offsetof(Struct_14051c5b0, unk38) == 0x38, "Struct_14051c5b0 layout");
-static_assert(offsetof(Struct_14051c5b0, unk40) == 0x40, "Struct_14051c5b0 layout");
+static_assert(offsetof(Struct_14051c5b0, nodeFlags) == 0x40, "Struct_14051c5b0 layout");

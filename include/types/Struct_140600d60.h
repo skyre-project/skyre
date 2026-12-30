@@ -11,7 +11,7 @@
 
 struct Struct_140600d60 {
     unsigned char _pad_0[0x8];
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t entries;                         // 08  std::uint64_t  // src: GUESS (confidence: medium) (array storage searched for the key)
     unsigned char _pad_10[0x8];
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
@@ -22,7 +22,7 @@ struct Struct_140600d60 {
 };
 
 static_assert(sizeof(Struct_140600d60) == 0x40, "Struct_140600d60 layout");
-static_assert(offsetof(Struct_140600d60, unk08) == 0x08, "Struct_140600d60 layout");
+static_assert(offsetof(Struct_140600d60, entries) == 0x08, "Struct_140600d60 layout");
 static_assert(offsetof(Struct_140600d60, unk18) == 0x18, "Struct_140600d60 layout");
 static_assert(offsetof(Struct_140600d60, unk20) == 0x20, "Struct_140600d60 layout");
 static_assert(offsetof(Struct_140600d60, unk38) == 0x38, "Struct_140600d60 layout");

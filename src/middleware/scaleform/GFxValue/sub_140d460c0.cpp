@@ -136,7 +136,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                         } else {
                             target = (Struct_140d460c0*)(void*)displayCtx->pRenderConfig;
                         }
-                        void* r = target->unk18;
+                        void* r = target->renderer;
                         Struct_140d460c0_vt* vt = (Struct_140d460c0_vt*)*(void***)r;
                         padBounds[0] = padBounds[1] = padBounds[2] = padBounds[3] = 0.0f;
                         GMatrix3D_EncloseTransform(m28, padBounds, rect, 0);

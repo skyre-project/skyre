@@ -10,7 +10,7 @@
 
 struct Struct_1411a24b0 {
     unsigned char _pad_0[0x14C];
-    uint32_t unk14C;                          // 14C
+    uint32_t modeFlags;                       // 14C  // src: GUESS (confidence: medium) (state bits of reading, one says the signature was read)
     unsigned char _pad_150[0x84];
     uint32_t unk1D4;                          // 1D4
     uint32_t unk1D8;                          // 1D8
@@ -37,7 +37,7 @@ struct Struct_1411a24b0 {
 };
 
 static_assert(sizeof(Struct_1411a24b0) == 0x468, "Struct_1411a24b0 layout");
-static_assert(offsetof(Struct_1411a24b0, unk14C) == 0x14C, "Struct_1411a24b0 layout");
+static_assert(offsetof(Struct_1411a24b0, modeFlags) == 0x14C, "Struct_1411a24b0 layout");
 static_assert(offsetof(Struct_1411a24b0, unk1D4) == 0x1D4, "Struct_1411a24b0 layout");
 static_assert(offsetof(Struct_1411a24b0, unk1D8) == 0x1D8, "Struct_1411a24b0 layout");
 static_assert(offsetof(Struct_1411a24b0, unk1E4) == 0x1E4, "Struct_1411a24b0 layout");

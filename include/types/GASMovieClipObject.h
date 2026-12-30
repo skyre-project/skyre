@@ -30,7 +30,7 @@ struct GASMovieClipObject {
     unsigned char _pad_8[0x8];
     void* RefCount;                           // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface asked for members)
     unsigned char _pad_28[0x40];
     void* pSprite;                            // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
     uint16_t ButtonEventMask;                 // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
@@ -39,7 +39,7 @@ struct GASMovieClipObject {
 
 static_assert(sizeof(GASMovieClipObject) == 0x78, "GASMovieClipObject layout");
 static_assert(offsetof(GASMovieClipObject, __vftable) == 0x00, "GASMovieClipObject layout");
-static_assert(offsetof(GASMovieClipObject, unk20) == 0x20, "GASMovieClipObject layout");
+static_assert(offsetof(GASMovieClipObject, objectInterface) == 0x20, "GASMovieClipObject layout");
 static_assert(offsetof(GASMovieClipObject, pSprite) == 0x68, "GASMovieClipObject layout");
 static_assert(offsetof(GASMovieClipObject, RefCount) == 0x10, "GASMovieClipObject layout");
 static_assert(offsetof(GASMovieClipObject, ButtonEventMask) == 0x70, "GASMovieClipObject layout");

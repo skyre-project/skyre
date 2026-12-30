@@ -10,9 +10,9 @@ extern "C" long long hkpMoppCodeGenerator_addCommand8(void* self, char a2, char 
 extern "C" __int64 sub_14112e540(Struct_14112c2d0* object /* src: GUESS (low) */, int cmdBase /* src: GUESS (low) */, int value /* src: GUESS (low) */) {
     if (value >= 0) {
         if (value < 0x100)
-            return hkpMoppCodeGenerator_addCommand8(object->unk20, cmdBase + 0x60, value);
+            return hkpMoppCodeGenerator_addCommand8(object->codeGenerator, cmdBase + 0x60, value);
         if (value < 0x10000)
-            return hkpMoppCodeGenerator_addCommand16(object->unk20, cmdBase + 0x64, value);
+            return hkpMoppCodeGenerator_addCommand16(object->codeGenerator, cmdBase + 0x64, value);
     }
-    return hkpMoppCodeGenerator_addCommand32(object->unk20, cmdBase + 0x68, value);
+    return hkpMoppCodeGenerator_addCommand32(object->codeGenerator, cmdBase + 0x68, value);
 }

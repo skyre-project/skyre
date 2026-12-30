@@ -28,7 +28,7 @@ struct Json__CharReaderBuilder : public Json__CharReader__Factory {
 
     // flat union member was: const Json__CharReaderBuilder_vtbl* vtbl;     // classhdr: vtable access
 
-    uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
+    uint8_t settings[8];                      // 08  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (embedded value whose member names are checked for validity)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
     uint64_t unk18;                           // 18  std::uint64_t
@@ -37,7 +37,7 @@ struct Json__CharReaderBuilder : public Json__CharReader__Factory {
 };
 
 static_assert(sizeof(Json__CharReaderBuilder) == 0x30, "Json__CharReaderBuilder layout");
-static_assert(offsetof(Json__CharReaderBuilder, unk08) == 0x08, "Json__CharReaderBuilder layout");
+static_assert(offsetof(Json__CharReaderBuilder, settings) == 0x08, "Json__CharReaderBuilder layout");
 static_assert(offsetof(Json__CharReaderBuilder, unk10) == 0x10, "Json__CharReaderBuilder layout");
 static_assert(offsetof(Json__CharReaderBuilder, unk18) == 0x18, "Json__CharReaderBuilder layout");
 static_assert(offsetof(Json__CharReaderBuilder, unk20) == 0x20, "Json__CharReaderBuilder layout");

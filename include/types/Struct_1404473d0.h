@@ -14,7 +14,7 @@ struct Struct_1404473d0 {
     uint64_t actor;                           // 08  std::uint64_t  // src: FO4_PDB (confidence: medium) GuardUtils::FindActorToWarn::rActor (old: unk08)
     uint64_t quest;                           // 10  std::uint64_t  // src: FO4_PDB (confidence: medium) GuardUtils::FindActorToWarn::pQuest (old: unk10)
     uint64_t unk18;                           // 18  std::uint64_t
-    void* unk20;                              // 20
+    void* currentGuard;                       // 20  // src: GUESS (confidence: low) (reference a candidate has to be closer than to be taken)
     uint64_t suspiciousOf;                    // 28  std::uint64_t  // src: FO4_PDB (confidence: high) GuardUtils::FindActorToWarn::pSuspiciousOf (old: unk28)
     uint8_t unk30;                            // 30  std::uint8_t
     unsigned char _pad_31[0x7];
@@ -30,7 +30,7 @@ static_assert(offsetof(Struct_1404473d0, guardedRef) == 0x00, "Struct_1404473d0 
 static_assert(offsetof(Struct_1404473d0, actor) == 0x08, "Struct_1404473d0 layout");
 static_assert(offsetof(Struct_1404473d0, quest) == 0x10, "Struct_1404473d0 layout");
 static_assert(offsetof(Struct_1404473d0, unk18) == 0x18, "Struct_1404473d0 layout");
-static_assert(offsetof(Struct_1404473d0, unk20) == 0x20, "Struct_1404473d0 layout");
+static_assert(offsetof(Struct_1404473d0, currentGuard) == 0x20, "Struct_1404473d0 layout");
 static_assert(offsetof(Struct_1404473d0, suspiciousOf) == 0x28, "Struct_1404473d0 layout");
 static_assert(offsetof(Struct_1404473d0, unk30) == 0x30, "Struct_1404473d0 layout");
 static_assert(offsetof(Struct_1404473d0, unk38) == 0x38, "Struct_1404473d0 layout");

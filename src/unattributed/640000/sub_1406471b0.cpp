@@ -78,7 +78,7 @@ extern "C" void sub_1406471b0(Struct_140645c20* self /* src: GUESS (high) */, u6
     if (findPtr(arr, item) == 0xFFFFFFFFu)
         BSTArray_PushBack_46dd0(arr, &item);
 
-    unsigned n = self->unk40;  // src: GUESS (high) element count
+    unsigned n = self->entryCount;  // src: GUESS (high) element count
     unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) index of item in +0x30 array
     for (unsigned i = 0; i < n && idx == 0xFFFFFFFFu; ++i)  // src: GUESS (high)
         if (((unsigned long long*)self->unk30)[i] == item)
@@ -87,7 +87,7 @@ extern "C" void sub_1406471b0(Struct_140645c20* self /* src: GUESS (high) */, u6
         unsigned moveCount = n - idx - 1;  // src: GUESS (medium) elements after idx
         if (moveCount > 1)
             moveCount = 1;
-        BSTArrayBase_MoveItems(&self->unk40, self->unk30, idx, n - moveCount, moveCount, 8);
-        --*(int*)&self->unk40;
+        BSTArrayBase_MoveItems(&self->entryCount, self->unk30, idx, n - moveCount, moveCount, 8);
+        --*(int*)&self->entryCount;
     }
 }

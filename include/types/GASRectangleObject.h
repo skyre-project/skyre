@@ -41,11 +41,11 @@ struct GASRectangleObject {
     // flat union member was: const GASRectangleObject_vtbl* vtbl;          // classhdr: vtable access
 
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded object interface through which members are read and set)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** GetProperties(GASEnvironment* ctx); // sub_140dac1e0
 };
 
 static_assert(sizeof(GASRectangleObject) == 0x28, "GASRectangleObject layout");
-static_assert(offsetof(GASRectangleObject, unk20) == 0x20, "GASRectangleObject layout");
+static_assert(offsetof(GASRectangleObject, objectInterface) == 0x20, "GASRectangleObject layout");

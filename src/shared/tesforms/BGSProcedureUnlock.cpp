@@ -71,13 +71,13 @@ void* BGSProcedureUnlock::InitExecState(void* arContext /* name src: FO4_PDB */)
 long long BGSProcedureUnlock::EvaluateUnlockConditions(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140476cf0);
     Struct_140476cf0* ctx = (Struct_140476cf0*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low)
-    IAIWorldLocation* predObj = ctx->unk08;  // src: GUESS (low)
+    IAIWorldLocation* predObj = ctx->location;  // src: GUESS (low)
     long long ret;  // src: GUESS (medium)
     if (predObj && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)predObj)->IsValid)(predObj))
         return BGSProcedureLockUnlockExecState_Process(ctx, arContext);
     // vf9 (+0x48) is the virtual step run between the two predicate checks
     ret = ((long long (*)(void*, void*))(*(const BGSProcedureUnlock_vtbl**)(this))->InitExecState)(this, arContext);
-    IAIWorldLocation* nextObj = ctx->unk08;  // src: GUESS (low)
+    IAIWorldLocation* nextObj = ctx->location;  // src: GUESS (low)
     if (nextObj) {
         ret = ((long long (*)(void*))(*(IAIWorldLocation_vtbl**)nextObj)->IsValid)(nextObj);
         if ((unsigned char)ret)

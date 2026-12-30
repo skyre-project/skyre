@@ -346,9 +346,9 @@ Struct_1405d8d20* NonActorMagicCaster::Construct_1405d8d20() {
     Struct_1405d8d20* base = self;  // src: GUESS (medium) (object base pointer, same address as self)
     self->unk00 = BSExtraData_vftable;  // vtable at +0 (unk00 is the first field)
     self->next = 0;
-    new ((char*)&base->unk10) Holder();
+    new ((char*)&base->magicCaster) Holder();
     self->unk00 = NonActorMagicCaster_vftable;  // final vtable overwrites the base one
-    self->unk10 = NonActorMagicCaster_vftable_MagicCaster;
+    self->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
     self->blameActor = 0;
     self->unk58 = 0;
     return self;  // src: GUESS (low)
@@ -381,7 +381,7 @@ void** NonActorMagicCaster::Destruct_1405d8e10() {
     Struct_1405d8d20* const self_ = (Struct_1405d8d20*)this;
     try {
         *(void**)this = NonActorMagicCaster_vftable;
-        self_->unk10 = NonActorMagicCaster_vftable_MagicCaster;
+        self_->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
         ((void (*)(void* a, TESObjectREFR* b))NonActorMagicCaster_RemoveTargetRef)((*(void**)&NonActorMagicCaster_Manager_pInstance), (TESObjectREFR*)self_->unk58);
         ((void (*)(MagicCaster* p))MagicCaster_dtor_ca050)(&static_cast<MagicCaster&>(*this));
         *(void**)this = BSExtraData_vftable;

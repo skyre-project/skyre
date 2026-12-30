@@ -17,7 +17,7 @@ extern "C" bool StripFilenameFromPath(void* self);  // 140df2d50
 
 extern "C" void sub_140df97d0(GFxLoadStates* self, GVClass_141a2ddb8* pdef) {
     unsigned long long* relativePath = (unsigned long long*)&self->RelativePath;
-    BSFixedString_Set(relativePath, (const char*)((((Struct_140df97d0_unk40*)pdef->unk40)->unk48 & 0xFFFFFFFFFFFFFFFCULL) + 0xC));
+    BSFixedString_Set(relativePath, (const char*)((((Struct_140df97d0_unk40*)pdef->loadTaskData)->unk48 & 0xFFFFFFFFFFFFFFFCULL) + 0xC));
     bool result = StripFilenameFromPath(relativePath);
     if (!result)
         return GString_Clear(relativePath);

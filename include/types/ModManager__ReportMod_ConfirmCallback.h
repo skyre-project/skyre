@@ -31,7 +31,7 @@ struct ModManager__ReportMod_ConfirmCallback : public IMessageBoxCallback {
     void* reportModObjectInterface;           // 10  // src: FO4_PDB (confidence: high) ReportMod_ConfirmCallback::reportMod.pObjectInterface (value interface released and cleared in the destructor of both games)
     uint32_t reportModType;                   // 18  std::uint32_t  // src: FO4_PDB (confidence: high) ReportMod_ConfirmCallback::reportMod.Type (type word tested for the managed bit 0x40 in the destructor of both games)
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* reportModValue;                     // 20  // src: GUESS (confidence: medium) (value part of the script value beside its interface and type)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Execute(char mode /* src: GUESS (medium) */); // sub_1405b78e0
@@ -43,4 +43,4 @@ static_assert(offsetof(ModManager__ReportMod_ConfirmCallback, _refCount) == 0x08
 static_assert(offsetof(ModManager__ReportMod_ConfirmCallback, pad0C) == 0x0C, "ModManager__ReportMod_ConfirmCallback layout");
 static_assert(offsetof(ModManager__ReportMod_ConfirmCallback, reportModObjectInterface) == 0x10, "ModManager__ReportMod_ConfirmCallback layout");
 static_assert(offsetof(ModManager__ReportMod_ConfirmCallback, reportModType) == 0x18, "ModManager__ReportMod_ConfirmCallback layout");
-static_assert(offsetof(ModManager__ReportMod_ConfirmCallback, unk20) == 0x20, "ModManager__ReportMod_ConfirmCallback layout");
+static_assert(offsetof(ModManager__ReportMod_ConfirmCallback, reportModValue) == 0x20, "ModManager__ReportMod_ConfirmCallback layout");

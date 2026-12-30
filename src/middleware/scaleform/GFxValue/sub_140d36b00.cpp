@@ -36,7 +36,7 @@ extern "C" void sub_140d36b00(Struct_140d36b00_a1* self /* src: GUESS (medium) *
             }
             Opaque_140d36b00_next* next = (Opaque_140d36b00_next*)(self->next);
             if (i)
-                i->unkC0 = next;
+                i->playNext = next;
             else
                 *(void**)&movieRoot->pPlayListOptHead = next;
         }

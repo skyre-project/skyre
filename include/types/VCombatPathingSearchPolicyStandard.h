@@ -13,7 +13,7 @@ struct VCombatPathingSearchPolicyStandard {
     void* unk00;                             // 00
     unsigned char unk08[0x30];               // 08
     unsigned char unk38[0x38];               // 38
-    void* unk70;                             // 70
+    void* entries;                           // 70  // src: GUESS (confidence: low) (array storage whose elements are released in the destructor)
     unsigned char _pad_78[0x8];
     uint32_t unk80;                          // 80
 };

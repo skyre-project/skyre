@@ -32,8 +32,8 @@ extern "C" void sub_141180870(GVClass_141a9ca20* self) {
         void* unk368 = unk18->unk368;
         if (unk368)
             RefCountImpl_Release(unk368);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_141180870_uintptr_t*)(unk18->unk348 & ~(uintptr_t)3))->unk08[0], -1) == 1)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)unk18->unk348 & ~(uintptr_t)3));
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_141180870_uintptr_t*)(unk18->taggedText & ~(uintptr_t)3))->unk08[0], -1) == 1)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)unk18->taggedText & ~(uintptr_t)3));
         void* unk328 = unk18->unk328;
         if (unk328)
             RefCountImpl_Release(unk328);

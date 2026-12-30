@@ -29,9 +29,9 @@ extern "C" int sub_1411a7b60(Struct_1411a10e0* png /* src: GUESS (high) */) {
     unsigned char crc_bytes[4];  // src: GUESS (medium) stored CRC read from the chunk
     int need_check = 1;  // src: GUESS (medium) cleared when the CRC error is suppressed by flags
     if ((png->unk24C & 0x20) != 0) {
-        if ((png->unk150 & 0x300) == 0x300) need_check = 0;
+        if ((png->pngFlags & 0x300) == 0x300) need_check = 0;
     } else {
-        if ((png->unk150 & 0x800) != 0) need_check = 0;
+        if ((png->pngFlags & 0x800) != 0) need_check = 0;
     }
     png_read_data_a18c0(png, crc_bytes, 4);
     if (need_check)

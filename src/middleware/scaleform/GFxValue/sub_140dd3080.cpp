@@ -34,9 +34,9 @@ extern "C" void sub_140dd3080(Struct_140dd3080_a1* request /* src: GUESS (medium
         GASEnvironment* ctx = (GASEnvironment*)request->context;
         GASObject_ctor_10f50((void**)obj, ctx);
         *(void**)obj = GASIme_vftable;
-        obj->unk20 = GASIme_vftable_GASObjectInterface;
+        obj->objectInterface = GASIme_vftable_GASObjectInterface;
         unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0x16);
-        char* sub = (char*)&obj->unk20;
+        char* sub = (char*)&obj->objectInterface;
         (*(void (**)(char*, char*, unsigned long long))(*(char**)sub + 0x68))(sub, (char*)&ctx->StringContext_pContext, r);
     } else {
         obj = 0;

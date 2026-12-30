@@ -10,9 +10,9 @@ extern "C" char DAT_141a23598[];
 extern "C" GVClass_141a23598* sub_140d5b5a0(GVClass_141a23598* self, char flags) {
     Struct_140d1d870* p = (Struct_140d1d870*)self->unk08;
     if (p) {
-        int v = p->unk10;
+        int v = p->refCount;
         if (v & 0x3ffffff) {
-            p->unk10 = v - 1;
+            p->refCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)p);
         }
     }

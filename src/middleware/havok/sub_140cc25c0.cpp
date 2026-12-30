@@ -221,7 +221,7 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
     hkTransform_setMulInverseMul_a4460(btoa, (const __m128*)b2->motion, (const __m128*)b3->motion);
 
     unsigned char b21 = agent->cache.dimB;
-    unsigned char b22 = agent->cache.unk0A;
+    unsigned char b22 = agent->cache.maxDimensions;
     unsigned char b20 = agent->cache.dimA;
 
     Ctx c;

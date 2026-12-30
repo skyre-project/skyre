@@ -20,10 +20,10 @@ struct Struct_141195860 {
     unsigned char _pad_658[0xA8];
     uint64_t unk700;                          // 700
     unsigned char _pad_708[0x10];
-    uint64_t unk718;                          // 718
+    uint64_t totalSegmentBytes;               // 718  // src: GUESS (confidence: medium) (segment size is subtracted from it when a segment is freed)
     uint64_t unk720;                          // 720
     unsigned char _pad_728[0x10];
-    uint64_t unk738;                          // 738
+    uint64_t cachedTinySegment;               // 738  // src: GUESS (confidence: medium) (kept tiny segment, released later when unused)
     unsigned char _pad_740[0x8];
     void* unk748;                             // 748
 };
@@ -36,7 +36,7 @@ static_assert(offsetof(Struct_141195860, unk18) == 0x18, "Struct_141195860 layou
 static_assert(offsetof(Struct_141195860, unk28) == 0x28, "Struct_141195860 layout");
 static_assert(offsetof(Struct_141195860, unk650) == 0x650, "Struct_141195860 layout");
 static_assert(offsetof(Struct_141195860, unk700) == 0x700, "Struct_141195860 layout");
-static_assert(offsetof(Struct_141195860, unk718) == 0x718, "Struct_141195860 layout");
+static_assert(offsetof(Struct_141195860, totalSegmentBytes) == 0x718, "Struct_141195860 layout");
 static_assert(offsetof(Struct_141195860, unk720) == 0x720, "Struct_141195860 layout");
-static_assert(offsetof(Struct_141195860, unk738) == 0x738, "Struct_141195860 layout");
+static_assert(offsetof(Struct_141195860, cachedTinySegment) == 0x738, "Struct_141195860 layout");
 static_assert(offsetof(Struct_141195860, unk748) == 0x748, "Struct_141195860 layout");

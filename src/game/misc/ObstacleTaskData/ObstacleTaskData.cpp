@@ -501,8 +501,8 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
         unsigned entryCount = this->operations.size;  // src: GUESS (medium)
         if (entryCount > 1)
             QuickSortRecords_d65d0((long long*)&this->operations, ObstacleTaskData_SortOperationsFunction, 0, entryCount - 1);
-        for (unsigned i = 0; i < this->unk80; ++i)
-            ((Struct_1404d5d20_unk70_el*)this->unk70)[i].navMeshInfo = 0;
+        for (unsigned i = 0; i < this->obstacleCount; ++i)
+            ((Struct_1404d5d20_unk70_el*)this->obstacles)[i].navMeshInfo = 0;
         for (unsigned j = 0; j < this->portalSwaps.size; ++j)
             *(uint64_t*)&((Struct_ObstacleTaskData_unk58_el*)(*(void**)&this->portalSwaps))[j] = 0;
         for (unsigned k = 0; k < this->operations.size; ++k) {
@@ -540,8 +540,8 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
             }
             ((Struct_1404d5d20_unk40*)((char*)(*(void**)&this->operations) + off))->hasFailed = (ok == 0);
         }
-        for (unsigned m = 0; m < this->unk80; ++m)
-            ((Struct_1404d5d20_unk70_el*)this->unk70)[m].navMeshInfo = (uint64_t)this->info;
+        for (unsigned m = 0; m < this->obstacleCount; ++m)
+            ((Struct_1404d5d20_unk70_el*)this->obstacles)[m].navMeshInfo = (uint64_t)this->info;
         if (this->portalSwaps.size) {
             unsigned q = 0;
             do {

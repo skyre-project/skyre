@@ -36,7 +36,7 @@ extern "C" long long sub_140d69770(Struct_140d69770* p, long long prcc) {
     long long result = GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140d69770_p*)p)->unkB8, prcc);
     Struct_140d69aa0* unkD0 = (Struct_140d69aa0*)p->unkD0;
     if (unkD0) {
-        unsigned long long unk08 = unkD0->unk08;
+        unsigned long long unk08 = unkD0->entryCount;
         if (unk08) {
             unsigned long long index = 0;
             do {

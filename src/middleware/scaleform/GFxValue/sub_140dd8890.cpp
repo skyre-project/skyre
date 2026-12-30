@@ -110,7 +110,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
 
     Struct_140dd66e0* unk110 = (Struct_140dd66e0*)self->buttonDef;
     uint32_t recordIndex = 0;
-    if (unk110->unk30 == 0)
+    if (unk110->recordCount == 0)
         return nullptr;
 
     uint64_t wideIndex = 0;
@@ -149,7 +149,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
         unk110 = (Struct_140dd66e0*)self->buttonDef;
         ++recordIndex;
         wideIndex = recordIndex;
-        if (wideIndex >= unk110->unk30)
+        if (wideIndex >= unk110->recordCount)
             break;
     }
     return nullptr;

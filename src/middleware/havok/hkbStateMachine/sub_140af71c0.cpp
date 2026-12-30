@@ -220,7 +220,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
 done:
     *(unsigned char*)&self->stateOrTransitionChanged = 1;
     Struct_140af4600* g = (Struct_140af4600*)((Struct_140af71c0_unk00*)ctx->character)->behaviorGraph;
-    g->unk12E = (g->unk12E != 0) | 1;
+    g->hasStateChanged = (g->hasStateChanged != 0) | 1;
     ctx->transitionFlags = 1;
     self->delayedTransitions.size = 0;
 }

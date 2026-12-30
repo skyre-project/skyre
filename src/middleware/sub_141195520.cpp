@@ -30,16 +30,16 @@ extern "C" char* DAT_14333fdf0;
 extern "C" void sub_141195520(Struct_141195860* self, Struct_1411a5ba0* seg /* name src: FO4_PDB */) {
     Struct_141195520_v2* heapRoot = (Struct_141195520_v2*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection(&heapRoot->unk888);
-    Struct_141195520_v5* unk738 = (Struct_141195520_v5*)self->unk738;
+    Struct_141195520_v5* unk738 = (Struct_141195520_v5*)self->cachedTinySegment;
     if (unk738 && (unsigned long long)unk738 != (unsigned long long)seg && !unk738->unk20)
         GHeapAllocEngine_releaseSegmentTiny(self, unk738);
-    unsigned long long unk718 = self->unk718;
-    self->unk738 = 0;
+    unsigned long long unk718 = self->totalSegmentBytes;
+    self->cachedTinySegment = 0;
     if (unk718 - (self->unk650 << self->unk28) == self->unk720) {
         if (unk718 >= seg->unk30 + self->unk700)
             GHeapAllocEngine_releaseSegmentTiny(self, seg);
     } else {
-        self->unk738 = (unsigned long long)seg;
+        self->cachedTinySegment = (unsigned long long)seg;
     }
     LeaveCriticalSection(&heapRoot->unk888);
 }

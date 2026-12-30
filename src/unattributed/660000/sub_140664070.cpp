@@ -5,11 +5,11 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_140664070(Struct_140664070* self /* src: GUESS (medium) */, int dstIdx /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     Struct_140664070* base = self;  // src: GUESS (medium)
-    int arrayCount = base->unk10;  // src: GUESS (medium) count field at +0x10
+    int arrayCount = base->entryCount;  // src: GUESS (medium) count field at +0x10
     unsigned int slack = arrayCount - dstIdx - (int)count;  // src: GUESS (medium) elements after the removed range
     unsigned int moveCount = count;  // src: GUESS (medium) clamped to available tail
     if (slack < count)
         moveCount = slack;
-    BSTArrayBase_MoveItems(&base->unk10, base->unk00, dstIdx, arrayCount - (int)moveCount, moveCount, 8);
-    base->unk10 -= (int)count;
+    BSTArrayBase_MoveItems(&base->entryCount, base->unk00, dstIdx, arrayCount - (int)moveCount, moveCount, 8);
+    base->entryCount -= (int)count;
 }

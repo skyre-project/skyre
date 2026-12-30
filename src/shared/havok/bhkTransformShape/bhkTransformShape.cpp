@@ -633,15 +633,15 @@ long long bhkTransformShape::GetOrCreateSerializable(bool* outWasNull /* src: GU
         if (block) {
             block->unk00 = 0;
             block->unk08 = 0;
-            block->unk10 = 0;
+            block->rotXx = 0;
             block->unk18 = 0;
             block->unk20 = 0;
             block->unk28 = 0;
             block->unk30 = 0;
-            block->unk38 = 0;
-            *(int*)&block->unk10 = 0x3F800000;
+            block->rotZz = 0;
+            *(int*)&block->rotXx = 0x3F800000;
             ((Struct_1410b3c60_block*)block)->unk24 = 0x3F800000;
-            *(int*)&block->unk38 = 0x3F800000;
+            *(int*)&block->rotZz = 0x3F800000;
             block->unk40 = 0;
             block->unk48 = 0;
         } else {
@@ -875,7 +875,7 @@ void* bhkTransformShape::GetTransform_1410b4230(Struct_1410b4230* out /* src: GU
     __m128 row2 = _mm_loadu_ps(&src->rowZ);  // src: GUESS (medium) 4x4 matrix row
     __m128 row0Alias = row0;  // src: GUESS (low) copy kept so shuffles match original lane order
     __m128 row3 = _mm_loadu_ps(&src->translation);  // src: GUESS (medium) 4x4 matrix row
-    stf((char*)&out->unk10, row0);
+    stf((char*)&out->rotXx, row0);
     stf((char*)((Struct_1410b4230_out*)out)->rotXy, _mm_shuffle_ps(row0, row0, 0x55));
     stf((char*)&out->unk18, _mm_shuffle_ps(row0Alias, row0, 0xAA));
     stf((char*)((Struct_1410b4230_out*)out)->rotXw, _mm_shuffle_ps(row0, row0, 0xFF));
@@ -884,7 +884,7 @@ void* bhkTransformShape::GetTransform_1410b4230(Struct_1410b4230* out /* src: GU
     stf((char*)&out->unk20, row1);
     stf((char*)((Struct_1410b4230_out*)out)->rotYw, _mm_shuffle_ps(row1, row1, 0xFF));
     stf((char*)((Struct_1410b4230_out*)out)->rotZy, _mm_shuffle_ps(row2, row2, 0x55));
-    stf((char*)&out->unk38, _mm_shuffle_ps(row2, row2, 0xAA));
+    stf((char*)&out->rotZz, _mm_shuffle_ps(row2, row2, 0xAA));
     stf((char*)&out->unk30, row2);
     stf((char*)((Struct_1410b4230_out*)out)->rotZw, _mm_shuffle_ps(row2, row2, 0xFF));
     stf((char*)&out->unk40, row3);

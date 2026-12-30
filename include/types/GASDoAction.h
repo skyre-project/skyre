@@ -19,9 +19,9 @@ struct GASDoAction {
     void* __vftable;                          // 00
     const GASDoAction_vtbl* vtbl;
     };
-    void* unk08;                              // 08
+    void* actionBuffer;                       // 08  // src: GUESS (confidence: medium) (counted buffer of actions with a length, run by the sprite)
 };
 
 static_assert(sizeof(GASDoAction) == 0x10, "GASDoAction layout");
 static_assert(offsetof(GASDoAction, __vftable) == 0x00, "GASDoAction layout");
-static_assert(offsetof(GASDoAction, unk08) == 0x08, "GASDoAction layout");
+static_assert(offsetof(GASDoAction, actionBuffer) == 0x08, "GASDoAction layout");

@@ -333,7 +333,7 @@ TESWeather* TESWeather::Construct() {
     }
     this->formType = 0x36;  // form type TESWeather
     this->numCloudLayers = 3;
-    memset(&this->unk698, 0, 0x110);
+    memset(&this->skyUpperSunriseColor, 0, 0x110);
     *(unsigned long long*)&this->data.windSpeed = 0;
     *(unsigned long long*)&this->data.thunderLightningBeginFadeIn = 0;
     *(unsigned short*)&this->data.visualEffectEnd = 0;
@@ -445,9 +445,9 @@ bool TESWeather::Load(TESFile* mod) {
                         ++dalcCount;
                         break;
                     case 0x304D414E: {  // NAM0
-                        memset(&this->unk698, 0, 0x110);
+                        memset(&this->skyUpperSunriseColor, 0, 0x110);
                         unsigned nam0Size = mod->actualChunkSize;  // src: GUESS (medium) chunk size of NAM0
-                        mod->ReadData(&this->unk698, nam0Size);
+                        mod->ReadData(&this->skyUpperSunriseColor, nam0Size);
                         if (nam0Size <= 0xC0) {
                             this->fogFarSunriseColor = this->fogNearSunriseColor;
                             this->fogFarDayColor = this->fogNearDayColor;
@@ -461,7 +461,7 @@ bool TESWeather::Load(TESFile* mod) {
                             this->waterNightColor = 0xFFFFFF;
                         }
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)&this->unk698, 0x44);
+                            SwapDwords((char*)&this->skyUpperSunriseColor, 0x44);
                         if (!this->effectSunriseColor)
                             this->effectSunriseColor = this->unk6D8;
                         if (!this->effectDayColor)
@@ -885,7 +885,7 @@ void TESWeather::InitItemImpl() {
 long long TESWeather::InitializeData_140309230() {
     SKD_FN(140309230);
     this->numCloudLayers = 3;
-    crt_memset(&this->unk698, 0, 0xE0);
+    crt_memset(&this->skyUpperSunriseColor, 0, 0xE0);
     *(unsigned long long*)&this->data.windSpeed = 0;
     *(unsigned long long*)&this->data.thunderLightningBeginFadeIn = 0;
     *(unsigned short*)&this->data.visualEffectEnd = 0;

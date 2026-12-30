@@ -12,9 +12,9 @@
 struct Struct_140466c20 {
     unsigned char _pad_0[0x8];
     void* execState;                          // 08  // src: FO4_PDB (confidence: high) BGSProcessContext::rExecState (old: unk08)
-    void* unk10;                              // 10
+    void* followerHandles;                    // 10  // src: GUESS (confidence: medium) (array of handles searched for a follower)
     unsigned char _pad_18[0x8];
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t followerCount;                    // 20  std::int32_t  // src: GUESS (confidence: medium) (number of followers already found, subtracted from the limit)
     unsigned char _pad_24[0x10];
     char unk34;                               // 34
     char unk35;                               // 35
@@ -23,7 +23,7 @@ struct Struct_140466c20 {
 
 static_assert(sizeof(Struct_140466c20) == 0x38, "Struct_140466c20 layout");
 static_assert(offsetof(Struct_140466c20, execState) == 0x08, "Struct_140466c20 layout");
-static_assert(offsetof(Struct_140466c20, unk10) == 0x10, "Struct_140466c20 layout");
-static_assert(offsetof(Struct_140466c20, unk20) == 0x20, "Struct_140466c20 layout");
+static_assert(offsetof(Struct_140466c20, followerHandles) == 0x10, "Struct_140466c20 layout");
+static_assert(offsetof(Struct_140466c20, followerCount) == 0x20, "Struct_140466c20 layout");
 static_assert(offsetof(Struct_140466c20, unk34) == 0x34, "Struct_140466c20 layout");
 static_assert(offsetof(Struct_140466c20, unk35) == 0x35, "Struct_140466c20 layout");

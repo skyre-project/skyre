@@ -91,16 +91,16 @@ extern "C" void sub_140a92fa0(void* object /* src: GUESS (low) */, void* valuePa
                             reloadedBuffer = s.ptr;
                         if (buffer == (unsigned char*)(reloadedBuffer + s.size))
                             break;
-                        std_write_78a60(builtStyledStreamWriter->unk08, *buffer);
+                        std_write_78a60(builtStyledStreamWriter->outputStream, *buffer);
                         if (*buffer == 0x0A) {
                             char* commentChars = s.buf;
                             if (s.cap >= 0x10)
                                 commentChars = s.ptr;
                             if (buffer != (unsigned char*)(commentChars + s.size) && buffer[1] == 0x2F) {
-                                void* p = &builtStyledStreamWriter->unk28;
+                                void* p = &builtStyledStreamWriter->indentText;
                                 if (builtStyledStreamWriter->unk40 >= 0x10)
-                                    p = builtStyledStreamWriter->unk28;
-                                std_Insert_string(builtStyledStreamWriter->unk08, p, builtStyledStreamWriter->unk38);
+                                    p = builtStyledStreamWriter->indentText;
+                                std_Insert_string(builtStyledStreamWriter->outputStream, p, builtStyledStreamWriter->unk38);
                             }
                         }
                         ++buffer;

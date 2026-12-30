@@ -15,13 +15,13 @@ struct Struct_140bcb290 {
     void* unk18;                              // 18
     uint32_t unk20;                           // 20
     unsigned char _pad_24[0x4];
-    void* unk28;                              // 28
-    void* unk30;                              // 30
+    void* jobQueue;                           // 28  // src: GUESS (confidence: medium) (passed as job queue of the multithreaded world step)
+    void* threadPool;                         // 30  // src: GUESS (confidence: medium) (passed as thread pool of the multithreaded world step)
 };
 
 static_assert(sizeof(Struct_140bcb290) == 0x38, "Struct_140bcb290 layout");
 static_assert(offsetof(Struct_140bcb290, unk10) == 0x10, "Struct_140bcb290 layout");
 static_assert(offsetof(Struct_140bcb290, unk18) == 0x18, "Struct_140bcb290 layout");
 static_assert(offsetof(Struct_140bcb290, unk20) == 0x20, "Struct_140bcb290 layout");
-static_assert(offsetof(Struct_140bcb290, unk28) == 0x28, "Struct_140bcb290 layout");
-static_assert(offsetof(Struct_140bcb290, unk30) == 0x30, "Struct_140bcb290 layout");
+static_assert(offsetof(Struct_140bcb290, jobQueue) == 0x28, "Struct_140bcb290 layout");
+static_assert(offsetof(Struct_140bcb290, threadPool) == 0x30, "Struct_140bcb290 layout");

@@ -63,10 +63,10 @@ extern "C" Struct_141152400* sub_1411520d0(Struct_1411520d0_a1* self, Struct_141
     Struct_1411520d0_a1* object = self;
     Struct_1411520d0_a2* savedSrc = src;
     Struct_1411520d0* unk00 = (Struct_1411520d0*)object->pool;
-    if (!unk00 || !unk00->unk1000)
+    if (!unk00 || !unk00->freeList)
         unk00 = hkGeometryProcessing_PoolAllocator_allocateNewPool_52400(object);
-    Struct_141152400* unk1000 = (Struct_141152400*)unk00->unk1000;
-    unk00->unk1000 = unk1000->unk00;
+    Struct_141152400* unk1000 = (Struct_141152400*)unk00->freeList;
+    unk00->freeList = unk1000->unk00;
     unk1000->unk70 = unk00;
     ++*(int*)&unk00->unk1018;
     _mm_storeu_si128((__m128i*)((Struct_1411520d0_v5*)unk1000)->unk10, _mm_loadu_si128((const __m128i*)&savedSrc->unk10));

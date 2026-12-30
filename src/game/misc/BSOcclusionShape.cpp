@@ -196,7 +196,7 @@ unsigned char BSOcclusionShape::TestQuadVisible(Struct_140fdb980* volume /* src:
     SKD_FN(140fdb980);
     unsigned cornerCodes[4] = {0, 0, 0, 0};  // src: GUESS (low)
     unsigned planeMask = volume->unk60;  // src: GUESS (low)
-    float* planePtr = &volume->unk08;  // src: GUESS (low)
+    float* planePtr = &volume->planes;  // src: GUESS (low)
     unsigned planeBit = 1;  // src: GUESS (low)
     for (int k = 0; k < 6; ++k) {
         if ((planeMask & planeBit) != 0) {
@@ -237,10 +237,10 @@ unsigned char BSOcclusionShape::TestQuadVisible(Struct_140fdb980* volume /* src:
     float s = volume->unk0C;
     float ctrX = s * volume->unk00;  // src: GUESS (low) (volume centre scaled by volume[3])
     float ctrY = s * volume->unk04;  // src: GUESS (low) (volume centre scaled by volume[3])
-    float ctrZ = s * volume->unk08;  // src: GUESS (low) (volume centre scaled by volume[3])
+    float ctrZ = s * volume->planes;  // src: GUESS (low) (volume centre scaled by volume[3])
     float halfX = (ctrX + volume->unk00) - ctrX;  // src: GUESS (low) (volume extent along x)
     float halfY = (ctrY + volume->unk04) - ctrY;  // src: GUESS (low) (volume extent along y)
-    float halfZ = (ctrZ + volume->unk08) - ctrZ;  // src: GUESS (low) (volume extent along z)
+    float halfZ = (ctrZ + volume->planes) - ctrZ;  // src: GUESS (low) (volume extent along z)
     float edge12Y = quad[7] - quad[4];
     float edge12X = quad[6] - quad[3];
     float edge12Z = quad[8] - quad[5];

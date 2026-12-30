@@ -12,10 +12,10 @@
 struct Struct_140bc0e70 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x8];
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t entryCount;                       // 10  std::int32_t  // src: GUESS (confidence: medium) (size of the source array, used as loop and size limit)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140bc0e70) == 0x18, "Struct_140bc0e70 layout");
 static_assert(offsetof(Struct_140bc0e70, unk00) == 0x00, "Struct_140bc0e70 layout");
-static_assert(offsetof(Struct_140bc0e70, unk10) == 0x10, "Struct_140bc0e70 layout");
+static_assert(offsetof(Struct_140bc0e70, entryCount) == 0x10, "Struct_140bc0e70 layout");

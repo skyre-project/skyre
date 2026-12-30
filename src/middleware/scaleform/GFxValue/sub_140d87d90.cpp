@@ -11,7 +11,7 @@ extern "C" long long sub_140d87d90(Struct_140d125c0* object /* src: GUESS (low) 
     Struct_140d125c0* self = object;
     Struct_140d5f3f0* unkB0 = self->unkB0;
     if (unkB0) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unkB0->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unkB0->buffer);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkB0);
     }
     return GASObject_Finalize_GC(object);

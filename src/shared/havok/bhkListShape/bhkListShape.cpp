@@ -670,7 +670,7 @@ long long bhkListShape::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
         Struct_1410b5490* node = (Struct_1410b5490*)heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         node->unk00 = 0;
         node->unk08 = 0;
-        node->unk10 = 0;
+        node->childCount = 0;
         node->unk14 = 0x80000000;
         node->unk18 = 0;
         node->unk20 = 0;
@@ -963,7 +963,7 @@ void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium)
     int count = owner ? owner->childInfo.size : 0;  // src: GUESS (medium)
 
     ArrData_1410b5490* data8 = (ArrData_1410b5490*)&out->unk08;  // src: GUESS (medium)
-    out->unk10 = 0;
+    out->childCount = 0;
     int cur = out->unk14 & 0x3fffffff;  // src: GUESS (low)
     if (cur < count) {
         int nc = count;  // src: GUESS (low)
@@ -972,7 +972,7 @@ void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium)
         ((void (*)(void* alloc, void* d, int count, int elemSize))hkArrayUtil_reserve)(hkContainerHeapAllocator_s_alloc, data8, nc, 8);
     }
     ArrData_1410b5490* data4 = (ArrData_1410b5490*)&out->unk18;  // src: GUESS (medium)
-    out->unk10 = count;
+    out->childCount = count;
     cur = out->unk24 & 0x3fffffff;
     if (cur < count) {
         int nc = count;  // src: GUESS (low)

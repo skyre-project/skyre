@@ -28,7 +28,7 @@ extern "C" void sub_1411a9910(Struct_141196a30* self /* src: GUESS (high) */, St
             png_crc_finish(self, length);
             return;
         }
-        if (chunk && ((u32)chunk->unk08 & 0x100) != 0) {
+        if (chunk && ((u32)chunk->validChunks & 0x100) != 0) {
             png_warning_a16f0((PngReadContext*)self, str_DuplicateOFFsChunk);
             png_crc_finish(self, length);
             return;

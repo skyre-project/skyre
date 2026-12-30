@@ -148,8 +148,8 @@ extern "C" void sub_1413b81f0(void* client /* src: GUESS (medium) */, Struct_141
     }
 
     {
-        uint32_t codeHigh = reply->unk10;
-        uint32_t codeLow = reply->unk0C;
+        uint32_t codeHigh = reply->errorCode;
+        uint32_t codeLow = reply->status;
         Entry tmp(codeLow, codeHigh, decoded.buf, curLen);
 
         Struct_1413b81f0_dstBase* dstBase = (Struct_1413b81f0_dstBase*)*reinterpret_cast<char**>(reinterpret_cast<char*>(client) + 0x23028);
@@ -165,7 +165,7 @@ extern "C" void sub_1413b81f0(void* client /* src: GUESS (medium) */, Struct_141
     typedef void(__fastcall * Fn30)(void*, void*);
     Opaque_1413b81f0_r* r = (Opaque_1413b81f0_r*)reinterpret_cast<Fn28>(vtbl->unk28)(
         client,
-        reply->unk0C,
-        reply->unk10);
+        reply->status,
+        reply->errorCode);
     reinterpret_cast<Fn30>(vtbl->unk30)(client, r);
 }

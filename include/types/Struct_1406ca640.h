@@ -15,7 +15,7 @@ struct Struct_1406ca640 {
     float unk58;                              // 58
     float unk5C;                              // 5C
     unsigned char _pad_60[0x98];
-    void* unkF8;                              // F8
+    void* currentProcess;                     // F8  // src: GUESS (confidence: medium) (process of the actor, asked for the current weapon)
     unsigned char _pad_100[0x104];
     uint32_t unk204;                          // 204  std::uint32_t
 };
@@ -24,5 +24,5 @@ static_assert(sizeof(Struct_1406ca640) == 0x208, "Struct_1406ca640 layout");
 static_assert(offsetof(Struct_1406ca640, unk54) == 0x54, "Struct_1406ca640 layout");
 static_assert(offsetof(Struct_1406ca640, unk58) == 0x58, "Struct_1406ca640 layout");
 static_assert(offsetof(Struct_1406ca640, unk5C) == 0x5C, "Struct_1406ca640 layout");
-static_assert(offsetof(Struct_1406ca640, unkF8) == 0xF8, "Struct_1406ca640 layout");
+static_assert(offsetof(Struct_1406ca640, currentProcess) == 0xF8, "Struct_1406ca640 layout");
 static_assert(offsetof(Struct_1406ca640, unk204) == 0x204, "Struct_1406ca640 layout");

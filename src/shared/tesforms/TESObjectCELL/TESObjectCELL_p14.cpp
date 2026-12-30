@@ -108,7 +108,7 @@ void TESObjectCELL::GetLandColorRGB(float* outRGB /* src: GUESS (high) */) {
     if ((*(unsigned char*)&this->cellFlags & 1) != 0 && (land = (Struct_1402bc240*)(*(TESObjectLAND**)&this->cellData)) != 0) {
         BGSLightingTemplate* colorSource;  // src: GUESS (low)
         // Land colour comes from a secondary source when flag bit 4 is set and a source exists.
-        if ((land->unk58 & 4) != 0 && (colorSource = this->lightingTemplate) != 0)
+        if ((land->templateInheritFlags & 4) != 0 && (colorSource = this->lightingTemplate) != 0)
             color = BGSLightingTemplate_GetDataFogFar((char*)colorSource);
         else
             color = land->unk48;

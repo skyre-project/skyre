@@ -470,7 +470,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
 void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS (low) */, char allowRepath /* src: GUESS (low) */) {
     SKD_FN(140488980);
     Struct_140463800* actorRef = (Struct_140463800*)*actorCtx;  // src: GUESS (low)
-    Actor* actor = (Actor*)actorRef->unk00;  // src: GUESS (medium)
+    Actor* actor = (Actor*)actorRef->actor;  // src: GUESS (medium)
     this->newPackage = 0;
     AIProcess* aiProcess = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (high)
     if (!aiProcess)

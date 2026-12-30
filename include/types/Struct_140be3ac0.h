@@ -11,9 +11,9 @@
 
 struct Struct_140be3ac0 {
     uint64_t unk00;                           // 00  std::uint64_t
-    void* unk08;                              // 08
+    void* parentOverride;                     // 08  // src: GUESS (confidence: low) (takes the parent override of the transition candidate)
 };
 
 static_assert(sizeof(Struct_140be3ac0) == 0x10, "Struct_140be3ac0 layout");
 static_assert(offsetof(Struct_140be3ac0, unk00) == 0x00, "Struct_140be3ac0 layout");
-static_assert(offsetof(Struct_140be3ac0, unk08) == 0x08, "Struct_140be3ac0 layout");
+static_assert(offsetof(Struct_140be3ac0, parentOverride) == 0x08, "Struct_140be3ac0 layout");

@@ -26,7 +26,7 @@ extern "C" void sub_1411a9a60(Struct_141196a30* png, Struct_1411a32b0* info, uns
             png_crc_finish(png, len64);
             return;
         }
-        if (info != 0 && (info->unk08 & 0x400) != 0) {
+        if (info != 0 && (info->validChunks & 0x400) != 0) {
             png_warning_a16f0(png, "Duplicate pCAL chunk");
             png_crc_finish(png, len64);
             return;

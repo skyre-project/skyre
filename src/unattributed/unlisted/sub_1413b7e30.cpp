@@ -71,7 +71,7 @@ void report_missing(void** self /* src: GUESS (medium) */, const char* what /* s
 
 extern "C" void** sub_1413b7e30(void** self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_1413b81f0* resp /* src: GUESS (medium) */) {
     sub_1413b81f0(self, resp);
-    unsigned long long code = bnet_ResultFromCoreError(resp->unk0C, resp->unk10,
+    unsigned long long code = bnet_ResultFromCoreError(resp->status, resp->errorCode,
                                                        resp->unk1E30);  // src: GUESS (medium) status code
     if (bnet_HttpResponse_HasError(resp) && code != 0x400000000000aull && code != 0x400000000000eull &&
         code != 0x2000000010009ull) {

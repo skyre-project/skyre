@@ -32,11 +32,11 @@ extern "C" GVClass_141ab94c8* sub_1411a4060(GVClass_141ab94c8* self, char flags)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30->unk00);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk30);
     }
-    if (self->unk18) {
-        ((Struct_1411a4060_unk10*)self->unk10)->unk08 = self->unk18;
-        *(void**)self->unk18 = self->unk10;
+    if (self->prev) {
+        ((Struct_1411a4060_unk10*)self->unk10)->unk08 = self->prev;
+        *(void**)self->prev = self->unk10;
         self->unk10 = 0;
-        self->unk18 = 0;
+        self->prev = 0;
     }
     *(void**)self = GTexture_vftable;
     if ((flags & 1) != 0) {

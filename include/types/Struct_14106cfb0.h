@@ -36,7 +36,7 @@ struct Struct_14106cfb0 {
     unsigned char _pad_344[0x14];
     void* unk358;                             // 358
     uint64_t unk360;                          // 360  std::uint64_t
-    uint64_t unk368;                          // 368  std::uint64_t
+    uint64_t feedbackDuration;                // 368  std::uint64_t  // src: GUESS (confidence: medium) (feedback time in timer ticks, set beside the start time)
     uint8_t unk370;                           // 370  std::uint8_t
     uint8_t unk371;                           // 371  std::uint8_t
     uint8_t unk372;                           // 372  std::uint8_t
@@ -73,7 +73,7 @@ static_assert(offsetof(Struct_14106cfb0, unk33C) == 0x33C, "Struct_14106cfb0 lay
 static_assert(offsetof(Struct_14106cfb0, unk340) == 0x340, "Struct_14106cfb0 layout");
 static_assert(offsetof(Struct_14106cfb0, unk358) == 0x358, "Struct_14106cfb0 layout");
 static_assert(offsetof(Struct_14106cfb0, unk360) == 0x360, "Struct_14106cfb0 layout");
-static_assert(offsetof(Struct_14106cfb0, unk368) == 0x368, "Struct_14106cfb0 layout");
+static_assert(offsetof(Struct_14106cfb0, feedbackDuration) == 0x368, "Struct_14106cfb0 layout");
 static_assert(offsetof(Struct_14106cfb0, unk370) == 0x370, "Struct_14106cfb0 layout");
 static_assert(offsetof(Struct_14106cfb0, unk371) == 0x371, "Struct_14106cfb0 layout");
 static_assert(offsetof(Struct_14106cfb0, unk372) == 0x372, "Struct_14106cfb0 layout");

@@ -17,7 +17,7 @@ struct Struct_1401fef30 {
     float unk08;                              // 08
     uint8_t unk0C[24];                        // 0C  std::uint8_t [0x18]
     uint32_t unk24;                           // 24  std::uint32_t
-    void* unk28;                              // 28
+    void* decalNode;                          // 28  // src: GUESS (confidence: low) (counted node replaced when the decal is loaded)
     unsigned char _pad_30[0x8];
     BGSTextureSet* unk38;                     // 38  (retail code: BGSTextureSet)
     BGSTextureSet* unk40;                     // 40  (retail code: BGSTextureSet)
@@ -54,7 +54,7 @@ static_assert(offsetof(Struct_1401fef30, unk04) == 0x04, "Struct_1401fef30 layou
 static_assert(offsetof(Struct_1401fef30, unk08) == 0x08, "Struct_1401fef30 layout");
 static_assert(offsetof(Struct_1401fef30, unk0C) == 0x0C, "Struct_1401fef30 layout");
 static_assert(offsetof(Struct_1401fef30, unk24) == 0x24, "Struct_1401fef30 layout");
-static_assert(offsetof(Struct_1401fef30, unk28) == 0x28, "Struct_1401fef30 layout");
+static_assert(offsetof(Struct_1401fef30, decalNode) == 0x28, "Struct_1401fef30 layout");
 static_assert(offsetof(Struct_1401fef30, unk38) == 0x38, "Struct_1401fef30 layout");
 static_assert(offsetof(Struct_1401fef30, unk40) == 0x40, "Struct_1401fef30 layout");
 static_assert(offsetof(Struct_1401fef30, unk4C) == 0x4C, "Struct_1401fef30 layout");

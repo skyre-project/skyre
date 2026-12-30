@@ -25,7 +25,7 @@ struct DoorTeleportData {
     SKD_METHOD void* GetTeleportCellMapName();          // sub_140191910
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t linkedDoor;                     // 00  // src: GUESS (confidence: medium) (reference handle of the door on the other side)
     clib::NiPoint3 position;                  // 04  NiPoint3  // src: FO4_PDB (confidence: high) DoorTeleportData::position (x: first vector checked and reset to zero in InitItem in both games; y: second part of the first vector checked in InitItem; z: third part of the first vector checked in InitItem)
     clib::NiPoint3 rotation;                  // 10  NiPoint3  // src: FO4_PDB (confidence: high) DoorTeleportData::rotation (x: second vector checked and reset to zero in InitItem in both games; y: second part of the second vector checked in InitItem; z: third part of the second vector checked in InitItem)
     uint8_t unk1C;                           // 1C

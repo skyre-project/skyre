@@ -76,10 +76,10 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList::Construct_140181c40(Crime* entry /* 
             Struct_140181c40* oldHeadCopy = (Struct_140181c40*)MMAlloc(0x10);  // src: GUESS (medium)
             if (oldHeadCopy != 0) {
                 *(long long*)&oldHeadCopy->unk00 = list->crime;
-                oldHeadCopy->unk08 = 0;
+                oldHeadCopy->next = 0;
                 newHeadNode = oldHeadCopy;
             }
-            *(long long*)&newHeadNode->unk08 = list->headNode;
+            *(long long*)&newHeadNode->next = list->headNode;
             list->headNode = (long long)newHeadNode;
         }
         list->crime = (long long)entry;

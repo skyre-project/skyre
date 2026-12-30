@@ -3305,7 +3305,7 @@ int DirectX::_ConvertToR32G32B32A32(Struct_14102fc40* self /* src: GUESS (low) *
     Opaque_14102fc40_session* session /* src: GUESS (low) */ = (Opaque_14102fc40_session*)session__p;
     if (self->unk28 == 0)
         return 0x80004003;
-    int hr = ((unsigned int (*)(void* session /* src: GUESS (medium) */, int format /* src: GUESS (low) */, void* width /* src: GUESS (low) */, void* height /* src: GUESS (low) */, void* mips /* src: GUESS (low) */, unsigned long long arraySize /* src: GUESS (low) */))DirectX_ScratchImage_Initialize2D)(session, 2, (void*)*(long long*)self, (void*)self->unk08, (void*)1, 1);  // src: GUESS (medium)
+    int hr = ((unsigned int (*)(void* session /* src: GUESS (medium) */, int format /* src: GUESS (low) */, void* width /* src: GUESS (low) */, void* height /* src: GUESS (low) */, void* mips /* src: GUESS (low) */, unsigned long long arraySize /* src: GUESS (low) */))DirectX_ScratchImage_Initialize2D)(session, 2, (void*)*(long long*)self, (void*)self->height, (void*)1, 1);  // src: GUESS (medium)
     if (hr >= 0) {
         Struct_14102fc40_node* node = (Struct_14102fc40_node*)((void* (*)(const void* session /* src: GUESS (medium) */, unsigned long long mode /* src: GUESS (low) */, unsigned long long arg2 /* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */))DirectX_ScratchImage_GetImage)(session, 0, 0, 0);  // src: GUESS (medium)
         Struct_14102fc40_node* nodeRef = node;  // src: GUESS (medium)
@@ -3313,14 +3313,14 @@ int DirectX::_ConvertToR32G32B32A32(Struct_14102fc40* self /* src: GUESS (low) *
         if (node && (cursor = (char*)node->pixels) != nullptr) {
             unsigned long long* dst = (unsigned long long*)self->unk28;  // src: GUESS (medium)
             u64 index = 0;  // src: GUESS (medium)
-            if (self->unk08) {
+            if (self->height) {
                 unsigned long long stride = self->unk18;  // src: GUESS (medium)
                 while (DirectX_LoadScanline(cursor, *(long long*)self, dst, stride, self->unk10)) {
                     stride = self->unk18;
                     ++index;
                     cursor = cursor + nodeRef->rowPitch;
                     dst = (unsigned long long*)((char*)dst + stride);
-                    if (index >= self->unk08)
+                    if (index >= self->height)
                         return 0;
                 }
                 ((void (*)(MemoryManager* session /* src: GUESS (medium) */))DirectX_ScratchImage_Release)((MemoryManager*)session);

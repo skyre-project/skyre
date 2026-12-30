@@ -10,8 +10,8 @@
 
 
 struct Struct_140d9e690 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t taggedText;                       // 00  std::int64_t  // src: GUESS (confidence: medium) (string address with tag bits in the low two bits)
 };
 
 static_assert(sizeof(Struct_140d9e690) == 0x8, "Struct_140d9e690 layout");
-static_assert(offsetof(Struct_140d9e690, unk00) == 0x00, "Struct_140d9e690 layout");
+static_assert(offsetof(Struct_140d9e690, taggedText) == 0x00, "Struct_140d9e690 layout");

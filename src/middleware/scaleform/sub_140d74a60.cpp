@@ -12,8 +12,8 @@ extern "C" long long GWaitable_dtor(GWaitable*);  // 140d74ab0
 
 extern "C" long long sub_140d74a60(GVClass_141a2d440* userData /* src: GUESS (medium) */) {
     ((void**)userData)[0] = GSemaphoreWaitableIncrement_vftable;
-    userData->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
+    userData->acquireInterface = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
     Scaleform_Waitable_RemoveWaitHandler(userData->unk20, (void*)sub_140d75f10, userData);
-    userData->unk18 = GAcquireInterface_vftable;
+    userData->acquireInterface = GAcquireInterface_vftable;
     return GWaitable_dtor(userData);
 }

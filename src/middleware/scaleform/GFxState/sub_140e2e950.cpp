@@ -18,8 +18,8 @@ extern "C" void sub_140e2e950(GFxFontLib* self) {
     Struct_140e2e950* impl = (Struct_140e2e950*)self->pImpl;
     *(void**)self = GFxFontLib_vftable;
     if (impl) {
-        char* unk00 = (char*)impl->unk00;
-        __int64 unk08 = impl->unk08;
+        char* unk00 = (char*)impl->movieDefs;
+        __int64 unk08 = impl->movieDefCount;
         __int64* fontEntry = &((__int64*)unk00)[(unk08 - 1)];
         if (unk08) {
             do {
@@ -28,7 +28,7 @@ extern "C" void sub_140e2e950(GFxFontLib* self) {
                 fontEntry--;
                 unk08--;
             } while (unk08);
-            unk00 = (char*)impl->unk00;
+            unk00 = (char*)impl->movieDefs;
         }
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, impl);

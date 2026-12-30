@@ -64,7 +64,7 @@ extern "C" void hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(Struct_141
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, Struct_141124a70* data /* src: GUESS (medium) */, Struct_141124a70_a4* jobIn /* src: GUESS (medium) */) {
-    int* unk18 = (int*)data->unk18;
+    int* unk18 = (int*)data->openJobCount;
     switch ((unsigned char)data->unk00) {
     case 0:
     case 1:
@@ -89,7 +89,7 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
         if (*unk18)
             return 1;
         if ((&jobIn->jobType)) {
-            long long rcHandle = (long long)data->unk18;
+            long long rcHandle = (long long)data->openJobCount;
             jobIn->jobType = 0x303;
             jobIn->unk12 = 2;
             jobIn->jobSize = 0x70;
@@ -101,7 +101,7 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
             jobIn->rcHandle = rcHandle;
         }
         jobIn->unk00 = 0;
-        jobIn->rcHandle = (long long)data->unk18;
+        jobIn->rcHandle = (long long)data->openJobCount;
         jobIn->unk38 = data->unk28;
         jobIn->unk20 = data->unk10;
         jobIn->unk40 = data->unk30;

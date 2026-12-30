@@ -182,7 +182,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
     if (arrayCtorFunction) {
         GASCFunctionObject_ctor_16080((char*)arrayCtorFunction, &ctx, (void*)GASArrayCtorFunction_GlobalCtor);
         *(char**)arrayCtorFunction = vtbl_141a2c950;
-        arrayCtorFunction->unk20 = vtbl_141a2c9d8;
+        arrayCtorFunction->objectInterface = vtbl_141a2c9d8;
         const char* flagName = *(const char**)GASArray_SortFlagTable;
         if (flagName) {
             unsigned long long constantIndex = 0;
@@ -200,7 +200,7 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
                 while (flagName[position]);
                 constStringNode = (Struct_140d6cea0_v30*)GASStringManager_CreateConstStringNode(object->StringManager, flagName, position, 0);
                 ++constStringNode->refCount;
-                (*(MemberFn*)((Struct_140d6cea0_unk20*)arrayCtorFunction->unk20)->unk50)(&arrayCtorFunction->unk20, &ctx, &constStringNode, &intVal, &propertyFlags);
+                (*(MemberFn*)((Struct_140d6cea0_unk20*)arrayCtorFunction->objectInterface)->unk50)(&arrayCtorFunction->objectInterface, &ctx, &constStringNode, &intVal, &propertyFlags);
                 if (--constStringNode->refCount == 0)
                     GASStringNode_ReleaseNode(constStringNode);
                 GASValue_dtor(&intVal);

@@ -9,9 +9,9 @@ extern "C" long long sub_140a6d280(void* obj, Rec* r);
 
 extern "C" long long sub_140a68c80(Struct_140a67f20* self /* src: GUESS (medium) */, const Rec* src /* src: GUESS (low) */) {
     // field at +0x8 is a pointer; null means nothing to do
-    if (!self->unk08)
+    if (!self->contentProvider)
         return 0;
     Rec tmp;  // src: GUESS (low)
     Rec* rec = BSPlatform_ContentId_ContentId_Copy(&tmp, src);  // src: GUESS (low)
-    return sub_140a6d280(self->unk08, rec);
+    return sub_140a6d280(self->contentProvider, rec);
 }

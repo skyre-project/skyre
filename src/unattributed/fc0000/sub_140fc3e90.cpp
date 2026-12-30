@@ -56,7 +56,7 @@ extern "C" Struct_140fc3e90* sub_140fc3e90(Struct_140fc3e90* table /* src: GUESS
     } else {
         entries = 0;
     }
-    table->unk08 = entries;
-    table->unk04 = TlsAlloc();
+    table->entries = entries;
+    table->tlsIndex = TlsAlloc();
     return table;  // src: GUESS (low)
 }

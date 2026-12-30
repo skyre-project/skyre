@@ -126,7 +126,7 @@ void CombatBehaviorCircleDistant::Enter() {
     SKD_FN(140885af0);
     CombatBehaviorCircleDistant* outReq /* src: GUESS (medium) */ = this;
     Struct_140882580* tlsBlock = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium)
-    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->unk158)->context;  // src: GUESS (medium)
+    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->combatThread)->context;  // src: GUESS (medium)
     unsigned int attempt = 0;  // src: GUESS (high)
 
     Actor* actor;  // src: GUESS (medium)
@@ -151,7 +151,7 @@ void CombatBehaviorCircleDistant::Enter() {
     }
     guard1.ptr = (char*)actor;
 
-    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->unk158)->context;  // src: GUESS (medium)
+    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->combatThread)->context;  // src: GUESS (medium)
     Struct_140885af0_targetRef* targetRef;  // src: GUESS (medium)
     unsigned int handle2;  // src: GUESS (medium)
     if (targetCtx->useActorPointers) {

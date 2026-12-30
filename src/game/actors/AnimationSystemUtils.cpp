@@ -431,7 +431,7 @@ bool AnimationSystemUtils::QueueAnimationsForProject(const char* path, BSAutoQue
 
     // ctx owns a manager whose first slot receives the path registration
     Struct_1405466d0* mgr = (Struct_1405466d0*)sub_14019b980(ctx);  // src: GUESS (medium)
-    BShkbHkxDB_QueuedHandles_AddRequest_c5800((BShkbHkxDB__QueuedHandles*)mgr->unk00, path, (unsigned char)(nullptr), true, true);
+    BShkbHkxDB_QueuedHandles_AddRequest_c5800((BShkbHkxDB__QueuedHandles*)mgr->queuedHandles, path, (unsigned char)(nullptr), true, true);
 
     SStr compA;  // src: GUESS (low)
     SStr compB;  // src: GUESS (low)
@@ -468,7 +468,7 @@ bool AnimationSystemUtils::QueueAnimationsForProject(const char* path, BSAutoQue
                     }
                     const char* normalizedPath = compC.data ? compC.data : str_Empty_19;  // src: GUESS (medium) (name to register)
                     Struct_1405466d0* mgr2 = (Struct_1405466d0*)sub_14019b980(ctx);  // src: GUESS (medium)
-                    BShkbHkxDB_QueuedHandles_AddRequest_c5800((BShkbHkxDB__QueuedHandles*)mgr2->unk00, normalizedPath, (unsigned char)(nullptr), false, true);
+                    BShkbHkxDB_QueuedHandles_AddRequest_c5800((BShkbHkxDB__QueuedHandles*)mgr2->queuedHandles, normalizedPath, (unsigned char)(nullptr), false, true);
                 }
                 count = *((const u32*)arr + 4);
             }

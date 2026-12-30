@@ -36,7 +36,7 @@ extern "C" void sub_1415bda90(Struct_1415bdb80* self /* src: GUESS (high) */) {
     // -1 appears to be an "invalid" sentinel for the two handle fields
     self->unk100 = -1LL;
     self->unk108 = -1LL;
-    self->unk118 = (long long)self->unk110;
+    self->unk118 = (long long)self->entriesBegin;
     // two embedded record pools cleared (ClearRecordPool)
     ClearRecordPool(((Struct_1415bda90_self*)self)->unk140, true);
     ClearRecordPool(((Struct_1415bda90_self*)self)->unk158, true);

@@ -44,7 +44,7 @@ extern "C" bool sub_140ed2250(Struct_140ece880* self /* src: GUESS (high) */, un
     if (buckets) {
         // bucket index = key & (count - 1); count is a power of two
         Struct_140ed2250_entry* entry = (Struct_140ed2250_entry*)(buckets + 0x18 * (size_t)(key & (self->unk1C - 1)));  // src: GUESS (medium)
-        for (bool atEnd = entry->next == nullptr; !atEnd; atEnd = ((char*)entry == (char*)self->unk28)) {
+        for (bool atEnd = entry->next == nullptr; !atEnd; atEnd = ((char*)entry == (char*)self->endMarker)) {
             if (entry->unk00 == key) {
                 out->unk00 = entry->unk08;
                 found = true;

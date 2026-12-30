@@ -43,7 +43,7 @@ struct CombatInventory {
     float maximumOffensiveRange;              // 1B8  // src: FO4_PDB (confidence: high) CombatInventory::fMaximumOffensiveRange (same run of floats as in Fallout 4, where it is saved in the same order)
     float maximumOptimalOffensiveRange;       // 1BC  // src: FO4_PDB (confidence: high) CombatInventory::fMaximumOptimalOffensiveRange (same run of floats as in Fallout 4, where it is saved in the same order)
     float minimumRange;                       // 1C0  // src: FO4_PDB (confidence: high) CombatInventory::fMinimumRange (same run of floats as in Fallout 4, where it is saved in the same order)
-    uint8_t unk1C4;                           // 1C4  src: SHAPE (gap member)
+    uint8_t isUpdateNeeded;                   // 1C4  src: SHAPE (gap member)  // src: GUESS (confidence: medium) (set when the combat style changes, cleared after the inventory update)
     unsigned char _pad_1C5[0x3];
 
     // ---- class methods ----
@@ -101,4 +101,4 @@ static_assert(offsetof(CombatInventory, minimumRange) == 0x1C0, "CombatInventory
 static_assert(offsetof(CombatInventory, optimalMinRange) == 0x1A0, "CombatInventory layout");
 static_assert(offsetof(CombatInventory, optimalMaxRange) == 0x1A4, "CombatInventory layout");
 static_assert(offsetof(CombatInventory, effectiveDistanceMin) == 0x1B0, "CombatInventory layout");
-static_assert(offsetof(CombatInventory, unk1C4) == 0x1C4, "CombatInventory layout");
+static_assert(offsetof(CombatInventory, isUpdateNeeded) == 0x1C4, "CombatInventory layout");

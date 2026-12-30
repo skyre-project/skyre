@@ -11,13 +11,13 @@
 
 struct Struct_14031e890 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* queuedHandles;                      // 08  // src: GUESS (confidence: medium) (collection of queued model handles, created on first use)
     void* unk10;                              // 10
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_14031e890) == 0x20, "Struct_14031e890 layout");
-static_assert(offsetof(Struct_14031e890, unk08) == 0x08, "Struct_14031e890 layout");
+static_assert(offsetof(Struct_14031e890, queuedHandles) == 0x08, "Struct_14031e890 layout");
 static_assert(offsetof(Struct_14031e890, unk10) == 0x10, "Struct_14031e890 layout");
 static_assert(offsetof(Struct_14031e890, unk18) == 0x18, "Struct_14031e890 layout");

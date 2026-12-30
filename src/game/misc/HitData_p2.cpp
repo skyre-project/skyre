@@ -23,7 +23,7 @@ void HitData::InitializeHitData(Actor* attacker /* src: GUESS (medium) */, Actor
     if (attacker) this->aggressor = *((Actor*)attacker)->GetActorHandle((unsigned*)tmp);
     if (target) this->target = *((Actor*)target)->GetActorHandle((unsigned*)tmp);
     (*(long long*)&this->weapon) = source ? ((long long)source->weaponSource) : 0;
-    this->unk6C = 1e+02f;
+    this->skillLevel = 1e+02f;
     this->sourceRef = *source->GetHandle((unsigned*)tmp);
     float* p = &this->totalDamage;  // src: GUESS (medium) pointer to damage field
     float base = source->weaponDamage;  // src: GUESS (medium) base damage before scaling

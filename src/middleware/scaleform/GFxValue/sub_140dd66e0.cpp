@@ -51,7 +51,7 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
     uint32_t set = flags | 0x2000u;
     *(uint32_t*)&self->stateFlags = (def->unk20 == 0) ? cleared : set;
 
-    uint64_t newSize = def->unk30;
+    uint64_t newSize = def->recordCount;
     uint64_t oldSize = arr->entryCount;
     if (newSize < oldSize) {
         void** p = (void**)arr->entries + (oldSize - 1);

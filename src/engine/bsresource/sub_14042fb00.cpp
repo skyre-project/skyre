@@ -107,9 +107,9 @@ extern "C" unsigned int sub_14042fb00(
     int flag = 0;
     unsigned int res = sub_1404301e0(queue, entry, &flag);
 
-    void* old = headSlot->unk00;
+    void* old = headSlot->entry;
     if (entry != old) {
-        *(void**)&headSlot->unk00 = entry;
+        *(void**)&headSlot->entry = entry;
         BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release(old);
     }
 

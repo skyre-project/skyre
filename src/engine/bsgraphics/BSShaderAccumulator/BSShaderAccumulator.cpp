@@ -1026,9 +1026,9 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
 
     BSBatchRenderer_EndPass(0);
     count = self->unk30;
-    self->unk48 = count;
+    self->remainingCount = count;
     if ((int)count) {
-        self->unk48 = (int)count - 1;
+        self->remainingCount = (int)count - 1;
         node = (BSTriShape*)*(__int64*)((long long)self->unk38 + 8 * count - 8);
         while (node) {
             item = node->shaderProperty;
@@ -1060,9 +1060,9 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
             renderPass = (Struct_141555820*)BSShader_MakeRenderPass(0, item, node, 0x5C006075, 0, 0);
             BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderPass, renderPass->unk18, 1, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)renderPass);
-            nextCount = self->unk48;
+            nextCount = self->remainingCount;
             if ((int)nextCount) {
-                self->unk48 = (int)nextCount - 1;
+                self->remainingCount = (int)nextCount - 1;
                 node = (BSTriShape*)*(__int64*)((long long)self->unk38 + 8 * nextCount - 8);
             } else {
                 node = 0;

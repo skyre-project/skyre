@@ -38,6 +38,6 @@ static_assert(offsetof(BSPlatform__BSMarketplaceImage, defaultWidth) == 0x10, "B
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, defaultHeight) == 0x14, "BSPlatform__BSMarketplaceImage layout");
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk18) == 0x18, "BSPlatform__BSMarketplaceImage layout");
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk20) == 0x20, "BSPlatform__BSMarketplaceImage layout");
-static_assert(offsetof(BSPlatform__BSMarketplaceImage, unk28) == 0x28, "BSPlatform__BSMarketplaceImage layout");
+static_assert(offsetof(BSPlatform__BSMarketplaceImage, sharedOwner) == 0x28, "BSPlatform__BSMarketplaceImage layout");
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, primaryUrl) == 0x30, "BSPlatform__BSMarketplaceImage layout");
 static_assert(offsetof(BSPlatform__BSMarketplaceImage, secondaryUrl) == 0x40, "BSPlatform__BSMarketplaceImage layout");

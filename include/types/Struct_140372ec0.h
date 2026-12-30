@@ -16,7 +16,7 @@ struct Struct_140372ec0 {
     int32_t unk74;                            // 74  std::int32_t
     unsigned char _pad_78[0x24];
     int32_t unk9C;                            // 9C  std::int32_t
-    uint32_t unkA0;                           // A0  std::uint32_t
+    uint32_t positionX;                       // A0  std::uint32_t  // src: GUESS (confidence: medium) (first part of the camera position)
     uint32_t unkA4;                           // A4  std::uint32_t
     uint32_t unkA8;                           // A8  std::uint32_t
     unsigned char _pad_AC[0xA4];
@@ -33,7 +33,7 @@ static_assert(offsetof(Struct_140372ec0, unk6C) == 0x6C, "Struct_140372ec0 layou
 static_assert(offsetof(Struct_140372ec0, unk70) == 0x70, "Struct_140372ec0 layout");
 static_assert(offsetof(Struct_140372ec0, unk74) == 0x74, "Struct_140372ec0 layout");
 static_assert(offsetof(Struct_140372ec0, unk9C) == 0x9C, "Struct_140372ec0 layout");
-static_assert(offsetof(Struct_140372ec0, unkA0) == 0xA0, "Struct_140372ec0 layout");
+static_assert(offsetof(Struct_140372ec0, positionX) == 0xA0, "Struct_140372ec0 layout");
 static_assert(offsetof(Struct_140372ec0, unkA4) == 0xA4, "Struct_140372ec0 layout");
 static_assert(offsetof(Struct_140372ec0, unkA8) == 0xA8, "Struct_140372ec0 layout");
 static_assert(offsetof(Struct_140372ec0, unk150) == 0x150, "Struct_140372ec0 layout");

@@ -76,14 +76,14 @@ extern "C" unsigned long long* sub_140d09b20(GASStringManager* pool, const char*
     unsigned h24 = (unsigned)hash & 0xffffff;
     Struct_140d08c20* tbl = (Struct_140d08c20*)pool->StringSet;
     if (tbl != 0) {
-        unsigned long long bucket = tbl->unk08 & (unsigned long long)h24;
+        unsigned long long bucket = tbl->sizeMask & (unsigned long long)h24;
         Struct_140d09b20_e* e = &((Struct_140d09b20_e*)tbl)[(bucket + 1)];
         unsigned long long idx;
         if (e->index != 0xfffffffffffffffeULL &&
-            (idx = bucket, ((unsigned long long)((Struct_140d09b20_unk08*)e->stringNode)->hashFlags & tbl->unk08) == bucket)) {
+            (idx = bucket, ((unsigned long long)((Struct_140d09b20_unk08*)e->stringNode)->hashFlags & tbl->sizeMask) == bucket)) {
             Struct_140d09b20_node* node;
             while ((node = (Struct_140d09b20_node*)e->stringNode,
-                    ((unsigned long long)*(unsigned*)&node->hashFlags & tbl->unk08) != bucket) ||
+                    ((unsigned long long)*(unsigned*)&node->hashFlags & tbl->sizeMask) != bucket) ||
                    (node->length != len ||
                     strncmp((const char*)*(unsigned long long*)node, str, len) != 0)) {
                 idx = e->index;

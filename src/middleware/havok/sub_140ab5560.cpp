@@ -11,9 +11,9 @@ extern "C" char DAT_1420bce08[];  // hkMemoryAllocator object (vptr at +0)
 extern "C" Struct_140ab59a0* sub_140ab5560(Struct_140ab59a0* out) {
     typedef void* (*AllocFn)(void*, unsigned);
     void* buf = ((AllocFn)(*(void***)hkContainerHeapAllocator_s_alloc)[1])(hkContainerHeapAllocator_s_alloc, 0x180);
-    out->unk00 = buf;
+    out->entries = buf;
     hkString_memSet(buf, 0xff, 0x180);
     out->unk08 = 0;
-    out->unk0C = 0xf;
+    out->hashMask = 0xf;
     return out;
 }

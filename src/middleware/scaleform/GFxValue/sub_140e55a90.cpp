@@ -18,7 +18,7 @@ extern "C" void* sub_140e55a90(GVClass_141a3f640* self, char flags /* src: GUESS
     GVClass_141a3f640* p = self;
     *(void**)p = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_20;
-    char* sub = (char*)&p->unk88;
+    char* sub = (char*)&p->prototypeBase;
     *(void**)sub = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
     GASPrototypeBase_dtor((Rec*)sub);
     GFxTextStyleManager_dtor(&p->unk68);

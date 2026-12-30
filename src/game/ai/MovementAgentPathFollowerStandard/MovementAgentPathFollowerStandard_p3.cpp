@@ -596,7 +596,7 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float scal
     float result = ((BSPathingSolution*)followerState)->ComputeDistanceBetweenParameters(scale, lastIndex);  // src: GUESS (medium)
     MovementPathRecord* curState = this->path;  // src: GUESS (medium)
     // only measure when the state flags are clear and the cursor sits on the last entry
-    if (!curState->unkA8 && !curState->unkA9 && curState->lastLoadedVirtualNodeIndex == curState->virtualNodeCount - 1) {
+    if (!curState->isIncomplete && !curState->unkA9 && curState->lastLoadedVirtualNodeIndex == curState->virtualNodeCount - 1) {
         int entryCount = curState->pathNodes.size;  // src: GUESS (medium)
         float* refPoint = (float*)this->request;  // src: GUESS (medium)
         float* lastEntry;  // src: GUESS (medium)
@@ -697,7 +697,7 @@ double MovementAgentPathFollowerStandard::GetPathEndThreshold() {
             Struct_1411d1bb0_unk90_el* last = (Struct_1411d1bb0_unk90_el*)pathData->pathNodes.data + (count - 1);
             Struct_141204080* node = (Struct_141204080*)last;  // src: GUESS (low) 0x48-byte entries
             if (node == 0 ||
-                (!pathData->unkA8 &&
+                (!pathData->isIncomplete &&
                  pathData->lastLoadedVirtualNodeIndex == pathData->virtualNodeCount - 1 &&
                  !BSPathingNode_IsTeleportDoorNode(node))) {
                 return ((double (*)(void* a, float b))IMovementState_DenormalizeSpeed)((void*)this->movementState,
@@ -745,7 +745,7 @@ void MovementAgentPathFollowerStandard::UpdateGoalValue(Opaque_1411d1c80_queryCt
                 if (count) {
                     Struct_141204080* lastEntry = (Struct_141204080*)&((Struct_1411d1c80_rec*)table->pathNodes.data)[count - 1];  // src: GUESS (medium)
                     if (!lastEntry ||
-                        (!table->unkA8 &&
+                        (!table->isIncomplete &&
                          table->lastLoadedVirtualNodeIndex == table->virtualNodeCount - 1 &&
                          !BSPathingNode_IsTeleportDoorNode(lastEntry))) {
                         PathingRequest* cfg = this->request;  // src: GUESS (medium)

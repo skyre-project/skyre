@@ -155,7 +155,7 @@ void* NiBSPNode::OnVisible(NiCullingProcess* kCuller /* name src: FO4_PDB */) {
     }
     // node pair stored at +0x118; order of visits depends on side
     Struct_1401eeb10* pair = (Struct_1401eeb10*)this->children.data;  // src: GUESS (medium)
-    NiAVObject* first = (NiAVObject*)(pair->unk00);  // src: GUESS (medium)
+    NiAVObject* first = (NiAVObject*)(pair->firstChild);  // src: GUESS (medium)
     NiAVObject* second = (NiAVObject*)(pair->unk08);  // src: GUESS (medium)
     Struct_1401eeb10* ret = pair;  // src: GUESS (medium)
     if (side == 2) {

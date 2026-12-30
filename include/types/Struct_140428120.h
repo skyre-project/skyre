@@ -14,11 +14,11 @@ struct Struct_140428120 {
     char unk04;                               // 04
     char unk05;                               // 05
     unsigned char _pad_6[0x2];
-    void* unk08;                              // 08
+    void* name;                               // 08  // src: GUESS (confidence: low) (string of the queue node, released when the node is recycled)
 };
 
 static_assert(sizeof(Struct_140428120) == 0x10, "Struct_140428120 layout");
 static_assert(offsetof(Struct_140428120, unk00) == 0x00, "Struct_140428120 layout");
 static_assert(offsetof(Struct_140428120, unk04) == 0x04, "Struct_140428120 layout");
 static_assert(offsetof(Struct_140428120, unk05) == 0x05, "Struct_140428120 layout");
-static_assert(offsetof(Struct_140428120, unk08) == 0x08, "Struct_140428120 layout");
+static_assert(offsetof(Struct_140428120, name) == 0x08, "Struct_140428120 layout");

@@ -88,7 +88,7 @@ BSEventNotifyControl HavokThreadMemorySink::ProcessEvent(Struct_141095c70* ev /*
         volatile long* removed = 0;  // src: GUESS (medium) entry returned by removal
         lock();
         int hash;  // src: GUESS (medium) hash of ev->+0
-        BSCRC32_CRC_8Bytes(&hash, ev->unk00);
+        BSCRC32_CRC_8Bytes(&hash, ev->threadId);
         void** removedOut = (void**)&removed;  // src: GUESS (high) out-ref for sub_141095570
         sub_141095570(g_HavokThreadMemorySink_ProcessEvent_data_2, g_InitStaticTableAndRegisterAtexit_pEntry_2, hash, ev, &removedOut);
         unlock();

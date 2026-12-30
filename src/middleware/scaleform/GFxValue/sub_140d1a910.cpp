@@ -152,15 +152,15 @@ extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (med
     }
     Struct_140d1a910* obj = (Struct_140d1a910*)owner->proto;
     if (obj) {
-        int v = (int)obj->unk10 - 1;
-        obj->unk10 = v;
+        int v = (int)obj->refCountAndFlags - 1;
+        obj->refCountAndFlags = v;
         if (((unsigned)v & 0x8000000u) == 0) {
             *(unsigned long long*)&obj->unk18 = ((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot))->nextRoot;
             obj->unk08 = ((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot;
             *(char**)&((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot))->nextRoot = (char*)obj;
             ((Struct_140d1a910_unk58*)collector->lastRootNode)->lastRoot = (char*)obj;
             collector->lastRootNode = obj;
-            *(int*)&obj->unk10 |= 0x8000000;
+            *(int*)&obj->refCountAndFlags |= 0x8000000;
         }
     }
     GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(((Struct_140d1a910_a1_2*)owner)->firstValue, collector);

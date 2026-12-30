@@ -177,25 +177,25 @@ extern "C" void sub_140c82b70(
         outEntry[0] = _mm_add_ps(_mm_mul_ps(scale, norm), tfA[3]);
         ((float*)&outEntry[1])[3] = dist - radSum;
 
-        if (agent->unk18 == 0xFFFF) {
+        if (agent->contactPointId == 0xFFFF) {
             uintptr_t mgr = *(uintptr_t*)&agent->contactMgr;
             typedef uint16_t(__fastcall * AddFn)(uintptr_t, uintptr_t*, __m128**, uintptr_t, uintptr_t, uint64_t, __m128*);
             AddFn fn = *(AddFn*)&((Struct_140c82b70_mgr*)(*(uintptr_t*)mgr))->unk18[0];
-            agent->unk18 = fn(mgr, (uintptr_t*)bodyA, bodyB, (uintptr_t)input, (uintptr_t)output, 0, outEntry);
+            agent->contactPointId = fn(mgr, (uintptr_t*)bodyA, bodyB, (uintptr_t)input, (uintptr_t)output, 0, outEntry);
         }
-        uint16_t id = agent->unk18;
+        uint16_t id = agent->contactPointId;
         if (id != 0xFFFF) {
             *(uint32_t*)&outEntry[2] = id;
             *(uintptr_t*)&output->firstFreeContactPoint += 0x30;
         }
     } else {
-        uint16_t id = agent->unk18;
+        uint16_t id = agent->contactPointId;
         if (id != 0xFFFF) {
             uintptr_t mgr = *(uintptr_t*)&agent->contactMgr;
             typedef void(__fastcall * RemFn)(uintptr_t, uint16_t, uintptr_t);
             RemFn fn = *(RemFn*)&((Struct_140c82b70_mgr*)(*(uintptr_t*)mgr))->unk28[0];
             fn(mgr, id, (uintptr_t)output->constraintOwner);
-            agent->unk18 = 0xFFFF;
+            agent->contactPointId = 0xFFFF;
         }
     }
 

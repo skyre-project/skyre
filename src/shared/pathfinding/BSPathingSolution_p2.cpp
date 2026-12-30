@@ -578,9 +578,9 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
         // Builds the Hermite segment between samples uidx and uidx+1 (sub_140190410 = MovementAgentPathFollowerStandard_BuildHermiteSegment)
         BSPathingSpline_SetKeys(spline,
                                 (char*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)base)[uidx],
-                                (char*)&ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, base, uidx)->unk38,
+                                (char*)&ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, base, uidx)->tangent,
                                 (char*)ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, base, (uidx + 1)),
-                                (char*)&ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, base, (uidx + 1))->unk38);
+                                (char*)&ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, base, (uidx + 1))->tangent);
         PathCurve_EvaluateSegmentPoint(spline, frac, out);
         return flag != 0;
     }

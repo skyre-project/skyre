@@ -56,14 +56,14 @@ extern "C" void sub_140e47980(GFxTextDocView* self /* src: GUESS (high) */) {
     BSScaleformMovieLoadSubTask* owned28 = (BSScaleformMovieLoadSubTask*)self->pHighlight;  // src: GUESS (medium)
     self->pImageSubstitutor = 0;
     if (owned28) {
-        owned28->unk38 = GFxDrawingContext_vftable;
+        owned28->drawingContext = GFxDrawingContext_vftable;
         GFxLineStyle_dtor((GFxLineStyle*)&owned28->unkD0);
         GFxFillStyle_dtor(&owned28->unk98);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, owned28->unk70);
         Opaque_140e47980_ownedAt48* ownedAt48 = (Opaque_140e47980_ownedAt48*)owned28->unk48;  // src: GUESS (low)
         if (ownedAt48)
             GFxResource_Release_2b2b0(ownedAt48);
-        GRefCountImplCore_dtor_f3100(&owned28->unk38);
+        GRefCountImplCore_dtor_f3100(&owned28->drawingContext);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, owned28->unk00);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, owned28);
     }

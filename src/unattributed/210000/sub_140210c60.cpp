@@ -31,7 +31,7 @@ extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97
 extern "C" long long sub_140210c60(Struct_140210ea0* tree /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, long long child /* src: GUESS (medium) */) {
     s64 aux = 0;  // src: GUESS (medium) new child slot value
     Opaque_140210c60_dst* node = 0;  // src: GUESS (medium) newly allocated root node
-    long long ret = BTree_AllocateNodeBlock(tree->unk00, (void**)&node, &aux);  // src: GUESS (medium) allocation status, reused as the return value below
+    long long ret = BTree_AllocateNodeBlock(tree->nodeAllocator, (void**)&node, &aux);  // src: GUESS (medium) allocation status, reused as the return value below
     if ((char)ret) {
         Opaque_140210c60_dst* dst = node;  // src: GUESS (medium) new root node
         void* src = (void*)tree->unk08;  // src: GUESS (medium) old root node

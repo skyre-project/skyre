@@ -13,7 +13,7 @@ struct Struct_140bebdd0 {
     void* unk00;                              // 00
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t entryCount;                      // 10  std::uint32_t  // src: GUESS (confidence: medium) (array size, zeroed after the storage is freed)
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
     uint64_t unk20;                           // 20  std::uint64_t
@@ -24,7 +24,7 @@ struct Struct_140bebdd0 {
 static_assert(sizeof(Struct_140bebdd0) == 0x128, "Struct_140bebdd0 layout");
 static_assert(offsetof(Struct_140bebdd0, unk00) == 0x00, "Struct_140bebdd0 layout");
 static_assert(offsetof(Struct_140bebdd0, unk08) == 0x08, "Struct_140bebdd0 layout");
-static_assert(offsetof(Struct_140bebdd0, unk10) == 0x10, "Struct_140bebdd0 layout");
+static_assert(offsetof(Struct_140bebdd0, entryCount) == 0x10, "Struct_140bebdd0 layout");
 static_assert(offsetof(Struct_140bebdd0, unk18) == 0x18, "Struct_140bebdd0 layout");
 static_assert(offsetof(Struct_140bebdd0, unk20) == 0x20, "Struct_140bebdd0 layout");
 static_assert(offsetof(Struct_140bebdd0, unk28) == 0x28, "Struct_140bebdd0 layout");

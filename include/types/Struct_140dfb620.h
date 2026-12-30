@@ -11,7 +11,7 @@
 
 struct Struct_140dfb620 {
     unsigned char _pad_0[0x10];
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t fontHandles;                     // 10  std::uint64_t  // src: GUESS (confidence: medium) (hash set a newly created font handle is added to)
     uint64_t unk18;                           // 18  std::uint64_t
     void* unk20;                              // 20
     void* unk28;                              // 28
@@ -25,7 +25,7 @@ struct Struct_140dfb620 {
 };
 
 static_assert(sizeof(Struct_140dfb620) == 0x58, "Struct_140dfb620 layout");
-static_assert(offsetof(Struct_140dfb620, unk10) == 0x10, "Struct_140dfb620 layout");
+static_assert(offsetof(Struct_140dfb620, fontHandles) == 0x10, "Struct_140dfb620 layout");
 static_assert(offsetof(Struct_140dfb620, unk18) == 0x18, "Struct_140dfb620 layout");
 static_assert(offsetof(Struct_140dfb620, unk20) == 0x20, "Struct_140dfb620 layout");
 static_assert(offsetof(Struct_140dfb620, unk28) == 0x28, "Struct_140dfb620 layout");

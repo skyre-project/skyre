@@ -43,8 +43,8 @@ extern "C" void sub_140dad190(GASBitmapData* self, GASEnvironment* environment) 
     char propertyFlags;
     Struct_140dad190_v15* constStringNode;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x1e);
-    char* unk20 = (char*)self->unk20;
-    char* objectInterface = (char*)(char**)&self->unk20;
+    char* unk20 = (char*)self->objectInterface;
+    char* objectInterface = (char*)(char**)&self->objectInterface;
     (*(void (**)(void*, void*, unsigned long long))(unk20 + 0x68))(objectInterface, &environment->StringContext_pContext, prototype);
     Struct_140da29b0* globalContext = (Struct_140da29b0*)(*(int64_t*)&environment->StringContext_pContext);
     propertyFlags = 4;

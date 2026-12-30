@@ -129,7 +129,7 @@ extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) *
 
     Struct_140d08c20* tbl = (Struct_140d08c20*)stringMgr->StringSet;
     if (tbl) {
-        unsigned long long cnt = tbl->unk08 + 1;
+        unsigned long long cnt = tbl->sizeMask + 1;
         unsigned long long off = 0;
         do {
             char* t = (char*)stringMgr->StringSet;

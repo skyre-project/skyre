@@ -124,7 +124,7 @@ extern "C" void* sub_141086720(hkPackedNiTriStripsShape* self /* src: GUESS (hig
     const unsigned int savedMarker = threadBlock->threadMarker;
     threadBlock->threadMarker = 0x35;
 
-    const Struct_141086720_mesh* mesh = (Struct_141086720_mesh*)self->unk78;
+    const Struct_141086720_mesh* mesh = (Struct_141086720_mesh*)self->meshData;
     index &= 0xFFFFFFu;
     if (index >= mesh->triangleCount) {
         threadBlock->threadMarker = savedMarker;
@@ -143,9 +143,9 @@ extern "C" void* sub_141086720(hkPackedNiTriStripsShape* self /* src: GUESS (hig
         triangleShape->vtbl = &vtbl_141a83bf0;
     }
 
-    StoreCorner(&triangleShape->vertex[0], ((Struct_141086720_mesh*)self->unk78)->vertices[triangle->vertex0]);
-    StoreCorner(&triangleShape->vertex[1], ((Struct_141086720_mesh*)self->unk78)->vertices[triangle->vertex1]);
-    StoreCorner(&triangleShape->vertex[2], ((Struct_141086720_mesh*)self->unk78)->vertices[triangle->vertex2]);
+    StoreCorner(&triangleShape->vertex[0], ((Struct_141086720_mesh*)self->meshData)->vertices[triangle->vertex0]);
+    StoreCorner(&triangleShape->vertex[1], ((Struct_141086720_mesh*)self->meshData)->vertices[triangle->vertex1]);
+    StoreCorner(&triangleShape->vertex[2], ((Struct_141086720_mesh*)self->meshData)->vertices[triangle->vertex2]);
 
     // Scale the three corners unless the x scale is exactly 1. An unordered (NaN) x is left alone, as the retail compare does.
     const float scaleX = ((float*)&self->unk80)[0];

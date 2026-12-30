@@ -19,7 +19,7 @@ extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(const GFxScale9GridI
 
 extern "C" void sub_140deea00(GFxScale9GridInfo* self) {
     auto* images = (ImageRect* const*)&self->ImgAdjustments;
-    const auto* numImages = (const size_t*)&self->unk170;
+    const auto* numImages = (const size_t*)&self->imgAdjustmentCount;
     for (unsigned i = 0; i < *numImages; ++i) {
         ImageRect& image = (*images)[i];
         if (!(image.right > image.left) || !(image.bottom > image.top))

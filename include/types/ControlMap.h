@@ -36,7 +36,7 @@ struct ControlMap {
     unsigned char _pad_129[0x1];
     char unk12A;                        // 12A
     unsigned char _pad_12B[0x1];
-    unsigned int unk12C;                // 12C
+    unsigned int gamePadType;           // 12C  // src: GUESS (confidence: medium) (stored by the function that sets the game pad type)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void PushInputContext(int aeNewActiveContext /* name src: FO4_PDB */); // sub_140cef8a0

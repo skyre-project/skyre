@@ -192,7 +192,7 @@ void ContainerMenu::DoItemEquip(long long ctx /* src: GUESS (low) */, Struct_140
 
     ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, (long long)g_pPlayer, (long long*)refData, ctx, true);
 
-    TESObjectBOOK* form = (TESObjectBOOK*)refData->unk00;  // src: GUESS (high)
+    TESObjectBOOK* form = (TESObjectBOOK*)refData->item;  // src: GUESS (high)
     if (form->formType == FormType::kBook) {
         int64_t* pExtra = (int64_t*)refData->unk08;  // src: GUESS (medium)
         BaseExtraList* extra = (BaseExtraList*)(pExtra ? (long long)*pExtra : 0);  // src: GUESS (medium)
@@ -235,13 +235,13 @@ void ContainerMenu::DoItemEquip(long long ctx /* src: GUESS (low) */, Struct_140
                 if (p) {
                     char dummy;  // src: GUESS (low)
                     (*(void (**)(void*, char*, long long, long long, int, long long, long long, long long, long long))(*(char**)p + 0x2B0))(
-                        p, &dummy, refData->unk00, 1, 0, 0, 0, 0, 0);
+                        p, &dummy, refData->item, 1, 0, 0, 0, 0, 0);
                 }
             } else {
                 PlayerCharacter* target = g_pPlayer;  // src: GUESS (medium)
                 char dummy2[8];  // src: GUESS (low)
                 ((void (*)(void*, char*, long long, long long, int, long long, long long, long long, long long))(*(const PlayerCharacter_vtbl**)(target))->RemoveItem)(
-                    target, dummy2, refData->unk00, 1, 0, 0, 0, 0, 0);
+                    target, dummy2, refData->item, 1, 0, 0, 0, 0, 0);
             }
         }
     }

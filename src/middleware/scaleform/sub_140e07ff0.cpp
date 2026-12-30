@@ -20,7 +20,7 @@ extern "C" void** GFxCharacter_dtor(void* a);  // 140d30880
 extern "C" void** sub_140e07ff0(GFxStaticTextCharacter* self) {
     Struct_140e07ff0* highlight = (Struct_140e07ff0*)self->pHighlight;
     *(void**)self = GFxStaticTextCharacter_vftable;
-    self->unk18 = GFxStaticTextCharacter_vftable_GFxLogBase;
+    self->logInterface = GFxStaticTextCharacter_vftable_GFxLogBase;
     if (highlight) {
         highlight->unk38 = GFxDrawingContext_vftable;
         GFxLineStyle_dtor((void**)highlight + 0x1A);

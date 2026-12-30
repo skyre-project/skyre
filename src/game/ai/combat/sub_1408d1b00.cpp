@@ -117,7 +117,7 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
     // `v11 = *v11` handed sub_1408b3f80 a garbage node -> read of -1 in sub_1401536e0 on the dragon fight)
     Struct_1408b3f80* node = (Struct_1408b3f80*)(*(*resolver)((void*)lookupArg));  // src: GUESS (low)
     CombatBehaviorContextMagic_ctor(target, node);
-    target->shout = node->unk10;
+    target->shout = node->item;
     if (target->shoutState) {
         Struct_1408d1b00_ctxB* ctxB = threadCtx->ctxB;  // src: GUESS (low)
         Struct_1408d1b00_ctxC* ctxC = ctxB->ctxC;  // src: GUESS (low)

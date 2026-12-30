@@ -130,7 +130,7 @@ static __forceinline bool GetStream(Struct_14042cd50* manager, Entry* entry, con
 
 static __forceinline bool Load(Struct_14042cd50* manager, Entry* entry, LoadArguments* arguments, unsigned phase) {
     Stream* stream = nullptr;
-    auto* name = (const char*)arguments->unk08;
+    auto* name = (const char*)arguments->name;
     bool isLoaded = GetStream(manager, entry, name, phase, &stream);
     if (!stream)
         return isLoaded;
@@ -149,7 +149,7 @@ static __forceinline void Free(ArgumentPool* pool, LoadArguments* arguments) {
     constexpr int kTriesWithoutSleep = 10000;
     if (arguments < pool->entries || arguments >= pool->entries + ArgumentPool::kSize)
         return;
-    BSFixedString_Release(&arguments->unk08);
+    BSFixedString_Release(&arguments->name);
     auto* place = (void* volatile*)&pool->freeEntries[(unsigned)_InterlockedExchangeAdd(&pool->nextFree, 1)];
     for (int tries = 0; _InterlockedCompareExchangePointer(place, arguments, nullptr); ++tries)
         Sleep(tries < kTriesWithoutSleep ? 0 : 1);

@@ -7,9 +7,9 @@ extern "C" char* vector_Emplace_reallocate_1de30(Vec* v, char* where, const void
 
 extern "C" char* sub_14011cb40(char* contents /* src: GUESS (medium) */, const char* source /* src: GUESS (medium) */) {
     Struct_14011cb40* const self_ = (Struct_14011cb40*)contents;
-    if (*(char**)&self_->unk10 == *(char**)&self_->unk08)
-        return vector_Emplace_reallocate_1de30((Vec*)contents, *(char**)&self_->unk08, source);
-    char* result = MarketplaceContent_ctor(*(char**)&self_->unk08, source);
-    *(char**)&self_->unk08 += 0x170;
+    if (*(char**)&self_->unk10 == *(char**)&self_->end)
+        return vector_Emplace_reallocate_1de30((Vec*)contents, *(char**)&self_->end, source);
+    char* result = MarketplaceContent_ctor(*(char**)&self_->end, source);
+    *(char**)&self_->end += 0x170;
     return result;
 }

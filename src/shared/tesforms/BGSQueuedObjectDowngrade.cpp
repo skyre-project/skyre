@@ -121,19 +121,19 @@ struct TaskHandle_14051c1a0 {
             return;
         Struct_14051c1a0_globals* globals = (Struct_14051c1a0_globals*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (low)
         // the state word counts its holders: 0x30000001 = one holder, unlocked; the last holder takes the lock and queues the record
-        long current = (long)refObj->unk0C;
+        long current = (long)refObj->refCountAndState;
         bool done;
         do {
             const long expected = current;
             if (expected == 0x30000001) {
-                current = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, 0x40000000, expected);
+                current = _InterlockedCompareExchange((volatile long*)&refObj->refCountAndState, 0x40000000, expected);
                 if (current == expected) {
                     globals->queue.Enqueue(refObj);
                     return;
                 }
                 done = false;
             } else {
-                current = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, expected - 1, expected);
+                current = _InterlockedCompareExchange((volatile long*)&refObj->refCountAndState, expected - 1, expected);
                 done = current == expected;
             }
         } while (!done);
@@ -160,6 +160,6 @@ unsigned int BGSQueuedObjectDowngrade::QReady_14051b2f0() {
     const Struct_14051b2f0* p = this->newBlock;
     if (!p)
         return (unsigned int)(bool)(false);
-    uint32_t v = (const uint32_t)p->unk0C & 0x70000000u;
+    uint32_t v = (const uint32_t)p->refCountAndState & 0x70000000u;
     return (unsigned int)(bool)(((v - 0x30000000u) & 0xEFFFFFFFu) == 0);
 }

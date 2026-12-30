@@ -10,15 +10,15 @@ extern "C" char sub_140d5b6a0(GASMovieClipObject* self) {
         for (;;) {
             if (i->unk72 != 0)
                 break;
-            char** linkSlot = (char**)&i->unk30;
-            i = (Struct_140d5b6a0*)i->unk30;
+            char** linkSlot = (char**)&i->prototype;
+            i = (Struct_140d5b6a0*)i->prototype;
             for (;;) {
                 if (!i)
                     return 0;
                 char* obj = *(char**)linkSlot + 0x20;
                 if ((*(unsigned int (**)(void*))(*(char**)obj + 0x10))(obj) == 0xB)
                     break;
-                i = (Struct_140d5b6a0*)i->unk30;
+                i = (Struct_140d5b6a0*)i->prototype;
             }
             if (i->unk70 == 0)
                 continue;

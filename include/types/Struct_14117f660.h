@@ -17,7 +17,7 @@ struct Struct_14117f660 {
     unsigned char _pad_20[0x20];
     void* unk40;                              // 40
     unsigned char _pad_48[0x50];
-    void* unk98;                              // 98
+    void* renderContext;                      // 98  // src: GUESS (confidence: low) (object that gives the renderer for drawing text)
     unsigned char _pad_A0[0x2D0];
     uint8_t unk370;                           // 370  std::uint8_t
     unsigned char _pad_371[0x7];
@@ -28,5 +28,5 @@ static_assert(offsetof(Struct_14117f660, unk00) == 0x00, "Struct_14117f660 layou
 static_assert(offsetof(Struct_14117f660, unk10) == 0x10, "Struct_14117f660 layout");
 static_assert(offsetof(Struct_14117f660, unk18) == 0x18, "Struct_14117f660 layout");
 static_assert(offsetof(Struct_14117f660, unk40) == 0x40, "Struct_14117f660 layout");
-static_assert(offsetof(Struct_14117f660, unk98) == 0x98, "Struct_14117f660 layout");
+static_assert(offsetof(Struct_14117f660, renderContext) == 0x98, "Struct_14117f660 layout");
 static_assert(offsetof(Struct_14117f660, unk370) == 0x370, "Struct_14117f660 layout");

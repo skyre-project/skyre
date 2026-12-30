@@ -1471,11 +1471,11 @@ long long Main::DrawWorld(unsigned flags /* src: GUESS (low) */, unsigned unused
     Struct_140372ec0* cam /* src: GUESS (medium) */ = (Struct_140372ec0*)g_pNiCamera_4;
     BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, g_Sky_float_2, g_Main_DrawWorld_float, g_Sky_float_3, kFloat_1_copy10);
     ShadowSceneNode* dstA /* src: GUESS (low) */ = g_pMainShadowSceneNode;
-    *(unsigned int*)&dstA->cameraPos.x = cam->unkA0;
+    *(unsigned int*)&dstA->cameraPos.x = cam->positionX;
     *(unsigned int*)&dstA->cameraPos.y = cam->unkA4;
     *(unsigned int*)&dstA->cameraPos.z = cam->unkA8;
     Struct_140656d10* dstB /* src: GUESS (low) */ = (Struct_140656d10*)g_pBSShaderAccumulator_3;
-    dstB->unk16C = cam->unkA0;
+    dstB->unk16C = cam->positionX;
     dstB->unk170 = cam->unkA4;
     dstB->unk174 = cam->unkA8;
     sub_141537420();

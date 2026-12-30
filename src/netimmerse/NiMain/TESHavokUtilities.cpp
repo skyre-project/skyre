@@ -459,7 +459,7 @@ bool TESHavokUtilities::Should3DRagDoll(TESObjectREFR* apRef /* name src: FO4_PD
     }
     Struct_1404059c0* found = (Struct_1404059c0*)NiObjectNET_GetTypedExtraData(ap3D);  // src: GUESS (medium)
     if (found)
-        return ((char)found->unk18 & 0x48) == 0x48;
+        return ((char)found->havokFlags & 0x48) == 0x48;
     return false;
 }
 

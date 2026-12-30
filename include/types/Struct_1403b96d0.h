@@ -13,10 +13,10 @@ struct Struct_1403b96d0 {
     unsigned char _pad_0[0x8];
     void* unk08;                              // 08
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t entryCount;                      // 18  std::uint32_t  // src: GUESS (confidence: medium) (size of the source array, added to the needed capacity)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_1403b96d0) == 0x20, "Struct_1403b96d0 layout");
 static_assert(offsetof(Struct_1403b96d0, unk08) == 0x08, "Struct_1403b96d0 layout");
-static_assert(offsetof(Struct_1403b96d0, unk18) == 0x18, "Struct_1403b96d0 layout");
+static_assert(offsetof(Struct_1403b96d0, entryCount) == 0x18, "Struct_1403b96d0 layout");

@@ -44,7 +44,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GFxStaticTextCharacter* sub_140e081c0(GFxStaticTextCharacter* self, char flags) {
     Struct_140e07ff0* object = (Struct_140e07ff0*)(*(void**)&self->pHighlight);
     *(void**)self = GFxStaticTextCharacter_vftable;
-    self->unk18 = GFxStaticTextCharacter_vftable_GFxLogBase;
+    self->logInterface = GFxStaticTextCharacter_vftable_GFxLogBase;
     if (object) {
         object->unk38 = GFxDrawingContext_vftable;
         GFxLineStyle_dtor(((Struct_140e081c0_v2*)object)->unkD0);

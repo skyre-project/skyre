@@ -32,7 +32,7 @@ struct GVClass_141ab94c8 {
     };
     unsigned char _pad_8[0x8];
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* prev;                               // 18  // src: GUESS (confidence: medium) (previous list node, linked to the next one on removal)
     unsigned char _pad_20[0x8];
     char unk28;                               // 28
     unsigned char _pad_29[0x7];
@@ -42,6 +42,6 @@ struct GVClass_141ab94c8 {
 static_assert(sizeof(GVClass_141ab94c8) == 0x38, "GVClass_141ab94c8 layout");
 static_assert(offsetof(GVClass_141ab94c8, __vftable) == 0x00, "GVClass_141ab94c8 layout");
 static_assert(offsetof(GVClass_141ab94c8, unk10) == 0x10, "GVClass_141ab94c8 layout");
-static_assert(offsetof(GVClass_141ab94c8, unk18) == 0x18, "GVClass_141ab94c8 layout");
+static_assert(offsetof(GVClass_141ab94c8, prev) == 0x18, "GVClass_141ab94c8 layout");
 static_assert(offsetof(GVClass_141ab94c8, unk28) == 0x28, "GVClass_141ab94c8 layout");
 static_assert(offsetof(GVClass_141ab94c8, unk30) == 0x30, "GVClass_141ab94c8 layout");

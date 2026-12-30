@@ -23,14 +23,14 @@ extern "C" char sub_140e536d0(ScaleformTextEditState* self /* src: GUESS (medium
     unsigned long long pos = cursor;  // src: GUESS (medium) -- working copy of the cursor
     if (cursor != 0xFFFFFFFFFFFFFFFFULL) {
         unsigned long long limit = StyledText_GetTextLength(((Struct_140e536d0_lineBuffer*)self->lineBuffer)->unk10);  // src: GUESS (medium) -- upper bound from owner
-        unsigned short flags = self->unk88;  // src: GUESS (medium)
+        unsigned short flags = self->stateFlags;  // src: GUESS (medium)
         if (pos > limit)
             pos = limit;
         unsigned short flagsSet = flags | 8;  // src: GUESS (medium)
         unsigned short flagsOut = flags & 0xFFF7;  // src: GUESS (medium)
-        if (!(*(char*)&self->unk88 & 1))
+        if (!(*(char*)&self->stateFlags & 1))
             flagsOut = flagsSet;
-        self->unk88 = flagsOut;
+        self->stateFlags = flagsOut;
         Struct_140e522a0* owner = (Struct_140e522a0*)self->lineBuffer;  // src: GUESS (medium)
         self->unk58 = 0;
         if (owner->unk30) {
@@ -54,7 +54,7 @@ extern "C" char sub_140e536d0(ScaleformTextEditState* self /* src: GUESS (medium
         GFxTextEditorKit_ScrollToPosition(self, pos, true, (((char*)self)[0x89] & 1) != 0);
         GFxTextDocView_SetDefaultTextAndParaFormat(self->lineBuffer, self->cursorPos);
     }
-    unsigned short flagsNow = self->unk88;  // src: GUESS (medium)
+    unsigned short flagsNow = self->stateFlags;  // src: GUESS (medium)
     char ret = (unsigned char)flagsNow >> 1;  // src: GUESS (medium) -- return value
     if ((flagsNow & 2) != 0) {
         GFxTextDocView* state = (GFxTextDocView*)self->lineBuffer;  // src: GUESS (medium)

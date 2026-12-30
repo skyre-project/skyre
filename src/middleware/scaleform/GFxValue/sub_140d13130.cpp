@@ -38,7 +38,7 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 // virtual: its callers may test eax). The value in al is unchanged.
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140d13130(GASObject* self, __int64 stringContext, void* name, bool inclPrototypes) {
-    char* unk18 = (char*)&self->unk18;
+    char* unk18 = (char*)&self->members;
     unsigned int copiedValue[10];
     unsigned char result;
     __int64 index;

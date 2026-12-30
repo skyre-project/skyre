@@ -20,7 +20,7 @@ struct Struct_140770a60 {
     unsigned char _pad_2C[0x4];
     void* unk30;                              // 30
     unsigned char _pad_38[0x8];
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t entryCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) (loop limit when the target is searched in the array)
     unsigned char _pad_44[0x4];
     uint8_t unk48[8];                         // 48  std::uint8_t [0x8]
     char unk50;                               // 50
@@ -33,6 +33,6 @@ static_assert(offsetof(Struct_140770a60, unk10) == 0x10, "Struct_140770a60 layou
 static_assert(offsetof(Struct_140770a60, unk18) == 0x18, "Struct_140770a60 layout");
 static_assert(offsetof(Struct_140770a60, unk28) == 0x28, "Struct_140770a60 layout");
 static_assert(offsetof(Struct_140770a60, unk30) == 0x30, "Struct_140770a60 layout");
-static_assert(offsetof(Struct_140770a60, unk40) == 0x40, "Struct_140770a60 layout");
+static_assert(offsetof(Struct_140770a60, entryCount) == 0x40, "Struct_140770a60 layout");
 static_assert(offsetof(Struct_140770a60, unk48) == 0x48, "Struct_140770a60 layout");
 static_assert(offsetof(Struct_140770a60, unk50) == 0x50, "Struct_140770a60 layout");

@@ -112,7 +112,7 @@ struct CombatGroup {
     clib::AITimer combatMusicUpdateTimer;    // B8  // src: FO4_PDB (confidence: high) CombatGroup::CombatMusicUpdateTimer (runs for fCombatMusicGroupThreatRatioTimer, then the combat music state is worked out)
     clib::AITimer stealthPointUpdateTimer;   // C0  // src: FO4_PDB (confidence: high) CombatGroup::StealthPointUpdateTimer (Update drains and regenerates stealth points when it has run out)
     float memberCombatStrength;              // C8  // src: FO4_PDB (confidence: high) CombatGroup::fMemberCombatStrength (sum of member combat strength, returned by GetMemberCombatStrength)
-    float unkCC;                             // CC
+    float memberPlayerStrength;              // CC  // src: GUESS (confidence: medium) (sum of the members' player strength beside the member combat strength)
     float targetCombatStrength;              // D0  // src: FO4_PDB (confidence: high) CombatGroup::fTargetCombatStrength (sum over the targets in UpdateCombatStrength; the music compares the members' strength with it)
     float averageTargetCombatStrength;       // D4  // src: GUESS (confidence: high) (targetCombatStrength divided by the number of targets counted) (old: targetCombatStrength)
     uint32_t searchCount;                     // D8  // src: FO4_PDB (confidence: medium) (CombatGroup::uiSearchCount)

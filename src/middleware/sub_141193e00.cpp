@@ -31,7 +31,7 @@ extern "C" void GHeapBookkeeper_Free(void* p, void* e, uint64_t c);  // 141192b6
 extern "C" void* GHeapFreeBin_Reset(void* p);  // 141192360
 
 extern "C" void* sub_141193e00(GHeapAllocEngine* self) {
-    Struct_141193e00* unk660 = (Struct_141193e00*)self->unk660;
+    Struct_141193e00* unk660 = (Struct_141193e00*)self->firstSegment;
     while ((uint64_t)unk660 != (uint64_t)&self->SegmentList) {
         void* limHandler = self->pLimHandler;
         uint64_t unk30 = unk660->unk30;
@@ -59,7 +59,7 @@ extern "C" void* sub_141193e00(GHeapAllocEngine* self) {
         ((Struct_141193e00_unk00*)unk660->unk00)->next = (uint64_t)unk660->next;
         *(uint64_t*)unk660->next = unk660->unk00;
         GHeapBookkeeper_Free(self->pBookkeeper, unk660, unk660->unk10);
-        unk660 = (Struct_141193e00*)self->unk660;
+        unk660 = (Struct_141193e00*)self->firstSegment;
     }
     return GHeapFreeBin_Reset(((Struct_141193e00_a1*)self)->freeBins);
 }

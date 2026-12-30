@@ -10,7 +10,7 @@ extern "C" void* sub_141116650(hkpMoppShapeMediator* self, hkpShapeContainer* sh
 extern "C" void* sub_141116650(hkpMoppShapeMediator* self, hkpShapeContainer* shape) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     (*(void**)self) = hkpMoppShapeMediator_vftable;
-    self->unk10 = shape;
+    self->shapeContainer = shape;
     self->unk18 = (*(const hkpShapeContainer_vtbl**)shape)->getNumChildShapes(shape);
     return self;
 }

@@ -59,14 +59,14 @@ extern "C" long long sub_141195860(Struct_141195860* heapAllocEngine, void* seg 
     if (unk748)
         (*(void (**)(void*, void*, unsigned long long, unsigned long long))(*(char**)unk748 + 0x10))(
             unk748, heapAllocEngine->unk00, segBytes, count);
-    heapAllocEngine->unk718 -= segBytes;
+    heapAllocEngine->totalSegmentBytes -= segBytes;
     Scaleform_HeapPT_PageTable_UnmapRange(Scaleform_HeapPT_GlobalPageTable, savedSeg->memoryStart, segBytes);
     unsigned long long unk20 = savedSeg->unk20;
     void* sysAllocator = heapAllocEngine->unk08;
     if (unk20 & 0x80000000ULL) {
         unk20 &= 0x7FFFFFFFULL;
         unsigned long long alignSize = 1ULL << savedSeg->unk1C;
-        heapAllocEngine->unk718 -= unk20;
+        heapAllocEngine->totalSegmentBytes -= unk20;
         unsigned long long headerSize = savedSeg->unk20 & 0x7FFFFFFFULL;
         (*(void (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)sysAllocator + 0x40))(
             sysAllocator, (unsigned long long)savedSeg->memoryStart - headerSize, headerSize + segBytes, alignSize);

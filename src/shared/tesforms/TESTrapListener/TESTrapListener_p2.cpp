@@ -93,7 +93,7 @@ void TESTrapListener::UnregisterTrap(int* targetId /* src: GUESS (medium) */) {
         int id = node->trapId;  // src: GUESS (medium)
         sub_140407460(&node->unk28, &id);
     }
-    node->unk30 = 0;
+    node->targetCount = 0;
     while (node->entryCount != 0) {
         Struct_140407bc0_entry* entry = (Struct_140407bc0_entry*)node->entryListHead;  // src: GUESS (medium)
         Struct_140407bc0_next* next = entry->next;  // src: GUESS (medium)

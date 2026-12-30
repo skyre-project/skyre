@@ -49,8 +49,8 @@ void BSFadeNode::UpdateSelectedDownwardPass(NiUpdateData* data /* src: GUESS (me
             if (callbackAllowed) {
                 if (this->children.freeIdx) {
                     Struct_1401eeb10* childData = (Struct_1401eeb10*)this->children.data;  // src: GUESS (low)
-                    if (childData->unk00) {
-                        BSDismemberSkinInstance* child = (BSDismemberSkinInstance*)*(char**)&((NiObjectNET*)childData->unk00)->controllers;  // src: GUESS (low)
+                    if (childData->firstChild) {
+                        BSDismemberSkinInstance* child = (BSDismemberSkinInstance*)*(char**)&((NiObjectNET*)childData->firstChild)->controllers;  // src: GUESS (low)
                         if (child)
                             NiDynamicCast(NiControllerManager_ms_RTTI, child);
                     }

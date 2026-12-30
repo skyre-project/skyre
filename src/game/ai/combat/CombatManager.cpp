@@ -1341,10 +1341,10 @@ bool CombatManager::ShouldPlayCombatMusic() {
                     done = true;
                 } else {
                     float sumValue = 0.0f;               // src: GUESS (low) sum of linked weights
-                    uint32_t handleCount = elem->unk30; // src: GUESS (medium) count of handles
+                    uint32_t handleCount = elem->memberCount; // src: GUESS (medium) count of handles
                     if (handleCount) {
                         for (uint32_t handleIdx = 0; handleIdx < handleCount; ++handleIdx) {
-                            unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->unk20)[handleIdx].unk00; // src: GUESS (medium) handle from list at +0x20
+                            unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].unk00; // src: GUESS (medium) handle from list at +0x20
                             RefGuard_140852df0 guard;  // src: GUESS (low)
                             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &guard.p);  // src: GUESS (low)
                             Actor* ref = (Actor*)(guard.p);         // src: GUESS (medium) resolved reference
@@ -1368,9 +1368,9 @@ bool CombatManager::ShouldPlayCombatMusic() {
                 }
             } else if (CombatGroup_FindFirstRefInRadius(elem, (*(char**)&g_pPlayer), fCombatMusicNearCombatInnerRadius)) {
                 if (!hasMatch) {
-                    uint32_t handleCount = elem->unk30; // src: GUESS (medium) count of handles
+                    uint32_t handleCount = elem->memberCount; // src: GUESS (medium) count of handles
                     for (uint32_t handleIdx = 0; handleIdx < handleCount; ++handleIdx) {
-                        unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->unk20)[handleIdx].unk00; // src: GUESS (medium) handle from list at +0x20
+                        unsigned refHandle = ((Struct_140852df0_unk20_el*)elem->memberHandles)[handleIdx].unk00; // src: GUESS (medium) handle from list at +0x20
                         RefGuard_140852df0 guard;  // src: GUESS (low)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &guard.p);  // src: GUESS (low)
                         Actor* candidate = (Actor*)(guard.p);       // src: GUESS (medium) resolved reference

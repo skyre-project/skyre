@@ -17,7 +17,7 @@ extern "C" void AllocateFromScrapHeap(void* pool /* src: GUESS (medium) */, void
 extern "C" char* sub_140419f10(Struct_14040d030* self /* src: GUESS (medium) */) {
     Struct_14040e8b0* curBlock = (Struct_14040e8b0*)*(char**)&self->lastBlock;  // src: GUESS (medium) current block chunk
     Struct_140419f10_block* block;  // src: GUESS (medium) block being handed out
-    if (!curBlock || (block = (Struct_140419f10_block*)*(char**)&self->nextSlot, (char*)block == (char*)&curBlock->unk100)) {
+    if (!curBlock || (block = (Struct_140419f10_block*)*(char**)&self->nextSlot, (char*)block == (char*)&curBlock->nodesEnd)) {
         block = (Struct_140419f10_block*)*(char**)&self->freeBlocks;  // reuse from free list first
         if (block)
             self->freeBlocks = block->next;

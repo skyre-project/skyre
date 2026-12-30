@@ -45,7 +45,7 @@ extern "C" int sub_140db9d40(Struct_140db9d40* object /* src: GUESS (low) */) {
                     break;
                 ++index;
                 if (++innerIndex >= 12) {
-                    Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->unk08;
+                    Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->result;
                     if ((unsigned char)*(char*)r >= 5)
                         GASValue_DropRefs((unsigned char*)r);
                     *(unsigned long long*)&r->numberValue = 0xBFF0000000000000ULL;
@@ -55,7 +55,7 @@ extern "C" int sub_140db9d40(Struct_140db9d40* object /* src: GUESS (low) */) {
             }
             long long previousOffset = (yearRemainder || (yearNumber == 100 * (yearNumber / 100) && yearNumber != 400 * (yearNumber / 400))) ? -1 : 11;
             long long idx = (long long)index + previousOffset;
-            Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->unk08;
+            Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->result;
             double unk08 = dayOfYear - ((int*)Table_GASDate_DateSetMonth)[idx] + 1;
             if ((unsigned char)*(char*)r >= 5)
                 GASValue_DropRefs((unsigned char*)r);
@@ -63,7 +63,7 @@ extern "C" int sub_140db9d40(Struct_140db9d40* object /* src: GUESS (low) */) {
             *(char*)r = 3;
             return 0;
         } else {
-            Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->unk08;
+            Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->result;
             double unk08 = dayOfYear + 1;
             if ((unsigned char)*(char*)r >= 5)
                 GASValue_DropRefs((unsigned char*)r);

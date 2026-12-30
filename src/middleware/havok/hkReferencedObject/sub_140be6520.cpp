@@ -131,7 +131,7 @@ extern "C" long long sub_140be6520(long long projectRoot /* src: GUESS (medium) 
                 }
             }
         }
-        if (ragdollInfo && ragdollInfo->unk18 > 0) {
+        if (ragdollInfo && ragdollInfo->entryCount > 0) {
             long long key;
             if (character->ragdollDriver && hkbRagdollDriver_getRagdoll((long long)character->ragdollDriver)) {
                 if (character->ragdollDriver)
@@ -141,7 +141,7 @@ extern "C" long long sub_140be6520(long long projectRoot /* src: GUESS (medium) 
             } else {
                 key = 0;
             }
-            if (ragdollInfo->unk18 > 0) {
+            if (ragdollInfo->entryCount > 0) {
                 long long k = 0;
                 do {
                     if (result)
@@ -150,7 +150,7 @@ extern "C" long long sub_140be6520(long long projectRoot /* src: GUESS (medium) 
                     if (key != arr[k])
                         result = arr[k];
                     ++k;
-                } while (k < ragdollInfo->unk18);
+                } while (k < ragdollInfo->entryCount);
             }
         }
     }

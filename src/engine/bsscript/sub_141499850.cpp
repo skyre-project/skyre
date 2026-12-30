@@ -127,7 +127,7 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
     int kind;  // src: GUESS (high)
     unsigned firstCount;  // src: GUESS (medium)
     if (recA) {
-        unsigned h = recA->unk10;  // src: GUESS (medium)
+        unsigned h = recA->kindAndCount;  // src: GUESS (medium)
         kind = (int)(h << 29) >> 29;
         if (kind != 0) {
             if (kind <= 0)
@@ -141,7 +141,7 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
         }
         BSScrapHashTable_Init((char*)newMap, h >> 3);
         {
-            unsigned n = recA->unk10 >> 3;  // src: GUESS (medium)
+            unsigned n = recA->kindAndCount >> 3;  // src: GUESS (medium)
             char* p = (char*)((Struct_141499850_recA*)recA)->entries;  // src: GUESS (medium)
             for (u64 i = n; i; --i, p += 0x20)  // src: GUESS (medium) (entry walk)
                 BSTScatterTable_Insert_8cb20((char*)&newMap->variableTable, (u64*)p, p + 8);
@@ -202,7 +202,7 @@ merge: {
         } while (i < (recB->countAndFlags >> 3));
     }
     if (recA && kind == 1) {
-        unsigned n = recA->unk10 >> 3;  // src: GUESS (medium)
+        unsigned n = recA->kindAndCount >> 3;  // src: GUESS (medium)
         char* p = (char*)((Struct_141499850_recA*)recA)->entries;  // src: GUESS (medium)
         for (u64 i = n; i; --i, p += 0x20)  // src: GUESS (medium) (entry walk)
             BSTScatterTable_Insert_8cb20((char*)&newMap->variableTable, (u64*)p, p + 8);

@@ -534,7 +534,7 @@ int BGSProcedureHover::InitSDM() {
 // Reconstructed sub_140474d60: Actor magic/detection effect update handler
 void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS (medium) */) {
     SKD_FN(140474d60);
-    Actor* hoverActor = (Actor*)*(char**)(hoverContext->unk00);  // src: GUESS (confidence: high)
+    Actor* hoverActor = (Actor*)*(char**)(hoverContext->processParams);  // src: GUESS (confidence: high)
     Struct_140474d60* hoverState = hoverContext->unk08;
     if (!hoverActor->currentProcess)
         return;
@@ -556,7 +556,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
     pos.y = posPtr[1];
     pos.z = posPtr[2];
 
-    Struct_140474d60_v9* offsetInput = (Struct_140474d60_v9*)((long long (*)(char* a1, unsigned hoverContext, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1u, ((Struct_140474d60_unk00*)hoverContext->unk00)->parameterContext);
+    Struct_140474d60_v9* offsetInput = (Struct_140474d60_v9*)((long long (*)(char* a1, unsigned hoverContext, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1u, ((Struct_140474d60_unk00*)hoverContext->processParams)->parameterContext);
     float offsetZ = 0.0f;
     if (offsetInput)
         offsetZ = offsetInput->offsetZ;
@@ -663,7 +663,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
 // sub_1404751f0: evaluates and creates/attaches a projectile or magic effect target handler
 void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */) {
     SKD_FN(1404751f0);
-    Actor* actor = (Actor*)*(char**)(args->unk00);  // src: GUESS (high)
+    Actor* actor = (Actor*)*(char**)(args->processParams);  // src: GUESS (high)
     Struct_140474d60* state = args->unk08;  // src: GUESS (low)
 
     if (actor->currentProcess == nullptr) {
@@ -682,7 +682,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
     vPos.y = targetPos[1];
     vPos.z = targetPos[2];
 
-    Struct_1404751f0_offsetNode* offsetNode = (Struct_1404751f0_offsetNode*)((char* (*)(void* a1, unsigned a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&((BGSProcedureBase*)this)->parameters, 1u, ((Struct_1404751f0_unk00*)args->unk00)->unk10);  // src: GUESS (low)
+    Struct_1404751f0_offsetNode* offsetNode = (Struct_1404751f0_offsetNode*)((char* (*)(void* a1, unsigned a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&((BGSProcedureBase*)this)->parameters, 1u, ((Struct_1404751f0_unk00*)args->processParams)->unk10);  // src: GUESS (low)
     float offsetZ = 0.0f;
     if (offsetNode) {
         offsetZ = offsetNode->offsetZ;

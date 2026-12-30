@@ -6,7 +6,7 @@
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140d1cc90(GASExecutionContext__WithStackHolder* self) {
-    char* unk08 = (char*)self->unk08;
+    char* unk08 = (char*)self->withStack;
     long long result;
     if (unk08) {
         GMemoryHeap* g = GMemory_pGlobalHeap;

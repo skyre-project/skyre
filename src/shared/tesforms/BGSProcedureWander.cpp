@@ -142,7 +142,7 @@ extern "C" char DAT_1418d2e08[];
 __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4_PDB */) {
     SKD_FN(140494aa0);
     BGSProcedureWanderExecState* inner = (BGSProcedureWanderExecState*)arContext->unk08;  // src: GUESS (medium)
-    Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)((Struct_140494aa0_unk00_v*)arContext->unk00)->parameterContext);  // src: GUESS (medium)
+    Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)((Struct_140494aa0_unk00_v*)arContext->processParams)->parameterContext);  // src: GUESS (medium)
     bool flag;  // src: GUESS (medium)
     if (entry)
         flag = ((entry->flags) >> 1) & 1;
@@ -154,9 +154,9 @@ __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4
     if ((child && ((unsigned char (*)(__int64))(*(IAIWorldLocation_vtbl**)child)->IsValid)((__int64)child)) || ((ret = ((__int64 (*)(void*, void*))(*(const BGSProcedureWander_vtbl**)this)->InitExecState)(this, arContext)),
                                                                                                                 (child = inner->location) != 0 &&
                                                                                                                     (ret = ((unsigned char (*)(__int64))(*(IAIWorldLocation_vtbl**)child)->IsValid)((__int64)child), (unsigned char)ret))) {
-        ret = *(long long*)arContext->unk00;
+        ret = *(long long*)arContext->processParams;
         if (((Struct_140494aa0_ret*)ret)->currentProcess) {
-            int mode = ((Struct_140494aa0_unk00*)arContext->unk00)->processLevel;  // src: GUESS (medium)
+            int mode = ((Struct_140494aa0_unk00*)arContext->processParams)->processLevel;  // src: GUESS (medium)
             if (mode) {
                 ret = (unsigned int)(mode - 1);
                 if ((unsigned int)ret <= 2)

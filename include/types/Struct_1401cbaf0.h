@@ -11,9 +11,9 @@
 
 struct Struct_1401cbaf0 {
     int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t next;                             // 08  std::int64_t  // src: GUESS (confidence: medium) (link to the next list node, replaced while nodes are freed)
 };
 
 static_assert(sizeof(Struct_1401cbaf0) == 0x10, "Struct_1401cbaf0 layout");
 static_assert(offsetof(Struct_1401cbaf0, unk00) == 0x00, "Struct_1401cbaf0 layout");
-static_assert(offsetof(Struct_1401cbaf0, unk08) == 0x08, "Struct_1401cbaf0 layout");
+static_assert(offsetof(Struct_1401cbaf0, next) == 0x08, "Struct_1401cbaf0 layout");

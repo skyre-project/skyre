@@ -237,7 +237,7 @@ extern "C" char sub_140d13d30(GASObject* owner /* src: GUESS (medium) */, GASEnv
     }
     char flag63 = 0;
     Rec rec52;
-    findRec(&rec52, (char*)environment, (char*)&owner->unk18, (long long*)a3);
+    findRec(&rec52, (char*)environment, (char*)&owner->members, (long long*)a3);
     long long recIndex;
     if (!recValid(rec52)) {
         for (Struct_140d13d30_obj* obj = (Struct_140d13d30_obj*)*(char**)&owner->RefCount; obj; obj = (Struct_140d13d30_obj*)obj->prototype) {

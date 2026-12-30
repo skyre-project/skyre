@@ -999,7 +999,7 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) 
             BSFixedString_assign_b11e0(&MistMenu_LogoNIF, srcRef);
             Struct_140965490* oldNode = (Struct_140965490*)((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel;  // src: GUESS (medium)
             if (oldNode) {
-                if ((((oldNode->unk0C) & 0x70000000u) + 0xd0000000u & 0xefffffffu) == 0) {
+                if ((((oldNode->refCountAndState) & 0x70000000u) + 0xd0000000u & 0xefffffffu) == 0) {
                     BSFadeNode* child = (BSFadeNode*)((Struct_140965490_unkC0*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel))->loadedModel;  // src: GUESS (low)
                     if (child)
                         UI3DSceneManager_pInstance->DetachChild(child);

@@ -10,12 +10,12 @@
 
 
 struct Struct_14025ea10 {
-    uint8_t unk00;                            // 00  std::uint8_t
+    uint8_t sortKey;                          // 00  std::uint8_t  // src: GUESS (confidence: low) (list is kept ordered by it, zero means entry is not used)
     unsigned char _pad_1[0x7];
     void* fileName;                           // 08  // src: FO4_PDB (confidence: high) BGSDebrisData::pFileName (old: unk08)
     unsigned char _pad_10[0x30];
 };
 
 static_assert(sizeof(Struct_14025ea10) == 0x40, "Struct_14025ea10 layout");
-static_assert(offsetof(Struct_14025ea10, unk00) == 0x00, "Struct_14025ea10 layout");
+static_assert(offsetof(Struct_14025ea10, sortKey) == 0x00, "Struct_14025ea10 layout");
 static_assert(offsetof(Struct_14025ea10, fileName) == 0x08, "Struct_14025ea10 layout");

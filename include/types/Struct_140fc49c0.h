@@ -17,7 +17,7 @@ struct Struct_140fc49c0 {
     void* unk20;                              // 20
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
-    void* unk38;                              // 38
+    void* head;                               // 38  // src: GUESS (confidence: medium) (first node of the list that is taken apart)
     uint32_t unk40;                           // 40  std::uint32_t
     unsigned char _pad_44[0x4];
 };
@@ -30,5 +30,5 @@ static_assert(offsetof(Struct_140fc49c0, unk18) == 0x18, "Struct_140fc49c0 layou
 static_assert(offsetof(Struct_140fc49c0, unk20) == 0x20, "Struct_140fc49c0 layout");
 static_assert(offsetof(Struct_140fc49c0, unk28) == 0x28, "Struct_140fc49c0 layout");
 static_assert(offsetof(Struct_140fc49c0, unk30) == 0x30, "Struct_140fc49c0 layout");
-static_assert(offsetof(Struct_140fc49c0, unk38) == 0x38, "Struct_140fc49c0 layout");
+static_assert(offsetof(Struct_140fc49c0, head) == 0x38, "Struct_140fc49c0 layout");
 static_assert(offsetof(Struct_140fc49c0, unk40) == 0x40, "Struct_140fc49c0 layout");

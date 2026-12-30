@@ -6282,8 +6282,8 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
         Struct_1406d7850* timer = (Struct_1406d7850*)*(long long*)&this->castPowerItems;  // src: GUESS (medium)
         Struct_1406d7850* prevTimer = 0;  // src: GUESS (medium)
         while (timer != 0) {
-            if (0.0f <= timer->unk08) {
-                timer->unk08 = timer->unk08 - deltaTime;
+            if (0.0f <= timer->remainingTime) {
+                timer->remainingTime = timer->remainingTime - deltaTime;
                 prevTimer = timer;
                 timer = (Struct_1406d7850*)timer->next;
             } else {

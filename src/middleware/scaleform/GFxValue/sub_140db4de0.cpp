@@ -15,7 +15,7 @@ extern "C" __int64 sub_140db4de0(void* object /* src: GUESS (low) */) {
     Struct_140d5f3f0* unkB0 = self->unkB0;
     if (unkB0) {
         void* m = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)m)->vtbl->Free((GMemoryHeap*)m, unkB0->unk00);
+        ((GMemoryHeap*)m)->vtbl->Free((GMemoryHeap*)m, unkB0->buffer);
         m = GMemory_pGlobalHeap;
         ((GMemoryHeap*)m)->vtbl->Free((GMemoryHeap*)m, self->unkB0);
     }

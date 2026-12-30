@@ -32,7 +32,7 @@ void VCombatPathingSearchPolicyStandard::Destruct_140860a70() {
     SKD_FN(140860a70);
     VCombatPathingSearchPolicyStandard* self /* src: GUESS (medium) */ = this;
     TearScope g;
-    char* elements = (char*)self->unk70;  // src: GUESS (medium) array base at +0x70
+    char* elements = (char*)self->entries;  // src: GUESS (medium) array base at +0x70
     unsigned int* count = &self->unk80;  // src: GUESS (medium) element count at +0x80
     if (elements) {
         if (*count) {
@@ -43,11 +43,11 @@ void VCombatPathingSearchPolicyStandard::Destruct_140860a70() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unk70);
+        BSTArrayHeapAllocator_Deallocate(&self->entries);
         *count = 0;
     }
     BSTArrayBase_dtor_e0ca0(count);
-    BSTArrayHeapAllocator_dtor(&self->unk70);
+    BSTArrayHeapAllocator_dtor(&self->entries);
     BSPathingLocation_dtor_b6ab0(&self->unk38);
     BSPathingLocation_dtor_b6ab0(&self->unk08);
     Struct_140860a70_refObj* refObj = (Struct_140860a70_refObj*)self->unk00;  // src: GUESS (medium) refcounted pointer at +0

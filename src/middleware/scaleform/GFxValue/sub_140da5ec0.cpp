@@ -30,7 +30,7 @@ extern "C" char sub_140da5ec0(GASFnCall* fnCall) {
     if (fnCall->NArgs <= 1) {
         Struct_140d18bb0* result = (Struct_140d18bb0*)fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);
-        result->unk00 = 2;
+        result->valueType = 2;
         result->unk08 = 0;
     } else {
         char buffer[32];
@@ -68,7 +68,7 @@ extern "C" char sub_140da5ec0(GASFnCall* fnCall) {
             bool unk08 = v15lo >= pointX && pointX >= v14lo && upperY >= pointY && pointY >= v14hi;
             Struct_140d18bb0* result = (Struct_140d18bb0*)fnCall->Result;
             GASValue_DropRefs((unsigned char*)result);
-            result->unk00 = 2;
+            result->valueType = 2;
             result->unk08 = unk08;
             GASValue_dtor(buffer);
             GASValue_dtor(pointArgument);

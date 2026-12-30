@@ -11,7 +11,7 @@
 
 
 struct BSResourceCacheSlot {
-    void* unk00;                              // 00
+    void* owner;                              // 00  // src: GUESS (confidence: medium) (passed to the constructor of the loaded terrain block)
     int32_t refCount;                         // 08  std::int32_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     int32_t unk0C;                            // 0C  std::int32_t
     void* payload;                            // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
@@ -20,7 +20,7 @@ struct BSResourceCacheSlot {
 };
 
 static_assert(sizeof(BSResourceCacheSlot) == 0x28, "BSResourceCacheSlot layout");
-static_assert(offsetof(BSResourceCacheSlot, unk00) == 0x00, "BSResourceCacheSlot layout");
+static_assert(offsetof(BSResourceCacheSlot, owner) == 0x00, "BSResourceCacheSlot layout");
 static_assert(offsetof(BSResourceCacheSlot, refCount) == 0x08, "BSResourceCacheSlot layout");
 static_assert(offsetof(BSResourceCacheSlot, unk0C) == 0x0C, "BSResourceCacheSlot layout");
 static_assert(offsetof(BSResourceCacheSlot, payload) == 0x10, "BSResourceCacheSlot layout");

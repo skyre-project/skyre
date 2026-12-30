@@ -6,6 +6,6 @@
 extern "C" DialogueSoundQueueNode* sub_1405edf10(DialogueSpeakerRecord* speaker /* src: GUESS (medium) */) {
     DialogueSoundQueueNode* p = speaker->topicRecord;
     if (p)
-        return p->unk00;
+        return p->response;
     return p;
 }

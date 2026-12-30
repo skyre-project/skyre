@@ -84,17 +84,17 @@ void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* sr
                 // Destination count grows to cover this index; track the sentinel-slot count.
                 dst->unk92 = count + 1;
                 if (*(void**)(srcBase + byteOff) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
-                    ++dst->unk94;
+                    ++dst->usedEntryCount;
                 dstBase = dst->unk88;
             } else {
                 dstBase = dst->unk88;
                 Opaque_140fe0b60_oldVal* oldVal = (Opaque_140fe0b60_oldVal*)*(void**)(dstBase + byteOff);  // src: GUESS (medium) (value being overwritten)
                 if (*(void**)(srcBase + byteOff) != NiTObjectArray_SetAtGrow_static_pNiRefObject) {
                     if (oldVal == NiTObjectArray_SetAtGrow_static_pNiRefObject)
-                        ++dst->unk94;
+                        ++dst->usedEntryCount;
                 } else {
                     if (oldVal != NiTObjectArray_SetAtGrow_static_pNiRefObject)
-                        --dst->unk94;
+                        --dst->usedEntryCount;
                 }
             }
             Struct_140fe0b60_newObj* newObj = (Struct_140fe0b60_newObj*)*(char**)(srcBase + byteOff);  // src: GUESS (medium) (refcounted object from source)

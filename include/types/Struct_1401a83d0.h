@@ -10,8 +10,8 @@
 
 
 struct Struct_1401a83d0 {
-    void* unk00;                              // 00
+    void* queuedHandles;                      // 00  // src: GUESS (confidence: medium) (passed as the queued handles object when adding a request)
 };
 
 static_assert(sizeof(Struct_1401a83d0) == 0x8, "Struct_1401a83d0 layout");
-static_assert(offsetof(Struct_1401a83d0, unk00) == 0x00, "Struct_1401a83d0 layout");
+static_assert(offsetof(Struct_1401a83d0, queuedHandles) == 0x00, "Struct_1401a83d0 layout");

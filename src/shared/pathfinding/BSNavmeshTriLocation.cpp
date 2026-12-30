@@ -35,11 +35,11 @@ char* BSNavmeshTriLocation::Construct_141237db0(void* src__p) {
     // copies a 0x1C-byte record; first qword is the result of sub_1411deea0 on src's pointer
     (*(unsigned long long*)&dst->unk00) = BSNavmesh_QNavmeshInfo((char*)src->navmesh);  // src: GUESS (low)
     dst->unk08 = src->triangleIndex;
-    (*(unsigned long long*)&dst->unk10) = 0;
-    (*(unsigned int*)&dst->unk18) = 0;
-    *(unsigned int*)&(*(unsigned long long*)&dst->unk10) = src->x;
+    (*(unsigned long long*)&dst->x) = 0;
+    (*(unsigned int*)&dst->z) = 0;
+    *(unsigned int*)&(*(unsigned long long*)&dst->x) = src->x;
     ((Struct_141237db0_dst_2*)dst)->y = src->y;
-    (*(unsigned int*)&dst->unk18) = src->z;
+    (*(unsigned int*)&dst->z) = src->z;
     return (char*)dst;  // src: GUESS (low)
 }
 
@@ -57,7 +57,7 @@ int BSNavmeshTriLocation::Print(char* apBuffer /* name src: FO4_PDB */, unsigned
     return crt_sprintf_s_18990(apBuffer, aiSize, "(Nav 0x%08x, Tri %d, (%g, %g, %g)",
                                navId,
                                record->unk08,
-                               (double)record->unk10,
+                               (double)record->x,
                                (double)record->unk14,
-                               (double)record->unk18);
+                               (double)record->z);
 }

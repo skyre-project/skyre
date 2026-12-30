@@ -53,7 +53,7 @@ struct hkpSphereCapsuleAgent : public hkpIterativeLinearCastAgent {
 
     // flat union member was: const hkpSphereCapsuleAgent_vtbl* vtbl;       // classhdr: vtable access
 
-    uint16_t unk18;                           // 18
+    uint16_t contactPointId;                  // 18  // src: GUESS (confidence: medium) (id returned by the contact manager, 0xFFFF means none)
     unsigned char _pad_1A[0x6];
 };
 
@@ -61,4 +61,4 @@ static_assert(sizeof(hkpSphereCapsuleAgent) == 0x20, "hkpSphereCapsuleAgent layo
 static_assert(offsetof(hkpSphereCapsuleAgent, memSizeAndFlags) == 0x08, "hkpSphereCapsuleAgent layout");
 static_assert(offsetof(hkpSphereCapsuleAgent, referenceCount) == 0x0A, "hkpSphereCapsuleAgent layout");
 static_assert(offsetof(hkpSphereCapsuleAgent, contactMgr) == 0x10, "hkpSphereCapsuleAgent layout");
-static_assert(offsetof(hkpSphereCapsuleAgent, unk18) == 0x18, "hkpSphereCapsuleAgent layout");
+static_assert(offsetof(hkpSphereCapsuleAgent, contactPointId) == 0x18, "hkpSphereCapsuleAgent layout");

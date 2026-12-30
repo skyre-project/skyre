@@ -19,7 +19,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a2c118* sub_140d5b260(GVClass_141a2c118* self, char flags) {
     *(void**)self = DAT_141a2c020;
-    self->unk20 = DAT_141a2c068;
+    self->objectInterface = DAT_141a2c068;
     self->unk78 = DAT_141a2c110;
     GASPrototypeBase_dtor((Rec*)&self->unk78);
     int* rc = (int*)self->unk68;

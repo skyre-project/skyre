@@ -190,10 +190,10 @@ NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (me
         ++bhkPhantom_iCount;
         *(void**)clone = bhkShapePhantom_vftable;
         ++bhkShapePhantom_iCount;
-        clone->unk28 = 0;
+        clone->phantomFlags = 0;
         *(void**)clone = bhkCachingShapePhantom_vftable;
         ++g_bhkCachingShapePhantom_count;
-        clone->unk28 = 0;
+        clone->phantomFlags = 0;
     } else {
         clone = 0;
     }

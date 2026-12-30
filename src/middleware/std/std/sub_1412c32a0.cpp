@@ -26,7 +26,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1412c32a0(_Ref_count_obj* self) {
-    Struct_1412c32a0_b* b = (Struct_1412c32a0_b*)&self->unk10;
+    Struct_1412c32a0_b* b = (Struct_1412c32a0_b*)&self->payload;
     FreeBlockAndNull((void**)&b->unk90);
     BSTArray_dtor_85690(&b->items);
     if (b->entries) {

@@ -1300,8 +1300,8 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             }
             if (hostile && aggr) {
                 unsigned char left = BIT(h->hitFlags, 17);  // src: GUESS (low) (left-hand flag)
-                if (aggr->unkF8) {
-                    InventoryEntryData* eq = (InventoryEntryData*)((void** (*)(void*, bool))AIProcess_GetCurrentWeapon)(aggr->unkF8, left);  // src: GUESS (medium) (equipped weapon)
+                if (aggr->currentProcess) {
+                    InventoryEntryData* eq = (InventoryEntryData*)((void** (*)(void*, bool))AIProcess_GetCurrentWeapon)(aggr->currentProcess, left);  // src: GUESS (medium) (equipped weapon)
                     if (eq) {
                         MagicItem* ench = eq->GetEnchantment();  // src: GUESS (medium) (weapon enchantment)
                         if (ench) Actor_HandleKillBlowRecharge(aggr, this, eq->object, ench, (unsigned)left ^ 1);
@@ -1498,7 +1498,7 @@ noAggrSrc:
     }
 done: {
     CombatController* combat = this->combatController;  // src: GUESS (medium) (combat controller)
-    if (aggr && aggr->unkF8 && AIProcess_GetMiddleHigh_PreventCombat(aggr->unkF8)) {
+    if (aggr && aggr->currentProcess && AIProcess_GetMiddleHigh_PreventCombat(aggr->currentProcess)) {
         char* old = aggrP.p;  // src: GUESS (low) (previous aggressor)
         aggrP.p = 0;
         aggr = 0;

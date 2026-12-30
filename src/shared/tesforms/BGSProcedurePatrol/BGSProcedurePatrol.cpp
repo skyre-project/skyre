@@ -961,11 +961,11 @@ __forceinline void Walk(BGSProcedureBase* patrol, Struct_1404797c0* context, Act
 // Conditional property update: query flags via sub_14045c380, call sub_1407bc200, then release a refcounted temp.
 long long BGSProcedurePatrol::InitExecState(Struct_1404792c0* ctx /* src: GUESS (low) */) {
     SKD_FN(1404792c0);
-    TESObjectREFR* srcObj = (TESObjectREFR*)(*(long long*)ctx->unk00);  // src: GUESS (low)
+    TESObjectREFR* srcObj = (TESObjectREFR*)(*(long long*)ctx->actorSlot);  // src: GUESS (low)
     Struct_1404792c0_state* state = (Struct_1404792c0_state*)ctx->unk08;  // src: GUESS (medium)
     long long ret = PatrolActorPackageData_QHasPatrolPoints((char*)state->patrolData);  // src: GUESS (medium)
     if (!(char)ret) {
-        Struct_1404792c0_info* info = (Struct_1404792c0_info*)ctx->unk00;  // src: GUESS (medium)
+        Struct_1404792c0_info* info = (Struct_1404792c0_info*)ctx->actorSlot;  // src: GUESS (medium)
         long long args[2];  // src: GUESS (medium)
         args[0] = (long long)srcObj;
         args[1] = info->owner;
@@ -980,16 +980,16 @@ long long BGSProcedurePatrol::InitExecState(Struct_1404792c0* ctx /* src: GUESS 
         RefRel g = {(char*)refTemp};  // src: GUESS (medium)
         bool ok = false;  // src: GUESS (medium)
         if (refTemp) {
-            Struct_1404792c0_hA* hA = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 2u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->package);  // src: GUESS (low)
+            Struct_1404792c0_hA* hA = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 2u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->actorSlot)->package);  // src: GUESS (low)
             bool flagA = hA ? ((hA->flags) & 2) != 0 : false;  // src: GUESS (low)
-            Struct_1404792c0_hA* hB = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 3u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->package);  // src: GUESS (low)
+            Struct_1404792c0_hA* hB = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 3u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->actorSlot)->package);  // src: GUESS (low)
             bool flagB = hB ? ((hB->flags) & 2) != 0 : false;  // src: GUESS (low)
             int flagsArg = flags;  // src: GUESS (low)
             PatrolActorPackageData_Init((char*)state->patrolData, srcObj, &flagsArg, flagA, flagB, 0);
             ok = PatrolActorPackageData_QHasPatrolPoints((char*)state->patrolData);
         }
         if (ok) {
-            Struct_1404792c0_found2* found2 = (Struct_1404792c0_found2*)BGSProcedureBase_ParameterArray_GetParam(base, 1u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->package);  // src: GUESS (medium)
+            Struct_1404792c0_found2* found2 = (Struct_1404792c0_found2*)BGSProcedureBase_ParameterArray_GetParam(base, 1u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->actorSlot)->package);  // src: GUESS (medium)
             if (found2) {
                 state->patrolValue = found2->patrolValue;
                 ret = (long long)found2;
@@ -1043,14 +1043,14 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
     RelGuard g;
     g.p = 0;
     Struct_140479550_v4* patrolState = (Struct_140479550_v4*)context->unk08;
-    Actor* patrolActor = (Actor*)(((long long*)context->unk00)[0]);
+    Actor* patrolActor = (Actor*)(((long long*)context->processParams)[0]);
     unsigned patrolRefHandle;  // sub_1407bc520 stores a dword handle
     unsigned furnitureHandle;  // sub_140725300 stores a dword handle
     TESObjectREFR* patrolRef = 0;
     if (!PatrolActorPackageData_QHasPatrolPoints((char*)patrolState->patrolData)) {
         ((void (*)(char*, long long**))(*(const BGSProcedurePatrol_vtbl**)this)->InitExecState)((char*)this, (long long**)context);
     }
-    char* mountInput = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)context->unk00)->package);
+    char* mountInput = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)context->processParams)->package);
     if (mountInput && (mountInput[8] & 2) && Actor_CanUseMount(patrolActor)) {
         Actor_FindHorsetoRideOnLoad(patrolActor);
     }
@@ -1100,7 +1100,7 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
                             sitSleepState->InitSleep((unsigned long long)stateBuf);
                         else
                             sitSleepState->InitSit((unsigned long long)stateBuf);
-                        r = Actor_PutActorInChairBedQuick((char*)((long long*)context->unk00)[0], patrolTarget, markerIndex);
+                        r = Actor_PutActorInChairBedQuick((char*)((long long*)context->processParams)[0], patrolTarget, markerIndex);
                     }
                 }
             }
@@ -1811,7 +1811,7 @@ __int64 BGSProcedurePatrol::StartAtRefBehavior(Struct_1404797c0* args /* src: GU
         Actor* obj = (Actor*)(*(__int64*)slot);  // src: GUESS (medium)
         AIProcess* subObj = obj->currentProcess;  // src: GUESS (medium)
         if (subObj) {
-            *(unsigned int*)&((Struct_14047b5c0*)state->patrolData)->unk0C = 0;
+            *(unsigned int*)&((Struct_14047b5c0*)state->patrolData)->waitedTime = 0;
             ((Struct_14047b5c0*)state->patrolData)->unk08 = 3;
             Actor_ClearLookAtTarget(obj);  // retail 0x14047a49b: rcx = *a2[0] (still live)
             unsigned queryHandle;  // src: GUESS (medium)

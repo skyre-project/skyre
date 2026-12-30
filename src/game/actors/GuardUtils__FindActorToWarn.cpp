@@ -62,7 +62,7 @@ long long* GuardUtils__FindActorToWarn::FindActorToWarn(Actor* valueA /* src: GU
     self->quest = (long long)valueB;
     ((Struct_1404473d0_self*)((long long*)self))->radius = radius;
     self->unk18 = 0;
-    *(long long*)&self->unk20 = refObj;
+    *(long long*)&self->currentGuard = refObj;
     self->suspiciousOf = valueD;
     self->unk38 = pos;
     ((Struct_1404473d0_self*)((long long*)self))->distanceSquared = 0;
@@ -74,8 +74,8 @@ long long* GuardUtils__FindActorToWarn::FindActorToWarn(Actor* valueA /* src: GU
     ((Struct_1404473d0_self*)((long long*)self))->hasOwner = flag;
     self->unk44 = ((Struct_1404473d0_self*)((long long*)self))->radius * ((Struct_1404473d0_self*)((long long*)self))->radius;
     if (refObj != 0) {
-        float dy = pos[1] - ((Struct_1404473d0_unk20*)self->unk20)->posY;  // src: GUESS (high) y delta to ref location
-        float dx = pos[0] - ((Struct_1404473d0_unk20*)self->unk20)->posX;  // src: GUESS (high) x delta to ref location
+        float dy = pos[1] - ((Struct_1404473d0_unk20*)self->currentGuard)->posY;  // src: GUESS (high) y delta to ref location
+        float dx = pos[0] - ((Struct_1404473d0_unk20*)self->currentGuard)->posX;  // src: GUESS (high) x delta to ref location
         *(float*)&((Struct_1404473d0_self*)((long long*)self))->distanceSquared = dy * dy + dx * dx;
     }
     return ((long long*)self);

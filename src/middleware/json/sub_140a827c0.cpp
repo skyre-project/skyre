@@ -62,9 +62,9 @@ extern "C" bool sub_140a827c0(Struct_140a88ca0* self /* src: GUESS (medium) */, 
         unsigned t = ((unsigned)negative ^ old) & 0x100;
         *(unsigned*)&lastSegmentedElement->flags = old ^ t;
         f.flags = negative ^ (int)t;
-        long long startOffset = object->unk08 - (long long)self->unk70;
+        long long startOffset = object->unk08 - (long long)self->documentBegin;
         *(long long*)(GetLastSegmentedElement(self) + 0x18) = startOffset;
-        long long endOffset = object->unk10 - (long long)self->unk70;
+        long long endOffset = object->unk10 - (long long)self->documentBegin;
         *(long long*)(GetLastSegmentedElement(self) + 0x20) = endOffset;
         result = true;
     }

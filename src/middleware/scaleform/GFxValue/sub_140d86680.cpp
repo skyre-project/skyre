@@ -93,7 +93,7 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
         void* mm = GMemory_pGlobalHeap;
         Struct_140d854c0* newTable = (Struct_140d854c0*)(*(MmAlloc*)(*(char**)mm + 0x70))(mm, heapOwner, (cap << 5) + 0x10, &flags);
         newTable->unk00 = 0;
-        newTable->unk08 = cap - 1;
+        newTable->sizeMask = cap - 1;
         for (unsigned long long k = 0; k != cap; ++k)
             E((unsigned long long*)newTable, k)
             [2] = 0xFFFFFFFFFFFFFFFEULL;
@@ -108,7 +108,7 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
                     GString__DataDesc* sp = (GString__DataDesc*)(slot->key & ~3ULL);
                     unsigned long long h = GString_BernsteinHashFunctionCIS(&sp->Data[0], *(unsigned long long*)sp & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
                     BSTHashMap_CheckAndGrow_857b0((unsigned long long**)&newTable, heapOwner);
-                    unsigned long long b = newTable->unk08 & h;
+                    unsigned long long b = newTable->sizeMask & h;
                     ++newTable->unk00;
                     Struct_140d854c0* base = newTable;
                     Struct_140d86680_e* e = (Struct_140d86680_e*)E((unsigned long long*)base, b);
@@ -120,7 +120,7 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
                     } else {
                         unsigned long long f = b;
                         do {
-                            f = base->unk08 & (f + 1);
+                            f = base->sizeMask & (f + 1);
                         } while (E((unsigned long long*)base, f)[2] != 0xFFFFFFFFFFFFFFFEULL);
                         Struct_140d86680_e* fe = (Struct_140d86680_e*)E((unsigned long long*)base, f);
                         if (e->homeIndex == b) {

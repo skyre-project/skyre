@@ -5,10 +5,10 @@ extern "C" void GFxFillStyle_SetFillType(void* p, int z);  // 140e061b0
 extern "C" int GFxDrawingContext_AddFillStyle(void* obj, void* p);  // 140e06be0
 
 extern "C" int sub_140e07370(GFxDrawingContext* self, int rgba /* src: GUESS (medium) */) {
-    GFxFillStyle_SetFillType(&self->unk60, 0);
+    GFxFillStyle_SetFillType(&self->fillStyle, 0);
     void* unk10 = (void*)self->Shapes;
     self->FillStyle_RawColor = rgba;
-    int r = GFxDrawingContext_AddFillStyle(unk10, &self->unk60);
+    int r = GFxDrawingContext_AddFillStyle(unk10, &self->fillStyle);
     self->PathPacker_Fill0 = r;
     self->PathPacker_Fill1 = 0;
     return r;

@@ -336,11 +336,11 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
         ++bhkPhantom_iCount;
         *(void**)ph = vtbl_1418286a8;
         ++bhkShapePhantom_iCount;
-        ph->unk28 = 0;
+        ph->phantomFlags = 0;
         *(void**)ph = vtbl_141828848;
         ph->Init((unsigned int*)ci);
         ++bhkSimpleShapePhantom_iCount;
-        ph->unk28 = 0;
+        ph->phantomFlags = 0;
     }
     NiRefObject* old = (NiRefObject*)self->phantom;  // src: GUESS (high) -- previous phantom at this+0x220
     if (((char*)old) != (char*)ph) {

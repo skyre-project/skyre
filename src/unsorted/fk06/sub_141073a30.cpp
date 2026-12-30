@@ -297,10 +297,10 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         if (poseCapacity < count) {
             int twiceLimit = 2 * poseCapacity;
             int grownTarget = count < twiceLimit ? twiceLimit : count;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&unk18->unk28, grownTarget, 0x10);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&unk18->entries, grownTarget, 0x10);
         }
-        int unk30 = unk18->unk30;
-        char* unk28 = (char*)unk18->unk28;
+        int unk30 = unk18->entryCount;
+        char* unk28 = (char*)unk18->entries;
         int surplus = unk30 - count - 1;
         if (surplus >= 0) {
             char* cursor = unk28 + 0x10 * ((long long)count + surplus);
@@ -309,8 +309,8 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
                 cursor -= 0x10;
                 --surplus;
             } while (surplus >= 0);
-            unk30 = unk18->unk30;
-            unk28 = (char*)unk18->unk28;
+            unk30 = unk18->entryCount;
+            unk28 = (char*)unk18->entries;
         }
         char* dstCursor = unk28 + 0x10LL * unk30;
         s64 growth = count - unk30;
@@ -324,7 +324,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
                 --growth;
             } while (growth);
         }
-        unk18->unk30 = count;
+        unk18->entryCount = count;
 
         curRagdollController = ragdollController;
         Struct_141073a30_v31* animRecord = (Struct_141073a30_v31*)((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton;

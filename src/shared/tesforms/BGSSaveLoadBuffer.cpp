@@ -11,5 +11,5 @@ void BGSSaveLoadBuffer::AllocateBuffer(unsigned size) {
     SKD_FN(140639260);
     Struct_1406385f0* out = (Struct_1406385f0*)this;
     TagScope t(0x5b);
-    out->unk00 = MMAlloc18(size);
+    out->buffer = MMAlloc18(size);
 }

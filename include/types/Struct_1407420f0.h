@@ -11,9 +11,9 @@
 
 struct Struct_1407420f0 {
     int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t next;                             // 08  std::int64_t  // src: GUESS (confidence: medium) (becomes the new list head when the first node is taken)
 };
 
 static_assert(sizeof(Struct_1407420f0) == 0x10, "Struct_1407420f0 layout");
 static_assert(offsetof(Struct_1407420f0, unk00) == 0x00, "Struct_1407420f0 layout");
-static_assert(offsetof(Struct_1407420f0, unk08) == 0x08, "Struct_1407420f0 layout");
+static_assert(offsetof(Struct_1407420f0, next) == 0x08, "Struct_1407420f0 layout");

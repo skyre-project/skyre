@@ -56,7 +56,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
     Struct_140d96270* fieldState = (Struct_140d96270*)self->textDocView;  // src: GUESS (medium)
     uint64_t insertLen = textLen;  // src: GUESS (medium)
     const unsigned short* srcText = text;  // src: GUESS (medium)
-    Struct_140d94d30* editor = fieldState->unk180;  // src: GUESS (medium)
+    Struct_140d94d30* editor = fieldState->editor;  // src: GUESS (medium)
     if (!editor)
         return;
     GFxTextCompositionString* textObj = (GFxTextCompositionString*)editor->unk28;  // src: GUESS (medium)

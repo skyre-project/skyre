@@ -176,7 +176,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             char* rootEnv = getRoot((char*)self);
             GASRectangleObject* rectObject = (GASRectangleObject*)GASValue_ToObject(newVal, rootEnv);
             typedef int (*ClassIdFn)(void*);
-            if (rectObject && ((ClassIdFn)((void**)rectObject->unk20)[0x10 / 8])(&rectObject->unk20) == 0x11) {
+            if (rectObject && ((ClassIdFn)((void**)rectObject->objectInterface)[0x10 / 8])(&rectObject->objectInterface) == 0x11) {
                 double rect[4];
                 rect[0] = rect[1] = rect[2] = rect[3] = 0;
                 GASRectangleObject_GetProperties_a8cf0((char*)rectObject, rootEnv, rect);

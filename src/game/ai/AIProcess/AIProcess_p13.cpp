@@ -5390,7 +5390,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
                 BaseExtraList* unk00 = nullptr;
                 Struct_1407309b0* unk08 = packageTargetForm->extraLists;
                 if (unk08) {
-                    unk00 = (BaseExtraList*)unk08->unk00;
+                    unk00 = (BaseExtraList*)unk08->extraList;
                 }
                 int unk14 = 0;
                 if (unk00) {
@@ -5418,7 +5418,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
                 } else {
                     Struct_1407309b0* holderInfo = packageTargetForm->extraLists;
                     if (holderInfo) {
-                        unk00 = (BaseExtraList*)holderInfo->unk00;
+                        unk00 = (BaseExtraList*)holderInfo->extraList;
                     }
                     char* unk54 = nullptr;
                     PackageLocation* packageLocation = (PackageLocation*)(*(char**)&pkg->packLoc);

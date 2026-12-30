@@ -296,9 +296,9 @@ int BSFaceGenDB__FG::Request(char* Source, Struct_1404291e0* outHandle /* src: G
     char* resolvedPath = ((char* (*)(char* dst, unsigned long long size, char* a, char* b))BSResource_PrepareName)(Destination, 0x104, Source, "meshes\\");  // src: GUESS (medium)
     int status = sub_14042f9c0((*(void**)&BSResource_EntryDB_BSFaceGenDB_pInstance), resolvedPath, outHandle, true, prio, &flagArg);  // src: GUESS (medium)
     if (status && status != 6) {
-        Struct_14042fb00* old = outHandle->unk00;  // src: GUESS (high)
+        Struct_14042fb00* old = outHandle->entry;  // src: GUESS (high)
         if (old) {
-            outHandle->unk00 = 0;
+            outHandle->entry = 0;
             ((void (*)(Struct_14042fb00* p))BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release)(old);
             return status;  // src: GUESS (low)
         }

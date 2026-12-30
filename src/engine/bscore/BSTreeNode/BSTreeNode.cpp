@@ -611,7 +611,7 @@ void BSTreeNode::KillSkinnedTreeData() {
     if (this->switchNode == 0) {
         if (this->children.size != 0) {
             Struct_1401eeb10* childSlot = (Struct_1401eeb10*)this->children.data;  // src: GUESS (medium) first entry of children array
-            char* firstChild = (char*)childSlot->unk00;  // src: GUESS (medium) child read from array slot
+            char* firstChild = (char*)childSlot->firstChild;  // src: GUESS (medium) child read from array slot
             Struct_1414e9450_resolved* resolved = (Struct_1414e9450_resolved*)(*(char* (**)(char*))(*(char**)firstChild + 0x18))(firstChild);  // src: GUESS (medium) vfunc 0x18 result
             if (resolved) {
                 if (resolved->unk124 != 0) {

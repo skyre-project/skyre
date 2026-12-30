@@ -153,7 +153,7 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, con
         TESObjectCELL_TestRenderCostAt(cell, testPoint, params);
     } else {
         Struct_1402c5890* arr = (Struct_1402c5890*)*(char**)&(*(clib::BSTScatterTable*)&cell->navMeshes).pad00;
-        if (arr && arr->unk10) {
+        if (arr && arr->entryCount) {
             uint32_t i = 0;
             uint32_t count = 0;
             do {
@@ -167,7 +167,7 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, con
                 if (obj && _InterlockedExchangeAdd(&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 ++i;
-                count = arr->unk10;
+                count = arr->entryCount;
             } while (i < count);
 
             uint32_t j = 0;
@@ -210,7 +210,7 @@ extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, con
                         }
                     }
                     ++j;
-                } while (j < arr->unk10);
+                } while (j < arr->entryCount);
             }
         } else {
             Visitor vis;

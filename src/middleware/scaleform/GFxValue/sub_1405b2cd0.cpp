@@ -81,7 +81,7 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
             char* unk10 = (char*)&modConfirmCallback->reportModObjectInterface;
             modConfirmCallback->reportModObjectInterface = 0;
             modConfirmCallback->reportModType = (int)p->typeFlags;
-            modConfirmCallback->unk20 = movieObject->payload;
+            modConfirmCallback->reportModValue = movieObject->payload;
             if ((p->typeFlags & 0x40) != 0) {
                 Struct_140cf5a40* context = movieObject->objectInterface;
                 *(long long*)unk10 = (long long)movieObject->objectInterface;

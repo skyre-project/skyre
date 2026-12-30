@@ -81,7 +81,7 @@ extern "C" void sub_140e7abc0(GFxMorphCharacterDef* self, GFxMeshSet* meshSet, f
     GFxShapeBase_AddShapeToMesh((char*)&self->Shape, (char*)meshSet, pcompoundShape, (char*)context, (char*)scale9GridInfo);
     GCompoundShape_ctor(pcompoundShape);
     if (scale9GridInfo) {
-        if (scale9GridInfo->unk170) {
+        if (scale9GridInfo->imgAdjustmentCount) {
             GFxScale9GridInfo_ComputeImgAdjustMatrices((char*)scale9GridInfo);
             GFxMeshSet_SetImgAdjustMatrices((char*)meshSet, (char*)&scale9GridInfo->ImgAdjustments);
         }

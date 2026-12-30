@@ -66,7 +66,7 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
     Struct_141194c90_globalBase* globalBase = (Struct_141194c90_globalBase*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection((LPCRITICAL_SECTION)&globalBase->lock);
 
-    SegNode* node = (SegNode*)GHeapBookkeeper_Alloc((unsigned long long*)heap->unk10, 0x40);
+    SegNode* node = (SegNode*)GHeapBookkeeper_Alloc((unsigned long long*)heap->bookkeeper, 0x40);
     SegNode* result = nullptr;
     if (node) {
         node->segSize = 0x40;
@@ -80,12 +80,12 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
         if (dataSize) {
             u64 obtainedSize = 0;
             unsigned int obtainedAlign = 0;
-            void* sysAlloc = heap->unk08;
+            void* sysAlloc = heap->systemAllocator;
             typedef u64(__fastcall * AllocFn)(void*, u64, u64, u64*, unsigned int*);
             u64 rawAddr = (*(AllocFn*)(*(char**)sysAlloc + 0x38))(sysAlloc, dataSize, alignSize, &obtainedSize, &obtainedAlign);
             node->alignedAddr = rawAddr;
             if (!rawAddr) {
-                GHeapBookkeeper_Free((u64*)heap->unk10, (u64)node, node->segSize);
+                GHeapBookkeeper_Free((u64*)heap->bookkeeper, (u64)node, node->segSize);
                 LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->lock);
                 return 0;
             }
@@ -119,19 +119,19 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
             u64 curAddr = node->alignedAddr;
             if (!ok) {
                 typedef void(__fastcall * FreeFn)(void*, u64, u64, u64);
-                void* alloc1 = heap->unk08;
+                void* alloc1 = heap->systemAllocator;
                 (*(FreeFn*)(*(char**)alloc1 + 0x40))(
                     alloc1,
                     curAddr - delta,
                     curSize + delta,
                     1ULL << node->alignShift);
-                void* alloc2 = heap->unk08;
+                void* alloc2 = heap->systemAllocator;
                 (*(FreeFn*)(*(char**)alloc2 + 0x40))(
                     alloc2,
                     node->alignedAddr,
                     dataSize,
                     alignSize);
-                GHeapBookkeeper_Free((u64*)heap->unk10, (u64)node, node->segSize);
+                GHeapBookkeeper_Free((u64*)heap->bookkeeper, (u64)node, node->segSize);
                 LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->lock);
                 return 0;
             }

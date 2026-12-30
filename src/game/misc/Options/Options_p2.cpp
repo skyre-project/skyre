@@ -129,7 +129,7 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
     }
     statusB = 0;
     {
-        char* srcB = (char*)sourceB->unk38;  // src: GUESS (low)
+        char* srcB = (char*)sourceB->callbackImpl;  // src: GUESS (low)
         if (srcB)
             statusB = (*(long long (**)(void*, void*))(*(char**)srcB + 0))(srcB, resultB);
     }
@@ -147,11 +147,11 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
         }
     }
     {
-        char* cbB = (char*)sourceB->unk38;  // src: GUESS (low)
+        char* cbB = (char*)sourceB->callbackImpl;  // src: GUESS (low)
         if (cbB) {
             bool nz = (cbB != (char*)sourceB);
             ret = (*(long long (**)(void*, bool))(*(char**)cbB + 0x20))(cbB, nz);
-            sourceB->unk38 = 0;
+            sourceB->callbackImpl = 0;
         }
     }
     {

@@ -47,7 +47,7 @@ extern "C" void** sub_141307a70(void** out /* src: GUESS (medium) */, void* payl
     void* newBlock = obj;
     try {
         std_Ref_count_obj_ctor(obj, payload);
-        Struct_141307a70_v4* unk10 = (Struct_141307a70_v4*)&obj->unk10;
+        Struct_141307a70_v4* unk10 = (Struct_141307a70_v4*)&obj->payload;
         out[0] = unk10;
         out[1] = obj;
         if (unk10) {

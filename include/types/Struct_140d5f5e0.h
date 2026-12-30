@@ -17,7 +17,7 @@ struct Struct_140d5f5e0 {
     int32_t unk38;                            // 38  std::int32_t
     unsigned char _pad_3C[0xAC];
     void* unkE8;                              // E8
-    Struct_140da1da0* unkF0;                  // F0
+    Struct_140da1da0* stringContext;          // F0  // src: GUESS (confidence: medium) (context giving the string manager and the memory heap)
     uint8_t unkF8;                            // F8  std::uint8_t
     unsigned char _pad_F9[0x7];
 };
@@ -26,5 +26,5 @@ static_assert(sizeof(Struct_140d5f5e0) == 0x100, "Struct_140d5f5e0 layout");
 static_assert(offsetof(Struct_140d5f5e0, unk10) == 0x10, "Struct_140d5f5e0 layout");
 static_assert(offsetof(Struct_140d5f5e0, unk38) == 0x38, "Struct_140d5f5e0 layout");
 static_assert(offsetof(Struct_140d5f5e0, unkE8) == 0xE8, "Struct_140d5f5e0 layout");
-static_assert(offsetof(Struct_140d5f5e0, unkF0) == 0xF0, "Struct_140d5f5e0 layout");
+static_assert(offsetof(Struct_140d5f5e0, stringContext) == 0xF0, "Struct_140d5f5e0 layout");
 static_assert(offsetof(Struct_140d5f5e0, unkF8) == 0xF8, "Struct_140d5f5e0 layout");

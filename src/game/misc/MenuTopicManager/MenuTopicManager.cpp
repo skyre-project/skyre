@@ -1174,7 +1174,7 @@ long long MenuTopicManager::AdvanceCurrentResponse(char flag /* src: GUESS (low)
                 DialogueSoundQueueNode* nextNode = nextSlot->nextNode;  // src: GUESS (medium)
                 child->topicRecord = nextNode;
                 if (nextNode) {
-                    if (nextNode->unk00 && (!parent || (long long)parent->topic == (long long)child->unk50))
+                    if (nextNode->response && (!parent || (long long)parent->topic == (long long)child->unk50))
                         return TESObjectREFR_AdvanceDialogueMenu();
                 }
             }
@@ -1489,7 +1489,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
             MenuTopicManager_CreateMenuTopic(this, other, 0, true);
             void** listHeadSlot = (void**)&this->selectedResponseNode;  // src: GUESS (medium) (list head pointer)
             Struct_1405f1110* listHead = (Struct_1405f1110*)*listHeadSlot;  // src: GUESS (medium) (current head of the list)
-            if (!listHead || !listHead->unk00) {
+            if (!listHead || !listHead->dialogue) {
                 Struct_1405f1110* firstNode = (Struct_1405f1110*)this->dialogueList;  // src: GUESS (medium) (first node of the list)
                 *listHeadSlot = firstNode;
                 Struct_1405f1110* cursor = firstNode;  // src: GUESS (medium) (list iteration cursor)
@@ -1498,9 +1498,9 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
                     *listHeadSlot = cursor;
                 }
                 while (cursor) {
-                    if (!cursor->unk00)
+                    if (!cursor->dialogue)
                         break;
-                    Struct_1405eec80* node = (Struct_1405eec80*)cursor->unk00;  // src: GUESS (medium) (node under cursor)
+                    Struct_1405eec80* node = (Struct_1405eec80*)cursor->dialogue;  // src: GUESS (medium) (node under cursor)
                     Struct_1405ef4c0* baseForm = node->unk50;  // src: GUESS (low) (form referenced by node)
                     if (!baseForm || *(int*)(((char*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype) + 0x28 * (unsigned long long)baseForm->unk32) != 1)
                         break;

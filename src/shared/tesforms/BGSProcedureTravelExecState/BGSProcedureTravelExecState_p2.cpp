@@ -156,7 +156,7 @@ __forceinline void FollowDestination(Actor* actor, Destination* place, float rad
 void BGSProcedureTravelExecState::ProcessMiddleHigh(char*** processContext /* src: GUESS (medium) */ /* the BGSProcessContext */, char allowRepath /* src: GUESS (medium) */) {
     SKD_FN(1404893d0);
     using namespace travel;
-    Actor* const actor = (Actor*)((Struct_140463800*)*processContext)->unk00;
+    Actor* const actor = (Actor*)((Struct_140463800*)*processContext)->actor;
     Destination* const& place = (Destination* const&)this->destination;
     this->newPackage = false;  // bNewPackage
     AIProcess* const process = actor->currentProcess;

@@ -28,7 +28,7 @@ extern "C" void* sub_140c6f7e0(Struct_140c6f7e0_a1* reader /* src: GUESS (low) *
         hkMemoryAllocator* alloc = tls->heap;
         Struct_140c6f7e0* newEntry = (Struct_140c6f7e0*)alloc->blockAlloc(0x28);
         if (newEntry) {
-            newEntry->unk00 = 0;
+            newEntry->resolvedHandle = 0;
             newEntry->unk08 = 0;
             newEntry->unk10 = 0;
             newEntry->unk14 = 0x80000000u;

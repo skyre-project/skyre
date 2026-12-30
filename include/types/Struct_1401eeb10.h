@@ -10,13 +10,13 @@
 
 
 struct Struct_1401eeb10 {
-    void* unk00;                              // 00
+    void* firstChild;                         // 00  // src: GUESS (confidence: medium) (first entry of a node's children array)
     void* unk08;                              // 08
     unsigned char _pad_10[0x28];
     void* unk38;                              // 38
 };
 
 static_assert(sizeof(Struct_1401eeb10) == 0x40, "Struct_1401eeb10 layout");
-static_assert(offsetof(Struct_1401eeb10, unk00) == 0x00, "Struct_1401eeb10 layout");
+static_assert(offsetof(Struct_1401eeb10, firstChild) == 0x00, "Struct_1401eeb10 layout");
 static_assert(offsetof(Struct_1401eeb10, unk08) == 0x08, "Struct_1401eeb10 layout");
 static_assert(offsetof(Struct_1401eeb10, unk38) == 0x38, "Struct_1401eeb10 layout");

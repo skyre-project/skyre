@@ -865,7 +865,7 @@ char* BSFaceGenManager::GetCameraPosition() {
     // Sub-object at +0x10; fall back to the global default when it is null.
     Struct_140372ec0* inner = self->unk10;  // src: GUESS (medium)
     if (inner)
-        return (char*)&inner->unkA0;
+        return (char*)&inner->positionX;
     return NiPoint3_ZERO;
 }
 

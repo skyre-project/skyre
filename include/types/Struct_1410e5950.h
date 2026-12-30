@@ -10,7 +10,7 @@
 
 struct Struct_1410e5950 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* packedVertices;                     // 10  // src: GUESS (confidence: medium) (array of packed vertices decoded by index)
     unsigned char _pad_18[0x8];
     void* unk20;                              // 20
     unsigned char _pad_28[0x18];
@@ -18,6 +18,6 @@ struct Struct_1410e5950 {
 };
 
 static_assert(sizeof(Struct_1410e5950) == 0x48, "Struct_1410e5950 layout");
-static_assert(offsetof(Struct_1410e5950, unk10) == 0x10, "Struct_1410e5950 layout");
+static_assert(offsetof(Struct_1410e5950, packedVertices) == 0x10, "Struct_1410e5950 layout");
 static_assert(offsetof(Struct_1410e5950, unk20) == 0x20, "Struct_1410e5950 layout");
 static_assert(offsetof(Struct_1410e5950, unk40) == 0x40, "Struct_1410e5950 layout");

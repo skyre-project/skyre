@@ -71,7 +71,7 @@ extern "C" void** sub_1405068c0(void* ignoredOwner /* src: GUESS (low) unused */
                 } else {
                     nextLeft = left + 3;
                     leftNode = left;
-                    left = (void**)((Struct_1405068c0_a0*)left)->unk18;
+                    left = (void**)((Struct_1405068c0_a0*)left)->next;
                     --leftLen;
                     *tail = leftNode;
                     tail = (void***)nextLeft;

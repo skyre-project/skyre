@@ -61,7 +61,7 @@ extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */)
         if (state) {
             Struct_140d9e690* slotPtr = GFxTextDocView_GetText((char*)self->textDocView, &savedHandle);  // src: GUESS (low)
             // Low two bits of the slot value are tag bits, masked off before use.
-            unsigned long long entry = (unsigned long long)slotPtr->unk00 & 0xFFFFFFFFFFFFFFFCull;  // src: GUESS (low)
+            unsigned long long entry = (unsigned long long)slotPtr->taggedText & 0xFFFFFFFFFFFFFFFCull;  // src: GUESS (low)
             GASStringNode* newHandle = (GASStringNode*)GASStringManager_CreateStringNode_0a130(  // src: GUESS (low)
                 target->unkF0->StringManager,
                 (char*)(entry + 0xC),

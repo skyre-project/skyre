@@ -144,13 +144,13 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
                     DetectionState* state = candidate->RequestDetectionState(apTarget, 3);  // src: GUESS (medium)
                     if (state) {
                         if (state->lastDetectedTimeStamp > 0.0f && !state->has360LOS) {
-                            char* found1 = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (void*)cachedRef->unk10);  // src: GUESS (low)
+                            char* found1 = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (void*)cachedRef->packageData);  // src: GUESS (low)
                             BGSPackageDataLocation* entry1 = 0;  // src: GUESS (low)
                             BGSPackageDataLocation* entryBase1 = (BGSPackageDataLocation*)(found1 - 8);  // src: GUESS (low)
                             if (!found1)
                                 entryBase1 = 0;
                             entry1 = entryBase1;
-                            char* found2 = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (void*)cachedRef->unk10);  // src: GUESS (low)
+                            char* found2 = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (void*)cachedRef->packageData);  // src: GUESS (low)
                             BGSPackageDataLocation* entry2 = 0;  // src: GUESS (low)
                             if (found2)
                                 entry2 = (BGSPackageDataLocation*)(found2 - 8);
@@ -220,7 +220,7 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(Struct_14045c070* ctx /* src: GUESS (m
     if ((uint32_t)(((Struct_140475f10_ref*)ref)->unk34) != 0) {
         return;
     }
-    char* found = ((char* (*)(char* a1, uint32_t a2, char* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, (char*)ref->unk10);  // src: GUESS (low) (lookup by ref field)
+    char* found = ((char* (*)(char* a1, uint32_t a2, char* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, (char*)ref->packageData);  // src: GUESS (low) (lookup by ref field)
     IAITarget* node = (IAITarget*)(found ? (found - 8) : nullptr);  // src: GUESS (low) (node header behind found)
     char* pair[2];  // src: GUESS (low) (pair of base and ctx-linked object for the handle query)
     pair[0] = (char*)refBase;

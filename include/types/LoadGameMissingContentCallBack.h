@@ -28,7 +28,7 @@ struct LoadGameMissingContentCallBack : public IMessageBoxCallback {
 
     // flat union member was: const LoadGameMissingContentCallBack_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* callback;                           // 10  // src: GUESS (confidence: medium) (owned callback handed over to the load request)
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
 
@@ -41,5 +41,5 @@ struct LoadGameMissingContentCallBack : public IMessageBoxCallback {
 static_assert(sizeof(LoadGameMissingContentCallBack) == 0x20, "LoadGameMissingContentCallBack layout");
 static_assert(offsetof(LoadGameMissingContentCallBack, _refCount) == 0x08, "LoadGameMissingContentCallBack layout");
 static_assert(offsetof(LoadGameMissingContentCallBack, pad0C) == 0x0C, "LoadGameMissingContentCallBack layout");
-static_assert(offsetof(LoadGameMissingContentCallBack, unk10) == 0x10, "LoadGameMissingContentCallBack layout");
+static_assert(offsetof(LoadGameMissingContentCallBack, callback) == 0x10, "LoadGameMissingContentCallBack layout");
 static_assert(offsetof(LoadGameMissingContentCallBack, unk18) == 0x18, "LoadGameMissingContentCallBack layout");

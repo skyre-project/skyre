@@ -13,7 +13,7 @@ struct Struct_1414e7640 {
     unsigned char _pad_0[0x10];
     void* unk10;                              // 10
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* effectTexture;                      // 20  // src: GUESS (confidence: low) (counted object, without it no effect pass is added)
     unsigned char _pad_28[0x4C];
     uint32_t unk74;                           // 74  std::uint32_t
     unsigned char _pad_78[0x5];
@@ -29,7 +29,7 @@ struct Struct_1414e7640 {
 static_assert(sizeof(Struct_1414e7640) == 0x88, "Struct_1414e7640 layout");
 static_assert(offsetof(Struct_1414e7640, unk10) == 0x10, "Struct_1414e7640 layout");
 static_assert(offsetof(Struct_1414e7640, unk18) == 0x18, "Struct_1414e7640 layout");
-static_assert(offsetof(Struct_1414e7640, unk20) == 0x20, "Struct_1414e7640 layout");
+static_assert(offsetof(Struct_1414e7640, effectTexture) == 0x20, "Struct_1414e7640 layout");
 static_assert(offsetof(Struct_1414e7640, unk74) == 0x74, "Struct_1414e7640 layout");
 static_assert(offsetof(Struct_1414e7640, unk7D) == 0x7D, "Struct_1414e7640 layout");
 static_assert(offsetof(Struct_1414e7640, unk7E) == 0x7E, "Struct_1414e7640 layout");

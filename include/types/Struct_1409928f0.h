@@ -11,8 +11,8 @@
 
 struct Struct_1409928f0 {
     unsigned char _pad_0[0x20];
-    void* unk20;                              // 20
+    void* handleRefCounted;                   // 20  // src: GUESS (confidence: low) (its address is the counted base of the reference)
 };
 
 static_assert(sizeof(Struct_1409928f0) == 0x28, "Struct_1409928f0 layout");
-static_assert(offsetof(Struct_1409928f0, unk20) == 0x20, "Struct_1409928f0 layout");
+static_assert(offsetof(Struct_1409928f0, handleRefCounted) == 0x20, "Struct_1409928f0 layout");

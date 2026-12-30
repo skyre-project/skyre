@@ -32,7 +32,7 @@ struct SynchronizedPriorityQueue {
 
     void* queues;                             // 08  // src: GUESS (confidence: high) (allocated array of sub queues, indexed by priority byte)
     uint32_t queueCount;                      // 10  std::uint32_t  // src: GUESS (confidence: high) (set to the constructor count, bound of the loops over the sub queues)
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t entryCount;                      // 14  std::uint32_t  // src: GUESS (confidence: low) (counter raised and lowered by atomic operations, starts at zero)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SynchronizedPriorityQueue* Construct(unsigned int count /* src: GUESS (medium) */, int n /* src: GUESS (low) */, int prio /* src: GUESS (low) */);           // sub_14019a090
@@ -45,4 +45,4 @@ struct SynchronizedPriorityQueue {
 static_assert(sizeof(SynchronizedPriorityQueue) == 0x18, "SynchronizedPriorityQueue layout");
 static_assert(offsetof(SynchronizedPriorityQueue, queues) == 0x08, "SynchronizedPriorityQueue layout");
 static_assert(offsetof(SynchronizedPriorityQueue, queueCount) == 0x10, "SynchronizedPriorityQueue layout");
-static_assert(offsetof(SynchronizedPriorityQueue, unk14) == 0x14, "SynchronizedPriorityQueue layout");
+static_assert(offsetof(SynchronizedPriorityQueue, entryCount) == 0x14, "SynchronizedPriorityQueue layout");

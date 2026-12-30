@@ -15,7 +15,7 @@ struct Struct_140295fb0 {
     uint64_t unk08;                           // 08  std::uint64_t
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
+    void* referenceTable;                     // 18  // src: GUESS (confidence: medium) (table of loaded references chosen by form type)
     uint32_t unk20;                           // 20  std::uint32_t
     unsigned char _pad_24[0x4];
     uint64_t unk28;                           // 28  std::uint64_t
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140295fb0) == 0x90, "Struct_140295fb0 layout");
 static_assert(offsetof(Struct_140295fb0, unk00) == 0x00, "Struct_140295fb0 layout");
 static_assert(offsetof(Struct_140295fb0, unk08) == 0x08, "Struct_140295fb0 layout");
 static_assert(offsetof(Struct_140295fb0, unk10) == 0x10, "Struct_140295fb0 layout");
-static_assert(offsetof(Struct_140295fb0, unk18) == 0x18, "Struct_140295fb0 layout");
+static_assert(offsetof(Struct_140295fb0, referenceTable) == 0x18, "Struct_140295fb0 layout");
 static_assert(offsetof(Struct_140295fb0, unk20) == 0x20, "Struct_140295fb0 layout");
 static_assert(offsetof(Struct_140295fb0, unk28) == 0x28, "Struct_140295fb0 layout");
 static_assert(offsetof(Struct_140295fb0, unk30) == 0x30, "Struct_140295fb0 layout");

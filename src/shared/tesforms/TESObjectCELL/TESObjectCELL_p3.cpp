@@ -1003,7 +1003,7 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
     if (refTable) {
         TagHold tag2(0x4c);  // src: GUESS (high)
         unsigned idx = 0;  // src: GUESS (medium)
-        if (refTable->unk10) {
+        if (refTable->entryCount) {
             do {
                 TESFile* refObj;  // src: GUESS (low)
                 {
@@ -1022,7 +1022,7 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
                     NavMeshArray_RemoveNavMeshByIndex(refTable, idx--);
                 }
                 ++idx;
-            } while (idx < refTable->unk10);
+            } while (idx < refTable->entryCount);
         }
     }
     this->cellFlags &= (unsigned short)0xffef;

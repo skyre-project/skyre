@@ -44,7 +44,7 @@ extern "C" Struct_140bcb290* sub_1410a1a60(Struct_140bcb290* collection) {
         obj->InsertSetting(unk08);
     }
     collection->unk20 = 0;
-    collection->unk28 = 0;
-    collection->unk30 = 0;
+    collection->jobQueue = 0;
+    collection->threadPool = 0;
     return collection;
 }

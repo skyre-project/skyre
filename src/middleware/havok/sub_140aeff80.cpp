@@ -104,15 +104,15 @@ extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* me
             continue;
         }
         rootObject += object->unk1E;
-        if (object->unk18 == 0x16) {
+        if (object->memberType == 0x16) {
             *arrayOut = rootObject;
-            switch (object->unk19) {
+            switch (object->elementType) {
             case 0xC:
             case 0xD: {
                 long long result = *(long long*)(((long long)arrayIndex << 7) + *(long long*)rootObject);
                 *memberClassOut = 0;
                 bool isNull;
-                if (object->unk19 == 0xD) {
+                if (object->elementType == 0xD) {
                     if (!cursor) {
                         *memberTypeOut = 0xD;
                         return (char*)result;
@@ -144,7 +144,7 @@ extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* me
                 break;
             }
             default: {
-                *memberTypeOut = object->unk19;
+                *memberTypeOut = object->elementType;
                 *memberClassOut = 0;
                 char* homogeneousData = *(char**)rootObject;
                 return homogeneousData + (long long)(int)(arrayIndex * hkClassMember_getArrayMemberSize_b0fc0(object));
@@ -156,7 +156,7 @@ extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* me
                 int memberSize = hkClassMember_getSizeInBytes((char*)object);
                 rootObject += (long long)(int)((memberSize / cArraySize) * arrayIndex);
             }
-            switch (object->unk18) {
+            switch (object->memberType) {
             case 0xC:
                 *memberClassOut = 0;
                 if (cursor) {
@@ -191,7 +191,7 @@ extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* me
             case 0x19:
                 break;
             default:
-                *memberTypeOut = object->unk18;
+                *memberTypeOut = object->memberType;
                 *memberClassOut = (long long)hkClassMember_getClass((char*)object);
                 return rootObject;
             }

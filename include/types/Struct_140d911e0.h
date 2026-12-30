@@ -11,9 +11,9 @@
 
 struct Struct_140d911e0 {
     uint64_t unk00;                           // 00  std::uint64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t rangeCount;                       // 08  std::int64_t  // src: GUESS (confidence: medium) (number of ranges in the array, limit for the index)
 };
 
 static_assert(sizeof(Struct_140d911e0) == 0x10, "Struct_140d911e0 layout");
 static_assert(offsetof(Struct_140d911e0, unk00) == 0x00, "Struct_140d911e0 layout");
-static_assert(offsetof(Struct_140d911e0, unk08) == 0x08, "Struct_140d911e0 layout");
+static_assert(offsetof(Struct_140d911e0, rangeCount) == 0x08, "Struct_140d911e0 layout");

@@ -28,9 +28,9 @@ struct GASSelection {
     const GASSelection_vtbl* vtbl;
     };
     unsigned char _pad_8[0x18];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded object interface through which the prototype is set)
 };
 
 static_assert(sizeof(GASSelection) == 0x28, "GASSelection layout");
 static_assert(offsetof(GASSelection, __vftable) == 0x00, "GASSelection layout");
-static_assert(offsetof(GASSelection, unk20) == 0x20, "GASSelection layout");
+static_assert(offsetof(GASSelection, objectInterface) == 0x20, "GASSelection layout");

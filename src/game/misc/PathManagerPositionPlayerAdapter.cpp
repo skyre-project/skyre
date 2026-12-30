@@ -96,7 +96,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent_140650a90() 
     TagScope_140650a90 s(tag, 0x4b);
     // sub_1404d45c0 is PathingManager::GetSingleton
     Struct_140650a90* pathingManager = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium)
-    pathingManager->unk09 = 1;
+    pathingManager->isPaused = 1;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -108,7 +108,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::HandleEvent() {
     TagScope_140650af0 tagScope(slot);  // src: GUESS (medium) RAII guard restoring the tag
     // sub_1404d45c0 is PathingManager::GetSingleton (known name from the caller list)
     Struct_140650a90* pathingManager = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) PathingManager singleton
-    pathingManager->unk09 = 0;
+    pathingManager->isPaused = 0;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -119,7 +119,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessTESWaitStartEvent(
     int* tagField = (int*)&threadLocals[(*(int*)&g_tls_index)]->allocTag;  // src: GUESS (medium)
     TagScope_140650b50 tagGuard(tagField);  // src: GUESS (medium)
     Struct_140650a90* pathingMgr = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) (known name PathingManager::GetSingleton)
-    pathingMgr->unk09 = 1;
+    pathingMgr->isPaused = 1;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -129,7 +129,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent_140650bb0() 
     SKD_FN(140650bb0);
     TagScope_140650bb0 scope;
     Struct_140650a90* result = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) returned object; byte +9 is cleared
-    result->unk09 = 0;
+    result->isPaused = 0;
     return BSEventNotifyControl::kContinue;
 }
 

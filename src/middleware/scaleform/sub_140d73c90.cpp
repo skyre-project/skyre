@@ -58,7 +58,7 @@ extern "C" int sub_140d73c90(GVClass_141a2d290* self /* src: GUESS (medium) */, 
             r16[0] = &parsedNumber;
             r16[1] = &pair;
             unsigned long long h = (unsigned long long)copy + 0x1003FULL * ((unsigned long long)vb[1] + 0x1003FULL * ((unsigned long long)vb[2] + 0x1003FULL * (unsigned long long)vb[3])) + 0xB8908FFCB768F005ULL;
-            index = (size_t)(unsigned int)BSTScatterTable_Insert_6fac0(&self->unk20, &self->unk20, r16, h);
+            index = (size_t)(unsigned int)BSTScatterTable_Insert_6fac0(&self->textsByNumber, &self->textsByNumber, r16, h);
             copy = parsedNumber;
             parseState = 0;
         } else {

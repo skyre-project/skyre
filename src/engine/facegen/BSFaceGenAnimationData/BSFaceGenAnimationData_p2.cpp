@@ -257,7 +257,7 @@ __forceinline LipAnimation* SpeechOf(const BSFaceGenAnimationData* face) {
     const Struct_140423010* const entry = face->dialogueData;
     if (!entry)
         return nullptr;
-    const unsigned int state = entry->unk0C & kStateMask;
+    const unsigned int state = entry->refCountAndState & kStateMask;
     return state == kLoaded || state == kLoadedToo ? (LipAnimation*)entry->unk28 : nullptr;
 }
 

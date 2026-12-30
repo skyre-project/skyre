@@ -84,7 +84,7 @@ __forceinline int SkipEmptySlots(const Struct_140afec40_sceneCharacters* charact
 extern "C" void sub_140afec40(hkbCharacterControllerSceneModifier* self /* src: GUESS (high) */,
                               Struct_140afec40_sceneCharacters* characters /* src: GUESS (high) (the scene characters the modifier is given) */,
                               float timestep /* src: GUESS (high) */) {
-    if (!self->unk10 || !(timestep > 0.0f))
+    if (!self->physicsWorld || !(timestep > 0.0f))
         return;
 
     // Pass one: every controller's pre-step hook; changed becomes true when any controller needs the step.
@@ -103,10 +103,10 @@ extern "C" void sub_140afec40(hkbCharacterControllerSceneModifier* self /* src: 
 
     // Step the world when something changed, or always when the modifier does not wait for a change.
     if (changed || self->unk20 == 0) {
-        if (self->unk18)
-            ((StepObjectFn)VTable(self->unk18)[0])(self->unk18, self->unk10, timestep);
+        if (self->stepCallback)
+            ((StepObjectFn)VTable(self->stepCallback)[0])(self->stepCallback, self->physicsWorld, timestep);
         else
-            hkpWorld_stepDeltaTime(self->unk10, timestep);
+            hkpWorld_stepDeltaTime(self->physicsWorld, timestep);
         characters->hasStepped = 1;
     }
 

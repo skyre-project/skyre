@@ -73,7 +73,7 @@ TESCamera* MapCameraStates__Exit::GetHeadingDirection(Struct_140998970* outDirec
     if (target) {
         Struct_140996740* state = (Struct_140996740*)TESWorldSpace_GetWorldMapData((void*)target);  // src: GUESS (low) helper returns sub-object
         float scale = *(float*)kFloat_Neg0p008726646;  // src: GUESS (medium) constant multiplier
-        __m128 sincos = sincosf_a8050(state->unk18 * scale);  // src: GUESS (medium) sin/cos pair; retail +0x2b: [rbx+4] = sin, shufps 1, [rbx] = cos
+        __m128 sincos = sincosf_a8050(state->northRotation * scale);  // src: GUESS (medium) sin/cos pair; retail +0x2b: [rbx+4] = sin, shufps 1, [rbx] = cos
         outDirection->unk04 = _mm_cvtss_f32(sincos);
         outDirection->unk00 = _mm_cvtss_f32(_mm_shuffle_ps(sincos, sincos, 1));
         outDirection->unk08 = 0;

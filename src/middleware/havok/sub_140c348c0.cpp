@@ -136,7 +136,7 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* bvAgent /* src: GUESS (medium) */
 
     int count = hkBvTreeAgent3_calcAabbAndQueryTree(
         bvAgent->unk00,
-        bvAgent->unk08,
+        bvAgent->bodyB,
         localMat,
         &bvAgent->unk80,
         bvAgent->unk18,

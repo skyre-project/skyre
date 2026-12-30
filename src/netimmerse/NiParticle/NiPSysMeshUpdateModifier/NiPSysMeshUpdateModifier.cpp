@@ -482,13 +482,13 @@ __int64 NiPSysMeshUpdateModifier::PostLinkObject() {
     Struct_140fa2320* dataTable = (Struct_140fa2320*)returnValue->dataTable;  // src: GUESS (low) sub-object reached through target+0x158
     if (dataTable->unkB0) {
         unsigned int index = 0;  // src: GUESS (high) loop index
-        if (dataTable->unkCA) {
+        if (dataTable->meshCount) {
             do {
                 if (index < this->meshes.capacity) {
                     if (*(__int64*)((char*)(this->meshes.data) + 8 * index))
                         NiMeshPSysData_FillPool(dataTable, index, *(void**)((char*)(this->meshes.data) + 8 * index));
                 }
-                returnValue = (Struct_140fa20e0_returnValue*)dataTable->unkCA;
+                returnValue = (Struct_140fa20e0_returnValue*)dataTable->meshCount;
                 index = index + 1;
             } while (index < (unsigned int)(__int64)returnValue);
         }

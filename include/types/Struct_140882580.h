@@ -11,8 +11,8 @@
 
 struct Struct_140882580 {
     unsigned char _pad_0[0x158];
-    void* unk158;                             // 158
+    void* combatThread;                       // 158  // src: GUESS (confidence: low) (thread local object holding the current combat context)
 };
 
 static_assert(sizeof(Struct_140882580) == 0x160, "Struct_140882580 layout");
-static_assert(offsetof(Struct_140882580, unk158) == 0x158, "Struct_140882580 layout");
+static_assert(offsetof(Struct_140882580, combatThread) == 0x158, "Struct_140882580 layout");

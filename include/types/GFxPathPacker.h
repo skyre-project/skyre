@@ -22,7 +22,7 @@ struct GFxPathPacker {
     int32_t Ey;                               // 18  // src: SCALEFORM_SDK +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
     void* Edges;                              // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
-    uint64_t unk28;                           // 28
+    uint64_t edgeCount;                       // 28  // src: GUESS (confidence: medium) (size of the edges array, grown when an edge is appended)
     uint64_t unk30;                           // 30
     uint32_t EdgesIndex;                      // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
     uint32_t CurvesNum;                       // 3C  // src: SCALEFORM_SDK +0x3C (old: unk3C)
@@ -38,7 +38,7 @@ static_assert(sizeof(GFxPathPacker) == 0x48, "GFxPathPacker layout");
 static_assert(offsetof(GFxPathPacker, Ex) == 0x14, "GFxPathPacker layout");
 static_assert(offsetof(GFxPathPacker, Ey) == 0x18, "GFxPathPacker layout");
 static_assert(offsetof(GFxPathPacker, Edges) == 0x20, "GFxPathPacker layout");
-static_assert(offsetof(GFxPathPacker, unk28) == 0x28, "GFxPathPacker layout");
+static_assert(offsetof(GFxPathPacker, edgeCount) == 0x28, "GFxPathPacker layout");
 static_assert(offsetof(GFxPathPacker, unk30) == 0x30, "GFxPathPacker layout");
 static_assert(offsetof(GFxPathPacker, EdgesIndex) == 0x38, "GFxPathPacker layout");
 static_assert(offsetof(GFxPathPacker, CurvesNum) == 0x3C, "GFxPathPacker layout");

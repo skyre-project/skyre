@@ -52,7 +52,7 @@ extern "C" unsigned long long sub_141192970(Struct_141192970_a1* self, unsigned 
     Struct_141192db0* p = (Struct_141192db0*)(*(void* (**)(void*, unsigned long long, unsigned int))((Struct_141192970_unk00*)obj->unk00)->unk20)(obj, sum, 0x1000);
     Struct_141192db0* curP = p;
     if (p) {
-        *(unsigned long long*)&p->unk10 = sum;
+        *(unsigned long long*)&p->segmentSize = sum;
         p->unk18 = 8;
         p->unk1C = 0xC;
         p->unk20 = 0;
@@ -73,7 +73,7 @@ extern "C" unsigned long long sub_141192970(Struct_141192970_a1* self, unsigned 
         *(char**)self->lastSegment = (char*)p;
         self->lastSegment = (unsigned long long)p;
         GHeapAllocBitSet1_InitSegment(&self->minAlignShift, p);
-        self->footprint += (unsigned long long)p->unk10;
+        self->footprint += (unsigned long long)p->segmentSize;
     } else {
         curP = nullptr;
     }

@@ -26,7 +26,7 @@ extern "C" unsigned long long sub_1415e5c60(Struct_1415e56b0* self, s64 childInd
     unsigned subIndex;  // src: GUESS (low) out value used as vector index
     unsigned long long status = I_bottomBar_FindNthVisibleChild(self, childIndex, &subIndex, childSlots);  // src: GUESS (medium)
     if ((char)status) {
-        Struct_1415e5c60_child* child = (Struct_1415e5c60_child*)(((void**)self->unk78))[(unsigned)childSlots[0]];  // src: GUESS (medium)
+        Struct_1415e5c60_child* child = (Struct_1415e5c60_child*)(((void**)self->sizers))[(unsigned)childSlots[0]];  // src: GUESS (medium)
         void** vtbl = (void**)child->unk00;  // src: GUESS (medium)
         char** (*getChild)(void*, unsigned) = (char** (*)(void*, unsigned))vtbl[0xE0 / 8];  // src: GUESS (medium)
         char** entry;  // src: GUESS (medium) child sub-entry pointer

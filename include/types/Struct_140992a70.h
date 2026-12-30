@@ -12,8 +12,8 @@ struct Struct_140992b80;
 
 struct Struct_140992a70 {
     unsigned char _pad_0[0x8];
-    Struct_140992b80* unk08;                  // 08  (retail code: Struct_140992b80)
+    Struct_140992b80* head;                   // 08  (retail code: Struct_140992b80)  // src: GUESS (confidence: medium) (head of the circular list of queued messages)
 };
 
 static_assert(sizeof(Struct_140992a70) == 0x10, "Struct_140992a70 layout");
-static_assert(offsetof(Struct_140992a70, unk08) == 0x08, "Struct_140992a70 layout");
+static_assert(offsetof(Struct_140992a70, head) == 0x08, "Struct_140992a70 layout");

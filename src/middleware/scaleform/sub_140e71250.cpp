@@ -711,7 +711,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                                                    &rec.w18, &rec.w1a);
                                 sfl = *(u8*)&((Struct_140e71250_a5_2*)style)->styleFlags;
                                 kfl = k.flags;
-                                if ((sfl & 1) && !(*(u8*)&((Struct_140e71250_a5_2*)style)->outlineFlags & 1) && (u8)gl->unk39 == 0 && !cachedHit &&
+                                if ((sfl & 1) && !(*(u8*)&((Struct_140e71250_a5_2*)style)->outlineFlags & 1) && (u8)gl->designSize == 0 && !cachedHit &&
                                     *(u8*)&((Struct_140e71250_a5_2*)style)->blurX == 0) {
                                     float need = (gr[2] - gr[0]) * (float)(int)k.size * 0.0009765625f * 3.0f;
                                     float avail = (float)(u32)((u32)cache->Cache_MaxSlotHeight - 2 * (u32)cache->Cache_SlotPadding);
@@ -783,9 +783,9 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                                                              gl, w18, (void*)a4->pLog);
                             rec.slot = slot;
                             if (slot) {
-                                u64 si = *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->unk10))->textureFlags & 0x3fff;
+                                u64 si = *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->textureSlot))->textureFlags & 0x3fff;
                                 rec.tex = F_(u64, cache, si * 0x28 + 0xe8);
-                                *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->unk10))->textureFlags |= 0x8000;
+                                *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->textureSlot))->textureFlags |= 0x8000;
                             } else {
                                 if (gl) {
                                     Struct_140e71250_log* log = (Struct_140e71250_log*)(void*)a4->pLog;
@@ -1036,7 +1036,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                     float* q = (float*)((Struct_140e71250_unk08_el*)pmemAddr->glyphRects)[(u64)(u32)(bv->used + bv->start)].quad;
                     if (slot) {
                         if ((u8)cache->LockAllInFrame == 0) {
-                            *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->unk10))->textureFlags &= 0x7fff;
+                            *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->textureSlot))->textureFlags &= 0x7fff;
                             slot = ((Struct_140e71250_140e71250*)e)->slot;
                         }
                         float u0 = (float)(int)(*(u16*)&((Struct_140e9ef80*)slot)->unk28 + 1) * cache->Cache_ScaleU;

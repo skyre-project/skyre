@@ -49,7 +49,7 @@ struct GASAsFunctionObject : public GASObject {
     void* unkB0;                              // B0
     int32_t unkB8;                            // B8
     unsigned char _pad_BC[0x4];
-    void* unkC0;                              // C0
+    void* functionName;                       // C0  // src: GUESS (confidence: low) (counted string starting as the empty string)
     uint16_t Function2Flags;                  // C8  // src: SCALEFORM_SDK +0xC8 (old: unkC8)
     uint8_t ExecType;                         // CA  // src: SCALEFORM_SDK +0xCA (old: unkCA)
     uint8_t LocalRegisterCount;               // CB  // src: SCALEFORM_SDK +0xCB (old: unkCB)
@@ -69,7 +69,7 @@ static_assert(offsetof(GASAsFunctionObject, Args) == 0xA0, "GASAsFunctionObject 
 static_assert(offsetof(GASAsFunctionObject, unkA8) == 0xA8, "GASAsFunctionObject layout");
 static_assert(offsetof(GASAsFunctionObject, unkB0) == 0xB0, "GASAsFunctionObject layout");
 static_assert(offsetof(GASAsFunctionObject, unkB8) == 0xB8, "GASAsFunctionObject layout");
-static_assert(offsetof(GASAsFunctionObject, unkC0) == 0xC0, "GASAsFunctionObject layout");
+static_assert(offsetof(GASAsFunctionObject, functionName) == 0xC0, "GASAsFunctionObject layout");
 static_assert(offsetof(GASAsFunctionObject, Function2Flags) == 0xC8, "GASAsFunctionObject layout");
 static_assert(offsetof(GASAsFunctionObject, ExecType) == 0xCA, "GASAsFunctionObject layout");
 static_assert(offsetof(GASAsFunctionObject, LocalRegisterCount) == 0xCB, "GASAsFunctionObject layout");

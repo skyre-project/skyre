@@ -4,7 +4,7 @@
 #include "types/hkpSphereCapsuleAgent.h"
 
 extern "C" __int64 sub_140c82520(hkpSphereCapsuleAgent* self, __int64 info) {
-    unsigned short w = self->unk18;
+    unsigned short w = self->contactPointId;
     if (w != 0xFFFF) {
         hkpContactMgr* o = (hkpContactMgr*)self->contactMgr;
         ((void (*)(hkpContactMgr*, __int64, __int64))(*(const hkpContactMgr_vtbl**)o)->removeContactPointImpl)(o, w, info);

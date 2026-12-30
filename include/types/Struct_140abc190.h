@@ -10,7 +10,7 @@
 
 struct Struct_140abc190 {
     uint64_t unk00;                           // 00
-    uint64_t unk08;                           // 08
+    uint64_t elementSize;                     // 08  // src: GUESS (confidence: medium) (divides free bytes into elements and scales the block range)
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
     void* unk20;                              // 20
@@ -23,7 +23,7 @@ struct Struct_140abc190 {
 
 static_assert(sizeof(Struct_140abc190) == 0x70, "Struct_140abc190 layout");
 static_assert(offsetof(Struct_140abc190, unk00) == 0x00, "Struct_140abc190 layout");
-static_assert(offsetof(Struct_140abc190, unk08) == 0x08, "Struct_140abc190 layout");
+static_assert(offsetof(Struct_140abc190, elementSize) == 0x08, "Struct_140abc190 layout");
 static_assert(offsetof(Struct_140abc190, unk18) == 0x18, "Struct_140abc190 layout");
 static_assert(offsetof(Struct_140abc190, unk20) == 0x20, "Struct_140abc190 layout");
 static_assert(offsetof(Struct_140abc190, unk30) == 0x30, "Struct_140abc190 layout");

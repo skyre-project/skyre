@@ -127,7 +127,7 @@ static_assert(offsetof(bhkAvoidBox, unk0C) == 0x0C, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, referencedObject) == 0x10, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, serializable) == 0x18, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, world) == 0x20, "bhkAvoidBox layout");
-static_assert(offsetof(bhkAvoidBox, unk28) == 0x28, "bhkAvoidBox layout");
+static_assert(offsetof(bhkAvoidBox, phantomFlags) == 0x28, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, aabbMin) == 0x30, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, aabbMax) == 0x40, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, unk50) == 0x50, "bhkAvoidBox layout");

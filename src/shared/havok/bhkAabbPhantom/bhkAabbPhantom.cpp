@@ -182,7 +182,7 @@ void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
         ++bhkPhantom_iCount;
         *(void**)obj = bhkAabbPhantom_vftable;
         ++bhkAabbPhantom_iCount;
-        obj->unk28 = 0;
+        obj->phantomFlags = 0;
     } else {
         obj = 0;
     }

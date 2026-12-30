@@ -11,10 +11,10 @@
 struct Struct_140e18470;
 
 struct Struct_140e17a90 {
-    void* unk00;                              // 00
-    Struct_140e18470* unk08;                  // 08
+    void* resourceId;                         // 00  // src: GUESS (confidence: medium) (points at the id stored as key of the new entry)
+    Struct_140e18470* binding;                // 08  // src: GUESS (confidence: medium) (binding record with type and resource copied into the entry)
 };
 
 static_assert(sizeof(Struct_140e17a90) == 0x10, "Struct_140e17a90 layout");
-static_assert(offsetof(Struct_140e17a90, unk00) == 0x00, "Struct_140e17a90 layout");
-static_assert(offsetof(Struct_140e17a90, unk08) == 0x08, "Struct_140e17a90 layout");
+static_assert(offsetof(Struct_140e17a90, resourceId) == 0x00, "Struct_140e17a90 layout");
+static_assert(offsetof(Struct_140e17a90, binding) == 0x08, "Struct_140e17a90 layout");

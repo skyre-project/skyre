@@ -11,9 +11,9 @@
 
 struct Struct_14018c870 {
     unsigned char _pad_0[0x2];
-    uint16_t unk02;                           // 02  std::uint16_t
+    uint16_t collisionGroup;                  // 02  std::uint16_t  // src: GUESS (confidence: medium) (passed as the collision group of the actor's filter)
     unsigned char _pad_4[0x4];
 };
 
 static_assert(sizeof(Struct_14018c870) == 0x8, "Struct_14018c870 layout");
-static_assert(offsetof(Struct_14018c870, unk02) == 0x02, "Struct_14018c870 layout");
+static_assert(offsetof(Struct_14018c870, collisionGroup) == 0x02, "Struct_14018c870 layout");

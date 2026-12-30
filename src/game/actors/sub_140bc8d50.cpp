@@ -154,7 +154,7 @@ extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (mediu
                 req->entry = (char*)payload;
                 payload->unk00 = data->unk00;
                 payload->unk08 = data->unk08;
-                BSFixedString_ctor_b1040(&payload->unk10, &s);
+                BSFixedString_ctor_b1040(&payload->name, &s);
             }
         }
         if (got) break;

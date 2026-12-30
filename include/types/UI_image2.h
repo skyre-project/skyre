@@ -51,7 +51,7 @@ struct UI_image2 : public UI_element2 {
     uint32_t unk68;                           // 68  std::uint32_t
     float unk6C;                              // 6C
     float unk70;                              // 70
-    float unk74;                              // 74
+    float topOnScreen;                        // 74  // src: GUESS (confidence: medium) (border size on screen handed to the four border drawing)
     float unk78;                              // 78
     float unk7C;                              // 7C
     float unk80;                              // 80
@@ -66,7 +66,7 @@ struct UI_image2 : public UI_element2 {
     float unkA4;                              // A4
     float unkA8;                              // A8
     unsigned char _pad_AC[0x4];
-    void* unkB0;                              // B0
+    void* frameImage;                         // B0  // src: GUESS (confidence: low) (image given edges and drawn as frame, nothing drawn when empty)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Render();                           // sub_141609e40
@@ -97,7 +97,7 @@ static_assert(offsetof(UI_image2, unk64) == 0x64, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unk68) == 0x68, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unk6C) == 0x6C, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unk70) == 0x70, "UI_image2 layout");
-static_assert(offsetof(UI_image2, unk74) == 0x74, "UI_image2 layout");
+static_assert(offsetof(UI_image2, topOnScreen) == 0x74, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unk78) == 0x78, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unk7C) == 0x7C, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unk80) == 0x80, "UI_image2 layout");
@@ -110,4 +110,4 @@ static_assert(offsetof(UI_image2, unk9C) == 0x9C, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unkA0) == 0xA0, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unkA4) == 0xA4, "UI_image2 layout");
 static_assert(offsetof(UI_image2, unkA8) == 0xA8, "UI_image2 layout");
-static_assert(offsetof(UI_image2, unkB0) == 0xB0, "UI_image2 layout");
+static_assert(offsetof(UI_image2, frameImage) == 0xB0, "UI_image2 layout");

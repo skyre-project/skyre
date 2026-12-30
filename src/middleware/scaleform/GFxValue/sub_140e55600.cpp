@@ -23,13 +23,13 @@ extern "C" char DAT_141a3f598[];
 extern "C" GVClass_141a3f550* sub_140e55600(GVClass_141a3f550* self, GASEnvironment* environment /* src: GUESS (medium) */) {
     GASObject_ctor_10f50((void**)self, environment);
     *(void**)self = DAT_141a3f550;
-    self->unk20 = DAT_141a3f598;
+    self->objectInterface = DAT_141a3f598;
     self->unk68 = 0;
     self->unk70 = 2;
     GStringLH_ctor_fd1b0(((Struct_140e55600_self*)self)->unk78);
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x21);
-    GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)protoObj);
-    GASAsBroadcaster_InitializeInstance_b95c0(&environment->StringContext_pContext, &self->unk20);
-    GASAsBroadcaster_AddListener(environment, &self->unk20, &self->unk20);
+    GASObject_Set_proto(&self->objectInterface, (long long*)&environment->StringContext_pContext, (char*)protoObj);
+    GASAsBroadcaster_InitializeInstance_b95c0(&environment->StringContext_pContext, &self->objectInterface);
+    GASAsBroadcaster_AddListener(environment, &self->objectInterface, &self->objectInterface);
     return self;
 }

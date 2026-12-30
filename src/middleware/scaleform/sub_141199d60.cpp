@@ -42,13 +42,13 @@ extern "C" void sub_141199d60(Struct_1411991e0* png_ptr) {
     uint64_t error_fn = png_ptr->unk100;
     uint64_t warning_fn = png_ptr->unk108;
     uint64_t error_ptr = png_ptr->unk110;
-    uint64_t free_fn = png_ptr->unk430;
+    uint64_t free_fn = png_ptr->freeFunction;
 
     memset(png_ptr, 0, 0x490);
 
     png_ptr->unk100 = error_fn;
     png_ptr->unk108 = warning_fn;
     png_ptr->unk110 = error_ptr;
-    png_ptr->unk430 = free_fn;
+    png_ptr->freeFunction = free_fn;
     *(JmpBufBlock*)png_ptr = tmp_jmpbuf;
 }

@@ -306,7 +306,7 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
         rec.lo = TES_GetLODMult((char*)self - 0x68);
         rec.hi = 3;
         rec.c = 0x1010001;
-        if (ctx->unk08 == nullptr) {
+        if (ctx->queuedHandles == nullptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             Struct_140262530_cache* cache = (Struct_140262530_cache*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
@@ -322,16 +322,16 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
             } else {
                 cache = 0;
             }
-            Struct_140262530_oldCache* oldCache = (Struct_140262530_oldCache*)ctx->unk08;  // src: GUESS (medium)
+            Struct_140262530_oldCache* oldCache = (Struct_140262530_oldCache*)ctx->queuedHandles;  // src: GUESS (medium)
             if ((char*)cache != (char*)oldCache) {
                 if (cache)
                     _InterlockedIncrement((volatile long*)&cache->refCount);
-                ctx->unk08 = cache;
+                ctx->queuedHandles = cache;
                 if (oldCache && _InterlockedExchangeAdd((volatile long*)&oldCache->refCount, -1) == 1)
                     ((PolymorphicObject*)oldCache)->DeletingDtor(1);
             }
         }
-        TESModelDB_TESQueuedHandles_AddRequest(ctx->unk08, sub, &rec);
+        TESModelDB_TESQueuedHandles_AddRequest(ctx->queuedHandles, sub, &rec);
     }
     Struct_140262530_child* child = self->lightForm;  // src: GUESS (medium)
     if (child) {
@@ -383,6 +383,6 @@ long long BGSHazard::GetDecalTextureSet(unsigned key /* src: GUESS (low) */) {
     BGSImpactDataSet* table = (BGSImpactDataSet*)self->table;  // src: GUESS (medium)
     Struct_140261400* entry;  // src: GUESS (medium)
     if (table && (entry = (Struct_140261400*)table->GetImpactData(key)) != 0)
-        return (long long)entry->unk60;
+        return (long long)entry->decalTextureSet;
     return 0;
 }

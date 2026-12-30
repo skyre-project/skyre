@@ -165,16 +165,16 @@ Struct_140824bb0* CombatInventoryResourceManager::GetActorValueEntry(CombatInven
         while (foundSlot == 0xFFFFFFFFu) {
             foundSlot = entryScan;
             unsigned long long j = entryScan++;
-            if (((Struct_140829f30_unk08_el*)self->unk08)[j].actorValueIndex != key)
+            if (((Struct_140829f30_unk08_el*)self->entries)[j].actorValueIndex != key)
                 foundSlot = 0xFFFFFFFFu;
             if (entryScan >= tableCount)
                 goto LABEL_14;
         }
-        return &((Struct_140824bb0*)self->unk08)[foundSlot];
+        return &((Struct_140824bb0*)self->entries)[foundSlot];
     }
 LABEL_14:
     if (foundSlot != 0xFFFFFFFFu)
-        return &((Struct_140824bb0*)self->unk08)[foundSlot];
+        return &((Struct_140824bb0*)self->entries)[foundSlot];
     {
         char* iface = (char*)((Struct_140829f30_unk20*)self->owner)->actorValueOwner;  // src: GUESS (medium)
         float rate = Actor_GetRestoreActorValueRate((char*)self->owner, key);  // src: GUESS (low)
@@ -217,7 +217,7 @@ LABEL_16: {
 LABEL_26:
     entryIdx = sub_14082a1c0(self, 0xFFFFFFFFu, amount, 0.0f);
 LABEL_27:
-    return &((Struct_140824bb0*)self->unk08)[entryIdx];
+    return &((Struct_140824bb0*)self->entries)[entryIdx];
 }
 
 // sub_140829e10  name: CombatInventoryResourceManager::DecayTargetRecord  // src: GUESS (confidence: low) (vtable slot 0x80 yields an index, then a record's float at +8 is decremented by a delta under thresh)
@@ -274,7 +274,7 @@ unsigned CombatInventoryResourceManager::AddEntry(int kind /* src: GUESS (low) *
         unsigned index = BSTArrayBase_AddUninitialized(&self->unk18, allocFunctor, self->unk10, 0x10);  // src: GUESS (low)
         if (index != 0xFFFFFFFFu) {
             // record is 16 bytes: int kind, float weight, float weight, float extra
-            Struct_14082a1c0_record* record = &((Struct_14082a1c0_record*)self->unk08)[index];  // src: GUESS (medium)
+            Struct_14082a1c0_record* record = &((Struct_14082a1c0_record*)self->entries)[index];  // src: GUESS (medium)
             record->actorValueIndex = kind;
             record->startAmount = weight;
             record->currentAmount = weight;

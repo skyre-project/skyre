@@ -18,7 +18,7 @@ inline __m128 decode(const unsigned short* p, __m128 scale, __m128 base) {
 
 extern "C" void sub_1410e66a0(Struct_1410e5950* self, int i0, int i1, int i2, float scale, __m128* out0, __m128* out1, __m128* out2) {
     __m128 s = _mm_shuffle_ps(_mm_set_ss(scale), _mm_set_ss(scale), 0);
-    *out0 = decode((unsigned short*)self->unk10 + i0, s, *(__m128*)self);
-    *out1 = decode((unsigned short*)self->unk10 + i1, s, *(__m128*)self);
-    *out2 = decode((unsigned short*)self->unk10 + i2, s, *(__m128*)self);
+    *out0 = decode((unsigned short*)self->packedVertices + i0, s, *(__m128*)self);
+    *out1 = decode((unsigned short*)self->packedVertices + i1, s, *(__m128*)self);
+    *out2 = decode((unsigned short*)self->packedVertices + i2, s, *(__m128*)self);
 }

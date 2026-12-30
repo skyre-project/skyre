@@ -1294,13 +1294,13 @@ void MarketplaceContent::Destruct_1415bdb80() noexcept {
     BSTArrayBase_dtor_e0ca0(((Struct_1415bdb80_self*)self)->primaryEntries);
     BSTArrayHeapAllocator_dtor(((Struct_1415bdb80_self*)self)->primaryPool);
     vector_Tidy_0cf70(&self->unk128);
-    Opaque_1415bdb80_vecBegin* vecBegin = (Opaque_1415bdb80_vecBegin*)self->unk110;  // src: GUESS (medium)
+    Opaque_1415bdb80_vecBegin* vecBegin = (Opaque_1415bdb80_vecBegin*)self->entriesBegin;  // src: GUESS (medium)
     if (vecBegin) {
         long long count = ((long long)self->unk120 - (long long)vecBegin) >> 3;  // src: GUESS (medium)
         _ReadWriteBarrier();
         u64 bytes = (unsigned long long)count * 8;  // src: GUESS (medium)
         big_free((char*)vecBegin, bytes);
-        self->unk110 = 0;
+        self->entriesBegin = 0;
         self->unk118 = 0;
         self->unk120 = 0;
     }

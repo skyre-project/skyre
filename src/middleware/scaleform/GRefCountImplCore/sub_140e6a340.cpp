@@ -32,7 +32,7 @@ extern "C" void* sub_140e6a340(GImage* self, GImageBase* source) {
             self->MipMapCount = source->MipMapCount;
             GArrayData_Resize_6baa0((char*)&self->ColorMap, (((Struct_140e6a340_a2*)source)->unk28));
             unsigned long long i = 0;
-            for (; i < ((unsigned long long)self->unk38); ++i)
+            for (; i < ((unsigned long long)self->colorMapSize); ++i)
                 *&((unsigned int*)(*(char**)&self->ColorMap))[i] =
                     ((unsigned int*)(*(void**)&source->ColorMap))[i];
             return crt_memcpy(self->pData, source->pData,

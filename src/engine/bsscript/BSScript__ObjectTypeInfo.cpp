@@ -542,7 +542,7 @@ void* BSScript__ObjectTypeInfo::GetProperty(void* visited /* src: GUESS (medium)
     Struct_141492230* self /* src: GUESS (medium) */ = (Struct_141492230*)this;
     G guard(visited);  // src: GUESS (low)
     // flags at +0x20; low two bits select the visit mode
-    int flags = (int)self->unk20 & 3;  // src: GUESS (medium)
+    int flags = (int)self->packedLinkState & 3;  // src: GUESS (medium)
     if (flags == 3 || (!deferred && flags == 2)) {
         // sub_141496600 = ObjectTypeInfo::FindLinkedProperty (lookup by name)
         Struct_141492310* found = (Struct_141492310*)BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)*link);  // src: GUESS (low)
@@ -1341,7 +1341,7 @@ LABEL_12: {
 const char* BSScript__ObjectTypeInfo::FindLinkedProperty(const char* name /* src: GUESS (medium) */) {
     SKD_FN(141496600);
     const Struct_141492230* node /* src: GUESS (medium) */ = (const Struct_141492230*)this;
-    unsigned word20 = node->unk20;  // src: GUESS (low) packed index word at +0x20
+    unsigned word20 = node->packedLinkState;  // src: GUESS (low) packed index word at +0x20
     unsigned word24 = node->unk24;  // src: GUESS (low) packed count word at +0x24
     const char* found = nullptr;  // src: GUESS (medium) matched record, null if not found
 
@@ -1403,9 +1403,9 @@ bool BSScript__ObjectTypeInfo::HasResolvedHandle(void* handle__p, bool noPartial
     SKD_FN(141492230);
     Struct_141492230* self /* src: GUESS (medium) */ = (Struct_141492230*)this;
     Struct_141492230_handle* handle /* src: GUESS (low) */ = (Struct_141492230_handle*)handle__p;
-    if ((self->unk20 & 3) != 3) {
+    if ((self->packedLinkState & 3) != 3) {
         // a partial match counts only when the caller allows it
-        if (!noPartial && (self->unk20 & 3) == 2) {
+        if (!noPartial && (self->packedLinkState & 3) == 2) {
             const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->unk00);
             if (entry != 0)
                 return true;

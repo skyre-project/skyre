@@ -76,7 +76,7 @@ void ExtraAttachedArrows3D__DataItem::FinishLoadGame(NiNode* manager /* src: GUE
     SKD_FN(14018adb0);
     Struct_14018adb0* self = (Struct_14018adb0*)this;
     unsigned long nowTicks = GetTickCount();  // src: GUESS (high) (GetTickCount result)
-    self->unk08 = (unsigned long long)nowTicks - (long long)self->unk08;
+    self->startTime = (unsigned long long)nowTicks - (long long)self->startTime;
     if (self->source == nullptr)
         return;
 

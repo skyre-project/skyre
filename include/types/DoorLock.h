@@ -20,7 +20,7 @@ struct DoorLock {
     SKD_METHOD char CanActorUnlockDoorLock(Struct_140267e80* target /* src: GUESS (medium) */, TESObjectREFR* ctx /* src: GUESS (low) */, char* outFlag /* src: GUESS (medium) */); // sub_140267e80
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint8_t unk00;                           // 00
+    uint8_t lockDataLevel;                   // 00  // src: GUESS (confidence: low) (first lock value copied beside the key and the flags)
     unsigned char _pad_1[0x7];
     void* lockDataKey;                       // 08  // src: FO4_PDB (confidence: high) DoorLock::LockData.pKey (copied from the door lock and cleared without one in SetFromDoorRef in both games)
     uint8_t lockDataFlags;                   // 10  // src: FO4_PDB (confidence: high) DoorLock::LockData.cFlags (third lock value copied in SetFromDoorRef in both games)

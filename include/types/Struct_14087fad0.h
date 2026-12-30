@@ -18,7 +18,7 @@ struct Struct_14087fad0 {
     uint32_t unk28;                           // 28  std::uint32_t
     uint32_t unk2C;                           // 2C  std::uint32_t
     unsigned char _pad_30[0x98];
-    uint32_t unkC8;                           // C8  std::uint32_t
+    uint32_t cacheCount;                      // C8  std::uint32_t  // src: GUESS (confidence: medium) (while above zero the cached actor is used instead of the handle)
     unsigned char _pad_CC[0x4];
     void* unkD0;                              // D0
     void* unkD8;                              // D8
@@ -38,7 +38,7 @@ static_assert(offsetof(Struct_14087fad0, unk10) == 0x10, "Struct_14087fad0 layou
 static_assert(offsetof(Struct_14087fad0, unk20) == 0x20, "Struct_14087fad0 layout");
 static_assert(offsetof(Struct_14087fad0, unk28) == 0x28, "Struct_14087fad0 layout");
 static_assert(offsetof(Struct_14087fad0, unk2C) == 0x2C, "Struct_14087fad0 layout");
-static_assert(offsetof(Struct_14087fad0, unkC8) == 0xC8, "Struct_14087fad0 layout");
+static_assert(offsetof(Struct_14087fad0, cacheCount) == 0xC8, "Struct_14087fad0 layout");
 static_assert(offsetof(Struct_14087fad0, unkD0) == 0xD0, "Struct_14087fad0 layout");
 static_assert(offsetof(Struct_14087fad0, unkD8) == 0xD8, "Struct_14087fad0 layout");
 static_assert(offsetof(Struct_14087fad0, unk148) == 0x148, "Struct_14087fad0 layout");

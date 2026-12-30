@@ -10,12 +10,12 @@
 
 
 struct Struct_140bb4a30 {
-    void* unk00;                              // 00
+    void* children;                           // 00  // src: GUESS (confidence: medium) (array that receives the child nodes)
     unsigned char _pad_8[0x2];
     char unk0A;                               // 0A
     unsigned char _pad_B[0x5];
 };
 
 static_assert(sizeof(Struct_140bb4a30) == 0x10, "Struct_140bb4a30 layout");
-static_assert(offsetof(Struct_140bb4a30, unk00) == 0x00, "Struct_140bb4a30 layout");
+static_assert(offsetof(Struct_140bb4a30, children) == 0x00, "Struct_140bb4a30 layout");
 static_assert(offsetof(Struct_140bb4a30, unk0A) == 0x0A, "Struct_140bb4a30 layout");

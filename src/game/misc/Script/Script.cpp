@@ -170,7 +170,7 @@ unsigned long long Script::Init(Struct_140342c80* apCompileData /* name src: FO4
     if (nameLenField == 0xFFFF) {
         // 0xFFFF sentinel: length is not stored, so measure the string instead
         nameLen = 0xFFFFFFFFFFFFFFFFull;
-        char* nameStr = (char*)apCompileData->unk10;  // src: GUESS (medium)
+        char* nameStr = (char*)apCompileData->scriptName;  // src: GUESS (medium)
         do ++nameLen;
         while (nameStr[nameLen]);
     } else {
@@ -180,7 +180,7 @@ unsigned long long Script::Init(Struct_140342c80* apCompileData /* name src: FO4
         unsigned long long status = Script_NeedsUpdate(this, (char*)apCompileData);  // src: GUESS (medium)
         if ((unsigned char)status) {
             const char* editorId = str_Empty_19;  // src: GUESS (medium)
-            if (apCompileData->unk10) editorId = (const char*)apCompileData->unk10;
+            if (apCompileData->scriptName) editorId = (const char*)apCompileData->scriptName;
             this->SetFormEditorID(editorId);
             _mm_storeu_si128((__m128i*)&this->header, _mm_loadu_si128((__m128i*)&apCompileData->unk3C));
             *(unsigned int*)&this->header.isQuestScript = apCompileData->unk4C;

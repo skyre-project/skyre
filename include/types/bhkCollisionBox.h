@@ -123,6 +123,6 @@ static_assert(offsetof(bhkCollisionBox, unk0C) == 0x0C, "bhkCollisionBox layout"
 static_assert(offsetof(bhkCollisionBox, referencedObject) == 0x10, "bhkCollisionBox layout");
 static_assert(offsetof(bhkCollisionBox, serializable) == 0x18, "bhkCollisionBox layout");
 static_assert(offsetof(bhkCollisionBox, world) == 0x20, "bhkCollisionBox layout");
-static_assert(offsetof(bhkCollisionBox, unk28) == 0x28, "bhkCollisionBox layout");
+static_assert(offsetof(bhkCollisionBox, phantomFlags) == 0x28, "bhkCollisionBox layout");
 static_assert(offsetof(bhkCollisionBox, charController) == 0x30, "bhkCollisionBox layout");
 static_assert(offsetof(bhkCollisionBox, disabled) == 0x38, "bhkCollisionBox layout");

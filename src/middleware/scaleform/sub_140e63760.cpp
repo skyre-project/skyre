@@ -49,16 +49,16 @@ extern "C" Struct_140e63760* sub_140e63760(Struct_140e62780* shape /* src: GUESS
         m12y = nm12y;
         ad = fabs(nd);
     }
-    unsigned long long cnt = shape->unk08;
+    unsigned long long cnt = shape->vertexCount;
     unsigned long long blk = cnt >> 8;
     if (blk >= shape->unk10) {
-        GArrayPagedBase_allocatePage_2bf20(&shape->unk08, blk);
-        cnt = shape->unk08;
+        GArrayPagedBase_allocatePage_2bf20(&shape->vertexCount, blk);
+        cnt = shape->vertexCount;
     }
     float* p = (float*)&((Struct_140e63760_blk_el*)(((char**)shape->unk20)[blk]))[(unsigned char)cnt];
     p[0] = ex;
     p[1] = ey;
-    ++shape->unk08;
+    ++shape->vertexCount;
     Struct_140e63760* r = (Struct_140e63760*)shape->unk48;
     ++r->unk08;
     return r;

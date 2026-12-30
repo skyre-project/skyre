@@ -11,9 +11,9 @@
 
 struct Struct_14117ae60 {
     uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t sizeMask;                        // 08  std::uint64_t  // src: GUESS (confidence: medium) (table size minus one, used for growing and looping)
 };
 
 static_assert(sizeof(Struct_14117ae60) == 0x10, "Struct_14117ae60 layout");
 static_assert(offsetof(Struct_14117ae60, unk00) == 0x00, "Struct_14117ae60 layout");
-static_assert(offsetof(Struct_14117ae60, unk08) == 0x08, "Struct_14117ae60 layout");
+static_assert(offsetof(Struct_14117ae60, sizeMask) == 0x08, "Struct_14117ae60 layout");

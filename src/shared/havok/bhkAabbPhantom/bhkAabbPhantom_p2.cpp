@@ -79,7 +79,7 @@ bhkAabbPhantom* bhkAabbPhantom::Create_141083a30() {
         ++bhkPhantom_iCount;
         *(void* volatile*)phantom = vtbl_141827460;
         ++bhkAabbPhantom_iCount;
-        phantom->unk28 = 0;  // flag byte cleared on create
+        phantom->phantomFlags = 0;  // flag byte cleared on create
         return phantom;  // src: GUESS (low)
     }
     return nullptr;

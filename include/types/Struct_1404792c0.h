@@ -10,10 +10,10 @@
 
 
 struct Struct_1404792c0 {
-    void* unk00;                              // 00
+    void* actorSlot;                          // 00  // src: GUESS (confidence: medium) (points at the slot holding the reference that patrols)
     void* unk08;                              // 08
 };
 
 static_assert(sizeof(Struct_1404792c0) == 0x10, "Struct_1404792c0 layout");
-static_assert(offsetof(Struct_1404792c0, unk00) == 0x00, "Struct_1404792c0 layout");
+static_assert(offsetof(Struct_1404792c0, actorSlot) == 0x00, "Struct_1404792c0 layout");
 static_assert(offsetof(Struct_1404792c0, unk08) == 0x08, "Struct_1404792c0 layout");

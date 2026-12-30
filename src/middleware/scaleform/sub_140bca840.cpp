@@ -169,7 +169,7 @@ extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* 
             if (currentOutput) {
                 Struct_140bca840* previousHeader = (Struct_140bca840*)*previousOutput;
                 if (previousHeader->unk04 > 2 && !(previousHeader->unk38 <= 0.0f)) {
-                    Struct_140bcab40* v25_d = (Struct_140bcab40*)currentOutput->unk00;
+                    Struct_140bcab40* v25_d = (Struct_140bcab40*)currentOutput->header;
                     if (v25_d->trackCount > 2 && !(v25_d->unk38 <= 0.0f)) {
                         BShkbAnimationGraph_BlendPoses(self, f6, &sg, 0xFFFF);
                         generatorOutput = &sg.ptr;

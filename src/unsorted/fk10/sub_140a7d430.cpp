@@ -47,5 +47,5 @@ struct StdString {
 }  // namespace
 
 extern "C" void* sub_140a7d430(Json__StreamWriterBuilder* map /* src: GUESS (medium) */, StdString key /* src: GUESS (medium) */) {
-    return Json_Value_resolveReference_8e340(&map->unk08, key.data(), key.data() + key.size);
+    return Json_Value_resolveReference_8e340(&map->settings, key.data(), key.data() + key.size);
 }

@@ -105,7 +105,7 @@ extern "C" void sub_1405f8660(Struct_1405f8660* self /* src: GUESS (low) */, int
     self->unk78 = ~0ULL;
 
     uint32_t len = 0;  // src: GUESS (medium) (string length being built)
-    char* oldStr = (char*)self->unk80;  // src: GUESS (medium) (previous string buffer)
+    char* oldStr = (char*)self->responseText;  // src: GUESS (medium) (previous string buffer)
     uint16_t cap = self->unk8A;
     char* curStr = oldStr;  // src: GUESS (medium) (current string buffer)
     char* newStr = oldStr;  // src: GUESS (medium) (replacement string buffer)
@@ -114,7 +114,7 @@ extern "C" void sub_1405f8660(Struct_1405f8660* self /* src: GUESS (low) */, int
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newStr = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
-        *(char**)&self->unk80 = newStr;
+        *(char**)&self->responseText = newStr;
         cap = (newStr != nullptr) ? 1 : 0;
         self->unk8A = cap;
         curStr = newStr;
@@ -135,12 +135,12 @@ extern "C" void sub_1405f8660(Struct_1405f8660* self /* src: GUESS (low) */, int
             } else if (curStr != defaultStr) {
                 crt_memcpy_s_0c240(curStr, cap, defaultStr, len);
             }
-            ((char*)self->unk80)[len] = 0;
+            ((char*)self->responseText)[len] = 0;
             uint16_t clamped = 0xFFFF;  // src: GUESS (low)
             if (len <= 0xFFFF)
                 clamped = len;
             self->unk88 = clamped;
-            newStr = (char*)self->unk80;
+            newStr = (char*)self->responseText;
         }
         if (oldStr != newStr && oldStr) {
             if (MemoryManager_Instance_uiinitFence != 2)

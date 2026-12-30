@@ -734,7 +734,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                             acc = cur;
                             Struct_140261290* cand = (Struct_140261290*)*(char**)&st->debris;
                             if (cand) {
-                                if (BGSExplosion_GetOuterRadius(cand) >= thrHi && cand->unkCC >= thrLo) {
+                                if (BGSExplosion_GetOuterRadius(cand) >= thrHi && cand->damage >= thrLo) {
                                     node = (Struct_140864710*)cand;
                                     found = true;
                                     break;

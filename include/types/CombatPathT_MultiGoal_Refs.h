@@ -48,7 +48,7 @@ struct CombatPathT_MultiGoal_Refs : public CombatPathT {
     unsigned char _pad_54[0x14];
     uint32_t unk68;                           // 68  std::uint32_t
     unsigned char _pad_6C[0xC];
-    uint64_t unk78;                           // 78  std::uint64_t
+    uint64_t destinationRefs;                 // 78  std::uint64_t  // src: GUESS (confidence: low) (array storage inside the destination references block, freed in destructor)
     uint32_t unk80;                           // 80  std::uint32_t
     unsigned char _pad_84[0x4];
     uint32_t unk88;                           // 88  std::uint32_t
@@ -78,6 +78,6 @@ static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk44) == 0x44, "CombatPathT_
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, destination) == 0x48, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk50) == 0x50, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk68) == 0x68, "CombatPathT_MultiGoal_Refs layout");
-static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk78) == 0x78, "CombatPathT_MultiGoal_Refs layout");
+static_assert(offsetof(CombatPathT_MultiGoal_Refs, destinationRefs) == 0x78, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk80) == 0x80, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk88) == 0x88, "CombatPathT_MultiGoal_Refs layout");

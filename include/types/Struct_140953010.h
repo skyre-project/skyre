@@ -11,8 +11,8 @@
 
 struct Struct_140953010 {
     unsigned char _pad_0[0x18];
-    void* unk18;                              // 18
+    void* magicForm;                          // 18  // src: GUESS (confidence: medium) (spell or shout of the selected list item)
 };
 
 static_assert(sizeof(Struct_140953010) == 0x20, "Struct_140953010 layout");
-static_assert(offsetof(Struct_140953010, unk18) == 0x18, "Struct_140953010 layout");
+static_assert(offsetof(Struct_140953010, magicForm) == 0x18, "Struct_140953010 layout");

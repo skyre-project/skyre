@@ -70,7 +70,7 @@ struct GRenderer {
     const GRenderer_vtbl* vtbl;
     };
     unsigned char unk08[0x10];                // 08
-    void* unk18;                              // 18
+    void* eventHandlers;                      // 18  // src: GUESS (confidence: medium) (list of handlers each visited with the event)
     float S3DParams_DisplayWidthCm;           // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
     unsigned char _pad_24[0xC];
     int32_t S3DParams_EyeSeparationCm;        // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
@@ -79,7 +79,7 @@ struct GRenderer {
 
 static_assert(sizeof(GRenderer) == 0x38, "GRenderer layout");
 static_assert(offsetof(GRenderer, __vftable) == 0x00, "GRenderer layout");
-static_assert(offsetof(GRenderer, unk18) == 0x18, "GRenderer layout");
+static_assert(offsetof(GRenderer, eventHandlers) == 0x18, "GRenderer layout");
 static_assert(offsetof(GRenderer, unk08) == 0x08, "GRenderer layout");
 static_assert(offsetof(GRenderer, S3DParams_DisplayWidthCm) == 0x20, "GRenderer layout");
 static_assert(offsetof(GRenderer, S3DParams_EyeSeparationCm) == 0x30, "GRenderer layout");

@@ -308,7 +308,7 @@ unsigned long long BGSLoadGameSubBuffer::LoadGame(BGSLoadGameBuffer* stream /* s
         unsigned prefixSize = GetVariableSizedValueSize(len);  // src: GUESS (low)
         size_t prefixBytes = prefixSize;  // src: GUESS (low)
         BGSSaveLoadBuffer_AllocateBuffer(out, prefixSize + len + 1);
-        char* dst = (char*)out->unk00;  // src: GUESS (medium) output cursor
+        char* dst = (char*)out->buffer;  // src: GUESS (medium) output cursor
         // record header: version byte, then the length prefix
         *(unsigned char*)dst = stream->GetVersion();
         dst = dst + 1;
@@ -378,7 +378,7 @@ void BGSLoadGameSubBuffer::CopyBuffer(void* src__p) {
     if (len) {
         unsigned hdrLen = GetVariableSizedValueSize(len);  // src: GUESS (medium) header size for len
         BGSSaveLoadBuffer_AllocateBuffer(out, hdrLen + len + 1);
-        uint8_t* dst = (uint8_t*)out->unk00;  // src: GUESS (medium) write cursor into new buffer
+        uint8_t* dst = (uint8_t*)out->buffer;  // src: GUESS (medium) write cursor into new buffer
         *dst = src->unk20;
         dst += 1;
         ((void (*)(void* buf, unsigned size, void* r8, void* r9))SaveVariableSizedValueToBuffer)(dst, len, nullptr, nullptr);

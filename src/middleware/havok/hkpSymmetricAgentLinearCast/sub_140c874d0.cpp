@@ -50,9 +50,9 @@ extern "C" char sub_140c874d0(Opaque_140c874d0_a1* agent /* src: GUESS (medium) 
         __m128* f = (__m128*)((Struct_140c874d0_p*)p)->unk3020;
         *f = _mm_xor_ps(*f, *(const __m128*)kMask_SSS0);
         unsigned char dimSwap = p->toi.gskCache.dimA;
-        unsigned char c = p->toi.gskCache.unk0A;
+        unsigned char c = p->toi.gskCache.maxDimensions;
         status = p->toi.gskCache.dimB;
-        p->toi.gskCache.unk0A = (c >> 4) | ((c & 0xf) << 4);
+        p->toi.gskCache.maxDimensions = (c >> 4) | ((c & 0xf) << 4);
         p->toi.gskCache.dimB = dimSwap;
         p->toi.gskCache.dimA = status;
         unsigned short* w = (unsigned short*)&p->toi.gskCache.vertices[0];

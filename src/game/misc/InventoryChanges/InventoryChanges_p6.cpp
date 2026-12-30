@@ -241,7 +241,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
     unsigned int ownerHandle = 0;
     targetRef->GetHandle(&ownerHandle);
 
-    TESObjectREFR* ref = (TESObjectREFR*)srcChanges->unk08;
+    TESObjectREFR* ref = (TESObjectREFR*)srcChanges->owner;
     TESContainer* cont = ref ? ref->GetContainer() : nullptr;
 
     unsigned int count = cont->numContainerObjects;
@@ -254,7 +254,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
 
         InvEntry* newEntry = new InvEntry();
 
-        TESObjectREFR* ref2 = (TESObjectREFR*)srcChanges->unk08;
+        TESObjectREFR* ref2 = (TESObjectREFR*)srcChanges->owner;
         char* cont2 = ref2 ? (char*)ref2->GetContainer() : nullptr;
         int baseCount = TESContainer_GetObjectCount((const Container*)cont2, cEntry->boundObject);
 
@@ -476,9 +476,9 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             continue;
         }
 
-        TESObjectREFR* refA = (TESObjectREFR*)srcChanges->unk08;
+        TESObjectREFR* refA = (TESObjectREFR*)srcChanges->owner;
         if (refA && refA->GetContainer()) {
-            TESObjectREFR* refB = (TESObjectREFR*)srcChanges->unk08;
+            TESObjectREFR* refB = (TESObjectREFR*)srcChanges->owner;
             char* contB = refB ? (char*)refB->GetContainer() : nullptr;
             if (TESContainer_HasItem(contB, (long long)srcEntry->obj)) {
                 destroy_entry(newEntry);

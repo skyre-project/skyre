@@ -1449,10 +1449,10 @@ void ProcessLists::UpdateMiddleLowList(Struct_14077c280* budget /* src: GUESS (m
                                 }
                             }
                             if (budget) {
-                                uint32_t c = budget->unk10 + 1;  // src: GUESS (low)
-                                budget->unk10 = c;
+                                uint32_t c = budget->iterationCount + 1;  // src: GUESS (low)
+                                budget->iterationCount = c;
                                 if (c >= 0xAu) {  // every 10 updates, check the clock
-                                    budget->unk10 = 0;
+                                    budget->iterationCount = 0;
                                     if (BSPrecisionTimer_GetTimer() - *(int64_t*)budget > *(int64_t*)&budget->unk08) {
                                         *stop = true;
                                     }

@@ -211,7 +211,7 @@ void BGSProcedureForceGreet::Process(char*** arContext /* name src: FO4_PDB */ /
     SKD_FN(140472e20);
     Struct_140463800* target = (Struct_140463800*)*arContext;  // src: GUESS (low)
     // Bail out when the target's vtable slot 0xF8 is empty.
-    if (((Struct_140472e20_unk00*)target->unk00)->unkF8 == nullptr) {
+    if (((Struct_140472e20_unk00*)target->actor)->unkF8 == nullptr) {
         return;
     }
     BGSProcedureDialogueActivateExecState* refr = (BGSProcedureDialogueActivateExecState*)arContext[1];  // src: GUESS (low)

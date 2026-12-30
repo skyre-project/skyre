@@ -23,22 +23,22 @@ extern "C" long long sub_1411952e0(Struct_141193720* self, Struct_141193f40* seg
     if (unk748)
         (*(void (**)(void*, void*, unsigned long long))(*(char**)unk748 + 0x10))(unk748, self->unk00, unk30);
     self->footprint -= unk30;
-    Scaleform_HeapPT_PageTable_UnmapRange(Scaleform_HeapPT_GlobalPageTable, seg->unk38, unk30);
+    Scaleform_HeapPT_PageTable_UnmapRange(Scaleform_HeapPT_GlobalPageTable, seg->baseAddress, unk30);
     unsigned long long r11 = 1ULL << seg->unk1C;
-    unsigned long long unk20 = seg->unk20;
+    unsigned long long unk20 = seg->useCount;
     char* unk08 = (char*)self->systemAllocator;
     if (unk20 & 0x80000000ULL) {
         unsigned long long m = unk20 & 0x7FFFFFFFULL;
         self->footprint -= m;
-        unsigned long long headerSize = seg->unk20 & 0x7FFFFFFFULL;
+        unsigned long long headerSize = seg->useCount & 0x7FFFFFFFULL;
         (*(void (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)unk08 + 0x40))(
-            unk08, (unsigned long long)seg->unk38 - headerSize, headerSize + unk30, r11);
+            unk08, (unsigned long long)seg->baseAddress - headerSize, headerSize + unk30, r11);
     } else {
         unsigned long long curR11 = 0x1000;
         if (r11 > 0x1000)
             curR11 = r11;
         (*(void (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)unk08 + 0x28))(
-            unk08, (unsigned long long)seg->unk38, unk30, curR11);
+            unk08, (unsigned long long)seg->baseAddress, unk30, curR11);
     }
     ((Struct_1411952e0_unk00*)seg->unk00)->unk08 = (unsigned long long)seg->unk08;
     *(unsigned long long*)seg->unk08 = (unsigned long long)seg->unk00;

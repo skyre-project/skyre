@@ -91,7 +91,7 @@ void* LoadGameDifferentLoadOrderCallBack::Destruct() {
     SKD_FN(14062c1f0);
     *(void**)this = LoadGameDifferentLoadOrderCallBack_vftable;
     // owned callback object stored at +0x10; released before the vtable is reset
-    char* callback = (char*)this->unk10;  // src: GUESS (medium)
+    char* callback = (char*)this->callback;  // src: GUESS (medium)
     if (callback) {
         ((PolymorphicObject*)callback)->DeletingDtor(1);
     }
@@ -163,7 +163,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
         *(uint16_t*)((Struct_14062c500_DAT_143230530*)appMain)->unk11 = 0x101;
         ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
 
-        TaskObj* raw = new TaskObj((void**)&this->unk10, this->unk18, true, true);  // src: GUESS (low)
+        TaskObj* raw = new TaskObj((void**)&this->callback, this->unk18, true, true);  // src: GUESS (low)
         TaskPtr sp(raw);
         TaskObj* task = sp.p;  // src: GUESS (low)
         char* q = pSaveLoadManager;
@@ -176,7 +176,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
     } else {
         ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
 
-        TaskObj* raw = new TaskObj((void**)&this->unk10, this->unk18, true, true);  // src: GUESS (low)
+        TaskObj* raw = new TaskObj((void**)&this->callback, this->unk18, true, true);  // src: GUESS (low)
         TaskPtr sp(raw);
         TaskObj* task = sp.p;  // src: GUESS (low)
         char* q = pSaveLoadManager;

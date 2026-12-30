@@ -41,7 +41,7 @@ struct BSScript__SimpleAllocMemoryPagePolicy : public BSScript__IMemoryPagePolic
     unsigned char _pad_15[0x3];
     clib::BSSpinLock dataLock;                // 18  BSSpinLock
     uint32_t currentMemorySize;               // 20  std::uint32_t
-    uint32_t unk24;                           // 24  std::uint32_t
+    uint32_t maxMemoryOverage;                // 24  std::uint32_t  // src: GUESS (confidence: medium) (largest amount by which the memory limit was exceeded)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSScript__SimpleAllocMemoryPagePolicy* SimpleAllocMemoryPagePolicy(uint32_t pageSize /* src: GUESS (low) */, uint32_t pageCount /* src: GUESS (low) */, uint32_t flags /* src: GUESS (low) */); // sub_1414a3bc0
@@ -58,4 +58,4 @@ static_assert(offsetof(BSScript__SimpleAllocMemoryPagePolicy, maxAllocatedMemory
 static_assert(offsetof(BSScript__SimpleAllocMemoryPagePolicy, ignoreMemoryLimit) == 0x14, "BSScript__SimpleAllocMemoryPagePolicy layout");
 static_assert(offsetof(BSScript__SimpleAllocMemoryPagePolicy, dataLock) == 0x18, "BSScript__SimpleAllocMemoryPagePolicy layout");
 static_assert(offsetof(BSScript__SimpleAllocMemoryPagePolicy, currentMemorySize) == 0x20, "BSScript__SimpleAllocMemoryPagePolicy layout");
-static_assert(offsetof(BSScript__SimpleAllocMemoryPagePolicy, unk24) == 0x24, "BSScript__SimpleAllocMemoryPagePolicy layout");
+static_assert(offsetof(BSScript__SimpleAllocMemoryPagePolicy, maxMemoryOverage) == 0x24, "BSScript__SimpleAllocMemoryPagePolicy layout");

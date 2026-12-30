@@ -248,7 +248,7 @@ char BGSMoviePlayer::CheckContinuePlaying(char forceStop /* src: GUESS (medium) 
     if (!this->MoviePlayer::CheckContinuePlaying())
         return 0;
     // waiting-for-end flag or caller's force flag, while the unk flag is set: try to finish
-    if ((forceStop || this->waitingForSequenceToEnd) && this->unkB8) {
+    if ((forceStop || this->waitingForSequenceToEnd) && this->isActivatePressed) {
         if (this->GetPlayingSequence())
             MoviePlayer_StopSequence((char*)this);
         return 0;
@@ -262,13 +262,13 @@ BSEventNotifyControl BGSMoviePlayer::ProcessEvent(void** head /* src: GUESS (med
     BGSMoviePlayer* whole = (BGSMoviePlayer*)((char*)this - 0x58);  // `this` is the BSTEventSink part
     BGSMoviePlayer* self = this;
     Struct_1406449d0_node* node;  // src: GUESS (medium) current list entry
-    *((char*)&whole->unkB8) = 0;  // flag cleared before scanning the list
+    *((char*)&whole->isActivatePressed) = 0;  // flag cleared before scanning the list
     for (node = (Struct_1406449d0_node*)*head; node; node = (Struct_1406449d0_node*)node->unk10) {
         if (node->unk0C == 0) {
             UserEvents* globalData = g_pUserEvents;  // src: GUESS (low) global whose +0x38 is compared
             if (*(long long*)((char*)((InputEvent*)node)->QUserEvent()) == (long long)globalData->activate.data  // class: RECORDED (receiver seen in the original game)
                 && node->unk28 != 0.0f && node->unk2C == 0.0f) {
-                *((char*)&whole->unkB8) = 1;
+                *((char*)&whole->isActivatePressed) = 1;
             }
         }
     }
@@ -338,7 +338,7 @@ long long BGSMoviePlayer::CreateInstance() {
         moviePlayer->notifying = 0;
         *(void**)moviePlayer = BGSMoviePlayer_vftable;
         ((BGSMoviePlayer*)moviePlayer)->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
-        moviePlayer->unkB8 = 0;
+        moviePlayer->isActivatePressed = 0;
         bool useAltPath = false;  // src: GUESS (low) flag from bits 0 and 5 of the audio manager field 0x16C
         if (*(unsigned char*)&((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk16C & 1) {
             if (((((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk16C) >> 5) & 1) {

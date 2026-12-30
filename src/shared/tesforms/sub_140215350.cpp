@@ -107,7 +107,7 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
     }
     if (g_TESForm_InitDataBlockAndDispatch_flag_2 && !g_Static_Shutdown_BSTArrayBase)
         BGSSceneInfo_CollectAddonNodeData(sceneInfo);
-    sceneInfo->unk08 = 0;
+    sceneInfo->stats = 0;
     sceneInfo->unk10 = 0;
     sceneInfo->unk18 = 0;
     sceneInfo->unk20 = 0;
@@ -115,7 +115,7 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
     sceneInfo->unk30 = 0;
     sceneInfo->unk38 = 0;
     sceneInfo->unk40 = 0;
-    BGSSceneInfo_CollectObjectData(sceneInfo, sceneSource, &sceneInfo->unk08, true, (long long)(nullptr));
+    BGSSceneInfo_CollectObjectData(sceneInfo, sceneSource, &sceneInfo->stats, true, (long long)(nullptr));
     if (g_TESForm_InitDataBlockAndDispatch_flag) {
         void* settings = sub_1402165f0();  // src: GUESS (low)
         NiTMap_RemoveAll_168f0(settings);

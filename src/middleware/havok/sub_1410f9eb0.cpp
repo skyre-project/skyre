@@ -57,10 +57,10 @@ extern "C" Struct_1410f9eb0* hkgpPooledList_allocPool_f9f70(char*);  // 1410f9f7
 
 extern "C" Struct_1410f9f70* sub_1410f9eb0(Struct_1410f9eb0_a1* self /* src: GUESS (medium) */, Struct_1410f9eb0_a2* object /* src: GUESS (low) */) {
     Struct_1410f9eb0* unk00 = (Struct_1410f9eb0*)self->pools;
-    if (!unk00 || unk00->unk1000 == 0)
+    if (!unk00 || unk00->freeList == 0)
         unk00 = hkgpPooledList_allocPool_f9f70((char*)self);
-    Struct_1410f9f70* unk1000 = (Struct_1410f9f70*)unk00->unk1000;
-    unk00->unk1000 = unk1000->unk00;
+    Struct_1410f9f70* unk1000 = (Struct_1410f9f70*)unk00->freeList;
+    unk00->freeList = unk1000->unk00;
     unk1000->unk70 = unk00;
     ++*(int*)&unk00->unk1018;
     *(__m128i*)((Struct_1410f9eb0_v5*)unk1000)->unk10 = _mm_loadu_si128((__m128i*)&object->unk10);

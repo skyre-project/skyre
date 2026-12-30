@@ -57,7 +57,7 @@ extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */,
     BSString_Set_0d710(&nameBuf, targetStr, 0);
     u64 idx = 0;  // src: GUESS (high) loop index over object array
     char* targetData = nameBuf.data;  // src: GUESS (medium) target name chars
-    if (!(((unsigned long long)self_->unk28 - self_->unk20) >> 3))
+    if (!(((unsigned long long)self_->unk28 - self_->entries) >> 3))
         goto noMatch;  // src: GUESS (low)
     while (1) {
         BSStr curName;  // src: GUESS (medium) name of the current candidate
@@ -67,7 +67,7 @@ extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */,
         if (targetData)
             srcStr = targetData;
         BSString_Set_0d710(&curName, srcStr, 0);
-        Struct_1415d0480_obj* obj = (Struct_1415d0480_obj*)((char**)*(char**)&self_->unk20)[idx];  // src: GUESS (medium) candidate object
+        Struct_1415d0480_obj* obj = (Struct_1415d0480_obj*)((char**)*(char**)&self_->entries)[idx];  // src: GUESS (medium) candidate object
         const char* objName = str_Empty_19;  // src: GUESS (medium) candidate's name
         if (obj->objName)
             objName = (const char*)obj->objName;
@@ -92,7 +92,7 @@ extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */,
         }
         if (!cmp)
             break;
-        if (++idx >= (((unsigned long long)self_->unk28 - self_->unk20) >> 3))
+        if (++idx >= (((unsigned long long)self_->unk28 - self_->entries) >> 3))
             goto noMatch;  // src: GUESS (low)
     }
     if (targetData) {

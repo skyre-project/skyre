@@ -238,10 +238,10 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
             ++bhkPhantom_iCount;
             *(void**)obj = vtbl_1418286a8;
             ++bhkShapePhantom_iCount;
-            obj->unk28 = 0;
+            obj->phantomFlags = 0;
             *(void**)obj = vtbl_141828848;
             ++bhkSimpleShapePhantom_iCount;
-            obj->unk28 = 0;
+            obj->phantomFlags = 0;
             *(void**)obj = vtbl_141a7f948;
             bhkCollisionBox_InitCharController(obj, desc, controller);
         }

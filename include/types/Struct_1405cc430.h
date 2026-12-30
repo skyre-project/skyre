@@ -11,8 +11,8 @@
 
 struct Struct_1405cc430 {
     unsigned char _pad_0[0x4C];
-    uint32_t unk4C;                           // 4C  std::uint32_t
+    uint32_t lastCollisionGroup;              // 4C  std::uint32_t  // src: GUESS (confidence: medium) (counter raised to give each explosion its own collision group)
 };
 
 static_assert(sizeof(Struct_1405cc430) == 0x50, "Struct_1405cc430 layout");
-static_assert(offsetof(Struct_1405cc430, unk4C) == 0x4C, "Struct_1405cc430 layout");
+static_assert(offsetof(Struct_1405cc430, lastCollisionGroup) == 0x4C, "Struct_1405cc430 layout");

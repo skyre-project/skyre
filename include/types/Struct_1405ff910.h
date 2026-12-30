@@ -15,7 +15,7 @@ struct Struct_1405ff910 {
     uint8_t unk5C;                            // 5C  std::uint8_t
     unsigned char _pad_5D[0x1];
     uint16_t unk5E;                           // 5E  std::uint16_t
-    void* unk60;                              // 60
+    void* buffer;                             // 60  // src: GUESS (confidence: medium) (heap copy of the given bytes, replaced on each call)
     uint64_t unk68;                           // 68  std::uint64_t
     uint64_t unk70;                           // 70  std::uint64_t
     uint32_t unk78;                           // 78  std::uint32_t
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1405ff910) == 0x90, "Struct_1405ff910 layout");
 static_assert(offsetof(Struct_1405ff910, unk58) == 0x58, "Struct_1405ff910 layout");
 static_assert(offsetof(Struct_1405ff910, unk5C) == 0x5C, "Struct_1405ff910 layout");
 static_assert(offsetof(Struct_1405ff910, unk5E) == 0x5E, "Struct_1405ff910 layout");
-static_assert(offsetof(Struct_1405ff910, unk60) == 0x60, "Struct_1405ff910 layout");
+static_assert(offsetof(Struct_1405ff910, buffer) == 0x60, "Struct_1405ff910 layout");
 static_assert(offsetof(Struct_1405ff910, unk68) == 0x68, "Struct_1405ff910 layout");
 static_assert(offsetof(Struct_1405ff910, unk70) == 0x70, "Struct_1405ff910 layout");
 static_assert(offsetof(Struct_1405ff910, unk78) == 0x78, "Struct_1405ff910 layout");

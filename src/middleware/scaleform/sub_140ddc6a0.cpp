@@ -165,7 +165,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     unsigned long long temp;
     GString_ctor_fc9d0(&temp);
 
-    char* mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager;
+    char* mgr = ((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager;
     Struct_140ddc6a0_sWin8* sWin8 = (Struct_140ddc6a0_sWin8*)GASStringManager_CreateConstStringNode(mgr, "WIN 8,0,0,0", 0xB, 0);
     const char* sWin8Str = sWin8->chars;
     ++sWin8->refCount;
@@ -181,7 +181,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&M=", ~0ULL);
     GString_Clear(&temp);
 
-    mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager;
+    mgr = ((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager;
     Struct_140ddc6a0_sSf* sSf = (Struct_140ddc6a0_sSf*)GASStringManager_CreateConstStringNode(mgr, "Scaleform Windows", 0x11, 0);
     const char* sSfStr = sSf->sSfStr;
     ++sSf->refCount;
@@ -241,7 +241,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&OS=", ~0ULL);
 
     GString_Clear(&temp);
-    mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager;
+    mgr = ((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager;
     Struct_140ddc6a0_sWin* sWin = (Struct_140ddc6a0_sWin*)GASStringManager_CreateConstStringNode(mgr, "Windows", 7, 0);
     const char* sWinStr = sWin->sWinStr;
     ++sWin->refCount;
@@ -261,7 +261,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&WD=f", ~0ULL);
 
     char* buf = sb[0] ? (char*)sb[0] : str_Empty_19;
-    GASStringNode* res = (GASStringNode*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140ddc6a0_unkF0*)ctx->unkF0)->stringManager, buf, sb[1]);
+    GASStringNode* res = (GASStringNode*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager, buf, sb[1]);
     *out = res;
     ++res->RefCount;
 

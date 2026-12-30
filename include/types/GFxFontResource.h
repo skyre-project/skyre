@@ -28,7 +28,7 @@ struct GFxFontResource {
     void* pFont;                              // 18  // src: SCALEFORM_SDK +0x18 (old: unk18)
     void* pTGData;                            // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
     void* pBinding;                           // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
-    unsigned char unk30[0x10];                // 30
+    unsigned char resourceKey[0x10];          // 30  // src: GUESS (confidence: medium) (embedded resource key copied out to the caller)
     uint8_t HandlerArrayFlag;                 // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
     unsigned char _pad_41[0x7];
     void* pHandler;                           // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
@@ -43,7 +43,7 @@ static_assert(offsetof(GFxFontResource, pLib) == 0x10, "GFxFontResource layout")
 static_assert(offsetof(GFxFontResource, pFont) == 0x18, "GFxFontResource layout");
 static_assert(offsetof(GFxFontResource, pTGData) == 0x20, "GFxFontResource layout");
 static_assert(offsetof(GFxFontResource, pBinding) == 0x28, "GFxFontResource layout");
-static_assert(offsetof(GFxFontResource, unk30) == 0x30, "GFxFontResource layout");
+static_assert(offsetof(GFxFontResource, resourceKey) == 0x30, "GFxFontResource layout");
 static_assert(offsetof(GFxFontResource, HandlerArrayFlag) == 0x40, "GFxFontResource layout");
 static_assert(offsetof(GFxFontResource, pHandler) == 0x48, "GFxFontResource layout");
 static_assert(offsetof(GFxFontResource, LowerCaseTop) == 0x50, "GFxFontResource layout");

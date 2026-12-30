@@ -12,7 +12,7 @@ struct Struct_140d67a50;
 
 struct Struct_140d0f0b0 {
     unsigned char _pad_0[0x10];
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t stackTop;                         // 10  std::int64_t  // src: GUESS (confidence: medium) (advanced by one value per push and compared with the limit)
     int64_t unk18;                            // 18  std::int64_t
     uint64_t unk20;                           // 20  std::uint64_t
     unsigned char _pad_28[0x10];
@@ -25,7 +25,7 @@ struct Struct_140d0f0b0 {
 };
 
 static_assert(sizeof(Struct_140d0f0b0) == 0x100, "Struct_140d0f0b0 layout");
-static_assert(offsetof(Struct_140d0f0b0, unk10) == 0x10, "Struct_140d0f0b0 layout");
+static_assert(offsetof(Struct_140d0f0b0, stackTop) == 0x10, "Struct_140d0f0b0 layout");
 static_assert(offsetof(Struct_140d0f0b0, unk18) == 0x18, "Struct_140d0f0b0 layout");
 static_assert(offsetof(Struct_140d0f0b0, unk20) == 0x20, "Struct_140d0f0b0 layout");
 static_assert(offsetof(Struct_140d0f0b0, unk38) == 0x38, "Struct_140d0f0b0 layout");

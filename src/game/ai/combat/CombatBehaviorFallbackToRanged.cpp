@@ -187,7 +187,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
     SKD_FN(140884330);
     clib::BSTArray<void>* result /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     Struct_140882580* tlsBase = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) thread-local base
-    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->unk158)->context;  // src: GUESS (medium) combat context
+    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->combatThread)->context;  // src: GUESS (medium) combat context
 
     HandlePair pair1;  // src: GUESS (low)
     Actor* subject;  // src: GUESS (medium) first ref, the actor fleeing
@@ -210,7 +210,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
     }
     guard1.ptr = (char*)subject;
 
-    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->unk158)->context;  // src: GUESS (medium)
+    CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->combatThread)->context;  // src: GUESS (medium)
     HandlePair pair2;  // src: GUESS (low)
     TESObjectREFR* target;  // src: GUESS (medium) second ref, the threat to flee from
     unsigned handle2;  // src: GUESS (medium)

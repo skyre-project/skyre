@@ -71,7 +71,7 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
     } else {
         float dur = _mm_cvtss_f32(BGSPatrolUtils_GetWaitTimeForPatrolPoint(target));  // src: GUESS (medium) (duration from target ref)
         Struct_14047b5c0* state = pathCtx->patrolData;  // src: GUESS (medium) (timer state block)
-        float elapsed = state->unk0C;  // src: GUESS (medium) (elapsed timer)
+        float elapsed = state->waitedTime;  // src: GUESS (medium) (elapsed timer)
         float timeLeft = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(dur - elapsed), _mm_setzero_ps()));  // src: GUESS (low)
         float rem = budget - timeLeft;  // src: GUESS (medium) (remaining budget)
 
@@ -107,7 +107,7 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
             PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->patrolData, &recheckHandle);
             if (currentHandle == recheckHandle) {
                 Struct_1404799e0* curCtx = (Struct_1404799e0*)ctx->execState;  // src: GUESS (medium)
-                *(unsigned*)&curCtx->patrolData->unk0C = 0;
+                *(unsigned*)&curCtx->patrolData->waitedTime = 0;
                 curCtx->patrolData->unk08 = 3;
                 if (timeLeft <= 0.0f) {
                     rem = 0.0f;
@@ -116,7 +116,7 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
                 BGSProcedurePatrol_StartTravelToRefLow(this, ctx, forceFlag);
             }
         } else {
-            state->unk0C = elapsed + budget;
+            state->waitedTime = elapsed + budget;
         }
         result = rem;
     }

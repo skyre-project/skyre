@@ -44,11 +44,11 @@ extern "C" long long* sub_140bea660(long long* self, Struct_140be7410* src /* sr
     } catch (...) { throw; }
     {
         Functor allocator(self);  // src: GUESS (medium)
-        BSTArrayBase_InitialReserve(self + 2, &allocator, src->unk18, 0xc);
+        BSTArrayBase_InitialReserve(self + 2, &allocator, src->count, 0xc);
     }
-    if (src->unk18 != 0) {
+    if (src->count != 0) {
         unsigned* srcElem = *(unsigned**)&src->unk08;  // src: GUESS (medium)
-        unsigned* srcEnd = srcElem + (unsigned long long)src->unk18 * 3;  // src: GUESS (medium)
+        unsigned* srcEnd = srcElem + (unsigned long long)src->count * 3;  // src: GUESS (medium)
         for (; srcElem != srcEnd; srcElem += 3) {
             Functor allocator(self);  // src: GUESS (medium)
             unsigned slot = BSTArrayBase_AddUninitialized(self + 2, &allocator, (int)((Struct_140bea660_a0*)self)->capacity, 0xc);  // src: GUESS (medium)

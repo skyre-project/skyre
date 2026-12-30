@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140d6e370_node) == 0x18, "Struct_140d6e370_node layo
 }
 extern "C" void sub_140d6e370(GRenderer* renderer /* src: GUESS (medium) */, unsigned int visitArg /* src: GUESS (medium) */) {
     GRenderer* self = renderer;
-    Struct_140d6e370_node* node = (Struct_140d6e370_node*)self->unk18;
+    Struct_140d6e370_node* node = (Struct_140d6e370_node*)self->eventHandlers;
     if (!node)
         return;
     char* end = (char*)&(*(unsigned char(*)[16])((unsigned char*)&self->unk08));

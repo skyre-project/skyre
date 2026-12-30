@@ -89,7 +89,7 @@ extern "C" unsigned long long sub_14117ae60(Struct_14117acc0* table /* src: GUES
     // Grow when the load factor is too high (or the table is empty).
     tableHdr = (Struct_14117ae60*)table->table;
     if (tableHdr) {
-        capacity = tableHdr->unk08;
+        capacity = tableHdr->sizeMask;
         if (5ULL * tableHdr->unk00 <= 4 * capacity + 4)
             goto LABEL_6;
         newCapacity = 2 * capacity + 2;

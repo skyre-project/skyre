@@ -21,9 +21,9 @@ extern "C" void GWaitable_dtor(void* p);  // 140d74ab0
 
 extern "C" void sub_140d749c0(GVClass_141a2d3c0* self) {
     *(void**)self = DAT_141a2d3c0;
-    self->unk18 = DAT_141a2d3d8;
+    self->acquireInterface = DAT_141a2d3d8;
     GWaitConditionImpl_dtor(((Struct_140d749c0_self*)self)->unk50);
     GMutex_dtor(((Struct_140d749c0_self*)self)->unk28);
-    self->unk18 = GAcquireInterface_vftable;
+    self->acquireInterface = GAcquireInterface_vftable;
     GWaitable_dtor(self);
 }

@@ -11,8 +11,8 @@
 
 struct Struct_140838670 {
     unsigned char _pad_0[0x4];
-    int32_t unk04;                            // 04  std::int32_t
+    int32_t actorValue;                       // 04  std::int32_t  // src: GUESS (confidence: medium) (index of the actor value whose percentage is tested)
 };
 
 static_assert(sizeof(Struct_140838670) == 0x8, "Struct_140838670 layout");
-static_assert(offsetof(Struct_140838670, unk04) == 0x04, "Struct_140838670 layout");
+static_assert(offsetof(Struct_140838670, actorValue) == 0x04, "Struct_140838670 layout");

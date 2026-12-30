@@ -596,7 +596,7 @@ char* ControlMap::Construct_140ceeaa0() {
   ControlMap_DoLoadControlMapFile(self, sControlsDefinitionFile_value, 7);  // src: GUESS (low)
   ControlMap_LoadRemappingsFromFile(self);  // src: GUESS (low)
   ControlMap_ResolveLinkedMappings(self);  // src: GUESS (low)
-  ((ControlMap*)self)->unk12C = 0;
+  ((ControlMap*)self)->gamePadType = 0;
   return self;  // src: GUESS (low)
 }
 

@@ -11,9 +11,9 @@
 
 struct Struct_1408272b0 {
     void* object;                             // 00  // src: FO4_PDB (confidence: medium) BGSObjectInstance::pObject (old: unk00)
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t extraLists;                       // 08  std::int64_t  // src: GUESS (confidence: medium) (extra data of an inventory entry, tested for being present)
 };
 
 static_assert(sizeof(Struct_1408272b0) == 0x10, "Struct_1408272b0 layout");
 static_assert(offsetof(Struct_1408272b0, object) == 0x00, "Struct_1408272b0 layout");
-static_assert(offsetof(Struct_1408272b0, unk08) == 0x08, "Struct_1408272b0 layout");
+static_assert(offsetof(Struct_1408272b0, extraLists) == 0x08, "Struct_1408272b0 layout");

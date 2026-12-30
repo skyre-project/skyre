@@ -22,9 +22,9 @@ extern "C" char DAT_141a2d350[];
 extern "C" void sub_140d74a10(GVClass_141a2d400* self) {
     GVClass_141a2d400* p = self;
     *(void**)p = GSemaphore_vftable;
-    p->unk18 = GSemaphore_vftable_GAcquireInterface;
+    p->acquireInterface = GSemaphore_vftable_GAcquireInterface;
     GWaitConditionImpl_dtor(((Struct_140d74a10_p*)p)->unk50);
     GMutex_dtor(((Struct_140d74a10_p*)p)->unk28);
-    p->unk18 = GAcquireInterface_vftable;
+    p->acquireInterface = GAcquireInterface_vftable;
     GWaitable_dtor(self);
 }

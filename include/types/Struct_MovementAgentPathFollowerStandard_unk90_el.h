@@ -9,5 +9,5 @@ struct Struct_MovementAgentPathFollowerStandard_unk90_el {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x2C];
-    unsigned char unk38[0x10];          // 38
+    unsigned char tangent[0x10];        // 38  // src: GUESS (confidence: medium) (passed beside the node position as key of the path spline)
 };

@@ -137,7 +137,7 @@ extern "C" bool sub_140a8fc10(Json__StreamWriterBuilder* builder /* src: GUESS (
     SetTree validKeys;
     Json_getValidWriterKeys(&validKeys);
 
-    char* settings = (char*)&builder->unk08;
+    char* settings = (char*)&builder->settings;
     StrVec members;
     Json_Value_getMemberNames(settings, (unsigned long long*)&members);
 

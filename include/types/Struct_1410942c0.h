@@ -11,9 +11,9 @@
 
 struct Struct_1410942c0 {
     unsigned char _pad_0[0x13];
-    char unk13;                               // 13
+    char contactFlags;                        // 13  // src: GUESS (confidence: medium) (bits of the contact, one makes later listeners ignore it)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1410942c0) == 0x18, "Struct_1410942c0 layout");
-static_assert(offsetof(Struct_1410942c0, unk13) == 0x13, "Struct_1410942c0 layout");
+static_assert(offsetof(Struct_1410942c0, contactFlags) == 0x13, "Struct_1410942c0 layout");

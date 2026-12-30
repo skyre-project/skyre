@@ -135,7 +135,7 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer* self) {
         if (cursor == endPtr) break;
         Struct_140310ea0* entry = (Struct_140310ea0*)*cursor;  // src: GUESS (medium) entry object from list
         TESObjectCELL* skyCell = TESWorldSpace_GetSkyCell((char*)entry);  // src: GUESS (medium) cell returned for entry
-        if (skyCell && (entry->unkA2 & 0x40) == 0) {
+        if (skyCell && (entry->parentUseFlags & 0x40) == 0) {
             Rec rec;  // src: GUESS (medium) (obj, formID) record being emitted
             rec.p = entry;
             rec.d = skyCell->formID;

@@ -17,7 +17,7 @@ struct Struct_140619cd0 {
     void* form;                               // 10  // src: FO4_PDB (confidence: high) BGSLoadFormData::pForm (old: unk10)
     uint32_t changeFlags;                     // 18  std::uint32_t  // src: FO4_PDB (confidence: medium) BGSLoadFormData::iChangeFlags (old: unk18)
     uint32_t oldChangeFlags;                  // 1C  std::uint32_t  // src: FO4_PDB (confidence: medium) BGSLoadFormData::iOldChangeFlags (old: unk1C)
-    uint16_t unk20;                           // 20  std::uint16_t
+    uint16_t recordFlags;                     // 20  std::uint16_t  // src: GUESS (confidence: low) (bits set on the record when its reference is reconstructed)
     unsigned char _pad_22[0x6];
 };
 
@@ -28,4 +28,4 @@ static_assert(offsetof(Struct_140619cd0, unk08) == 0x08, "Struct_140619cd0 layou
 static_assert(offsetof(Struct_140619cd0, form) == 0x10, "Struct_140619cd0 layout");
 static_assert(offsetof(Struct_140619cd0, changeFlags) == 0x18, "Struct_140619cd0 layout");
 static_assert(offsetof(Struct_140619cd0, oldChangeFlags) == 0x1C, "Struct_140619cd0 layout");
-static_assert(offsetof(Struct_140619cd0, unk20) == 0x20, "Struct_140619cd0 layout");
+static_assert(offsetof(Struct_140619cd0, recordFlags) == 0x20, "Struct_140619cd0 layout");

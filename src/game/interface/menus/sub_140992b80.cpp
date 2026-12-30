@@ -67,8 +67,8 @@ extern "C" __int64 sub_140992b80(Struct_140992a70* messageQueue /* src: GUESS (l
         Rel g = {(LockRef*)outerGuard};  // src: GUESS (medium) scope guard releasing the outer lock
         while (1) {
             BSAutoLock_BSSpinLock_ctor(&innerGuard, messageQueue);
-            Struct_140992b80* head = messageQueue->unk08;  // src: GUESS (medium) list head at +8
-            bool listEmpty = !head || head->unk00 == (void*)head;  // src: GUESS (medium) head self-linked means empty
+            Struct_140992b80* head = messageQueue->head;  // src: GUESS (medium) list head at +8
+            bool listEmpty = !head || head->next == (void*)head;  // src: GUESS (medium) head self-linked means empty
             Release((LockRef*)innerGuard);
             if (listEmpty)
                 break;
@@ -79,7 +79,7 @@ extern "C" __int64 sub_140992b80(Struct_140992a70* messageQueue /* src: GUESS (l
                     volatile long* refCount = (volatile long*)((Struct_140992b80_holder*)holder)->unk28;  // src: GUESS (medium) refcount at +0x28
                     // Last reference drops: call the release slot at +0x20 + 8.
                     if (((_InterlockedExchangeAdd(refCount, -1) - 1) & 0x3FF) == 0)
-                        ((NiRefObject*)&holder->unk20)->DeleteThis();
+                        ((NiRefObject*)&holder->handleRefCounted)->DeleteThis();
                 }
                 void* owned = item->payload;  // src: GUESS (low) object owned by item
                 if (owned)
@@ -88,5 +88,5 @@ extern "C" __int64 sub_140992b80(Struct_140992a70* messageQueue /* src: GUESS (l
             }
         }
     }
-    return FreeCircularListNodes(&messageQueue->unk08);
+    return FreeCircularListNodes(&messageQueue->head);
 }

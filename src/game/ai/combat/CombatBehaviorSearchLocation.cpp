@@ -393,7 +393,7 @@ void CombatBehaviorSearchLocation::Enter() {
                 pp.z = pathState->searchPathingLocationZ;
                 pp.extra = extra;
 
-                float diff = res->unk1C - (AITimer_fTimer - res->unk18);  // src: GUESS (low)
+                float diff = res->baseScore - (AITimer_fTimer - res->timeStamp);  // src: GUESS (low)
                 int mode = (diff > kFloat_45_copy3) ? 3 : 2;  // src: GUESS (low)
                 long long pkg = CombatPathUtilities_CreatePath_ecad0((char*)target, (int*)&pp, kFloat_Neg1_copy2, mode);  // src: GUESS (medium)
                 AssignRef((long long*)pathState, pkg);
@@ -411,7 +411,7 @@ void CombatBehaviorSearchLocation::Enter() {
             pathState->timerStartTime = timeVal;
 
             // remaining time, truncated to int and stored back into the slot
-            int rem = (int)(long long)(res->unk1C - (AITimer_fTimer - res->unk18));  // src: GUESS (low)
+            int rem = (int)(long long)(res->baseScore - (AITimer_fTimer - res->timeStamp));  // src: GUESS (low)
             ArrSlice slice2 = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tls6a0_tls6a0)->currentContext;
             Struct_1408c78c0_elem* elem2 = (Struct_1408c78c0_elem*)(slice2.base ? (*slice2.base + slice2.off) : 0);  // src: GUESS (low)
             elem2->remainingSearchTime = rem;

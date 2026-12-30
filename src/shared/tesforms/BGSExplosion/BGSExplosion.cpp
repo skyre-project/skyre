@@ -573,7 +573,7 @@ void* BGSExplosion::GetDecalTextureSet(unsigned flags /* src: GUESS (low) */) {
     BGSImpactDataSet* inner = this->data.impactDataSet;  // src: GUESS (low)
     if (inner) {
         Struct_140261400* resolved = (Struct_140261400*)inner->GetImpactData(flags);  // src: GUESS (low)
-        if (resolved) return resolved->unk60;
+        if (resolved) return resolved->decalTextureSet;
     }
     return 0;
 }

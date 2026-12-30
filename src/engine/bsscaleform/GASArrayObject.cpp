@@ -175,7 +175,7 @@ void GASArrayObject::GAS_ArrayJoin() {
 
     long long buf[6];
     Struct_140d5f5e0* env = (Struct_140d5f5e0*)fnCall->Env;
-    Struct_140da1da0* strMgr = env->unkF0;
+    Struct_140da1da0* strMgr = env->stringContext;
     GStringBuffer_ctor_fcaa0((GStringBuffer*)buf, (GMemoryHeap*)strMgr->unk520);
 
     arrObj->unk94 = 0;

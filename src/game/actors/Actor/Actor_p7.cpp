@@ -8764,7 +8764,7 @@ unsigned char Actor::CanCastWornEnchantments(Struct_1405d6400* formPair /* src: 
         else
             fallbackForm = 0;
         unsigned char allCastable = 1;  // src: GUESS (high)
-        MagicItem* resolvedForm = (MagicItem*)TESEnchantableForm_GetFormEnchanting((TESBoundObject*)formPair->unk00, fallbackForm);  // src: GUESS (medium)
+        MagicItem* resolvedForm = (MagicItem*)TESEnchantableForm_GetFormEnchanting((TESBoundObject*)formPair->enchantedItem, fallbackForm);  // src: GUESS (medium)
         MagicItem* candidate = resolvedForm;  // src: GUESS (medium)
         if (resolvedForm && !resolvedForm->GetCastingType() && MagicItem_HasEffect(candidate, 0x40000) && candidate->effects.size) {
             do {

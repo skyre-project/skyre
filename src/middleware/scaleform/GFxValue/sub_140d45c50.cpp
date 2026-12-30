@@ -113,7 +113,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
                                  rt->unk38 + 0x30, self->PixelScale, &self->ViewportMatrix_M_, 0, 0);
 
     Struct_140d460c0* unk68 = (Struct_140d460c0*)(void*)S_->pRenderConfig;
-    if (unk68 && unk68->unk18) {
+    if (unk68 && unk68->renderer) {
         self->Flags |= 2u;
         char* unkA0 = (char*)(void*)S_->pLog;
         if (unkA0) {
@@ -130,7 +130,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
 
         unsigned long long slot40;
         *(unsigned*)&slot40 = self->BackgroundColor;
-        ((PFN_begin)vf(unk68->unk18, 0x60))(unk68->unk18, &slot40, &self->Viewport_BufferWidth, self->VisibleFrameRect,
+        ((PFN_begin)vf(unk68->renderer, 0x60))(unk68->renderer, &slot40, &self->Viewport_BufferWidth, self->VisibleFrameRect,
                                             self->VisibleFrameRect_Right, self->VisibleFrameRect_Top, self->VisibleFrameRect_Bottom);
 
         char* unk18 = ((Struct_140d45c50_unk68*)(void*)S_->pRenderConfig)->renderer;

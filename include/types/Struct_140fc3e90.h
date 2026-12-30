@@ -11,14 +11,14 @@
 
 struct Struct_140fc3e90 {
     uint32_t unk00;                           // 00  std::uint32_t
-    uint32_t unk04;                           // 04  std::uint32_t
-    void* unk08;                              // 08
+    uint32_t tlsIndex;                        // 04  std::uint32_t  // src: GUESS (confidence: medium) (result of the thread storage allocation)
+    void* entries;                            // 08  // src: GUESS (confidence: medium) (per thread entries with owner thread id)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_140fc3e90) == 0x18, "Struct_140fc3e90 layout");
 static_assert(offsetof(Struct_140fc3e90, unk00) == 0x00, "Struct_140fc3e90 layout");
-static_assert(offsetof(Struct_140fc3e90, unk04) == 0x04, "Struct_140fc3e90 layout");
-static_assert(offsetof(Struct_140fc3e90, unk08) == 0x08, "Struct_140fc3e90 layout");
+static_assert(offsetof(Struct_140fc3e90, tlsIndex) == 0x04, "Struct_140fc3e90 layout");
+static_assert(offsetof(Struct_140fc3e90, entries) == 0x08, "Struct_140fc3e90 layout");
 static_assert(offsetof(Struct_140fc3e90, unk10) == 0x10, "Struct_140fc3e90 layout");

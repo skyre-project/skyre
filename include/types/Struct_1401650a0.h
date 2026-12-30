@@ -10,10 +10,10 @@
 
 
 struct Struct_1401650a0 {
-    void* unk00;                              // 00
+    void* item;                               // 00  // src: GUESS (confidence: medium) (content of the list node, an empty one ends the search)
     Struct_1401650a0* unk08;                  // 08
 };
 
 static_assert(sizeof(Struct_1401650a0) == 0x10, "Struct_1401650a0 layout");
-static_assert(offsetof(Struct_1401650a0, unk00) == 0x00, "Struct_1401650a0 layout");
+static_assert(offsetof(Struct_1401650a0, item) == 0x00, "Struct_1401650a0 layout");
 static_assert(offsetof(Struct_1401650a0, unk08) == 0x08, "Struct_1401650a0 layout");

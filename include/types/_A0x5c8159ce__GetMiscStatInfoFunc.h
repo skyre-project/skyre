@@ -26,8 +26,8 @@ struct _A0x5c8159ce__GetMiscStatInfoFunc : public MiscStatManager__IMiscStatVisi
 
     // flat union member was: const _A0x5c8159ce__GetMiscStatInfoFunc_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* statListOwner;                      // 08  // src: GUESS (confidence: low) (object holding the script array the stats are appended to)
 };
 
 static_assert(sizeof(_A0x5c8159ce__GetMiscStatInfoFunc) == 0x10, "_A0x5c8159ce__GetMiscStatInfoFunc layout");
-static_assert(offsetof(_A0x5c8159ce__GetMiscStatInfoFunc, unk08) == 0x08, "_A0x5c8159ce__GetMiscStatInfoFunc layout");
+static_assert(offsetof(_A0x5c8159ce__GetMiscStatInfoFunc, statListOwner) == 0x08, "_A0x5c8159ce__GetMiscStatInfoFunc layout");

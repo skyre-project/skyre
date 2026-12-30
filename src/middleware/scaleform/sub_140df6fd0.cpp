@@ -91,7 +91,7 @@ extern "C" void* sub_140df6fd0(GFxLoadProcess* self, GVClass_141a2ddb8* pdataDef
     p->unk20 = vtbl_141a3c328;
     p->unk30 = 0;
     p->loadData = 0;
-    GFxStream_ctor_77e00(&p->stream, 0, ((Struct_140df6fd0_unk40*)pdataDef->unk40)->heap, 0, 0);
+    GFxStream_ctor_77e00(&p->stream, 0, ((Struct_140df6fd0_unk40*)pdataDef->loadTaskData)->heap, 0, 0);
     p->unk2C8 = 0;
     p->unk2CC = -1;
     p->unk2D0 = 0;
@@ -125,13 +125,13 @@ extern "C" void* sub_140df6fd0(GFxLoadProcess* self, GVClass_141a2ddb8* pdataDef
     else
         unk18 = 0;
     p->parseFlags = unk18;
-    void* unk40 = pdataDef->unk40;
+    void* unk40 = pdataDef->loadTaskData;
     if (unk40)
         RefCountImpl_AddRef(unk40);
     void* unk38 = p->loadData;
     if (unk38)
         RefCountImpl_Release(unk38);
-    p->loadData = pdataDef->unk40;
+    p->loadData = pdataDef->loadTaskData;
     p->pdataDef = pdataDef;
     p->unk398 = 0;
     p->unk338 = 0;

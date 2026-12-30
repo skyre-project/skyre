@@ -29,7 +29,7 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" void sub_140ec77b0(Struct_140ec77b0_self* self) {
     Struct_140f02100* state = (Struct_140f02100*)self->state;  // src: GUESS (medium) decompression state pointer at +0x30
     if (state) {
-        self->unk08 = (unsigned)(*(unsigned int*)&state->unk08 - self->unk20);
+        self->unk08 = (unsigned)(*(unsigned int*)&state->position - self->unk20);
         sub_1415aea90((void*)state->unk00);
         int flags = self->flags;  // src: GUESS (medium) allocation flags, tested for 0x40/0x80
         Struct_140f02100* block = (Struct_140f02100*)self->state;  // src: GUESS (medium) block to free

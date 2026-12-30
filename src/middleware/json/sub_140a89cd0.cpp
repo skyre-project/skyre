@@ -155,7 +155,7 @@ struct ErrorInfo {
 extern "C" bool sub_140a89cd0(Struct_140a88ca0* self /* src: GUESS (high) */, Struct_140a89cd0_a2* token /* src: GUESS (high) */) {
     JsonValueGuard guard(((unsigned long long*)self));
 
-    unsigned long long offset = token->unk08 - (unsigned long long)self->unk70;
+    unsigned long long offset = token->unk08 - (unsigned long long)self->documentBegin;
     *(unsigned long long*)((char*)GetLastSegmentedElement(self) + 0x18) = offset;
 
     const unsigned char* cur = (const unsigned char*)self->unk80;

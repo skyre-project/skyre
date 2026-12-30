@@ -10,7 +10,7 @@
 
 
 struct Struct_14045c4f0 {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t parameters;                      // 00  std::uint64_t  // src: GUESS (confidence: medium) (array of eight byte parameters walked to its end)
     unsigned char _pad_8[0x8];
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
@@ -19,6 +19,6 @@ struct Struct_14045c4f0 {
 };
 
 static_assert(sizeof(Struct_14045c4f0) == 0x20, "Struct_14045c4f0 layout");
-static_assert(offsetof(Struct_14045c4f0, unk00) == 0x00, "Struct_14045c4f0 layout");
+static_assert(offsetof(Struct_14045c4f0, parameters) == 0x00, "Struct_14045c4f0 layout");
 static_assert(offsetof(Struct_14045c4f0, unk10) == 0x10, "Struct_14045c4f0 layout");
 static_assert(offsetof(Struct_14045c4f0, pointerMode) == 0x18, "Struct_14045c4f0 layout");

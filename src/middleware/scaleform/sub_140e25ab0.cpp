@@ -45,10 +45,10 @@ extern "C" unsigned int sub_140e25ab0(GFxPathPacker* self /* src: GUESS (medium)
     v.flag = 0;
     v.pad[0] = v.pad[1] = v.pad[2] = 0;
     unsigned long long filled = self->EdgesIndex;
-    if (filled < self->unk28) {
+    if (filled < self->edgeCount) {
         *(Rec20*)((Struct_140e25ab0_unk20_el*)self->Edges)[filled].unk00 = v;
     } else {
-        unsigned long long cur = self->unk28;
+        unsigned long long cur = self->edgeCount;
         unsigned long long cap = self->unk30;
         unsigned long long n = cur + 1;
         if (n >= cur) {
@@ -57,7 +57,7 @@ extern "C" unsigned int sub_140e25ab0(GFxPathPacker* self /* src: GUESS (medium)
         } else if (n < (cap >> 1)) {
             GArrayDataBase_Reserve_2b2d0(&self->Edges, &self->Edges, n);
         }
-        self->unk28 = n;
+        self->edgeCount = n;
         *(Rec20*)((char*)self->Edges + 0x14 * n - 0x14) = v;
     }
     ++self->EdgesIndex;

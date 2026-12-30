@@ -58,12 +58,12 @@ long long Scaleform__Render__Text__Paragraph::Paragraph(Struct_140e426f0* src /*
     SKD_FN(140e3b390);
     Scaleform__Render__Text__Paragraph* dst /* src: GUESS (medium) */ = this;
     char* allocator = (char*)mgr->textBuffer;  // src: GUESS (low)
-    Opaque_140e3b390_newData* newData = (Opaque_140e3b390_newData*)(*(void* (**)(void*, u64, int))(*(char**)allocator + 0x50))(allocator, 2ULL * (u64)src->unk08, 0);  // src: GUESS (low)
+    Opaque_140e3b390_newData* newData = (Opaque_140e3b390_newData*)(*(void* (**)(void*, u64, int))(*(char**)allocator + 0x50))(allocator, 2ULL * (u64)src->length, 0);  // src: GUESS (low)
     dst->unk00 = newData;
-    u64 count = src->unk08;  // src: GUESS (medium)
+    u64 count = src->length;  // src: GUESS (medium)
     dst->unk08 = count;
     dst->unk10 = count;
-    memcpy(newData, src->unk00, 2ULL * (u64)src->unk08);
+    memcpy(newData, src->unk00, 2ULL * (u64)src->length);
     s64 i = 0;  // src: GUESS (low)
     dst->paragraphFormat = 0;
     dst->formatRuns = 0;

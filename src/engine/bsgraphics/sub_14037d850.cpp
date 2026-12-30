@@ -13,7 +13,7 @@ extern "C" char DAT_1418430b8[];
 // sub_14090f1b0 is ConsoleLog::PrintLine (known name, comment only).
 extern "C" char sub_14037d850() {
     Struct_14037bca0* snowSettings = (Struct_14037bca0*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISDebugSnow);  // src: GUESS (medium) holder of the DebugSnow flag at +8
-    snowSettings->unk08 = (snowSettings->unk08 == 0);
+    snowSettings->isEnabled = (snowSettings->isEnabled == 0);
     const char* stateText = str_OFF;  // src: GUESS (medium) "off" label by default
     char* snowSettingsAgain = ((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISDebugSnow);  // src: GUESS (low) reloaded pointer, kept to match codegen
     if (snowSettingsAgain[8])

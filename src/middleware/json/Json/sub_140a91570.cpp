@@ -12,23 +12,23 @@ extern "C" char DAT_141b58020[];
 
 extern "C" u64* sub_140a91570(Json__FastWriter* writerPtr /* src: GUESS (medium) */, u64* textOut /* src: GUESS (medium) */, void* valuePtr /* src: GUESS (medium) */) {
     Json__FastWriter* const self_ = writerPtr;
-    std_string_assign_0d1b0((long long*)&writerPtr->unk08, str_Empty_19, 0);
+    std_string_assign_0d1b0((long long*)&writerPtr->outputText, str_Empty_19, 0);
     Json_FastWriter_writeValue(writerPtr, valuePtr);
     if (!self_->omitEndingLineFeed_) {
         u64 cap = writerPtr->unk20;
         long long size = self_->unk18;
         if (cap == (u64)size) {
-            std_string_Reallocate_grow_by_append(&writerPtr->unk08, 1, 0, "\n", 1);
+            std_string_Reallocate_grow_by_append(&writerPtr->outputText, 1, 0, "\n", 1);
         } else {
             self_->unk18 = size + 1;
-            char* p = (char*)&writerPtr->unk08;
+            char* p = (char*)&writerPtr->outputText;
             if (cap >= 0x10)
-                p = (char*)self_->unk08;
+                p = (char*)self_->outputText;
             char* d = p + size;
             crt_memmove(d, "\n", 1);
             d[1] = 0;
         }
     }
-    std_string_ctor_0cbc0(textOut, (u64*)&writerPtr->unk08);
+    std_string_ctor_0cbc0(textOut, (u64*)&writerPtr->outputText);
     return textOut;
 }

@@ -1381,12 +1381,12 @@ void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS 
             NiAVObject* entry = (NiAVObject*)((unsigned long long (*)(TESObjectLAND* a, void* b))TESObjectLAND_GetGeometry_b0fc0)(land, (char*)(uintptr_t)nodeIndex);
             if (entry) {
                 char* newNode = (char*)entry->parent;
-                char* oldNode = (char*)decal->unk28;
+                char* oldNode = (char*)decal->decalNode;
                 if (oldNode != newNode) {
                     if (newNode) {
                         _InterlockedIncrement((volatile long*)(newNode + 8));
                     }
-                    decal->unk28 = newNode;
+                    decal->decalNode = newNode;
                     if (oldNode && _InterlockedExchangeAdd((volatile long*)(oldNode + 8), -1) == 1) {
                         ((NiRefObject*)oldNode)->DeleteThis();
                     }
@@ -1414,12 +1414,12 @@ void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS 
         if (refrObj) {
             if (refrObj->Get3D2()) {
                 char* newNode = (char*)refrObj->Get3D2();
-                char* oldNode = (char*)decal->unk28;
+                char* oldNode = (char*)decal->decalNode;
                 if (oldNode != newNode) {
                     if (newNode) {
                         _InterlockedIncrement((volatile long*)(newNode + 8));
                     }
-                    decal->unk28 = newNode;
+                    decal->decalNode = newNode;
                     if (oldNode && _InterlockedExchangeAdd((volatile long*)(oldNode + 8), -1) == 1) {
                         ((NiRefObject*)oldNode)->DeleteThis();
                     }

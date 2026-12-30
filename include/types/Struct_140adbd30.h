@@ -11,7 +11,7 @@
 
 struct Struct_140adbd30 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* variableBindingSet;                 // 10  // src: GUESS (confidence: low) (counted object shared with the copied node)
     unsigned char _pad_18[0x20];
     uint8_t unk38[8];                         // 38  std::uint8_t [0x8]
     uint16_t unk40;                           // 40  std::uint16_t
@@ -48,7 +48,7 @@ struct Struct_140adbd30 {
 };
 
 static_assert(sizeof(Struct_140adbd30) == 0xB8, "Struct_140adbd30 layout");
-static_assert(offsetof(Struct_140adbd30, unk10) == 0x10, "Struct_140adbd30 layout");
+static_assert(offsetof(Struct_140adbd30, variableBindingSet) == 0x10, "Struct_140adbd30 layout");
 static_assert(offsetof(Struct_140adbd30, unk38) == 0x38, "Struct_140adbd30 layout");
 static_assert(offsetof(Struct_140adbd30, unk40) == 0x40, "Struct_140adbd30 layout");
 static_assert(offsetof(Struct_140adbd30, unk42) == 0x42, "Struct_140adbd30 layout");

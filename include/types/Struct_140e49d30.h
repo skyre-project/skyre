@@ -23,7 +23,7 @@ struct Struct_140e49d30 {
     unsigned char _pad_1C4[0x2];
     char unk1C6;                              // 1C6
     unsigned char _pad_1C7[0x1];
-    char unk1C8;                              // 1C8
+    char viewFlags;                           // 1C8  // src: GUESS (confidence: medium) (bits of the text view, one says font scaling is used)
     unsigned char _pad_1C9[0x7];
 };
 
@@ -35,4 +35,4 @@ static_assert(offsetof(Struct_140e49d30, unk30) == 0x30, "Struct_140e49d30 layou
 static_assert(offsetof(Struct_140e49d30, unk1B8) == 0x1B8, "Struct_140e49d30 layout");
 static_assert(offsetof(Struct_140e49d30, unk1C2) == 0x1C2, "Struct_140e49d30 layout");
 static_assert(offsetof(Struct_140e49d30, unk1C6) == 0x1C6, "Struct_140e49d30 layout");
-static_assert(offsetof(Struct_140e49d30, unk1C8) == 0x1C8, "Struct_140e49d30 layout");
+static_assert(offsetof(Struct_140e49d30, viewFlags) == 0x1C8, "Struct_140e49d30 layout");

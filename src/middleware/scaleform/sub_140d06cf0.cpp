@@ -164,6 +164,6 @@ extern "C" void sub_140d06cf0(GFxResourceWeakLib* weakLib /* src: GUESS (medium)
         *slot = 0;
     }
 
-    GLock_dtor((LPCRITICAL_SECTION)&weakLib->unk18);  // retail: lea rcx,[rsi+0x18]
+    GLock_dtor((LPCRITICAL_SECTION)&weakLib->lock);  // retail: lea rcx,[rsi+0x18]
     GRefCountImplCore_dtor_f3100((void**)weakLib);
 }

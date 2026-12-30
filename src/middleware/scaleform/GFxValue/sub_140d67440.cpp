@@ -34,8 +34,8 @@ extern "C" void sub_140d67440(GASMovieClipObject* self, GASStringContext* string
         Struct_140d67440_q* q = (Struct_140d67440_q*)p->unk00;
         if (q->unk00 == 0x6f && q->unk01 == 0x6e) {
             buffer[0] = 0;
-            unsigned char ok = (*(unsigned char (**)(void*, void*, void*, char*))((char*)self->unk20 + 0x58))(
-                (char**)&self->unk20, stringContext, name, buffer);
+            unsigned char ok = (*(unsigned char (**)(void*, void*, void*, char*))((char*)self->objectInterface + 0x58))(
+                (char**)&self->objectInterface, stringContext, name, buffer);
             if (ok) {
                 if (deleteFlag) goto L8;
             } else if (!deleteFlag) {

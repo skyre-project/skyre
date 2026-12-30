@@ -12,7 +12,7 @@
 struct Struct_14045c6b0 {
     void* processingActor;                    // 00  // src: FO4_PDB (confidence: high) BGSProcessParams::rProcessingActor (old: unk00)
     void* unk08;                              // 08
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t packageData;                      // 10  std::int64_t  // src: GUESS (confidence: medium) (list in which parameters are looked up by number)
     unsigned char _pad_18[0x8];
     uint8_t unk20;                            // 20  std::uint8_t
     unsigned char _pad_21[0x7];
@@ -21,5 +21,5 @@ struct Struct_14045c6b0 {
 static_assert(sizeof(Struct_14045c6b0) == 0x28, "Struct_14045c6b0 layout");
 static_assert(offsetof(Struct_14045c6b0, processingActor) == 0x00, "Struct_14045c6b0 layout");
 static_assert(offsetof(Struct_14045c6b0, unk08) == 0x08, "Struct_14045c6b0 layout");
-static_assert(offsetof(Struct_14045c6b0, unk10) == 0x10, "Struct_14045c6b0 layout");
+static_assert(offsetof(Struct_14045c6b0, packageData) == 0x10, "Struct_14045c6b0 layout");
 static_assert(offsetof(Struct_14045c6b0, unk20) == 0x20, "Struct_14045c6b0 layout");

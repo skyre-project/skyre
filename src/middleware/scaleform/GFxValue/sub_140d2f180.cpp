@@ -40,7 +40,7 @@ extern "C" char DAT_141a293f8[];
 
 // Bump-allocate a 0x20-byte record tagged 5 holding a refcounted pointer; conditionally notify via sub_140d2b830.
 extern "C" void sub_140d2f180(GASExecutionContext* self /* src: GUESS (medium) */, void** namePtr /* src: GUESS (medium) */) {
-    Struct_140d2f180_v2* unk08 = (Struct_140d2f180_v2*)self->unk08;
+    Struct_140d2f180_v2* unk08 = (Struct_140d2f180_v2*)self->originalTarget;
     *(long long*)&unk08->stackTop += 0x20;
     Struct_140d2f180_v5* unk10 = (Struct_140d2f180_v5*)unk08->stackTop;
     if ((unsigned long long)unk10 >= unk08->stackPageEnd) {

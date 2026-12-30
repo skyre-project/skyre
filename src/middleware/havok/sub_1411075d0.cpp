@@ -38,11 +38,11 @@ extern "C" long long sub_1411075d0(hkpDefaultToiResourceMgr* self, hkpToiEvent* 
         return 1;
     int unk14 = self->unk14;
     resourcesOut->bufferSize = unk14;
-    self->unk10 = unk14;
+    self->allocatedSize = unk14;
     hkMemoryAllocator* memoryAllocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x68);
-    unk10 = self->unk10;
+    unk10 = self->allocatedSize;
     long long unk18 = (long long)memoryAllocator->bufAlloc(&unk10);
-    self->unk10 = unk10;
+    self->allocatedSize = unk10;
     resourcesOut->buffer = unk18;
     resourcesOut->unk28 = desc_141a97f18;
     resourcesOut->unk30 = desc_141a97f20;

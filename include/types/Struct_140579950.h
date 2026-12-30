@@ -15,7 +15,7 @@ struct Struct_140579950 {
     uint32_t unk10;                           // 10  std::uint32_t
     uint32_t unk14;                           // 14  std::uint32_t
     uint64_t unk18;                           // 18  std::uint64_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t bufferStart;                     // 20  std::uint64_t  // src: GUESS (confidence: medium) (start of the output buffer, moved when it is reallocated)
     uint64_t unk28;                           // 28  std::uint64_t
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
@@ -27,6 +27,6 @@ static_assert(offsetof(Struct_140579950, unk08) == 0x08, "Struct_140579950 layou
 static_assert(offsetof(Struct_140579950, unk10) == 0x10, "Struct_140579950 layout");
 static_assert(offsetof(Struct_140579950, unk14) == 0x14, "Struct_140579950 layout");
 static_assert(offsetof(Struct_140579950, unk18) == 0x18, "Struct_140579950 layout");
-static_assert(offsetof(Struct_140579950, unk20) == 0x20, "Struct_140579950 layout");
+static_assert(offsetof(Struct_140579950, bufferStart) == 0x20, "Struct_140579950 layout");
 static_assert(offsetof(Struct_140579950, unk28) == 0x28, "Struct_140579950 layout");
 static_assert(offsetof(Struct_140579950, unk30) == 0x30, "Struct_140579950 layout");
