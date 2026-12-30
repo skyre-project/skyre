@@ -92,7 +92,7 @@ namespace {
 // Struct_140739c10_aiProcess: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140739c10_aiProcess {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* ownerPackage;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140739c10_aiProcess) == 0x28, "Struct_140739c10_aiProcess layout");
 }
@@ -442,7 +442,7 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                 long mask = 0x40024000;  // src: GUESS (medium)
                                 unsigned bit1;  // src: GUESS (low)
                                 if (!currentPackage || (bit1 = currentPackage->procedureType) > 0x1E || !_bittest(&mask, bit1)) {
-                                    TESPackage* ownerPackage = (TESPackage*)aiProcess->unk20;  // src: GUESS (medium)
+                                    TESPackage* ownerPackage = (TESPackage*)aiProcess->ownerPackage;  // src: GUESS (medium)
                                     unsigned bit2;  // src: GUESS (low)
                                     if (!ownerPackage || (bit2 = ownerPackage->procedureType) > 0x1E || !_bittest(&mask, bit2)) {
                                         ((AIProcess*)*(char**)&this->currentProcess)->ClearRunOncePackage(this);

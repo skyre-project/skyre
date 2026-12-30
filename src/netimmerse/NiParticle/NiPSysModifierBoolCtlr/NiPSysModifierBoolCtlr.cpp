@@ -24,7 +24,7 @@ namespace {
 // Struct_140fc18f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc18f0_cur {
     unsigned char _pad_0[0x8];
-    Struct_140fc18f0_cur* unk08;  // 08
+    Struct_140fc18f0_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc18f0_cur) == 0x10, "Struct_140fc18f0_cur layout");
 }
@@ -168,7 +168,7 @@ void NiPSysModifierBoolCtlr::SynchronizePoseInterpolator(NiInterpolator* obj /* 
         bool found = false;  // src: GUESS (medium) (set when the chain reaches DAT_14331eda8)
         if (cur) {
             while (cur != (void*)NiBoolInterpolator_ms_RTTI) {
-                cur = cur->unk08;
+                cur = cur->next;
                 if (!cur) break;
             }
             found = (cur != 0);

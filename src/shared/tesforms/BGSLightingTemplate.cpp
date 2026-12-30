@@ -59,7 +59,7 @@ namespace {
 // Struct_140295690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140295690_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packed;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140295690_self) == 0x28, "Struct_140295690_self layout");
 }
@@ -262,7 +262,7 @@ void BGSLightingTemplate::GetDataAmbientColor(float* out) {
 void BGSLightingTemplate::GetDataDirectionalColor(float* out) {
     SKD_FN(140295690);
     const Struct_140295690_self* self = (const Struct_140295690_self*)this;
-    uint32_t packed = (const uint32_t)self->unk24;
+    uint32_t packed = (const uint32_t)self->packed;
     uint8_t r = (uint8_t)packed;
     uint8_t g = (uint8_t)((uint16_t)packed >> 8);
     uint8_t b = (uint8_t)(packed >> 16);

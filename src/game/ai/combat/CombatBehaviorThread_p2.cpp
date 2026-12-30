@@ -214,7 +214,7 @@ struct Struct_140873530_self {
     unsigned char _pad_14C[0x1C];
     unsigned int unk168;  // 168
     unsigned char _pad_16C[0x4];
-    long long unk170;  // 170
+    long long children;  // 170  src: GUESS (low)
     unsigned char _pad_178[0x18];
     unsigned int unk190;  // 190
     unsigned char _pad_194[0x4];
@@ -332,7 +332,7 @@ struct Struct_14055dfa0_actorState {
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
+    void* targetRef;                        // D0  src: GUESS (low)
     void* unkD8;                        // D8
 };
 static_assert(sizeof(Struct_14055dfa0_actorState) == 0xE0, "Struct_14055dfa0_actorState layout");
@@ -550,9 +550,9 @@ void CombatBehaviorThread::SetAborted() {
     if (self->unk190 == 0)
         return;
     do {
-        Struct_140873530_self** children = (Struct_140873530_self**)&self->unk170;  // src: GUESS (medium) inline child array
+        Struct_140873530_self** children = (Struct_140873530_self**)&self->children;  // src: GUESS (medium) inline child array
         if ((int)self->unk168 >= 0)
-            children = (Struct_140873530_self**)self->unk170;  // child array is behind a pointer
+            children = (Struct_140873530_self**)self->children;  // child array is behind a pointer
         CombatBehaviorThread_SetAborted(children[i]);
         ++i;
     } while (i < self->unk190);
@@ -616,7 +616,7 @@ void CombatBehaviorThread::TryExecuteCombatAnimation() {
     Actor* targetRef;  // src: GUESS (medium) [retyped targetRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handle1;  // src: GUESS (medium)
     if (actorState->unkC8) {
-        targetRef = (Actor*)actorState->unkD0;
+        targetRef = (Actor*)actorState->targetRef;
         handle1 = 0;
     } else {
         handle1 = actorState->unk28;
@@ -678,7 +678,7 @@ void CombatBehaviorThread::TryExecuteCombatAnimation() {
             char* ptr3;  // src: GUESS (low)
             unsigned int handle3;  // src: GUESS (low)
             if (state3->unkC8) {
-                ptr3 = (char*)state3->unkD0;
+                ptr3 = (char*)state3->targetRef;
                 handle3 = 0;
             } else {
                 handle3 = state3->unk28;

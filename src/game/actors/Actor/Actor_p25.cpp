@@ -794,7 +794,7 @@ namespace {
 // Struct_140687450_HasDisabledBit9_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140687450_HasDisabledBit9_p {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140687450_HasDisabledBit9_p) == 0x30, "Struct_140687450_HasDisabledBit9_p layout");
 }
@@ -811,7 +811,7 @@ static_assert(sizeof(Struct_140687450_p2) == 0x18, "Struct_140687450_p2 layout")
 extern "C" float sub_1408f8c70(PlayerCamera* a);
 namespace {
 __forceinline bool HasDisabledBit9(Struct_140687450_HasDisabledBit9_p* p) {
-    uint32_t flags = p->unk2C;
+    uint32_t flags = p->flags;
     return (~(uint8_t)(flags >> 9)) & 1;
 }
 }
@@ -1277,7 +1277,7 @@ namespace {
 // Struct_1406a1d70_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a1d70_actor {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int flags;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x18C];
     char unk278;  // 278
     unsigned char _pad_279[0x3];
@@ -1294,9 +1294,9 @@ struct Struct_1406a1e50_target {
     unsigned char unkE8[0x10];  // +E8
     long long unkF8;  // F8
     unsigned char _pad_100[0x10];
-    float unk110;  // 110
+    float fSubtitleSpeechDelay;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x164];
-    unsigned char unk278;  // 278
+    unsigned char stateValue;  // 278  src: GUESS (low)
     unsigned char _pad_279[0x7];
 };
 static_assert(sizeof(Struct_1406a1e50_target) == 0x280, "Struct_1406a1e50_target layout");
@@ -1315,9 +1315,9 @@ namespace {
 // Struct_1406a1ef0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a1ef0_self {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int flags;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0xC];
-    long long unkF8;  // F8
+    long long linked;  // F8  src: GUESS (low)
     unsigned char _pad_100[0x178];
     unsigned char unk278;  // 278
     unsigned char _pad_279[0x7];
@@ -1664,7 +1664,7 @@ struct Opaque_1406d3f70_v22;
 namespace {
 // Struct_1406d3f70_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d3f70_base {
-    Struct_1406d3f70_base* unk00;  // 00
+    Struct_1406d3f70_base* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d3f70_base) == 0x8, "Struct_1406d3f70_base layout");
 }
@@ -1933,7 +1933,7 @@ struct Struct_1406d95d0_gem {
     unsigned char _pad_0[0x100];
     void* unk100;  // 100
     unsigned char _pad_108[0x1];
-    unsigned char unk109;  // 109
+    unsigned char gemSize;  // 109  src: GUESS (low)
     unsigned char _pad_10A[0x6];
 };
 static_assert(sizeof(Struct_1406d95d0_gem) == 0x110, "Struct_1406d95d0_gem layout");
@@ -3474,15 +3474,15 @@ void Actor::SayToCallBack_1406a1d70(void* apContext__p, char abSucceeded /* name
         Struct_1406a1d70_actor* actor = 0;  // src: GUESS (medium) -- actor-type form, layout beyond TESForm not in headers
         if (form->formType == FormType::kActorCharacter) actor = (Struct_1406a1d70_actor*)form;
         if (actor != 0) {
-            unsigned flags = actor->unkE8;  // src: GUESS (medium)
+            unsigned flags = actor->flags;  // src: GUESS (medium)
             if (((flags >> 10) & 1) == 0) {
                 actor->unk278 = 0;
                 unsigned newFlags = flags | 0x10000000u;  // src: GUESS (medium)
                 if (abSucceeded == 0) newFlags = flags & 0xefffffffu;
-                actor->unkE8 = newFlags;
+                actor->flags = newFlags;
                 return;
             }
-            actor->unkE8 = flags & 0xfffffbffu;
+            actor->flags = flags & 0xfffffbffu;
         }
     }
 }
@@ -3506,14 +3506,14 @@ void Actor::DialogueConversationCallBack(unsigned int formID /* src: GUESS (high
         return;
 
     if (flag == 0) {
-        target->unk110 = fSubtitleSpeechDelay;
+        target->fSubtitleSpeechDelay = fSubtitleSpeechDelay;
     } else {
         unsigned char stateValue;  // src: GUESS (medium)
         if (target->unkF8 != 0 && AIProcess_QTalkingtoPC((AIProcess*)target->unkF8))
             stateValue = 2;
         else
             stateValue = 1;
-        target->unk278 = stateValue;
+        target->stateValue = stateValue;
     }
 
     unsigned int* flags = (unsigned int*)&target->unkE8[0];  // src: GUESS (medium)
@@ -3537,24 +3537,24 @@ int Actor::SoundFileCallBack(unsigned formKey /* src: GUESS (medium) */, char se
     if (((char*)self)[0xcc] & 1) {
         ((Actor*)self)->SetSpeakingDone(1);
     }
-    AIProcess* linked = (AIProcess*)self->unkF8;  // src: GUESS (medium)
+    AIProcess* linked = (AIProcess*)self->linked;  // src: GUESS (medium)
     if (linked) {
         Struct_1406a1ef0_rel* rel = (Struct_1406a1ef0_rel*)linked->GetPackageThatIsRunning();  // src: GUESS (medium)
         if (rel && rel->unk24 == 0x1c) {
             // flag bit 0x80 selects between two float values stored at rel+0xf8
-            if (self->unkE8 & 0x80)
+            if (self->flags & 0x80)
                 rel->unkF8 = 0x3e99999a;
             else
                 rel->unkF8 = 0x41a00000;
         }
     }
     if (setFlag) self->unk278 = 1;
-    unsigned flags = self->unkE8;  // src: GUESS (medium)
+    unsigned flags = self->flags;  // src: GUESS (medium)
     if (setFlag)
         flags |= 0x10000000u;
     else
         flags &= 0xEFFFFFFFu;
-    self->unkE8 = flags;
+    self->flags = flags;
     return flags;
 }
 
@@ -3921,7 +3921,7 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
     if (rem < 1)
         moveCount = rem;
     if ((*(int*)&this->addedSpells.capacity) >= 0)
-        base = base->unk00;
+        base = base->next;
     BSTArrayBase_MoveItems(&this->addedSpells.size, base, foundIdx, curSize - moveCount, moveCount, 8);
     --this->addedSpells.size;
     return true;
@@ -4299,7 +4299,7 @@ bool Actor::TrapSoul(Actor* target /* src: GUESS (medium) */) {
                 InventoryChanges_VisitInventory((void**)changes, &visitor);
                 Struct_1406d95d0_gem* gem = (Struct_1406d95d0_gem*)visitor.bestGem;  // src: GUESS (medium)
                 if (gem) {
-                    unsigned int gemSize = gem->unk109;  // src: GUESS (medium)
+                    unsigned int gemSize = gem->gemSize;  // src: GUESS (medium)
                     unsigned int soulSize = target->GetSoulLevel();  // src: GUESS (medium)
                     TESForm* filledGem;  // src: GUESS (medium)
                     if (gemSize == soulSize && (filledGem = (TESForm*)gem->unk100) != nullptr) {

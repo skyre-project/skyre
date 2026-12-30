@@ -42,7 +42,7 @@ namespace {
 // Struct_1404546e0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404546e0_tlsSlot {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int threadEpoch;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1404546e0_tlsSlot) == 0x2A10, "Struct_1404546e0_tlsSlot layout");
@@ -171,7 +171,7 @@ void BGSPackageDataTopic::InitSDM() {
         BSFixedString_Release((clib::BSFixedString*)&topicName);
         char* threadBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base from gs:[0x58])
         Struct_1404546e0_tlsSlot* tlsSlot = (Struct_1404546e0_tlsSlot*)((char**)threadBlock)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot lookup)
-        unsigned int threadEpoch = tlsSlot->unk2A08;  // src: GUESS (low) (per-thread counter)
+        unsigned int threadEpoch = tlsSlot->threadEpoch;  // src: GUESS (low) (per-thread counter)
         if (BGSPackageDataTopic_InitSDM_guard > (int)threadEpoch) {
             crt_Init_thread_header(&BGSPackageDataTopic_InitSDM_guard);
             if (BGSPackageDataTopic_InitSDM_guard == -1) {

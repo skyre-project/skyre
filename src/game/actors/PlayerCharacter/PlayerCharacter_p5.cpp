@@ -475,7 +475,7 @@ namespace {
 struct Struct_1407549e0_prev {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407549e0_prev) == 0x10, "Struct_1407549e0_prev layout");
 }
@@ -3222,7 +3222,7 @@ label10:
                     goto label23;
             }
             if (&cur->unk00 != listHead) {
-                prev->unk08 = cur->next;
+                prev->next = cur->next;
                 cur->next = 0;
                 BSSimpleList_Clear_7f760((LN*)cur, 0, 0);
                 freed = (char*)cur;

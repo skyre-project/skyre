@@ -382,7 +382,7 @@ struct Struct_1408d8c20_registry {
     int unk1C;                          // 1C
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* nxt;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     long long unk38;  // 38
 };
@@ -911,9 +911,9 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
             do {
                 if ((CombatPath*)bucket->unk00 == this) {
                     Struct_1408d8c20_bucket* nxt = (Struct_1408d8c20_bucket*)bucket->nxt;  // src: GUESS (medium) (next node in chain)
-                    if ((long long*)nxt == (long long*)registry->unk28) {
+                    if ((long long*)nxt == (long long*)registry->nxt) {
                         if (prev != 0)
-                            prev->nxt = (long long)registry->unk28;
+                            prev->nxt = (long long)registry->nxt;
                         bucket->nxt = 0;
                         CombatPath_ReleaseMembers(&bucket->unk08);
                     } else {
@@ -943,7 +943,7 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
                 }
                 prev = bucket;
                 bucket = (Struct_1408d8c20_bucket*)bucket->nxt;
-            } while ((long long*)bucket != (long long*)registry->unk28);
+            } while ((long long*)bucket != (long long*)registry->nxt);
         }
     }
     CombatProjectileAimController* path = this->pathController;  // src: GUESS (medium) (owned path object)

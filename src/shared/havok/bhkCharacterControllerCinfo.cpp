@@ -100,7 +100,7 @@ struct Struct_1410629a0_self {
     unsigned char _pad_48[0x8];
     float stepHeight;                        // 50
     float scale;                        // 54
-    int unk58;                          // 58
+    int index;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
     float center;                        // 60
     float height;                        // 64
@@ -125,7 +125,7 @@ namespace {
 // Struct_1410629a0_e0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410629a0_e0 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entryOwner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410629a0_e0) == 0x18, "Struct_1410629a0_e0 layout");
 }
@@ -375,7 +375,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
 
     if (f.sSize != 0) {
         Struct_1410629a0_e0* firstEntry = (Struct_1410629a0_e0*)*f.sData;  // src: GUESS (medium) first list entry
-        Struct_1410629a0_p10* entryOwner = (Struct_1410629a0_p10*)firstEntry->unk10;  // src: GUESS (low)
+        Struct_1410629a0_p10* entryOwner = (Struct_1410629a0_p10*)firstEntry->entryOwner;  // src: GUESS (low)
         char** pp = entryOwner ? (char**)&entryOwner->unk20 : 0;  // src: GUESS (low)
         Struct_1410629a0_r* r = 0;  // src: GUESS (low)
         if (pp && *pp) r = (Struct_1410629a0_r*)((Struct_1410629a0_pp*)(*pp))->unk10;
@@ -423,7 +423,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
             self->unkA2[1] = 1;
         }
         int idx = 0;  // src: GUESS (medium) slot index
-        if (!self->niShape) idx = self->unk58;
+        if (!self->niShape) idx = self->index;
         slotAssign(&slots[idx], (char*)child);
         self->destRadius = *(unsigned int*)&self->radius;
         self->unk70 = *(unsigned int*)&self->height;
@@ -577,16 +577,16 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 pushZero(f);
                 pushZero(f);
 
-                self->unk58 = 0;
+                self->index = 0;
                 ensureMM();
                 bhkListShape* listShapeObj = (bhkListShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) list shape alloc
                 bhkRefObject* lst = listShapeObj ? listShapeObj->Construct(&f.tH) : 0;  // src: GUESS (medium) list shape
-                int listSlot = self->niShape ? 0 : self->unk58;  // src: GUESS (low) slot index
+                int listSlot = self->niShape ? 0 : self->index;  // src: GUESS (low) slot index
                 slotAssign(&slots[listSlot], (char*)lst);
                 self->unk74 |= 0x80000;
                 Opaque_1410629a0_p40* altOwner = (Opaque_1410629a0_p40*)self->niShape;  // src: GUESS (low)
-                int matchSlot = altOwner ? 0 : self->unk58;  // src: GUESS (low) slot index
-                int coverSlot = altOwner ? 0 : self->unk58;  // src: GUESS (low) slot index
+                int matchSlot = altOwner ? 0 : self->index;  // src: GUESS (low) slot index
+                int coverSlot = altOwner ? 0 : self->index;  // src: GUESS (low) slot index
                 char* w = sub_141069be0(ref, slots[matchSlot], &self->unk80);  // src: GUESS (low) wrapped shape
                 slotAssign(&slots[coverSlot], w);
                 ClearAndFreeArrayPair(&f.tH);
@@ -614,12 +614,12 @@ unsigned bhkCharacterControllerCinfo::Init() {
             self->center = hh;
             self->unk88 = hh + self->unk88;
             if (*(unsigned char*)&self->unk74 & 1) {
-                self->unk58 = 0;
+                self->index = 0;
                 ensureMM();
                 void* m = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
                 char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, radiusHalf) : 0;  // src: GUESS (low) capsule
                 int i = 0;  // src: GUESS (low) slot index
-                if (!self->niShape) i = self->unk58;
+                if (!self->niShape) i = self->index;
                 char* w = sub_141069be0(ref, c, &self->unk80);  // src: GUESS (low) wrapped shape
                 slotAssign(&slots[i], w);
             } else {

@@ -71,7 +71,7 @@ namespace {
 // Struct_140428340_cachedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428340_cachedRef {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140428340_cachedRef) == 0x10, "Struct_140428340_cachedRef layout");
 }
@@ -231,7 +231,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
     }
     if (cachedRef) {
         Struct_140428340_owner* owner = (Struct_140428340_owner*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium)
-        unsigned int refCount = cachedRef->unk0C;  // src: GUESS (medium)
+        unsigned int refCount = cachedRef->refCount;  // src: GUESS (medium)
         unsigned int expected;  // src: GUESS (low)
         // lock-free refcount release; 0x30000001 is the sentinel state
         do {
@@ -239,12 +239,12 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
                 expected = refCount;
                 if (refCount == 0x30000001u)
                     break;
-                refCount = _InterlockedCompareExchange((volatile long*)&cachedRef->unk0C, refCount - 1, refCount);
+                refCount = _InterlockedCompareExchange((volatile long*)&cachedRef->refCount, refCount - 1, refCount);
                 if (refCount == expected) {
                     return refCount;
                 }
             }
-            refCount = _InterlockedCompareExchange((volatile long*)&cachedRef->unk0C, 0x40000000, 0x30000001);
+            refCount = _InterlockedCompareExchange((volatile long*)&cachedRef->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001u);
         BSResource_EntryQueue_Push_2ee60(&owner->unk1F8, cachedRef, owner->unk228 + 1);
     }

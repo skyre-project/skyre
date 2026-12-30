@@ -70,9 +70,9 @@ struct Struct_140d499d0_e {
     unsigned char unk0B;                // 0B
     unsigned char unk0C;                // 0C
     unsigned char unk0D;                // 0D
-    unsigned char unk0E;                // 0E
+    unsigned char wheel;                // 0E  src: GUESS (low)
     unsigned char unk0F;                // 0F
-    unsigned char unk10;                // 10
+    unsigned char index;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_140d499d0_e) == 0x14, "Struct_140d499d0_e layout");
@@ -200,7 +200,7 @@ notEight:
         e->unk00 = 0;
         e->unk04 = x;
         *(float*)&e->unk08 = y;
-        e->unk10 = idx;
+        e->index = idx;
         *(unsigned short*)&e->unk0C = btn;
         e->unk0F = 0;
         return 3;
@@ -218,7 +218,7 @@ notEight:
         e->unk00 = 0;
         e->unk04 = x;
         *(float*)&e->unk08 = y;
-        e->unk10 = idx;
+        e->index = idx;
         *(unsigned short*)&e->unk0C = btn;
         e->unk0F = 0x80;
         return 3;
@@ -236,8 +236,8 @@ notEight:
         e->unk00 = 0;
         e->unk04 = x;
         *(float*)&e->unk08 = y;
-        e->unk10 = idx;
-        e->unk0E = wheel;
+        e->index = idx;
+        e->wheel = wheel;
         *(unsigned short*)&e->unk0C = 0;
         e->unk0F = 0x20;
         return 3;

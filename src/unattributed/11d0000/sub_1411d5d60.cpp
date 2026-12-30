@@ -19,7 +19,7 @@ namespace {
 // Struct_1411d5d60_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d5d60_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d5d60_freeSlot) == 0x18, "Struct_1411d5d60_freeSlot layout");
 }
@@ -89,9 +89,9 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                         if ((unsigned long long*)slot == home) {
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)oldEntries));
-                                freeSlot->unk10 = oldEntries[2];
+                                freeSlot->freeSlot = oldEntries[2];
                                 ret = slot->freeSlot;
-                                freeSlot->unk10 = ret;
+                                freeSlot->freeSlot = ret;
                                 slot->freeSlot = (unsigned long long)freeSlot;
                             } else {
                                 *_errno() = 0x16;
@@ -106,7 +106,7 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                                 home = it;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)slot));
-                                freeSlot->unk10 = slot->freeSlot;
+                                freeSlot->freeSlot = slot->freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();

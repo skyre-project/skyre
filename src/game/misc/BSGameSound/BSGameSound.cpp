@@ -50,7 +50,7 @@ namespace {
 // Struct_140cd5300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd5300_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* ref;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd5300_self) == 0x20, "Struct_140cd5300_self layout");
 }
@@ -377,7 +377,7 @@ long long BSGameSound::SetVolume(float value /* src: GUESS (medium) */) {
 char* BSGameSound::Destruct_140cd5300(char flags /* src: GUESS (medium) */) {
     SKD_FN(140cd5300);
     Struct_140cd5300_self* self /* src: GUESS (high) */ = (Struct_140cd5300_self*)this;
-    Struct_140cd5300_ref* ref = (Struct_140cd5300_ref*)self->unk18;  // src: GUESS (medium)
+    Struct_140cd5300_ref* ref = (Struct_140cd5300_ref*)self->ref;  // src: GUESS (medium)
     if (ref) {
         long long refCopy = (long long)ref;  // src: GUESS (medium)
         _InterlockedIncrement((volatile long*)&ref->unk08);
@@ -385,14 +385,14 @@ char* BSGameSound::Destruct_140cd5300(char flags /* src: GUESS (medium) */) {
         long long held = refCopy;  // src: GUESS (medium)
         if (held && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5300_ref*)held)->unk08, -1) == 1)
             ((NiRefObject*)held)->DeleteThis();
-        NiRefObject* current = (NiRefObject*)self->unk18;  // src: GUESS (medium)
+        NiRefObject* current = (NiRefObject*)self->ref;  // src: GUESS (medium)
         if (current) {
-            self->unk18 = 0;
+            self->ref = 0;
             if (_InterlockedExchangeAdd((volatile long*)&current->_refCount, -1) == 1)
                 current->DeleteThis();
         }
     }
-    NiRefObject* last = (NiRefObject*)self->unk18;  // src: GUESS (medium)
+    NiRefObject* last = (NiRefObject*)self->ref;  // src: GUESS (medium)
     if (last && _InterlockedExchangeAdd((volatile long*)&last->_refCount, -1) == 1)
         last->DeleteThis();
     if (flags & 1)

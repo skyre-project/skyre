@@ -166,7 +166,7 @@ namespace {
 // Struct_140ad03a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad03a0_owner {
     unsigned char _pad_0[0xB8];
-    Struct_140ad03a0_remap* unkB8;  // B8
+    Struct_140ad03a0_remap* remap;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad03a0_owner) == 0xC0, "Struct_140ad03a0_owner layout");
 }
@@ -455,7 +455,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                         ++lst->size;
                         continue;
                     }
-                    Struct_140ad03a0_remap* remap = owner->unkB8;
+                    Struct_140ad03a0_remap* remap = owner->remap;
                     if (remap && id >= 0) id = ((int*)remap->unk10)[id];
                     if (!rec->unk18) {
                         HkArr* h = (HkArr*)heapAlloc(0x10);

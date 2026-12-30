@@ -46,7 +46,7 @@ struct Struct_141589cf0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141589cf0_entry) == 0x18, "Struct_141589cf0_entry layout");
 }
@@ -99,14 +99,14 @@ void BSComputeShader::Dispatch(int techniqueId /* src: GUESS (medium) */, unsign
         unsigned long long mask = (unsigned)((int)this->shadersMap.capacity - 1);  // src: GUESS (medium)
         mask &= (unsigned long long)(unsigned)techniqueId;
         Struct_141589cf0_entry* entry = &((Struct_141589cf0_entry*)table)[mask];  // src: GUESS (medium)
-        bool atEnd = entry->unk10 == 0;  // src: GUESS (low)
+        bool atEnd = entry->next == 0;  // src: GUESS (low)
         // walk the collision chain until it wraps back to the sentinel at self+0x38
         while (!atEnd) {
             if (entry->unk00 == techniqueId) {
                 BSComputeShader_SetupAndDispatch(BSGraphics_gRenderer, entry->unk08, threadGroupCountX, threadGroupCountY, threadGroupCountZ);
                 return;
             }
-            entry = (Struct_141589cf0_entry*)entry->unk10;
+            entry = (Struct_141589cf0_entry*)entry->next;
             atEnd = (char*)entry == (char*)this->shadersMap.sentinel;
         }
     }

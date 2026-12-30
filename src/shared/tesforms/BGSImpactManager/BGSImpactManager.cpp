@@ -92,7 +92,7 @@ struct Struct_140642140_r {
     unsigned char _pad_0[0x138];
     long long unk138;  // 138
     unsigned char _pad_140[0x88];
-    long long unk1C8;                   // 1C8
+    long long toData;                   // 1C8  src: GUESS (low)
     long long unk1D0;                   // 1D0
 };
 static_assert(sizeof(Struct_140642140_r) == 0x1D8, "Struct_140642140_r layout");
@@ -148,7 +148,7 @@ struct Struct_140642140_ev {
     float unk04;                        // 04
     float unk08;                        // 08
     unsigned char _pad_C[0x74];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_140642140_ev) == 0x88, "Struct_140642140_ev layout");
@@ -514,7 +514,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
         long long fromKey = 0;  // src: GUESS (medium)
         long long toData = 0;  // src: GUESS (medium)
         bool isSpecialFrom = false;  // src: GUESS (low)
-        unsigned flags = ev->unk80;  // src: GUESS (medium)
+        unsigned flags = ev->flags;  // src: GUESS (medium)
         bool needCa140 = false;  // src: GUESS (low)
         bool tail = false;  // src: GUESS (low)
         if (flags & 1) {
@@ -534,7 +534,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
             } else if (((Struct_140642140_event*)(*event))->unk80 & 0x4000) {
                 Struct_140642140_r* r = (Struct_140642140_r*)Actor_GetCurrentShield((char*)fromRef);  // src: GUESS (medium)
                 if (r)
-                    toData = r->unk1C8;
+                    toData = r->toData;
                 else
                     needCa140 = true;
             } else {

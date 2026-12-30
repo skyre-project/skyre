@@ -54,7 +54,7 @@ namespace {
 struct Struct_140792f10_freeNode {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* freeNode;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140792f10_freeNode) == 0x18, "Struct_140792f10_freeNode layout");
 }
@@ -113,9 +113,9 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
                             if (freeNode) {
                                 freeNode->unk00 = *(unsigned long long*)oldBuckets;
                                 freeNode->unk08 = oldBuckets->unk08;
-                                *(unsigned long long*)&freeNode->unk10 = oldBuckets->freeNode;
+                                *(unsigned long long*)&freeNode->freeNode = oldBuckets->freeNode;
                                 result = slot->freeNode;
-                                *(unsigned long long*)&freeNode->unk10 = result;
+                                *(unsigned long long*)&freeNode->freeNode = result;
                                 *(char**)&slot->freeNode = (char*)freeNode;
                             } else {
                                 *sub_1000000000001a1() = 0x16;
@@ -133,7 +133,7 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
                             if (freeNode) {
                                 freeNode->unk00 = *(unsigned long long*)slot;
                                 freeNode->unk08 = slot->unk08;
-                                *(unsigned long long*)&freeNode->unk10 = slot->freeNode;
+                                *(unsigned long long*)&freeNode->freeNode = slot->freeNode;
                             } else {
                                 *sub_1000000000001a1() = 0x16;
                                 sub_1000000000001a3();

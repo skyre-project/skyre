@@ -340,7 +340,7 @@ namespace {
 // Struct_141578590_wrapper: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141578590_wrapper {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* wrapper;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_141578590_wrapper) == 0x18, "Struct_141578590_wrapper layout");
@@ -789,7 +789,7 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     Struct_141578590_wrapper* wrapper = (Struct_141578590_wrapper*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
     if (wrapper) {
       wrapper->unk00 = 0;
-      wrapper->unk08 = 0;
+      wrapper->wrapper = 0;
       wrapper->unk10 = 0;
     } else {
       wrapper = 0;
@@ -805,7 +805,7 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
       }
     }
     wrapper->unk00 = 0;
-    wrapper->unk08 = list->wrapper;
+    wrapper->wrapper = list->wrapper;
     result = list->wrapper;
     if (result)
       *(void**)result = wrapper;

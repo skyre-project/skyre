@@ -160,7 +160,7 @@ namespace {
 struct Struct_1410983e0_bodyRef {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    char* unk10;                        // 10
+    char* shape;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410983e0_bodyRef) == 0x18, "Struct_1410983e0_bodyRef layout");
 }
@@ -230,7 +230,7 @@ namespace {
 // Struct_141098b80_filterInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098b80_filterInfo {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long filterData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141098b80_filterInfo) == 0x18, "Struct_141098b80_filterInfo layout");
 }
@@ -239,7 +239,7 @@ namespace {
 // Struct_141098b80_filterSource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098b80_filterSource {
     unsigned char _pad_0[0x18];
-    Struct_141098b80_filterInfo* unk18;  // 18
+    Struct_141098b80_filterInfo* filterInfo;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141098b80_filterSource) == 0x20, "Struct_141098b80_filterSource layout");
 }
@@ -248,7 +248,7 @@ namespace {
 // Struct_141098c90_charProxy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098c90_charProxy {
     unsigned char _pad_0[0xE0];
-    int unkE0;  // E0
+    int stateValue;  // E0  src: GUESS (low)
     unsigned char _pad_E4[0x4];
 };
 static_assert(sizeof(Struct_141098c90_charProxy) == 0xE8, "Struct_141098c90_charProxy layout");
@@ -291,7 +291,7 @@ namespace {
 struct Struct_141099080_proxyRef {
     Struct_141099080_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    ahkpWorld* unk10;  // 10
+    ahkpWorld* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141099080_proxyRef) == 0x18, "Struct_141099080_proxyRef layout");
 }
@@ -622,7 +622,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
     info.xf[5] = 1.0f;
     info.xf[10] = 1.0f;
     info.filterInfo = ((Struct_1410983e0_ctorInfo*)ctorInfo)->unk18;
-    info.shape = bodyRef->unk10;
+    info.shape = bodyRef->shape;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -863,13 +863,13 @@ unsigned int* bhkCharProxyController::GetCollisionFilterInfo(unsigned int* outFi
     Struct_141098b80_filterSource* filterSource;  // src: GUESS (low)
     Struct_141098b80_filterInfo* filterInfo;  // src: GUESS (low)
     unsigned long long filterData;  // src: GUESS (low)
-    if (characterProxy && (proxyRecord = (Struct_141098b80_filterSource*)hkpCharacterProxy_getShapePhantom((char*)characterProxy)) != 0 && proxyRecord->unk18) {
+    if (characterProxy && (proxyRecord = (Struct_141098b80_filterSource*)hkpCharacterProxy_getShapePhantom((char*)characterProxy)) != 0 && proxyRecord->filterInfo) {
         unsigned long long proxyHandle = ((unsigned long long)outer->proxy.unk10);  // src: GUESS (low)
         if (proxyHandle == 0 || (filterSource = (Struct_141098b80_filterSource*)hkpCharacterProxy_getShapePhantom((char*)proxyHandle)) == 0)
             filterInfo = 0;
         else
-            filterInfo = filterSource->unk18;
-        filterData = filterInfo->unk10;
+            filterInfo = filterSource->filterInfo;
+        filterData = filterInfo->filterData;
         if (filterData != 0 && filterData + 0x20 != 0) {
             // collision filter word sits at +0x2C inside the filter data block
             unsigned int collisionFilter = ((Struct_141098b80_unk10*)filterData)->unk4C;  // src: GUESS (medium)
@@ -926,7 +926,7 @@ char bhkCharProxyController::IntegrateStepImpl() {
     Struct_141098c90_charProxy* charProxy = (Struct_141098c90_charProxy*)(*(char**)&this->proxy.unk00);  // src: GUESS (low)
     int stateValue = 0xA;  // src: GUESS (low)
     if (((((Struct_141098c90_a0*)this)->unk218) >> 20) & 1) stateValue = 1;
-    charProxy->unkE0 = stateValue;
+    charProxy->stateValue = stateValue;
     bhkSerializable* ctrlSub = (bhkSerializable*)&this->unk320;  // src: GUESS (low)
     Opaque_141098c90_ctrlSubPtr* ctrlSubPtr = (Opaque_141098c90_ctrlSubPtr*)ctrlSub->referencedObject;  // src: GUESS (low)
     char ret = 1;  // src: GUESS (medium)
@@ -955,7 +955,7 @@ char bhkCharProxyController::IntegrateStepImpl() {
     } else {
         ret = 1;
     }
-    charProxy->unkE0 = 0xA;
+    charProxy->stateValue = 0xA;
     return ret;  // src: GUESS (low)
 }
 
@@ -1053,7 +1053,7 @@ unsigned int bhkCharProxyController::CheckPenetrationImpl() {
     if (proxyHandle) {
         proxyRef = (Struct_141099080_proxyRef*)hkpCharacterProxy_getShapePhantom((char*)proxyHandle);
         if (proxyRef)
-            world = proxyRef->unk10;
+            world = proxyRef->world;
     }
     if (world) {
         TempColl pairs;  // src: GUESS (medium) (temp body-pair collector filled via vtable+0x90)

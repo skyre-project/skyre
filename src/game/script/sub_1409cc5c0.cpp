@@ -32,7 +32,7 @@ namespace {
 // Struct_1409cc5c0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cc5c0_next {
     unsigned char _pad_0[0x10];
-    Struct_1409cc5c0_next* unk10;  // 10
+    Struct_1409cc5c0_next* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cc5c0_next) == 0x18, "Struct_1409cc5c0_next layout");
 }
@@ -76,7 +76,7 @@ extern "C" unsigned int sub_1409cc5c0(clib::BSTScatterTable* self, unsigned* key
             if (next) {
                 // move the next node's contents into the freed slot
                 _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)next));
-                *(unsigned long long*)&node->next = (unsigned long long)next->unk10;
+                *(unsigned long long*)&node->next = (unsigned long long)next->next;
             } else {
                 *(unsigned long long*)node = 0;
                 node->unk08 = 0;
@@ -84,7 +84,7 @@ extern "C" unsigned int sub_1409cc5c0(clib::BSTScatterTable* self, unsigned* key
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
-            next->unk10 = 0;
+            next->next = 0;
         }
         ++self->free;
     }

@@ -270,9 +270,9 @@ struct Struct_1404eebc0_a3 {
     Struct_1404eebc0_v14* unk00;        // 00
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int centreX;                 // 10  src: GUESS (medium)
+    unsigned int centreY;                 // 14  src: GUESS (medium)
+    unsigned int centreZ;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404eebc0_a3) == 0x20, "Struct_1404eebc0_a3 layout");
@@ -575,9 +575,9 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
 
     object->unk168 = startPoint->unk00;
     object->unk170 = startPoint->unk08;
-    *(uint32_t*)&object->centreX = startPoint->unk10;
-    *(uint32_t*)&object->centreY = startPoint->unk14;
-    *(uint32_t*)&object->centreZ = startPoint->unk18;
+    *(uint32_t*)&object->centreX = startPoint->centreX;
+    *(uint32_t*)&object->centreY = startPoint->centreY;
+    *(uint32_t*)&object->centreZ = startPoint->centreZ;
 
     if (!*(void**)((char*)*requestPtr + 0x100))
         return 0;

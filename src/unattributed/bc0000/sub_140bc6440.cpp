@@ -28,7 +28,7 @@ struct Struct_140bc6440_base {
     int unk10;                          // 10
     int unk14;                          // 14
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc6440_base) == 0x30, "Struct_140bc6440_base layout");
 }
@@ -47,7 +47,7 @@ struct TailCall {
 extern "C" void sub_140bc6440(Struct_140bc6440_base* self /* src: GUESS (medium) */) {
     TailCall g{(char*)self};
     Struct_140bc6440_base* base = self;  // src: GUESS (medium)
-    Struct_140bc6440_entries* entries = (Struct_140bc6440_entries*)base->unk28;  // src: GUESS (medium)
+    Struct_140bc6440_entries* entries = (Struct_140bc6440_entries*)base->entries;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     if (entries) {
         count = base->unk0C;

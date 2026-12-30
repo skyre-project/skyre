@@ -212,7 +212,7 @@ struct Struct_140258ea0_node {
     short unk18;                        // 18
     short unk1A;                        // 1A
     unsigned char _pad_1C[0x24];
-    void* unk40;  // 40
+    void* children;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140258ea0_node) == 0x48, "Struct_140258ea0_node layout");
 }
@@ -493,7 +493,7 @@ void* TESRegionObjectList::CheckForZeroRadius(void* parentNode__p) {
                 }
             }
         }
-        Opaque_140258ea0_children* children = (Opaque_140258ea0_children*)node->unk40;  // src: GUESS (medium) child list
+        Opaque_140258ea0_children* children = (Opaque_140258ea0_children*)node->children;  // src: GUESS (medium) child list
         if (children) {
             void* found = TESRegionObjectList_CheckForZeroRadius(children, node);  // src: GUESS (medium) recurse into child list
             if (found)

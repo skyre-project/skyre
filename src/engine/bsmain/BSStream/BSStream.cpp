@@ -43,7 +43,7 @@ namespace {
 struct Struct_140fd2050_e {
     long long unk00;                    // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2050_e) == 0x18, "Struct_140fd2050_e layout");
 }
@@ -236,9 +236,9 @@ struct Opaque_140fd1a80_entryCopy;
 namespace {
 // Struct_140fd1a80_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd1a80_bucketNode {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* createFn;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd1a80_bucketNode) == 0x18, "Struct_140fd1a80_bucketNode layout");
 }
@@ -559,9 +559,9 @@ char BSStream::LoadStream_140fd2050() {
                         char* tab /* src: GUESS (low) */ = (char*)set->unk28;
                         if (tab) {
                             Struct_140fd2050_e* e /* src: GUESS (low) */ = &((Struct_140fd2050_e*)tab)[(h & (set->unk0C - 1))];
-                            if (e->unk10) {
+                            if (e->next) {
                                 while ((const void*)e->unk08 != key) {
-                                    e = (Struct_140fd2050_e*)e->unk10;
+                                    e = (Struct_140fd2050_e*)e->next;
                                     if ((char*)e == (char*)set->unk18)
                                         goto notFound;
                                 }
@@ -655,11 +655,11 @@ int BSStream::RegisterLoadersINI(const char* apINIFilePath /* name src: FO4_PDB 
                 if (bucketNode) {
                     // Walk the bucket chain until a node matches the loader name.
                     while (!(*(unsigned char (**)(void*, const char*, void*))(*(char**)loaderRegistry + 0x10))(loaderRegistry, loaderName, bucketNode->unk08)) {
-                        bucketNode = (Struct_140fd1a80_bucketNode*)bucketNode->unk00;
+                        bucketNode = (Struct_140fd1a80_bucketNode*)bucketNode->next;
                         if (!bucketNode)
                             goto LABEL_21;
                     }
-                    createFn = (Opaque_140fd1a80_createFn*)bucketNode->unk10;
+                    createFn = (Opaque_140fd1a80_createFn*)bucketNode->createFn;
                     if (createFn) {
                         nameLen = 0xFFFFFFFFFFFFFFFFull;
                         while (sectionEntry[++nameLen] != 0);

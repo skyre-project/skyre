@@ -6,7 +6,7 @@
 namespace {
 // Struct_140ee5690_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee5690_node {
-    char* unk00;                        // 00
+    char* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140ee5690_node) == 0x10, "Struct_140ee5690_node layout");
@@ -50,11 +50,11 @@ extern "C" long long sub_140ee5690(Opaque_140ee5690_key* key /* src: GUESS (medi
         result = ((unsigned char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)pointerMap)->IsKeysEqual)(pointerMap, key, node->unk08);  // class: GUESS (confidence: medium) (read, not recorded)
         if ((unsigned char)result) {
             // Head of the bucket matches: unlink it directly.
-            *(char**)(pointerMap->unk10 + bucketOffset) = node->unk00;
+            *(char**)(pointerMap->unk10 + bucketOffset) = node->next;
             ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)pointerMap)->ClearValue)(pointerMap, node);  // class: GUESS (confidence: medium) (read, not recorded)
             removed = (char*)node;
         } else {
-            Struct_140ee5690_cur* cur = (Struct_140ee5690_cur*)node->unk00;  // src: GUESS (medium)
+            Struct_140ee5690_cur* cur = (Struct_140ee5690_cur*)node->next;  // src: GUESS (medium)
             if (!cur)
                 return result;
             // Walk the chain until the key matches, tracking the predecessor.
@@ -68,7 +68,7 @@ extern "C" long long sub_140ee5690(Opaque_140ee5690_key* key /* src: GUESS (medi
                 if (!next)
                     return result;
             }
-            node->unk00 = (char*)cur->next;
+            node->next = (char*)cur->next;
             ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)pointerMap)->ClearValue)(pointerMap, cur);  // class: GUESS (confidence: medium) (read, not recorded)
             removed = (char*)cur;
         }

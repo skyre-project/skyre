@@ -228,7 +228,7 @@ static_assert(sizeof(Struct_1411d9970_objA) == 0x8, "Struct_1411d9970_objA layou
 namespace {
 // Struct_1411d9970_pHolderA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d9970_pHolderA {
-    Struct_1411d9970_objA* unk00;       // 00
+    Struct_1411d9970_objA* objA;       // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d9970_pHolderA) == 0x8, "Struct_1411d9970_pHolderA layout");
 }
@@ -867,7 +867,7 @@ bool BSPathingSolution::ComputeApproxLocationForParameter(float t /* src: GUESS 
         dataB = (char*)self->points;
     float* recB = (float*)&((Struct_1408e0290_a1_el*)dataB)[idxB]; // src: GUESS (medium)
     Struct_1411d9970_pHolderA* pHolderA = (Struct_1411d9970_pHolderA*)BSPathingLocation_GetCell(recA); // src: GUESS (medium)
-    Struct_1411d9970_objA* objA = pHolderA->unk00; // src: GUESS (medium)
+    Struct_1411d9970_objA* objA = pHolderA->objA; // src: GUESS (medium)
     char* vtblA = (char*)objA->unk00; // src: GUESS (medium)
     Opaque_1411d9970_pB* pB = (Opaque_1411d9970_pB*)BSPathingLocation_GetCell(recB); // src: GUESS (medium)
     bool ok = ((bool (*)(char *, char *))((const BSPathingCell_vtbl*)vtblA)->IsInSameSpace)((char*)objA, (char*)pB); // src: GUESS (medium)

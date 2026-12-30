@@ -69,7 +69,7 @@ struct Struct_1410e0de0_freeHead;
 namespace {
 // Struct_1410e0de0_freeHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e0de0_freeHead {
-    Struct_1410e0de0_freeHead* unk00;  // 00
+    Struct_1410e0de0_freeHead* freeHead;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e0de0_freeHead) == 0x8, "Struct_1410e0de0_freeHead layout");
 }
@@ -252,7 +252,7 @@ void* hkThreadMemory::blockAlloc_1410e0de0(int size /* src: GUESS (high) */) {
     Struct_1410e0de0_freeHead* freeHead = (Struct_1410e0de0_freeHead*)freeRow->freeHead;  // src: GUESS (medium) head block of the row
     if (!freeHead) return hkThreadMemory_onRowEmpty((char*)self, row);  // refill path when the row is empty
     --freeRow->unk20;
-    freeRow->freeHead = freeHead->unk00;
+    freeRow->freeHead = freeHead->freeHead;
     return freeHead;
 }
 

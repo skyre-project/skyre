@@ -71,7 +71,7 @@ struct Struct_1401d0240_next {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d0240_next) == 0x18, "Struct_1401d0240_next layout");
 }
@@ -1016,12 +1016,12 @@ void TESFile::RemoveFromOwnedIDMap() {
             } else {
                 *(unsigned*)cur = next->unk00;
                 cur->unk08 = next->unk08;
-                cur->next = next->unk10;
+                cur->next = next->next;
                 if ((char*)next >= (char*)cur) goto L31;
             }
             ++cur;
         L31:
-            next->unk10 = 0;
+            next->next = 0;
             ++reg->unk10;
             reg = (Struct_1401d00f0*)g_TESFile_ptr;
         }

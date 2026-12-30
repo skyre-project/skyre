@@ -26,7 +26,7 @@ struct Struct_14073dce0_self {
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0xC8];
-    void* unkD8;  // D8
+    void* entries;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073dce0_self) == 0xE0, "Struct_14073dce0_self layout");
 }
@@ -34,7 +34,7 @@ extern "C" void EmptyFunction_3de40();  // 14073de40
 
 extern "C" void sub_14073dce0(Struct_14073dce0_self* self /* src: GUESS (high) */) {
     try {
-        Struct_14073dce0_entries* entries = (Struct_14073dce0_entries*)self->unkD8;  // src: GUESS (medium)
+        Struct_14073dce0_entries* entries = (Struct_14073dce0_entries*)self->entries;  // src: GUESS (medium)
         if (entries) {
             unsigned int remaining = self->unk04;  // src: GUESS (medium)
             if (remaining) {
@@ -48,7 +48,7 @@ extern "C" void sub_14073dce0(Struct_14073dce0_self* self /* src: GUESS (high) *
                 } while (remaining);
             }
             *(long long*)&self->unk04 = 0;
-            self->unkD8 = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
             *(long long*)&self->unk04 = 0;

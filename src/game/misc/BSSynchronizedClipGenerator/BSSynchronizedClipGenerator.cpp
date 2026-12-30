@@ -118,7 +118,7 @@ namespace {
 // Struct_140bb0910_ctrlData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb0910_ctrlData {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* binding;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb0910_ctrlData) == 0x80, "Struct_140bb0910_ctrlData layout");
 }
@@ -337,7 +337,7 @@ void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */)
     Opaque_140bb0910_owner* owner;  // src: GUESS (low)
     char* rigidBody;  // src: GUESS (low)
     if ((*ctxRef) && (animData = (Struct_140bb0910_animData*)*(char**)((char*)*ctxRef + 0x58)) != nullptr && (ctrlData = animData->unk88) != nullptr)
-        binding = (Opaque_140bb0910_binding*)ctrlData->unk78;
+        binding = (Opaque_140bb0910_binding*)ctrlData->binding;
     else
         binding = nullptr;
 

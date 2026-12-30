@@ -281,7 +281,7 @@ namespace {
 // Struct_140407f10_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140407f10_next {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140407f10_next) == 0x18, "Struct_140407f10_next layout");
 }
@@ -674,7 +674,7 @@ void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
         for (;;) {
             Struct_140407f10_next* next = (Struct_140407f10_next*)prev->next;  // src: GUESS (medium) next node
             if ((char*)node == (char*)next) {
-                prev->next = next->unk10;
+                prev->next = next->next;
                 break;
             }
             prev = (Struct_140407f10_prev*)next;

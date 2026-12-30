@@ -673,7 +673,7 @@ struct Struct_1410da2e0_a1 {
     unsigned char _pad_3C[0x64];
     unsigned char unkA0;  // A0
     unsigned char _pad_A1[0x7B];
-    unsigned int unk11C;                // 11C
+    unsigned int numIslands;                // 11C  src: GUESS (medium)
     unsigned int unk120;                // 120
     unsigned char _pad_124[0x4];
 };
@@ -1392,7 +1392,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     }
 
     Struct_1410da2e0_w0* w9 = (Struct_1410da2e0_w0*)self->unk18;
-    self->unk11C = w9->numIslands;
+    self->numIslands = w9->numIslands;
     self->unk120 = w9->unk58;
     EmptyFunction_58ae0();
 

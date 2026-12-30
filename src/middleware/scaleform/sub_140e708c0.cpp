@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_140e708c0_v13) == 0x18, "Struct_140e708c0_v13 layout
 namespace {
 // Struct_140e708c0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e708c0_v14 {
-    void* unk00;                        // 00
+    void* freeNode;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140e708c0_v14) == 0x10, "Struct_140e708c0_v14 layout");
@@ -141,9 +141,9 @@ extern "C" char sub_140e708c0(Struct_140e708c0_a1* self, Struct_140e708c0* objec
             if (unk00->unk00 != glyphNode->unk00 || unk00->unk08 != glyphNode->unk08 || unk00->unk0A != glyphNode->unk0A || unk00->unk0B != glyphNode->unk0B || unk00->unk0C != glyphNode->unk0C || unk00->unk0D != glyphNode->unk0D || unk00->unk0E != glyphNode->unk0E || unk00->unk0F != glyphNode->unk0F)
                 return 0;
             Struct_140e708c0_v14* freeNode = (Struct_140e708c0_v14*)glyphNode->freeNode;
-            ((Struct_140e708c0_unk00*)freeNode->unk00)->unk08 = freeNode->unk08;
-            *(void**)freeNode->unk08 = freeNode->unk00;
-            freeNode->unk00 = self->freeNode;
+            ((Struct_140e708c0_unk00*)freeNode->freeNode)->unk08 = freeNode->unk08;
+            *(void**)freeNode->unk08 = freeNode->freeNode;
+            freeNode->freeNode = self->freeNode;
             freeNode->unk08 = &self->freeNode;
             ((Struct_140e708c0_unk00*)self->freeNode)->unk08 = freeNode;
             self->freeNode = freeNode;

@@ -44,7 +44,7 @@ namespace {
 // Struct_1410552b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410552b0_a2 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long shape;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410552b0_a2) == 0x10, "Struct_1410552b0_a2 layout");
 }
@@ -86,13 +86,13 @@ extern "C" unsigned int sub_1410552b0(Struct_1410552b0_a1* self /* src: GUESS (m
             if (unk00 && _InterlockedExchangeAdd((volatile long*)unk00 + 2, -1) == 1)
                 (*(void (**)(volatile long*))(*(char**)unk00 + 8))(unk00);
         }
-        long long unk08 = object->unk08;
+        long long unk08 = object->shape;
         if (unk08)
             hkReferencedObject_AddReference((char*)unk08);
         long long oldShape = unk20->shape;
         if (oldShape)
             hkReferencedObject_RemoveReference((RefObj*)oldShape);
-        unk20->shape = object->unk08;
+        unk20->shape = object->shape;
         __m128i t = _mm_loadu_si128((const __m128i*)((long long*)object + 2));
         _mm_storeu_si128((__m128i*)&unk20->unk10, t);
     }

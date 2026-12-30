@@ -79,8 +79,8 @@ namespace {
 struct Struct_1410e4100_node {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long prev;           // 10  src: GUESS (low)
+    unsigned long long next;           // 18  src: GUESS (low)
 };
 }
 
@@ -120,7 +120,7 @@ namespace {
 // Struct_1410e2300_unlinkFree_next: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e2300_unlinkFree_next {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long prev;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e2300_unlinkFree_next) == 0x18, "Struct_1410e2300_unlinkFree_next layout");
 }
@@ -129,7 +129,7 @@ namespace {
 // Struct_1410e2300_unlinkFree_prev: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410e2300_unlinkFree_prev {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e2300_unlinkFree_prev) == 0x20, "Struct_1410e2300_unlinkFree_prev layout");
 }
@@ -163,7 +163,7 @@ static_assert(sizeof(Struct_1410e4350_unk1FFFE0) == 0x1FFFF0, "Struct_1410e4350_
 namespace {
 // Struct_1410e2ea0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e2ea0_payload {
-    unsigned long long unk00;  // 00
+    unsigned long long header;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x78];
     unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
 };
@@ -296,7 +296,7 @@ namespace {
 // Struct_1410e3b80_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e3b80_head {
     unsigned char _pad_0[0x10];
-    Struct_1410e3b80_next* unk10;  // 10
+    Struct_1410e3b80_next* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e3b80_head) == 0x18, "Struct_1410e3b80_head layout");
 }
@@ -429,7 +429,7 @@ extern "C" void* bhkThreadMemorySource_AllocBlockPage(bhkThreadMemorySource* sel
 namespace {
 // Struct_1410e3660_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e3660_block {
-    unsigned long long unk00;  // 00
+    unsigned long long blockHeader;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     Struct_1410e3660_block* unk18;  // 18
 };
@@ -449,7 +449,7 @@ namespace {
 // Struct_1410e3b80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e3b80_node {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_1410e3b80_node) == 0x20, "Struct_1410e3b80_node layout");
@@ -469,9 +469,9 @@ __forceinline void unlinkFree(bhkThreadMemorySource* self /* src: GUESS (high) *
         Struct_1410e2300_unlinkFree_prev* prev = (Struct_1410e2300_unlinkFree_prev*)*(u64*)&((Struct_AbstractHeap_blockTail*)node)->unk10;  // src: GUESS (medium) back link
         Struct_1410e2300_unlinkFree_next* next = (Struct_1410e2300_unlinkFree_next*)*(u64*)&((Struct_AbstractHeap_blockTail*)node)->unk18;  // src: GUESS (medium) forward link
         if (prev)
-            prev->unk18 = (u64)next;
+            prev->next = (u64)next;
         if (next)
-            next->unk10 = (u64)prev;
+            next->prev = (u64)prev;
         *(u64*)&((Struct_AbstractHeap_blockTail*)node)->unk10 = 0;
         *(u64*)&((Struct_AbstractHeap_blockTail*)node)->unk18 = 0;
     }
@@ -507,7 +507,7 @@ namespace {
 // Struct_1410e3910_unlinkPage_pg: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e3910_unlinkPage_pg {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e3910_unlinkPage_pg) == 0x10, "Struct_1410e3910_unlinkPage_pg layout");
 }
@@ -522,7 +522,7 @@ struct Struct_1410e3910_pageDesc {
     Struct_1410e3910_pageDesc* unk08;   // 08
     Struct_1410e3910_block* unk10;      // 10
     unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short pageFreeCount;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410e3910_pageDesc) == 0x20, "Struct_1410e3910_pageDesc layout");
@@ -532,7 +532,7 @@ namespace {
 struct Struct_1410e3910_sizeClass {
     Struct_1410e3910_pageDesc* unk00;   // 00
     Struct_1410e3910_pageDesc* unk08;   // 08
-    int unk10;                          // 10
+    int freeCount;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
@@ -543,7 +543,7 @@ static_assert(sizeof(Struct_1410e3910_sizeClass) == 0x20, "Struct_1410e3910_size
 namespace {
 // Removes a page from the circular ring whose head is list[0]; list[1] caches the tail.
 __forceinline void unlinkPage(char** list /* src: GUESS (high) */, Struct_1410e3910_unlinkPage_pg* pg /* src: GUESS (high) */) {
-    char* next = pg->unk08;
+    char* next = pg->next;
     if (next == (char*)pg) {
         list[0] = 0;
         list[1] = 0;
@@ -712,9 +712,9 @@ char bhkThreadMemorySource::TryUseBlockForAllocation(char* block /* src: GUESS (
         }
     }
     HeapBlock_InitAsFree((u64*)(block + oldSize + 0x20), payloadSize);
-    uint64_t newHeader = flagBit | (u64)payload->unk00;  // src: GUESS (medium)
+    uint64_t newHeader = flagBit | (u64)payload->header;  // src: GUESS (medium)
     ((Struct_bhkThreadMemorySource_payload*)payload)->unk08 = (u64)block;
-    payload->unk00 = newHeader;
+    payload->header = newHeader;
     // relink into the block list: update tail pointer or the next block's back link
     if ((uint64_t)block == (u64)this->lastBlock)
         *(u64*)&this->lastBlock = (u64)payload;
@@ -981,14 +981,14 @@ unsigned long long* bhkThreadMemorySource::BaseBlockAllocate(size_t numBytes /* 
             int sizeClass = rowCount;  // src: GUESS (medium) small size class index
             do {
                 block = (Struct_1410e3660_block*)this->lists[sizeClass++];
-                while (block && (block->unk00 & 0x2000000000000000ULL) != 0)
+                while (block && (block->blockHeader & 0x2000000000000000ULL) != 0)
                     block = block->unk18;
                 if (block)
                     break;
             } while (sizeClass < 0x29);
             if (block && this->TryUseBlockForAllocation((char*)block, numBytes, 0x40)) {
-                block->unk00 &= ~0x4000000000000000ULL;
-                unsigned long long blockHeader = block->unk00;  // src: GUESS (medium) header word of block
+                block->blockHeader &= ~0x4000000000000000ULL;
+                unsigned long long blockHeader = block->blockHeader;  // src: GUESS (medium) header word of block
                 *outSize = (unsigned int)blockHeader;
                 this->totalAllocated += (int)blockHeader;
                 result = (unsigned long long*)block + 4;
@@ -1095,16 +1095,16 @@ char bhkThreadMemorySource::AddFreeBlock(void* block__p, size_t size /* src: GUE
     Struct_1410e3b80_node* node = (Struct_1410e3b80_node*)block;  // src: GUESS (medium)
     int32_t sizeClass = (int32_t)((size + 0xF) >> 4);  // src: GUESS (medium) (16-byte granules)
     node->unk18 = 0;
-    node->unk10 = 0;
+    node->next = 0;
     if (sizeClass < 0x29) {
         Struct_1410e3b80_head* head = (Struct_1410e3b80_head*)this->lists[sizeClass];  // src: GUESS (medium)
         if (head) {
             node->unk18 = (unsigned long long)head;
-            Struct_1410e3b80_next* next = head->unk10;  // src: GUESS (medium)
-            node->unk10 = (unsigned long long)next;
+            Struct_1410e3b80_next* next = head->next;  // src: GUESS (medium)
+            node->next = (unsigned long long)next;
             if (next)
                 next->unk18 = block;
-            *(N**)&head->unk10 = block;
+            *(N**)&head->next = block;
         }
         *(N**)&this->lists[sizeClass] = block;
         ++this->totalFreeBlocks;
@@ -1238,15 +1238,15 @@ void bhkThreadMemorySource::CleanEndBlocks() {
             u64* slot = &((u64*)this->lists)[(long long)(int)bucket];  // src: GUESS (medium) per-size-class list head slot
             Struct_1410e4100_node* cur = (Struct_1410e4100_node*)node;
             if (*slot == (u64)node)
-                *slot = cur->unk18;
-            u64 prev = cur->unk10;  // src: GUESS (low)
-            u64 next = cur->unk18;  // src: GUESS (low)
+                *slot = cur->next;
+            u64 prev = cur->prev;  // src: GUESS (low)
+            u64 next = cur->next;  // src: GUESS (low)
             if (prev)
                 ((Struct_1410e4100_prev*)prev)->unk18 = next;
             if (next)
                 ((Struct_1410e4100_next*)next)->unk10 = prev;
-            cur->unk10 = 0;
-            cur->unk18 = 0;
+            cur->prev = 0;
+            cur->next = 0;
         } else {
             HeapBlockFreeHead_TreeRemove(node);
         }
@@ -1503,12 +1503,12 @@ void bhkThreadMemorySource::BaseRowBlockFree(void* sizeClass__p, void** block /*
     char* largePage = this->allocBase + (((unsigned long long)block - (unsigned long long)this->allocBase) & ~0x1fffffULL);  // src: GUESS (medium)
     Struct_1410e3910_pageDesc* pageDesc = &((Struct_1410e3910_pageDesc*)largePage)[((((char*)block - largePage) >> 0xd) + 0xff00)];  // src: GUESS (medium)
     *block = pageDesc->unk10;
-    ++pageDesc->unk1A;
+    ++pageDesc->pageFreeCount;
     *(void***)&pageDesc->unk10 = block;
-    sizeClass->unk10 += 1;
+    sizeClass->freeCount += 1;
     --sizeClass->unk14;
-    int newFreeCount = sizeClass->unk10;  // src: GUESS (medium)
-    unsigned short pageFreeCount = pageDesc->unk1A;  // src: GUESS (low)
+    int newFreeCount = sizeClass->freeCount;  // src: GUESS (medium)
+    unsigned short pageFreeCount = pageDesc->pageFreeCount;  // src: GUESS (low)
     unsigned short pageCapacity = pageDesc->unk18;  // src: GUESS (low)
     if (pageFreeCount == pageCapacity && newFreeCount - (int)pageCapacity > 0) {
         // Fully free page beyond the spare budget goes back to the large-page source.
@@ -1516,7 +1516,7 @@ void bhkThreadMemorySource::BaseRowBlockFree(void* sizeClass__p, void** block /*
         unsigned short releasedSlots = pageDesc->unk18;  // src: GUESS (low)
         pageDesc->unk08 = 0;
         pageDesc->unk00 = 0;
-        sizeClass->unk10 -= releasedSlots;
+        sizeClass->freeCount -= releasedSlots;
         sizeClass->unk18 -= 0x2000;
         this->FreeBlockPage((char*)pageDesc, largePage);
         return;

@@ -217,7 +217,7 @@ namespace {
 // Struct_14072c6b0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072c6b0_i {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072c6b0_i) == 0x10, "Struct_14072c6b0_i layout");
 }
@@ -498,7 +498,7 @@ extern "C" void GetWeaponDamageForDisplay(InventoryEntryData*, void*, void*);  /
 namespace {
 // Struct_140721110_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140721110_node {
-    void* unk00;                        // 00
+    void* listLink;                        // 00  src: GUESS (low)
     long long unk08;                    // 08
     void* unk10;                        // 10
     unsigned char _pad_18[0x20];
@@ -746,7 +746,7 @@ struct Struct_14072d370_v9 {
     float unk54;                        // 54
     float unk58;                        // 58
     float unk5C;                        // 5C
-    void* unk60;                        // 60
+    void* targetCellRef;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072d370_v9) == 0x68, "Struct_14072d370_v9 layout");
 }
@@ -1458,7 +1458,7 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* key /* src: GUESS (low) */, voi
             matched = 1;
             if (pendingJob)
                 IOManager_TryCancelTask(pIOManager, pendingJob, 0);
-            *listLink = node->unk00;
+            *listLink = node->listLink;
             Struct_140721110_payloadObj* payloadObj = node->unk38;  // src: GUESS (medium)
             if (payloadObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&payloadObj->unk08, -1) == 1)
@@ -2091,8 +2091,8 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
                                 }
 
                                 for (Struct_14072c6b0_i* i = (Struct_14072c6b0_i*)this->genericLocations.next; i; *(char**)&this->genericLocations.next = (char*)i) {
-                                    char* next = i->unk08;
-                                    i->unk08 = nullptr;
+                                    char* next = i->next;
+                                    i->next = nullptr;
                                     i = (Struct_14072c6b0_i*)next;
                                     Struct_14072c6b0_v39* locNode = (Struct_14072c6b0_v39*)this->genericLocations.next;
                                     if (locNode) {
@@ -2265,7 +2265,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
         return false;
     }
 
-    TESObjectCELL* targetCellRef = (TESObjectCELL*)targetRef->unk60;
+    TESObjectCELL* targetCellRef = (TESObjectCELL*)targetRef->targetCellRef;
     TESWorldSpace* targetWorld = ((TESObjectREFR*)targetRef)->GetWorldSpace();
     if (AIProcess_SetupPathFinding(this, actor, &targetRef->unk54, targetCellRef, targetWorld)) {
         int* highCoords = (int*)this->middleHigh;

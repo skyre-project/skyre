@@ -165,7 +165,7 @@ namespace {
 // Struct_14104e760_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e760_owner {
     unsigned char _pad_0[0x430];
-    long long unk430;  // 430
+    long long lockHolder;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104e760_owner) == 0x438, "Struct_14104e760_owner layout");
 }
@@ -616,7 +616,7 @@ namespace {
 // Struct_14104a040_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104a040_a2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* actionUpdater;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104a040_a2) == 0x28, "Struct_14104a040_a2 layout");
 }
@@ -1126,7 +1126,7 @@ __int64 bhkWorld::Teardown() {
             Struct_14104e760_owner* owner = (Struct_14104e760_owner*)self->GetWorld2();  // src: GUESS (low)
             Struct_14104e760_owner* ownerRef = owner;  // src: GUESS (low)
             if (owner) {
-                __int64 lockHolder = owner->unk430;  // src: GUESS (low)
+                __int64 lockHolder = owner->lockHolder;  // src: GUESS (low)
                 if (lockHolder) {
                     if (bUseWorldLock_HAVOK)
                         BSReadWriteLock_LockForWrite((void*)(lockHolder + 0xC598));
@@ -1152,7 +1152,7 @@ __int64 bhkWorld::Teardown() {
             ret = (__int64)crt_memset(&self->pendingActions[0], 0, (unsigned long long)count * 8);  // src: GUESS (low)
             self->pendingActionCount = 0;
             if (ownerRef) {
-                __int64 lockHolderAfter = ownerRef->unk430;  // src: GUESS (low)
+                __int64 lockHolderAfter = ownerRef->lockHolder;  // src: GUESS (low)
                 if (lockHolderAfter) {
                     if (bUseWorldLock_HAVOK)
                         BSReadWriteLock_UnlockForWrite((char*)(lockHolderAfter + 0xC598));
@@ -1585,7 +1585,7 @@ void bhkWorld::AddAction(void* a2__p) {
             hkpWorld_addAction(hkWorld, (long long*)actionObj);
         }
         if (actionObj) {
-            Struct_14104a040_v11* actionUpdater = (Struct_14104a040_v11*)actionObj->unk20;
+            Struct_14104a040_v11* actionUpdater = (Struct_14104a040_v11*)actionObj->actionUpdater;
             if (actionUpdater) {
                 Struct_14104a040_arr* arr = (Struct_14104a040_arr*)&self_->updatingActions;  // src: GUESS (confidence: low) (read off the code: member bhkWorld)
                 AllocFunctor fn(((char*)arr));

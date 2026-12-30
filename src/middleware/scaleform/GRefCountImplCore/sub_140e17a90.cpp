@@ -51,7 +51,7 @@ namespace {
 struct Struct_140e17a90_e19 {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long slotIndex;                    // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     int bindingType;  // 28  src: GUESS (low)
@@ -137,7 +137,7 @@ LABEL_6:
         unk18 = e14->slotIndex;
         if (unk18 == slotIndex) {
             e19->unk10 = unk10;
-            e19->unk18 = e14->slotIndex;
+            e19->slotIndex = e14->slotIndex;
             e19->unk20 = e14->unk20;
             unk28 = e14->bindingType;
             e19->bindingType = unk28;
@@ -152,7 +152,7 @@ LABEL_6:
             for (i = *chainLink; *chainLink != slotIndex; i = *chainLink)
                 chainLink = &((long long*)curTab)[(5 * i + 2)];
             e19->unk10 = unk10;
-            e19->unk18 = e14->slotIndex;
+            e19->slotIndex = e14->slotIndex;
             e19->unk20 = e14->unk20;
             bindingType = e14->bindingType;
             e19->bindingType = bindingType;

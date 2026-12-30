@@ -54,9 +54,9 @@ static_assert(sizeof(Struct_140316200_childPath) == 0x8, "Struct_140316200_child
 namespace {
 // Struct_140316200_childNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140316200_childNode {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long childHead;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140316200_childNode) == 0x18, "Struct_140316200_childNode layout");
 }
@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_140316200_copyMap) == 0x18, "Struct_140316200_copyMa
 namespace {
 // Struct_140316200_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140316200_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     long long unk08;                    // 08
     void* unk10;                        // 10
 };
@@ -196,7 +196,7 @@ namespace {
 // Struct_140317760_successor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140317760_successor {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* path;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140317760_successor) == 0x58, "Struct_140317760_successor layout");
 }
@@ -382,7 +382,7 @@ TESForm* BGSCameraPath::CreateDuplicateForm(bool createEditorID__p /* src: GUESS
     node = (Struct_140316200_node*)((char**)copyMap->unk10)[(long long)bucket];
     if (!node) goto L6a;
     while (!((unsigned char (*)(void*, long long, long long))((void**)copyMap->unk00)[2])(copyMap, parentKey, node->unk08)) {
-        node = (Struct_140316200_node*)node->unk00;
+        node = (Struct_140316200_node*)node->next;
         if (!node) goto L6a;
     }
     newParent = (char*)node->unk10;
@@ -400,11 +400,11 @@ L6a_store:
     childNode = (Struct_140316200_childNode*)((char**)copyMap->unk10)[(long long)bucket];
     if (!childNode) goto L12a;
     while (!((unsigned char (*)(void*, long long, long long))((void**)copyMap->unk00)[2])(copyMap, childKey, childNode->unk08)) {
-        childNode = (Struct_140316200_childNode*)childNode->unk00;
+        childNode = (Struct_140316200_childNode*)childNode->next;
         if (!childNode) goto L12a;
     }
     {
-        long long childHead = childNode->unk10;  // src: GUESS (low)
+        long long childHead = childNode->childHead;  // src: GUESS (low)
         if (!childHead) goto L12a;
         *(long long*)&newPath->prevPath = childHead;
         goto L16;
@@ -796,7 +796,7 @@ void BGSCameraPath::DetachFromParent() {
             this->parentPath = 0;
             Struct_140317760_successor* successor = (Struct_140317760_successor*)((char**)container->_data)[indexWide];  // src: GUESS (medium)
             if (successor) {
-                successor->unk50 = this->prevPath;
+                successor->path = this->prevPath;
                 this->prevPath = 0;
             }
         }

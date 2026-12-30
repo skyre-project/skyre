@@ -46,8 +46,8 @@ namespace {
 // Struct_140326690_loopDataBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140326690_loopDataBytes {
     float unk00;                        // 00
-    float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    float upperBound;                        // 04  src: GUESS (low)
+    unsigned int loopsRemaining;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140326690_loopDataBytes) == 0x10, "Struct_140326690_loopDataBytes layout");
@@ -428,9 +428,9 @@ void BGSMusicSingleTrack::DoPlay() {
     }
     Struct_140326690_loopDataBytes* loopDataBytes = (Struct_140326690_loopDataBytes*)this->loopData;  // src: GUESS (medium) (LoopData record)
     if (loopDataBytes) {
-        float upperBound = loopDataBytes->unk04;  // src: GUESS (low) (float range max)
+        float upperBound = loopDataBytes->upperBound;  // src: GUESS (low) (float range max)
         if (upperBound > loopDataBytes->unk00 && upperBound > 0.0f)
-            this->loopsRemaining = loopDataBytes->unk08;
+            this->loopsRemaining = loopDataBytes->loopsRemaining;
     }
     bool playResult = BSSoundHandle_Play((int*)&this->trackHandle);  // src: GUESS (high) (BSSoundHandle::Play result)
     this->trackStatus = 1;

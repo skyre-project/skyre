@@ -1081,7 +1081,7 @@ static_assert(sizeof(Struct_14023e820_outResult) == 0x8, "Struct_14023e820_outRe
 namespace {
 // Struct_14023e820_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023e820_entry {
-    int unk00;  // 00
+    int score;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* entryForm;  // 08  src: GUESS (low)
 };
@@ -4530,7 +4530,7 @@ char InventoryChanges::GetNextItem(void* cursor__p, void* outResult__p, char fla
                         ((char (*)(void*))(*(ScrollItem_vtbl**)entryForm)->GetPlayable)(entry->entryForm) &&
                             ((((char*)entry->entryForm))[0x1A] != 0x29 || ((((char*)entry->entryForm))[0x19E] & 0x20) == 0)) {
                         cursor->extraLists = 0;
-                        cursor->score = entry->unk00;
+                        cursor->score = entry->score;
                         cursor->form = entry->entryForm;
                         outResult->unk00 = cursor;
                         return 1;

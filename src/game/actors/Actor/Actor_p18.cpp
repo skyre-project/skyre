@@ -321,7 +321,7 @@ struct Struct_14068c020_process {
     unsigned char _pad_14[0x18];
     unsigned int unk2C;  // 2C
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* cached;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068c020_process) == 0x58, "Struct_14068c020_process layout");
 }
@@ -889,7 +889,7 @@ float Actor::GetCachedDPS() {
     SKD_FN(14068c020);
     Struct_14068c020_process* process = (Struct_14068c020_process*)this->currentProcess;  // src: GUESS (medium)
     if (process) {
-        CachedDPSView* cached = (CachedDPSView*)process->unk50;
+        CachedDPSView* cached = (CachedDPSView*)process->cached;
         if (cached && !cached->IsDPSStale()) return cached->dps;
     }
     return Actor_CalculateCachedDPS(this);

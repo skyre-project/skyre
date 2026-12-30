@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140d7a9d0_entries_2) == 0x10, "Struct_140d7a9d0_entr
 namespace {
 // Struct_140d7a9d0_storedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a9d0_storedRef {
-    int unk00;  // 00
+    int movedTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     long long unk08;  // 08
 };
@@ -52,7 +52,7 @@ struct Struct_140d7a9d0_movedRef;
 namespace {
 // Struct_140d7a9d0_movedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a9d0_movedRef {
-    int unk00;  // 00
+    int movedTag;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     long long ref;  // 08  src: GUESS (low)
 };
@@ -126,8 +126,8 @@ L6:
         slot->probe = -1;
         GStringLH_CopyConstructHelper(&slot->unk20, valueSrc->unk00);
         storedRef = (Struct_140d7a9d0_storedRef*)valueSrc->unk08;
-        int tag = storedRef->unk00;  // src: GUESS (medium)
-        slot->movedTag = storedRef->unk00;
+        int tag = storedRef->movedTag;  // src: GUESS (medium)
+        slot->movedTag = storedRef->movedTag;
         long long refPtr = storedRef->unk08;  // src: GUESS (medium)
         slot->unk30 = refPtr;
         if (!tag && refPtr) {
@@ -162,7 +162,7 @@ L6:
             *prevLink = probe;
             GString_assign_fd1f0(&slot->unk20, valueSrc->unk00);
             Struct_140d7a9d0_movedRef* valueRec = valueSrc->unk08;  // src: GUESS (medium)
-            if (!valueRec->unk00) {
+            if (!valueRec->movedTag) {
                 long long refPtr2 = valueRec->ref;  // src: GUESS (medium)
                 if (refPtr2)
                     GFxResource_AddRef_077d0(refPtr2);
@@ -172,7 +172,7 @@ L6:
                 if (refPtr3)
                     GFxResource_Release_07fb0(refPtr3);
             }
-            slot->movedTag = valueRec->unk00;
+            slot->movedTag = valueRec->movedTag;
             storedRef = (Struct_140d7a9d0_storedRef*)valueRec->ref;
             slot->unk30 = (long long)storedRef;
             slot->probe = -1;

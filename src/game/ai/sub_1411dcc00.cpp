@@ -9,7 +9,7 @@ namespace {
 // Struct_1411dcc00_oldEntries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411dcc00_oldEntries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dcc00_oldEntries) == 0x18, "Struct_1411dcc00_oldEntries layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1411dcc00_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dcc00_cursor {
     unsigned char _pad_0[0x10];
-    Struct_1411dcc00_cursor* unk10;  // 10
+    Struct_1411dcc00_cursor* freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dcc00_cursor) == 0x18, "Struct_1411dcc00_cursor layout");
 }
@@ -89,7 +89,7 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
     if (oldEntries && oldBucketCount) {
         do {
             --oldBucketCount;
-            if (oldEntries->unk10) {
+            if (oldEntries->freeSlot) {
                 unsigned oldHash;  // src: GUESS (low)
                 BSCRC32_CRC_4Bytes(&oldHash, *(unsigned*)oldEntries);
                 char* newBuckets = (char*)self->unk618;  // src: GUESS (medium)
@@ -118,15 +118,15 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
                         if ((char*)slot == (char*)home) {
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)oldEntries));
-                                *(unsigned long long*)&freeSlot->unk10 = oldEntries->unk10;
+                                *(unsigned long long*)&freeSlot->freeSlot = oldEntries->freeSlot;
                                 ret = slot->freeSlot;
-                                *(unsigned long long*)&freeSlot->unk10 = ret;
+                                *(unsigned long long*)&freeSlot->freeSlot = ret;
                                 slot->freeSlot = (unsigned long long)freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                                 ret = slot->freeSlot;
-                                *(unsigned long long*)&freeSlot->unk10 = ret;
+                                *(unsigned long long*)&freeSlot->freeSlot = ret;
                                 slot->freeSlot = 0;
                             }
                         } else {
@@ -134,20 +134,20 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
                                 home = (Struct_1411dcc00_home*)cursor;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)slot));
-                                *(unsigned long long*)&freeSlot->unk10 = slot->freeSlot;
+                                *(unsigned long long*)&freeSlot->freeSlot = slot->freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
                             home->freeSlot = (char*)freeSlot;
                             _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntries));
-                            slot->freeSlot = oldEntries->unk10;
+                            slot->freeSlot = oldEntries->freeSlot;
                             ret = self->unk10;
                             slot->freeSlot = ret;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntries));
-                        slot->freeSlot = oldEntries->unk10;
+                        slot->freeSlot = oldEntries->freeSlot;
                         ret = self->unk10;
                         slot->freeSlot = ret;
                         --*(int*)&self->unk08;

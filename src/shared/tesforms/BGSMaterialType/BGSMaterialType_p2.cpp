@@ -26,7 +26,7 @@ namespace {
 // Struct_140322130_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140322130_next {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140322130_next) == 0x18, "Struct_140322130_next layout");
 }
@@ -133,7 +133,7 @@ void BGSMaterialType::Destruct() {
                 entry->next = 0;
                 if (next) {
                     *(__m128i*)entry = *(__m128i*)next;
-                    entry->next = next->unk10;
+                    entry->next = next->next;
                 } else {
                     *(unsigned long long*)entry = 0;
                     entry->unk08 = 0;
@@ -141,7 +141,7 @@ void BGSMaterialType::Destruct() {
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                next->unk10 = 0;
+                next->next = 0;
             }
             ++g_BGSMaterialType_count;
         }

@@ -19,9 +19,9 @@ struct Struct_14054c830_syncTable {
     unsigned char _pad_0[0x7C];
     unsigned int unk7C;  // 7C
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* table;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054c830_syncTable) == 0xA0, "Struct_14054c830_syncTable layout");
 }
@@ -119,12 +119,12 @@ unsigned int BGSGamebryoSequenceGeneratorHolderSingleton::ActivateSequenceImpl(h
                 FixedStr key((*(const FixedStr*)keyStr));  // src: GUESS (medium) (BSFixedString lookup key)
                 unsigned hash = 0;  // src: GUESS (medium) (hash of the key)
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.data);
-                ScatterEntry* table = (ScatterEntry*)syncTable->unk98;  // src: GUESS (medium) (bucket array)
+                ScatterEntry* table = (ScatterEntry*)syncTable->table;  // src: GUESS (medium) (bucket array)
                 if (table) {
                     unsigned mask = syncTable->unk7C - 1;  // src: GUESS (medium) (bucket count - 1)
                     ScatterEntry* entry = &table[hash & mask];  // src: GUESS (medium) (bucket for the hash)
                     if (entry->next) {
-                        ScatterEntry* sentinel = (ScatterEntry*)syncTable->unk88;  // src: GUESS (low) (end-of-chain marker)
+                        ScatterEntry* sentinel = (ScatterEntry*)syncTable->sentinel;  // src: GUESS (low) (end-of-chain marker)
                         while (entry->key != key.data) {
                             entry = entry->next;
                             if (entry == sentinel)

@@ -147,7 +147,7 @@ namespace {
 // Struct_140af5a90_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af5a90_e {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int state;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af5a90_e) == 0x38, "Struct_140af5a90_e layout");
 }
@@ -323,7 +323,7 @@ __forceinline void copyList(Out16* out, Arr6& a, char* self, char* graph) {
             char* e = entryOf(self, graph, (short*)s);
             i++;
             sofs += 6;
-            ((Struct_copyList_dofs*)((char*)(out->data) + dofs))->unk0C = ((Struct_140af5a90_e*)e)->unk34;
+            ((Struct_copyList_dofs*)((char*)(out->data) + dofs))->unk0C = ((Struct_140af5a90_e*)e)->state;
             dofs += 0x10;
         } while (i < a.size);
     }
@@ -358,7 +358,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
                 int* dst = ids;
                 do {
                     Struct_140af5a90_e* e = (Struct_140af5a90_e*)entryOf((char*)self, (char*)graph, (short*)((char*)A.data + ofs));
-                    *dst = hkbStateMachine_getStateIndex(self, e->unk34, 0);
+                    *dst = hkbStateMachine_getStateIndex(self, e->state, 0);
                     i++;
                     dst++;
                     ofs += 6;
@@ -375,7 +375,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
             *(unsigned*)&slot->unk06 = src->unk00;
             slot->unk0A = src->unk04;
             Struct_140af5a90_e* e = (Struct_140af5a90_e*)entryOf((char*)self, (char*)graph, (short*)src);
-            slot->state = e->unk34;
+            slot->state = e->state;
             tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             if (tls->stack.slabSize < (int)u ||
                 (long long)(int)((u + 15) & 0xfffffff0) + (long long)ids != (long long)tls->stack.cur ||

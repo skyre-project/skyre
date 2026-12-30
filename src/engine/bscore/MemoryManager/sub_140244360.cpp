@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140244360_field1Pos) == 0x8, "Struct_140244360_field
 namespace {
 // Struct_140244360_field2Pos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140244360_field2Pos {
-    unsigned int unk00;                 // 00
+    unsigned int recordCount;                 // 00  src: GUESS (medium)
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140244360_field2Pos) == 0x8, "Struct_140244360_field2Pos layout");
@@ -68,7 +68,7 @@ extern "C" bool sub_140244360(Struct_140244360_src* src /* src: GUESS (low) */, 
     char* blockPos = (char*)&field2Pos->unk04;  // src: GUESS (low)
     if (blockPos > end)
         return false;
-    field2Pos->unk00 = src->recordCount;
+    field2Pos->recordCount = src->recordCount;
 
     int recordCount = src->recordCount;  // src: GUESS (medium)
     int recordStride = recordCount + 0x11;  // src: GUESS (low)

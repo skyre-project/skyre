@@ -227,7 +227,7 @@ namespace {
 // Struct_1410c9ca0_shape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410c9ca0_shape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
     void* unk58;  // 58
 };
@@ -314,9 +314,9 @@ void bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharRigidB
                 bhkWorld_LockForRead((char*)lockSub);
         }
         Struct_1410c9ca0_shape* shape = (Struct_1410c9ca0_shape*)pivot->collidable.shape;  // src: GUESS (medium)
-        if (shape->unk18 == 10)
+        if (shape->shapeType == 10)
             shape = (Struct_1410c9ca0_shape*)shape->unk58;
-        int shapeType = shape->unk18;  // src: GUESS (medium)
+        int shapeType = shape->shapeType;  // src: GUESS (medium)
         if (pivotObj) {
             lockSub = (Opaque_1410c9ca0_lockSub*)pivotObj->userData;
             if (lockSub)

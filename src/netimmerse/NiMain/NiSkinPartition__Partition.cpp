@@ -77,7 +77,7 @@ namespace {
 // Struct_140f07b20_tempBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f07b20_tempBuf {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long triPtr;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f07b20_tempBuf) == 0x10, "Struct_140f07b20_tempBuf layout");
 }
@@ -86,7 +86,7 @@ namespace {
 struct Struct_140f07b20_triSource {
     unsigned char _pad_0[0x20];
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long triPtr;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f07b20_triSource) == 0x30, "Struct_140f07b20_triSource layout");
 }
@@ -114,7 +114,7 @@ struct Struct_140f07f70_rhs {
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* rhsTail;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned short unk38;               // 38
@@ -153,7 +153,7 @@ struct Struct_140f074d0_self {
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char _pad_38[0x10];
-    void* unk48;  // 48
+    void* rendererBuffer;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f074d0_self) == 0x50, "Struct_140f074d0_self layout");
 }
@@ -393,8 +393,8 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
     }
     Struct_140f07b20_tempBuf* tempBuf = (Struct_140f07b20_tempBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) 16-byte scratch block
     tempBuf->unk00 = triSource->unk20;
-    uint64_t triPtr = triSource->unk28;  // src: GUESS (medium) triangle data pointer
-    tempBuf->unk08 = triPtr;
+    uint64_t triPtr = triSource->triPtr;  // src: GUESS (medium) triangle data pointer
+    tempBuf->triPtr = triPtr;
 
     out = (StreamBase*)stream->oStr;
     sizes[0] = 2;
@@ -433,7 +433,7 @@ bool NiSkinPartition__Partition::IsEqual(void* rhs__p) {
     }
     // Optional trailing block: both must be null or both non-null, and equal when present.
     const Opaque_140f07200_ptr20* lhsTail = (Opaque_140f07200_ptr20*)*(const void**)&self->unk20;  // src: GUESS (low)
-    const void* rhsTail = rhs->unk20;  // src: GUESS (low)
+    const void* rhsTail = rhs->rhsTail;  // src: GUESS (low)
     return (lhsTail == nullptr) == (rhsTail == nullptr) &&
            (!lhsTail || crt_memcmp(lhsTail, rhsTail, (size_t)bp * bonesPerVertex) == 0);
 }
@@ -527,12 +527,12 @@ void NiSkinPartition__Partition::ReleaseBuffers() {
         ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk20);
         ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk28);
         ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk30);
-        Opaque_140f074d0_rendererBuffer* rendererBuffer = (Opaque_140f074d0_rendererBuffer*)self->unk48;  // src: GUESS (medium)
+        Opaque_140f074d0_rendererBuffer* rendererBuffer = (Opaque_140f074d0_rendererBuffer*)self->rendererBuffer;  // src: GUESS (medium)
         if (rendererBuffer) {
             BSShaderResourceManager* renderer = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
             ((void (*)(void*, void*))(*(BSShaderResourceManager_vtbl**)(renderer))->DecRefTriShape)(renderer, rendererBuffer);
         }
-        self->unk48 = 0;
+        self->rendererBuffer = 0;
     } catch (...) {
         throw;
     }

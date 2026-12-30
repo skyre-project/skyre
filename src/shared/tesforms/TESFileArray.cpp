@@ -47,7 +47,7 @@ namespace {
 // Struct_1401e2300_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e2300_cand {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int candCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e2300_cand) == 0xC, "Struct_1401e2300_cand layout");
 }
@@ -219,7 +219,7 @@ char** TESFileArray::Remove(char* item /* src: GUESS (medium) */) {
         do {
             if (reg >= g_TESForm_ReleaseGlobalFormArray_BSTArrayBase) break;
             Struct_1401e2300_cand* cand = (Struct_1401e2300_cand*)TESFileContainer_GetMaster_ArrayA[reg];  // src: GUESS (medium)
-            unsigned candCount = cand->unk08;  // src: GUESS (medium)
+            unsigned candCount = cand->candCount;  // src: GUESS (medium)
             bool same = candCount == count - 1;  // src: GUESS (medium)
             unsigned j = 0;  // src: GUESS (medium)
             if (same) {

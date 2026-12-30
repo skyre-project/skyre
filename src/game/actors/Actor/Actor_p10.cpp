@@ -221,7 +221,7 @@ namespace {
 // Struct_140684450_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140684450_objRef {
     unsigned char _pad_0[0x230];
-    void* unk230;  // 230
+    void* linkedObj;  // 230  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140684450_objRef) == 0x238, "Struct_140684450_objRef layout");
 }
@@ -229,7 +229,7 @@ namespace {
 // Struct_140684450_linkedData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140684450_linkedData {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* linkedObj;                        // 28  src: GUESS (low)
     char unk30;                         // 30
     unsigned char _pad_31[0x7];
 };
@@ -249,7 +249,7 @@ namespace {
 // Struct_140684520_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140684520_target {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* predicateObj;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140684520_target) == 0x100, "Struct_140684520_target layout");
 }
@@ -391,7 +391,7 @@ namespace {
 // Struct_140685bc0_objectManager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140685bc0_objectManager {
     unsigned char _pad_0[0x1F8];
-    TESForm* unk1F8;  // 1F8  src: GUESS (low) (a default-object form slot)
+    TESForm* defaultObj;  // 1F8  src: GUESS (low) (a default-object form slot); name src: GUESS (low)
     unsigned char _pad_200[0x9FB];
     char unkBFB;  // BFB
     unsigned char _pad_BFC[0x4];
@@ -655,7 +655,7 @@ namespace {
 // Struct_140690cb0_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140690cb0_retval {
     unsigned char _pad_0[0x9C8];
-    int unk9C8;  // 9C8
+    int stamp;  // 9C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140690cb0_retval) == 0x9CC, "Struct_140690cb0_retval layout");
 }
@@ -768,7 +768,7 @@ namespace {
 // Struct_1406b5b40_loaded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b40_loaded {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* info;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b5b40_loaded) == 0x58, "Struct_1406b5b40_loaded layout");
 }
@@ -914,7 +914,7 @@ static_assert(sizeof(Struct_1407361e0_entry_unk08) == 0xC, "Struct_1407361e0_ent
 namespace {
 // Struct_1407361e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407361e0_entry {
-    unsigned int unk00;  // 00
+    unsigned int entryFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     Struct_1407361e0_entry_unk08* unk08;  // 08
 };
@@ -1095,12 +1095,12 @@ unsigned char Actor::IsPlayerResistingArrest() {
         Struct_140684450_linkedData* linkedData = (Struct_140684450_linkedData*)ExtraDataList_GetFactionChangesExtra(&self->extraList);  // src: GUESS (low) (extra-data lookup result)
         TESFaction* linkedObj = 0;  // src: GUESS (low) (object taken from lookup result)
         if (linkedData != 0) {
-            linkedObj = (TESFaction*)linkedData->unk28;
+            linkedObj = (TESFaction*)linkedData->linkedObj;
             if (linkedObj == 0 && linkedData->unk30 != 0) return 0;
         }
         if (linkedObj == 0) {
             Struct_140684450_objRef* objRef = (Struct_140684450_objRef*)self->data.objectReference;  // src: GUESS (low) (reference used as fallback source)
-            if (objRef != 0) linkedObj = (TESFaction*)objRef->unk230;
+            if (objRef != 0) linkedObj = (TESFaction*)objRef->linkedObj;
         }
         if (linkedObj != 0) return TESFaction_IsPlayerResistingArrest(linkedObj);
     }
@@ -1128,7 +1128,7 @@ unsigned char Actor::IsArrestingActor() {
                 if (heldRef && heldRef->unk1A == 0x3e)
                     target = (Struct_140684520_target*)heldRef;
                 if (target) {
-                    Opaque_140684520_predicateObj* predicateObj = (Opaque_140684520_predicateObj*)target->unkF8;  // src: GUESS (medium) object passed to predicate
+                    Opaque_140684520_predicateObj* predicateObj = (Opaque_140684520_predicateObj*)target->predicateObj;  // src: GUESS (medium) object passed to predicate
                     if (predicateObj)
                         result = AIProcess_GetArrested((char*)predicateObj);
                 }
@@ -1346,7 +1346,7 @@ bool Actor::CanSneak() {
     if (objectManager->unkBFB == 0)
         defaultObj = 0;
     else
-        defaultObj = objectManager->unk1F8;
+        defaultObj = objectManager->defaultObj;
     return sub_1403b92a0(TESIdleManager_pInstance, this, (long long)defaultObj);
 }
 
@@ -2081,7 +2081,7 @@ long long Actor::CleanUpOtherMobileObjects() {
             retval = (Struct_140690cb0_retval*)(*(PlayerCharacter**)&g_pPlayer);
         }
         if (retval) {
-            int cachedStamp = retval->unk9C8;  // src: GUESS (low) stored id/stamp
+            int cachedStamp = retval->stamp;  // src: GUESS (low) stored id/stamp
             unsigned handleOut = 0;  // src: GUESS (low) out parameter for sub_1402f60c0
             unsigned* handleValue = self->GetHandle(&handleOut);  // src: GUESS (low)
             if (cachedStamp == (int)*handleValue) {
@@ -2202,7 +2202,7 @@ float Actor::DoGetMovementWidth_1406b5b40() {
     loaded = (Struct_1406b5b40_loaded*)self->unk38;
     if (loaded) {
         Struct_1406b5b40_info* info;  // src: GUESS (low)
-        info = (Struct_1406b5b40_info*)loaded->unk50;
+        info = (Struct_1406b5b40_info*)loaded->info;
         if (info && (info->unk2C & 2)) return info->unk04;
     }
     // fall back to the primary base (Actor::ComputeScaledBoundExtent, per known names)
@@ -2407,7 +2407,7 @@ bool Actor::IsHandleValid() {
     uint32_t handle = this->cartHandle;  // src: GUESS (medium)
     uint32_t index = handle & 0xfffff;  // src: GUESS (medium)
     Struct_1407361e0_entry* entry = &((Struct_1407361e0_entry*)BSPointerHandleManager_5_HandleEntries)[(uint64_t)index];  // src: GUESS (medium)
-    uint32_t entryFlags = entry->unk00;  // src: GUESS (low)
+    uint32_t entryFlags = entry->entryFlags;  // src: GUESS (low)
     // Entry must be live, match the handle's generation bits, and point back at this index.
     return (entryFlags & 0x4000000) != 0 && ((handle ^ entryFlags) & 0x3f00000) == 0 &&
            (entry->unk08->unk08 >> 11) == index;

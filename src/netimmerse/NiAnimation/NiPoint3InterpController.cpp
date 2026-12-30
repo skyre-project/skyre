@@ -23,7 +23,7 @@ namespace {
 // Struct_140f97cd0_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f97cd0_chainNode {
     unsigned char _pad_0[0x8];
-    Struct_140f97cd0_chainNode* unk08;  // 08
+    Struct_140f97cd0_chainNode* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f97cd0_chainNode) == 0x10, "Struct_140f97cd0_chainNode layout");
 }
@@ -87,7 +87,7 @@ void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* sourc
         if (chainNode) {
             // walk the type chain looking for the reference type
             while (chainNode != (void*)NiPoint3Interpolator_ms_RTTI) {
-                chainNode = chainNode->unk08;
+                chainNode = chainNode->next;
                 if (!chainNode) break;
             }
             found = (chainNode != 0);

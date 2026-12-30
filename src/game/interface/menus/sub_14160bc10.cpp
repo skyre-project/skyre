@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_14160bc10_childList) == 0x8, "Struct_14160bc10_child
 namespace {
 // Struct_14160bc10_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160bc10_src {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    int headerX;                          // 00  src: GUESS (medium)
+    float headerY;                        // 04  src: GUESS (medium)
+    float headerZ;                        // 08  src: GUESS (medium)
     float headerW;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160bc10_src) == 0x10, "Struct_14160bc10_src layout");
@@ -68,11 +68,11 @@ extern "C" unsigned long long sub_14160bc10(Struct_14160bc10_self* self /* src: 
     unsigned long long count;  // src: GUESS (medium) child count from list span
     u64 index = 0;  // src: GUESS (high) loop index over children
     float headerW = src->headerW;  // src: GUESS (medium) fourth header float
-    int srcField8 = *(int*)&src->unk08;  // src: GUESS (low) unused copy
+    int srcField8 = *(int*)&src->headerZ;  // src: GUESS (low) unused copy
     (void)srcField8;
-    self->headerX = src->unk00;
-    self->headerY = src->unk04;
-    self->headerZ = src->unk08;
+    self->headerX = src->headerX;
+    self->headerY = src->headerY;
+    self->headerZ = src->headerZ;
     self->headerW = headerW;
     Struct_14160bc10_childList* childList = (Struct_14160bc10_childList*)self->unk28;  // src: GUESS (medium) children begin
     count = (self->unk30 - (unsigned long long)childList) >> 3;

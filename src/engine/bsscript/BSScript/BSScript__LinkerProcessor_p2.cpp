@@ -370,8 +370,8 @@ namespace {
 // Struct_1414e0a70_nextChain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e0a70_nextChain {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long fnData;           // 08  src: GUESS (medium)
+    unsigned long long nextChain;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e0a70_nextChain) == 0x18, "Struct_1414e0a70_nextChain layout");
 }
@@ -1385,12 +1385,12 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                         nextCur = (Struct_1414e0a70_j*)((unsigned long long)cur + 0x18ULL);
                     } else {
                         BSFixedString_assign_b11e0((char**)cur, (char**)cur->nextChain);
-                        cur->fnData = nextChain->unk08;
-                        cur->nextChain = nextChain->unk10;
+                        cur->fnData = nextChain->fnData;
+                        cur->nextChain = nextChain->nextChain;
                         if ((unsigned long long)nextChain < (unsigned long long)cur)
                             nextCur = (Struct_1414e0a70_j*)((unsigned long long)cur + 0x18ULL);
                     }
-                    nextChain->unk10 = 0;
+                    nextChain->nextChain = 0;
                     ((float (*)(void* self))BSFixedString_Release)(nextChain);
                     ++localTable.freeCount;
                 }

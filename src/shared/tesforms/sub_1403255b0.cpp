@@ -29,7 +29,7 @@ namespace {
 // Struct_1403255b0_freeSlot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403255b0_freeSlot_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403255b0_freeSlot_2) == 0x18, "Struct_1403255b0_freeSlot_2 layout");
 }
@@ -130,7 +130,7 @@ extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) 
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            freeSlot->unk10 = (char*)homeNode->freeSlot;
+                            freeSlot->freeSlot = (char*)homeNode->freeSlot;
                             *(char**)&homeNode->freeSlot = (char*)freeSlot;
                         } else {
                             // occupant is not in its main position: move it out, walk its chain to unlink it

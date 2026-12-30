@@ -132,7 +132,7 @@ namespace {
 // Struct_1404e4cf0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e4cf0_next {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long prev;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4cf0_next) == 0x50, "Struct_1404e4cf0_next layout");
 }
@@ -671,7 +671,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                                         }
                                         Struct_1404e4cf0_next* next = node->unk50;
                                         if (next) {
-                                            next->unk48 = (u64)node->prev;
+                                            next->prev = (u64)node->prev;
                                         }
                                         node->prev = 0;
                                         node->unk50 = 0;

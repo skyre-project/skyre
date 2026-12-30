@@ -158,7 +158,7 @@ namespace {
 struct Struct_1408d27c0_node {
     float totalCost;                        // 00  src: GUESS (low)
     float hCost;                        // 04  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long itemMesh;           // 08  src: GUESS (medium)
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
     unsigned long long unk18;           // 18
@@ -505,7 +505,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                         allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)outQueue + 8, &fn.base, *(unsigned int*)outQueue & 0x7FFFFFFFU, 8);
                     }
                 } else {
-                    node->unk08 = (uint64_t)item->itemMesh;
+                    node->itemMesh = (uint64_t)item->itemMesh;
                     node->unk10 = item->unk08;
                     float ix = item->unk10;
                     ((Struct_1408d27c0_node_2*)node)->unk18 = ix;

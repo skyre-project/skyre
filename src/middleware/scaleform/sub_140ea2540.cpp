@@ -64,7 +64,7 @@ namespace {
 struct Struct_140ea2540_p {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long homeSlot;                    // 18  src: GUESS (medium)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     long long unk30;                    // 30
 };
@@ -129,7 +129,7 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
                     long long unk18 = e->homeSlot;
                     if (unk18 == (long long)homeSlot) {
                         p->unk10 = unk10;
-                        p->unk18 = e->homeSlot;
+                        p->homeSlot = e->homeSlot;
                         _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
                         p->unk30 = e->unk30;
                         _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20));
@@ -144,7 +144,7 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
                             i = q->unk00;
                         }
                         p->unk10 = unk10;
-                        p->unk18 = e->homeSlot;
+                        p->homeSlot = e->homeSlot;
                         _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
                         p->unk30 = e->unk30;
                         q->unk00 = (long long)freeSlot;

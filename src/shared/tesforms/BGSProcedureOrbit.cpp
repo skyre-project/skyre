@@ -85,7 +85,7 @@ namespace {
 // Struct_140477d50_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477d50_found {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float offset;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140477d50_found) == 0x18, "Struct_140477d50_found layout");
@@ -95,8 +95,8 @@ namespace {
 // Struct_140477d50_pathData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140477d50_pathData {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long pathRef;                    // 08  src: GUESS (low)
+    long long ref;                    // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -441,12 +441,12 @@ void BGSProcedureOrbit::InitActorLocation(Struct_140477d50* arContext /* name sr
         return;
     }
     Struct_140477d50_pathData* pathData = (Struct_140477d50_pathData*)arContext->execState;  // src: GUESS (medium)
-    long long pathRef = pathData->unk08;  // src: GUESS (medium)
+    long long pathRef = pathData->pathRef;  // src: GUESS (medium)
     if (!pathRef || !(*(bool (**)(void*))(*(char**)pathRef + 0x90))((void*)pathRef))
         ((void (*)(void*, long long**))(*(const BGSProcedureOrbit_vtbl**)this)->InitExecState)(this, (long long**)arContext);
-    long long pathRefNow = pathData->unk08;  // src: GUESS (low)
+    long long pathRefNow = pathData->pathRef;  // src: GUESS (low)
     if (pathRefNow && (*(bool (**)(void*))(*(char**)pathRefNow + 0x90))((void*)pathRefNow)) {
-        void** target = (void**)pathData->unk08;  // src: GUESS (medium)
+        void** target = (void**)pathData->pathRef;  // src: GUESS (medium)
         Actor* actor = (Actor*)(*(long long*)arContext->params);  // src: GUESS (medium)
         float* pos = (*(float* (**)(void*))((char*)*target + 0x38))(target);  // src: GUESS (medium)
         float point[3];  // src: GUESS (medium)
@@ -458,7 +458,7 @@ void BGSProcedureOrbit::InitActorLocation(Struct_140477d50* arContext /* name sr
         Struct_140477d50_found* found = (Struct_140477d50_found*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, ctxRef->unk10);  // src: GUESS (low)
         float offset;  // src: GUESS (low)
         if (found)
-            offset = found->unk10;
+            offset = found->offset;
         else
             offset = 1000.0f;
         point[2] = point[2] + offset;
@@ -478,9 +478,9 @@ void BGSProcedureOrbit::InitActorLocation(Struct_140477d50* arContext /* name sr
             pathData->unk18 = 1;
         actor->MoveRefToNewSpace((long long*)moveFrom, (long long*)moveTo);
         // drop the held reference in pathData[2] (refcount release)
-        Struct_140477d50_oldRef* oldRef = (Struct_140477d50_oldRef*)pathData->unk10;  // src: GUESS (medium)
+        Struct_140477d50_oldRef* oldRef = (Struct_140477d50_oldRef*)pathData->ref;  // src: GUESS (medium)
         if (oldRef) {
-            pathData->unk10 = 0;
+            pathData->ref = 0;
             if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }

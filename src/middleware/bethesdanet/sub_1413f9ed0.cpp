@@ -6,7 +6,7 @@ namespace {
 // Struct_1413f9ed0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f9ed0_a1 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* objectEnd;                        // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -32,16 +32,16 @@ extern "C" long long std_vector_dtor_73be0(char* self);  // 141273be0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413f9ed0(Struct_1413f9ed0_a1* self /* src: GUESS (medium) */, Struct_1413f9ed0_a2* object /* src: GUESS (low) */) {
     self->unk00 = 0;
-    self->unk08 = 0;
+    self->objectEnd = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     void* unk00 = self->unk00;
-    void* unk08 = self->unk08;
+    void* unk08 = self->objectEnd;
     if (unk00 == unk08) {
         bnet_FixedVector_0xA0_Destroy_Inline((char*)self);
     } else {
         std_Destroy_range_64f50(unk00, unk08, self);
-        self->unk08 = self->unk00;
+        self->objectEnd = self->unk00;
     }
     self->unk18 = 0;
     if (object->unk00 == object->objectEnd) {
@@ -68,7 +68,7 @@ extern "C" char* sub_1413f9ed0(Struct_1413f9ed0_a1* self /* src: GUESS (medium) 
         if ((char*)self != (char*)object) {
             std_vector_dtor_73be0((char*)self);
             self->unk00 = object->unk00;
-            self->unk08 = object->objectEnd;
+            self->objectEnd = object->objectEnd;
             *(void**)&self->unk10 = object->unk10;
             object->unk00 = 0;
             object->objectEnd = 0;

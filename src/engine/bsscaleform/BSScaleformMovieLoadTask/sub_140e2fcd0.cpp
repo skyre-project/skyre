@@ -367,7 +367,7 @@ struct Struct_140e2fcd0_fm {
     float maxRaster;                        // 38  src: GUESS (low)
     unsigned int steady;                 // 3C  src: GUESS (low)
     unsigned char _pad_40[0x18];
-    void* unk58;  // 58
+    void* cache;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2fcd0_fm) == 0x60, "Struct_140e2fcd0_fm layout");
 }
@@ -602,7 +602,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
 
     Struct_140e2fcd0_fm* fm = (Struct_140e2fcd0_fm*)*(char**)&ctx->unk98;
     if (fm) {
-        self->cache = (char*)fm->unk58;
+        self->cache = (char*)fm->cache;
         text3d = fm->unk35;
         dynCache = fm->dynCache;
         maxRaster = fm->maxRaster;

@@ -293,7 +293,7 @@ static_assert(sizeof(Struct_14093eb20_ownerBase) == 0x110, "Struct_14093eb20_own
 namespace {
 // Struct_14093eb20_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14093eb20_req {
-    void* unk00;  // 00
+    void* resolved;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
@@ -849,10 +849,10 @@ float Inventory3DManager::GetModelScale() {
 __int64 Inventory3DManager::UnloadModel(void* req__p) {
     SKD_FN(14093eb20);
     Struct_14093eb20_req* req /* src: GUESS (low) */ = (Struct_14093eb20_req*)req__p;
-    Struct_14093eb20_resolved* resolved = (Struct_14093eb20_resolved*)req->unk00;  // src: GUESS (medium) base form from req+0
+    Struct_14093eb20_resolved* resolved = (Struct_14093eb20_resolved*)req->resolved;  // src: GUESS (medium) base form from req+0
     unsigned char formType = ((TESForm*)resolved)->formType;  // src: GUESS (medium) form type byte at +0x1a
     if (formType == 0x16 || formType == 0x77 || formType == 0x12) {
-        BSFadeNode* handler = (BSFadeNode*)BGSMenuDisplayObject_GetFormAsMenuDisplayObject((TESForm*)req->unk00);  // src: GUESS (medium) [retyped handler -> BSFadeNode: GUESS (confidence: medium), read off the code]
+        BSFadeNode* handler = (BSFadeNode*)BGSMenuDisplayObject_GetFormAsMenuDisplayObject((TESForm*)req->resolved);  // src: GUESS (medium) [retyped handler -> BSFadeNode: GUESS (confidence: medium), read off the code]
         if (handler)
             resolved = (Struct_14093eb20_resolved*)handler->AsSwitchNode();
         else
@@ -871,7 +871,7 @@ __int64 Inventory3DManager::UnloadModel(void* req__p) {
     }
 
     if (resolved) {
-        unsigned char typeCode = ((TESForm*)req->unk00)->formType;  // src: GUESS (medium)
+        unsigned char typeCode = ((TESForm*)req->resolved)->formType;  // src: GUESS (medium)
         TESObjectREFR* arg;  // src: GUESS (low)
         if (typeCode == 0x16 || typeCode == 0x77 || typeCode == 0x12) {
             arg = 0;

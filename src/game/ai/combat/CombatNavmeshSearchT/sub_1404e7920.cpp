@@ -137,8 +137,8 @@ struct Struct_1404e7920_self {
     unsigned char unk158;  // 158
     unsigned char _pad_159[0x7];
     unsigned long long currentRequest;  // 160  // src: FO4_PDB (confidence: high) (NavMeshSearchClosePoint::spCurrentRequest)
-    unsigned long long unk168;          // 168
-    unsigned short unk170;              // 170
+    unsigned long long navMesh;          // 168  src: GUESS (medium)
+    unsigned short triIndex;              // 170  src: GUESS (medium)
     unsigned char _pad_172[0x6];
     unsigned int unk178;                // 178
     unsigned int unk17C;                // 17C
@@ -282,8 +282,8 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
                 ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
-        self->unk168 = (int64_t)query->navMesh;
-        self->unk170 = query->triIndex;
+        self->navMesh = (int64_t)query->navMesh;
+        self->triIndex = query->triIndex;
         self->unk178 = query->unk10;
         self->unk17C = query->unk14;
         self->unk180 = query->unk18;

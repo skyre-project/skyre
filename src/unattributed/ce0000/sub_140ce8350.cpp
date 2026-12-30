@@ -13,7 +13,7 @@ struct Struct_140ce8350_self {
     long long unk18;                    // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int interval;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x8];
     int unk34;  // 34
     unsigned char _pad_38[0x2];
@@ -49,9 +49,9 @@ extern "C" void sub_140ce8350(Struct_140ce8350_self* self, int interval) {
 
     if (interval == 0) {
         // elapsed ms since the start counter stored at +0x08
-        self->unk28 = (unsigned)((double)(ReadCounter_140ce8350() - self->unk08) / g_fTimerTicksPerMs);
+        self->interval = (unsigned)((double)(ReadCounter_140ce8350() - self->unk08) / g_fTimerTicksPerMs);
     } else {
-        self->unk28 = interval;
+        self->interval = interval;
     }
     self->unk3A = 0;
 }

@@ -24,7 +24,7 @@ struct Struct_141565cd0_obj {
     unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
     int unk148;                         // 148
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int countA;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141565cd0_obj) == 0x164, "Struct_141565cd0_obj layout");
 }
@@ -138,7 +138,7 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
         Struct_141565cd0_obj* obj = (Struct_141565cd0_obj*)(entry - 0x90);  // src: GUESS (low)
         if (!entry)
             obj = 0;
-        int countA = obj->unk160;  // src: GUESS (low)
+        int countA = obj->countA;  // src: GUESS (low)
         int countB = obj->unk148 - 1;  // src: GUESS (low)
         unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
         core1_tlsAllocTag = 0x21;

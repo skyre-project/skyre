@@ -11,7 +11,7 @@ struct Struct_1415d3ac0_dst {
     int unk08;                          // 08
     int unk0C;                          // 0C
     int unk10;                          // 10
-    int unk14;                          // 14
+    int height;                          // 14  src: GUESS (medium)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
@@ -63,7 +63,7 @@ extern "C" long long sub_1415d3ac0(long long ctx /* src: GUESS (low) */, Struct_
     dst->unk0C = src->unk0C;
     int srcWidth = src->width;  // src: GUESS (low)
     dst->unk10 = srcWidth;
-    dst->unk14 = src->height;
+    dst->height = src->height;
     dst->unk18 = src->unk18;
     dst->unk1C = src->unk1C;
     dst->unk20 = src->unk20;

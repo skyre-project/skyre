@@ -715,7 +715,7 @@ namespace {
 // Struct_1407eaf20_hitNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407eaf20_hitNode {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long hitNode;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eaf20_hitNode) == 0x10, "Struct_1407eaf20_hitNode layout");
 }
@@ -1756,9 +1756,9 @@ void Projectile::ClearHitList() {
         if (hitNode == 0) {
             self->unkA0 = 0;
         } else {
-            *(long long*)&self->hitNode = hitNode->unk08;
+            *(long long*)&self->hitNode = hitNode->hitNode;
             self->unkA0 = hitNode->unk00;
-            hitNode->unk08 = 0;
+            hitNode->hitNode = 0;
             hitNode->unk00 = 0;
             ((void (*)(void*, unsigned long long))operator_delete_sized)(hitNode, 0x10);
         }

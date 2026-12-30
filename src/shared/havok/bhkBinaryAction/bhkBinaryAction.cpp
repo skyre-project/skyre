@@ -80,7 +80,7 @@ namespace {
 // Struct_1410edb40_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410edb40_value {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long tailLink;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410edb40_value) == 0x18, "Struct_1410edb40_value layout");
 }
@@ -374,7 +374,7 @@ LABEL_13:
         LABEL_18:
             value = (Struct_1410edb40_value*)(*(char* (**)(void*, void*))(*(char**)tailKey + 0xB8))((void*)tailKey, map);
         }
-        entry->tailLink = value->unk10;
+        entry->tailLink = value->tailLink;
     }
     // Tail-call the base-class copy step with the same arguments.
     return bhkSerializable_CopyMembers(this, ctx, map);

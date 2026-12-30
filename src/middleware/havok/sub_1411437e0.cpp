@@ -137,7 +137,7 @@ static_assert(sizeof(Struct_1411437e0_node) == 0x68, "Struct_1411437e0_node layo
 namespace {
 // Struct_1411437e0_tri: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411437e0_tri {
-    unsigned long long unk00;           // 00
+    unsigned long long freeList;           // 00  src: GUESS (medium)
     void* tri;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x10];
@@ -244,7 +244,7 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
         }
         Struct_1411437e0_tri* tri = (Struct_1411437e0_tri*)*(char**)&page->freeList;
         uint64_t* vtxPtr = &tri->unk10;
-        page->freeList = tri->unk00;
+        page->freeList = tri->freeList;
         tri->page = page;
         ++page->unk1018;
 
@@ -259,7 +259,7 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
         tri->unk60 = j->unk60;
         tri->unk68 = j->unk68;
         tri->tri = 0;
-        tri->unk00 = (uint64_t)dest->unk30;
+        tri->freeList = (uint64_t)dest->unk30;
         Struct_1411437e0_tri* prevTri = (Struct_1411437e0_tri*)dest->unk30;
         if (prevTri) {
             prevTri->tri = tri;

@@ -77,7 +77,7 @@ namespace {
 // Struct_140b29f40_beh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b29f40_beh {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* saveA;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b29f40_beh) == 0xC0, "Struct_140b29f40_beh layout");
 }
@@ -250,7 +250,7 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
                     if (*(char*)&((Struct_140b29f40_info*)((char*)info + off))->unk88) {
                         Struct_140b29f40_beh* beh = (Struct_140b29f40_beh*)((Struct_140b29f40_info*)((char*)info + off))->unk60;
                         ctx->behavior = (char*)beh;
-                        cc->saveA = beh->unkB8;
+                        cc->saveA = beh->saveA;
                         cc->saveB = 1;
                         void** clone = hkbBehaviorGraph_getNodeClone_ce3b0(self, node);
                         int rr = hkbBindable_copyVariablesToMembers(clone, ctx, false);

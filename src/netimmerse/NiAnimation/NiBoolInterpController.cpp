@@ -17,7 +17,7 @@ namespace {
 // Struct_140f98840_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f98840_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f98840_rtti) == 0x10, "Struct_140f98840_rtti layout");
 }
@@ -55,7 +55,7 @@ void NiBoolInterpController::SynchronizePoseInterpolator(NiInterpolator* obj /* 
         Struct_140f98840_rtti* rtti = (Struct_140f98840_rtti*)obj->GetRTTI();  // src: GUESS (medium)
         if (rtti) {
             while ((char*)rtti != NiBoolInterpolator_ms_RTTI) {
-                rtti = (Struct_140f98840_rtti*)rtti->unk08;
+                rtti = (Struct_140f98840_rtti*)rtti->next;
                 if (!rtti)
                     goto L6;
             }

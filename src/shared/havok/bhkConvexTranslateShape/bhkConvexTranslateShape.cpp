@@ -130,7 +130,7 @@ namespace {
 // Struct_1410ad6e0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ad6e0_target {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* dataPtr;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad6e0_target) == 0x10, "Struct_1410ad6e0_target layout");
 }
@@ -330,7 +330,7 @@ void bhkConvexTranslateShape::LoadBinary(NiStream* stream /* src: GUESS (medium)
         value = (Opaque_1410ad6e0_value*)(*(void**)&extra->name.data);
     else
         value = 0;
-    target->unk08 = value;
+    target->dataPtr = value;
     ((void (*)(void*, void*))bhkShape_LinkObject)(this, stream);  // tail call
 }
 
@@ -528,7 +528,7 @@ long long bhkConvexTranslateShape::GetCollisionBounds(bhkShape* targetShape /* s
 L7: {
     // relink node->+8 to the child's +0x10 pointer after the child's virtual call
     Struct_1410ad740_subObj* relinked = (Struct_1410ad740_subObj*)(*(void* (**)(void*, void*))(child->unk00)->unkB8)(child, transform);  // src: GUESS (low)
-    nodeAlias->unk08 = relinked->dataPtr;
+    nodeAlias->dataPtr = relinked->dataPtr;
 }
     return bhkShape_CopyMembers(this, targetShape, transform);
 }

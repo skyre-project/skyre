@@ -57,7 +57,7 @@ namespace {
 // Struct_1414c1fe0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c1fe0_next {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_next) == 0x18, "Struct_1414c1fe0_next layout");
 }
@@ -371,7 +371,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                                 }
                                                 if (next) {
                                                     _mm_storeu_ps((float*)cur, _mm_loadu_ps((const float*)next));
-                                                    *(uint64_t*)&cur->next = next->unk10;
+                                                    *(uint64_t*)&cur->next = next->next;
                                                 } else {
                                                     *(uint64_t*)cur = 0;
                                                     cur->unk08 = 0;
@@ -379,7 +379,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                                     *_errno() = 0x16;
                                                     _invalid_parameter_noinfo();
                                                 }
-                                                *(char**)&next->unk10 = nullptr;
+                                                *(char**)&next->next = nullptr;
                                             }
                                             ++vm->allRunningStacks.free;
                                         }

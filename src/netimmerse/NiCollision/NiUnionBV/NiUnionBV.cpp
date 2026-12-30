@@ -176,7 +176,7 @@ struct Struct_140f3dcc0_list {
     unsigned char _pad_18[0x2];
     unsigned short unk1A;  // 1A
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int index;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f3dcc0_list) == 0x28, "Struct_140f3dcc0_list layout");
@@ -219,7 +219,7 @@ struct Struct_140f3de30_base {
     unsigned char _pad_18[0x2];
     unsigned short unk1A;  // 1A
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int index;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f3de30_base) == 0x28, "Struct_140f3de30_base layout");
@@ -251,7 +251,7 @@ struct Struct_140f3e0f0_self {
     unsigned char _pad_18[0x2];
     unsigned short unk1A;  // 1A
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int index;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f3e0f0_self) == 0x28, "Struct_140f3e0f0_self layout");
@@ -488,7 +488,7 @@ char NiUnionBV::UnionOtherTestIntersect(float x /* src: GUESS (low) */, void* li
     do {
         // Callee tests each array entry against the search key; first match wins.
         if (NiBoundingVolume_TestIntersect(x, *(void**)((char*)list->unk10 + index * 8), filter, ctx, extra)) {
-            list->unk20 = index;
+            list->index = index;
             return 1;
         }
         index = index + 1;
@@ -538,7 +538,7 @@ char NiUnionBV::UnionTriTestIntersect(float query /* src: GUESS (low) */, void* 
         return 0;
     do {
         if (NiBoundingVolume_TestTriIntersect(query, ((void**)base->unk10)[index], queryPoint, queryRadius, queryNormal, queryNear, queryFar)) {
-            base->unk20 = index;
+            base->index = index;
             return 1;
         }
         index++;
@@ -589,7 +589,7 @@ char NiUnionBV::UnionTriFindIntersect(float f /* src: GUESS (low) */, void* self
         return 0;
     do {
         if (NiBoundingVolume_FindTriIntersect(f, (const NiBoundingVolume*)*(void**)((char*)self->unk10 + 8 * index), (const NiPoint3*)queryPoint, (const NiPoint3*)queryRadius, (const NiPoint3*)queryNormal, (const NiPoint3*)queryNear, (const NiPoint3*)queryFar, (void*)querySpeed, (NiPoint3*)queryOrigin, queryFlag, (NiPoint3*)resultPoint, (NiPoint3*)resultNormal)) {
-            self->unk20 = index;
+            self->index = index;
             return 1;
         }
         index = index + 1;

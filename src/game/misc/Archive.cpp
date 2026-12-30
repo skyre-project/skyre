@@ -127,7 +127,7 @@ namespace {
 // Struct_140eb8500_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb8500_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
 };
@@ -224,9 +224,9 @@ namespace {
 // Struct_140eb90e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb90e0_self {
     unsigned char _pad_0[0x1A0];
-    unsigned int unk1A0;  // 1A0
+    unsigned int sectionCount;  // 1A0  src: GUESS (low)
     unsigned char _pad_1A4[0x14];
-    void* unk1B8;  // 1B8
+    void* sections;  // 1B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb90e0_self) == 0x1C0, "Struct_140eb90e0_self layout");
 }
@@ -401,7 +401,7 @@ unsigned long long Archive::FindFileInDirectory(unsigned long long folder /* src
     if ((flags & 1) == 0) {
         unsigned long long cached = arc->lastFileIndex;  // src: GUESS (medium)
         Struct_140eb8500_rec* rec = &((Struct_140eb8500_rec*)arc->directoryEntries)[folder];  // src: GUESS (medium)
-        unsigned count = rec->unk08;  // src: GUESS (medium)
+        unsigned count = rec->count;  // src: GUESS (medium)
         unsigned long long hiIdx = count;  // src: GUESS (medium)
         unsigned loIdx;  // src: GUESS (medium)
         BSAFileEntry* entry;  // src: GUESS (high)
@@ -568,12 +568,12 @@ void Archive::DeleteFileData() {
 char* Archive::GetFileNameForFileEntry(unsigned long long ptr /* src: GUESS (medium) */) {
     SKD_FN(140eb90e0);
     Struct_140eb90e0_self* self = (Struct_140eb90e0_self*)this;
-    unsigned int sectionCount = self->unk1A0;  // src: GUESS (medium)
+    unsigned int sectionCount = self->sectionCount;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
     if (!sectionCount)
         return 0;
     // section table entries are 0x18 bytes: block count at +0x08, base address at +0x10
-    char* sections = (char*)self->unk1B8;  // src: GUESS (medium)
+    char* sections = (char*)self->sections;  // src: GUESS (medium)
     for (;;) {
         unsigned long long base = *(unsigned long long*)(sections + 0x18 * (unsigned long long)idx + 0x10);
         if (ptr >= base && ptr < base + 0x10ULL * *(unsigned int*)(sections + 0x18 * (unsigned long long)idx + 8))

@@ -141,7 +141,7 @@ struct Struct_1403f7290_v23 {
     void* unk10;                        // 10
     Struct_1403f7290_obj* unk18;        // 18
     unsigned char _pad_20[0x8];
-    Struct_1403f7290_entry* unk28;  // 28
+    Struct_1403f7290_entry* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7290_v23) == 0x30, "Struct_1403f7290_v23 layout");
 }
@@ -438,7 +438,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
         volatile unsigned int copy_a4 = target_h;
         (void)copy_a4;
 
-        entry = zoneEntry->unk28;
+        entry = zoneEntry->next;
         if (entry) {
             do {
                 if (entry->unk20 == target_h)
@@ -453,8 +453,8 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
         if (!entry) {
             entry = (Struct_1403f7290_entry*)new TrapTargetEntry(target_h, col2);
             entry->unk08 |= flags;
-            entry->next = zoneEntry->unk28;
-            zoneEntry->unk28 = entry;
+            entry->next = zoneEntry->next;
+            zoneEntry->next = entry;
         }
     } else {
         unsigned int tmp_a4 = *targetHandle;

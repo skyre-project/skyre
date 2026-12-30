@@ -40,7 +40,7 @@ struct Struct_1405f38e0_self {
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* ctrl;                        // 40  src: GUESS (medium)
     void* unk48;                        // 48
 };
 static_assert(sizeof(Struct_1405f38e0_self) == 0x50, "Struct_1405f38e0_self layout");
@@ -58,12 +58,12 @@ extern "C" void* sub_1405f38e0(Struct_1405f38e0_self* self /* src: GUESS (medium
     self->unk28 = 0;
     self->unk30 = 0;
     self->unk38 = 0;
-    self->unk40 = 0;
+    self->ctrl = 0;
     Opaque_1405f38e0_ctrl_src* ctrl_src = (Opaque_1405f38e0_ctrl_src*)shared->ctrl;  // take a reference on the shared control block (src: GUESS (low))
     if (ctrl_src)
         _InterlockedIncrement((volatile long*)((Struct_1405f38e0_ctrl_src*)ctrl_src)->unk08);
     self->unk38 = shared->unk00;
-    self->unk40 = shared->ctrl;
+    self->ctrl = shared->ctrl;
     self->unk48 = extra;
     volatile long* ctrl = (volatile long*)shared->ctrl;  // drop the reference taken above (src: GUESS (low))
     if (ctrl) {

@@ -97,7 +97,7 @@ namespace {
 // Struct_1401ef9e0_last: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ef9e0_last {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* linkNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ef9e0_last) == 0x10, "Struct_1401ef9e0_last layout");
 }
@@ -218,7 +218,7 @@ namespace {
 // Struct_1401efd70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401efd70_node {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int bestKey;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401efd70_node) == 0x10, "Struct_1401efd70_node layout");
@@ -398,9 +398,9 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
                 if (linkNode) {
                     linkNode->unk00 = newNodeSaved;
                     linkNode->unk08 = 0;
-                    last->unk08 = linkNode;
+                    last->linkNode = linkNode;
                 } else {
-                    last->unk08 = 0;
+                    last->linkNode = 0;
                 }
             } else {
                 last->unk00 = newNode;
@@ -485,11 +485,11 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
                         Struct_1401ef9e0_last* newNode = (Struct_1401ef9e0_last*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                         if (newNode) {
                             newNode->unk00 = this->reactions.item;
-                            newNode->unk08 = 0;
+                            newNode->linkNode = 0;
                         } else {
                             newNode = nullptr;
                         }
-                        newNode->unk08 = this->reactions.next;
+                        newNode->linkNode = this->reactions.next;
                         *(void**)&this->reactions.next = newNode;
                     }
                     *(char**)&this->reactions.item = (char*)node;
@@ -578,8 +578,8 @@ long long TESReactionForm::GetLowestReaction(u64* outValue /* src: GUESS (medium
             if (!node)
                 break;
             // a null predicate accepts every entry; otherwise the callback decides
-            if ((!predicate || predicate(node->unk00, predicateArg)) && node->unk08 < bestKey) {
-                bestKey = node->unk08;
+            if ((!predicate || predicate(node->unk00, predicateArg)) && node->bestKey < bestKey) {
+                bestKey = node->bestKey;
                 if (outValue)
                     *outValue = node->unk00;
             }

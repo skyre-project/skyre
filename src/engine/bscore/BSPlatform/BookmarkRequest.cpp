@@ -18,8 +18,8 @@ namespace {
 namespace {
 // Struct_14135f330_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14135f330_a4 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* callback;                        // 00  src: GUESS (medium)
+    void* callbackDeleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135f330_a4) == 0x10, "Struct_14135f330_a4 layout");
 }
@@ -182,10 +182,10 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
     *(void***)owner = vtbl_141af5fe0;
     JsonWriter_ctor_ffec0((char*)((Struct_14135f330_a1_2*)owner)->unk21FB8);
 
-    owner->callback = handler->unk00;
-    owner->callbackDeleter = handler->unk08;
-    handler->unk00 = nullptr;
-    handler->unk08 = nullptr;
+    owner->callback = handler->callback;
+    owner->callbackDeleter = handler->callbackDeleter;
+    handler->callback = nullptr;
+    handler->callbackDeleter = nullptr;
     owner->unk23038 = nullptr;
 
     bnet_Request_AddAgentHeader_5e8a0((char*)owner);

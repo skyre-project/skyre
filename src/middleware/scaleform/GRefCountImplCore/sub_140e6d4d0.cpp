@@ -58,7 +58,7 @@ namespace {
 struct Struct_140e6d4d0_v16 {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long homeSlot;                    // 18  src: GUESS (medium)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
@@ -113,7 +113,7 @@ extern "C" long long sub_140e6d4d0(Struct_140e6ed20* self, long long pmemAddr /*
         Struct_140e6d4d0_v16* freeEntry = (Struct_140e6d4d0_v16*)((long long)table + (long long)(r << 6));
         if (unk18 == (long long)homeSlot) {
             freeEntry->unk10 = unk10;
-            freeEntry->unk18 = homeEntry->homeSlot;
+            freeEntry->homeSlot = homeEntry->homeSlot;
             cp16(&freeEntry->unk20, &homeEntry->unk20);
             cp16(&freeEntry->unk30, &homeEntry->unk30);
             cp16(&freeEntry->unk40, &homeEntry->unk40);
@@ -131,7 +131,7 @@ extern "C" long long sub_140e6d4d0(Struct_140e6ed20* self, long long pmemAddr /*
                 i = *p;
             }
             freeEntry->unk10 = unk10;
-            freeEntry->unk18 = homeEntry->homeSlot;
+            freeEntry->homeSlot = homeEntry->homeSlot;
             cp16(&freeEntry->unk20, &homeEntry->unk20);
             cp16(&freeEntry->unk30, &homeEntry->unk30);
             cp16(&freeEntry->unk40, &homeEntry->unk40);

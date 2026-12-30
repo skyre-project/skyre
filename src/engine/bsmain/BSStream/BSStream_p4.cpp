@@ -8,7 +8,7 @@ namespace {
 struct Struct_140fd2a70_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd2a70_node) == 0x18, "Struct_140fd2a70_node layout");
 }
@@ -26,14 +26,14 @@ NiObject* BSStream::FindObjectByName(char* name /* src: GUESS (medium) */) {
         char* buckets = (char*)refMap->unk28;  // src: GUESS (medium) (bucket array)
         if (buckets) {
             Struct_140fd2a70_node* node = (Struct_140fd2a70_node*)(buckets + 0x18ULL * (hash & (refMap->unk0C - 1)));  // src: GUESS (medium) (chain node)
-            if (node->unk10) {
+            if (node->next) {
                 bool found = false;
                 do {
                     if ((char*)node->unk08 == name) {
                         result = (NiObject*)node->unk00;
                         found = true;
                     } else {
-                        node = (Struct_140fd2a70_node*)node->unk10;
+                        node = (Struct_140fd2a70_node*)node->next;
                     }
                 } while (!found && (long long*)node != (long long*)refMap->unk18);
             }
