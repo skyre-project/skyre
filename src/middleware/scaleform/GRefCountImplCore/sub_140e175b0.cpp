@@ -41,7 +41,7 @@ namespace {
 struct Struct_140e175b0_v14 {
     unsigned char _pad_0[0x10];
     long long nextIndex;                    // 10  src: GUESS (low)
-    long long unk18;                    // 18
+    long long bucketIndex;                    // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     int bindingType;  // 28  src: GUESS (low)
@@ -91,7 +91,7 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
         freeEntry = (Struct_140e175b0_v14*)((Struct_140e175b0_b_el*)b)[freeIndex].unk00;
         if (unk00->bucketIndex == bucketIndex) {
             freeEntry->nextIndex = nextIndex;
-            freeEntry->unk18 = unk00->bucketIndex;
+            freeEntry->bucketIndex = unk00->bucketIndex;
             freeEntry->unk20 = unk00->unk20;
             unk28 = unk00->bindingType;
             freeEntry->bindingType = unk28;
@@ -106,7 +106,7 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
             for (i = *chainLink; *chainLink != bucketIndex; i = *chainLink)
                 chainLink = (long long*)(&((unsigned long long*)b)[5 * i + 2]);
             freeEntry->nextIndex = nextIndex;
-            freeEntry->unk18 = unk00->bucketIndex;
+            freeEntry->bucketIndex = unk00->bucketIndex;
             freeEntry->unk20 = unk00->unk20;
             bindingType = unk00->bindingType;
             freeEntry->bindingType = bindingType;

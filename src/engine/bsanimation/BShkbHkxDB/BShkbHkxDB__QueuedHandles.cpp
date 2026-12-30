@@ -38,7 +38,7 @@ namespace {
 // Struct_140bc5800_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5800_resolved {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc5800_resolved) == 0x10, "Struct_140bc5800_resolved layout");
 }
@@ -176,18 +176,18 @@ void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (
 LABEL_15:
     if (resolved) {
         Struct_140bc5800_base* base = (Struct_140bc5800_base*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) (resource manager root)
-        long refCount = resolved->unk0C;  // src: GUESS (low) (current refcount word)
+        long refCount = resolved->refCount;  // src: GUESS (low) (current refcount word)
         long expected;  // src: GUESS (low) (refcount value expected by CAS loop)
         do {
             for (;;) {
                 expected = refCount;
                 if (refCount == 0x30000001)
                     break;
-                refCount = _InterlockedCompareExchange((volatile long*)&resolved->unk0C, refCount - 1, refCount);
+                refCount = _InterlockedCompareExchange((volatile long*)&resolved->refCount, refCount - 1, refCount);
                 if (refCount == expected)
                     return;
             }
-            refCount = _InterlockedCompareExchange((volatile long*)&resolved->unk0C, 0x40000000, 0x30000001);
+            refCount = _InterlockedCompareExchange((volatile long*)&resolved->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
         BSResource_EntryQueue_Push_c8620(&base->unk1F8, (void*)resolvedRef, base->unk228 + 1);
     }

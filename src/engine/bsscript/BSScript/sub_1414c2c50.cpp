@@ -9,7 +9,7 @@ namespace {
 struct Struct_1414c2c50_next {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2c50_next) == 0x18, "Struct_1414c2c50_next layout");
 }
@@ -109,7 +109,7 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
         if (next) {
             node->unk00 = next->unk00;
             *(long long*)&node->unk08 = next->unk08;
-            node->next = next->unk10;
+            node->next = next->next;
         } else {
             // Chain ran out with no successor: zero the bucket and raise invalid parameter.
             node->unk00 = 0;
@@ -118,7 +118,7 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        next->unk10 = 0;
+        next->next = 0;
     }
     ++table->unk08;
     return found;

@@ -13,7 +13,7 @@ struct MemoryManager;
 namespace {
 // Struct_1409bf350_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf350_head {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bf350_head) == 0x8, "Struct_1409bf350_head layout");
 }
@@ -58,9 +58,9 @@ extern "C" volatile long* sub_1409bf350(unsigned int* array /* src: GUESS (mediu
             }
         }
         Struct_1409bf350_slot* slot = &((Struct_1409bf350_slot*)buf)[(size_t)count];  // src: GUESS (medium)
-        slot->buffer = head->unk00;
-        if (head->unk00)
-            BSScript_Object_IncRef((BSScript__Object*)head->unk00);
+        slot->buffer = head->buffer;
+        if (head->buffer)
+            BSScript_Object_IncRef((BSScript__Object*)head->buffer);
         slot->unk08 = (void*)*tail;
         if (*tail)
             _InterlockedIncrement(*tail);
@@ -70,9 +70,9 @@ extern "C" volatile long* sub_1409bf350(unsigned int* array /* src: GUESS (mediu
             _InterlockedIncrement(result);
         data->buffer = buf;
     } else {
-        data->buffer = head->unk00;
-        if (head->unk00)
-            BSScript_Object_IncRef((BSScript__Object*)head->unk00);
+        data->buffer = head->buffer;
+        if (head->buffer)
+            BSScript_Object_IncRef((BSScript__Object*)head->buffer);
         data->unk08 = (void*)*tail;
         if (*tail)
             _InterlockedIncrement(*tail);

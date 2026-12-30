@@ -80,8 +80,8 @@ static_assert(sizeof(Struct_14022b990_entry) == 0x18, "Struct_14022b990_entry la
 namespace {
 // Struct_14022b990_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14022b990_tail {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* list;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b990_tail) == 0x10, "Struct_14022b990_tail layout");
 }
@@ -272,17 +272,17 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         {
             Struct_14022b990_tail* tail = (Struct_14022b990_tail*)self->entryList;
             if (entry) {
-                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->unk08; i; i = i->unk08) tail = (Struct_14022b990_tail*)i;
-                if (tail->unk00) {
+                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->next; i; i = i->unk08) tail = (Struct_14022b990_tail*)i;
+                if (tail->list) {
                     void** n = (void**)mmAlloc(0x10);
                     if (n) {
                         n[0] = entry;
                         *(void**)&((InventoryEntryData*)n)->extraLists = 0;
-                        tail->unk08 = n;
+                        tail->next = n;
                     } else
-                        tail->unk08 = 0;
+                        tail->next = 0;
                 } else {
-                    tail->unk00 = entry;
+                    tail->list = entry;
                 }
             }
         }
@@ -300,14 +300,14 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
             bool dropNew = false;
             if (dupScan) {
                 for (;;) {
-                    Struct_14022b990_v29* candidateList = (Struct_14022b990_v29*)dupScan->unk00;
+                    Struct_14022b990_v29* candidateList = (Struct_14022b990_v29*)dupScan->list;
                     if (!candidateList) break;
                     if (!canMerge) {
                         dropNew = true;
                         break;
                     }
                     if (!extraList || ExtraDataList_CompareListForContainer(extraList, candidateList, 0) || ExtraDataList_CompareListForContainer(candidateList, extraList, 0)) {
-                        dupScan = (Struct_14022b990_tail*)dupScan->unk08;
+                        dupScan = (Struct_14022b990_tail*)dupScan->next;
                         if (!dupScan) break;
                         continue;
                     }

@@ -203,7 +203,7 @@ namespace {
 // Struct_1402a4270_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4270_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4270_a2) == 0x10, "Struct_1402a4270_a2 layout");
 }
@@ -651,7 +651,7 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
                     firstNode->next = nullptr;
                     cursor = (Struct_1402a4270_cursor*)firstNode;
                 } else {
-                    previous->unk08 = (long long)cursor->next;
+                    previous->next = (long long)cursor->next;
                     cursor->next = nullptr;
                 }
                 BSSimpleList_delete_a5460(cursor, 1);

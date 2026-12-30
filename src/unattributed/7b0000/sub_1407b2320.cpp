@@ -12,7 +12,7 @@ struct Struct_1407b2320_record {
     unsigned int unk2C;                 // 2C
     unsigned char unk30;                // 30
     unsigned char _pad_31[0x3];
-    unsigned int unk34;  // 34
+    unsigned int acceleration;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b2320_record) == 0x38, "Struct_1407b2320_record layout");
 }
@@ -104,7 +104,7 @@ extern "C" void sub_1407b2320(Struct_1407b2320_state* state /* src: GUESS (mediu
     state->unk68 = GetTickCount();
     cur = (*(void* (**)(void*))(*(char**)record + 0x10))(record);
     BSFixedString_assign_b11e0(&state->unk88, cur);
-    state->acceleration = record->unk34;
+    state->acceleration = record->acceleration;
     state->unk94 = record->unk28;
     state->unk90 = record->unk2C;
     state->unk98 = 0xFFFFFFFF;

@@ -45,7 +45,7 @@ namespace {
 struct Struct_140e6d1c0_ne {
     unsigned char _pad_0[0x10];
     unsigned long long next;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long index;           // 18  src: GUESS (medium)
     unsigned long long unk20;           // 20
 };
 static_assert(sizeof(Struct_140e6d1c0_ne) == 0x28, "Struct_140e6d1c0_ne layout");
@@ -81,7 +81,7 @@ extern "C" u64 sub_140e6d1c0(u64* tableRef /* src: GUESS (low) */, u64 heapAddr 
         u64 hv = e->index;
         if (hv == idx) {
             ne->next = next;
-            ne->unk18 = e->index;
+            ne->index = e->index;
             ne->unk20 = e->unk20;
             result = *keyPtr;
             e->next = j;
@@ -90,7 +90,7 @@ extern "C" u64 sub_140e6d1c0(u64* tableRef /* src: GUESS (low) */, u64 heapAddr 
             while (*p != idx)
                 p = &((unsigned long long*)tb)[3 * *p + 2];
             ne->next = next;
-            ne->unk18 = e->index;
+            ne->index = e->index;
             ne->unk20 = e->unk20;
             *p = j;
             result = *keyPtr;

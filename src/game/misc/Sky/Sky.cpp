@@ -212,7 +212,7 @@ namespace {
 // Struct_140418880_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140418880_entry {
     unsigned char _pad_0[0x128];
-    Struct_140418880_prop* unk128;  // 128
+    Struct_140418880_prop* prop;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140418880_entry) == 0x130, "Struct_140418880_entry layout");
 }
@@ -2402,7 +2402,7 @@ void Sky::PreloadWorldMapSkyTextures() {
         s64 offset = 0x10;  // src: GUESS (high) (byte offset of current table slot) [retyped offset -> s64: GUESS (confidence: low), read off the code]
         do {
             Struct_140418880_entry* entry = (Struct_140418880_entry*)*(char**)((char*)table + offset);  // src: GUESS (medium) (table element)
-            Struct_140418880_prop* prop = entry->unk128;  // src: GUESS (medium) (per-entry property block)
+            Struct_140418880_prop* prop = entry->prop;  // src: GUESS (medium) (per-entry property block)
             push_ref((char*)&self->storedWorldMapCloudTextures, prop->unk98);
             push_ref((char*)&self->storedWorldMapCloudTextures, prop->unkA0);
             ++index;

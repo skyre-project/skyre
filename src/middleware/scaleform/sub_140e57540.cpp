@@ -43,7 +43,7 @@ namespace {
 struct Struct_140e57540_dst {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long homeSlot;           // 18  src: GUESS (medium)
     unsigned long long unk20;           // 20
     long long unk28;                    // 28
 };
@@ -135,7 +135,7 @@ L6: {
                 i = *previousLink;
             }
             dst->unk10 = unk10;
-            dst->unk18 = ent->homeSlot;
+            dst->homeSlot = ent->homeSlot;
             dst->unk20 = ent->unk20;
             long long unk28 = ent->ref;
             if (unk28) {

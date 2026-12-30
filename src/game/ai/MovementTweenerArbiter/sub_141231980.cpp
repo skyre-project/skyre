@@ -65,8 +65,8 @@ namespace {
 struct Struct_141231980_in {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int yaw;                 // 08  src: GUESS (medium)
+    unsigned int length;                 // 0C  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
@@ -295,17 +295,17 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
 
         float Vx, Vy, Vz;
         if (fabsm(F((char*)in, 0) - gf(NiPoint3_ZERO)) >= tiny || fabsm(*(float*)&in->unk04 - gf(g_HighProcessData_ctor_float)) >= tiny ||
-            fabsm(*(float*)&in->unk08 - gf(g_HighProcessData_ctor_float_2)) >= tiny) {
+            fabsm(*(float*)&in->yaw - gf(g_HighProcessData_ctor_float_2)) >= tiny) {
             float* Mx = f.X;
-            MovementUtils_ComputeRotationFromEulerAngles(*(float*)&in->unk08, F((char*)in, 0), *(float*)&in->unk04, Mx);
+            MovementUtils_ComputeRotationFromEulerAngles(*(float*)&in->yaw, F((char*)in, 0), *(float*)&in->unk04, Mx);
             const float unitYx = 0.0f, c1c = 1.0f, c20 = 0.0f;  // DAT_1420d4a18 / 1c / 20 (NiPoint3 unit Y)
-            float s = *(float*)&in->unk0C;
+            float s = *(float*)&in->length;
             Vx = ((Mx[0] * unitYx + Mx[1] * c1c) + Mx[2] * c20) * s;
             Vy = ((Mx[3] * unitYx + Mx[4] * c1c) + Mx[5] * c20) * s;
             Vz = ((Mx[6] * unitYx + Mx[7] * c1c) + Mx[8] * c20) * s;
         } else {
             Vx = gf(NiPoint3_ZERO);
-            Vy = *(float*)&in->unk0C;
+            Vy = *(float*)&in->length;
             Vz = gf(g_HighProcessData_ctor_float_2);
         }
 
@@ -323,7 +323,7 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             if (!(m > tiny)) {
                 ((unsigned*)out)[0] = in->unk00;
                 out->unk04 = in->unk04;
-                *(unsigned int*)&out->yaw = in->unk08;
+                *(unsigned int*)&out->yaw = in->yaw;
                 *(unsigned int*)&out->length = 0;
             } else {
                 const float pi = 3.1415927410125732f;
@@ -378,10 +378,10 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             copyXf((char*)&self->accumulatedTweenTransform[0], NiTransform_times((float*)&self->accumulatedTweenTransform[0], f.tmp, f.Y));
         }
     } else {
-        *(unsigned int*)&out->length = in->unk0C;
+        *(unsigned int*)&out->length = in->length;
         ((unsigned*)out)[0] = in->unk00;
         out->unk04 = in->unk04;
-        *(unsigned int*)&out->yaw = in->unk08;
+        *(unsigned int*)&out->yaw = in->yaw;
         *(unsigned int*)&out->unk10 = in->unk10;
         *(unsigned int*)&out->unk14 = in->unk14;
         *(unsigned int*)&out->unk18 = in->unk18;

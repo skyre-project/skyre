@@ -47,7 +47,7 @@ struct Struct_141023a00_ddsHeader {
     unsigned char _pad_6C[0x4];
     unsigned int unk70;  // 70
     unsigned char _pad_74[0xC];
-    unsigned int unk80;                 // 80
+    unsigned int dxgiFormat;                 // 80  src: GUESS (medium)
     unsigned int dim;                 // 84  src: GUESS (low)
     unsigned char unk88;                // 88
     unsigned char _pad_89[0x3];
@@ -94,7 +94,7 @@ extern "C" long long sub_141023a00(
         result->arraySize = arraySize;
         if (!arraySize)
             return 0x8007000DLL;
-        result->dxgiFormat = ddsHeader->unk80;
+        result->dxgiFormat = ddsHeader->dxgiFormat;
         u32 dim = ddsHeader->dim;  // src: GUESS (medium)
         if (dim == 2) {
             if ((*(unsigned char*)&ddsHeader->unk08 & 2) != 0 && (u32)ddsHeader->unk0C != 1)

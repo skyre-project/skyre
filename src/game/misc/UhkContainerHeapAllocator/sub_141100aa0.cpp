@@ -12,7 +12,7 @@ namespace {
 // Struct_141100aa0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141100aa0_next {
     unsigned char _pad_0[0x1008];
-    Struct_141100aa0_prev* unk1008;     // 1008
+    Struct_141100aa0_prev* prev;     // 1008  src: GUESS (medium)
     Struct_141100aa0_next* unk1010;     // 1010
 };
 static_assert(sizeof(Struct_141100aa0_next) == 0x1018, "Struct_141100aa0_next layout");
@@ -62,7 +62,7 @@ extern "C" __int64 sub_141100aa0(Struct_141100aa0_listHead* listHead /* src: GUE
                 listHead->next = next;
             Struct_141100aa0_next* nextNode = (Struct_141100aa0_next*)node->unk1010;  // src: GUESS (medium)
             if (nextNode)
-                *(long long*)&nextNode->unk1008 = (long long)node->prev;
+                *(long long*)&nextNode->prev = (long long)node->prev;
             // free node (0x1020 bytes) through the global allocator's vtbl slot 2
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(node, 0x1020);
         } while (listHead->next);

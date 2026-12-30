@@ -108,9 +108,9 @@ namespace {
 // Struct_1408bbb40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bbb40_entry {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int off;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bbb40_entry) == 0x18, "Struct_1408bbb40_entry layout");
 }
@@ -213,15 +213,15 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     if (entries) {
         unsigned int mask = table->unk0C - 1;
         Struct_1408bbb40_entry* entry = &((Struct_1408bbb40_entry*)entries)[(hash & mask)];
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             char* sentinel = (char*)table->unk18;
             do {
                 if ((char*)entry->unk00 == TargetUnreachableDistanceKey) {
-                    unsigned int off = entry->unk08;
+                    unsigned int off = entry->off;
                     val = *(float*)((char*)table->unk30 + off);
                     goto found_val;
                 }
-                entry = (Struct_1408bbb40_entry*)entry->unk10;
+                entry = (Struct_1408bbb40_entry*)entry->next;
             } while ((char*)entry != sentinel);
         }
     }

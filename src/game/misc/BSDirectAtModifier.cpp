@@ -23,7 +23,7 @@ namespace {
 // Struct_140bb6830_traceCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6830_traceCursor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -34,7 +34,7 @@ namespace {
 // Struct_140bb6830_traceCursor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6830_traceCursor2 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tscEnd;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -75,7 +75,7 @@ namespace {
 // Struct_140bb6830_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6830_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long traceCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -169,7 +169,7 @@ struct Struct_140bb6a60_base {
     unsigned char unk38[0x98];          // 38  src: SHAPE (embedded object: address only)
     void* unkD0;                        // D0
     unsigned int unkD8;                 // D8
-    unsigned int unkDC;                 // DC
+    unsigned int flags;                 // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb6a60_base) == 0xE0, "Struct_140bb6a60_base layout");
 }
@@ -282,24 +282,24 @@ void BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float ti
 void* BSDirectAtModifier::modify(__int64* ctx /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(140bb6830);
     Struct_140bb6830_result* tlsData = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140bb6830_traceCursor* traceCursor = (Struct_140bb6830_traceCursor*)tlsData->unk08;  // src: GUESS (medium)
+    Struct_140bb6830_traceCursor* traceCursor = (Struct_140bb6830_traceCursor*)tlsData->traceCursor;  // src: GUESS (medium)
     if ((unsigned __int64)traceCursor < tlsData->unk18) {
         traceCursor->unk00 = str_TtBSDirectAtModifier;
         unsigned __int64 tsc = __rdtsc();  // src: GUESS (medium)
-        traceCursor->unk08 = tsc;
-        tlsData->unk08 = (unsigned long long)&traceCursor->unk10;
+        traceCursor->tsc = tsc;
+        tlsData->traceCursor = (unsigned long long)&traceCursor->unk10;
     }
     __int64 worldTransform = *(__int64*)&((hkbCharacter*)(*ctx))->worldFromModel;  // src: GUESS (low)
     __int64 field50Ptr = ((Struct_140bb6830_x50*)(*(__int64*)&((hkbCharacter*)(*ctx))->setup))->unk20;  // src: GUESS (low)
     __int64 ctxResult = hkbContext_getWorldUpWS(ctx);  // src: GUESS (low)
     BSDirectAtModifierUtils_modifyInternal((long long)this, field50Ptr, worldTransform, ctxResult, extra);
     Struct_140bb6830_result* result = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bb6830_traceCursor2* traceCursor2 = (Struct_140bb6830_traceCursor2*)result->unk08;  // src: GUESS (medium)
+    Struct_140bb6830_traceCursor2* traceCursor2 = (Struct_140bb6830_traceCursor2*)result->traceCursor;  // src: GUESS (medium)
     if ((unsigned __int64)traceCursor2 < result->unk18) {
         traceCursor2->unk00 = str_Et;
         unsigned __int64 tscEnd = __rdtsc();  // src: GUESS (medium)
-        traceCursor2->unk08 = tscEnd;
-        result->unk08 = (unsigned long long)&traceCursor2->unk10;
+        traceCursor2->tscEnd = tscEnd;
+        result->traceCursor = (unsigned long long)&traceCursor2->unk10;
     }
     return result;
 }
@@ -384,7 +384,7 @@ void BSDirectAtModifier::Destruct_140bb6a60() {
     SKD_FN(140bb6a60);
     Obj* self = (Obj*)this;
     Struct_140bb6a60_base* base = (Struct_140bb6a60_base*)self;  // src: GUESS (medium)
-    unsigned int flags = base->unkDC;  // src: GUESS (medium)
+    unsigned int flags = base->flags;  // src: GUESS (medium)
     base->unkD8 = 0;
     // Top bit clear means the buffer is owned and must be released through the allocator vtable.
     if ((int)flags >= 0) {
@@ -394,7 +394,7 @@ void BSDirectAtModifier::Destruct_140bb6a60() {
     }
     base->unkD0 = 0;
     // 0x80000000 marks the buffer as empty and not owned.
-    base->unkDC = 0x80000000;
+    base->flags = 0x80000000;
     hkStringPtr_dtor(&base->unk38);
     hkbNode_dtor_d1a70(self);
 }

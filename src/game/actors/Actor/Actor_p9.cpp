@@ -415,14 +415,14 @@ namespace {
 // Struct_140566970_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140566970_record {
     unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float posX;                        // 04  src: GUESS (low)
+    float posY;                        // 08  src: GUESS (low)
+    float offZ;                        // 0C  src: GUESS (low)
+    float dirY;                        // 10  src: GUESS (low)
+    float dirX;                        // 14  src: GUESS (low)
+    float dirZ;                        // 18  src: GUESS (low)
     float unk1C;                        // 1C
-    float unk20;                        // 20
+    float halfH;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140566970_record) == 0x28, "Struct_140566970_record layout");
@@ -445,15 +445,15 @@ extern "C" unsigned int DAT_1432049a4;
 namespace {
 // Struct_140566b20_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140566b20_out {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    unsigned int headerWord;                 // 00  src: GUESS (low)
+    float posX;                        // 04  src: GUESS (low)
+    float posY;                        // 08  src: GUESS (low)
+    float resultZ;                        // 0C  src: GUESS (low)
+    float vecX;                        // 10  src: GUESS (low)
+    float vecY;                        // 14  src: GUESS (low)
+    float vecZ;                        // 18  src: GUESS (low)
     float unk1C;                        // 1C
-    float unk20;                        // 20
+    float halfExtent;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140566b20_out) == 0x28, "Struct_140566b20_out layout");
@@ -461,19 +461,19 @@ static_assert(sizeof(Struct_140566b20_out) == 0x28, "Struct_140566b20_out layout
 namespace {
 // Struct_140566ce0_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140566ce0_desc {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    int tagLo;                          // 00  src: GUESS (low)
+    int tagHi;                          // 04  src: GUESS (low)
+    float posX;                        // 08  src: GUESS (low)
+    float posY;                        // 0C  src: GUESS (low)
+    float posZ;                        // 10  src: GUESS (low)
+    float segX;                        // 14  src: GUESS (low)
+    float segY;                        // 18  src: GUESS (low)
+    float segZ;                        // 1C  src: GUESS (low)
     float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float capsuleRadius;                        // 24  src: GUESS (low)
+    float pointX;                        // 28  src: GUESS (low)
+    float pointY;                        // 2C  src: GUESS (low)
+    float pointZ;                        // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140566ce0_desc) == 0x38, "Struct_140566ce0_desc layout");
@@ -578,7 +578,7 @@ namespace {
 // Struct_140671dc0_defaults: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140671dc0_defaults {
     unsigned char _pad_0[0x390];
-    void* unk390;  // 390
+    void* ownerObj;  // 390  src: GUESS (low)
     unsigned char _pad_398[0x896];
     char unkC2E;  // C2E
     unsigned char _pad_C2F[0x1];
@@ -1127,14 +1127,14 @@ unsigned int Actor::BuildCapsuleShapeRecord(void* record__p) {
     }
     unsigned int r = g_InitCollisionPairDispatchTable_index_2;  // src: GUESS (medium) header tag word
     record->unk00 = r;
-    record->unk04 = posX;
-    record->unk08 = posY;
-    record->unk0C = offZ;
-    record->unk14 = dirX;
-    record->unk10 = dirY;
-    record->unk18 = dirZ;
+    record->posX = posX;
+    record->posY = posY;
+    record->offZ = offZ;
+    record->dirX = dirX;
+    record->dirY = dirY;
+    record->dirZ = dirZ;
     record->unk1C = (dirX * dirX + dirY * dirY) + dirZ * dirZ;
-    record->unk20 = halfH;
+    record->halfH = halfH;
     return r;
 }
 
@@ -1181,15 +1181,15 @@ unsigned int Actor::BuildCombatBoundsRecord(float* pos /* src: GUESS (medium) */
     }
     unsigned int headerWord = g_InitCollisionPairDispatchTable_index_2;  // src: GUESS (low) (global dword copied into record slot 0)
     Struct_140566b20_out* out = outRecord;  // src: GUESS (medium)
-    out->unk00 = headerWord;
-    out->unk04 = posX;
-    out->unk08 = posY;
-    out->unk0C = resultZ;
-    out->unk14 = vecY;
-    out->unk10 = vecX;
-    out->unk18 = vecZ;
+    out->headerWord = headerWord;
+    out->posX = posX;
+    out->posY = posY;
+    out->resultZ = resultZ;
+    out->vecY = vecY;
+    out->vecX = vecX;
+    out->vecZ = vecZ;
     out->unk1C = (float)((float)(vecY * vecY) + (float)(vecX * vecX)) + (float)(vecZ * vecZ);
-    out->unk20 = halfExtent;
+    out->halfExtent = halfExtent;
     return headerWord;  // src: GUESS (low)
 }
 
@@ -1249,19 +1249,19 @@ void Actor::BuildCollisionCapsule(const float* point /* src: GUESS (medium) */, 
     // Header words are copied verbatim from the global constants.
     int tagLo = g_InitCollisionPairDispatchTable_index_6;  // src: GUESS (low)
     int tagHi = (g_InitCollisionPairDispatchTable_index_2);  // src: GUESS (low)
-    desc->unk00 = tagLo;
-    desc->unk04 = tagHi;
-    desc->unk08 = posX;
-    desc->unk0C = posY;
-    desc->unk10 = posZ;
-    desc->unk14 = segX;
-    desc->unk18 = segY;
-    desc->unk1C = segZ;
+    desc->tagLo = tagLo;
+    desc->tagHi = tagHi;
+    desc->posX = posX;
+    desc->posY = posY;
+    desc->posZ = posZ;
+    desc->segX = segX;
+    desc->segY = segY;
+    desc->segZ = segZ;
     desc->unk20 = (segY * segY + segX * segX) + segZ * segZ;
-    desc->unk24 = capsuleRadius;
-    desc->unk28 = pointX;
-    desc->unk2C = pointY;
-    desc->unk30 = pointZ;
+    desc->capsuleRadius = capsuleRadius;
+    desc->pointX = pointX;
+    desc->pointY = pointY;
+    desc->pointZ = pointZ;
 }
 
 // sub_1405d58e0  name: Actor::GetNamedNodeOr3D  // src: GUESS (confidence: medium) (returns the child node named by the string at DAT_14219df60 in the reference's 3D (vf+0x380), else the 3D root; the static BSFixedString holder 0x14219df30 is built on first use)
@@ -1474,7 +1474,7 @@ void Actor::RagdollInstant(void* actionData__p) {
     Struct_140671dc0_defaults* defaults = (Struct_140671dc0_defaults*)BGSDefaultObjectManager_func();  // src: GUESS (medium) -- default object manager table
     BGSKeyword* ownerObj;  // src: GUESS (low) -- optional object taken when the gate byte is set
     if (defaults->unkC2E)
-        ownerObj = (BGSKeyword*)defaults->unk390;
+        ownerObj = (BGSKeyword*)defaults->ownerObj;
     else
         ownerObj = 0;
     ActionObj action;  // src: GUESS (low)

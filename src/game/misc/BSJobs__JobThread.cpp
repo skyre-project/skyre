@@ -83,7 +83,7 @@ namespace {
 struct Struct_140ebde40_best {
     Struct_140ebde40_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int pri;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ebde40_best) == 0x18, "Struct_140ebde40_best layout");
@@ -763,7 +763,7 @@ char* BSJobs__JobThread::FindHighestPrioritySlot(void* grp__p) {
         if (!s) break;
         if (s->unk00) {
             if (s->unk00->unk60 == grp->unk60) {
-                int pri = s->unk10;  // src: GUESS (high) slot priority
+                int pri = s->pri;  // src: GUESS (high) slot priority
                 if (pri <= grp->unkA0)
                     best = best ? (pri > best->unk10 ? (Struct_140ebde40_best_2*)s : best) : (Struct_140ebde40_best_2*)s;
             }

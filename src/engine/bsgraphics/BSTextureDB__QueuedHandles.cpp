@@ -120,7 +120,7 @@ extern "C" BSTextureDB__QueuedHandles* BSTextureDB_QueuedHandles_delete_d78e0(vo
 namespace {
 // Struct_140fd7a40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd7a40_entry {
-    long long unk00;                    // 00
+    long long movedVal;                    // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fd7a40_entry) == 0x10, "Struct_140fd7a40_entry layout");
@@ -361,7 +361,7 @@ void BSTextureDB__QueuedHandles::AddEntry(u64* slot /* src: GUESS (medium) */, b
             // sign bit of count selects inline storage (+8) or heap pointer (+8 deref)
             char* elems = ((int)smallArr->unk00 < 0) ? (char*)&smallArr->unk08 : smallArr->unk08;  // src: GUESS (medium)
             Struct_140fd7a40_entry* entry = &((Struct_140fd7a40_entry*)elems)[(unsigned long long)slotIdx];  // src: GUESS (medium)
-            entry->unk00 = (long long)movedVal;
+            entry->movedVal = (long long)movedVal;
             movedVal = 0;
             BSFixedString_ctor_b1040(&entry->unk08, &handle.h);
         }

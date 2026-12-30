@@ -44,7 +44,7 @@ namespace {
 // Struct_1404e20a0_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e20a0_chainNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e20a0_chainNode) == 0x18, "Struct_1404e20a0_chainNode layout");
 }
@@ -106,9 +106,9 @@ extern "C" long long sub_1404e20a0(Struct_1404e1da0* table /* src: GUESS (medium
                         if ((char*)slot == (char*)prevSlot) {
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)oldEntry));
-                                freeSlot->unk10 = *((unsigned long long*)oldEntry + 2);
+                                freeSlot->freeSlot = *((unsigned long long*)oldEntry + 2);
                                 value = slot->freeSlot;
-                                freeSlot->unk10 = value;
+                                freeSlot->freeSlot = value;
                                 slot->freeSlot = (unsigned long long)freeSlot;
                             } else {
                                 *_errno() = 0x16;
@@ -125,7 +125,7 @@ extern "C" long long sub_1404e20a0(Struct_1404e1da0* table /* src: GUESS (medium
                             }
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)slot));
-                                freeSlot->unk10 = slot->freeSlot;
+                                freeSlot->freeSlot = slot->freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();

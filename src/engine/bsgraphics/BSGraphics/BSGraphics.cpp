@@ -108,9 +108,9 @@ struct MemoryManager;
 namespace {
 // Struct_141012f80_firstImage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141012f80_firstImage {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long width;           // 00  src: GUESS (medium)
+    unsigned long long height;           // 08  src: GUESS (medium)
+    unsigned int format;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141012f80_firstImage) == 0x18, "Struct_141012f80_firstImage layout");
@@ -618,12 +618,12 @@ void BSGraphics::SaveD3D11TextureToFile(void* texture /* src: GUESS (low) */, co
         TexMetadata meta;  // src: GUESS (medium)
         meta.miscFlags = 0;
         meta.dimension = 3;
-        meta.width = firstImage->unk00;
-        meta.height = firstImage->unk08;
+        meta.width = firstImage->width;
+        meta.height = firstImage->height;
         meta.depth = 1;
         meta.arraySize = 1;
         meta.mipLevels = 1;
-        meta.format = firstImage->unk10;
+        meta.format = firstImage->format;
         DirectX_SaveToDDSFile(firstImage, 1, &meta, 0, widePath);
     }
 }

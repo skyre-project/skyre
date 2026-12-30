@@ -62,7 +62,7 @@ namespace {
 // Struct_141498c90_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141498c90_n {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
+    char* freeList;                        // 30  src: GUESS (medium)
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0x28];
     unsigned int unk68;  // 68
@@ -135,7 +135,7 @@ struct LocalTree : TreeAlloc {
         freeList = nullptr;
         char* n = allocNode(this);
         ((Struct_141498c90_n*)n)->unk68 = 0;
-        ((Struct_141498c90_n*)n)->unk30 = nullptr;
+        ((Struct_141498c90_n*)n)->freeList = nullptr;
         root = n;
     }
 
@@ -195,14 +195,14 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                 if (!tree.root) {
                     Struct_141498c90_n* n = (Struct_141498c90_n*)tree.freeList;
                     if (n) {
-                        tree.freeList = n->unk30;
+                        tree.freeList = n->freeList;
                     } else {
                         n = (Struct_141498c90_n*)allocNode(&tree);
                         tree.capacity += 6;
                     }
                     n->unk68 = 0;
                     tree.root = (char*)n;
-                    n->unk30 = nullptr;
+                    n->freeList = nullptr;
                 }
                 {
                     SplitEntry split;
@@ -215,13 +215,13 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     if (splitFlag) {
                         Struct_141498c90_n* n = (Struct_141498c90_n*)tree.freeList;
                         if (n) {
-                            tree.freeList = n->unk30;
+                            tree.freeList = n->freeList;
                         } else {
                             n = (Struct_141498c90_n*)allocNode(&tree);
                             tree.capacity += 6;
                         }
                         n->unk68 = 1;
-                        n->unk30 = oldRoot;
+                        n->freeList = oldRoot;
                         BSFixedString_ctor_b1040(n, &split.key);
                         n->unk38 = split.val;
                         tree.root = (char*)n;
@@ -243,14 +243,14 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                 if (!tree.root) {
                     Struct_141498c90_n* n = (Struct_141498c90_n*)tree.freeList;
                     if (n) {
-                        tree.freeList = n->unk30;
+                        tree.freeList = n->freeList;
                     } else {
                         n = (Struct_141498c90_n*)allocNode(&tree);
                         tree.capacity += 6;
                     }
                     n->unk68 = 0;
                     tree.root = (char*)n;
-                    n->unk30 = nullptr;
+                    n->freeList = nullptr;
                 }
                 {
                     SplitEntry split;
@@ -263,13 +263,13 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     if (splitFlag) {
                         Struct_141498c90_n* n = (Struct_141498c90_n*)tree.freeList;
                         if (n) {
-                            tree.freeList = n->unk30;
+                            tree.freeList = n->freeList;
                         } else {
                             n = (Struct_141498c90_n*)allocNode(&tree);
                             tree.capacity += 6;
                         }
                         n->unk68 = 1;
-                        n->unk30 = oldRoot;
+                        n->freeList = oldRoot;
                         BSFixedString_ctor_b1040(n, &split.key);
                         n->unk38 = split.val;
                         tree.root = (char*)n;

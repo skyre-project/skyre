@@ -14,7 +14,7 @@ struct Struct_1411b1470_a2 {
 namespace {
 // Struct_1411b1470_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1470_root {
-    void* unk00;  // 00
+    void* repl;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b1470_root) == 0x8, "Struct_1411b1470_root layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1411b1470_child3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1470_child3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* repl;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b1470_child3) == 0x18, "Struct_1411b1470_child3 layout");
 }
@@ -40,8 +40,8 @@ static_assert(sizeof(Struct_1411b1470_parent) == 0x20, "Struct_1411b1470_parent 
 namespace {
 // Struct_1411b1470_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b1470_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (low)
+    void* prev;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_1411b1470_repl) == 0x28, "Struct_1411b1470_repl layo
 extern "C" void ReplaceTreeNode(void* a, void* b, void* c);  // 1411b1400
 
 extern "C" void sub_1411b1470(Struct_1411b1470_root* root /* src: GUESS (medium) */, Struct_1411b1470_node* node /* src: GUESS (medium) */) {
-    void** next = (void**)node->unk00;  // src: GUESS (medium)
+    void** next = (void**)node->next;  // src: GUESS (medium)
     if (next != (void**)node) {
-        void** prev = (void**)node->unk08;  // src: GUESS (medium)
+        void** prev = (void**)node->prev;  // src: GUESS (medium)
         *prev = next;
         ((Struct_1411b1470_a2*)next)->unk08 = prev;
         return ReplaceTreeNode(root, node, next);
@@ -94,8 +94,8 @@ store:
     {
         Struct_1411b1470_parent* parent = (Struct_1411b1470_parent*)node->unk10;  // src: GUESS (medium)
         if (parent) {
-            if ((void**)node == (void**)root->unk00) {
-                root->unk00 = repl;
+            if ((void**)node == (void**)root->repl) {
+                root->repl = repl;
             } else {
                 s64 childOffset = 0x18;  // src: GUESS (low)
                 if ((void**)parent->unk18 != (void**)node)
@@ -107,7 +107,7 @@ store:
                 Struct_1411b1470_child3* child3 = (Struct_1411b1470_child3*)node->unk18;  // src: GUESS (low)
                 if (child3) {
                     repl->unk18 = child3;
-                    child3->unk10 = repl;
+                    child3->repl = repl;
                 }
                 Struct_1411b1470* child4 = (Struct_1411b1470*)node->unk20;  // src: GUESS (low)
                 if (child4) {

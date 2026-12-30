@@ -34,7 +34,7 @@ namespace {
 // Struct_141250680_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141250680_cur {
     unsigned char _pad_0[0x5000];
-    char* unk5000;  // 5000
+    char* next;  // 5000  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141250680_cur) == 0x5008, "Struct_141250680_cur layout");
 }
@@ -73,7 +73,7 @@ extern "C" void sub_141250680(Struct_141250680* self /* src: GUESS (medium) */, 
         Struct_141250680_cur* cur = (Struct_141250680_cur*)*headPtr;  // src: GUESS (medium)
         if (cur) {
             do {
-                char* next = cur->unk5000;  // src: GUESS (medium)
+                char* next = cur->next;  // src: GUESS (medium)
                 if ((char*)cur == (char*)self->unk18) {
                     *(char**)&self->unk28 = nullptr;
                     self->unk30 = nullptr;
@@ -86,7 +86,7 @@ extern "C" void sub_141250680(Struct_141250680* self /* src: GUESS (medium) */, 
                     DeallocateFromScrapHeap(self, cur);
                 } else {
                     // Park the chunk on the free list when not releasing immediately.
-                    cur->unk5000 = (char*)self->unk20;
+                    cur->next = (char*)self->unk20;
                     *(char**)&self->unk20 = *headPtr;
                 }
                 *headPtr = next;

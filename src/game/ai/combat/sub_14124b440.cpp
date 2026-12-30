@@ -170,7 +170,7 @@ namespace {
 // Struct_14124b440_cur0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_cur0 {
     unsigned char _pad_0[0x5000];
-    unsigned long long unk5000;  // 5000
+    unsigned long long blockEnd;  // 5000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_cur0) == 0x5008, "Struct_14124b440_cur0 layout");
 }
@@ -179,7 +179,7 @@ namespace {
 // Struct_14124b440_cur1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_cur1 {
     unsigned char _pad_0[0x800];
-    unsigned long long unk800;  // 800
+    unsigned long long blockEnd;  // 800  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_cur1) == 0x808, "Struct_14124b440_cur1 layout");
 }
@@ -188,7 +188,7 @@ namespace {
 // Struct_14124b440_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_next {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_next) == 0x18, "Struct_14124b440_next layout");
 }
@@ -451,7 +451,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         cur0 = (Struct_14124b440_cur0*)*pHead0;
     }
     while (cur0) {
-        uint64_t next0 = cur0->unk5000;
+        uint64_t next0 = cur0->blockEnd;
         if ((uint64_t)cur0 == pool0->unk18) {
             pool0->unk28 = 0;
             pool0->unk30 = 0;
@@ -460,7 +460,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         } else {
             pool0->unk30 = next0;
         }
-        cur0->unk5000 = pool0->blockEnd;
+        cur0->blockEnd = pool0->blockEnd;
         pool0->blockEnd = *pHead0;
         *pHead0 = next0;
         cur0 = (Struct_14124b440_cur0*)next0;
@@ -499,7 +499,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         cur1 = (Struct_14124b440_cur1*)*pHead1;
     }
     while (cur1) {
-        uint64_t next1 = cur1->unk800;
+        uint64_t next1 = cur1->blockEnd;
         if ((uint64_t)cur1 == pool1->unk18) {
             pool1->unk28 = 0;
             pool1->unk30 = 0;
@@ -508,7 +508,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         } else {
             pool1->unk30 = next1;
         }
-        cur1->unk800 = pool1->blockEnd;
+        cur1->blockEnd = pool1->blockEnd;
         pool1->blockEnd = *pHead1;
         *pHead1 = next1;
         cur1 = (Struct_14124b440_cur1*)next1;
@@ -836,7 +836,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                                         ReleaseRef((volatile long*)cur->unk08);
                                         if (next) {
                                             *(__m128i*)cur = _mm_loadu_si128((const __m128i*)next);
-                                            cur->next = next->unk10;
+                                            cur->next = next->next;
                                         } else {
                                             *(uint64_t*)cur = 0;
                                             cur->unk08 = 0;
@@ -844,7 +844,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                                             *_errno() = 0x16;
                                             _invalid_parameter_noinfo();
                                         }
-                                        next->unk10 = 0;
+                                        next->next = 0;
                                     }
                                     ++(map2->unk10);
                                 }

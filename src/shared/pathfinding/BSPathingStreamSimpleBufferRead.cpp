@@ -9,7 +9,7 @@
 namespace {
 // Struct_1411eb7e0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eb7e0_cursor {
-    unsigned int unk00;                 // 00
+    unsigned int recordLength;                 // 00  src: GUESS (low)
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411eb7e0_cursor) == 0x8, "Struct_1411eb7e0_cursor layout");
@@ -131,7 +131,7 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead(char* out /* src: GUESS (me
     Struct_1411eb7e0_cursor* cursor = (Struct_1411eb7e0_cursor*)this->pointer;  // src: GUESS (high) read position
     if ((uintptr_t)cursor >= bufferEnd - 4)
         return (unsigned int)(bool)(false);
-    unsigned int recordLen = cursor->unk00;  // src: GUESS (high) u32 length prefix
+    unsigned int recordLen = cursor->recordLength;  // src: GUESS (high) u32 length prefix
     this->pointer = &cursor->unk04;  // advance cursor past the length prefix
     u64 recordLenWide = recordLen;  // src: GUESS (medium) widened length
     uintptr_t remaining = bufferEnd - recordLen;  // src: GUESS (medium) bytes left after the record

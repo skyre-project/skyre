@@ -40,7 +40,7 @@ namespace {
 // Struct_140ecbdb0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecbdb0_newNode {
     unsigned char _pad_0[0x258];
-    long long unk258;                   // 258
+    long long pushedChild;                   // 258  src: GUESS (low)
     unsigned char unk260[0x19C];        // 260  src: SHAPE (embedded object: address only)
     unsigned int unk3FC;                // 3FC
 };
@@ -117,5 +117,5 @@ extern "C" void sub_140ecbdb0(Struct_140ecbdb0_newNode* newNode /* src: GUESS (m
     }
     newNode->unk3FC = 0x19;
     fullNode->unk3FC = 0x19;
-    newNode->unk258 = pushedChild;
+    newNode->pushedChild = pushedChild;
 }

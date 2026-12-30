@@ -16,7 +16,7 @@ namespace {
 // Struct_1404e2d70_oldEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e2d70_oldEntry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2d70_oldEntry) == 0x18, "Struct_1404e2d70_oldEntry layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1404e2d70_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e2d70_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2d70_freeSlot) == 0x18, "Struct_1404e2d70_freeSlot layout");
 }
@@ -102,7 +102,7 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
         Struct_1404e2d70_oldEntry* oldEntry = (Struct_1404e2d70_oldEntry*)oldEntries;  // src: GUESS (medium)
         do {
             --bucketCount;
-            if (oldEntry->unk10) {
+            if (oldEntry->freeSlot) {
                 BSCRC32_CRC_4Bytes(&oldHash, *(unsigned*)oldEntry);
                 char* entries = (char*)self->unk618;  // src: GUESS (medium)
                 if (entries) {
@@ -129,15 +129,15 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                         if ((char*)bucket == (char*)prevBucket) {
                             if (freeSlot) {
                                 *(Pair16*)freeSlot = *(Pair16*)oldEntry;
-                                freeSlot->unk10 = oldEntry->unk10;
+                                freeSlot->freeSlot = oldEntry->freeSlot;
                                 result = (unsigned long long)bucket->freeSlot;
-                                freeSlot->unk10 = result;
+                                freeSlot->freeSlot = result;
                                 bucket->freeSlot = freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                                 result = (unsigned long long)bucket->freeSlot;
-                                freeSlot->unk10 = result;
+                                freeSlot->freeSlot = result;
                                 bucket->freeSlot = 0;
                             }
                         } else {
@@ -149,20 +149,20 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                             }
                             if (freeSlot) {
                                 *(Pair16*)freeSlot = *(Pair16*)bucket;
-                                freeSlot->unk10 = (unsigned long long)bucket->freeSlot;
+                                freeSlot->freeSlot = (unsigned long long)bucket->freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
                             prevBucket->unk10 = (char*)freeSlot;
                             *(Pair16*)bucket = *(Pair16*)oldEntry;
-                            *(unsigned long long*)&bucket->freeSlot = oldEntry->unk10;
+                            *(unsigned long long*)&bucket->freeSlot = oldEntry->freeSlot;
                             result = self->unk10;
                             *(unsigned long long*)&bucket->freeSlot = result;
                         }
                     } else {
                         *(Pair16*)bucket = *(Pair16*)oldEntry;
-                        *(unsigned long long*)&bucket->freeSlot = oldEntry->unk10;
+                        *(unsigned long long*)&bucket->freeSlot = oldEntry->freeSlot;
                         result = self->unk10;
                         *(unsigned long long*)&bucket->freeSlot = result;
                         (*(int*)&self->unk08)--;

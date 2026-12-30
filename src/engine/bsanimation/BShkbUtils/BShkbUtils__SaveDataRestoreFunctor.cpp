@@ -123,7 +123,7 @@ namespace {
 struct Struct_140c3fea0_node {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int flags;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     Struct_140c3fea0_node* unk20;  // 20
 };
@@ -840,7 +840,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
             }
             {
                 __m128i vec = *(__m128i*)((Struct_140c3fea0_node_2*)node)->unk08;  // src: GUESS (medium)
-                int flags = node->unk18;  // src: GUESS (medium)
+                int flags = node->flags;  // src: GUESS (medium)
                 PoseArg arg;  // src: GUESS (medium)
                 poseState->mode = (unsigned char)flags;
                 arg.vt = (void**)hkbPoseMatchingGeneratorInternalState_vftable;

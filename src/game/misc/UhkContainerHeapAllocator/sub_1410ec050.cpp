@@ -11,7 +11,7 @@ namespace {
 // Struct_1410ec050_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ec050_next {
     unsigned char _pad_0[0x608];
-    Struct_1410ec050_prev* unk608;      // 608
+    Struct_1410ec050_prev* prev;      // 608  src: GUESS (medium)
     Struct_1410ec050_next* unk610;      // 610
 };
 static_assert(sizeof(Struct_1410ec050_next) == 0x618, "Struct_1410ec050_next layout");
@@ -62,7 +62,7 @@ extern "C" long long sub_1410ec050(Struct_1410ec050_container* self /* src: GUES
                 container->next = next;
             Struct_1410ec050_next* nextLink = (Struct_1410ec050_next*)node->unk610;  // src: GUESS (low)
             if (nextLink)
-                *(char**)&nextLink->unk608 = (char*)node->prev;
+                *(char**)&nextLink->prev = (char*)node->prev;
             // release the node back to the heap allocator (vtable slot 2)
             ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->blockFree)(hkContainerHeapAllocator_s_alloc, node, 0x620);
         } while ((char*)container->next);

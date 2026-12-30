@@ -96,7 +96,7 @@ namespace {
 struct Struct_140ccf5a0_nx {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccf5a0_nx) == 0x18, "Struct_140ccf5a0_nx layout");
 }
@@ -257,7 +257,7 @@ void BSAudioManager::ProcessSoundUpdates() {
                                 if (nx) {
                                     n->unk00 = nx->unk00;
                                     *(unsigned long long*)&n->unk08 = nx->unk08;
-                                    n->next = nx->unk10;
+                                    n->next = nx->next;
                                 } else {
                                     *(void**)&n->unk00 = 0;
                                     n->unk08 = 0;
@@ -265,7 +265,7 @@ void BSAudioManager::ProcessSoundUpdates() {
                                     *_errno() = 0x16;
                                     _invalid_parameter_noinfo();
                                 }
-                                nx->unk10 = 0;
+                                nx->next = 0;
                             }
                             ++*(int*)&self->stateMap.free;
                         }

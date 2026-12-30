@@ -41,7 +41,7 @@ namespace {
 // Struct_1414a8e70_free_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a8e70_free_slot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a8e70_free_slot) == 0x18, "Struct_1414a8e70_free_slot layout");
 }
@@ -110,7 +110,7 @@ extern "C" void sub_1414a8e70(clib::BSTScatterTableBody* table /* src: GUESS (me
                             free_idx = (free_idx - 1) & mask;
                             table->good = free_idx;
                             free_slot = (Struct_1414a8e70_free_slot*)&((Struct_Holder_cap_el*)arr)[(unsigned long long)free_idx];
-                            if (free_slot->unk10 != 0) free_slot = prev_free;
+                            if (free_slot->sentinel != 0) free_slot = prev_free;
                             prev_free = free_slot;
                         } while (free_slot == 0);
                         table->free = table->free - 1;
@@ -125,7 +125,7 @@ extern "C" void sub_1414a8e70(clib::BSTScatterTableBody* table /* src: GUESS (me
                         } else {
                             *(Ent*)free_slot = *(Ent*)old_ent;
                         }
-                        free_slot->unk10 = slot->sentinel;
+                        free_slot->sentinel = slot->sentinel;
                         slot->sentinel = (unsigned long long)free_slot;
                     } else {
                         // walk the chain from the occupant's home to find its predecessor

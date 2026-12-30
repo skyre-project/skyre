@@ -64,7 +64,7 @@ namespace {
 // Struct_141562030_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562030_freeSlot {
     unsigned char _pad_0[0x8];
-    Struct_141562030_freeSlot* unk08;  // 08
+    Struct_141562030_freeSlot* freeSlot;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141562030_freeSlot) == 0x10, "Struct_141562030_freeSlot layout");
 }
@@ -87,7 +87,7 @@ struct Struct_141562030_table {
     int unk04;                          // 04
     int unk08;                          // 08
     int unk0C;                          // 0C
-    unsigned long long unk10;           // 10
+    unsigned long long freeSlot;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     Struct_141562030_buckets* buckets;  // 20  src: GUESS (medium)
 };
@@ -157,12 +157,12 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
                         if ((char*)head == (char*)prev) {
                             if (freeSlot) {
                                 *(Ent16*)freeSlot = *(Ent16*)oldEnt;
-                                *(unsigned long long*)&freeSlot->unk08 = head->freeSlot;
+                                *(unsigned long long*)&freeSlot->freeSlot = head->freeSlot;
                                 head->freeSlot = (unsigned long long)freeSlot;
                             } else {
                                 *(int*)_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                *(unsigned long long*)&freeSlot->unk08 = head->freeSlot;
+                                *(unsigned long long*)&freeSlot->freeSlot = head->freeSlot;
                                 head->freeSlot = (unsigned long long)freeSlot;
                             }
                         } else {
@@ -176,11 +176,11 @@ extern "C" void sub_141562030(Struct_141562030_table* table /* src: GUESS (mediu
                             }
                             *(unsigned long long*)&prev->freeSlot = (unsigned long long)freeSlot;
                             *(Ent16*)head = *(Ent16*)oldEnt;
-                            head->freeSlot = table->unk10;
+                            head->freeSlot = table->freeSlot;
                         }
                     } else {
                         *(Ent16*)head = *(Ent16*)oldEnt;
-                        head->freeSlot = table->unk10;
+                        head->freeSlot = table->freeSlot;
                         --table->unk08;
                     }
                 }

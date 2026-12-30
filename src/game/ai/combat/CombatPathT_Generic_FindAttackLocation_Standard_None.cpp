@@ -83,7 +83,7 @@ struct Struct_140890ac0_copy {
     int unk104;                         // 104
     int unk108;                         // 108
     unsigned char _pad_10C[0x4];
-    void* unk110;                       // 110
+    void* lockPtr;                       // 110  src: GUESS (medium)
     unsigned char unk118[0x18];         // 118  src: SHAPE (embedded object: address only)
     unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
     unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
@@ -336,7 +336,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
             copy->unk100 = src->unk100;
             copy->unk104 = src->unk104;
             copy->unk108 = src->unk108;
-            copy->unk110 = src->lockPtr;
+            copy->lockPtr = src->lockPtr;
             Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->lockPtr;  // src: GUESS (low)
             if (lockPtr)
                 _InterlockedIncrement((volatile long*)lockPtr);

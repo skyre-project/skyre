@@ -9,7 +9,7 @@ namespace {
 // Struct_14154c9a0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154c9a0_val {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154c9a0_val) == 0x18, "Struct_14154c9a0_val layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_14154c9a0(uint32_t slotIndex /* src: GUESS (medium) */, NiSo
     Struct_14154c9a0_val* val = (Struct_14154c9a0_val*)*(const uint64_t*)&sourceTexture->rendererTexture;  // src: GUESS (medium) texture handle, dereferenced once below
     uint32_t flag = material->pad74;  // src: GUESS (low) per-slot flag word
     if (val)
-        val = (Struct_14154c9a0_val*)val->unk10;
+        val = (Struct_14154c9a0_val*)val->next;
 
     uint64_t* pSlots = (uint64_t*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x140);  // src: GUESS (medium) slot table
     if (pSlots[slotIndex] != (uint64_t)val) {

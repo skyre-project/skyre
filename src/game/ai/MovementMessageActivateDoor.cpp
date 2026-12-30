@@ -69,7 +69,7 @@ namespace {
 // Struct_1412176b0_ctxParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412176b0_ctxParent {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* ctxChild;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412176b0_ctxParent) == 0x100, "Struct_1412176b0_ctxParent layout");
 }
@@ -228,7 +228,7 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
         }
     }
     Struct_1412176b0_ctxParent* ctxParent = (Struct_1412176b0_ctxParent*)ctx->unk18;  // src: GUESS (low)
-    char* ctxChild = (char*)ctxParent->unkF8;  // src: GUESS (low)
+    char* ctxChild = (char*)ctxParent->ctxChild;  // src: GUESS (low)
     float scale = ((IMovementParameters*)ctxChild)->GetMaxSpeed();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     float scaledDelta = IMovementState_DenormalizeSpeed(ctx->unk28, scale);  // src: GUESS (low)
     *(float*)outResult = scaledDelta;

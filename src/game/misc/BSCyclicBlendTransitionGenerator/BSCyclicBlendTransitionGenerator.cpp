@@ -91,7 +91,7 @@ namespace {
 // Struct_140bb3c80_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3c80_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -102,7 +102,7 @@ namespace {
 // Struct_140bb3c80_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3c80_cur2 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -125,7 +125,7 @@ namespace {
 // Struct_140bb42e0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb42e0_cursor {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -191,7 +191,7 @@ namespace {
 // Struct_140bb4400_contextData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb4400_contextData {
     unsigned char _pad_0[0x58];
-    Struct_140bb4400_ctx* unk58;  // 58
+    Struct_140bb4400_ctx* context;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb4400_contextData) == 0x60, "Struct_140bb4400_contextData layout");
 }
@@ -233,7 +233,7 @@ namespace {
 // Struct_140bb40f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb40f0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int usedCount;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140bb40f0_arr) == 0x10, "Struct_140bb40f0_arr layout");
@@ -402,7 +402,7 @@ void BSCyclicBlendTransitionGenerator::Update(char* arContext /* name src: FO4_P
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtBSCyclicBlendTransitionGeneratorUpdate;
         tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
     if (this->currentMode != 1) {
@@ -437,7 +437,7 @@ L14:
     if ((uint64_t)cur2 < tls2->unk18) {
         cur2->unk00 = str_Et;
         tsc = __rdtsc();
-        cur2->unk08 = tsc;
+        cur2->tsc = tsc;
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }
 }
@@ -557,7 +557,7 @@ __int64 BSCyclicBlendTransitionGenerator::getChildren(unsigned char aFlags /* na
             newCap = grownCap;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, newCap, 0x10);
     }
-    arr->unk08 = usedCount;
+    arr->usedCount = usedCount;
     flagBit = aFlags & 1;
     unk50Val = (long long)this->blenderGenerator;
     if (unk50Val) {
@@ -586,7 +586,7 @@ unsigned long long* BSCyclicBlendTransitionGenerator::Generate(Opaque_140bb42e0_
     if ((unsigned long long)cursor < tlsTrace->unk18) {
         cursor->unk00 = str_TtBSCyclicBlendTransitionGeneratorGenerate;
         unsigned long long tsc = __rdtsc();  // src: GUESS (medium) timestamp
-        cursor->unk08 = tsc;
+        cursor->tsc = tsc;
         tlsTrace->unk08 = (unsigned long long)&cursor->unk10;
     }
     if (this->currentMode == 2) {
@@ -620,7 +620,7 @@ void* BSCyclicBlendTransitionGenerator::UpdateSync(char* context /* src: GUESS (
     if (!node)
         return hkbGenerator_UpdateSync((char*)this, context, outBuffer);
     Struct_140bb4400_contextData* contextData = (Struct_140bb4400_contextData*)*(char**)context;  // src: GUESS (low)
-    Struct_140bb4400_ctx* ctx = contextData->unk58;  // src: GUESS (low)
+    Struct_140bb4400_ctx* ctx = contextData->context;  // src: GUESS (low)
     if ((unsigned char)node->cloneState == 2)
         node = (BGSGamebryoSequenceGenerator*)hkbBehaviorGraph_getNodeClone_ce660((char*)ctx, (char*)node);
     int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)ctx->unkA0, (char*)node, 0);  // src: GUESS (low)

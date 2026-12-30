@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140d4aca0_n) == 0x70, "Struct_140d4aca0_n layout");
 namespace {
 // Struct_140d4aca0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4aca0_bucket {
-    void* unk00;                        // 00
+    void* pFreeEntry;                        // 00  src: GUESS (medium)
     void* bucketTail;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
@@ -77,8 +77,8 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS
         n->pFreeEntry = *(void**)bucketTail;
         *(void**)bucket->bucketTail = n;
     } else {
-        n->pFreeEntry = bucket->unk00;
-        bucket->unk00 = n;
+        n->pFreeEntry = bucket->pFreeEntry;
+        bucket->pFreeEntry = n;
     }
     bucket->bucketTail = n;
     if (!n->pFreeEntry)

@@ -137,7 +137,7 @@ struct Struct_140180880_entry {
     unsigned char _pad_0[0x18];
     unsigned char unk18;  // 18
     unsigned char _pad_19[0x2];
-    unsigned char unk1B;  // 1B
+    unsigned char abRemoved;  // 1B  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140180880_entry) == 0x20, "Struct_140180880_entry layout");
@@ -220,7 +220,7 @@ void ExtraDismemberedLimbs::RemoveLimb(unsigned aeLimb /* name src: FO4_PDB */, 
     Struct_140180880_self* self = (Struct_140180880_self*)this;
     for (unsigned index = 0; index < self->unk30; index++) {  // src: GUESS (high)
         Struct_140180880_entry* entry = (Struct_140180880_entry*)((char**)self->dismemberedLimbs)[(unsigned long long)index];  // src: GUESS (medium)
-        if (entry != 0 && entry->unk18 == aeLimb) entry->unk1B = abRemoved;
+        if (entry != 0 && entry->unk18 == aeLimb) entry->abRemoved = abRemoved;
     }
 }
 

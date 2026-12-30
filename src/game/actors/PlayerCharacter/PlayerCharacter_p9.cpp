@@ -653,7 +653,7 @@ struct Struct_140755560_list {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140755560_list) == 0x28, "Struct_140755560_list layout");
@@ -680,7 +680,7 @@ static_assert(sizeof(Struct_1407557c0_bucketTable) == 0x18, "Struct_1407557c0_bu
 namespace {
 // Struct_1407557c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407557c0_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     char unk0C;                         // 0C
     unsigned char _pad_D[0x3];
@@ -705,7 +705,7 @@ static_assert(sizeof(Struct_140755860_newNode) == 0x8, "Struct_140755860_newNode
 namespace {
 // Struct_140755860_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140755860_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char unk0C;                // 0C
     unsigned char _pad_D[0x3];
@@ -1095,7 +1095,7 @@ namespace {
 struct Struct_1407595e0_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407595e0_entry) == 0x18, "Struct_1407595e0_entry layout");
 }
@@ -1104,7 +1104,7 @@ namespace {
 struct Struct_140759680_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759680_entry) == 0x18, "Struct_140759680_entry layout");
 }
@@ -1113,7 +1113,7 @@ namespace {
 struct Struct_140759720_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759720_node) == 0x18, "Struct_140759720_node layout");
 }
@@ -1149,7 +1149,7 @@ namespace {
 struct Struct_14075aec0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075aec0_node) == 0x18, "Struct_14075aec0_node layout");
 }
@@ -1176,7 +1176,7 @@ namespace {
 struct Struct_14075af80_bucket {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075af80_bucket) == 0x18, "Struct_14075af80_bucket layout");
 }
@@ -1235,8 +1235,8 @@ namespace {
 struct Struct_14075f510_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* cell;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075f510_entry) == 0x18, "Struct_14075f510_entry layout");
 }
@@ -2714,7 +2714,7 @@ bool PlayerCharacter::IsPlayerFollower(TESObjectREFR* form /* src: GUESS (medium
         if (list != 0) {
             int formId;  // src: GUESS (medium)
             ((Actor*)form)->GetActorHandle((unsigned*)&formId);
-            unsigned count = list->unk20;  // src: GUESS (medium)
+            unsigned count = list->count;  // src: GUESS (medium)
             int target = formId;  // src: GUESS (medium)
             unsigned i = 0;  // src: GUESS (medium)
             for (;;) {
@@ -2744,7 +2744,7 @@ char PlayerCharacter::GetLastSpaceForDoor(TESObjectDOOR* key /* src: GUESS (medi
         // vfunc +0x10 compares the stored key at node+8 against our hash
         if ((*(unsigned char (**)(char*, unsigned, unsigned))(*(char**)bucketTable + 0x10))((char*)bucketTable, hash, node->unk08))
             break;
-        node = (Struct_1407557c0_node*)node->unk00;  // next node in chain
+        node = (Struct_1407557c0_node*)node->next;  // next node in chain
         if (!node) return 0xFF;
     }
     return node->unk0C;
@@ -2762,7 +2762,7 @@ void PlayerCharacter::Actor_InsertOrSetFlagInHashTable(TESObjectDOOR* item /* sr
     if (node) {
         // walk the bucket chain looking for a matching key
         while (!(*(bool (**)(void*, unsigned int, unsigned int))(*(char**)table + 0x10))(table, hash, node->unk08)) {
-            node = (Struct_140755860_node*)node->unk00;
+            node = (Struct_140755860_node*)node->next;
             if (!node)
                 goto LABEL_5;
         }
@@ -2945,10 +2945,10 @@ unsigned int PlayerCharacter::GetStolenItemValueNoCrime(unsigned long long key) 
         if (bucketBase) {
             unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(this->stolenItemValueMap.capacity - 1);  // src: GUESS (medium) (hash masked to bucket count)
             Struct_1407595e0_entry* entry = (Struct_1407595e0_entry*)(bucketBase + bucketIndex * 0x18);  // src: GUESS (medium) (bucket slot, 0x18 bytes each)
-            if (entry->unk10) {
+            if (entry->next) {
                 // Walk the chain until the key matches or we hit the table's sentinel node.
                 while (entry->unk00 != key) {
-                    entry = (Struct_1407595e0_entry*)entry->unk10;
+                    entry = (Struct_1407595e0_entry*)entry->next;
                     if ((char*)entry == (char*)this->stolenItemValueMap.sentinel)
                         return 0;
                 }
@@ -2977,10 +2977,10 @@ unsigned long long PlayerCharacter::GetStolenItemValueCrime(unsigned long long k
         return result.hi;
     unsigned long long bucketIndex = (unsigned long long)(unsigned)(this->stolenItemValueMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140759680_entry* entry = (Struct_140759680_entry*)(buckets + bucketIndex * 3);  // src: GUESS (medium) chain node {key, value, next}
-    if (!entry->unk10)
+    if (!entry->next)
         return result.hi;
     while (entry->unk00 != key) {
-        entry = (Struct_140759680_entry*)entry->unk10;
+        entry = (Struct_140759680_entry*)entry->next;
         if ((unsigned long long*)entry == (unsigned long long*)this->stolenItemValueMap.sentinel)
             return result.hi;
     }
@@ -3001,9 +3001,9 @@ void PlayerCharacter::SetStolenItemValueNoCrime(unsigned long long key /* src: G
         if (buckets) {
             unsigned long long bucketIdx = keyHash & (this->stolenItemValueMap.capacity - 1);  // src: GUESS (medium)
             node = (Struct_140759720_node*)(buckets + 3 * bucketIdx);
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != key) {
-                    node = (Struct_140759720_node*)node->unk10;
+                    node = (Struct_140759720_node*)node->next;
                     if ((unsigned long long*)node == (unsigned long long*)this->stolenItemValueMap.sentinel)
                         goto L8;
                 }
@@ -3110,9 +3110,9 @@ void PlayerCharacter::IncrementKeyedCounter(TESFaction* key /* src: GUESS (mediu
             unsigned long long table = (unsigned long long)this->factionOwnerFriendsMap.entries;  // src: GUESS (low)
             if (table) {
                 Struct_14075aec0_node* node = (Struct_14075aec0_node*)(table + 0x18 * (unsigned long long)(hash & (this->factionOwnerFriendsMap.capacity - 1)));  // src: GUESS (low)
-                if (node->unk10) {
+                if (node->next) {
                     while (node->unk00 != (unsigned long long)key) {
-                        node = (Struct_14075aec0_node*)node->unk10;
+                        node = (Struct_14075aec0_node*)node->next;
                         if ((unsigned long long*)node == (unsigned long long*)this->factionOwnerFriendsMap.sentinel)
                             goto LABEL_9;
                     }
@@ -3143,9 +3143,9 @@ void PlayerCharacter::DecrementFormCount(void* key__p, int slot /* src: GUESS (l
         unsigned long long table = (unsigned long long)this->factionOwnerFriendsMap.entries;  // src: GUESS (medium)
         if (table) {
             Struct_14075af80_bucket* bucket = (Struct_14075af80_bucket*)(table + 0x18ULL * (hash & (unsigned)(this->factionOwnerFriendsMap.capacity - 1)));  // src: GUESS (medium)
-            if (bucket->unk10) {
+            if (bucket->next) {
                 while (bucket->unk00 != (unsigned long long)key) {
-                    bucket = (Struct_14075af80_bucket*)bucket->unk10;
+                    bucket = (Struct_14075af80_bucket*)bucket->next;
                     if ((unsigned long long*)bucket == (unsigned long long*)this->factionOwnerFriendsMap.sentinel)
                         goto LABEL_9;
                 }
@@ -3320,14 +3320,14 @@ void PlayerCharacter::PositionPlayerExterior(float* inPos /* src: GUESS (low) */
         char* table = (char*)worldSpace->cellMap.entries;
         if (table) {
             Struct_14075f510_entry* entry = &((Struct_14075f510_entry*)table)[(hash & (worldSpace->cellMap.capacity - 1))];
-            if (entry->unk10 != nullptr) {
+            if (entry->next != nullptr) {
                 char* sentinel = (char*)worldSpace->cellMap.sentinel;
                 do {
                     if (entry->unk00 == key) {
-                        cell = (TESObjectCELL*)entry->unk08;
+                        cell = (TESObjectCELL*)entry->cell;
                         break;
                     }
-                    entry = (Struct_14075f510_entry*)entry->unk10;
+                    entry = (Struct_14075f510_entry*)entry->next;
                 } while ((char*)entry != sentinel);
             }
         }

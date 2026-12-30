@@ -38,7 +38,7 @@ struct Struct_14156a140_srcBase {
     unsigned char _pad_99[0xAF];
     int unk148;  // 148
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int bufM;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14156a140_srcBase) == 0x164, "Struct_14156a140_srcBase layout");
 }
@@ -184,7 +184,7 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
         if (!srcEntry)
             srcBase = 0;
         srcBase->unk98 = 1;
-        int bufM = srcBase->unk160;  // src: GUESS (low)
+        int bufM = srcBase->bufM;  // src: GUESS (low)
         int bufNm1 = srcBase->unk148 - 1;  // src: GUESS (low)
         unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)

@@ -10,7 +10,7 @@ namespace {
 // Struct_1405ef120_allocated: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ef120_allocated {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* link;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ef120_allocated) == 0x10, "Struct_1405ef120_allocated layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_1405ef120(Struct_1405ef120_self* self /* src: GUESS (medium)
         } else {
             link = (Struct_1405ef120_allocated*)(NULL);
         }
-        link->unk08 = self->link;
+        link->link = self->link;
         self->link = link;
         self->allocated = node;
     } else {

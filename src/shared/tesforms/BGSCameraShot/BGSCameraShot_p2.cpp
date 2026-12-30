@@ -79,7 +79,7 @@ namespace {
 // Struct_140318f20_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140318f20_v11 {
     unsigned char _pad_0[0x8];
-    Struct_140318f20_v11* unk08;  // 08
+    Struct_140318f20_v11* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140318f20_v11) == 0x10, "Struct_140318f20_v11 layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140318f20_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140318f20_v20 {
     unsigned char _pad_0[0x8];
-    Struct_140318f20_v20* unk08;  // 08
+    Struct_140318f20_v20* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140318f20_v20) == 0x10, "Struct_140318f20_v20 layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140318f20_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140318f20_v22 {
     unsigned char _pad_0[0x38];
-    Struct_140318f20_v23* unk38;  // 38
+    Struct_140318f20_v23* interpDataRef;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140318f20_v22) == 0x40, "Struct_140318f20_v22 layout");
 }
@@ -383,7 +383,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
             isCameraFound = 1;
             break;
         }
-        cameraRttiCursor = cameraRttiCursor->unk08;
+        cameraRttiCursor = cameraRttiCursor->next;
     }
     cameraObject = 0;
     if (isCameraFound) cameraObject = (char*)firstChildObject;
@@ -418,12 +418,12 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
                         isTransformInterp = 1;
                         break;
                     }
-                    interpRttiCursor = interpRttiCursor->unk08;
+                    interpRttiCursor = interpRttiCursor->next;
                 }
                 transformInterp = 0;
                 if (isTransformInterp) transformInterp = (Struct_140318f20_v22*)interpolatorObject;
                 if (transformInterp) {
-                    interpDataRef = transformInterp->unk38;
+                    interpDataRef = transformInterp->interpDataRef;
                     if (!interpDataRef) goto L42;
                     interpolatorMissing = (interpDataRef->unk10 == 0);
                 } else {

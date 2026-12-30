@@ -29,7 +29,7 @@ struct Struct_1414dbe90_map {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dbe90_map) == 0x30, "Struct_1414dbe90_map layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_1414dbe90_entry {
     unsigned int unk00;                 // 00
     int unk04;                          // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dbe90_entry) == 0x10, "Struct_1414dbe90_entry layout");
 }
@@ -142,16 +142,16 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
             Struct_1414dbe90_map* map = (Struct_1414dbe90_map*)*(char**)&self->jumpTargetMap;  // src: GUESS (medium)
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hash, key);
-            Opaque_1414dbe90_buckets* buckets = (Opaque_1414dbe90_buckets*)map->unk28;  // src: GUESS (medium)
+            Opaque_1414dbe90_buckets* buckets = (Opaque_1414dbe90_buckets*)map->buckets;  // src: GUESS (medium)
             if (buckets) {
                 Struct_1414dbe90_entry* entry = &((Struct_1414dbe90_entry*)buckets)[((unsigned long long)(map->unk0C - 1) & (unsigned long long)hash)];  // src: GUESS (medium)
-                bool atEnd = entry->unk08 == nullptr;  // src: GUESS (medium)
+                bool atEnd = entry->next == nullptr;  // src: GUESS (medium)
                 for (; !atEnd; atEnd = (char*)entry == (char*)map->unk18) {
                     if (entry->unk00 == formKey) {
                         value = entry->unk04;
                         goto LABEL_11;
                     }
-                    entry = (Struct_1414dbe90_entry*)entry->unk08;
+                    entry = (Struct_1414dbe90_entry*)entry->next;
                 }
             }
             value = self->defaultJumpTarget;

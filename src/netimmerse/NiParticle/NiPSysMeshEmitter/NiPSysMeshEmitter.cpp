@@ -24,7 +24,7 @@ struct Struct_140fb2e30_arr {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
+    unsigned short size;               // 12  src: GUESS (low)
     unsigned short unk14;               // 14
     unsigned short unk16;               // 16
 };
@@ -45,7 +45,7 @@ namespace {
 struct Struct_140fb3670_bucketNode {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb3670_bucketNode) == 0x18, "Struct_140fb3670_bucketNode layout");
 }
@@ -66,8 +66,8 @@ namespace {
 struct Struct_140fb2be0_clone {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x30];          // 70
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
+    unsigned int initVelocityType;                 // A0  src: GUESS (medium)
+    unsigned int emissionType;                 // A4  src: GUESS (medium)
     unsigned int unkA8;                 // A8
     unsigned int unkAC;                 // AC
     unsigned int unkB0;                 // B0
@@ -178,8 +178,8 @@ void* NiPSysMeshEmitter::CreateClone(__int64 cloneArg /* src: GUESS (low) */) {
     Struct_140fb2be0_clone* clone = (Struct_140fb2be0_clone*)(new ClonedObj());  // src: GUESS (high)
     NiPSysEmitter_CopyMembers((char*)this, (char*)clone, cloneArg);  // src: GUESS (low)
     NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0((NiTObjectArray*)&clone->unk70, this->geomEmitterArray.freeIdx);  // src: GUESS (low)
-    clone->unkA0 = this->initVelocityType;
-    clone->unkA4 = this->emissionType;
+    clone->initVelocityType = this->initVelocityType;
+    clone->emissionType = this->emissionType;
     clone->unkA8 = (*(uint32_t*)&this->emitAxis.x);
     clone->unkAC = (*(uint32_t*)&this->emitAxis.y);
     clone->unkB0 = (*(uint32_t*)&this->emitAxis.z);
@@ -230,7 +230,7 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
         if (obj) {
             IncRef(obj);
             unsigned short idx = 0;  // src: GUESS (medium)
-            unsigned short size = arr->unk12;  // src: GUESS (medium)
+            unsigned short size = arr->size;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (high)
             if (idx < size) {
                 char** data = (char**)arr->unk08;  // src: GUESS (medium)
@@ -257,8 +257,8 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
                         crt_Init_thread_footer(&NiTObjectArray_NiPointer_AddFirstEmpty_guard);
                     }
                 }
-                if (pos >= arr->unk12) {
-                    arr->unk12 = size + 1;
+                if (pos >= arr->size) {
+                    arr->size = size + 1;
                     if (obj != g_pNiRefObject_3)
                         ++arr->unk14;
                 } else {
@@ -346,9 +346,9 @@ void NiPSysMeshEmitter::ProcessClone(NiCloningProcess* mapRaw /* src: GUESS (med
     if (bucketTable) {
         unsigned long long bucketIdx = (unsigned long long)selfHash & (unsigned)((int)map->cloneMap.capacity - 1);
         Struct_140fb3670_bucketNode* bucketNode = &((Struct_140fb3670_bucketNode*)bucketTable)[bucketIdx];  // src: GUESS (medium) first node in bucket
-        if (bucketNode->unk10) {
+        if (bucketNode->next) {
             while (bucketNode->unk00 != (unsigned long long)this) {
-                bucketNode = (Struct_140fb3670_bucketNode*)bucketNode->unk10;
+                bucketNode = (Struct_140fb3670_bucketNode*)bucketNode->next;
                 if ((unsigned long long)bucketNode == (unsigned long long)map->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -369,9 +369,9 @@ LABEL_7: {
                     if (mapBuckets) {
                         unsigned long long entryBucketIdx = (unsigned long long)entryHash & (unsigned)((int)map->cloneMap.capacity - 1);
                         Struct_140fb3670_bucketNode* entryNode = &((Struct_140fb3670_bucketNode*)mapBuckets)[entryBucketIdx];  // src: GUESS (low) bucket node for entry
-                        if (entryNode->unk10) {
+                        if (entryNode->next) {
                             while (entryNode->unk00 != entry) {
-                                entryNode = (Struct_140fb3670_bucketNode*)entryNode->unk10;
+                                entryNode = (Struct_140fb3670_bucketNode*)entryNode->next;
                                 if ((unsigned long long)entryNode == (unsigned long long)map->cloneMap.sentinel)
                                     goto LABEL_14;
                             }

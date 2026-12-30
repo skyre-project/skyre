@@ -815,7 +815,7 @@ namespace {
 // Struct_140236bb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140236bb0_entry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int shortVal;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140236bb0_entry) == 0x14, "Struct_140236bb0_entry layout");
 }
@@ -831,7 +831,7 @@ namespace {
 // Struct_140236bb0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236bb0_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long link;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140236bb0_head) == 0x18, "Struct_140236bb0_head layout");
@@ -2378,7 +2378,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
             result = 0;
             goto done;
         }
-        clib::BSSimpleList<ExtraDataList*>* chain = (clib::BSSimpleList<ExtraDataList*>*)head->unk08;  // src: GUESS (low)
+        clib::BSSimpleList<ExtraDataList*>* chain = (clib::BSSimpleList<ExtraDataList*>*)head->link;  // src: GUESS (low)
         bool found = false;  // src: GUESS (low)
         clib::BSSimpleList<ExtraDataList*>* prev = chain;  // src: GUESS (low)
         char hit = 0;  // src: GUESS (low)
@@ -2467,13 +2467,13 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                                 *(long long*)&((clib::BSSimpleList<ExtraDataList*>*)newNode)->next = 0;
                                 newLink = (Struct_140236bb0_newLink*)newNode;
                             }
-                            newLink->unk08 = head->unk08;
-                            head->unk08 = (long long)newLink;
+                            newLink->unk08 = head->link;
+                            head->link = (long long)newLink;
                         }
                         head->unk00 = (long long)prev;
                     }
                     short shortVal = ((short (*)(long long*))ExtraDataList_GetCount_648f0)((long long*)prev);  // src: GUESS (low)
-                    entry->unk10 = shortVal;
+                    entry->shortVal = shortVal;
                 } else {
                     entry = 0;
                 }

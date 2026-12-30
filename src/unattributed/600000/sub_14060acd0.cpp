@@ -6,7 +6,7 @@
 namespace {
 // Struct_14060acd0_lhsStr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060acd0_lhsStr {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -36,7 +36,7 @@ extern "C" void* sub_14060acd0(Struct_14060acd0_out* out /* src: GUESS (high) */
     long long rhsLen2 = -1;  // src: GUESS (medium) (second strlen pass)
     do { rhsLen++; } while (rhsCStr[rhsLen] != 0);
     TRYC(std_string_Reallocate(out, rhsLen + *lhsSize));  // src: GUESS (low)
-    if (0xf < lhsStr->unk18) lhsStr = (Struct_14060acd0_lhsStr*)lhsStr->unk00;  // heap buffer when capacity > 15
+    if (0xf < lhsStr->unk18) lhsStr = (Struct_14060acd0_lhsStr*)lhsStr->next;  // heap buffer when capacity > 15
     TRYC(std_string_append_14530(out, lhsStr, *lhsSize));  // src: GUESS (low)
     do { rhsLen2++; } while (rhsCStr[rhsLen2] != 0);
     std_string_append_14530(out, rhsCStr, rhsLen2);  // src: GUESS (low)

@@ -42,8 +42,8 @@ namespace {
 // Struct_14044b5a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044b5a0_entry {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    Struct_14044b5a0_entry* unk10;      // 10
+    unsigned long long fac;           // 08  src: GUESS (low)
+    Struct_14044b5a0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044b5a0_entry) == 0x18, "Struct_14044b5a0_entry layout");
 }
@@ -332,13 +332,13 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.str);
                 if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr) {
                     Struct_14044b5a0_entry* entry = &((Struct_14044b5a0_entry*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr)[(hash & ((unsigned int)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword - 1))];
-                    if (entry->unk10) {
+                    if (entry->next) {
                         while ((char*)entry->unk00 != fs.str) {
-                            entry = entry->unk10;
+                            entry = entry->next;
                             if ((uint64_t*)entry == (uint64_t*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry)
                                 goto next_iter;
                         }
-                        Struct_14044b5a0* fac = (Struct_14044b5a0*)entry->unk08;
+                        Struct_14044b5a0* fac = (Struct_14044b5a0*)entry->fac;
                         if (fac) {
                             IPackageData* obj = (IPackageData*)((IBSTCreator*)fac)->CreateImpl();
                             if (obj) {

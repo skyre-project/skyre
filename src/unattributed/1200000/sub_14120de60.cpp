@@ -16,7 +16,7 @@ namespace {
 // Struct_14120de60_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120de60_bucketHead {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int index;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     Struct_14120de60_bucketHead* next;  // 10  src: GUESS (medium)
 };
@@ -107,7 +107,7 @@ extern "C" bool sub_14120de60(Struct_14120de60_cache* cache /* src: GUESS (mediu
                     return false;
             }
             found = 1;
-            cache->index = node->unk08;
+            cache->index = node->index;
         }
     }
     return found;  // src: GUESS (low)

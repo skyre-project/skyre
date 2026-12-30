@@ -52,7 +52,7 @@ struct Functor {
 namespace {
 // Struct_140ebb3d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebb3d0_entry {
-    void* unk00;  // 00
+    void* firstField;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ebb3d0_entry) == 0x8, "Struct_140ebb3d0_entry layout");
 }
@@ -92,7 +92,7 @@ void BSJobs__JobList::WaitForAll() {
         if (entries != entriesEnd) {
             do {
                 Struct_140ebb3d0_entry* entry = (Struct_140ebb3d0_entry*)*entries;  // src: GUESS (low)
-                Struct_140ebc070* firstField = (Struct_140ebc070*)(entry->unk00);  // src: GUESS (low)
+                Struct_140ebc070* firstField = (Struct_140ebc070*)(entry->firstField);  // src: GUESS (low)
                 // only call the helper for entries whose first field is set
                 if (firstField)
                     BSJobs_JobListLocal_Wait(firstField);

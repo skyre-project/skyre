@@ -74,7 +74,7 @@ namespace {
 struct Struct_140baf4f0_dstRecord {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    short unk14;                        // 14
+    short offset;                        // 14  src: GUESS (low)
     unsigned char _pad_16[0xA];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -161,7 +161,7 @@ namespace {
 // Struct_140baf4f0_tlsValue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140baf4f0_tlsValue {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* traceCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -172,7 +172,7 @@ namespace {
 // Struct_140baf650_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140baf650_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long pEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -187,7 +187,7 @@ struct Struct_140baf4f0_rec {
     unsigned char _pad_8[0xC];
     short unk14;  // 14
     unsigned char _pad_16[0x1C];
-    short unk32;                        // 32
+    short baseIndex;                        // 32  src: GUESS (low)
     short unk34;                        // 34
     unsigned char _pad_36[0x2];
 };
@@ -336,15 +336,15 @@ void BGSGamebryoSequenceGenerator::Destruct(__int64 arg2 /* src: GUESS (low) */,
 void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) */, Opaque_140baf4f0_unusedArg* unusedArg /* src: GUESS (low) */, char** outRecord /* src: GUESS (medium) */) {
     SKD_FN(140baf4f0);
     Struct_140baf4f0_tlsValue* tlsValue = (Struct_140baf4f0_tlsValue*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140baf4f0_traceCursor* traceCursor = (Struct_140baf4f0_traceCursor*)tlsValue->unk08;  // src: GUESS (medium)
+    Struct_140baf4f0_traceCursor* traceCursor = (Struct_140baf4f0_traceCursor*)tlsValue->traceCursor;  // src: GUESS (medium)
     if ((char*)traceCursor < (char*)tlsValue->unk18) {
         traceCursor->unk00 = str_TtBGSGamebryoSequenceGeneratorGenerate;
         traceCursor->unk08 = __rdtsc();
-        tlsValue->unk08 = &traceCursor->unk10;
+        tlsValue->traceCursor = &traceCursor->unk10;
     }
     Struct_140baf4f0_srcState* srcState = (Struct_140baf4f0_srcState*)((Struct_140baf4f0_context*)(*context))->unk88;  // src: GUESS (low)
     Struct_140baf4f0_dstRecord* dstRecord = (Struct_140baf4f0_dstRecord*)*outRecord;  // src: GUESS (medium)
-    long long dstOffset = dstRecord->unk14;  // src: GUESS (low)
+    long long dstOffset = dstRecord->offset;  // src: GUESS (low)
     *(__m128i*)(dstOffset + (char*)dstRecord) = *(__m128i*)srcState;
     *(__m128i*)(dstOffset + (char*)&dstRecord->unk10) = *(__m128i*)srcState->unk10;
     *(__m128i*)(dstOffset + (char*)&dstRecord->unk20) = *(__m128i*)srcState->unk20;
@@ -354,7 +354,7 @@ void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) 
     if (rec->unk04 <= 2)
         baseIndex = 0;
     else
-        baseIndex = rec->unk32;
+        baseIndex = rec->baseIndex;
     int dwordCount = (baseIndex + 0x20) >> 5;  // src: GUESS (low)
     unsigned int countFlags = (unsigned int)dwordCount | 0x80000000u;  // src: GUESS (low) // top bit marks the call path below
     if (dwordCount > 0) {
@@ -362,11 +362,11 @@ void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) 
         __stosd((unsigned long*)zeroDst, 0, (size_t)(long long)dwordCount);
     }
     Struct_140baf4f0_tlsValue* tlsValue2 = (Struct_140baf4f0_tlsValue*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140baf4f0_traceCursor2* traceCursor2 = (Struct_140baf4f0_traceCursor2*)tlsValue2->unk08;  // src: GUESS (medium)
+    Struct_140baf4f0_traceCursor2* traceCursor2 = (Struct_140baf4f0_traceCursor2*)tlsValue2->traceCursor;  // src: GUESS (medium)
     if ((char*)traceCursor2 < (char*)tlsValue2->unk18) {
         traceCursor2->unk00 = str_Et;
         traceCursor2->unk08 = __rdtsc();
-        tlsValue2->unk08 = &traceCursor2->unk10;
+        tlsValue2->traceCursor = &traceCursor2->unk10;
     }
     if ((int)countFlags >= 0) {
         return ((void* (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, context, (countFlags & 0x3fffffffu) << 2);
@@ -379,11 +379,11 @@ void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) 
 void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUESS (medium) */, float timestep /* src: GUESS (high) */) {
     SKD_FN(140baf650);
     Struct_140baf650_tls* tls = (Struct_140baf650_tls*)TlsGetValue((hkMonitorStream_m_instance));
-    Struct_140baf650_p* p = (Struct_140baf650_p*)tls->unk08;
+    Struct_140baf650_p* p = (Struct_140baf650_p*)tls->pEnd;
     if ((uint64_t)p < tls->unk18) {
         p->unk00 = str_TtBGSGamebryoSequenceGeneratorUpdate;
         p->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&p->unk10;
+        tls->pEnd = (uint64_t)&p->unk10;
     }
 
     this->time += timestep;
@@ -474,11 +474,11 @@ void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUES
     }
 
     Struct_140baf650_tls* tlsEnd = (Struct_140baf650_tls*)TlsGetValue((hkMonitorStream_m_instance));
-    Struct_140baf650_pEnd* pEnd = (Struct_140baf650_pEnd*)tlsEnd->unk08;
+    Struct_140baf650_pEnd* pEnd = (Struct_140baf650_pEnd*)tlsEnd->pEnd;
     if ((uint64_t)pEnd < tlsEnd->unk18) {
         pEnd->unk00 = str_1419c09c0;
         pEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&pEnd->unk10;
+        tlsEnd->pEnd = (uint64_t)&pEnd->unk10;
     }
 }
 

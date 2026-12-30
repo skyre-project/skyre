@@ -254,7 +254,7 @@ struct Struct_141238fb0_rec {
     unsigned char _pad_0[0x28];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    unsigned int unk30;  // 30
+    unsigned int link;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141238fb0_rec) == 0x34, "Struct_141238fb0_rec layout");
 }
@@ -342,7 +342,7 @@ namespace {
 // Struct_14123b930_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123b930_v9 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123b930_v9) == 0x10, "Struct_14123b930_v9 layout");
 }
@@ -374,7 +374,7 @@ namespace {
 // Struct_14123e800_insertPos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e800_insertPos {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* nextLink;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123e800_insertPos) == 0x90, "Struct_14123e800_insertPos layout");
 }
@@ -383,7 +383,7 @@ namespace {
 // Struct_14123e800_nextInBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e800_nextInBucket {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* bucketIter;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123e800_nextInBucket) == 0x90, "Struct_14123e800_nextInBucket layout");
 }
@@ -405,10 +405,10 @@ struct Struct_14123e800_nextNode;
 namespace {
 // Struct_141238fb0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141238fb0_ent {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
+    unsigned long long entMesh;           // 00  src: GUESS (low)
+    unsigned short entTri;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int entEdge;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141238fb0_ent) == 0x18, "Struct_141238fb0_ent layout");
@@ -498,8 +498,8 @@ namespace {
 // Struct_14123d240_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14123d240_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long existingTask;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123d240_node) == 0x18, "Struct_14123d240_node layout");
 }
@@ -530,7 +530,7 @@ struct Struct_14123e800_iter {
     float unk00;                        // 00
     float unk04;                        // 04
     unsigned char _pad_8[0x88];
-    void* unk90;  // 90
+    void* insertPos;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123e800_iter) == 0x98, "Struct_14123e800_iter layout");
 }
@@ -558,7 +558,7 @@ struct Struct_14123b930_v42 {
     unsigned char _pad_0[0x4];
     float unk04;  // 04
     unsigned char _pad_8[0x10];
-    float unk18;                        // 18
+    float segmentC;                        // 18  src: GUESS (low)
     float unk1C;                        // 1C
     float unk20;                        // 20
     float unk24;                        // 24
@@ -608,7 +608,7 @@ namespace {
 struct Struct_14123d240_existingTask {
     float unk00;  // 00
     unsigned char _pad_4[0x84];
-    void* unk88;                        // 88
+    void* link;                        // 88  src: GUESS (low)
     unsigned long long unk90;           // 90
 };
 static_assert(sizeof(Struct_14123d240_existingTask) == 0x98, "Struct_14123d240_existingTask layout");
@@ -617,12 +617,12 @@ static_assert(sizeof(Struct_14123d240_existingTask) == 0x98, "Struct_14123d240_e
 namespace {
 // Struct_14123e800_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14123e800_node {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float startTime;                        // 00  src: GUESS (low)
+    float endTime;                        // 04  src: GUESS (low)
     unsigned char _pad_8[0x78];
     void* unk80;                        // 80
-    void* unk88;                        // 88
-    void* unk90;                        // 90
+    void* bucketSlot;                        // 88  src: GUESS (low)
+    void* nextNode;                        // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123e800_node) == 0x98, "Struct_14123e800_node layout");
 }
@@ -1271,7 +1271,7 @@ struct Struct_141239d30_v38 {
     float unk0C;                        // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x2C];
-    void* unk40;  // 40
+    void* avoidNode;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141239d30_v38) == 0x48, "Struct_141239d30_v38 layout");
 }
@@ -1282,7 +1282,7 @@ struct Struct_141239d30_v8 {
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
-    float unk10;                        // 10
+    float avoidRadius;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141239d30_v8) == 0x18, "Struct_141239d30_v8 layout");
@@ -1500,9 +1500,9 @@ void BSPathSmootherPOVSearch::AddPOVsFromTrianglePath() {
         do {
             u64 off = 0x18ull * i;  // src: GUESS (high) entry stride 0x18
             Struct_141238fb0_ent* ent = (Struct_141238fb0_ent*)((char*)E->unk08 + off);
-            u64 entMesh = ent->unk00;  // src: GUESS (medium)
-            u16 entTri = ent->unk08;  // src: GUESS (medium)
-            u32 entEdge = ent->unk10;  // src: GUESS (medium)
+            u64 entMesh = ent->entMesh;  // src: GUESS (medium)
+            u16 entTri = ent->entTri;  // src: GUESS (medium)
+            u32 entEdge = ent->entEdge;  // src: GUESS (medium)
             u16 o[2];
             BSNavmesh_GetEdge(entMesh, o, entTri, entEdge);
             char* pathData = ((char*)this->edges->unk08);  // src: GUESS (medium)
@@ -1592,7 +1592,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromTrianglePath() {
 
     for (u32 k = 0; k < leftArr.size; ++k) {
         Struct_141238fb0_rec* rec = (Struct_141238fb0_rec*)&((Struct_141238fb0_data_el*)leftArr.data)[(u64)k];  // src: GUESS (medium)
-        u32 link = rec->unk30;  // src: GUESS (medium)
+        u32 link = rec->link;  // src: GUESS (medium)
         if (link != 0xFFFFFFFFu) {
             u32 j = rec->unk28;  // src: GUESS (low)
             if (j < rightArr.size) {
@@ -1608,7 +1608,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromTrianglePath() {
     }
     for (u32 k = 0; k < rightArr.size; ++k) {
         Struct_141238fb0_rec* rec = (Struct_141238fb0_rec*)&((Struct_141238fb0_data_el_b*)rightArr.data)[(u64)k];  // src: GUESS (medium)
-        u32 link = rec->unk30;  // src: GUESS (medium)
+        u32 link = rec->link;  // src: GUESS (medium)
         if (link != 0xFFFFFFFFu) {
             u32 j = rec->unk28;  // src: GUESS (low)
             if (j < leftArr.size) {
@@ -1833,7 +1833,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
     int32_t* unk08 = (int32_t*)povSearchState->currentNode;
     Struct_14123b930_v9* unk80 = (Struct_14123b930_v9*)povSearchState->unk80;
     if (unk80)
-        unk80 = (Struct_14123b930_v9*)unk80->unk08;
+        unk80 = (Struct_14123b930_v9*)unk80->next;
 
     int32_t edgeSide = *unk08;
     int32_t savedEdgeSide = edgeSide;
@@ -2011,7 +2011,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                             savedNoEdges->unk6C = endInfo.y;
                             savedNoEdges->unk70 = endInfo.z;
 
-                            savedNoEdges->unk18 = segmentC;
+                            savedNoEdges->segmentC = segmentC;
                             savedNoEdges->unk1C = unk1C;
                             savedNoEdges->unk20 = unk20;
                             savedNoEdges->unk24 = unk24;
@@ -2341,21 +2341,21 @@ int BSPathSmootherPOVSearch::GetOrCreateAStarNode(unsigned long long key /* src:
         goto LABEL_5;
     node = (Struct_14123d240_node*)&((Struct_14123d240_unk10_el*)buckets)[bucketIdx];
     while (node->unk00 != key) {
-        node = (Struct_14123d240_node*)node->unk10;
+        node = (Struct_14123d240_node*)node->next;
         if ((unsigned long long*)node == (unsigned long long*)(*(void**)&this->nodeMapSentinel))
             goto LABEL_5;
     }
-    existingTask = (Struct_14123d240_existingTask*)node->unk08;
+    existingTask = (Struct_14123d240_existingTask*)node->existingTask;
     *outTask = (unsigned long long)existingTask;
     if (time < existingTask->unk00) {
         // Earlier time wins: unlink the task from its queue and re-set its time.
-        prevLink = (u64*)existingTask->unk88;
+        prevLink = (u64*)existingTask->link;
         if (prevLink)
             *prevLink = existingTask->unk90;
         nextLink = (Struct_14123d240_nextLink*)existingTask->unk90;
         if (nextLink)
-            nextLink->unk88 = (unsigned long long)existingTask->unk88;
-        existingTask->unk88 = 0;
+            nextLink->unk88 = (unsigned long long)existingTask->link;
+        existingTask->link = 0;
         existingTask->unk90 = 0;
         *(float*)*outTask = time;
         return 1;
@@ -2423,16 +2423,16 @@ bool BSPathSmootherPOVSearch::Update() {
             if (this->connectedNodesCapacity >= 0)
                 bucketBase = (char*)(*(void**)&this->connectedNodesData);
             Struct_14123e800_node* node = (Struct_14123e800_node*)*ARRAY_ELEMENT(char*, bucketBase, index);  // src: GUESS (medium)
-            void** prevNode = (void**)node->unk88;  // src: GUESS (medium)
-            float startTime = node->unk00;  // src: GUESS (medium)
-            float endTime = node->unk04;  // src: GUESS (medium)
+            void** prevNode = (void**)node->bucketSlot;  // src: GUESS (medium)
+            float startTime = node->startTime;  // src: GUESS (medium)
+            float endTime = node->endTime;  // src: GUESS (medium)
             if (prevNode)
-                *prevNode = node->unk90;
-            char** nextLink = (char**)&node->unk90;  // src: GUESS (medium)
-            Struct_14123e800_nextNode* nextNode = (Struct_14123e800_nextNode*)node->unk90;  // src: GUESS (medium)
+                *prevNode = node->nextNode;
+            char** nextLink = (char**)&node->nextNode;  // src: GUESS (medium)
+            Struct_14123e800_nextNode* nextNode = (Struct_14123e800_nextNode*)node->nextNode;  // src: GUESS (medium)
             if (nextNode)
-                nextNode->unk88 = node->unk88;
-            node->unk88 = 0;
+                nextNode->unk88 = node->bucketSlot;
+            node->bucketSlot = 0;
             *nextLink = 0;
             Struct_14123e800_cur* cur = (Struct_14123e800_cur*)(*(void**)&this->lastSearchedNode);  // src: GUESS (medium)
             if (cur->unk00 > startTime) {
@@ -2441,7 +2441,7 @@ bool BSPathSmootherPOVSearch::Update() {
             }
             if ((char*)cur->unk80 == (char*)node)
                 break;
-            float endKey = node->unk04 + node->unk00;  // src: GUESS (medium)
+            float endKey = node->endTime + node->startTime;  // src: GUESS (medium)
             node->unk80 = cur;
             float rangeLimit = *(float*)&this->searchQueueMaxFitness;  // src: GUESS (medium)
             unsigned bucketIndex;  // src: GUESS (medium)
@@ -2457,17 +2457,17 @@ bool BSPathSmootherPOVSearch::Update() {
                     insertPos = (Struct_14123e800_insertPos*)iter;
                     if ((float)(iter->unk04 + iter->unk00) >= endKey)
                         break;
-                    bucketSlot = &iter->unk90;
-                    insertPos = (Struct_14123e800_insertPos*)iter->unk90;
+                    bucketSlot = &iter->insertPos;
+                    insertPos = (Struct_14123e800_insertPos*)iter->insertPos;
                     iter = (Struct_14123e800_iter*)insertPos;
                 } while (insertPos);
                 if (insertPos) {
-                    insertPos->unk88 = nextLink;
+                    insertPos->nextLink = nextLink;
                     insertPos = (Struct_14123e800_insertPos*)*bucketSlot;
                 }
             }
             *nextLink = (char*)insertPos;
-            node->unk88 = bucketSlot;
+            node->bucketSlot = bucketSlot;
             *bucketSlot = node;
             if (endTime < ((Struct_14123e800_bestNodeSoFar*)(*(void**)&this->bestNodeSoFar))->unk04)
                 *(void**)&this->bestNodeSoFar = node;
@@ -2490,7 +2490,7 @@ LABEL_32: {
     popped = (Struct_14123e800_popped*)*bucketIter;
     char* newHead;  // src: GUESS (medium)
     if (nextInBucket) {
-        nextInBucket->unk88 = bucketIter;
+        nextInBucket->bucketIter = bucketIter;
         newHead = ((Struct_14123e800_bucketIter*)(*bucketIter))->unk90;
     } else {
         newHead = 0;
@@ -2587,7 +2587,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             *(u32*)&avoidNode->unk04 = e->unk00;
             *(u32*)&avoidNode->unk08 = e->unk04;
             *(u32*)&avoidNode->unk0C = e->unk08;
-            avoidNode->unk10 = (((PathingRequest*)this->request)->actorAttributes.radius + e->unk18) + 5.0f;
+            avoidNode->avoidRadius = (((PathingRequest*)this->request)->actorAttributes.radius + e->unk18) + 5.0f;
             PushPtr_141239d30((char*)&this->avoidNodePOVs, (char*)avoidNode);
             void* lst = this->tracker;
             if (lst)
@@ -2600,7 +2600,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             float unk0C = avoidNode->unk0C;
             float deltaZ = this->startTriLocationLocation.z - unk0C;
             float distanceSquared = deltaY * deltaY + deltaX * deltaX;
-            float unk10 = avoidNode->unk10;
+            float unk10 = avoidNode->avoidRadius;
             if (distanceSquared < unk10 * unk10) {
                 bool go = true;
                 if (!(distanceSquared > 0.010000001f)) {
@@ -2623,7 +2623,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                     cornerNode->unk08 = cornerY;
                     cornerNode->unk0C = cornerZ;
                     cornerNode->unk10 = 0;
-                    cornerNode->unk40 = avoidNode;
+                    cornerNode->avoidNode = avoidNode;
                     PushPtr_141239d30((char*)&this->avoidNodeHelpers, (char*)cornerNode);
                 }
             }
@@ -2632,7 +2632,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             float goalDeltaY = this->goalTriLocationLocation.y - avoidNode->unk08;
             float goalDeltaZ = this->goalTriLocationLocation.z - avoidNode->unk0C;
             float goalDistSq = goalDeltaY * goalDeltaY + goalDeltaX * goalDeltaX;
-            float avoidRadius = avoidNode->unk10;
+            float avoidRadius = avoidNode->avoidRadius;
             if (goalDistSq < avoidRadius * avoidRadius) {
                 avoidNode->unk00 = 4;
                 bool go = true;
@@ -2656,7 +2656,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                     goalCornerNode->unk08 = goalCornerY;
                     goalCornerNode->unk0C = goalCornerZ;
                     goalCornerNode->unk10 = 0;
-                    goalCornerNode->unk40 = avoidNode;
+                    goalCornerNode->avoidNode = avoidNode;
                     PushPtr_141239d30((char*)&this->avoidNodeHelpers, (char*)goalCornerNode);
                 }
             }

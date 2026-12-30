@@ -45,7 +45,7 @@ namespace {
 struct Struct_140d3d630_v17 {
     unsigned char _pad_0[0x10];
     long long movedKey;                    // 10  src: GUESS (low)
-    long long unk18;                    // 18
+    long long homeSlot;                    // 18  src: GUESS (medium)
     long long unk20;                    // 20
 };
 static_assert(sizeof(Struct_140d3d630_v17) == 0x28, "Struct_140d3d630_v17 layout");
@@ -109,7 +109,7 @@ L6: {
                 i = *previousLink;
             }
             entry->movedKey = movedKey;
-            entry->unk18 = e->homeSlot;
+            entry->homeSlot = e->homeSlot;
             __int64 unk20 = e->replacedRef;
             if (unk20) {
                 RefCountImpl_AddRef((void*)e->replacedRef);

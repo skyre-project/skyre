@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_14159fbf0_a_fileId) == 0x20, "Struct_14159fbf0_a_fil
 namespace {
 // Struct_14159fbf0_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159fbf0_s2 {
-    char* unk00;                        // 00
+    char* tailPtr;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
     long long unk18;                    // 18
@@ -116,8 +116,8 @@ namespace {
 struct Struct_14159ff60_tag {
     void* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long tagLength;                    // 10  src: GUESS (low)
+    long long capacity;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159ff60_tag) == 0x20, "Struct_14159ff60_tag layout");
 }
@@ -201,7 +201,7 @@ FutBinaryFileC* FutBinaryFileC::Construct_14159fbf0(char* a_fileId /* name src: 
     EH(EmptyFunction_a6bb0("e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\facegen\\binaryfile.cpp", 0x1E));
   this->fptr = 0;
   char* tailPtr = (char*)fileIdStr;  // src: GUESS (medium) data pointer of the +0x28 string, inline if short
-  if (0xF < (unsigned long long)fileIdStr->unk18) tailPtr = fileIdStr->unk00;
+  if (0xF < (unsigned long long)fileIdStr->unk18) tailPtr = fileIdStr->tailPtr;
   tailPtr[5] = 0x30;
   return this;
 }
@@ -287,7 +287,7 @@ bool FutBinaryFileC::openForRead(Struct_14159ff60* a_fname /* name src: FO4_PDB 
 
         Struct_14159ff60_tag* tag = (Struct_14159ff60_tag*)((long long*)this + 5);                              // std::string at +0x28
         char* tagData = (char*)tag;                             // src: GUESS (medium)
-        if ((unsigned long long)tag->unk18 >= 0x10) tagData = (char*)tag->unk00;
+        if ((unsigned long long)tag->capacity >= 0x10) tagData = (char*)tag->unk00;
         copy[5] = tagData[5];
         u64 len = -1;        // src: GUESS (medium)
         do {
@@ -295,12 +295,12 @@ bool FutBinaryFileC::openForRead(Struct_14159ff60* a_fname /* name src: FO4_PDB 
         } while (copy[len] != 0);
 
         const char* cmp = (const char*)tag;                     // src: GUESS (medium)
-        if ((unsigned long long)tag->unk18 >= 0x10) cmp = (const char*)tag->unk00;
-        unsigned long long tagLen = tag->unk10; // src: GUESS (medium)
+        if ((unsigned long long)tag->capacity >= 0x10) cmp = (const char*)tag->unk00;
+        unsigned long long tagLen = tag->tagLength; // src: GUESS (medium)
         int err = 0;                                            // src: GUESS (medium)
         if (tagLen == len && memcmp(cmp, copy, tagLen) == 0) {
             signed char ver = buf[5];              // src: GUESS (medium)
-            unsigned long long cap = tag->unk18;  // src: GUESS (medium)
+            unsigned long long cap = tag->capacity;  // src: GUESS (medium)
             bool accept = true;                                 // src: GUESS (medium)
             if (ver > 0x30) {
                 const char* cur = (const char*)tag;             // src: GUESS (medium)

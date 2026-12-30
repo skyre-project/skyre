@@ -73,7 +73,7 @@ struct Struct_1408cca50_clone {
     unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
     unsigned int unk118;                // 118
     unsigned char _pad_11C[0x4];
-    void* unk120;                       // 120
+    void* ref;                       // 120  src: GUESS (medium)
     unsigned int unk128;                // 128
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
@@ -341,7 +341,7 @@ void* CombatPathT_Generic_SearchWander_Standard_None::CloneRequest_1408cca50() {
         clone->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
         // Copy the request fields; the two embedded refcounted pointers get an extra reference.
         clone->unk118 = src->unk118;
-        clone->unk120 = src->ref;
+        clone->ref = src->ref;
         srcRef = src->ref;
         if (srcRef)
             _InterlockedIncrement((volatile long*)&srcRef->unk80);

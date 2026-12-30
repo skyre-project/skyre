@@ -83,7 +83,7 @@ namespace {
 // Struct_1402e6190_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e6190_chain {
     unsigned char _pad_0[0x8];
-    Struct_1402e6190_chain* unk08;  // 08
+    Struct_1402e6190_chain* next;  // 08  src: GUESS (medium)
 };
 }
 extern "C" void TESObjectREFR_DetachAddonNodes(NiNode* root);  // 1402e6190
@@ -285,7 +285,7 @@ void TESObjectREFR::DetachAddonNodes(NiNode* self) {
                         found = true;
                         break;
                     }
-                    chain = chain->unk08;
+                    chain = chain->next;
                 }
                 if (found) {
                     // remove self slot; the next child shifts into index, so do not advance

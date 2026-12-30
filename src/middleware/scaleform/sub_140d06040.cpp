@@ -73,7 +73,7 @@ namespace {
 struct Struct_140d06040_v26 {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    unsigned long long unk18;           // 18
+    unsigned long long slotIndex;           // 18  src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d06040_v26) == 0x28, "Struct_140d06040_v26 layout");
@@ -191,7 +191,7 @@ place:
     Struct_140d06040_v26* freeEntry = (Struct_140d06040_v26*)((Struct_140d06040_v19_el*)saved)[freeIndex].unk00;
     if (unk18 == slotIndex) {
         freeEntry->unk10 = unk10;
-        freeEntry->unk18 = unk00->slotIndex;
+        freeEntry->slotIndex = unk00->slotIndex;
         _mm_storeu_si128((__m128i*)&freeEntry->unk20, _mm_loadu_si128((const __m128i*)&unk00->unk20));
         __m128i replacedKey = _mm_loadu_si128(key);
         unk00->freeIndex = freeIndex;
@@ -203,7 +203,7 @@ place:
             chainLink = (unsigned long long*)(&((Struct_140d06040_v19_el*)saved)[i].unk10);
         }
         freeEntry->unk10 = unk10;
-        freeEntry->unk18 = unk00->slotIndex;
+        freeEntry->slotIndex = unk00->slotIndex;
         _mm_storeu_si128((__m128i*)&freeEntry->unk20, _mm_loadu_si128((const __m128i*)&unk00->unk20));
         *chainLink = freeIndex;
         __m128i chainedKey = _mm_loadu_si128(key);

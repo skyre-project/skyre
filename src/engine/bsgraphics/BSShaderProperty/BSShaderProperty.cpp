@@ -205,7 +205,7 @@ struct Struct_1414e81f0_c {
     unsigned char _pad_0[0x118];
     void* unk118;                       // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;              // 122
+    unsigned short count;              // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1414e81f0_c) == 0x128, "Struct_1414e81f0_c layout");
@@ -228,7 +228,7 @@ namespace {
 struct Struct_1414e8390_entry {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    Struct_1414e8390_entry* unk08;      // 08
+    Struct_1414e8390_entry* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e8390_entry) == 0x10, "Struct_1414e8390_entry layout");
 }
@@ -602,8 +602,8 @@ unsigned char BSShaderProperty::SetFlagRecurse(NiAVObject* self, unsigned idx, u
       Struct_1414e81f0_c* c = (Struct_1414e81f0_c*)(char *)self->AsNode();
       if (c != nullptr) {
         long long off = 0;
-        if ((unsigned short)off < c->unk122) {
-          unsigned long long cnt = c->unk122;
+        if ((unsigned short)off < c->count) {
+          unsigned long long cnt = c->count;
           do {
             NiAVObject* child = (NiAVObject*)*(void***)(off + (char*)c->unk118);
             if (child != nullptr) {
@@ -726,13 +726,13 @@ long long BSShaderProperty::IncrementCount(unsigned id /* src: GUESS (medium) */
     char* buckets = (char*)map->entries;
     if (buckets) {
         Struct_1414e8390_entry* entry = (Struct_1414e8390_entry*)(buckets + 0x10 * (unsigned long long)(hash & (map->capacity - 1)));  // src: GUESS (medium)
-        if (entry->unk08) {
+        if (entry->next) {
             for (;;) {
                 if (entry->unk00 == id) {
                     cur = entry->unk04;
                     break;
                 }
-                entry = entry->unk08;
+                entry = entry->next;
                 if ((char*)entry == (char*)map->sentinel)
                     break;
             }

@@ -20,7 +20,7 @@ namespace {
 // Struct_1410eb7f0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410eb7f0_next {
     unsigned char _pad_0[0xE08];
-    Struct_1410eb7f0_prev* unkE08;      // E08
+    Struct_1410eb7f0_prev* prev;      // E08  src: GUESS (medium)
     Struct_1410eb7f0_next* unkE10;      // E10
 };
 static_assert(sizeof(Struct_1410eb7f0_next) == 0xE18, "Struct_1410eb7f0_next layout");
@@ -59,7 +59,7 @@ extern "C" void sub_1410eb7f0(Struct_1410eb7f0_listHead* listHead /* src: GUESS 
             *(void**)&listHead->next = next;
         Struct_1410eb7f0_next* nextNode = (Struct_1410eb7f0_next*)node->unkE10;  // src: GUESS (medium)
         if (nextNode)
-            *(char**)&nextNode->unkE08 = (char*)node->prev;
+            *(char**)&nextNode->prev = (char*)node->prev;
         // Free the unlinked node through the global allocator (vtable slot 2, size 0xE20).
         ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->blockFree)(hkContainerHeapAllocator_s_alloc, node, 0xE20);
     }

@@ -361,7 +361,7 @@ static_assert(sizeof(Struct_1404ecf40_popped) == 0x60, "Struct_1404ecf40_popped 
 namespace {
 // Struct_1404ecf40_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ecf40_prev {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ecf40_prev) == 0x8, "Struct_1404ecf40_prev layout");
 }
@@ -939,7 +939,7 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
             if (node->unk00 > 0.0f) {
                 Struct_1404ecf40_prev* prev = (Struct_1404ecf40_prev*)node->prev;  // src: GUESS (low)
                 if (prev) {
-                    prev->unk00 = node->next;
+                    prev->next = node->next;
                 }
                 Struct_1404ecf40_next* next = (Struct_1404ecf40_next*)node->next;  // src: GUESS (low)
                 if (next) {

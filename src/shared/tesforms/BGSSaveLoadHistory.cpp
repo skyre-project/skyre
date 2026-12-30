@@ -93,9 +93,9 @@ namespace {
 // Struct_14061fef0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061fef0_a1 {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int index;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int stamp;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14061fef0_a1) == 0x18, "Struct_14061fef0_a1 layout");
@@ -302,13 +302,13 @@ void BGSSaveLoadHistory::SwapEntries(void* a2__p) {
     SKD_FN(14061fef0);
     Struct_14061fef0_a1* entryA = (Struct_14061fef0_a1*)this;
     Struct_14061fef0_a1* entryB = (Struct_14061fef0_a1*)a2__p;
-    uint32_t savedStamp = entryB->unk10;
-    entryB->unk10 = entryA->unk10;
-    entryA->unk10 = savedStamp;
+    uint32_t savedStamp = entryB->stamp;
+    entryB->stamp = entryA->stamp;
+    entryA->stamp = savedStamp;
 
-    uint32_t savedIndex = entryB->unk08;
-    entryB->unk08 = entryA->unk08;
-    entryA->unk08 = savedIndex;
+    uint32_t savedIndex = entryB->index;
+    entryB->index = entryA->index;
+    entryA->index = savedIndex;
 
     uint64_t t00_a1 = entryA->unk00;
     uint64_t t00_a2 = entryB->unk00;

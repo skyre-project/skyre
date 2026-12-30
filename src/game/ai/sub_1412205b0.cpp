@@ -16,7 +16,7 @@ namespace {
 struct Struct_1412205b0_oldBuckets {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long retval;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412205b0_oldBuckets) == 0x18, "Struct_1412205b0_oldBuckets layout");
 }
@@ -93,7 +93,7 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
     if (oldBuckets && oldCapacity) {
         do {
             --oldCapacity;
-            if (oldBuckets->unk10) {
+            if (oldBuckets->retval) {
                 int hash;  // src: GUESS (medium)
                 retval = BSCRC32_GenerateCRC_e2510(&hash, oldBuckets, 1);  // src: GUESS (low)
                 char* buckets = (char*)self->unk318;  // src: GUESS (medium)
@@ -123,7 +123,7 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                             if (freeSlot) {
                                 freeSlot->unk00 = *(long long*)oldBuckets;
                                 freeSlot->unk08 = oldBuckets->unk08;
-                                *(long long*)&freeSlot->retval = oldBuckets->unk10;
+                                *(long long*)&freeSlot->retval = oldBuckets->retval;
                                 retval = node->unk10;
                                 *(long long*)&freeSlot->retval = retval;
                                 node->unk10 = (long long)freeSlot;
@@ -147,14 +147,14 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                             prev->freeSlot = (char*)freeSlot;
                             node->unk00 = *(long long*)oldBuckets;
                             node->unk08 = oldBuckets->unk08;
-                            node->unk10 = oldBuckets->unk10;
+                            node->unk10 = oldBuckets->retval;
                             retval = self->unk10;
                             node->unk10 = retval;
                         }
                     } else {
                         node->unk00 = *(long long*)oldBuckets;
                         node->unk08 = oldBuckets->unk08;
-                        node->unk10 = oldBuckets->unk10;
+                        node->unk10 = oldBuckets->retval;
                         retval = self->unk10;
                         node->unk10 = retval;
                         --self->unk08;

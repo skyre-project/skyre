@@ -98,7 +98,7 @@ namespace {
 // Struct_1410fb610_fpNext2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb610_fpNext2 {
     unsigned char _pad_0[0x1008];
-    char* unk1008;  // 1008
+    char* fpPrev;  // 1008  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410fb610_fpNext2) == 0x1010, "Struct_1410fb610_fpNext2 layout");
 }
@@ -116,7 +116,7 @@ namespace {
 // Struct_1410fb610_pNext2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb610_pNext2 {
     unsigned char _pad_0[0xA08];
-    char* unkA08;  // A08
+    char* pPrev;  // A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410fb610_pNext2) == 0xA10, "Struct_1410fb610_pNext2 layout");
 }
@@ -278,7 +278,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
                     hull->unk20 = pNext;
                 Struct_1410fb610_pNext2* pNext2 = (Struct_1410fb610_pNext2*)page->pNext;
                 if (pNext2)
-                    pNext2->unkA08 = (char*)page->pPrev;
+                    pNext2->pPrev = (char*)page->pPrev;
                 (*(void(__fastcall**)(void*, char*, uint32_t))((Struct_1410fb610_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk10)(
                     &hkContainerHeapAllocator_s_alloc, (char*)page, 0xA20);
             }
@@ -305,7 +305,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
             hull->unk38 = fpNext;
         Struct_1410fb610_fpNext2* fpNext2 = (Struct_1410fb610_fpNext2*)fPage->fpNext;
         if (fpNext2)
-            fpNext2->unk1008 = (char*)fPage->fpPrev;
+            fpNext2->fpPrev = (char*)fPage->fpPrev;
         (*(void(__fastcall**)(void*, char*, uint32_t))((Struct_1410fb610_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk10)(
             &hkContainerHeapAllocator_s_alloc, (char*)fPage, 0x1020);
     }

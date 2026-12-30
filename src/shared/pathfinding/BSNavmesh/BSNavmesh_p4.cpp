@@ -16,9 +16,9 @@ struct Struct_centroidDist2_verts_el {
 namespace {
 // Struct_1411e3200_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e3200_cand {
-    long long unk00;  // 00
+    long long list;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411e3200_cand) == 0x18, "Struct_1411e3200_cand layout");
 }
@@ -52,7 +52,7 @@ bool BSNavmesh::FindClosestTriangleForLocation(float* pos /* src: GUESS (medium)
     BSNavmeshGrid_GetTriangleData(&this->meshGrid, pos, &cand);
     char* verts = ((char*)this->vertices.data);  // src: GUESS (medium)
     char* tris = ((char*)this->triangles.data);  // src: GUESS (medium)
-    if (cand == 0 || (int)cand->unk10 == 0) {
+    if (cand == 0 || (int)cand->count == 0) {
         unsigned short n = *(unsigned short*)&this->triangles.size;  // src: GUESS (medium)
         for (unsigned short i = 0; i < n; i++) {  // src: GUESS (high)
             float d = centroidDist2(verts, (unsigned short*)&((clib::BSNavmeshTriangle*)tris)[(unsigned long long)i], pos);  // src: GUESS (medium)
@@ -69,8 +69,8 @@ bool BSNavmesh::FindClosestTriangleForLocation(float* pos /* src: GUESS (medium)
     char anyHit = 0;  // src: GUESS (medium)
     bool stop = false;  // src: GUESS (medium)
     float fBestH = *(float*)&fmaxBits;  // src: GUESS (high)
-    unsigned short cnt = (unsigned short)(int)cand->unk10;  // src: GUESS (medium)
-    unsigned short* list = (unsigned short*)cand->unk00;  // src: GUESS (medium)
+    unsigned short cnt = (unsigned short)(int)cand->count;  // src: GUESS (medium)
+    unsigned short* list = (unsigned short*)cand->list;  // src: GUESS (medium)
     for (unsigned short k = 0; k < cnt; k++) {  // src: GUESS (high)
         if (stop) break;
         unsigned short idx = list[k];  // src: GUESS (medium)

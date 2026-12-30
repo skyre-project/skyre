@@ -70,7 +70,7 @@ namespace {
 // Struct_140261490_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140261490_p1 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* subObjectRef;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140261490_p1) == 0x38, "Struct_140261490_p1 layout");
 }
@@ -530,7 +530,7 @@ void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */
         }
         TESModelDB_TESQueuedHandles_AddRequest(*collectionHandle, subObjectRef, local);
     }
-    Struct_140261490_lVar4* subObjectRef = (Struct_140261490_lVar4*)explosionView->unk30;
+    Struct_140261490_lVar4* subObjectRef = (Struct_140261490_lVar4*)explosionView->subObjectRef;
     if (subObjectRef != nullptr) {
         Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&subObjectRef->unk20;
         ((void (*)(void*, void*, unsigned int, void*))obj->unk20)(&subObjectRef->unk20, queuedCollection, ioPriority, queuedFileRef);

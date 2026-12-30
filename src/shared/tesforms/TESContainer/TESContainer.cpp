@@ -122,10 +122,10 @@ struct ScrapFunctor {
 namespace {
 // Struct_1401e0450_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e0450_entry {
-    int unk00;  // 00
+    int delta;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* entryChild;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e0450_entry) == 0x18, "Struct_1401e0450_entry layout");
 }
@@ -471,7 +471,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
         entry = (Struct_1401e0450_entry*)((char**)list->containerObjects)[(unsigned long long)i];
         if (!entry || entry->unk08 != key)
             continue;
-        ContainerEntryRecord* entryChild = (ContainerEntryRecord*)entry->unk10;  // src: GUESS (medium)
+        ContainerEntryRecord* entryChild = (ContainerEntryRecord*)entry->entryChild;  // src: GUESS (medium)
         bool keysMatch;  // src: GUESS (medium)
         if (entryChild) {
             if (!subKey)
@@ -482,7 +482,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
         }
         if (keysMatch) {
             // Existing entry matched: bump its refcount and return it.
-            entry->unk00 += delta;
+            entry->delta += delta;
             return entry;  // src: GUESS (low)
         }
     }
@@ -498,7 +498,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
     } else {
         entry = 0;
     }
-    entry->unk00 = delta;
+    entry->delta = delta;
     entry->unk08 = key;
     if (subKey) {
         char* newChild = 0;  // src: GUESS (medium)
@@ -507,7 +507,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
         Opaque_1401e0450_rawAlloc2* rawAlloc2 = (Opaque_1401e0450_rawAlloc2*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
         if (rawAlloc2)
             newChild = ContainerItemExtra_ctor(rawAlloc2);
-        entry->unk10 = newChild;
+        entry->entryChild = newChild;
         ContainerItemExtra_Copy(newChild, subKey);
     }
     TESContainer_AddToHead(list, entry);  // src: GUESS (low)

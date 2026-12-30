@@ -146,7 +146,7 @@ namespace {
 // Struct_1403bc130_layer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403bc130_layer {
     unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned short index;               // 04  src: GUESS (low)
     unsigned short unk06;               // 06
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
@@ -621,7 +621,7 @@ namespace {
 // Struct_1403c8870_info_1403c8870: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c8870_info_1403c8870 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int level;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1403c8870_info_1403c8870) == 0x38, "Struct_1403c8870_info layout");
@@ -630,7 +630,7 @@ namespace {
 // Struct_1403c8870_slotEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c8870_slotEntry {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* entryTable;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c8870_slotEntry) == 0x98, "Struct_1403c8870_slotEntry layout");
 }
@@ -641,7 +641,7 @@ struct Struct_1403c8870_src {
     char unk02;                         // 02
     unsigned char _pad_3[0x5];
     unsigned char unk08[0x10];               // 08  src: SHAPE (embedded object: address only)
-    Struct_1403c8870_info_1403c8870* unk18;  // 18
+    Struct_1403c8870_info_1403c8870* info;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c8870_src) == 0x20, "Struct_1403c8870_src layout");
 }
@@ -679,8 +679,8 @@ namespace {
 // Struct_1403c8870_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8870_rec {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
+    unsigned int level;                 // 08  src: GUESS (low)
+    float magnitude;                        // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -776,7 +776,7 @@ namespace {
 // Struct_1403beed0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403beed0_owner {
     unsigned char _pad_0[0x308];
-    long long unk308;  // 308
+    long long ownerSub;  // 308  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403beed0_owner) == 0x310, "Struct_1403beed0_owner layout");
 }
@@ -970,8 +970,8 @@ namespace {
 // Struct_1403c6bd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c6bd0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
+    unsigned int tintVal;                 // 08  src: GUESS (low)
+    float alpha;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c6bd0_entry) == 0x10, "Struct_1403c6bd0_entry layout");
 }
@@ -1271,7 +1271,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             Struct_1403bc130_layer* layer = (Struct_1403bc130_layer*)MemoryManager_Allocate_0b9f0(0xc);
             if (layer) {
                 layer->unk00 = 0xffffffffu;
-                layer->unk04 = idx;
+                layer->index = idx;
                 layer->unk06 = 0xffff;
                 layer->unk08 = 0;
             } else {
@@ -1909,7 +1909,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                 race2 = (char*)self->race;
                 slotEntry = (Struct_1403c8870_slotEntry*)*(char**)(race2 + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
                 if (slotEntry) {
-                    entryTable = (Struct_1403c8870_entryTable*)slotEntry->unk90;
+                    entryTable = (Struct_1403c8870_entryTable*)slotEntry->entryTable;
                     if (entryTable) {
                         if (i < entryTable->unk10) {
                             src = (Struct_1403c8870_src*)((char**)entryTable->unk00)[i];
@@ -1940,21 +1940,21 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                                             layer = prevLayer;
                                         ++layerIdx;
                                         if (layer) {
-                                            rec->unk0C = (float)(signed char)layer->unk08 * scale;
-                                            rec->unk08 = layer->unk00;
+                                            rec->magnitude = (float)(signed char)layer->unk08 * scale;
+                                            rec->level = layer->unk00;
                                             goto LABEL_30;
                                         }
                                     }
                                 }
                                 {
-                                    Struct_1403c8870_info_1403c8870* info = src->unk18;  // src: GUESS (low)
+                                    Struct_1403c8870_info_1403c8870* info = src->info;  // src: GUESS (low)
                                     if (info)
-                                        level = info->unk30;
+                                        level = info->level;
                                     else
                                         level = 0xFFFFFFFFu;
-                                    rec->unk08 = level;
+                                    rec->level = level;
                                     magnitude = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)src);
-                                    rec->unk0C = magnitude;
+                                    rec->magnitude = magnitude;
                                 }
                             LABEL_30:
                                 allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2103,7 +2103,7 @@ BSEventNotifyControl TESNPC::ProcessEvent_1403beed0(MenuOpenCloseEvent* a_event 
     if (*(long long*)a_event == ((long long)g_pInterfaceStrings->containerMenu.data) && !*(char*)&a_event->opening) {
         Struct_1403beed0_owner* owner = (Struct_1403beed0_owner*)((Struct_1403beed0_self*)self)[-1].unk00;  // src: GUESS (low) -- object at self-0x30
         if (owner) {
-            BGSSoundDescriptorForm* ownerSub = (BGSSoundDescriptorForm*)owner->unk308;  // src: GUESS (low) -- sub-object at +0x308
+            BGSSoundDescriptorForm* ownerSub = (BGSSoundDescriptorForm*)owner->ownerSub;  // src: GUESS (low) -- sub-object at +0x308
             if (ownerSub)
                 BGSAudio_PlayOneShot_598c0(ownerSub, 0, (void*)&((TESObjectREFR*)(*(long long*)&g_pPlayer))->data.location.x, 0);  // BSAudioManager::PlayObjectSound
         }
@@ -2413,8 +2413,8 @@ after_lookup:
     if (tintArr->unk10 > 0) {
         do {
             Struct_1403c6bd0_entry* entry = (Struct_1403c6bd0_entry*)((char**)tintArr->unk00)[idx];
-            float alpha = entry->unk0C;
-            unsigned int tintVal = entry->unk08;
+            float alpha = entry->alpha;
+            unsigned int tintVal = entry->tintVal;
             crt_sprintf_s_18990(Buffer, 0x100u, "TintMask%d:%08X:%f\r\n", idx, tintVal, static_cast<double>(alpha));
             BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
             ++idx;

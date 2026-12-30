@@ -45,7 +45,7 @@ namespace {
 struct Struct_140e035d0_v16 {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long homeSlot;           // 18  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -82,7 +82,7 @@ LABEL_6:
         unsigned __int64 unk18 = slot->homeSlot;
         if (unk18 == homeSlot) {
             unk00->unk10 = unk10;
-            unk00->unk18 = slot->homeSlot;
+            unk00->homeSlot = slot->homeSlot;
             unk00->unk20 = slot->unk20;
             result = *key;
             slot->freeSlot = freeSlot;
@@ -92,7 +92,7 @@ LABEL_6:
             for (; *previousLink != homeSlot; i = *previousLink)
                 previousLink = &((unsigned long long*)tb)[3 * i + 2];
             unk00->unk10 = unk10;
-            unk00->unk18 = slot->homeSlot;
+            unk00->homeSlot = slot->homeSlot;
             unk00->unk20 = slot->unk20;
             *previousLink = freeSlot;
             result = *key;

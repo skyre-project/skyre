@@ -38,7 +38,7 @@ namespace {
 // Struct_14073de90_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073de90_freeSlot {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073de90_freeSlot) == 0x18, "Struct_14073de90_freeSlot layout");
 }
@@ -125,7 +125,7 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            freeSlot->unk10 = (char*)home->freeSlot;
+                            freeSlot->freeSlot = (char*)home->freeSlot;
                             home->freeSlot = freeSlot;
                         } else {
                             // occupant is misplaced: move it out and take its slot

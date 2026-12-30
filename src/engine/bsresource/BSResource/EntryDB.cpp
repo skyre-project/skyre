@@ -236,7 +236,7 @@ struct Struct_1402454a0_base {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
     unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
-    unsigned int unk1F0;                // 1F0
+    unsigned int bucketIndex;                // 1F0  src: GUESS (low)
     unsigned char _pad_1F4[0x44];
     unsigned char unk238[0x8];  // 238  src: SHAPE (embedded object: address only)
 };
@@ -368,7 +368,7 @@ struct Struct_1402454a0_bucket {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* queueHead;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402454a0_bucket) == 0x18, "Struct_1402454a0_bucket layout");
 }
@@ -388,9 +388,9 @@ namespace {
 // Struct_1402454a0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402454a0_item {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int packedState;                 // 0C  src: GUESS (low)
     void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned long long queueHead;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402454a0_item) == 0x20, "Struct_1402454a0_item layout");
 }
@@ -401,7 +401,7 @@ struct Struct_140245b00_node {
     unsigned char _pad_0[0xC];
     int unk0C;                          // 0C
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long listHead;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140245b00_node) == 0x20, "Struct_140245b00_node layout");
 }
@@ -410,7 +410,7 @@ namespace {
 // Struct_14042b4e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042b4e0_node {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int flags;                 // 0C  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
 };
@@ -423,7 +423,7 @@ struct Struct_14042b680_task {
     unsigned char _pad_0[0xC];
     int unk0C;                          // 0C
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long listHead;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042b680_task) == 0x20, "Struct_14042b680_task layout");
 }
@@ -594,14 +594,14 @@ EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) 
     Struct_1402454a0_base* base = (Struct_1402454a0_base*)this;  // src: GUESS (medium) byte view of self for field offsets
     base->unk00 = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
     s64 remaining = 8;  // src: GUESS (medium) loop count over the 8 buckets
-    _m_prefetchw(&base->unk1F0);
+    _m_prefetchw(&base->bucketIndex);
     do {
         unsigned bucketIndex;  // src: GUESS (medium) head index, advanced atomically
         long headSigned;  // src: GUESS (medium) signed copy used for the CAS compare
         do {
-            bucketIndex = base->unk1F0;
+            bucketIndex = base->bucketIndex;
             headSigned = bucketIndex;
-        } while (headSigned != _InterlockedCompareExchange((long*)&base->unk1F0, (bucketIndex + 1) & 7, headSigned));
+        } while (headSigned != _InterlockedCompareExchange((long*)&base->bucketIndex, (bucketIndex + 1) & 7, headSigned));
         unsigned long long bucketOffset = (unsigned long long)bucketIndex * 3;  // src: GUESS (low) 24-byte bucket stride
         Struct_1402454a0_item* item = 0;  // src: GUESS (medium) dequeued node
         Struct_1402454a0_bucket* bucket = (Struct_1402454a0_bucket*)&((Struct_1402454a0_unk130_el*)(((Struct_1402454a0_base_2*)base)->unk130))[bucketOffset];  // src: GUESS (medium) bucket spinlock and queue head
@@ -614,11 +614,11 @@ EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) 
             char gotItem;  // src: GUESS (medium) nonzero when a node was dequeued
             if (node) {
                 item = node;
-                *queueHead = node->unk18;
-                node->unk18 = 0;
+                *queueHead = node->queueHead;
+                node->queueHead = 0;
                 gotItem = 1;
                 if (!*queueHead)
-                    bucket->unk10 = queueHead;
+                    bucket->queueHead = queueHead;
             } else {
                 gotItem = 0;
             }
@@ -629,11 +629,11 @@ EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) 
             Opaque_1402454a0_payload* payload = (Opaque_1402454a0_payload*)item->unk10;  // src: GUESS (medium) payload pointer of dequeued node
             item->unk10 = 0;
             BSResourcePool_ReturnSlot((unsigned long long)&base->unk238, (unsigned long long)payload);
-            unsigned packedState = item->unk0C;  // src: GUESS (medium) packed refcount/state word
+            unsigned packedState = item->packedState;  // src: GUESS (medium) packed refcount/state word
             unsigned expected;  // src: GUESS (medium) previous value for the CAS loop
             do {
                 expected = packedState;
-                packedState = _InterlockedCompareExchange((long*)&item->unk0C,
+                packedState = _InterlockedCompareExchange((long*)&item->packedState,
                                                           (packedState & 0x7FFFFFF) | 0x50000000, packedState);
             } while (packedState != expected);
         }
@@ -879,11 +879,11 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
             node->unk10 = 0;
             ModelDatabase_FreeLoadRequest(&base->unk238, payload);
             // clear low 27 bits' high nibble state and set 0x50000000 on the node flags
-            unsigned oldFlags = node->unk0C;  // src: GUESS (medium)
+            unsigned oldFlags = node->flags;  // src: GUESS (medium)
             unsigned prevFlags;  // src: GUESS (medium)
             do {
                 prevFlags = oldFlags;
-                oldFlags = _InterlockedCompareExchange((volatile long*)&node->unk0C,
+                oldFlags = _InterlockedCompareExchange((volatile long*)&node->flags,
                                                        (oldFlags & 0x7FFFFFF) | 0x50000000, oldFlags);
             } while (oldFlags != prevFlags);
         }
@@ -931,8 +931,8 @@ EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS 
                 bool gotTask;  // src: GUESS (medium)
                 if (head) {
                     task = head;
-                    *listHead = head->unk18;
-                    head->unk18 = 0;
+                    *listHead = head->listHead;
+                    head->listHead = 0;
                     gotTask = true;
                     if (!*listHead)
                         ((uint64_t*)self)[slotBase + 0x28] = (uint64_t)listHead;
@@ -1115,8 +1115,8 @@ long long* EntryDB::DeletingDtor_140507350(unsigned int flags /* src: GUESS (med
             firstNode = (Struct_140245b00_node*)(*listHead);
             if (*listHead) {
                 node = firstNode;
-                *listHead = firstNode->unk18;
-                firstNode->unk18 = 0;
+                *listHead = firstNode->listHead;
+                firstNode->listHead = 0;
                 gotNode = 1;
                 if (!*listHead)
                     ((long long*)self)[bucketOffset + 0x28] = (long long)listHead;
@@ -1443,8 +1443,8 @@ long long* EntryDB::DeletingDtor_140512df0(unsigned int flags /* src: GUESS (med
             item = (Struct_140245b00_node*)(*listHead);
             if (*listHead) {
                 node = item;
-                *listHead = item->unk18;
-                item->unk18 = 0;
+                *listHead = item->listHead;
+                item->listHead = 0;
                 gotItem = 1;
                 if (!*listHead)
                     ((long long*)self)[bucketOff + 0x28] = (long long)listHead;
@@ -1579,8 +1579,8 @@ unsigned long long* EntryDB::DeletingDtor_14051e710(unsigned int flags /* src: G
             char gotNode;  // src: GUESS (medium)
             if (popped) {
                 node = popped;
-                *head = popped->unk18;
-                popped->unk18 = 0;
+                *head = popped->listHead;
+                popped->listHead = 0;
                 gotNode = 1;
                 if (!*head)
                     ((unsigned long long*)self)[slotOff + 0x28] = (unsigned long long)head;
@@ -1786,11 +1786,11 @@ struct ReleaseQueueNodes {
         bool popped;
         Struct_140245b00_node* first = head;
         if (first) {
-            Struct_140245b00_node* second = (Struct_140245b00_node*)first->unk18;
+            Struct_140245b00_node* second = (Struct_140245b00_node*)first->listHead;
             node = first;
             head = second;
             popped = true;
-            first->unk18 = 0;
+            first->listHead = 0;
             if (!head)
                 tail = &head;
         } else {
@@ -1987,8 +1987,8 @@ unsigned long long* EntryDB::DeletingDtor_140fd76f0(unsigned int flags /* src: G
             node = (Struct_14042b680_task*)(*listHead);
             if (*listHead) {
                 item = (Struct_14042b680_task*)(*listHead);
-                *listHead = node->unk18;
-                node->unk18 = 0;
+                *listHead = node->listHead;
+                node->listHead = 0;
                 hasItem = 1;
                 if (!*listHead)
                     ((unsigned long long*)self)[slotOffset + 0x28] = (unsigned long long)listHead;

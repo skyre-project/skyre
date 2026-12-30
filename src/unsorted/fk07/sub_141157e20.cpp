@@ -12,7 +12,7 @@ namespace {
 // Struct_141157e20_bnext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141157e20_bnext {
     unsigned char _pad_0[0x1008];
-    Struct_141157e20_bprev* unk1008;  // 1008
+    Struct_141157e20_bprev* bprev;  // 1008  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141157e20_bnext) == 0x1010, "Struct_141157e20_bnext layout");
 }
@@ -79,7 +79,7 @@ extern "C" void sub_141157e20(ListHead* self, Node* node) {
         }
         Struct_141157e20_bnext* bnext2 = (Struct_141157e20_bnext*)block->bnext;
         if (bnext2) {
-            *(char**)&bnext2->unk1008 = (char*)block->bprev;
+            *(char**)&bnext2->bprev = (char*)block->bprev;
         }
         (*(void (**)(void*, void*, size_t))((char*)hkContainerHeapAllocator_s_alloc + 0x10))(&hkContainerHeapAllocator_s_alloc, block, 0x1020);
     }

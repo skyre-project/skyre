@@ -46,7 +46,7 @@ struct Struct_14019e660_next {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_next) == 0x18, "Struct_14019e660_next layout");
 }
@@ -128,7 +128,7 @@ extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src
                     node->unk08 = (char*)new_value;
                     e27b_release(old_value);
                 }
-                node->next = next->unk10;
+                node->next = next->next;
                 released_node = (Struct_14019e660_released_node*)next;
                 if ((char*)next < (char*)node) ++node;
             }

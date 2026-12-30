@@ -194,7 +194,7 @@ namespace {
 // Struct_1403d5280_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5280_next {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5280_next) == 0x18, "Struct_1403d5280_next layout");
 }
@@ -2838,7 +2838,7 @@ void TESQuest::ClearRefCollectionAlias(BGSBaseAlias* rec) {
                     node->next = 0;
                     if (next) {
                         *(__m128i*)node = *(__m128i*)next;
-                        *(double*)&node->next = next->unk10;
+                        *(double*)&node->next = next->next;
                     } else {
                         *(long long*)node = 0;
                         node->unk08 = 0;
@@ -2846,7 +2846,7 @@ void TESQuest::ClearRefCollectionAlias(BGSBaseAlias* rec) {
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
                     }
-                    *(char**)&next->unk10 = 0;
+                    *(char**)&next->next = 0;
                 }
                 ++*(int*)&this->aliasedLocMap.free;
             }

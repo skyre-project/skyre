@@ -9,7 +9,7 @@ struct Struct_14061a820_node {
     unsigned char _pad_0[0x40];
     long long unk40;  // 40
     unsigned char _pad_48[0x20];
-    int unk68;  // 68
+    int childCount;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14061a820_node) == 0x70, "Struct_14061a820_node layout");
@@ -23,7 +23,7 @@ extern "C" __int64 sub_14061a820(Struct_14061a820* self /* src: GUESS (medium) *
         *nodeSlot = 0;
         return 0;
     }
-    int childCount = node->unk68;  // src: GUESS (medium)
+    int childCount = node->childCount;  // src: GUESS (medium)
     if (childCount) {
         __int64* slot = &node->unk40;  // src: GUESS (medium)
         do {
@@ -39,7 +39,7 @@ extern "C" __int64 sub_14061a820(Struct_14061a820* self /* src: GUESS (medium) *
     } else {
         // Not freeing: push node onto the pool's free list at +0x18.
         node->unk40 = self->unk18;
-        node->unk68 = 0;
+        node->childCount = 0;
         self->unk18 = (__int64)node;
     }
     *nodeSlot = 0;

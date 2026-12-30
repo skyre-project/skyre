@@ -30,7 +30,7 @@ struct Struct_140d967b0_a4 {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
+    unsigned char flags;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140d967b0_a4) == 0x10, "Struct_140d967b0_a4 layout");
@@ -85,7 +85,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     styleOut->unk00 = current->unk00;
     styleOut->unk04 = current->unk04;
     styleOut->unk08 = current->unk08;
-    styleOut->flags = current->unk0C;
+    styleOut->flags = current->flags;
 
     if ((*(int32_t*)(uint32_t*)&fnCall->NArgs) < 1)
         return (char*)styleOut;

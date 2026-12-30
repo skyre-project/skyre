@@ -19,7 +19,7 @@ namespace {
 // Struct_140bda6a0_oldNodes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bda6a0_oldNodes {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long resultVal;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bda6a0_oldNodes) == 0x18, "Struct_140bda6a0_oldNodes layout");
 }
@@ -97,7 +97,7 @@ extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) *
         unsigned hashOld, hashNew;  // src: GUESS (low)
         do {
             --oldBucketCount;
-            if (oldNodes->unk10) {
+            if (oldNodes->resultVal) {
                 BSCRC32_CRC_8Bytes(&hashOld, *(unsigned long long*)oldNodes);
                 char* buckets = (char*)self->unkD8;  // src: GUESS (medium)
                 if (buckets) {
@@ -124,7 +124,7 @@ extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) *
                         if ((char*)bucket == (char*)prev) {
                             if (freeNode) {
                                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)oldNodes));
-                                freeNode->resultVal = oldNodes->unk10;
+                                freeNode->resultVal = oldNodes->resultVal;
                                 resultVal = (unsigned long long)bucket->unk10;
                                 freeNode->resultVal = resultVal;
                                 bucket->unk10 = freeNode;
@@ -150,13 +150,13 @@ extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) *
                             }
                             prev->freeNode = (char*)freeNode;
                             _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNodes));
-                            *(unsigned long long*)&bucket->unk10 = oldNodes->unk10;
+                            *(unsigned long long*)&bucket->unk10 = oldNodes->resultVal;
                             resultVal = self->unk10;
                             *(unsigned long long*)&bucket->unk10 = resultVal;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNodes));
-                        *(unsigned long long*)&bucket->unk10 = oldNodes->unk10;
+                        *(unsigned long long*)&bucket->unk10 = oldNodes->resultVal;
                         resultVal = self->unk10;
                         *(unsigned long long*)&bucket->unk10 = resultVal;
                         --self->unk08;

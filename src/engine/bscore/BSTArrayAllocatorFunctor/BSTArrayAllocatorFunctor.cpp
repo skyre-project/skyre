@@ -18,7 +18,7 @@ struct Struct_140860ba0_dst {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* ref;                        // 20  src: GUESS (medium)
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_140860ba0_dst) == 0x30, "Struct_140860ba0_dst layout");
@@ -373,13 +373,13 @@ char* BSTArrayAllocatorFunctor::sub_140860ba0(char* src__p /* src: GUESS (high) 
     dst->unk10 = src->unk10;
     dst->unk14 = src->unk14;
     dst->unk18 = src->unk18;
-    NiRefObject* oldRef = (NiRefObject*)dst->unk20;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)dst->ref;  // src: GUESS (medium)
     volatile long* newRef = (volatile long*)src->unk20;  // src: GUESS (medium)
     if ((volatile long*)oldRef != newRef) {
         // Take the new reference before dropping the old one.
         if (newRef)
             _InterlockedIncrement(newRef + 2);
-        *(volatile long**)&dst->unk20 = newRef;
+        *(volatile long**)&dst->ref = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }

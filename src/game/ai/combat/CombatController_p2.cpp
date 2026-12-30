@@ -572,9 +572,9 @@ namespace {
 // Struct_140563320_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563320_node {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int slotOffset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563320_node) == 0x18, "Struct_140563320_node layout");
 }
@@ -608,7 +608,7 @@ struct Struct_140563540_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563540_node) == 0x18, "Struct_140563540_node layout");
 }
@@ -1956,13 +1956,13 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
         char* bucketArray = (char*)table->unk28;  // src: GUESS (medium)
         if (bucketArray) {
             Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->unk0C - 1))];  // src: GUESS (medium)
-            bool atEnd = node->unk10 == 0;  // src: GUESS (medium)
+            bool atEnd = node->next == 0;  // src: GUESS (medium)
             while (!atEnd) {
                 if (node->unk00 == (void*)TargetUnreachableDistanceKey) {
-                    slotOffset = node->unk08;
+                    slotOffset = node->slotOffset;
                     goto LABEL_24;
                 }
-                node = (Struct_140563320_node*)node->unk10;
+                node = (Struct_140563320_node*)node->next;
                 atEnd = (char*)node == (char*)table->unk18;
             }
         }
@@ -2016,13 +2016,13 @@ bool CombatController::IsTargetReachable(float threshold /* src: GUESS (medium) 
     char* entries = (char*)table->unk28;  // src: GUESS (low)
     if (entries) {
         Struct_140563540_node* node = (Struct_140563540_node*)(entries + 0x18 * (size_t)(keyBuf[2] & (unsigned)(table->unk0C - 1)));  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             for (;;) {
                 if (node->unk00 == (void*)TargetUnreachableDistanceKey) {
                     cachedValue = *(float*)(node->unk08 + (char*)table->unk30);
                     break;
                 }
-                node = (Struct_140563540_node*)node->unk10;
+                node = (Struct_140563540_node*)node->next;
                 if ((char*)node == (char*)table->unk18)
                     break;
             }

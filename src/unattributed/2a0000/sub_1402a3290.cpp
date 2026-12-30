@@ -39,7 +39,7 @@ struct Struct_1402a3290_next {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a3290_next) == 0x18, "Struct_1402a3290_next layout");
 }
@@ -124,12 +124,12 @@ extern "C" char** sub_1402a3290(clib::BSTScatterTableBody* table /* src: GUESS (
                     cur->unk08 = (char*)newValue;
                     release_ref(oldValue);
                 }
-                cur->next = next->unk10;
+                cur->next = next->next;
                 if ((char*)next < (char*)cur)
                     ++cur;
             }
             Opaque_1402a3290_newValue* released = (Opaque_1402a3290_newValue*)next->unk08;  // src: GUESS (medium)
-            next->unk10 = nullptr;
+            next->next = nullptr;
             release_ref((char*)released);
             *(int*)&table->free += 1;
         }
